@@ -320,6 +320,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.33" date="2026-11-27">
+      <description>
+        <p>Planned scope for this development cycle: the reboot-required evidence feature (repairs that need a reboot report it truthfully, with the GUI banner and persistence), the legacy-port and message-key parity queue, the display-manager wording polish, the translation catalog refresh, and the carried robustness cleanup.</p>
+      </description>
+    </release>
     <release version="0.2.32" date="2026-11-26">
       <description>
         <p>The graphical-login repair becomes a walk-through (conflict diagnosis, vendor-default restore, display-manager switching with a working greetd landing), kernel removal completes forcefully across the whole lineage while the surviving kernel stays intact, the boot-entries view gains a persisted reorder, the early-boot Num Lock repair is complete across every family, and all 23 translation catalogs are refreshed.</p>

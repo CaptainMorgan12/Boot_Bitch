@@ -4,6 +4,10 @@
 
 - (no unreleased changes yet)
 
+## 0.2.33 — 2026-11-27
+
+- Planned scope for this development cycle: the reboot-required evidence feature (repairs that need a reboot report it truthfully, with the GUI banner and persistence), the legacy-port and message-key parity queue, the display-manager wording polish, the translation catalog refresh, and the carried robustness cleanup.
+
 ## 0.2.32 — 2026-11-26
 
 - Display manager: the graphical-login repair is a walk-through preferring the last successful login, then the in-use manager, then the vendor default; the greetd landing installs the greeter and writes the post-login session command for the detected desktop shell, or refuses where none exists, and after a restore-default the active manager stays current, hence not a switch candidate, until the reboot completes the staged transition.

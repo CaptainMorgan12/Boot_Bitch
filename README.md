@@ -1,4 +1,4 @@
-# Boot Bitch 0.2.32
+# Boot Bitch 0.2.33
 
 Boot Bitch is a native Qt 6 Linux recovery utility. You select the running host or a repairable target Linux system, and the tool detects it, collects boot-relevant diagnostics (booting, reaching the graphical login, and keyboard and network availability at login) and edits selected target-system files directly; repairs that stack, including the interactive kernel, graphics-driver, graphical-login, input-device and network repairs, and builds the graphical/input/network modules into the kernel so they are available early in boot without kernel auto-detection; manages Btrfs snapshots (view, select, create, delete, and safely roll back to a prior functioning state); copies files between host and target; and runs chroot/shell commands for deeper problems. Each repair layer performs the strongest practical read-only or trial preflight available, applies only recognized deterministic corrections, and stops on unknown failures instead of guessing. The application was written to address the lack of coherent tooling that lets a non-developer restore a system so it can boot after something goes wrong. Common boot issues can be addressed directly, while the diagnostics, chroot shell and file-copy tools cover deeper problems.
 
@@ -100,7 +100,7 @@ An existing source checkout upgrades between releases with the source-change pat
 - Missing optional runtime tools disable only the related feature; host tools are never installed silently.
 - The AppImage self-update channel is transport-authenticated over HTTPS but not content-signed; verify the release `SHA256SUMS` before applying a fetched update.
 
-Still intentionally constrained in 0.2.32:
+Still intentionally constrained in 0.2.33:
 
 - automatic/implicit EFI-loader reinstall: EFI repair remains an explicit action or opt-in Full Repair stage;
 - transactional rollback is limited to Btrfs layouts whose installed root is a detectable top-level root subvolume (`@` or the name-agnostic detection) with Snapper-style root snapshots; single, pre and post snapshots are accepted rollback targets. Running-host rollback additionally requires a Snapper root configuration, no `subvolid=` pin and no other nested `@` child subvolumes, supports a separate `/boot` through a bounded file-level capture (refused only when the capture is infeasible), and only migrates a nested `@/.snapshots` child subvolume; unsupported layouts are refused rather than guessed. The running-host rollback keeps `/home` retained by design, while the repair-target rollback asks whether the separate `/home` subvolume rolls back together with the root (the opt-in full restore); the snapshot list survives a successful rollback, the preserved undo points resolve by name alongside numeric ids and appear in the list, and the staged rollback's source snapshot cannot be deleted. The manual Create Snapshot action requires the same Snapper root configuration and `.snapshots` store;
@@ -157,16 +157,15 @@ These anonymized screenshots show Boot Bitch running in a disposable recovery VM
 
 ![Settings for Full Repair stages, diagnostics refresh and safety controls](docs/screenshots/9.png)
 
-## 0.2.32 refinements
+## 0.2.33 refinements
 
-The changes in this release are listed below. See the [0.2.32 release notes](docs/release-notes-0.2.32.md).
+The changes in this release are listed below. See the [0.2.33 release notes](docs/release-notes-0.2.33.md).
 
-- Display manager: the graphical-login repair is a walk-through preferring the last successful login, then the in-use manager, then the vendor default; the greetd landing installs the greeter and writes the post-login session command for the detected desktop shell, or refuses where none exists, and after a restore-default the active manager stays current, hence not a switch candidate, until the reboot completes the staged transition.
-- Kernel repair: the module-versus-kernel incompatibility evidence distinguishes genuine build failures (the module's own build log and its declared highest compatible kernel version) from half-configured state blockers; per-kernel remedies install the prior compatible kernel with a next-boot switch or update the vendor module package, and the module repair only points at these actions.
-- Kernel removal: removing a kernel completes forcefully — packages, module tree, headers, pinned-only metapackages and DKMS entries all go with it, the surviving kernel's state stays intact, and the removal plan plus its safety validator derive from the then-current package state so a mid-session headers install is never refused as protected.
-- Boot menu: the boot-entries view gains Move Up, Move Down and Save buttons that commit the reorder through a verified grub-reorder step into a persisted order file which survives the tool's own GRUB regeneration, plus a Current default indicator reconciled through the guarded saved-entry write.
-- Num Lock: the early-boot Num Lock repair is now complete across every family — the Fedora getty drop-in fallback chain, the automatic propagation-drop detection and promotion, the Alpine OpenRC invocation fix, the mkinitcpio hook drop-in and the host payload self-placement — with the diagnostic reporting the console state and the revert restoring it.
-- Fixes: the Arch kernel pairing false negative (a present flavour-named initramfs was reported missing), the display-manager switch refusal re-displays the candidate menu instead of failing the stage, the leftover %1 placeholder in the kernel downgrade confirmation, the busybox-awk stream-filter portability on Alpine, the GDM/GDM3 alias duplication, the cancel output leak in the transcript and the volatile-NVRAM EFI entry verdict with its durability note.
+- Planned scope for this development cycle: the reboot-required evidence
+  feature (repairs that need a reboot report it truthfully, with the GUI
+  banner and persistence), the legacy-port and message-key parity queue, the
+  display-manager wording polish, the translation catalog refresh, and the carried
+  robustness cleanup.
 
 ## Earlier releases
 
