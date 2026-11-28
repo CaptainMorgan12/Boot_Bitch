@@ -1965,6 +1965,35 @@ msg_log()
     fi
 }
 
+# F1 (plan-reboot-required-evidence, P1): the ONE generalized staged-repair
+# evidence marker.  Every reboot-requiring repair's SUCCESS path emits this
+# stable evidence line; the GUI parses it into the persistent reboot-required
+# state (the rollback's HOST_ROLLBACK_REBOOT_REQUIRED pattern) and renders the
+# pending set on the persistent banner.  $1 = the repair key (the existing
+# repair/map keys: rollback numlock display-switch input-devices network
+# kernels boot-entry-save); $2 = the honest per-repair WHAT detail (plain
+# text, appended raw by the GUI — never a msg/reason key, never translated).
+# D4: callers emit ONLY on the actually-changed paths, never an unchanged
+# no-op.  F1 D (the scope-tracked evidence): the emitter appends the honest
+# SCOPE clause (the running host vs the repair target — the design §3.3
+# split), so the raw line is truthful without the GUI's interpretation; the
+# GUI routes by the run's scope, never by parsing this wording.  The detail
+# is newline/tab-stripped so the line stays a single machine-parseable
+# record (the GUI regex is ^Repair reboot required: <key>|<detail>$).
+repair_reboot_required_emit()
+{
+    local key="$1" detail="$2" scope_clause=""
+    [[ -n "$key" ]] || return 0
+    if (( RUNNING_HOST_MODE == 1 )); then
+        scope_clause="takes effect at the next reboot/login of the running host"
+    else
+        scope_clause="takes effect at the repair target's next boot"
+    fi
+    detail="${detail//[$'\n'$'\r'$'\t']/ }"
+    printf 'Repair reboot required: %s|%s\n' "$key" "${detail:+$detail — $scope_clause}"
+}
+
+
 # Restore the caller's locale for one display-only external-tool invocation.
 # Used as an /usr/bin/env argument (or a prefix assignment) so the tool's
 # messages follow the user's language while the parsed sites keep LC_ALL=C.
@@ -15641,6 +15670,9 @@ run_numlock_repair()
         repair_change_status numlock changed
         msg_log numlock-applied "systemd-getty-fallback"
         msg_log numlock-pending-reboot
+        # F1 (P1): the generalized marker rides the CHANGED fallback apply
+        # (D4 — the already-enabled short-circuit above emits nothing).
+        repair_reboot_required_emit numlock "the Num Lock early-boot change"
         return 0
     fi
 
@@ -15686,6 +15718,9 @@ run_numlock_repair()
     repair_change_status numlock changed
     msg_log numlock-applied "$TARGET_INITRAMFS_BACKEND"
     msg_log numlock-pending-reboot
+    # F1 (P1): the generalized marker rides the CHANGED integration apply
+    # (D4 — never the already-enabled no-op short-circuit).
+    repair_reboot_required_emit numlock "the Num Lock early-boot change"
 }
 
 preflight_dkms()
@@ -17997,6 +18032,11 @@ adaptive_display_manager_repair_modern()
             msg_log dm-staged-completion \
                 "$(display_manager_label_for_service "$DISPLAY_MANAGER_SERVICE")" \
                 "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
+            # F1 (P1): the staged switch/restore takes effect at the next
+            # login/reboot — the marker rides this changed path (D4: the
+            # no-op restore branch above never reaches it).
+            repair_reboot_required_emit display-switch \
+                "the display manager switch to $(display_manager_label_for_service "$DISPLAY_MANAGER_SERVICE")"
         fi
     fi
     # Only the offline links are proven unchanged; a preflight package install
@@ -20765,6 +20805,10 @@ display_manager_switch()
     if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
         && [[ "$to_service" != "$DISPLAY_MANAGER_SESSION_SERVING" ]]; then
         msg_log dm-staged-completion "$to_label" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
+        # F1 (P1): the staged switch takes effect at the next login/reboot
+        # (the changed-switch path — D4).
+        repair_reboot_required_emit display-switch \
+            "the display manager switch to $to_label"
     fi
     msg_log dm-switch-complete "$from_label" "$to_label"
     msg_log dm-link-pass "$link"
@@ -21622,6 +21666,10 @@ display_manager_resolve_conflict()
     # completion point when the session-serving DM was deferred.
     if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]]         && [[ "$target_service" != "$DISPLAY_MANAGER_SESSION_SERVING" ]]; then
         msg_log dm-staged-completion "$target_label" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
+        # F1 (P1): the staged conflict-resolution restore takes effect at
+        # the next login/reboot (the changed-restore path — D4).
+        repair_reboot_required_emit display-switch \
+            "the display manager restore to $target_label"
     fi
 
     # 4. The outcome + the at-marker scoped regeneration (the changed-restore
@@ -22254,6 +22302,10 @@ display_manager_restore_default()
         if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
             && [[ "$default_service" != "$DISPLAY_MANAGER_SESSION_SERVING" ]]; then
             msg_log dm-staged-completion "$(display_manager_label_for_service "$default_service")" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
+            # F1 (P1): the staged vendor-default restore takes effect at the
+            # next login/reboot (the changed-restore path — D4).
+            repair_reboot_required_emit display-switch \
+                "the display manager restore to $(display_manager_label_for_service "$default_service")"
         fi
         repair_change_status display changed
         # Round 201: the explicit per-action outcome — the user reads the
@@ -39840,6 +39892,12 @@ input_interactive_menu()
         if [[ -n "$regen_set" && "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
             interactive_menu_scoped_regen "$regen_set"
         fi
+        # F1 (P1): the reboot-required marker rides the CHANGED verdict of a
+        # reboot-requiring sub-action only (D4 — an unchanged no-op emits
+        # nothing, while the informational menu note above stays as today).
+        if (( reboot_pending == 1 )) && [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
+            repair_reboot_required_emit input-devices "input-module and initramfs changes"
+        fi
         # Round 91 (ITEM 3d): record the attempted step (annotation) and the
         # failing action's status for the next prompt.
         local already_tried=0
@@ -42023,6 +42081,12 @@ network_interactive_menu()
         esac
         if [[ -n "$regen_set" && "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
             interactive_menu_scoped_regen "$regen_set"
+        fi
+        # F1 (P1): the reboot-required marker rides the CHANGED verdict of a
+        # reboot-requiring sub-action only (D4 — an unchanged no-op emits
+        # nothing, while the informational menu note above stays as today).
+        if (( reboot_pending == 1 )) && [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
+            repair_reboot_required_emit network "network-module and initramfs changes"
         fi
         # Round 91 (ITEM 3d): record the attempted step (annotation) and the
         # failing action's status for the next prompt.
@@ -47202,6 +47266,10 @@ host_rollback_snapshot()
     printf 'HOST_ROLLBACK_NEW_ROOT=%s\n' "$root_name"
     printf 'HOST_ROLLBACK_BACKUP_ROOT=%s\n' "$backup_name"
     printf 'HOST_ROLLBACK_REBOOT_REQUIRED=1\n'
+    # F1 (P1): the generalized marker rides the SAME success path while the
+    # legacy line above stays byte-exactly (the round-143-era rollback
+    # fixtures keep grepping it).
+    repair_reboot_required_emit rollback "the rolled-back snapshot becomes the running root"
     printf 'HOST_ROLLBACK_RESULT=SUCCESS\n'
     repair_change_status snapshots changed
 }
@@ -55857,6 +55925,10 @@ dkms_incompat_remedy_install_prior_kernel()
         msg_log module-prior-kernel-boot-default-unavailable "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)"
         repair_change_status "$status_key" "changed|$(reason prior-kernel-installed "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)")"
     fi
+    # F1 (P1): the installed prior kernel only takes effect when it is booted
+    # — both changed verdicts above carry the reboot-required marker (D4: the
+    # install no-op and the decline paths returned before this point).
+    repair_reboot_required_emit kernels "the prior compatible kernel $cand"
 }
 
 # Round 69 (Finding 3, remedy 4 — the combined "both" guidance): the prior
@@ -55912,6 +55984,10 @@ dkms_incompat_remedy_switch_prior_boot_default()
     switch_out="$(dkms_incompat_prior_kernel_boot_default_ensure "$cand" 2>/dev/null || true)"
     if [[ "$switch_out" == *boot-default-switched* ]]; then
         repair_change_status "$status_key" "changed|$(reason prior-kernel-boot-default-switched "$cand")"
+        # F1 (P1): the next-boot default now boots the prior kernel — the
+        # change only takes effect at the next reboot (D4: the unavailable/
+        # unchanged branch below emits nothing).
+        repair_reboot_required_emit kernels "the next-boot default now boots the prior compatible kernel $cand"
     else
         switch_note="${switch_out#*reason:}"
         switch_note="${switch_note%%|*}"
@@ -61372,6 +61448,10 @@ run_grub_reorder()
     fi
     msg_log grub-reorder-applied "$requested"
     repair_change_status grub-reorder changed
+    # F1 (P1): the boot menu order takes effect at the next boot (the
+    # changed path — D4: the unchanged same-order return above emits
+    # nothing).
+    repair_reboot_required_emit boot-entry-save "the boot menu order"
 }
 
 # Round 79: re-apply the saved boot menu order after the tool's own
@@ -61859,6 +61939,10 @@ run_efi_reorder()
         fail "Firmware did not retain the requested BootOrder; the previous BootOrder was restored."
     fi
     repair_change_status efi-reorder changed
+    # F1 (P1): the firmware BootOrder change takes effect at the next boot
+    # (the changed path — D4: the unchanged same-order return above emits
+    # nothing).
+    repair_reboot_required_emit boot-entry-save "the firmware boot-order change"
 }
 
 # Delete exactly one firmware entry.  Safety: the active (BootCurrent) and
@@ -61940,6 +62024,9 @@ run_efi_delete()
 
     msg_log efi-entry-deleted "$bootnum"
     repair_change_status efi-delete changed
+    # F1 (P1): the firmware entry removal takes effect at the next boot (the
+    # changed path — D4).
+    repair_reboot_required_emit boot-entry-save "the firmware boot-entry change"
 }
 
 # Rename exactly one firmware entry.  Safety: a blank label is refused, the
@@ -62027,6 +62114,10 @@ run_efi_rename()
 
     msg_log efi-rename-applied "$bootnum" "$label"
     repair_change_status efi-rename changed
+    # F1 (P1): the firmware entry rename takes effect at the next boot (the
+    # changed path — D4: the already-renamed no-op return above emits
+    # nothing).
+    repair_reboot_required_emit boot-entry-save "the firmware boot-entry change"
 }
 
 # repair entry point: enforce safe stage ordering, run every mandatory

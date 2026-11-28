@@ -450,6 +450,8 @@ add_test(NAME boot-bitch-msg-key-registry-contract
     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/scripts/test-msg-key-registry-contract.sh)
 add_test(NAME boot-bitch-kernels-cleanup-contract
     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/scripts/test-kernels-cleanup-contract.sh)
+add_test(NAME boot-bitch-reboot-required-contract
+    COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/scripts/test-reboot-required-contract.sh)
 add_test(NAME boot-bitch-gpu-contract
     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/scripts/test-gpu-contract.sh)
 add_test(NAME boot-bitch-baseline-contract
@@ -515,6 +517,8 @@ set_tests_properties(boot-bitch-reason-key-registry-contract
 set_tests_properties(boot-bitch-msg-key-registry-contract
     PROPERTIES LABELS "fast")
 set_tests_properties(boot-bitch-kernels-cleanup-contract
+    PROPERTIES LABELS "fast")
+set_tests_properties(boot-bitch-reboot-required-contract
     PROPERTIES LABELS "fast")
 set_tests_properties(boot-bitch-gpu-contract
     PROPERTIES LABELS "fast")

@@ -12613,6 +12613,8 @@ void MainWindow::applyBootEntryOrder()
                                   result == RepairResultCategory::Failed
                                       ? shortRepairFailureReason(output) : QString(),
                                   LogEntryKind::Repair, QStringLiteral("efi-reorder"));
+        // F1 (E): the firmware boot-entry markers route by the run's scope.
+        recordRebootRequiredFromOutput(output, isHost);
         if (!succeeded) {
             allSucceeded = false;
             failures << tr("reorder: %1").arg(shortRepairFailureReason(output));
@@ -12641,6 +12643,7 @@ void MainWindow::applyBootEntryOrder()
                                   result == RepairResultCategory::Failed
                                       ? shortRepairFailureReason(output) : QString(),
                                   LogEntryKind::Repair, QStringLiteral("efi-delete"));
+        recordRebootRequiredFromOutput(output, isHost);
         if (!succeeded) {
             allSucceeded = false;
             failures << tr("delete Boot%1: %2").arg(entry.id, shortRepairFailureReason(output));
@@ -12670,6 +12673,7 @@ void MainWindow::applyBootEntryOrder()
                                   result == RepairResultCategory::Failed
                                       ? shortRepairFailureReason(output) : QString(),
                                   LogEntryKind::Repair, QStringLiteral("efi-rename"));
+        recordRebootRequiredFromOutput(output, isHost);
         if (!succeeded) {
             allSucceeded = false;
             failures << tr("rename Boot%1: %2").arg(entry.id, shortRepairFailureReason(output));
@@ -12910,6 +12914,7 @@ void MainWindow::applyGrubMenuOrder()
         // The terminal (deferred) applies the boot-entry-save scoped
         // invalidation + the coalesced regeneration; reload the view so the
         // tree shows the committed order and the reconciled default marker.
+        recordRebootRequiredFromOutput(output, isHost);
         m_grubMenuSavedOrder = anchors;
         updateBootEntriesControls();
         refreshGrubMenu();
@@ -14385,6 +14390,13 @@ void MainWindow::loadSettings()
     // rollback transcript, persisted at staging time so the cancel verb can
     // pass the GUI's staged record to the helper.
     m_hostRebootUndoPoint = m_settings->value(QStringLiteral("host/rebootRequiredUndoPoint")).toString();
+    // F1 (D2 + the outlives-invalidation trap): the generalized pending set
+    // loads from the QSettings store alone — a cold/absent diagnostic cache
+    // never re-derives or clears it (the round-14 class).  The one-time
+    // migration folds the legacy rollback keys in first so a pre-F1 staged
+    // rollback banner survives this launch byte-for-byte.
+    migrateLegacyRollbackKeys();
+    loadPendingReboots();
     reconcileHostRebootRequired();
     updateHostRebootBanner();
 
@@ -21649,6 +21661,243 @@ void MainWindow::deleteSelectedSnapshots()
 
 // ---- MainWindow: running-host reboot-required state -------------------------
 
+// F1 (plan-reboot-required-evidence): the per-repair label the banner and
+// popup compose with (GUI chrome, tr()-wrapped; the raw helper detail is
+// appended untranslated after it).
+QString MainWindow::rebootRepairLabel(const QString &key) const
+{
+    if (key == QStringLiteral("numlock")) {
+        return tr("the Num Lock early-boot repair");
+    }
+    if (key == QStringLiteral("display-switch")) {
+        return tr("the display manager switch");
+    }
+    if (key == QStringLiteral("input-devices")) {
+        return tr("the input-device repair");
+    }
+    if (key == QStringLiteral("network")) {
+        return tr("the network repair");
+    }
+    if (key == QStringLiteral("kernels")) {
+        return tr("the kernel repair");
+    }
+    if (key == QStringLiteral("boot-entry-save")) {
+        return tr("the firmware boot-entry change");
+    }
+    if (key == QStringLiteral("rollback")) {
+        return tr("the running-host rollback");
+    }
+    return key;
+}
+
+// F1 (D2): the ONE-TIME migration — the pre-F1 rollback store
+// (host/rebootRequired*) folds onto the generalized store.  The legacy keys
+// STAY (the rollback's operational record: the snapshot id, the undo point
+// and the round-189 cancel flow), so the migration reads them once and fills
+// only a MISSING generalized rollback entry — and it copies the boot-id and
+// the timestamp so a migrated staged rollback survives the restart exactly
+// like a new entry (a migration that dropped the boot-id would silently
+// clear the user's staged-rollback banner on the next launch — the A-drill
+// trap this guards).
+void MainWindow::migrateLegacyRollbackKeys()
+{
+    if (!m_settings) {
+        return;
+    }
+    if (m_settings->contains(QStringLiteral("rebootRequired/rollback"))) {
+        return;
+    }
+    if (!m_settings->value(QStringLiteral("host/rebootRequired"), false).toBool()) {
+        return;
+    }
+    m_settings->setValue(QStringLiteral("rebootRequired/rollback"), true);
+    m_settings->setValue(QStringLiteral("rebootRequired/rollback/detail"), QString());
+    m_settings->setValue(QStringLiteral("rebootRequired/rollback/at"),
+                         m_settings->value(QStringLiteral("host/rebootRequiredAt")).toString());
+    m_settings->setValue(QStringLiteral("rebootRequired/rollback/bootId"),
+                         m_settings->value(QStringLiteral("host/rebootRequiredBootId")).toString());
+    m_settings->sync();
+}
+
+void MainWindow::loadPendingReboots()
+{
+    m_pendingReboots.clear();
+    m_targetPendingReboots.clear();
+    if (!m_settings) {
+        return;
+    }
+    m_settings->beginGroup(QStringLiteral("rebootRequired"));
+    const QStringList hostGroups = m_settings->childGroups();
+    m_settings->endGroup();
+    for (const QString &group : hostGroups) {
+        if (group == QStringLiteral("target")) {
+            continue;
+        }
+        m_settings->beginGroup(QStringLiteral("rebootRequired/") + group);
+        PendingRebootEntry entry;
+        entry.key = group;
+        entry.detail = m_settings->value(QStringLiteral("detail")).toString();
+        entry.at = m_settings->value(QStringLiteral("at")).toString();
+        entry.bootId = m_settings->value(QStringLiteral("bootId")).toString();
+        m_settings->endGroup();
+        if (!entry.key.isEmpty()) {
+            m_pendingReboots.append(entry);
+        }
+    }
+    // F1 (D3): the target-scope note-only entries, keyed by the TARGET
+    // identity (base64url-encoded so the group name carries no '/' nesting).
+    m_settings->beginGroup(QStringLiteral("rebootRequired/target"));
+    const QStringList targetGroups = m_settings->childGroups();
+    m_settings->endGroup();
+    for (const QString &group : targetGroups) {
+        const QString identity = QString::fromUtf8(
+            QByteArray::fromBase64(group.toLatin1(), QByteArray::Base64UrlEncoding));
+        if (identity.isEmpty()) {
+            continue;
+        }
+        QList<PendingRebootEntry> entries;
+        m_settings->beginGroup(QStringLiteral("rebootRequired/target/") + group);
+        const QStringList repairKeys = m_settings->childGroups();
+        m_settings->endGroup();
+        for (const QString &key : repairKeys) {
+            m_settings->beginGroup(QStringLiteral("rebootRequired/target/")
+                                   + group + QLatin1Char('/') + key);
+            PendingRebootEntry entry;
+            entry.key = key;
+            entry.detail = m_settings->value(QStringLiteral("detail")).toString();
+            entry.at = m_settings->value(QStringLiteral("at")).toString();
+            entry.bootId.clear();
+            m_settings->endGroup();
+            if (!entry.key.isEmpty()) {
+                entries.append(entry);
+            }
+        }
+        if (!entries.isEmpty()) {
+            m_targetPendingReboots.insert(identity, entries);
+        }
+    }
+}
+
+void MainWindow::persistPendingReboot(const PendingRebootEntry &entry)
+{
+    if (!m_settings || entry.key.isEmpty()) {
+        return;
+    }
+    m_settings->setValue(QStringLiteral("rebootRequired/") + entry.key, true);
+    m_settings->setValue(QStringLiteral("rebootRequired/") + entry.key
+                         + QStringLiteral("/detail"), entry.detail);
+    m_settings->setValue(QStringLiteral("rebootRequired/") + entry.key
+                         + QStringLiteral("/at"), entry.at);
+    m_settings->setValue(QStringLiteral("rebootRequired/") + entry.key
+                         + QStringLiteral("/bootId"), entry.bootId);
+    m_settings->sync();
+}
+
+void MainWindow::persistTargetPendingReboot(const QString &identity,
+                                            const PendingRebootEntry &entry)
+{
+    if (!m_settings || identity.isEmpty() || entry.key.isEmpty()) {
+        return;
+    }
+    const QString encoded = QString::fromLatin1(
+        identity.toUtf8().toBase64(QByteArray::Base64UrlEncoding));
+    m_settings->setValue(QStringLiteral("rebootRequired/target/") + encoded
+                         + QLatin1Char('/') + entry.key, true);
+    m_settings->setValue(QStringLiteral("rebootRequired/target/") + encoded
+                         + QLatin1Char('/') + entry.key + QStringLiteral("/detail"),
+                         entry.detail);
+    m_settings->setValue(QStringLiteral("rebootRequired/target/") + encoded
+                         + QLatin1Char('/') + entry.key + QStringLiteral("/at"),
+                         entry.at);
+    m_settings->sync();
+}
+
+void MainWindow::removePersistedReboot(const QString &key)
+{
+    if (!m_settings || key.isEmpty()) {
+        return;
+    }
+    m_settings->remove(QStringLiteral("rebootRequired/") + key);
+    m_settings->remove(QStringLiteral("rebootRequired/") + key + QStringLiteral("/detail"));
+    m_settings->remove(QStringLiteral("rebootRequired/") + key + QStringLiteral("/at"));
+    m_settings->remove(QStringLiteral("rebootRequired/") + key + QStringLiteral("/bootId"));
+    m_settings->sync();
+}
+
+// F1 (P2/P3): record one pending-reboot marker.  hostScope routes the entry
+// into the host banner + the host boot-id store; a target-scope entry goes
+// to the PER-TARGET note-only store keyed by the target's identity (D3 — the
+// target entries are never touched by the host boot-id reconciliation and
+// never cross-wire into the host banner state).
+void MainWindow::recordRebootRequired(const QString &key, const QString &detail,
+                                      bool hostScope)
+{
+    if (key.isEmpty()) {
+        return;
+    }
+    const QString at = QDateTime::currentDateTime().toString(Qt::ISODate);
+    if (hostScope) {
+        PendingRebootEntry entry;
+        entry.key = key;
+        entry.detail = detail;
+        entry.at = at;
+        entry.bootId = currentBootId();
+        bool replaced = false;
+        for (PendingRebootEntry &existing : m_pendingReboots) {
+            if (existing.key == key) {
+                existing = entry;
+                replaced = true;
+                break;
+            }
+        }
+        if (!replaced) {
+            m_pendingReboots.append(entry);
+        }
+        persistPendingReboot(entry);
+        updateHostRebootBanner();
+        return;
+    }
+    const QString identity = snapshotScopeIdentity();
+    if (identity.isEmpty()) {
+        return;
+    }
+    QList<PendingRebootEntry> &entries = m_targetPendingReboots[identity];
+    PendingRebootEntry entry;
+    entry.key = key;
+    entry.detail = detail;
+    entry.at = at;
+    entry.bootId.clear();
+    bool replaced = false;
+    for (PendingRebootEntry &existing : entries) {
+        if (existing.key == key) {
+            existing = entry;
+            replaced = true;
+            break;
+        }
+    }
+    if (!replaced) {
+        entries.append(entry);
+    }
+    persistTargetPendingReboot(identity, entry);
+}
+
+// F1 (P3): parse every `Repair reboot required:` marker of one completed
+// request and route each entry by the run's scope (E — the scope routing is
+// the run scope, never a guess from the marker text).
+void MainWindow::recordRebootRequiredFromOutput(const QString &output,
+                                                bool hostScope)
+{
+    static const QRegularExpression markerRe(
+        QStringLiteral("^Repair reboot required: ([^ \\t\\n\\r]+)\\|(.*)$"),
+        QRegularExpression::MultilineOption);
+    QRegularExpressionMatchIterator it = markerRe.globalMatch(output);
+    while (it.hasNext()) {
+        const QRegularExpressionMatch match = it.next();
+        recordRebootRequired(match.captured(1), match.captured(2).trimmed(),
+                             hostScope);
+    }
+}
+
 QString MainWindow::currentBootId() const
 {
 #ifdef BOOT_BITCH_UI_TEST
@@ -21688,6 +21937,10 @@ void MainWindow::setHostRebootRequired(const QString &snapshotId, const QString 
         m_settings->setValue(QStringLiteral("host/rebootRequiredUndoPoint"), m_hostRebootUndoPoint);
         m_settings->sync();
     }
+    // F1 (D2): the rollback joins the generalized pending set (the banner
+    // renders it from there; the legacy keys above stay the rollback's
+    // operational record — the round-189 cancel flow).
+    recordRebootRequired(QStringLiteral("rollback"), QString(), /*hostScope=*/true);
     updateHostRebootBanner();
 }
 
@@ -21707,31 +21960,79 @@ void MainWindow::clearHostRebootRequired()
         m_settings->setValue(QStringLiteral("host/rebootRequiredUndoPoint"), QString());
         m_settings->sync();
     }
+    // F1 (D2): the generalized rollback entry goes with it (the one-time
+    // migration never resurrects it — the legacy flag above is now false).
+    removePersistedReboot(QStringLiteral("rollback"));
+    for (int i = m_pendingReboots.size() - 1; i >= 0; --i) {
+        if (m_pendingReboots.at(i).key == QStringLiteral("rollback")) {
+            m_pendingReboots.removeAt(i);
+        }
+    }
     updateHostRebootBanner();
 }
 
 // Clear the persisted reminder only when a real reboot happened: the stored
 // boot id differs from the current kernel boot id. A missing stored id (for
 // example a settings file from a crash) keeps the reminder and adopts the
-// current boot id.
+// current boot id.  F1 (P2): the check now runs per generalized entry — each
+// host-scope entry clears independently when ITS stored boot-id differs; the
+// rollback entry additionally clears the legacy rollback record (the
+// round-189 cancel fields) through the existing path.  The TARGET-scope
+// entries are NEVER touched here (D3/F — the host boot-id change must not
+// clear a target's pending note; the per-target detection is the later
+// phase).
 void MainWindow::reconcileHostRebootRequired()
 {
-    if (!m_hostRebootRequired) {
-        return;
-    }
     const QString current = currentBootId();
-    if (!m_hostRebootBootId.isEmpty() && !current.isEmpty() && m_hostRebootBootId != current) {
-        appendLog(tr("Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.").arg(current),
-                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
-        clearHostRebootRequired();
-        return;
-    }
-    if (m_hostRebootBootId.isEmpty() && !current.isEmpty()) {
-        m_hostRebootBootId = current;
-        if (m_settings) {
-            m_settings->setValue(QStringLiteral("host/rebootRequiredBootId"), m_hostRebootBootId);
-            m_settings->sync();
+    if (m_hostRebootRequired) {
+        if (!m_hostRebootBootId.isEmpty() && !current.isEmpty() && m_hostRebootBootId != current) {
+            appendLog(tr("Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.").arg(current),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+            clearHostRebootRequired();
+        } else if (m_hostRebootBootId.isEmpty() && !current.isEmpty()) {
+            m_hostRebootBootId = current;
+            if (m_settings) {
+                m_settings->setValue(QStringLiteral("host/rebootRequiredBootId"), m_hostRebootBootId);
+                m_settings->sync();
+            }
+            // The generalized rollback entry adopts the same boot id.
+            for (PendingRebootEntry &entry : m_pendingReboots) {
+                if (entry.key == QStringLiteral("rollback") && entry.bootId.isEmpty()) {
+                    entry.bootId = current;
+                    persistPendingReboot(entry);
+                    break;
+                }
+            }
         }
+    }
+    bool bannerDirty = false;
+    for (int i = m_pendingReboots.size() - 1; i >= 0; --i) {
+        PendingRebootEntry &entry = m_pendingReboots[i];
+        if (entry.key == QStringLiteral("rollback") && m_hostRebootRequired) {
+            continue;  // the legacy record above already owns this entry's lifecycle
+        }
+        if (!entry.bootId.isEmpty() && !current.isEmpty() && entry.bootId != current) {
+            if (entry.key == QStringLiteral("rollback")) {
+                appendLog(tr("Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.").arg(current),
+                          QStringLiteral("INFO"), LogEntryKind::Snapshot);
+            } else {
+                appendLog(tr("The %1 repair took effect at boot %2; the reboot reminder was cleared.")
+                              .arg(rebootRepairLabel(entry.key), current),
+                          QStringLiteral("INFO"), LogEntryKind::Repair);
+            }
+            removePersistedReboot(entry.key);
+            m_pendingReboots.removeAt(i);
+            bannerDirty = true;
+            continue;
+        }
+        if (entry.bootId.isEmpty() && !current.isEmpty()) {
+            entry.bootId = current;
+            persistPendingReboot(entry);
+            bannerDirty = true;
+        }
+    }
+    if (bannerDirty) {
+        updateHostRebootBanner();
     }
 }
 
@@ -21740,7 +22041,8 @@ void MainWindow::updateHostRebootBanner()
     if (!m_hostRebootBanner) {
         return;
     }
-    const bool visible = m_hostRebootRequired && m_hostMaintenanceMode && !m_hostRebootBannerDismissed;
+    const bool visible = (!m_pendingReboots.isEmpty() || m_hostRebootRequired)
+        && m_hostMaintenanceMode && !m_hostRebootBannerDismissed;
     m_hostRebootBanner->setVisible(visible);
     if (!visible) {
         return;
@@ -21752,19 +22054,38 @@ void MainWindow::updateHostRebootBanner()
     // claim the helper refuses.  The Cancel button stays enabled either way:
     // the robust path resolves the already-un-staged truth and clears the
     // stale banner + record.
-    QString text;
-    if (hostRebootRecordStaleAgainstEvidence()) {
-        text = tr("Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.");
-    } else {
-        const QString snapshot = m_hostRebootSnapshotId.isEmpty()
-            ? QStringLiteral("the rolled-back snapshot")
-            : QStringLiteral("snapshot %1").arg(m_hostRebootSnapshotId);
-        text = QStringLiteral("Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.").arg(snapshot);
+    // F1 (P2): the banner renders the WHOLE pending set — one line per
+    // pending repair — on the same word-wrapped label (the round-231 stacked
+    // structural form).  The rollback entry keeps its composed wording; the
+    // other entries read "Reboot required for <repair>: <helper detail>"
+    // with the detail appended raw (the helper contract wording, never
+    // translated).
+    QStringList lines;
+    bool rollbackPending = false;
+    for (const PendingRebootEntry &entry : m_pendingReboots) {
+        if (entry.key == QStringLiteral("rollback")) {
+            rollbackPending = true;
+            if (hostRebootRecordStaleAgainstEvidence()) {
+                lines << tr("Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.");
+            } else {
+                const QString snapshot = m_hostRebootSnapshotId.isEmpty()
+                    ? QStringLiteral("the rolled-back snapshot")
+                    : QStringLiteral("snapshot %1").arg(m_hostRebootSnapshotId);
+                lines << QStringLiteral("Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.").arg(snapshot);
+            }
+        } else {
+            lines << tr("Reboot required for %1: %2")
+                         .arg(rebootRepairLabel(entry.key), entry.detail);
+        }
     }
-    m_hostRebootBannerLabel->setText(text);
-    m_hostRebootBannerLabel->setAccessibleDescription(text);
+    m_hostRebootBannerLabel->setText(lines.join(QLatin1Char('\n')));
+    m_hostRebootBannerLabel->setAccessibleDescription(lines.join(QLatin1Char('\n')));
+    // The Cancel button is the rollback's deliberate un-stage — it shows
+    // only while a rollback entry is actually pending (a numlock/input/...
+    // pending set has nothing to un-stage).
+    m_hostRebootCancelButton->setVisible(rollbackPending);
     m_hostRebootNowButton->setAccessibleDescription(QStringLiteral("Reboots the running host after a separate confirmation; all users are signed out."));
-    m_hostRebootLaterButton->setAccessibleDescription(QStringLiteral("Hides the reboot reminder until Host Maintenance is re-entered; the staged rollback stays in effect."));
+    m_hostRebootLaterButton->setAccessibleDescription(QStringLiteral("Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect."));
     m_hostRebootCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root."));
 }
 
@@ -35603,25 +35924,40 @@ void MainWindow::runRepairHelper(const QString &title, const QStringList &argume
                 m_efiBootloaderRepairedScope.clear();
             }
         }
-        // Round 52 (the staged display-manager completion): the helper's
-        // dm-staged-completion marker (the switch/resolve landed with the
-        // session-serving DM deferred to the next login/reboot) shows the
-        // SINGLE popup naming the completion point — the Reboot Now action
-        // routes through the existing guarded reboot affordance, Later
-        // dismisses (the round-231 ONE-PROMPT-PER-DECISION rule: exactly
-        // one popup, never stacked).
-        static const QRegularExpression stagedCompletionRe(
-            QStringLiteral("msg:dm-staged-completion\\|param:([^ \\t\\n\\r]+)\\|param:([^ \\t\\n\\r]+)"));
-        const QRegularExpressionMatch stagedMatch = stagedCompletionRe.match(helperOutput);
-        if (stagedMatch.hasMatch()) {
+        // F1 (P2, the round-52 popup generalized): the helper's
+        // `Repair reboot required:` markers from THIS completion are parsed
+        // and routed by the run's scope (E): a host-scope marker feeds the
+        // host banner + the host boot-id store and shows ONE popup naming
+        // the pending set (the one-clean-prompt rule — exactly one popup,
+        // never stacked); a target-scope marker persists note-only against
+        // the target identity (D3) and never shows a host-reboot popup.
+        QStringList thisRunEntries;
+        {
+            static const QRegularExpression markerRe(
+                QStringLiteral("^Repair reboot required: ([^ \\t\\n\\r]+)\\|(.*)$"),
+                QRegularExpression::MultilineOption);
+            QRegularExpressionMatchIterator markerIt = markerRe.globalMatch(helperOutput);
+            while (markerIt.hasNext()) {
+                const QRegularExpressionMatch markerMatch = markerIt.next();
+                const QString markerKey = markerMatch.captured(1);
+                const QString markerDetail = markerMatch.captured(2).trimmed();
+                recordRebootRequired(markerKey, markerDetail, hostMode);
+                if (hostMode) {
+                    thisRunEntries << tr("Reboot required for %1: %2")
+                                          .arg(rebootRepairLabel(markerKey),
+                                               markerDetail);
+                }
+            }
+        }
+        if (hostMode && !thisRunEntries.isEmpty()) {
             QMessageBox stagedBox(this);
             stagedBox.setIcon(QMessageBox::Information);
-            stagedBox.setWindowTitle(tr("Display manager switch staged"));
-            stagedBox.setText(tr("The display manager switch takes effect at the next login."));
+            stagedBox.setWindowTitle(tr("Reboot required"));
+            stagedBox.setText(tr("Reboot required for the completed change to take effect."));
             stagedBox.setInformativeText(tr(
-                "The switch to %1 is applied: %2 is disabled and keeps serving the current session until the next login or reboot, and %1 will then be the only primary display manager.\n\n"
+                "The following changes are staged and take effect at the next reboot:\n\n%1\n\n"
                 "Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.")
-                .arg(stagedMatch.captured(1), stagedMatch.captured(2)));
+                .arg(thisRunEntries.join(QLatin1Char('\n'))));
             QPushButton *rebootNow = stagedBox.addButton(tr("Reboot Now"), QMessageBox::AcceptRole);
             QPushButton *later = stagedBox.addButton(tr("Later"), QMessageBox::RejectRole);
             stagedBox.setDefaultButton(later);

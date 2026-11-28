@@ -1,0 +1,327 @@
+#!/usr/bin/env bash
+# Reboot-required evidence marker (F1, plan-reboot-required-evidence P1) helper
+# contract.
+#
+# Static wiring plus a behavioural harness that sources the helper without main
+# and drives each emission site's CHANGED path together with its unchanged
+# no-op control: the generalized marker appears ONLY on the changed verdict
+# (D4 — never an unchanged no-op), the rollback's legacy
+# HOST_ROLLBACK_REBOOT_REQUIRED=1 line coexists byte-exactly with the
+# generalized marker, and the shared emitter keeps the stable single-line
+# machine shape.  No real block device, package manager, bootloader or
+# firmware is ever touched.
+# shellcheck disable=SC1090,SC2034,SC2317
+set -euo pipefail
+
+ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+HELPER="${HELPER:-$ROOT_DIR/scripts/boot-bitch-helper.sh}"
+
+[[ -x "$HELPER" ]] || { echo 'FAIL: helper is not executable' >&2; exit 1; }
+bash -n "$HELPER"
+
+fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# Static wiring contracts
+# ---------------------------------------------------------------------------
+grep -q '^repair_reboot_required_emit()' "$HELPER" \
+    || fail 'the shared emitter repair_reboot_required_emit() is missing'
+grep -q "printf 'Repair reboot required: %s|%s" "$HELPER" \
+    || fail 'the emitter does not carry the stable marker line shape'
+
+# The rollback coexistence (F1 P1): the legacy HOST_ROLLBACK_REBOOT_REQUIRED=1
+# line stays BYTE-EXACTLY and the generalized rollback marker sits on the same
+# success path directly below it (the round-143-era rollback fixtures keep
+# grepping the legacy line — the host-snapshot contract re-verifies it).
+awk '
+    index($0, "printf '"'"'HOST_ROLLBACK_REBOOT_REQUIRED=1\\n'"'"'") { legacy = NR }
+    index($0, "repair_reboot_required_emit rollback ") { gen = NR }
+    END {
+        if (!legacy) exit 1
+        if (!gen) exit 2
+        if (gen <= legacy || gen > legacy + 4) exit 3
+    }' "$HELPER" \
+    || fail 'the rollback legacy line and the generalized rollback marker must coexist adjacently'
+
+# assert that a pattern appears within $3 lines after the anchor line.
+adjacent_after() {
+    local anchor="$1" pattern="$2" window="$3"
+    awk -v anchor="$anchor" -v pat="$pattern" -v win="$window" '
+        index($0, anchor) { want = 1; left = win }
+        want {
+            left--
+            if (index($0, pat)) { found = 1; exit }
+            if (left <= 0) exit
+        }
+        END { exit(found ? 0 : 1) }
+    ' "$HELPER" || fail "no '$pattern' within $window lines after '$anchor'"
+}
+
+# Every §2.2 site: the emit call rides the site's changed verdict, adjacent to
+# the site's own status/note marker.
+adjacent_after 'msg_log numlock-pending-reboot' \
+    'repair_reboot_required_emit numlock ' 6
+adjacent_after 'msg_log dm-staged-completion' \
+    'repair_reboot_required_emit display-switch ' 8
+adjacent_after 'repair_change_status efi-reorder changed' \
+    'repair_reboot_required_emit boot-entry-save ' 8
+adjacent_after 'repair_change_status efi-delete changed' \
+    'repair_reboot_required_emit boot-entry-save ' 8
+adjacent_after 'repair_change_status efi-rename changed' \
+    'repair_reboot_required_emit boot-entry-save ' 8
+adjacent_after 'repair_change_status grub-reorder changed' \
+    'repair_reboot_required_emit boot-entry-save ' 8
+# The kernel remedy emits (install-prior-kernel + the standalone switch).
+grep -q 'repair_reboot_required_emit kernels "the prior compatible kernel $cand"' "$HELPER" \
+    || fail 'the prior-kernel install remedy must emit the kernels marker'
+grep -q 'repair_reboot_required_emit kernels "the next-boot default now boots the prior compatible kernel $cand"' "$HELPER" \
+    || fail 'the standalone next-boot-default switch must emit the kernels marker'
+# The input/network menu emits gate on the reboot_pending + changed verdict (D4).
+grep -q 'if (( reboot_pending == 1 )) && \[\[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed \]\]; then' "$HELPER" \
+    || fail 'the input/network menu marker must gate on reboot_pending + the changed verdict'
+grep -q 'repair_reboot_required_emit input-devices ' "$HELPER" \
+    || fail 'the input menu marker call is missing'
+grep -q 'repair_reboot_required_emit network ' "$HELPER" \
+    || fail 'the network menu marker call is missing'
+# The DM switch and the numlock no-op short-circuits stay marker-free (D4).
+grep -q 'repair_reboot_required_emit display-switch ' "$HELPER" \
+    || fail 'the display-switch marker call is missing'
+# F1 D: the emitted line names the scope in the wording itself (the emitter
+# appends the honest per-scope clause; the GUI routes by the run scope).
+grep -q 'takes effect at the next reboot/login of the running host' "$HELPER" \
+    || fail 'the emitter must carry the HOST scope clause (F1 D)'
+grep -q "takes effect at the repair target's next boot" "$HELPER" \
+    || fail 'the emitter must carry the TARGET scope clause (F1 D)'
+
+# ---------------------------------------------------------------------------
+# Behavioural harness
+# ---------------------------------------------------------------------------
+sandbox="$(mktemp -d)"
+trap 'rm -rf -- "$sandbox"' EXIT
+
+source <(sed '/^main "$@"/d' "$HELPER")
+trap - EXIT INT TERM HUP
+
+fake_root="$sandbox/root"
+mkdir -p "$fake_root"
+TARGET_ROOT="$fake_root"
+RUNNING_HOST_MODE=0
+SESSION_DIR="$sandbox/session"
+SESSION_LOG="$sandbox/session.log"
+mkdir -p "$SESSION_DIR"
+: > "$SESSION_LOG"
+DPKG_PATH_OWNER_INDEX=""
+
+run_selected_chroot() { return 0; }
+run_chroot_try_display() { CHROOT_TRY_RC=0; CHROOT_TRY_OUTPUT=''; return 0; }
+run_chroot_try() { CHROOT_TRY_RC=0; CHROOT_TRY_OUTPUT=''; return 0; }
+profile_target_backends() {
+    TARGET_DISTRO_FAMILY=debian
+    TARGET_PACKAGE_MANAGERS=(apt/dpkg)
+    TARGET_PACKAGE_MANAGER=apt/dpkg
+    TARGET_SERVICE_MANAGERS=(systemd)
+    TARGET_SERVICE_MANAGER=systemd
+    TARGET_DISPLAY_BACKEND=systemd
+    TARGET_INITRAMFS_BACKENDS=(initramfs-tools)
+    TARGET_INITRAMFS_BACKEND=initramfs-tools
+    TARGET_LOGGING_BACKEND=journald
+    TARGET_BOOTLOADER_BACKEND=grub
+    TARGET_ESP_MOUNT=unresolved
+    TARGET_KERNEL_LAYOUT='versioned vmlinuz-* kernels'
+    TARGET_REPAIR_BACKEND='Debian/APT'
+}
+preflight_package_manager_not_interrupted() { return 0; }
+prepare_target() { :; }
+prepare_running_host() { :; }
+shell_interactive_ready() { return 1; }
+shell_interactive_enabled() { [[ "${BOOT_BITCH_SESSION_PROTOCOL:-0}" == 1 ]]; }
+interactive_menu_scoped_regen() { :; }
+
+# ---- the emitter unit -------------------------------------------------------
+out="$(repair_reboot_required_emit numlock 'the change takes effect at boot')"
+[[ "$out" == 'Repair reboot required: numlock|the change takes effect at boot — takes effect at the repair target'\''s next boot' ]] \
+    || fail "emitter shape: [$out]"
+RUNNING_HOST_MODE=1
+out="$(repair_reboot_required_emit kernels 'a kernel change')"
+[[ "$out" == 'Repair reboot required: kernels|a kernel change — takes effect at the next reboot/login of the running host' ]] \
+    || fail "emitter host clause: [$out]"
+RUNNING_HOST_MODE=0
+out="$(repair_reboot_required_emit kernels $'line1\nline2\tmore')"
+[[ "$out" == "Repair reboot required: kernels|line1 line2 more — takes effect at the repair target's next boot" ]] \
+    || fail "emitter detail sanitization: [$out]"
+out="$(repair_reboot_required_emit '' whatever)"
+[[ -z "$out" ]] || fail 'an empty key must emit nothing'
+
+# ---- numlock: the changed apply emits; the no-op does not -------------------
+numlock_payload_path() { printf '%s\n' "$sandbox/numlock-on"; }
+touch "$sandbox/numlock-on"
+chmod +x "$sandbox/numlock-on"
+numlock_unavailable_reason() { return 0; }
+numlock_propagation_drop_evidenced() { return 1; }
+numlock_boot_decrypt_prompt() { return 1; }
+numlock_integrate_initramfs_tools() { :; }
+adaptive_initramfs_repair() { :; }
+numlock_mechanism_present_calls=0
+numlock_mechanism_present() {
+    numlock_mechanism_present_calls=$((numlock_mechanism_present_calls + 1))
+    (( numlock_mechanism_present_calls == 1 )) && return 1
+    return 0
+}
+numlock_out="$(run_numlock_repair)"
+grep -q '^Repair reboot required: numlock|the Num Lock early-boot change — takes effect at the repair target'\''s next boot$' <<<"$numlock_out" \
+    || fail "the numlock changed apply must emit the marker (got: $numlock_out)"
+grep -q '^Repair change status numlock: changed$' <<<"$numlock_out" \
+    || fail 'the numlock apply must report changed'
+# The already-enabled no-op short-circuit emits no marker (D4).
+numlock_mechanism_present() { return 0; }
+numlock_out="$(run_numlock_repair)"
+if grep -q '^Repair reboot required: ' <<<"$numlock_out"; then
+    fail "the numlock already-enabled no-op must emit no marker (got: $numlock_out)"
+fi
+grep -q 'unchanged|reason:numlock-already-enabled' <<<"$numlock_out" \
+    || fail 'the numlock no-op must report the already-enabled verdict'
+
+# ---- input menu: changed include-initramfs emits; the no-op does not --------
+BOOT_BITCH_SESSION_PROTOCOL=1
+BOOT_BITCH_SESSION_REQUEST=""
+INPUT_BASELINE_B64="eA=="
+helper_menu_prompt() {
+    local calls
+    calls="$(cat "$sandbox/prompt-calls" 2>/dev/null || printf '0')"
+    calls=$((calls + 1))
+    printf '%s' "$calls" > "$sandbox/prompt-calls"
+    if (( calls == 1 )); then HELPER_MENU_ANSWER="${MENU_ANSWER:-1}"; else HELPER_MENU_ANSWER="0"; fi
+    return 0
+}
+parse_cached_input_inventory() { :; }
+input_collect_evidence() { :; }
+input_reverify() { :; }
+input_state_calls=0
+# The menu re-renders read the state through a command substitution (a fork),
+# so the stub's call counter must live in a file, not a shell variable.
+input_evidence_state() {
+    local calls
+    calls="$(cat "$sandbox/input-state-calls" 2>/dev/null || printf '0')"
+    calls=$((calls + 1))
+    printf '%s' "$calls" > "$sandbox/input-state-calls"
+    if (( calls == 1 )); then
+        printf 'keyboard unavailable at decrypt prompt\n'
+    else
+        printf 'input verified\n'
+    fi
+}
+input_include_initramfs_delta() {
+    local state="$1"
+    [[ "$state" == "keyboard unavailable at decrypt prompt" ]] && printf 'atkbd\n'
+    return 0
+}
+input_menu_inclusion_evidence() { :; }
+input_repair_verify() {
+    repair_change_status input-devices "unchanged|$(reason input-verified)"
+    return 0
+}
+input_repair_include_initramfs() {
+    repair_change_status input-devices "${INPUT_INCLUDE_STUB_STATE:-changed}"
+    return 0
+}
+INPUT_INCLUDE_STUB_STATE=changed
+rm -f "$sandbox/prompt-calls" "$sandbox/input-state-calls"
+input_out="$(input_interactive_menu 2>/dev/null || true)"
+grep -q '^Repair reboot required: input-devices|input-module and initramfs changes — takes effect at the repair target'\''s next boot$' <<<"$input_out" \
+    || fail "the changed input include-initramfs must emit the marker (got: $input_out)"
+# The unchanged no-op emits no marker (D4).
+INPUT_INCLUDE_STUB_STATE='unchanged|reason:input-no-op'
+rm -f "$sandbox/input-state-calls" "$sandbox/prompt-calls"
+input_out="$(input_interactive_menu 2>/dev/null || true)"
+if grep -q '^Repair reboot required: ' <<<"$input_out"; then
+    fail "the input unchanged no-op must emit no marker (got: $input_out)"
+fi
+grep -q 'input-no-op' <<<"$input_out" \
+    || fail 'the input no-op verdict must be carried'
+
+# ---- network menu: changed include-initramfs emits; the no-op does not ------
+INPUT_BASELINE_B64=""
+NETWORK_BASELINE_B64="eA=="
+NETWORK_FAILURE_CLASS=module-blacklisted
+network_parse_baseline() { :; }
+parse_cached_network_inventory() { :; }
+network_collect_evidence() { :; }
+network_reverify() { :; }
+network_state_calls=0
+# File-backed counter (the command-substitution fork discipline, as above).
+network_evidence_state() {
+    local calls
+    calls="$(cat "$sandbox/network-state-calls" 2>/dev/null || printf '0')"
+    calls=$((calls + 1))
+    printf '%s' "$calls" > "$sandbox/network-state-calls"
+    if (( calls == 1 )); then
+        printf 'network unavailable (module-blacklisted)\n'
+    else
+        printf 'network verified\n'
+    fi
+}
+network_include_initramfs_delta() { :; }
+network_menu_inclusion_evidence() { :; }
+network_repair_verify() {
+    repair_change_status network "unchanged|$(reason network-verified)"
+    return 0
+}
+network_repair_remove_blacklist() {
+    repair_change_status network "${NETWORK_INCLUDE_STUB_STATE:-changed}"
+    return 0
+}
+NETWORK_INCLUDE_STUB_STATE=changed
+rm -f "$sandbox/prompt-calls" "$sandbox/network-state-calls"
+network_out="$(network_interactive_menu 2>/dev/null || true)"
+grep -q '^Repair reboot required: network|network-module and initramfs changes — takes effect at the repair target'\''s next boot$' <<<"$network_out" \
+    || fail "the changed network include-initramfs must emit the marker (got: $network_out)"
+NETWORK_INCLUDE_STUB_STATE='unchanged|reason:network-no-op'
+rm -f "$sandbox/network-state-calls" "$sandbox/prompt-calls"
+network_out="$(network_interactive_menu 2>/dev/null || true)"
+if grep -q '^Repair reboot required: ' <<<"$network_out"; then
+    fail "the network unchanged no-op must emit no marker (got: $network_out)"
+fi
+grep -q 'network-no-op' <<<"$network_out" \
+    || fail 'the network no-op verdict must be carried'
+
+# ---- kernels: the prior-kernel install emits; the no-op does not ------------
+dkms_incompat_for_kernel() { printf 'zfs-dkms 2.4.4\tkernel=x\n'; }
+dkms_incompat_bound_for_kernel() { printf '7.2\n'; }
+dkms_incompat_prior_kernel_candidate() { printf '7.2.12+deb14-amd64\n'; }
+dkms_incompat_prior_kernel_boot_default_availability() { printf 'available\n'; }
+dkms_incompat_remedy_confirm() { return 0; }
+dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched\n'; }
+prior_kernel_switch_reason_words() { :; }
+safe_apt_install_packages() {
+    SAFE_APT_INSTALL_NO_CHANGES="${SAFE_APT_INSTALL_NO_CHANGES_STUB:-0}"
+    :
+}
+SAFE_APT_INSTALL_NO_CHANGES_STUB=0
+kernel_out="$(dkms_incompat_remedy_install_prior_kernel 7.3.4-tuxedo-amd64 kernels)"
+grep -q '^Repair reboot required: kernels|the prior compatible kernel 7.2.12+deb14-amd64 — takes effect at the repair target'\''s next boot$' <<<"$kernel_out" \
+    || fail "the prior-kernel install must emit the kernels marker (got: $kernel_out)"
+SAFE_APT_INSTALL_NO_CHANGES_STUB=1
+kernel_out="$(dkms_incompat_remedy_install_prior_kernel 7.3.4-tuxedo-amd64 kernels)"
+if grep -q '^Repair reboot required: ' <<<"$kernel_out"; then
+    fail "the install no-op must emit no marker (got: $kernel_out)"
+fi
+grep -q 'unchanged|reason:install-package-no-op' <<<"$kernel_out" \
+    || fail 'the install no-op must report the no-op verdict'
+# The standalone next-boot-default switch emits on the changed switch only.
+SAFE_APT_INSTALL_NO_CHANGES_STUB=0
+dkms_incompat_prior_kernel_resolved() { printf '7.2.12+deb14-amd64\n'; }
+dkms_incompat_prior_kernel_installed() { return 0; }
+dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched\n'; }
+kernel_out="$(dkms_incompat_remedy_switch_prior_boot_default 7.3.4-tuxedo-amd64 kernels)"
+grep -q '^Repair reboot required: kernels|the next-boot default now boots the prior compatible kernel 7.2.12+deb14-amd64 — takes effect at the repair target'\''s next boot$' <<<"$kernel_out" \
+    || fail "the changed boot-default switch must emit the kernels marker (got: $kernel_out)"
+dkms_incompat_prior_kernel_boot_default_ensure() { printf 'reason:no-grubenv\n'; }
+prior_kernel_switch_reason_words() { printf 'no-grubenv\n'; }
+kernel_out="$(dkms_incompat_remedy_switch_prior_boot_default 7.3.4-tuxedo-amd64 kernels)"
+if grep -q '^Repair reboot required: ' <<<"$kernel_out"; then
+    fail "the unavailable switch must emit no marker (got: $kernel_out)"
+fi
+grep -q 'unchanged|reason:prior-kernel-boot-default-unavailable' <<<"$kernel_out" \
+    || fail 'the unavailable switch must report the honest unchanged verdict'
+
+echo 'reboot-required-contract: PASS'

@@ -3231,3 +3231,31 @@ Removed the DKMS state of kernel %1 for module %2 version %3 (the removed kernel
 The DKMS lineage sweep for kernel %1 could not complete; the removal's absence proof will fail closed.
 # [helper-status]
 The DKMS lineage sweep for kernel %1 hit its bound; the remaining DKMS entries were left for review.
+# round 233 (F1, the reboot-required evidence feature): the generalized
+# pending-reboot banner/popup surface is modern-GUI-only — the Etch legacy
+# GUI renders the helper's raw `Repair reboot required:` marker as a
+# transcript line (the round-104 D2 family) and has no banner counterpart.
+# [feature]
+Reboot required
+# [feature]
+Reboot required for %1: %2
+# [feature]
+Reboot required for the completed change to take effect.
+# [feature]
+The %1 repair took effect at boot %2; the reboot reminder was cleared.
+# [feature]
+The following changes are staged and take effect at the next reboot:\n\n%1\n\nUse Reboot Now to reboot immediately, or Later to keep working and reboot manually.
+# [feature]
+the Num Lock early-boot repair
+# [feature]
+the display manager switch
+# [feature]
+the firmware boot-entry change
+# [feature]
+the input-device repair
+# [feature]
+the kernel repair
+# [feature]
+the network repair
+# [feature]
+the running-host rollback

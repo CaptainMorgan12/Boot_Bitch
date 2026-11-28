@@ -693,6 +693,29 @@ private:
     void confirmAndCancelHostRollback();
     QString currentBootId() const;
     void reconcileHostRebootRequired();
+    // F1 (plan-reboot-required-evidence): the generalized reboot-required
+    // state.  One entry per pending repair; the host-scope entries persist
+    // under rebootRequired/<key> (detail/at/bootId) and render on the
+    // existing host banner; the target-scope entries persist note-only under
+    // rebootRequired/target/<encoded identity>/<key> (D3 — never the host
+    // boot id, no fake detection).  The marker state outlives the diagnostic
+    // cache by design (the round-14 class): the banner reads ONLY this store.
+    struct PendingRebootEntry {
+        QString key;
+        QString detail;
+        QString at;
+        QString bootId;
+    };
+    void loadPendingReboots();
+    void migrateLegacyRollbackKeys();
+    void persistPendingReboot(const PendingRebootEntry &entry);
+    void persistTargetPendingReboot(const QString &identity,
+                                    const PendingRebootEntry &entry);
+    void removePersistedReboot(const QString &key);
+    void recordRebootRequired(const QString &key, const QString &detail,
+                              bool hostScope);
+    void recordRebootRequiredFromOutput(const QString &output, bool hostScope);
+    QString rebootRepairLabel(const QString &key) const;
     // Round 174 (ITEM 1): the target-side staged-rollback informational
     // banner — the host's below-title staged message WITHOUT the reboot
     // affordance (the recovery host never reboots the offline repair target;
@@ -2282,6 +2305,12 @@ private:
     // the GUI's staged record to the helper even when the on-disk staging is
     // older/chained and the strict re-detection alone cannot resolve it.
     QString m_hostRebootUndoPoint;
+    // F1 (plan-reboot-required-evidence): the generalized pending-reboot
+    // sets.  The host list renders on m_hostRebootBanner (one line per
+    // entry); the target map is keyed by the TARGET identity (the scope
+    // state) and is never touched by the host boot-id reconciliation.
+    QList<PendingRebootEntry> m_pendingReboots;
+    QHash<QString, QList<PendingRebootEntry>> m_targetPendingReboots;
     // Round 174 (ITEM 1): the target-scoped staged-rollback banner state
     // (session-scoped, no persistence — the round-171 evaluation).
     QFrame *m_targetRollbackBanner = nullptr;

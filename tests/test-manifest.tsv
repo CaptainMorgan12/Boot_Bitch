@@ -33,6 +33,7 @@ boot-bitch-host-default-contract	fast	15	M	backend	n
 boot-bitch-reason-key-registry-contract	fast	1	S	backend	y
 boot-bitch-msg-key-registry-contract	fast	1	S	backend	y
 boot-bitch-kernels-cleanup-contract	fast	7	M	backend	y
+boot-bitch-reboot-required-contract	fast	1	S	backend	y
 boot-bitch-gpu-contract	fast	1	S	backend	y
 boot-bitch-baseline-contract	fast	2	S	backend	y
 boot-bitch-boot-errors-contract	fast	1	S	backend	y
