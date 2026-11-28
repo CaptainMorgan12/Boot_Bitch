@@ -28540,6 +28540,15 @@ diagnostic_kernel()
     journal_cancel_requested && return 0
     shopt -s nullglob
     for kernel in "$TARGET_ROOT"/boot/vmlinuz "$TARGET_ROOT"/boot/vmlinuz-*; do
+        # Round 85 (the Ubuntu bare-vmlinuz finding): the bare /boot/vmlinuz
+        # SYMLINK is a version-less POINTER to the versioned image the glob
+        # already enumerates (the Debian-family postinst links it to
+        # vmlinuz-<v>-generic); enumerating it as a candidate derives the
+        # bogus version token "vmlinuz", which never pairs and emits a false
+        # `FAIL: vmlinuz has no matching initramfs.` while the real image
+        # PASSes.  Only the symlink is skipped — a REAL bare image (not a
+        # symlink) stays a candidate exactly as before.
+        [[ "$kernel" == "$TARGET_ROOT/boot/vmlinuz" && -L "$kernel" ]] && continue
         [[ -f "$kernel" ]] && kernels+=("$kernel")
     done
     profile_target_backends
@@ -28596,6 +28605,33 @@ diagnostic_kernel()
     shopt -u nullglob
     diagnostic_kernel_inventory
     return "$rc"
+}
+
+# Round 76 finding (plan-0.2.33 H3 — the empty-dir residue note): a leftover
+# EMPTY directory in the dkms tree (the user's `kernel-<v>-<arch>` shape —
+# nothing inside) is inert residue the removal completion deliberately leaves
+# in place: the round-81 survivor-safe sweep never removes a directory whose
+# name references a SURVIVING kernel, and removing any dkms-tree directory is
+# the round-72 module-tree boundary's territory.  The diagnostic names the
+# shape honestly instead — report-only, never a removal.  Bounded (the dkms
+# tree is small; the note caps at a handful of names).
+kernel_dkms_empty_dir_note()
+{
+    local dkms_root="$TARGET_ROOT/var/lib/dkms" rel found="" count=0
+    [[ -d "$dkms_root" ]] || return 0
+    while IFS= read -r rel; do
+        [[ -n "$rel" ]] || continue
+        rel="${rel#"$dkms_root"/}"
+        [[ -n "$rel" ]] || continue
+        found+=" $rel"
+        count=$((count + 1))
+        if (( count >= 8 )); then
+            found+=" …"
+            break
+        fi
+    done < <(find "$dkms_root" -mindepth 2 -maxdepth 3 -type d -empty -name 'kernel-*' -print 2>/dev/null | head -n 8)
+    [[ -n "$found" ]] || return 0
+    printf 'Kernel dkms tree note: empty residue dir(s):%s (inert — nothing inside; left in place)\n' "$found"
 }
 
 # Kernel inventory evidence for the `kernel` diagnostic.  This is the single
@@ -28761,6 +28797,9 @@ diagnostic_kernel_inventory()
             echo "Kernel module build incompatibility: ${KERNEL_MODULE_INCOMPAT[$i]} kernel=${KERNEL_MODULE_INCOMPAT_KVER[$i]} packages=${KERNEL_MODULE_INCOMPAT_PKGS[$i]}"
         done
     fi
+    # Round 76 finding (plan-0.2.33 H3): the empty dkms-tree dir residue note
+    # (report-only; the dirs are left in place).
+    kernel_dkms_empty_dir_note
 }
 
 diagnostic_grub()
@@ -54318,15 +54357,26 @@ dpkg_purge_removed_kernel_records()
 kernel_removal_completed_despite_dpkg()
 {
     local i ver removed_any=false remaining=false
-    local broken_pkgs=""
+    local broken_pkgs="" fresh_joined="" proof_joined=""
     for i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
         ver="${KERNEL_INVENTORY_VERSIONS[$i]}"
         kernel_was_removal_target "${KERNEL_INVENTORY_PKGS[$i]}" "$@" || continue
-        if apt_kernel_is_half_removed "$ver" "${KERNEL_INVENTORY_PKGS[$i]}"; then
+        # Round 82 deferral (plan-0.2.33 H5 — the completion freshening):
+        # the ABSENCE proof below re-derives the version's grouped package
+        # set from the THEN-CURRENT package state (the same live probe the
+        # plan uses), never the session cache alone — a package that
+        # appeared mid-session (the half-configured-headers class) must be
+        # part of what has to be gone before the honest `changed`, so a
+        # stale-proof `changed` can never pass.  The cached set stays the
+        # fallback exactly when the fresh probe finds nothing (everything
+        # already gone — the round-82 plan pattern).
+        fresh_joined="$(apt_fresh_kernel_package_set "$ver" | paste -sd, -)"
+        proof_joined="${fresh_joined:-${KERNEL_INVENTORY_PKGS[$i]}}"
+        if apt_kernel_is_half_removed "$ver" "$proof_joined"; then
             apt_kernel_zombie_cleanup "$ver" "$@"
-            dpkg_purge_removed_kernel_records "${KERNEL_INVENTORY_PKGS[$i]}"
+            dpkg_purge_removed_kernel_records "$proof_joined"
         fi
-        if apt_kernel_is_fully_removed "$ver" "${KERNEL_INVENTORY_PKGS[$i]}"; then
+        if apt_kernel_is_fully_removed "$ver" "$proof_joined"; then
             removed_any=true
         else
             remaining=true

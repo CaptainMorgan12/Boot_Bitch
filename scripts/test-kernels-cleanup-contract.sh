@@ -1295,11 +1295,7 @@ run_chroot_try_display() {
     CHROOT_TRY_OUTPUT=''
     # Simulate the transaction cascade-removing the running kernel's headers
     # metapackage and its common headers.
-    awk 'BEGIN { RS = ""; ORS = "\n\n" }
-         $0 !~ /^Package: linux-headers-tuxedo-amd64\n/m \
-         && $0 !~ /^Package: linux-headers-7.1.9.1-common-tuxedo\n/m { print }' \
-        "$fake_root/var/lib/dpkg/status" > "$fake_root/var/lib/dpkg/status.new"
-    mv "$fake_root/var/lib/dpkg/status.new" "$fake_root/var/lib/dpkg/status"
+    emulate_apply_removal linux-headers-tuxedo-amd64 linux-headers-7.1.9.1-common-tuxedo
     return 0
 }
 set +e
@@ -1352,11 +1348,7 @@ rm -rf "$fake_root/usr/src/linux-headers-7.1.9.1-tuxedo-amd64" \
        "$fake_root/usr/src/linux-headers-7.1.9.1-common"
 rm -f "$fake_root/var/lib/dpkg/info/linux-headers-7.1.9.1-tuxedo-amd64.list" \
       "$fake_root/var/lib/dpkg/info/linux-headers-7.1.9.1-common-tuxedo.list"
-awk 'BEGIN { RS = ""; ORS = "\n\n" }
-     $0 !~ /^Package: linux-headers-7.1.9.1-tuxedo-amd64\n/m \
-     && $0 !~ /^Package: linux-headers-7.1.9.1-common-tuxedo\n/m { print }' \
-    "$fake_root/var/lib/dpkg/status" > "$fake_root/var/lib/dpkg/status.new"
-mv "$fake_root/var/lib/dpkg/status.new" "$fake_root/var/lib/dpkg/status"
+emulate_apply_removal linux-headers-7.1.9.1-tuxedo-amd64 linux-headers-7.1.9.1-common-tuxedo
 recollect_kernel_inventory
 grep -q '7.1.9.1-tuxedo-amd64' <<<"${KERNEL_MISSING_HEADERS[*]}" \
     || fail 'the latest kernel without headers must be surfaced as missing headers'
@@ -1875,13 +1867,8 @@ repair_kernel_remove_oldest() {
           "$fake_root/var/lib/dpkg/info/linux-modules-7.1.8.2-tuxedo-amd64.list" \
           "$fake_root/var/lib/dpkg/info/linux-headers-7.1.8.2-tuxedo-amd64.list" \
           "$fake_root/var/lib/dpkg/info/linux-headers-7.1.8.2-common-tuxedo.list"
-    awk 'BEGIN { RS = ""; ORS = "\n\n" }
-         $0 !~ /^Package: linux-image-7\.1\.8\.2-tuxedo-amd64\n/m \
-         && $0 !~ /^Package: linux-modules-7\.1\.8\.2-tuxedo-amd64\n/m \
-         && $0 !~ /^Package: linux-headers-7\.1\.8\.2-tuxedo-amd64\n/m \
-         && $0 !~ /^Package: linux-headers-7\.1\.8\.2-common-tuxedo\n/m { print }' \
-        "$fake_root/var/lib/dpkg/status" > "$fake_root/var/lib/dpkg/status.new"
-    mv "$fake_root/var/lib/dpkg/status.new" "$fake_root/var/lib/dpkg/status"
+    emulate_apply_removal linux-image-7.1.8.2-tuxedo-amd64 linux-modules-7.1.8.2-tuxedo-amd64 \
+        linux-headers-7.1.8.2-tuxedo-amd64 linux-headers-7.1.8.2-common-tuxedo
     # Round 118: the real action ends with a `Repair change status … changed`
     # line, which resets the kernel-inventory collect-once flag; this stub
     # simulates the mutation directly, so it resets the flag the same way.
@@ -2192,13 +2179,8 @@ kernel_cleanup_stage() {
           "$fake_root/var/lib/dpkg/info/linux-modules-7.1.8.2-tuxedo-amd64.list" \
           "$fake_root/var/lib/dpkg/info/linux-headers-7.1.8.2-tuxedo-amd64.list" \
           "$fake_root/var/lib/dpkg/info/linux-headers-7.1.8.2-common-tuxedo.list"
-    awk 'BEGIN { RS = ""; ORS = "\n\n" }
-         $0 !~ /^Package: linux-image-7\.1\.8\.2-tuxedo-amd64\n/m \
-         && $0 !~ /^Package: linux-modules-7\.1\.8\.2-tuxedo-amd64\n/m \
-         && $0 !~ /^Package: linux-headers-7\.1\.8\.2-tuxedo-amd64\n/m \
-         && $0 !~ /^Package: linux-headers-7\.1\.8\.2-common-tuxedo\n/m { print }' \
-        "$fake_root/var/lib/dpkg/status" > "$fake_root/var/lib/dpkg/status.new"
-    mv "$fake_root/var/lib/dpkg/status.new" "$fake_root/var/lib/dpkg/status"
+    emulate_apply_removal linux-image-7.1.8.2-tuxedo-amd64 linux-modules-7.1.8.2-tuxedo-amd64 \
+        linux-headers-7.1.8.2-tuxedo-amd64 linux-headers-7.1.8.2-common-tuxedo
     KERNEL_CLEANUP_APPLIED=true
     # Round 118: the real cleanup stage ends with a `Repair change status
     # kernels: changed` line, which resets the kernel-inventory collect-once
@@ -4264,6 +4246,173 @@ target_dpkg_package_installed linux-headers-7.1.8.2-tuxedo-amd64 \
     || fail 'the refusal probe must stay silent when the cascade applies'
 KERNEL_REMOVE_MODE=""
 
+# ---- Round 82 deferral (plan-0.2.33 H5): the forceful completion freshening --
+# The forceful completion's absence proof re-derives the removed version's
+# grouped package set from the THEN-CURRENT state (the same live probe the
+# plan uses — never the session cache alone):
+#   (a) positive control — the apply dies on the UNRELATED zfs-dkms postinst
+#       (dpkg exit 100) after taking the removed kernel; the completion proves
+#       the whole lineage absent and reports the honest `changed` naming the
+#       unrelated broken package;
+#   (b) the mid-session drill — a versioned support package of the removed
+#       kernel APPEARS between the plan and the completion (the apply stub
+#       appends it, the half-configured-headers class), so the FRESH proof
+#       must see it and fail closed — never a stale-proof `changed`.
+write_tuxedo_fixture
+FAKE_RUNNING=7.1.9.1-tuxedo-amd64
+recollect_kernel_inventory
+KERNEL_REMOVE_MODE=newest
+KERNEL_STAGE_STATUS_KEY="kernels:remove-newest"
+# The removed kernel's DKMS residue (the prerm-hooks-never-fired shape) — the
+# forceful completion's zombie cleanup must sweep it; the survivor's survives.
+mkdir -p "$fake_root/var/lib/dkms/nvidia-current-open/560.0/7.1.9.1-tuxedo-amd64" \
+         "$fake_root/var/lib/dkms/zfs/2.2.6/7.1.8.2-tuxedo-amd64"
+touch "$fake_root/var/lib/dkms/nvidia-current-open/560.0/7.1.9.1-tuxedo-amd64/dkms.conf" \
+      "$fake_root/var/lib/dkms/zfs/2.2.6/7.1.8.2-tuxedo-amd64/dkms.conf"
+# The forceful path's dpkg-record purge runs a BARE `dpkg --purge` (the
+# reconcile step); the harness must never touch the host dpkg database.
+dpkg() { return 0; }
+: > "$sandbox/apply.log"
+: > "$sandbox/rollback.log"
+run_selected_chroot() {
+    local arg joined
+    local -a cmd=()
+    for arg in "$@"; do cmd+=("$arg"); done
+    joined="${cmd[*]}"
+    case "$joined" in
+        *" apt-get -s -o Debug::NoLocking=1 remove --purge"*)
+            printf 'Remv linux-image-7.1.9.1-tuxedo-amd64 [7.1.9.1]\n'
+            printf 'Remv linux-modules-7.1.9.1-tuxedo-amd64 [7.1.9.1]\n'
+            printf 'Remv linux-headers-7.1.9.1-tuxedo-amd64 [7.1.9.1]\n'
+            printf 'Remv linux-headers-7.1.9.1-common-tuxedo [7.1.9.1]\n'
+            printf 'Remv linux-image-tuxedo [7.1.9.1.2]\n'
+            printf 'Remv linux-headers-tuxedo-amd64 [7.1.9.1.2]\n'
+            printf '0 upgraded, 0 newly installed, 6 to remove and 0 not upgraded.\n'
+            ;;
+        *" apt-cache madison linux-image-tuxedo"*)
+            printf 'linux-image-tuxedo | 7.1.9.1.2 | https://deb.tuxedocomputers.com jammy/main amd64 Packages\n'
+            ;;
+        *" apt-cache madison linux-headers-tuxedo-amd64"*)
+            printf 'linux-headers-tuxedo-amd64 | 7.1.9.1.2 | https://deb.tuxedocomputers.com jammy/main amd64 Packages\n'
+            ;;
+    esac
+    return 0
+}
+run_chroot_try_display() {
+    local label="$1"; shift
+    if [[ "$label" == *reinstall-protected-kernels* ]]; then
+        printf 'reinstall\n' >> "$sandbox/rollback.log"
+        printf '%s\n' "$@" >> "$sandbox/rollback.log"
+        CHROOT_TRY_RC=0
+        return 0
+    fi
+    printf '%s\n' "$@" >> "$sandbox/apply.log"
+    # The interrupted apt apply DID take the removed kernel's grouped
+    # packages + the cascade metapackages, then died on the unrelated
+    # zfs-dkms postinst (the round-60 dpkg exit-100 class).
+    emulate_apply_removal linux-image-7.1.9.1-tuxedo-amd64 linux-modules-7.1.9.1-tuxedo-amd64 \
+        linux-headers-7.1.9.1-tuxedo-amd64 linux-headers-7.1.9.1-common-tuxedo \
+        linux-image-tuxedo linux-headers-tuxedo-amd64
+    CHROOT_TRY_RC=100
+    CHROOT_TRY_OUTPUT=$'dpkg: error processing package zfs-dkms (--configure):\n dependency problems - leaving unconfigured\nErrors were encountered while processing:\n zfs-dkms'
+    return 0
+}
+REPAIR_CHANGE_STATUS_COLLECT=0
+REPAIR_CHANGE_STATUS_COLLECTED=()
+status_line="$(apt_kernel_cleanup_stage)"
+grep -q '^Repair change status kernels:remove-newest: changed|reason:kernel-removal-completed' <<<"$status_line" \
+    || fail "the forceful completion must report changed with the unrelated-broken reason (got: $status_line)"
+grep -q 'zfs-dkms' <<<"$status_line" \
+    || fail 'the forceful completion must name the unrelated broken package'
+target_dpkg_package_installed linux-image-7.1.9.1-tuxedo-amd64 \
+    && fail 'the forcefully removed image package must be gone'
+target_dpkg_package_installed linux-image-tuxedo \
+    && fail 'the cascade-removal image metapackage must be gone'
+target_dpkg_package_installed linux-image-7.1.8.2-tuxedo-amd64 \
+    || fail 'the surviving image package must remain installed'
+[[ ! -d "$fake_root/usr/lib/modules/7.1.9.1-tuxedo-amd64" ]] \
+    || fail 'the forceful completion must sweep the removed module tree'
+[[ ! -d "$fake_root/var/lib/dkms/nvidia-current-open/560.0/7.1.9.1-tuxedo-amd64" ]] \
+    || fail 'the forceful completion must sweep the removed kernel DKMS tree'
+[[ -d "$fake_root/var/lib/dkms/zfs/2.2.6/7.1.8.2-tuxedo-amd64" ]] \
+    || fail 'the surviving kernel DKMS tree must survive the forceful sweep'
+
+# (b) the mid-session drill: the SAME shape, but a versioned support package
+# of the removed kernel appears between the plan and the completion.
+write_tuxedo_fixture
+FAKE_RUNNING=7.1.9.1-tuxedo-amd64
+recollect_kernel_inventory
+KERNEL_REMOVE_MODE=newest
+KERNEL_STAGE_STATUS_KEY="kernels:remove-newest"
+: > "$sandbox/apply.log"
+: > "$sandbox/rollback.log"
+run_selected_chroot() {
+    local arg joined
+    local -a cmd=()
+    for arg in "$@"; do cmd+=("$arg"); done
+    joined="${cmd[*]}"
+    case "$joined" in
+        *" apt-get -s -o Debug::NoLocking=1 remove --purge"*)
+            printf 'Remv linux-image-7.1.9.1-tuxedo-amd64 [7.1.9.1]\n'
+            printf 'Remv linux-modules-7.1.9.1-tuxedo-amd64 [7.1.9.1]\n'
+            printf 'Remv linux-headers-7.1.9.1-tuxedo-amd64 [7.1.9.1]\n'
+            printf 'Remv linux-headers-7.1.9.1-common-tuxedo [7.1.9.1]\n'
+            printf 'Remv linux-image-tuxedo [7.1.9.1.2]\n'
+            printf 'Remv linux-headers-tuxedo-amd64 [7.1.9.1.2]\n'
+            printf '0 upgraded, 0 newly installed, 6 to remove and 0 not upgraded.\n'
+            ;;
+        *" apt-cache madison linux-image-tuxedo"*)
+            printf 'linux-image-tuxedo | 7.1.9.1.2 | https://deb.tuxedocomputers.com jammy/main amd64 Packages\n'
+            ;;
+        *" apt-cache madison linux-headers-tuxedo-amd64"*)
+            printf 'linux-headers-tuxedo-amd64 | 7.1.9.1.2 | https://deb.tuxedocomputers.com jammy/main amd64 Packages\n'
+            ;;
+    esac
+    return 0
+}
+run_chroot_try_display() {
+    local label="$1"; shift
+    if [[ "$label" == *reinstall-protected-kernels* ]]; then
+        printf 'reinstall\n' >> "$sandbox/rollback.log"
+        printf '%s\n' "$@" >> "$sandbox/rollback.log"
+        CHROOT_TRY_RC=0
+        return 0
+    fi
+    printf '%s\n' "$@" >> "$sandbox/apply.log"
+    emulate_apply_removal linux-image-7.1.9.1-tuxedo-amd64 linux-modules-7.1.9.1-tuxedo-amd64 \
+        linux-headers-7.1.9.1-tuxedo-amd64 linux-headers-7.1.9.1-common-tuxedo \
+        linux-image-tuxedo linux-headers-tuxedo-amd64
+    # The mid-session change (the apply window): a versioned support package
+    # of the kernel being removed appears AFTER the plan was built — it is in
+    # the live database only, never the cached inventory grouping.
+    cat >> "$fake_root/var/lib/dpkg/status" <<'STATUS'
+
+Package: linux-base-7.1.9.1-tuxedo-amd64
+Version: 7.1.9.1
+Status: install ok installed
+
+STATUS
+    CHROOT_TRY_RC=100
+    CHROOT_TRY_OUTPUT=$'dpkg: error processing package zfs-dkms (--configure):\n dependency problems - leaving unconfigured\nErrors were encountered while processing:\n zfs-dkms'
+    return 0
+}
+REPAIR_CHANGE_STATUS_COLLECT=0
+REPAIR_CHANGE_STATUS_COLLECTED=()
+set +e
+status_line="$(apt_kernel_cleanup_stage 2>&1)"
+stage_rc=$?
+set -e
+[[ "$stage_rc" -ne 0 ]] || fail 'the mid-session package must fail the forceful completion closed'
+if grep -q '^Repair change status kernels:remove-newest: changed' <<<"$status_line"; then
+    fail "the forceful completion must never report a stale-proof changed (got: $status_line)"
+fi
+grep -q 'Kernel removal failed with exit code 100' <<<"$status_line" \
+    || fail "the mid-session drill must fail the removal honestly (got: $status_line)"
+target_dpkg_package_installed linux-base-7.1.9.1-tuxedo-amd64 \
+    || fail 'the mid-session package must still be present (nothing purged it behind the refusal)'
+unset -f dpkg
+KERNEL_REMOVE_MODE=""
+
 # ---- Round 80 (the genuine mixed-pins refusal + the annotation) --------------
 # A managed metapackage pinning BOTH the removed newest kernel AND a
 # surviving kernel with no re-point available must still refuse — the honest
@@ -4636,6 +4785,103 @@ KERNEL_REMOVE_MODE=""
 KERNEL_STAGE_STATUS_KEY="kernels"
 KERNEL_REMOVAL_PLAN_PKGS=()
 KERNEL_REMOVAL_LINEAGE_VERSIONS=()
+
+
+# ===========================================================================
+# Round 85 (plan-0.2.33 H7): the Ubuntu bare-/boot/vmlinuz pairing quirk
+# ===========================================================================
+# On the Ubuntu symlinked layout (/boot/vmlinuz -> vmlinuz-<v>-generic) the
+# bare symlink is a version-less POINTER, not a pairing candidate: the
+# pairing loop must skip it (zero FAIL lines from it) while the real images
+# pair — the running/latest pairing logic is unchanged.
+source <(sed '/^main "$@"/d' "$HELPER")
+TARGET_ROOT="$fake_root"
+RUNNING_HOST_MODE=0
+SESSION_DIR="$sandbox/session"
+SESSION_LOG="$sandbox/session.log"
+mkdir -p "$SESSION_DIR"
+: > "$SESSION_LOG"
+DPKG_PATH_OWNER_INDEX=""
+rearm_preflight_stub
+profile_target_backends() {
+    TARGET_DISTRO_FAMILY=ubuntu
+    TARGET_PACKAGE_MANAGERS=(apt/dpkg)
+    TARGET_PACKAGE_MANAGER=apt/dpkg
+    TARGET_SERVICE_MANAGERS=(systemd)
+    TARGET_SERVICE_MANAGER=systemd
+    TARGET_DISPLAY_BACKEND=systemd
+    TARGET_INITRAMFS_BACKENDS=(initramfs-tools)
+    TARGET_INITRAMFS_BACKEND=initramfs-tools
+    TARGET_LOGGING_BACKEND=journald
+    TARGET_BOOTLOADER_BACKEND=grub
+    TARGET_ESP_MOUNT=unresolved
+    TARGET_KERNEL_LAYOUT='versioned vmlinuz-* kernels'
+    TARGET_REPAIR_BACKEND='Debian/APT'
+}
+running_kernel_version() { printf '%s\n' "${FAKE_RUNNING-7.0.0-38-generic}"; }
+
+reset_fixture
+mkdir -p "$fake_root/usr/lib/modules/7.0.0-38-generic" \
+         "$fake_root/usr/lib/modules/6.8.0-50-generic" \
+         "$fake_root/var/lib/apt/lists"
+touch "$fake_root/boot/vmlinuz-7.0.0-38-generic" "$fake_root/boot/initrd.img-7.0.0-38-generic" \
+      "$fake_root/boot/vmlinuz-6.8.0-50-generic" "$fake_root/boot/initrd.img-6.8.0-50-generic"
+ln -s vmlinuz-7.0.0-38-generic "$fake_root/boot/vmlinuz"
+FAKE_RUNNING=7.0.0-38-generic
+pairing_out="$(diagnostic_kernel || true)"
+grep -q '^PASS: vmlinuz-7.0.0-38-generic has matching initramfs initrd.img-7.0.0-38-generic.$' <<<"$pairing_out" \
+    || fail "the real Ubuntu generic image must pair (got: $(grep -E '^(PASS|FAIL):' <<<"$pairing_out" || true))"
+grep -q '^PASS: vmlinuz-6.8.0-50-generic has matching initramfs initrd.img-6.8.0-50-generic.$' <<<"$pairing_out" \
+    || fail 'the older Ubuntu generic image must pair'
+if grep -q 'FAIL: vmlinuz has no matching initramfs' <<<"$pairing_out"; then
+    fail 'the bare /boot/vmlinuz symlink must never pair-fail (the version-less pointer is not a candidate)'
+fi
+grep -q '^FAIL:' <<<"$pairing_out" \
+    && fail "the Ubuntu symlinked layout must carry zero FAIL lines: $(grep '^FAIL:' <<<"$pairing_out")"
+if grep -q ' vmlinuz -> vmlinuz-' <<<"$pairing_out"; then
+    fail 'the bare /boot/vmlinuz symlink must not be listed as a kernel-file candidate'
+fi
+# A REAL bare /boot/vmlinuz file (not a symlink) stays a candidate exactly
+# as before — the skip applies to the symlink only, so the Fedora/Arch/
+# Alpine/Debian file shapes cannot regress.
+rm -f "$fake_root/boot/vmlinuz"
+touch "$fake_root/boot/vmlinuz"
+pairing_out="$(diagnostic_kernel || true)"
+grep -q '^FAIL: vmlinuz has no matching initramfs.$' <<<"$pairing_out" \
+    || fail 'a real bare /boot/vmlinuz file must stay a pairing candidate (the unchanged legacy behavior)'
+
+# ===========================================================================
+# Round 76 finding (plan-0.2.33 H3): the empty dkms-tree dir residue note
+# ===========================================================================
+# An EMPTY `kernel-<v>-<arch>` dir in the dkms tree is inert residue the
+# removal completion deliberately leaves in place (the round-81 survivor-
+# safe boundary + the round-72 module-tree ruling); the inventory names the
+# shape honestly — report-only, never a removal.  A populated tree is never
+# touched and produces no note; the clean fixture emits no note either.
+write_tuxedo_fixture
+FAKE_RUNNING=7.1.9.1-tuxedo-amd64
+recollect_kernel_inventory
+mkdir -p "$fake_root/var/lib/dkms/nvidia-current-open/kernel-7.1.9.1-tuxedo-amd64-x86_64" \
+         "$fake_root/var/lib/dkms/zfs/2.2.6/7.1.9.1-tuxedo-amd64"
+touch "$fake_root/var/lib/dkms/zfs/2.2.6/7.1.9.1-tuxedo-amd64/dkms.conf"
+note_out="$(diagnostic_kernel_inventory || true)"
+grep -q '^Kernel dkms tree note: empty residue dir(s): nvidia-current-open/kernel-7.1.9.1-tuxedo-amd64-x86_64 ' <<<"$note_out" \
+    || fail "the empty dkms-tree dir must be named by the honest note (got: $(grep 'Kernel dkms tree note' <<<"$note_out" || true))"
+[[ -d "$fake_root/var/lib/dkms/nvidia-current-open/kernel-7.1.9.1-tuxedo-amd64-x86_64" ]] \
+    || fail 'the empty dir must be LEFT IN PLACE (the note is report-only, never a removal)'
+[[ -f "$fake_root/var/lib/dkms/zfs/2.2.6/7.1.9.1-tuxedo-amd64/dkms.conf" ]] \
+    || fail 'a populated dkms tree must never be touched'
+if grep -q 'zfs/2.2.6' <<<"$note_out"; then
+    fail 'the note must only name the empty-dir shape, never the populated tree'
+fi
+# The clean fixture (no empty dkms-tree dirs) emits no note.
+write_tuxedo_fixture
+rm -rf "$fake_root/var/lib/dkms"
+FAKE_RUNNING=7.1.9.1-tuxedo-amd64
+recollect_kernel_inventory
+note_out="$(diagnostic_kernel_inventory || true)"
+grep -q 'Kernel dkms tree note' <<<"$note_out" \
+    && fail 'the clean fixture must not emit the empty-dir note'
 
 
 echo 'kernels-cleanup-contract: PASS'
