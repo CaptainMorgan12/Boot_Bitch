@@ -6462,6 +6462,39 @@ profile_esp_root()
     printf '%s\n' "$TARGET_ROOT$TARGET_ESP_MOUNT"
 }
 
+# Record this helper run as the session directory's owner: the liveness
+# signal the stale-mount sweep consults before detaching anything
+# (session_owner_alive).  Called at every session-dir creation; the pid-file
+# lives inside the root-owned session dir and is removed with it by cleanup(),
+# so it can only ever be written by the helper itself.
+record_session_owner()
+{
+    [[ -n "${SESSION_DIR:-}" && -d "$SESSION_DIR" ]] || return 0
+    printf '%s\n' "$$" > "$SESSION_DIR/owner.pid" 2>/dev/null || true
+    chmod 0600 -- "$SESSION_DIR/owner.pid" 2>/dev/null || true
+    return 0
+}
+
+# True when the session directory's recorded owner — the helper process that
+# created it (record_session_owner) — is still alive AND is a Boot Bitch
+# helper.  The cmdline check is the pid-recycle guard: a recycled pid carrying
+# an unrelated cmdline proves nothing and the session is treated as dead.  A
+# session without an owner record (a pre-round-6 session dir) has no liveness
+# proof and is also treated as dead, which keeps the sweep's forced-kill
+# self-heal purpose intact.
+session_owner_alive()
+{
+    local sess="$1" pid="" cmd=""
+    [[ -n "$sess" && -f "$sess/owner.pid" ]] || return 1
+    pid="$(tr -d '[:space:]' < "$sess/owner.pid" 2>/dev/null || true)"
+    [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+    [[ -r "/proc/$pid/cmdline" ]] || return 1
+    cmd="$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null || true)"
+    [[ -n "$cmd" ]] || return 1
+    [[ "$cmd" == *"/session-helper."* || "$cmd" == *"boot-bitch-helper"* ]] || return 1
+    return 0
+}
+
 # Defensive self-heal for a leaked prior session.  A helper whose EXIT trap
 # never ran (SIGKILL during an interactive hang, a wedged broker, a crash)
 # leaves its /run/boot-bitch/session.* mounts behind; the next request for the
@@ -6472,6 +6505,13 @@ profile_esp_root()
 # a foreign session (another disk) or the running host's / or /boot/efi.  The
 # sweep is run before any new mount, so read-only diagnostics stay read-only in
 # every other respect.
+#
+# Round 6 (the live-session fix): a session whose recorded owning helper is
+# STILL ALIVE is skipped exactly like the current SESSION_DIR — the sweep
+# exists to reclaim DEAD sessions' mounts only, never to detach a concurrent
+# live session's mount stack out from under it (the 0.2.33 round-6 root
+# cause: every new target operation swept the diagnostic/browse sessions'
+# mounts on the same disk).
 sweep_stale_target_mounts()
 {
     local target_disk="$1" target_top="" source source_dev sess
@@ -6489,6 +6529,11 @@ sweep_stale_target_mounts()
         # Never touch the current run's own (still unmounted) session dir.
         [[ -n "$SESSION_DIR" && "$sess" == "$SESSION_DIR" ]] && continue
         [[ -n "$SESSION_DIR" && "$sess" == "$SESSION_DIR"/* ]] && continue
+        # Round 6 (the live-session fix): never touch a LIVE session — its
+        # recorded owning helper is still running, so its mounts belong to an
+        # active session on this disk (the diagnostic's broker-held set, the
+        # browse's long-lived set).  Only DEAD sessions are swept.
+        session_owner_alive "$sess" && continue
         mountpoint -q "$sess/mount" 2>/dev/null || continue
         source="$(findmnt -rn -o SOURCE --target "$sess/mount" 2>/dev/null | head -n1 || true)"
         [[ -n "$source" ]] || continue
@@ -6548,7 +6593,7 @@ sweep_stale_target_mounts()
 sweep_stale_target_mounts_namespaces()
 {
     local target_disk="$1" target_top="$2" mntinfo pid line left right f s
-    local target source source_dev top ns_id sess_root
+    local target source source_dev top ns_id sess_root sess_name
     local -a ns_targets=() ns_sources=() ns_pids=() ns_order=()
     local -a seen_namespaces=() seen_namespaces_keys=()
     local idx n
@@ -6613,6 +6658,16 @@ sweep_stale_target_mounts_namespaces()
             fi
         done < "$mntinfo"
         [[ -n "$sess_root" ]] || continue
+
+        # Round 6 (the live-session fix): a LIVE session keeps its propagated
+        # copies in every namespace — the sweep only detaches DEAD sessions'
+        # mounts.  The other namespace's target may be a clone view (snapd's
+        # hostfs), so the owner record is read from the real state-root
+        # session dir when it still exists (its basename always matches
+        # session.* — the anchor regex above guarantees it).
+        sess_name="${sess_root##*/}"
+        [[ "$sess_name" == session.* ]] \
+            && session_owner_alive "$STATE_ROOT/$sess_name" && continue
 
         # Collect the WHOLE propagated session tree in this namespace (the
         # anchor plus every child mount under the session directory) so the
@@ -6828,6 +6883,7 @@ prepare_target()
     SESSION_LOG="$SESSION_DIR/session.log"
     mkdir -p "$MOUNT_BASE"
     touch "$SESSION_LOG"
+    record_session_owner
     # A fresh session must never inherit a stale diagnostic cancel flag.
     rm -f -- "$SESSION_DIR/cancel-requested" 2>/dev/null || true
     TARGET_DATA_MOUNTS=()
@@ -7082,6 +7138,7 @@ prepare_target_snapshots_only()
     sweep_stale_target_mounts "$TARGET_DISK"
 
     [[ -n "$SESSION_DIR" ]] || SESSION_DIR="$(mktemp -d "$STATE_ROOT/session.XXXXXX")"
+    record_session_owner
     MOUNT_BASE="$SESSION_DIR/mount"
     SESSION_LOG="$SESSION_DIR/session.log"
     mkdir -p "$MOUNT_BASE"
@@ -7144,6 +7201,7 @@ prepare_running_host()
     TARGET_DATA_MOUNTS=()
     SESSION_LOG="$SESSION_DIR/session.log"
     touch "$SESSION_LOG"
+    record_session_owner
     # A fresh session must never inherit a stale diagnostic cancel flag.
     rm -f -- "$SESSION_DIR/cancel-requested" 2>/dev/null || true
 
@@ -7259,6 +7317,17 @@ browse_target_directory_emit()
     local virtual_path="$1" candidate root_real candidate_real entry name encoded
     local failed_mp
     BROWSE_EMIT_ERROR=""
+    # Round 6 (the defensive released-mount fallback): the session's own root
+    # mount anchor must still be attached.  A mid-session detach (a mount
+    # released outside the session's lifecycle) leaves the mountpoint a plain
+    # empty directory and the find below would silently list zero folders —
+    # the exact user symptom.  Report the honest released-mount error instead;
+    # the browse loop catches it per-step and keeps serving (the never-hang
+    # rule).  MOUNT_BASE is always set by prepare_target before any emit.
+    if [[ -n "${MOUNT_BASE:-}" ]] && ! path_is_mountpoint "$MOUNT_BASE"; then
+        BROWSE_EMIT_ERROR="The folder browser's target mount was released (it is no longer attached); close and reopen the folder browser."
+        return 1
+    fi
     # U7@home: a fstab subvolume whose read-only mount FAILED this session
     # must never list as a silently empty folder — the honest per-step error
     # names the mount failure instead.

@@ -2211,4 +2211,152 @@ trap cleanup_browse_layout EXIT
         || { echo 'FAIL: the plain-root /home must list its ordinary directory content' >&2; exit 1; }
 ) || exit 1
 
+# --- the round-6 released-mount honest-error fixture (the browse side of ---
+# --- the live-session fix): when the session's own mount anchor is no     ---
+# --- longer attached (the mount was released mid-session), the emit must  ---
+# --- report the honest released-mount error — never a silently empty      ---
+# --- listing (the pre-fix "0 subfolders" shape).  The find below would    ---
+# --- otherwise list the detached plain-directory mountpoint's content.    ---
+# --- A/B: against the pre-round-6 emit (no MOUNT_BASE mountpoint guard)   ---
+# --- the listing SUCCEEDS with the subfolder entry, so the rc!=0 and the  ---
+# --- 'released' assertions both fail — exactly which shape this pins.     ---
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    TARGET_ROOT="$browse_layout_root/released/mount"
+    MOUNT_BASE="$TARGET_ROOT"
+    mkdir -p "$TARGET_ROOT/still-present/subfolder"
+    # The plain directory is NOT a mountpoint (no mount exists in the
+    # harness): the guard must fire with the honest error, not list it.
+    if browse_target_directory_emit /; then
+        echo 'FAIL: a released (non-mount) browse anchor must not list as a success' >&2
+        exit 1
+    fi
+    grep -q 'released' <<<"$BROWSE_EMIT_ERROR" \
+        || { echo "FAIL: the released-mount error must name the release class (got: $BROWSE_EMIT_ERROR)" >&2; exit 1; }
+    # The detached content must NOT have been listed (no BROWSE_ENTRY leak).
+    [[ -z "$(browse_target_directory_emit / 2>/dev/null || true)" ]] \
+        || { echo 'FAIL: the released mountpoint must not emit BROWSE_ENTRY records' >&2; exit 1; }
+) || exit 1
+
+# ---------------------------------------------------------------------------
+# Round 6 (the live-session fix): the sweep-skips-live-session fixture — the
+# stale-mount sweep must NEVER detach a LIVE session's mounts (its recorded
+# owning helper is still running), while a DEAD session's mounts must still be
+# detached (the forced-kill self-heal stays intact) — the A/B both directions.
+# Also pinned: a recycled pid carrying a NON-helper cmdline proves nothing and
+# the session is swept (the recycle guard), and a session with NO owner record
+# (a pre-fix dir) keeps the dead-session default.
+# A/B: against the pre-round-6 sweep (no session_owner_alive skip) the live
+# session's mount paths appear in the detached set (the A-side assertions
+# fail); against a sweep that skips DEAD sessions too, the dead-session
+# assertions fail.  The real sweep body (identification, findmnt collection,
+# deepest-first detach) runs with stubbed mount-table tools.
+# ---------------------------------------------------------------------------
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    sweep_root="$(mktemp -d)"
+    trap 'rm -rf -- "$sweep_root"' EXIT
+    STATE_ROOT="$sweep_root/state"
+    SESSION_DIR=""
+    mkdir -p "$STATE_ROOT"
+    for sdir in session.LIVE01 session.DEAD02 session.RECY03; do
+        mkdir -p "$STATE_ROOT/$sdir/mount/home"
+    done
+
+    # The live owner: a genuinely running process whose cmdline carries the
+    # helper shape (a real session-helper.* script on disk).
+    printf '#!/bin/bash\nsleep 300\nexit 0\n' > "$sweep_root/session-helper.LIVE01"
+    chmod +x "$sweep_root/session-helper.LIVE01"
+    bash "$sweep_root/session-helper.LIVE01" &
+    live_pid=$!
+    printf '%s\n' "$live_pid" > "$STATE_ROOT/session.LIVE01/owner.pid"
+    # The dead owner: a pid that has already exited (reaped before the sweep).
+    sleep 0.05 &
+    dead_pid=$!
+    wait "$dead_pid"
+    printf '%s\n' "$dead_pid" > "$STATE_ROOT/session.DEAD02/owner.pid"
+    # The recycled-pid owner: a LIVE process whose cmdline is NOT a helper
+    # (the recycle guard must treat the session as dead, never skip it).
+    sleep 300 &
+    recycled_pid=$!
+    printf '%s\n' "$recycled_pid" > "$STATE_ROOT/session.RECY03/owner.pid"
+    cleanup_live() { kill "$live_pid" "$recycled_pid" 2>/dev/null || true; wait 2>/dev/null || true; }
+    trap 'cleanup_live; rm -rf -- "$sweep_root"' EXIT
+
+    # The liveness probe itself (the guard the sweep consumes): live helper
+    # pid -> true; dead pid -> false; live non-helper pid -> false; missing
+    # owner record -> false.
+    session_owner_alive "$STATE_ROOT/session.LIVE01" \
+        || { echo 'FAIL: a live helper-owned session must read as alive' >&2; exit 1; }
+    session_owner_alive "$STATE_ROOT/session.DEAD02" \
+        && { echo 'FAIL: a dead owner pid must not read as alive' >&2; exit 1; }
+    session_owner_alive "$STATE_ROOT/session.RECY03" \
+        && { echo 'FAIL: a recycled pid with a non-helper cmdline must not read as alive' >&2; exit 1; }
+    rm -f -- "$STATE_ROOT/session.LIVE01/owner.pid"
+    session_owner_alive "$STATE_ROOT/session.LIVE01" \
+        && { echo 'FAIL: a session without an owner record must not read as alive' >&2; exit 1; }
+    printf '%s\n' "$live_pid" > "$STATE_ROOT/session.LIVE01/owner.pid"
+
+    # The mount-table stubs: three sessions on the same selected target disk.
+    mountpoint() {
+        local p="${2:-}"
+        [[ "$p" == "$STATE_ROOT"/session.LIVE01/mount || "$p" == "$STATE_ROOT"/session.LIVE01/mount/home \
+            || "$p" == "$STATE_ROOT"/session.DEAD02/mount || "$p" == "$STATE_ROOT"/session.DEAD02/mount/home \
+            || "$p" == "$STATE_ROOT"/session.RECY03/mount || "$p" == "$STATE_ROOT"/session.RECY03/mount/home ]] \
+            && return 0
+        return 1
+    }
+    findmnt() {
+        case "${*:-}" in
+            *"--target"*)
+                for tgt in "$STATE_ROOT/session.LIVE01/mount" "$STATE_ROOT/session.DEAD02/mount" "$STATE_ROOT/session.RECY03/mount"; do
+                    [[ "${*:-}" == *"$tgt"* ]] && { printf '/dev/fake-loop\n'; return 0; }
+                done
+                return 1
+                ;;
+            *)
+                printf '%s %s\n' '/dev/fake-loop' "$STATE_ROOT/session.LIVE01/mount"
+                printf '%s %s\n' '/dev/fake-loop' "$STATE_ROOT/session.LIVE01/mount/home"
+                printf '%s %s\n' '/dev/fake-loop' "$STATE_ROOT/session.DEAD02/mount"
+                printf '%s %s\n' '/dev/fake-loop' "$STATE_ROOT/session.DEAD02/mount/home"
+                printf '%s %s\n' '/dev/fake-loop' "$STATE_ROOT/session.RECY03/mount"
+                printf '%s %s\n' '/dev/fake-loop' "$STATE_ROOT/session.RECY03/mount/home"
+                ;;
+        esac
+    }
+    top_disks_for() { printf '/dev/fake-disk\n'; }
+    canonical_block() { printf '/dev/fake-loop\n'; }
+    umount() { detached+=("$1"); return 0; }
+    sweep_stale_target_mounts_namespaces() { return 0; }
+    detached=()
+
+    sweep_stale_target_mounts /dev/fake-disk
+
+    # A (the live direction): the LIVE session's mounts SURVIVE the sweep —
+    # not a single path under session.LIVE01 may be detached.
+    for d in "${detached[@]:-}"; do
+        [[ "$d" == "$STATE_ROOT"/session.LIVE01/* ]] \
+            && { echo "FAIL: a live session's mount was detached by the sweep: $d" >&2; exit 1; }
+    done
+    # B (the dead direction): the DEAD session's mounts ARE detached,
+    # deepest-first (home before its parent mount).
+    [[ "$(grep -Fxc "$STATE_ROOT/session.DEAD02/mount/home" <<<"$(printf '%s\n' "${detached[@]:-}")")" == 1 ]] \
+        || { echo 'FAIL: the dead session child mount must be detached exactly once' >&2; exit 1; }
+    [[ "$(grep -Fxc "$STATE_ROOT/session.DEAD02/mount" <<<"$(printf '%s\n' "${detached[@]:-}")")" == 1 ]] \
+        || { echo 'FAIL: the dead session root mount must be detached exactly once' >&2; exit 1; }
+    idx_home="$(printf '%s\n' "${detached[@]:-}" | grep -Fnx "$STATE_ROOT/session.DEAD02/mount/home" | cut -d: -f1)"
+    idx_mount="$(printf '%s\n' "${detached[@]:-}" | grep -Fnx "$STATE_ROOT/session.DEAD02/mount" | cut -d: -f1)"
+    [[ "$idx_home" -lt "$idx_mount" ]] \
+        || { echo 'FAIL: the dead session must detach deepest-first (child before parent)' >&2; exit 1; }
+    # The recycled-pid session is swept exactly like a dead session (the
+    # non-helper cmdline proves nothing — the recycle guard keeps the sweep).
+    grep -Fxq "$STATE_ROOT/session.RECY03/mount" <<<"$(printf '%s\n' "${detached[@]:-}")" \
+        || { echo 'FAIL: a recycled-pid session must still be swept' >&2; exit 1; }
+
+    cleanup_live
+    trap 'rm -rf -- "$sweep_root"' EXIT
+) || exit 1
+
 echo "PASS: chroot shell helper contract is wired and ordinary commands are accepted."
