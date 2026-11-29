@@ -23020,8 +23020,6 @@ QString MainWindow::runRepairFolderBrowser(QWidget *parent, const QString &initi
     QPushButton *chooseButton = browserPair.accept;
 
     QString currentPath;
-    bool ready = false;
-    bool listError = false;
     QStringList pendingNames;
     bool restartRequested = false;
     QString restartPath = initialPath;
@@ -23041,13 +23039,19 @@ QString MainWindow::runRepairFolderBrowser(QWidget *parent, const QString &initi
     };
 
     // Commits the pending BROWSE_ENTRY names as the listing of the READY path.
-    const auto commitListing = [this, &browser, &currentPath, &ready, &listError,
-                                &pendingNames, currentPathLabel, folderList,
+    const auto commitListing = [this, &browser, &currentPath,
+                                &pendingNames, &chosenResult, currentPathLabel, folderList,
                                 upButton, chooseButton, browserStatus](
                                    const QString &path, bool hadError) {
         currentPath = path;
-        ready = !path.isEmpty();
-        listError = hadError;
+        // Review finding 1 (the Choose-click race): the chosen result is the
+        // COMMITTED path (captured here, at the READY marker) — a Choose
+        // click inside a sub-second resolve window yields the last committed
+        // folder, never the not-yet-committed parent.  A failed listing
+        // commits nothing (Choose stays disabled there).
+        if (!hadError && !path.isEmpty()) {
+            chosenResult = path;
+        }
         // U7 (the blank-label fix): the label ALWAYS reflects the browsed
         // folder — set at every navigation step and committed at every READY
         // marker (never a blank label during or after the resolve).
@@ -23108,9 +23112,10 @@ QString MainWindow::runRepairFolderBrowser(QWidget *parent, const QString &initi
             navigateTo(item->data(Qt::UserRole).toString());
         }
     });
-    connect(chooseButton, &QPushButton::clicked, &browser, [&sendBrowseAnswer, &accepted, &chosenResult, &currentPath] {
-        accepted = !currentPath.isEmpty();
-        chosenResult = currentPath;
+    connect(chooseButton, &QPushButton::clicked, &browser, [&sendBrowseAnswer, &accepted, &chosenResult] {
+        // Review finding 1: chosenResult was captured at commitListing (the
+        // COMMITTED path) — the click only ends the session.
+        accepted = !chosenResult.isEmpty();
         sendBrowseAnswer(QStringLiteral("BROWSE_END"));
     });
     connect(&browser, &QDialog::rejected, &browser, [&sendBrowseAnswer, &accepted] {
@@ -23127,8 +23132,6 @@ QString MainWindow::runRepairFolderBrowser(QWidget *parent, const QString &initi
     // The browse sessions (the refresh restarts the session in place — each
     // one is a fresh read-only mount, the tooltip's explicit semantics).
     while (true) {
-        ready = false;
-        listError = false;
         fallbackToRootDone = false;
         pendingNames.clear();
         restartRequested = false;
@@ -23156,20 +23159,17 @@ QString MainWindow::runRepairFolderBrowser(QWidget *parent, const QString &initi
                 if (line.startsWith(QStringLiteral("BROWSE_READY\t"))) {
                     const QString path = line.mid(QStringLiteral("BROWSE_READY\t").size()).trimmed();
                     commitListing(path, /*hadError=*/false);
-                    // U7: the absent-initial-path fallback (the round-46
-                    // behaviour) — the first listing failed and the folder is
-                    // not the root: offer the root namespace once.
-                    if (!fallbackToRootDone && !ready && !path.isEmpty()
-                        && path != QStringLiteral("/")) {
-                        fallbackToRootDone = true;
-                        navigateTo(QStringLiteral("/"));
-                    }
                     return;
                 }
                 if (line.startsWith(QStringLiteral("BROWSE_ERROR\t"))) {
                     const QString rest = line.mid(QStringLiteral("BROWSE_ERROR\t").size());
                     const QString path = rest.section(QLatin1Char('\t'), 0, 0).trimmed();
                     commitListing(path, /*hadError=*/true);
+                    // U7: the absent-initial-path fallback (the round-46
+                    // behaviour) — the listing failed and the folder is not
+                    // the root: offer the root namespace once (a successful
+                    // READY can never carry the fallback — the commit made it
+                    // ready by construction; the review's finding 2).
                     if (!fallbackToRootDone && path != QStringLiteral("/")) {
                         fallbackToRootDone = true;
                         navigateTo(QStringLiteral("/"));
