@@ -2702,6 +2702,7 @@ Usage:
   $PROGRAM_NAME host-fs-repair  <host-disk> <root-device> <device> <mode>
   $PROGRAM_NAME shell        <target-disk> <root-device> <command>
   $PROGRAM_NAME browse-target <target-disk> <root-device> <absolute-directory>
+  $PROGRAM_NAME browse-session <target-disk> <root-device> <absolute-directory>
   $PROGRAM_NAME session-log-delete <disk> <root-device> <log-directory> <file-name> [file-name ... | --all]
   $PROGRAM_NAME copy-preview <target-disk> <root-device> <direction> <ownership> <approval> <destination> <source> [source ...]
   $PROGRAM_NAME copy         <target-disk> <root-device> <direction> <ownership> <approval> <destination> <source> [source ...]
@@ -7201,27 +7202,26 @@ validate_browse_virtual_path()
     done
 }
 
-browse_target_directory_modern()
+# The per-step listing emitter (the find over the already-mounted tree).
+# Returns 0 and emits the BROWSE_ENTRY records, or returns 1 with the honest
+# reason in BROWSE_EMIT_ERROR (never `fail` — the browse SESSION catches a
+# per-step failure and keeps serving the loop).
+BROWSE_EMIT_ERROR=""
+browse_target_directory_emit()
 {
     local virtual_path="$1" candidate root_real candidate_real entry name encoded
-    validate_browse_virtual_path "$virtual_path"
-    need find
-    need base64
-
-    # Every browse request gets its own temporary read-only target mount.  No
-    # target path is left mounted when this request exits, including on error.
-    prepare_target ro
-    maybe_mount_target_path "$virtual_path" ro
-
+    BROWSE_EMIT_ERROR=""
     candidate="$TARGET_ROOT$virtual_path"
-    [[ -d "$candidate" && ! -L "$candidate" ]] \
-        || fail "Repair-system folder does not exist: $virtual_path"
+    if [[ ! -d "$candidate" || -L "$candidate" ]]; then
+        BROWSE_EMIT_ERROR="Repair-system folder does not exist: $virtual_path"
+        return 1
+    fi
     root_real="$(realpath_existing "$TARGET_ROOT")" \
-        || fail "Unable to resolve mounted target root."
+        || { BROWSE_EMIT_ERROR="Unable to resolve mounted target root."; return 1; }
     candidate_real="$(realpath_existing "$candidate")" \
-        || fail "Unable to resolve repair-system folder: $virtual_path"
+        || { BROWSE_EMIT_ERROR="Unable to resolve repair-system folder: $virtual_path"; return 1; }
     path_within "$candidate_real" "$root_real" \
-        || fail "Repair-system folder escapes the selected target through a symlink: $virtual_path"
+        || { BROWSE_EMIT_ERROR="Repair-system folder escapes the selected target through a symlink: $virtual_path"; return 1; }
 
     # Emit only immediate real directories.  Names are base64-encoded so a
     # valid directory containing whitespace, tabs or newlines remains one
@@ -7231,6 +7231,81 @@ browse_target_directory_modern()
         encoded="$(printf '%s' "$name" | base64 | tr -d '\n')"
         printf 'BROWSE_ENTRY\t%s\n' "$encoded"
     done < <(find "$candidate_real" -mindepth 1 -maxdepth 1 -type d ! -type l -print0)
+}
+
+browse_target_directory_modern()
+{
+    local virtual_path="$1"
+    validate_browse_virtual_path "$virtual_path"
+    need find
+    need base64
+
+    # Every browse request gets its own temporary read-only target mount.  No
+    # target path is left mounted when this request exits, including on error.
+    prepare_target ro
+    maybe_mount_target_path "$virtual_path" ro
+
+    browse_target_directory_emit "$virtual_path" \
+        || fail "${BROWSE_EMIT_ERROR:-Repair-system folder does not exist: $virtual_path}"
+}
+
+# U7 (the user's "the search should be instantaneous" fix-bar): the browse
+# SESSION — ONE temporary read-only target mount for the WHOLE browse dialog,
+# released when the session ends (never a per-click mount + tree walk).  The
+# listing is incremental per navigation step (a bounded single-folder find
+# over the already-mounted tree, sub-second); the refresh action in the GUI
+# keeps its explicit fresh-mount semantics (the helper is re-invoked, the
+# mount is fresh — the tooltip contract at MainWindow.cpp's refresh button).
+# The loop rides the SAME pump channel the interactive menus use (one pump
+# token per process, the A2-12 single-registration; the GUI sends the next
+# path — or BROWSE_END — as an ANSWER record): the read-only contract is
+# untouched (nothing is ever written while browsing; the mount is read-only
+# and released by the shared EXIT cleanup with a plain non-lazy umount).
+run_browse_target_session()
+{
+    local virtual_path="$1" token="" answer="" encoded="" answer_file="" tag="" id=""
+    validate_browse_virtual_path "$virtual_path"
+    need find
+    need base64
+    need od
+    need tr
+    # A browse session is channel-driven: without the interactive channel
+    # there is nobody to answer the navigation steps.
+    shell_interactive_ready || fail "The folder browser needs the interactive session channel."
+
+    prepare_target ro
+    maybe_mount_target_path "$virtual_path" ro
+
+    token="$(od -An -N8 -tx8 /dev/urandom 2>/dev/null | tr -d ' \n' || true)"
+    [[ -n "$token" ]] || fail "Unable to register the browse pump token."
+    HELPER_MENU_PUMP_TOKEN="$token"
+    printf 'PUMP\t%s\t%s\n' "${BOOT_BITCH_SESSION_REQUEST:-0}" "$token"
+
+    while :; do
+        # The incremental listing for the current path; a folder that
+        # disappeared mid-session reports the honest per-step error and the
+        # loop keeps serving (never kills the session).
+        if ! browse_target_directory_emit "$virtual_path"; then
+            printf 'BROWSE_ERROR\t%s\t%s\n' "$virtual_path" "${BROWSE_EMIT_ERROR:-unknown}"
+        fi
+        printf 'BROWSE_READY\t%s\n' "$virtual_path"
+        answer_file="$(mktemp -- "$SESSION_DIR/browse-answer.XXXXXX" 2>/dev/null || true)"
+        if [[ -z "$answer_file" ]] || ! helper_menu_read_answer "$MENU_ANSWER_WINDOW_SECONDS" "$answer_file"; then
+            [[ -n "$answer_file" ]] && rm -f -- "$answer_file"
+            return 0
+        fi
+        IFS=$'\t' read -r tag id encoded < "$answer_file"
+        rm -f -- "$answer_file"
+        if [[ "$tag" == "CANCEL" && "$id" == "${BOOT_BITCH_SESSION_REQUEST:-0}" ]]; then
+            return 0
+        fi
+        [[ "$tag" == "ANSWER" && "$id" == "${BOOT_BITCH_SESSION_REQUEST:-0}" ]] || return 0
+        answer="$(printf '%s' "$encoded" | base64 -d 2>/dev/null || true)"
+        [[ -n "$answer" ]] || return 0
+        [[ "$answer" == "BROWSE_END" ]] && return 0
+        validate_browse_virtual_path "$answer" || return 1
+        virtual_path="$answer"
+    done
 }
 
 path_within()
@@ -63432,7 +63507,7 @@ session_server()
             continue
         fi
         case "$command" in
-            unlock|validate|diagnose|config-read|config-write|snapshots|repair|shell|browse-target|copy-preview|copy|fs-inspect|fs-repair|install-target-package|install-host-package|enable-snapshot-config|numlock) ;;
+            unlock|validate|diagnose|config-read|config-write|snapshots|repair|shell|browse-target|browse-session|copy-preview|copy|fs-inspect|fs-repair|install-target-package|install-host-package|enable-snapshot-config|numlock) ;;
             host-validate|host-diagnose|host-repair|host-default|host-shell|host-fs-inspect|host-fs-repair|host-snapshots|host-reboot|enable-host-snapshot-config|host-numlock|efi-list|grub-list|extlinux-list|grub-legacy-list|efi-reorder|efi-delete|efi-rename|grub-reorder) ;;
             session-log-delete) ;;   # round 51 (modern GUI): GUI housekeeping delete of session logs in the caller's own log directory
             *)
@@ -63454,7 +63529,7 @@ session_server()
         # fs-inspect/browse/snapshot list|inspect|plan) skip the lock.
         request_lock_required=1
         case "$command" in
-            diagnose|validate|config-read|fs-inspect|browse-target|host-diagnose|host-validate|host-fs-inspect|efi-list|grub-list|extlinux-list|grub-legacy-list)
+            diagnose|validate|config-read|fs-inspect|browse-target|browse-session|host-diagnose|host-validate|host-fs-inspect|efi-list|grub-list|extlinux-list|grub-legacy-list)
                 request_lock_required=0 ;;
             session-log-delete)
                 # Round 51 (modern GUI): this housekeeping delete removes
@@ -63781,6 +63856,10 @@ main()
         browse-target)
             [[ $# -eq 1 ]] || fail "browse-target requires exactly one absolute directory path."
             browse_target_directory "$1"
+            ;;
+        browse-session)
+            [[ $# -eq 1 ]] || fail "browse-session requires exactly one absolute directory path."
+            run_browse_target_session "$1"
             ;;
         session-log-delete)
             (($# >= 2)) || fail "session-log-delete requires a log directory and at least one file name, or --all."

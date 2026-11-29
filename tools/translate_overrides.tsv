@@ -2645,23 +2645,6 @@ UEFI/UKI donanım yazılımı girdileri ile önyükleme menüsü arasında geçi
 启动菜单：
 使用上方的视图选择器在 UEFI/UKI 固件条目与启动菜单之间切换。启动菜单按文件顺序列出系统引导加载程序配置中的内核/操作系统条目（与配置中的显示完全一致），当前默认条目以 ✓ 标记。在 GRUB 系统上这是 GRUB 菜单（grub.cfg）；在 BIOS/extlinux 系统上这是 extlinux/syslinux 菜单（/boot/extlinux.conf 或 syslinux.cfg）；在 Debian Etch（GRUB legacy 0.97）上这是 menu.lst 菜单（/boot/grub/menu.lst）。在 GRUB 菜单中，向上移动/向下移动可重排顶层条目，保存通过已验证的助手提交顺序（第一个条目成为启动默认项）；extlinux 和 GRUB legacy 菜单保持只读。"
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
-Reboot required			Se requiere reiniciar																				需要重启
-Reboot required for the completed change to take effect.			Se requiere reiniciar para que el cambio completado surta efecto.			يلزم إعادة التشغيل حتى يسري التغيير المكتمل.																	需要重启，所做的更改才能生效。
-"The following changes are staged and take effect at the next reboot:
-
-%1
-
-Use Reboot Now to reboot immediately, or Later to keep working and reboot manually."																							"以下更改已暂存，并将在下次重启后生效：
-
-%1
-
-使用“立即重启”立即重新启动，或使用“稍后”继续工作并手动重启。"
-the Num Lock early-boot repair					Num Lock 초기 부팅 수리																		Num Lock 早期启动修复
-the display manager switch																							显示管理器切换
-the input-device repair																							输入设备修复
-the network repair																							网络修复
-the kernel repair																							内核修复
-the firmware boot-entry change																							固件启动项更改
-the running-host rollback																							运行主机的回滚
-The %1 repair took effect at boot %2; the reboot reminder was cleared.													%1 の修復は起動 %2 で有効になりました。再起動のリマインダーはクリアされました。										%1 修复已在启动 %2 时生效；重启提醒已清除。
-Reboot required for %1: %2			Se requiere reiniciar para %1: %2			يلزم إعادة التشغيل لـ%1: %2																	%1 需要重启：%2
+Browse the repaired system's folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.																							通过临时只读挂载浏览已修复系统的文件夹。浏览不会写入任何内容，每次复制都会在写入前重新校验所选路径。
+Open a read-only folder view; the mount is released when the browser closes.																							打开只读文件夹视图；浏览器关闭时释放挂载。
+The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.																							所选修复文件系统在整个浏览会话期间以只读方式挂载。浏览器关闭时释放挂载；主机文件系统永远不会被用作文件夹树。

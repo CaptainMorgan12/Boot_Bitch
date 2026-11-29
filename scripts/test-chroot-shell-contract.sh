@@ -1609,7 +1609,7 @@ grep -Fq 'release_disk_lock "$request_lock_fd"' <<<"$server_block" \
     || { echo 'FAIL: the broker does not release the per-disk lock at request end' >&2; exit 1; }
 grep -Fq 'list|inspect|plan) request_lock_required=0' <<<"$server_block" \
     || { echo 'FAIL: read-only snapshot verbs do not skip the per-disk lock' >&2; exit 1; }
-grep -Fq 'diagnose|validate|config-read|fs-inspect|browse-target|host-diagnose|host-validate|host-fs-inspect' <<<"$server_block" \
+grep -Fq 'diagnose|validate|config-read|fs-inspect|browse-target|browse-session|host-diagnose|host-validate|host-fs-inspect' <<<"$server_block" \
     || { echo 'FAIL: read-only request verbs do not skip the per-disk lock' >&2; exit 1; }
 grep -Fq 'command -v setsid >/dev/null 2>&1 && dispatch_setsid=setsid' <<<"$server_block" \
     || { echo 'FAIL: the broker does not prepare the setsid dispatch' >&2; exit 1; }

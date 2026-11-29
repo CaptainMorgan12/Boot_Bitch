@@ -3259,3 +3259,13 @@ the kernel repair
 the network repair
 # [feature]
 the running-host rollback
+# U7 (the browse-session + the tooltip tightening): the modern browse-session
+# wording — the legacy Qt3 GUI keeps its own per-request browse-target picker
+# (its literals remain the per-request semantics, still true there); the
+# helper-side session verb is mirrored via the port.
+# [feature]
+Browse the repaired system's folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.
+# [feature]
+Open a read-only folder view; the mount is released when the browser closes.
+# [feature]
+The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.

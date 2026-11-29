@@ -22837,7 +22837,14 @@ void MainWindow::browseFileCopyDestination()
     QDialog dialog(this);
     dialog.setObjectName(QStringLiteral("repairDestinationDialog"));
     dialog.setWindowTitle(tr("Select repair-system destination"));
-    auto *dialogLayout = standardDialogLayout(&dialog, 680);
+    // U7 (the user's TUXEDO width finding): the destination picker joins the
+    // round-152.2 baseline — the 470 drag floor via standardDialogLayout,
+    // NO maximum width, the content hug + the 120 ms settle from the filter,
+    // and the fixed opening width 520 (fits the heading's longest locale
+    // title a little below the application minimum) applied through
+    // openStandardDialogAtContentHeight (the round-11 deterministic opening,
+    // never a hardcoded pixel guess).
+    auto *dialogLayout = standardDialogLayout(&dialog, 470);
 
     auto *headingRow = new QHBoxLayout;
     auto *headingIcon = new QLabel;
@@ -22854,7 +22861,7 @@ void MainWindow::browseFileCopyDestination()
     dialogLayout->addLayout(headingRow);
 
     auto *description = new WrappedDialogLabel(tr(
-        "Browse folders from the selected repaired system through temporary read-only mounts. Nothing is written while browsing, and the guarded copy validates the chosen path again before any write."));
+        "Browse the repaired system's folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing."));
     description->setTextFormat(Qt::PlainText);
     configureWrappedDialogBody(description);
     dialogLayout->addWidget(description);
@@ -22869,7 +22876,7 @@ void MainWindow::browseFileCopyDestination()
     pathEdit->setPlaceholderText(tr("Absolute path inside repaired system (for example /home/user/Recovered)"));
     pathRow->addWidget(pathEdit, 1);
     auto *selectFolder = new QPushButton(themedIcon(QStringLiteral("folder-open")), tr("Browse repair folders…"));
-    selectFolder->setToolTip(tr("Open a read-only folder view; the target is unmounted after each listing."));
+    selectFolder->setToolTip(tr("Open a read-only folder view; the mount is released when the browser closes."));
     pathRow->addWidget(selectFolder);
     dialogLayout->addLayout(pathRow);
 
@@ -22889,6 +22896,11 @@ void MainWindow::browseFileCopyDestination()
     addUniformDialogButtons(&dialog, dialogLayout, tr("OK"));
     pathEdit->setFocus();
     pathEdit->selectAll();
+
+    // U7: the fixed opening width at the real content height (the round-11
+    // deterministic opening; the validation loop below re-execs the SAME
+    // dialog, never reopens it).
+    openStandardDialogAtContentHeight(&dialog, 520);
 
     QString cleaned;
     while (dialog.exec() == QDialog::Accepted) {
@@ -22914,29 +22926,37 @@ void MainWindow::browseFileCopyDestination()
 // The custom chroot directory picker shared by the Host → Repair destination
 // browse and the Repair → Host source browse.  Qt's native QFileDialog would
 // browse the HOST filesystem, so this dialog walks the repaired system's own
-// tree instead: every navigation step asks the guarded helper (browse-target)
-// for one read-only directory view through a temporary target mount, shows the
-// immediate in-chroot subdirectories, and never exposes the host filesystem or
-// leaves a target mount open.  It returns the chosen ABSOLUTE IN-CHROOT path
-// (for example /home/user/Documents) or an empty string on cancel.  The
-// helper resolves symlinks against the mounted target root and refuses any
-// path that escapes it; the GUI-side list additionally drops ".", ".." and any
-// name containing '/'.  Unreadable or empty folders simply list nothing and
-// keep the status line explanatory.  The dialog stays modal (the shared
-// request/busy machinery already runs inside the nested event loop) and is
-// cancellable at every step.
+// tree instead.  U7 (the user's "the search should be instantaneous"
+// fix-bar): the whole browse DIALOG rides ONE privileged browse-session
+// request — the helper mounts the selected target read-only ONCE for the
+// session and answers each navigation step with the incremental single-folder
+// listing (sub-second per click); the mount is released when the session ends
+// (the shared EXIT cleanup, a plain non-lazy umount — never a per-click mount
+// + tree walk).  The navigation answers ride the SAME pump channel the
+// interactive menus use; the listings stream back as BROWSE_ENTRY records
+// with a BROWSE_READY marker per step.  The refresh button keeps its
+// explicit fresh-mount semantics (the tooltip contract): it ends the session
+// and restarts it at the current folder — a genuinely fresh read-only mount.
+// Nothing is ever written while browsing.  It returns the chosen ABSOLUTE
+// IN-CHROOT path (for example /home/user/Documents) or an empty string on
+// cancel.  The helper resolves symlinks against the mounted target root and
+// refuses any path that escapes it; the GUI-side list additionally drops
+// ".", ".." and any name containing '/'.  Unreadable or empty folders list
+// nothing and keep the status line explanatory.
 QString MainWindow::runRepairFolderBrowser(QWidget *parent, const QString &initialPath)
 {
     QDialog browser(parent);
     browser.setObjectName(QStringLiteral("repairFolderBrowser"));
     browser.setWindowTitle(tr("Browse repaired-system folders"));
-    auto *browserLayout = standardDialogLayout(&browser, 620);
-    // The folder browser is intentionally compact on first open but may
-    // be enlarged freely when a long path or a large directory needs
-    // more room.  Keep a usable minimum so the action row never clips.
-    browser.setSizeGripEnabled(true);
-    browser.setMinimumSize(560, 360);
-    browser.resize(700, 500);
+    // U7 (the user's TUXEDO width finding): the folder browser joins the
+    // round-152.2 baseline — the 470 drag floor via standardDialogLayout, NO
+    // maximum width, the content hug + the 120 ms settle from the filter
+    // (the list scrolls inside the hugged frame, the Add Note pattern), and
+    // the fixed opening width 520 (fits the heading's longest locale title a
+    // little below the application minimum) applied through
+    // openStandardDialogAtContentHeight at open time — never a hardcoded
+    // pixel guess.
+    auto *browserLayout = standardDialogLayout(&browser, 470);
 
     auto *browserHeadingRow = new QHBoxLayout;
     auto *browserHeadingIcon = new QLabel;
@@ -22949,11 +22969,11 @@ QString MainWindow::runRepairFolderBrowser(QWidget *parent, const QString &initi
     browserHeading->setFont(browserHeadingFont);
     // Round 130 (N2): selectable/copyable dialog body (QMessageBox parity).
     configureWrappedDialogBody(browserHeading);
-    browserHeadingRow->addWidget(browserHeading, 1, Qt::AlignVCenter);
+    browserHeadingRow->addWidget(browserHeading, 1, Qt::AlignTop);
     browserLayout->addLayout(browserHeadingRow);
 
     auto *browserDescription = new WrappedDialogLabel(tr(
-        "The selected repair filesystem is mounted read-only only for the current directory listing. The mount is removed after the request; the host filesystem is never used as the folder tree."));
+        "The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree."));
     browserDescription->setTextFormat(Qt::PlainText);
     configureWrappedDialogBody(browserDescription);
     browserLayout->addWidget(browserDescription);
@@ -23000,95 +23020,181 @@ QString MainWindow::runRepairFolderBrowser(QWidget *parent, const QString &initi
     QPushButton *chooseButton = browserPair.accept;
 
     QString currentPath;
-    bool pathLoaded = false;
-    const auto loadPath = [this, &browser, &currentPath, &pathLoaded, currentPathLabel,
-                           folderList, upButton, chooseButton, browserStatus](const QString &requestedPath) {
-        const QString candidate = QDir::cleanPath(requestedPath);
-        if (!candidate.startsWith(QLatin1Char('/'))
-            || candidate == QStringLiteral("/..")
-            || candidate.startsWith(QStringLiteral("/../"))) {
-            browserStatus->setText(tr("Invalid repair-system path."));
-            pathLoaded = false;
-            chooseButton->setEnabled(false);
-            return false;
-        }
+    bool ready = false;
+    bool listError = false;
+    QStringList pendingNames;
+    bool restartRequested = false;
+    QString restartPath = initialPath;
+    bool accepted = false;
+    QString chosenResult;
+    bool fallbackToRootDone = false;
 
-        bool succeeded = false;
-        const QString output = runPrivilegedRequest(
-            tr("Browse repaired-system folders"),
-            {QStringLiteral("browse-target"), m_previewTargetPath, m_previewTargetComponentPath, candidate},
-            QByteArray(), &succeeded, false, LogEntryKind::FileCopy);
-        if (!succeeded) {
-            browserStatus->setText(tr("Unable to read this repaired-system folder. Review Logs for the helper error."));
-            pathLoaded = false;
-            chooseButton->setEnabled(false);
-            return false;
+    // One ANSWER record per navigation step (the pump channel the interactive
+    // menus use — the browse-session helper reads it from the same pump).
+    const auto sendBrowseAnswer = [this](const QString &payload) {
+        if (m_privilegedSession && m_privilegedSession->state() == QProcess::Running) {
+            const QByteArray record = QStringLiteral("ANSWER\t").toUtf8()
+                + m_privilegedRequestId + QByteArrayLiteral("\t")
+                + payload.toUtf8().toBase64() + QByteArrayLiteral("\n");
+            m_privilegedSession->write(record);
         }
+    };
 
-        QStringList childPaths;
-        const QString marker = QStringLiteral("BROWSE_ENTRY\t");
-        for (const QString &line : output.split(QLatin1Char('\n'))) {
-            if (!line.startsWith(marker)) {
-                continue;
-            }
-            const QByteArray decoded = QByteArray::fromBase64(line.mid(marker.size()).trimmed().toLatin1());
-            const QString name = QString::fromUtf8(decoded);
-            if (name.isEmpty() || name == QStringLiteral(".") || name == QStringLiteral("..")
-                || name.contains(QLatin1Char('/')) || name.contains(QChar::Null)) {
-                continue;
-            }
-            childPaths.append(candidate == QStringLiteral("/")
-                ? QStringLiteral("/") + name
-                : candidate + QStringLiteral("/") + name);
-        }
-        childPaths.sort(Qt::CaseInsensitive);
+    // Commits the pending BROWSE_ENTRY names as the listing of the READY path.
+    const auto commitListing = [this, &browser, &currentPath, &ready, &listError,
+                                &pendingNames, currentPathLabel, folderList,
+                                upButton, chooseButton, browserStatus](
+                                   const QString &path, bool hadError) {
+        currentPath = path;
+        ready = !path.isEmpty();
+        listError = hadError;
+        // U7 (the blank-label fix): the label ALWAYS reflects the browsed
+        // folder — set at every navigation step and committed at every READY
+        // marker (never a blank label during or after the resolve).
+        currentPathLabel->setText(tr("Current repaired-system folder: %1").arg(path));
         folderList->clear();
-        for (const QString &childPath : childPaths) {
-            auto *item = new QListWidgetItem(QFileInfo(childPath).fileName(), folderList);
+        for (const QString &name : pendingNames) {
+            const QString childPath = path == QStringLiteral("/")
+                ? QStringLiteral("/") + name
+                : path + QStringLiteral("/") + name;
+            auto *item = new QListWidgetItem(name, folderList);
             item->setData(Qt::UserRole, childPath);
             item->setToolTip(childPath);
         }
-        currentPath = candidate;
-        currentPathLabel->setText(tr("Current repaired-system folder: %1").arg(currentPath));
-        upButton->setEnabled(currentPath != QStringLiteral("/"));
-        pathLoaded = true;
-        chooseButton->setEnabled(true);
-        browserStatus->setText(tr("Read-only target view; %1 subfolder(s) found. Nothing was modified.").arg(childPaths.size()));
-        return true;
+        pendingNames.clear();
+        upButton->setEnabled(!path.isEmpty() && path != QStringLiteral("/"));
+        chooseButton->setEnabled(!path.isEmpty() && !hadError);
+        browserStatus->setText(hadError
+            ? tr("Unable to read this repaired-system folder. Review Logs for the helper error.")
+            : tr("Read-only target view; %1 subfolder(s) found. Nothing was modified.")
+                  .arg(folderList->count()));
     };
 
-    connect(upButton, &QPushButton::clicked, &browser, [&loadPath, &currentPath] {
-        if (currentPath == QStringLiteral("/")) {
+    const auto navigateTo = [&sendBrowseAnswer, currentPathLabel](const QString &path) {
+        // The label follows the navigation IMMEDIATELY (the progressive
+        // fix — the resolve shows the target folder while the listing
+        // streams in, never a blank line).
+        currentPathLabel->setText(tr("Current repaired-system folder: %1").arg(path));
+        sendBrowseAnswer(path);
+    };
+
+    connect(upButton, &QPushButton::clicked, &browser, [&navigateTo, &currentPath] {
+        // U7 (the move-up fix): the parent of the CURRENT folder — guarded
+        // against an unresolved state (never above the mount root).
+        if (currentPath.isEmpty() || currentPath == QStringLiteral("/")) {
             return;
         }
-        loadPath(QFileInfo(currentPath).path());
+        navigateTo(QFileInfo(currentPath).path());
     });
-    connect(refreshButton, &QPushButton::clicked, &browser, [&loadPath, &currentPath] {
-        loadPath(currentPath);
+    connect(refreshButton, &QPushButton::clicked, &browser, [&sendBrowseAnswer, &restartRequested, &currentPath] {
+        // The explicit fresh-mount refresh (the tooltip contract): end the
+        // session and restart it at the current folder — a genuinely fresh
+        // read-only mount.
+        if (currentPath.isEmpty()) {
+            return;
+        }
+        restartRequested = true;
+        sendBrowseAnswer(QStringLiteral("BROWSE_END"));
     });
-    connect(openButton, &QPushButton::clicked, &browser, [&loadPath, folderList] {
+    connect(openButton, &QPushButton::clicked, &browser, [&navigateTo, folderList] {
         QListWidgetItem *item = folderList->currentItem();
         if (item) {
-            loadPath(item->data(Qt::UserRole).toString());
+            navigateTo(item->data(Qt::UserRole).toString());
         }
     });
     connect(folderList, &QListWidget::itemDoubleClicked, &browser,
-            [&loadPath](QListWidgetItem *item) {
+            [&navigateTo](QListWidgetItem *item) {
         if (item) {
-            loadPath(item->data(Qt::UserRole).toString());
+            navigateTo(item->data(Qt::UserRole).toString());
         }
     });
+    connect(chooseButton, &QPushButton::clicked, &browser, [&sendBrowseAnswer, &accepted, &chosenResult, &currentPath] {
+        accepted = !currentPath.isEmpty();
+        chosenResult = currentPath;
+        sendBrowseAnswer(QStringLiteral("BROWSE_END"));
+    });
+    connect(&browser, &QDialog::rejected, &browser, [&sendBrowseAnswer, &accepted] {
+        accepted = false;
+        // A close while the session waits must end it (the helper's answer
+        // window would otherwise hold the request for the full window).
+        sendBrowseAnswer(QStringLiteral("BROWSE_END"));
+    });
 
-    pathLoaded = loadPath(initialPath);
-    if (!pathLoaded && initialPath != QStringLiteral("/")) {
-        // The initial path may be new and therefore absent from the target;
-        // show the root namespace instead of failing the whole browse.
-        pathLoaded = loadPath(QStringLiteral("/"));
+    browser.setModal(false);
+    browser.show();
+    openStandardDialogAtContentHeight(&browser, 520);
+
+    // The browse sessions (the refresh restarts the session in place — each
+    // one is a fresh read-only mount, the tooltip's explicit semantics).
+    while (true) {
+        ready = false;
+        listError = false;
+        fallbackToRootDone = false;
+        pendingNames.clear();
+        restartRequested = false;
+        bool succeeded = false;
+        const QString output = runPrivilegedRequest(
+            tr("Browse repaired-system folders"),
+            {QStringLiteral("browse-session"), m_previewTargetPath,
+             m_previewTargetComponentPath, restartPath},
+            QByteArray(), &succeeded, /*showProgressDialog=*/false,
+            LogEntryKind::FileCopy, QString(), nullptr, /*quiet=*/true,
+            /*exitCodeOut=*/nullptr,
+            /*outputLineSink=*/[&](const QString &line) {
+                if (line.startsWith(QStringLiteral("BROWSE_ENTRY\t"))) {
+                    const QByteArray decoded = QByteArray::fromBase64(
+                        line.mid(QStringLiteral("BROWSE_ENTRY\t").size()).trimmed().toLatin1());
+                    const QString name = QString::fromUtf8(decoded);
+                    if (name.isEmpty() || name == QStringLiteral(".")
+                        || name == QStringLiteral("..")
+                        || name.contains(QLatin1Char('/')) || name.contains(QChar::Null)) {
+                        return;
+                    }
+                    pendingNames.append(name);
+                    return;
+                }
+                if (line.startsWith(QStringLiteral("BROWSE_READY\t"))) {
+                    const QString path = line.mid(QStringLiteral("BROWSE_READY\t").size()).trimmed();
+                    commitListing(path, /*hadError=*/false);
+                    // U7: the absent-initial-path fallback (the round-46
+                    // behaviour) — the first listing failed and the folder is
+                    // not the root: offer the root namespace once.
+                    if (!fallbackToRootDone && !ready && !path.isEmpty()
+                        && path != QStringLiteral("/")) {
+                        fallbackToRootDone = true;
+                        navigateTo(QStringLiteral("/"));
+                    }
+                    return;
+                }
+                if (line.startsWith(QStringLiteral("BROWSE_ERROR\t"))) {
+                    const QString rest = line.mid(QStringLiteral("BROWSE_ERROR\t").size());
+                    const QString path = rest.section(QLatin1Char('\t'), 0, 0).trimmed();
+                    commitListing(path, /*hadError=*/true);
+                    if (!fallbackToRootDone && path != QStringLiteral("/")) {
+                        fallbackToRootDone = true;
+                        navigateTo(QStringLiteral("/"));
+                    }
+                    return;
+                }
+            });
+        Q_UNUSED(output);
+        if (!succeeded) {
+            browserStatus->setText(tr("Unable to read this repaired-system folder. Review Logs for the helper error."));
+        }
+        // The explicit fresh-mount refresh ends the session and restarts it
+        // at the current folder — the restart outranks the accept/reject
+        // handling (the refresh sent BROWSE_END without choosing).
+        if (restartRequested && !accepted) {
+            restartPath = currentPath;
+            continue;
+        }
+        if (accepted && !currentPath.isEmpty()) {
+            browser.close();
+            return currentPath;
+        }
+        browser.close();
+        return QString();
     }
-    if (browser.exec() == QDialog::Accepted && pathLoaded) {
-        return currentPath;
-    }
-    return QString();
 }
 
 void MainWindow::browseFileCopySource()
