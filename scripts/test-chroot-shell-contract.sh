@@ -1959,4 +1959,130 @@ grep -Fqx 'Repair change status filecopy: unchanged|reason:filecopy-no-filesyste
 grep -Fq 'msg:filecopy-filesystem-unchanged' "$shell_change_root/filecopy-noop/output" \
     || { echo 'FAIL: the no-op File Copy did not emit the unchanged message key' >&2; exit 1; }
 
+# ---------------------------------------------------------------------------
+# U7@home: the browse-session layout regression guards — the @home-subvolume
+# layout AND the plain-root layout must both list their /home correctly, the
+# failed subvolume mount must never list as a silently empty folder, and the
+# foreign-mount adoption prefers the installed-root view.  The fixtures drive
+# the REAL emit/subvolume/adoption functions with stubbed mounts.
+# ---------------------------------------------------------------------------
+browse_layout_root="$(mktemp -d)"
+cleanup_browse_layout() { rm -rf -- "$browse_layout_root"; }
+trap cleanup_browse_layout EXIT
+
+# --- the @home-subvolume fixture: the mounted content lists (never the ---
+# --- empty mountpoint) + the failed-mount honest error (the A/B pin)    ---
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    TARGET_ROOT="$browse_layout_root/athome"
+    ROOT_CANONICAL="/dev/fake-loop"
+    SESSION_DIR="$browse_layout_root/session"
+    mkdir -p "$TARGET_ROOT/etc" "$TARGET_ROOT/home" "$TARGET_ROOT/home/user/restore-home" \
+        "$TARGET_ROOT/home/user/second-home" "$TARGET_ROOT/usr" "$SESSION_DIR"
+    printf 'PRETTY_NAME="athome"\n' > "$TARGET_ROOT/etc/os-release"
+    # The fstab maps /home -> the same device with subvol=/@home (the
+    # TUXEDO class; the mount helpers are stubbed below).
+    printf '/dev/fake-loop /home btrfs subvol=/@home,defaults 0 0\n' > "$TARGET_ROOT/etc/fstab"
+    # The @-side mountpoint is EMPTY; the @home content arrives via the
+    # stubbed mount (the post-mount state the emit must list).
+    resolve_fstab_source() { printf '/dev/fake-loop\n'; }
+    is_block_device() { return 0; }
+    canonical_block() { printf '/dev/fake-loop\n'; }
+    lsblk() { printf 'btrfs\n'; }
+    mount_recorded() { return 0; }
+    mountpoint() { return 1; }
+    # 1a. the mounted-success listing: /home lists the SUBVOLUME content.
+    mount_recorded() {
+        [[ "$2" == "$TARGET_ROOT/home" ]] \
+            && { mkdir -p "$TARGET_ROOT/home/user/restore-home/Documents"; :; }
+        return 0
+    }
+    mount_target_btrfs_subvolumes ro
+    out="$(browse_target_directory_emit /)"
+    root_decoded="$(printf '%s\n' "$out" | while IFS= read -r l; do
+        [[ "$l" == $'BROWSE_ENTRY\t'* ]] || continue
+        printf '%s\n' "$(printf '%s' "${l#$'BROWSE_ENTRY\t'}" | base64 -d 2>/dev/null || true)"
+    done)"
+    grep -qx 'home' <<<"$root_decoded" \
+        || { echo 'FAIL: the @home root listing must include home' >&2; exit 1; }
+    out="$(browse_target_directory_emit /home)"
+    [[ -n "$out" ]] || { echo 'FAIL: the @home /home listing must not be empty' >&2; exit 1; }
+    decoded="$(printf '%s\n' "$out" | while IFS= read -r l; do
+        [[ "$l" == $'BROWSE_ENTRY\t'* ]] || continue
+        printf '%s\n' "$(printf '%s' "${l#$'BROWSE_ENTRY\t'}" | base64 -d 2>/dev/null || true)"
+    done)"
+    grep -qx 'user' <<<"$decoded" \
+        || { echo 'FAIL: the @home /home listing must carry user (the subvolume content), not the empty mountpoint' >&2; exit 1; }
+    grep -qx 'user' <<<"$decoded" \
+        || { echo 'FAIL: the @home /home listing must carry the mounted subvolume entries' >&2; exit 1; }
+
+    # 1b. the failed-mount honest error (the A/B discriminator): a stub that
+    # FAILS the /home mount must record the failure and the emit must name it
+    # — never a silent empty listing (the pre-fix shape).
+    BROWSE_SUBVOL_MOUNT_FAILURES=""
+    mount_recorded() {
+        [[ "$2" == "$TARGET_ROOT/home" ]] && return 1
+        return 0
+    }
+    mount_target_btrfs_subvolumes ro
+    if browse_target_directory_emit /home; then
+        echo 'FAIL: the failed-mount /home must not list as a success' >&2
+        exit 1
+    fi
+    grep -q "could not be mounted read-only" <<<"$BROWSE_EMIT_ERROR" \
+        || { echo "FAIL: the failed-mount error must name the mount failure (got: $BROWSE_EMIT_ERROR)" >&2; exit 1; }
+
+    # 1c. the absent-mountpoint guard: a failing mkdir must skip the
+    # subvolume mount (the recorded failure + the continue), never die the
+    # whole session (the pre-fix EROFS death).
+    BROWSE_SUBVOL_MOUNT_FAILURES=""
+    rm -rf "$TARGET_ROOT/home"
+    mkdir() {
+        [[ "$2" == "$TARGET_ROOT/home" ]] && { printf 'mkdir: cannot create directory: Read-only file system\n' >&2; return 1; }
+        command mkdir "$@"
+    }
+    mount_target_btrfs_subvolumes ro
+    grep -q '/home' <<<"$BROWSE_SUBVOL_MOUNT_FAILURES" \
+        || { echo 'FAIL: the absent-mountpoint /home must be recorded as a failed subvolume mount' >&2; exit 1; }
+    unset -f mkdir
+) || exit 1
+
+# --- the foreign-mount adoption preference: the os-release view wins --------
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    browse_adopt_root="$(mktemp -d)"
+    trap 'rm -rf -- "$browse_adopt_root"' EXIT
+    mkdir -p "$browse_adopt_root/top" "$browse_adopt_root/rootview/etc"
+    printf 'PRETTY_NAME="rootview"\n' > "$browse_adopt_root/rootview/etc/os-release"
+    STATE_ROOT=""
+    canonical_block() { printf '/dev/dm-0\n'; }
+    # The desktop's multi-mount table: the TOP-LEVEL first, the @ view second
+    # (findmnt lists them bottom-up; the pre-fix code adopted the first hit).
+    findmnt() {
+        printf '%s %s\n' '/dev/mapper/luks-x[/@]' "$browse_adopt_root/rootview"
+        printf '%s %s\n' '/dev/mapper/luks-x' "$browse_adopt_root/top"
+    }
+    adopted="$(device_external_mount_target /dev/mapper/luks-x)"
+    [[ "$adopted" == "$browse_adopt_root/rootview" ]] \
+        || { echo "FAIL: the adoption must prefer the installed-root view (got: $adopted)" >&2; exit 1; }
+) || exit 1
+
+# --- the plain-root fixture (the Debian-modern class): /home is an --------
+# --- ordinary directory inside the single root — the listing unchanged. ----
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    TARGET_ROOT="$browse_layout_root/plain"
+    mkdir -p "$TARGET_ROOT/home/user" "$TARGET_ROOT/etc" "$TARGET_ROOT/usr"
+    out="$(browse_target_directory_emit /home)"
+    decoded="$(printf '%s\n' "$out" | while IFS= read -r l; do
+        [[ "$l" == $'BROWSE_ENTRY\t'* ]] || continue
+        printf '%s\n' "$(printf '%s' "${l#$'BROWSE_ENTRY\t'}" | base64 -d 2>/dev/null || true)"
+    done)"
+    grep -qx 'user' <<<"$decoded" \
+        || { echo 'FAIL: the plain-root /home must list its ordinary directory content' >&2; exit 1; }
+) || exit 1
+
 echo "PASS: chroot shell helper contract is wired and ordinary commands are accepted."

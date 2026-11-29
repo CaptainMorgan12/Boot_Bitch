@@ -3383,9 +3383,20 @@ mount_target_btrfs_subvolumes()
         done
         mount_options="$requested_mode${filtered_options:+,$filtered_options},nosuid,nodev"
 
-        mkdir -p -- "$dest"
+        mkdir -p -- "$dest" 2>/dev/null \
+            || { msg_log could-not-mount "$mountpoint_name" "$resolved"
+                 BROWSE_SUBVOL_MOUNT_FAILURES+="$mountpoint_name"$'\n'
+                 continue; }
         msg_log mounting-btrfs-subvolume "$mountpoint_name" "$resolved" "$requested_mode"
-        mount_recorded "$resolved" "$dest" -o "$mount_options"
+        if ! mount_recorded "$resolved" "$dest" -o "$mount_options"; then
+            # U7@home (the silent-empty fix): a failed subvolume mount must
+            # never leave the mountpoint listing as if it were empty — log
+            # it and record it so the browse reports the honest error for
+            # that path instead.
+            msg_log could-not-mount "$mountpoint_name" "$resolved"
+            BROWSE_SUBVOL_MOUNT_FAILURES+="$mountpoint_name"$'\n'
+            continue
+        fi
         TARGET_DATA_MOUNTS+=("$dest")
     done < <(
         awk '
@@ -5134,7 +5145,7 @@ isolate_session_mount_tree()
 # disk on /run/media/...), which a second session mount must never duplicate.
 device_external_mount_target()
 {
-    local dev="$1" canonical source target source_canon
+    local dev="$1" canonical source target source_canon osrelease_hit=""
     canonical="$(canonical_block "$dev" 2>/dev/null || true)"
     [[ -n "$canonical" ]] || return 1
     while IFS=' ' read -r source target; do
@@ -5144,9 +5155,20 @@ device_external_mount_target()
         source_canon="$(canonical_block "$source" 2>/dev/null || true)"
         [[ -n "$source_canon" && "$source_canon" == "$canonical" ]] || continue
         [[ -n "$STATE_ROOT" && "$target" == "$STATE_ROOT"/* ]] && continue
-        printf '%s\n' "$target"
-        return 0
+        # U7@home (the foreign-mount adoption fix): a desktop can mount the
+        # SAME btrfs at several mountpoints at once (the top-level tree plus
+        # the @/@home subvolumes).  Prefer the mount that carries the
+        # installed root (/etc/os-release) — the @ view the adoption must
+        # bind — never an arbitrary first match (a top-level view adopts as
+        # an os-release-less root and the subvolume mountpoints then land on
+        # the wrong namespace).
+        if [[ -f "$target/etc/os-release" ]]; then
+            printf '%s\n' "$target"
+            return 0
+        fi
+        [[ -n "$osrelease_hit" ]] || osrelease_hit="$target"
     done < <(findmnt -rn -o SOURCE,TARGET 2>/dev/null || true)
+    [[ -n "$osrelease_hit" ]] && { printf '%s\n' "$osrelease_hit"; return 0; }
     return 1
 }
 
@@ -5154,11 +5176,16 @@ device_external_mount_target()
 # only the root (and locates/mounts the Btrfs root subvolume); mode rw also
 # mounts /boot, the ESP, /dev, /proc, /sys, /run and the resolver.  Sets
 # TARGET_ROOT, TARGET_SUBVOL and SESSION_LOG after all safety checks pass.
+# U7@home: the fstab-subvolume mountpoints whose read-only mount FAILED this
+# session (the honest-error list the browse emit consults — a failed mount
+# must never list as a silently empty folder).  Reset per session.
+BROWSE_SUBVOL_MOUNT_FAILURES=""
 prepare_target()
 {
     local mode="$1" fstype mounted_root raw_target raw_root mount_mode discovered_subvol="" root_mount_options
     local selected_component="" selected_fstype="" fallback_root=""
     local already_mounted_at="" root_skip_session_mount=0
+    BROWSE_SUBVOL_MOUNT_FAILURES=""
     need lsblk
     need findmnt
     need mount
@@ -5610,7 +5637,18 @@ BROWSE_EMIT_ERROR=""
 browse_target_directory_emit()
 {
     local virtual_path="$1" candidate root_real candidate_real entry name encoded
+    local failed_mp
     BROWSE_EMIT_ERROR=""
+    # U7@home: a fstab subvolume whose read-only mount FAILED this session
+    # must never list as a silently empty folder — the honest per-step error
+    # names the mount failure instead.
+    for failed_mp in ${BROWSE_SUBVOL_MOUNT_FAILURES}; do
+        [[ -n "$failed_mp" ]] || continue
+        if [[ "$virtual_path" == "$failed_mp" || "$virtual_path" == "$failed_mp"/* ]]; then
+            BROWSE_EMIT_ERROR="The target's $failed_mp filesystem could not be mounted read-only."
+            return 1
+        fi
+    done
     candidate="$TARGET_ROOT$virtual_path"
     if [[ ! -d "$candidate" || -L "$candidate" ]]; then
         BROWSE_EMIT_ERROR="Repair-system folder does not exist: $virtual_path"
