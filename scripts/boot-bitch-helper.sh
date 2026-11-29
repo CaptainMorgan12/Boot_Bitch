@@ -3388,15 +3388,24 @@ mount_target_btrfs_subvolumes()
                  BROWSE_SUBVOL_MOUNT_FAILURES+="$mountpoint_name"$'\n'
                  continue; }
         msg_log mounting-btrfs-subvolume "$mountpoint_name" "$resolved" "$requested_mode"
-        if ! mount_recorded "$resolved" "$dest" -o "$mount_options"; then
-            # U7@home (the silent-empty fix): a failed subvolume mount must
-            # never leave the mountpoint listing as if it were empty — log
-            # it and record it so the browse reports the honest error for
-            # that path instead.
-            msg_log could-not-mount "$mountpoint_name" "$resolved"
-            BROWSE_SUBVOL_MOUNT_FAILURES+="$mountpoint_name"$'\n'
-            continue
-        fi
+        # U7@home (the contention robustness): under a concurrent live RW
+        # mount of the same device (the desktop's udisks mount) the rapid
+        # subvolume-mount sequence can lose a single mount to the btrfs
+        # transaction contention — one bounded retry with a short settle
+        # before the honest failure (never a silent empty mountpoint).
+        local _subvol_attempt=0
+        while :; do
+            if mount_recorded "$resolved" "$dest" -o "$mount_options"; then
+                break
+            fi
+            _subvol_attempt=$((_subvol_attempt + 1))
+            if (( _subvol_attempt >= 2 )); then
+                msg_log could-not-mount "$mountpoint_name" "$resolved"
+                BROWSE_SUBVOL_MOUNT_FAILURES+="$mountpoint_name"$'\n'
+                continue 2
+            fi
+            sleep 0.3
+        done
         TARGET_DATA_MOUNTS+=("$dest")
     done < <(
         awk '
@@ -5182,7 +5191,7 @@ device_external_mount_target()
 BROWSE_SUBVOL_MOUNT_FAILURES=""
 prepare_target()
 {
-    local mode="$1" fstype mounted_root raw_target raw_root mount_mode discovered_subvol="" root_mount_options
+    local mode="$1" skip_fstab_mounts="${2:-0}" fstype mounted_root raw_target raw_root mount_mode discovered_subvol="" root_mount_options
     local selected_component="" selected_fstype="" fallback_root=""
     local already_mounted_at="" root_skip_session_mount=0
     BROWSE_SUBVOL_MOUNT_FAILURES=""
@@ -5402,9 +5411,20 @@ prepare_target()
     # Mount same-filesystem Btrfs fstab subvolumes such as @home, @root,
     # @var@log and @.snapshots. Without these, a recovery chroot could write
     # into the hidden mountpoint directories inside @ instead of the installed
-    # system's actual subvolumes.
-    mount_target_btrfs_subvolumes "$mode"
-    mount_target_data_partitions "$mode"
+    # system's actual subvolumes.  U7@home (Finding B): the READ-ONLY boot
+    # inventory verbs (efi-list / grub-list / extlinux-list) read only the
+    # @ view and the ESP — the subvolume/data mounts serve nothing there and
+    # cost seconds per request under a concurrent desktop mount, so those
+    # callers pass skip-fstab (the browse, the diagnostics and every chroot
+    # or mutating context keep the full set).  A string comparison, never
+    # bash arithmetic: `skip-fstab` parsed as arithmetic is `skip - fstab`
+    # (two unbound variables), which dies the helper under set -u and is an
+    # inert always-mount guard under non-fatal semantics — the intended
+    # skip must never depend on the arithmetic interpretation.
+    if [[ "$skip_fstab_mounts" != "skip-fstab" ]]; then
+        mount_target_btrfs_subvolumes "$mode"
+        mount_target_data_partitions "$mode"
+    fi
 
     if [[ "$mode" == "rw" ]]; then
         # One deliberate write-boundary crossing point: this branch covers the
@@ -59219,7 +59239,10 @@ run_host_default()
 # GPT PARTUUID.  Never writes efivars and never promotes a mount read-write.
 prepare_target_efi_readonly()
 {
-    prepare_target ro
+    # U7@home (Finding B): the firmware listing needs only the @ view and
+    # the ESP — skip the fstab subvolume/data mounts (they cost seconds per
+    # request under a concurrent desktop mount and serve nothing here).
+    prepare_target ro skip-fstab
     mount_target_boot_entry "/boot" ro
     mount_target_boot_entry "/boot/efi" ro
     mount_target_boot_entry "/efi" ro
@@ -59379,7 +59402,10 @@ run_grub_list()
         prepare_running_host "$raw_disk" "$raw_root" no
     else
         RUNNING_HOST_MODE=0
-        prepare_target ro
+        # U7@home (Finding B): the GRUB menu lives in the @ view and /boot —
+        # skip the fstab subvolume/data mounts (the read-only boot inventory
+        # class; the browse and the diagnostics keep the full set).
+        prepare_target ro skip-fstab
         # The GRUB config lives on /boot, which is a SEPARATE filesystem on
         # split-partition layouts.  prepare_target ro only mounts the root;
         # mount the /boot entry read-only exactly as run_target_diagnostic does
@@ -60054,7 +60080,10 @@ run_extlinux_list()
         prepare_running_host "$raw_disk" "$raw_root" no
     else
         RUNNING_HOST_MODE=0
-        prepare_target ro
+        # U7@home (Finding B): the extlinux config lives in the @ view and
+        # /boot — skip the fstab subvolume/data mounts (the read-only boot
+        # inventory class).
+        prepare_target ro skip-fstab
         # The extlinux/syslinux config lives on /boot, which is a SEPARATE
         # filesystem on split-partition layouts (for example Alpine with /boot
         # on its own partition).  prepare_target ro only mounts the root; mount
@@ -60230,7 +60259,10 @@ run_grub_legacy_list()
         prepare_running_host "$raw_disk" "$raw_root" no
     else
         RUNNING_HOST_MODE=0
-        prepare_target ro
+        # U7@home (Finding B): the legacy menu lives in the @ view and /boot
+        # — skip the fstab subvolume/data mounts (the read-only boot
+        # inventory class).
+        prepare_target ro skip-fstab
         # GRUB legacy's menu.lst lives on /boot, which is a SEPARATE filesystem
         # on split-partition layouts (Debian Etch with /boot on its own
         # partition).  Mount it read-only so the config below resolves instead

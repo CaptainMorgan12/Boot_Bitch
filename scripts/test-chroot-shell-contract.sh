@@ -1981,9 +1981,15 @@ trap cleanup_browse_layout EXIT
     mkdir -p "$TARGET_ROOT/etc" "$TARGET_ROOT/home" "$TARGET_ROOT/home/user/restore-home" \
         "$TARGET_ROOT/home/user/second-home" "$TARGET_ROOT/usr" "$SESSION_DIR"
     printf 'PRETTY_NAME="athome"\n' > "$TARGET_ROOT/etc/os-release"
-    # The fstab maps /home -> the same device with subvol=/@home (the
-    # TUXEDO class; the mount helpers are stubbed below).
-    printf '/dev/fake-loop /home btrfs subvol=/@home,defaults 0 0\n' > "$TARGET_ROOT/etc/fstab"
+    # The FULL TUXEDO fstab shape (the user's layout class): FIVE btrfs
+    # subvolumes — /.snapshots, /home, /root, /var/log and /swap — plus the
+    # mountpoint dirs the @ view carries (the empty-mountpoint shape).
+    printf '/dev/fake-loop /.snapshots btrfs subvol=/@.snapshots,defaults 0 0\n' > "$TARGET_ROOT/etc/fstab"
+    printf '/dev/fake-loop /home btrfs subvol=/@home,defaults 0 0\n' >> "$TARGET_ROOT/etc/fstab"
+    printf '/dev/fake-loop /root btrfs subvol=/@root,defaults 0 0\n' >> "$TARGET_ROOT/etc/fstab"
+    printf '/dev/fake-loop /var/log btrfs subvol=/@var@log,defaults 0 0\n' >> "$TARGET_ROOT/etc/fstab"
+    printf '/dev/fake-loop /swap btrfs subvol=/@swap,defaults 0 0\n' >> "$TARGET_ROOT/etc/fstab"
+    mkdir -p "$TARGET_ROOT/.snapshots" "$TARGET_ROOT/root" "$TARGET_ROOT/var/log" "$TARGET_ROOT/swap"
     # The @-side mountpoint is EMPTY; the @home content arrives via the
     # stubbed mount (the post-mount state the emit must list).
     resolve_fstab_source() { printf '/dev/fake-loop\n'; }
@@ -1992,13 +1998,19 @@ trap cleanup_browse_layout EXIT
     lsblk() { printf 'btrfs\n'; }
     mount_recorded() { return 0; }
     mountpoint() { return 1; }
-    # 1a. the mounted-success listing: /home lists the SUBVOLUME content.
+    # 1a. the mounted-success listing: every subvolume mount fires and /home
+    # lists the SUBVOLUME content (the empty-mountpoint pin, the full shape).
+    mount_attempts=0
+    mount_attempt_count() { printf '%s\n' "$mount_attempts"; }
     mount_recorded() {
+        mount_attempts=$((mount_attempts + 1))
         [[ "$2" == "$TARGET_ROOT/home" ]] \
             && { mkdir -p "$TARGET_ROOT/home/user/restore-home/Documents"; :; }
         return 0
     }
     mount_target_btrfs_subvolumes ro
+    [[ "$(mount_attempt_count)" == 5 ]] \
+        || { echo "FAIL: the full TUXEDO fstab must drive all five subvolume mounts (got $(mount_attempt_count))" >&2; exit 1; }
     out="$(browse_target_directory_emit /)"
     root_decoded="$(printf '%s\n' "$out" | while IFS= read -r l; do
         [[ "$l" == $'BROWSE_ENTRY\t'* ]] || continue
@@ -2019,9 +2031,13 @@ trap cleanup_browse_layout EXIT
 
     # 1b. the failed-mount honest error (the A/B discriminator): a stub that
     # FAILS the /home mount must record the failure and the emit must name it
-    # — never a silent empty listing (the pre-fix shape).
+    # — never a silent empty listing (the pre-fix shape).  The OTHER four
+    # subvolumes stay mounted (the asymmetry guard: one failure must not
+    # blank the siblings).
     BROWSE_SUBVOL_MOUNT_FAILURES=""
+    mount_attempts=0
     mount_recorded() {
+        mount_attempts=$((mount_attempts + 1))
         [[ "$2" == "$TARGET_ROOT/home" ]] && return 1
         return 0
     }
@@ -2032,6 +2048,10 @@ trap cleanup_browse_layout EXIT
     fi
     grep -q "could not be mounted read-only" <<<"$BROWSE_EMIT_ERROR" \
         || { echo "FAIL: the failed-mount error must name the mount failure (got: $BROWSE_EMIT_ERROR)" >&2; exit 1; }
+    # The sibling subvolume /root still lists (the asymmetry must never be a
+    # silent blank for the siblings either — the failure is per mountpoint).
+    grep -q '^/root$' <<<"$BROWSE_SUBVOL_MOUNT_FAILURES" \
+        && { echo 'FAIL: a healthy sibling subvolume must not be recorded as failed' >&2; exit 1; }
 
     # 1c. the absent-mountpoint guard: a failing mkdir must skip the
     # subvolume mount (the recorded failure + the continue), never die the
@@ -2046,6 +2066,112 @@ trap cleanup_browse_layout EXIT
     grep -q '/home' <<<"$BROWSE_SUBVOL_MOUNT_FAILURES" \
         || { echo 'FAIL: the absent-mountpoint /home must be recorded as a failed subvolume mount' >&2; exit 1; }
     unset -f mkdir
+) || exit 1
+
+# --- the bounded-retry recovery branch (the round-5 retry pin): a /home  ---
+# --- mount that FAILS once then succeeds is retried exactly once (one    ---
+# --- settle), the dest is registered in TARGET_DATA_MOUNTS exactly ONCE, ---
+# --- and no failure is recorded.  A/B: against the pre-round-5 single-   ---
+# --- attempt shape (fail -> record failure -> continue, no retry) every  ---
+# --- assertion fails: 1 attempt (not 2), 0 settles, the /home dest never ---
+# --- registers, and BROWSE_SUBVOL_MOUNT_FAILURES carries /home.          ---
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    retry_root="$(mktemp -d)"
+    trap 'rm -rf -- "$retry_root"' EXIT
+    TARGET_ROOT="$retry_root/retry"
+    ROOT_CANONICAL="/dev/fake-loop"
+    mkdir -p "$TARGET_ROOT/etc" "$TARGET_ROOT/home" "$TARGET_ROOT/root"
+    printf 'PRETTY_NAME="retry"\n' > "$TARGET_ROOT/etc/os-release"
+    printf '/dev/fake-loop /home btrfs subvol=/@home,defaults 0 0\n' > "$TARGET_ROOT/etc/fstab"
+    printf '/dev/fake-loop /root btrfs subvol=/@root,defaults 0 0\n' >> "$TARGET_ROOT/etc/fstab"
+    resolve_fstab_source() { printf '/dev/fake-loop\n'; }
+    is_block_device() { return 0; }
+    canonical_block() { printf '/dev/fake-loop\n'; }
+    lsblk() { printf 'btrfs\n'; }
+    mountpoint() { return 1; }
+    BROWSE_SUBVOL_MOUNT_FAILURES=""
+    TARGET_DATA_MOUNTS=()
+    home_attempts=0
+    settle_calls=0
+    sleep() { settle_calls=$((settle_calls + 1)); }
+    mount_recorded() {
+        if [[ "$2" == "$TARGET_ROOT/home" ]]; then
+            home_attempts=$((home_attempts + 1))
+            [[ "$home_attempts" -ge 2 ]] && return 0
+            return 1
+        fi
+        return 0
+    }
+    mount_target_btrfs_subvolumes ro
+    [[ "$home_attempts" == 2 ]] \
+        || { echo "FAIL: a once-failing /home mount must be retried exactly once (attempts=$home_attempts)" >&2; exit 1; }
+    [[ "$settle_calls" == 1 ]] \
+        || { echo "FAIL: the retry must settle exactly once between the attempts (settles=$settle_calls)" >&2; exit 1; }
+    [[ "$(grep -Fxc "$TARGET_ROOT/home" <<<"$(printf '%s\n' "${TARGET_DATA_MOUNTS[@]:-}")")" == 1 ]] \
+        || { echo 'FAIL: the recovered /home dest must be registered in TARGET_DATA_MOUNTS exactly once' >&2; exit 1; }
+    [[ "${#TARGET_DATA_MOUNTS[@]}" == 2 ]] \
+        || { echo "FAIL: both dests must register after the recovery (${#TARGET_DATA_MOUNTS[@]})" >&2; exit 1; }
+    grep -q '/home' <<<"$BROWSE_SUBVOL_MOUNT_FAILURES" \
+        && { echo 'FAIL: a recovered mount must not be recorded as a failure' >&2; exit 1; }
+    unset -f sleep
+) || exit 1
+
+# --- the REAL prepare_target skip-fstab guard (the round-5 Finding B pin): ---
+# --- the skip-fstab invocation mounts the root WITHOUT the fstab subvolume  ---
+# --- /data mounts (the read-only boot-inventory fast path) and the plain    ---
+# --- invocation (the 20-strong call-site class) mounts the FULL set.  The   ---
+# --- recorder stubs observe the guard's dispatch — behavioral, not a grep.  ---
+# --- A/B: against the round-5 arithmetic guard (`if (( skip_fstab_mounts == ---
+# --- 0 ))`) the FIRST call dies under the helper's set -Eeuo pipefail with  ---
+# --- `skip: unbound variable` (rc 1, the lethal guard), and under non-fatal ---
+# --- semantics the guard is inert so the subvol_calls==0 assertion fails;   ---
+# --- a removed guard fails the same assertion (the mounts always run).      ---
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    STATE_ROOT="$browse_layout_root/state"
+    mkdir -p "$STATE_ROOT"
+    TARGET_DISK="/dev/fake-disk"
+    ROOT_DEVICE="/dev/fake-loop"
+    canonical_block() { printf '/dev/fake-loop\n'; }
+    preferred_block_path() { printf '/dev/fake-loop\n'; }
+    assert_target_not_host() { return 0; }
+    same_single_top_disk() { return 0; }
+    sweep_stale_target_mounts() { return 0; }
+    isolate_session_mount_tree() { return 0; }
+    device_external_mount_target() { return 1; }
+    lsblk() { printf 'ext4\n'; }
+    # The root mount "succeeds" by exposing the installed-root evidence; the
+    # prepare_target OS detection then confirms it (the real read_target_os).
+    mount_recorded() {
+        mkdir -p "$2/etc"
+        printf 'PRETTY_NAME="guard-fixture"\n' > "$2/etc/os-release"
+        return 0
+    }
+    subvol_calls=0
+    data_calls=0
+    mount_target_btrfs_subvolumes() { subvol_calls=$((subvol_calls + 1)); }
+    mount_target_data_partitions() { data_calls=$((data_calls + 1)); }
+
+    # the skip-fstab invocation: the root mounts, the fstab mounts do NOT.
+    prepare_target ro skip-fstab
+    skip_root="$TARGET_ROOT"
+    [[ -f "$skip_root/etc/os-release" ]] \
+        || { echo 'FAIL: the skip-fstab invocation did not mount the target root' >&2; exit 1; }
+    [[ "$subvol_calls" == 0 && "$data_calls" == 0 ]] \
+        || { echo "FAIL: the skip-fstab invocation must mount only the root (subvol=$subvol_calls data=$data_calls)" >&2; exit 1; }
+
+    # the plain invocation (the 20-strong call-site class): the FULL set runs.
+    TARGET_DISK="/dev/fake-disk"
+    ROOT_DEVICE="/dev/fake-loop"
+    prepare_target ro
+    plain_root="$TARGET_ROOT"
+    [[ -f "$plain_root/etc/os-release" ]] \
+        || { echo 'FAIL: the plain invocation did not mount the target root' >&2; exit 1; }
+    [[ "$subvol_calls" == 1 && "$data_calls" == 1 ]] \
+        || { echo "FAIL: the plain invocation must mount the full set (subvol=$subvol_calls data=$data_calls)" >&2; exit 1; }
 ) || exit 1
 
 # --- the foreign-mount adoption preference: the os-release view wins --------
