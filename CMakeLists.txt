@@ -503,7 +503,7 @@ add_test(NAME boot-bitch-efi-label-update
 # to Development/scripts/ (never published); Development/scripts/dev-check.sh
 # runs them on every tier.
 set_tests_properties(boot-bitch-chroot-shell-contract
-    PROPERTIES LABELS "fast")
+    PROPERTIES LABELS "fast" TIMEOUT 40)
 set_tests_properties(boot-bitch-display-manager-contract
     PROPERTIES LABELS "fast")
 set_tests_properties(boot-bitch-filesystem-repair-contract

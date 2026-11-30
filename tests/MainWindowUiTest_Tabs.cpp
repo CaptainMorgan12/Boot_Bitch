@@ -63,8 +63,9 @@ void MainWindowUiTest::snapshotsTabVisibilityFollowsSnapshotCapability()
         QVERIFY(!tabIsPresent(window, window.m_snapshotsPage));
     }
 
-    // Available capability but NO inventory yet: the tab stays hidden until
-    // the inventory completes (the inventory drives the visibility).
+    // Available capability but NO inventory yet and no store presence: the
+    // tab stays hidden (the inventory/store terms drive that state — the
+    // capability alone proves nothing for an already-enabled scope).
     {
         MainWindow window;
         window.show();
@@ -78,6 +79,28 @@ void MainWindowUiTest::snapshotsTabVisibilityFollowsSnapshotCapability()
 
         QVERIFY(!window.snapshotsTabVisible());
         QVERIFY(!tabIsPresent(window, window.m_snapshotsPage));
+    }
+
+    // The round-9-snapshot finding 2: a snapshot-CAPABLE scope with NO
+    // snapshots yet (the fresh-restore empty store) SHOWS the tab when the
+    // helper proved the enable path — the enable-able reason + the derived
+    // package side-channel + the config-only Enable channel (the
+    // round-142/143 full-enable contract); the pre-fix rule hid the tab.
+    {
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/false);
+        QString evidence = capabilityEvidence(false, true);
+        evidence += QStringLiteral("Snapshot rollback: unavailable|reason:no-snapper-root-config\n");
+        evidence += QStringLiteral("Repair capability evidence snapshot-enable-packages: snapper btrfs-progs|available\n");
+        evidence += QStringLiteral("Repair capability evidence snapshot-config-enableable: available\n");
+        cacheRepairEvidence(window, evidence);
+        window.refreshCapabilities();
+
+        QVERIFY(window.snapshotsTabVisible());
+        QVERIFY(tabIsPresent(window, window.m_snapshotsPage));
     }
 
     // A completed inventory shows the tab even when the rollback is refused

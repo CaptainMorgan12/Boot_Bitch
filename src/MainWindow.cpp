@@ -8782,9 +8782,9 @@ MainWindow::MainWindow(QWidget *parent)
     connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) {
         QWidget *page = m_tabs->widget(index);
         if (page == m_snapshotsPage) {
-            // Round 54 (the demand-driven inventory): the full snapshot
-            // inventory loads on the tab's ENTRY, never the environment
-            // validation (the bounded store probe owns that phase).
+            // Scope entry owns the automatic background preload. Tab entry
+            // retries only an unsatisfied load; the generation/in-flight
+            // guards make an already-completed preload a no-op.
             QTimer::singleShot(0, this, [this] { resizeSnapshotRows(); });
             QTimer::singleShot(0, this, &MainWindow::scheduleSnapshotPreload);
         }
@@ -9015,6 +9015,16 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
         && (event->type() == QEvent::Resize || event->type() == QEvent::LayoutRequest
             || event->type() == QEvent::Show)) {
         applyDiagnosticsStackedContentFloor();
+    }
+    // Round 9 + round 10 (T3.22/T3.20, Repair-scoped): the Repair scroll
+    // content's own Resize/LayoutRequest/Show re-apply its floor the same way —
+    // the wrapped banner's growth and the Selected-tool text's re-wrap fire the
+    // LayoutRequest (their text changes and wrap re-pins never fire a window
+    // resizeEvent).
+    if (m_repairScrollContent && watched == m_repairScrollContent
+        && (event->type() == QEvent::Resize || event->type() == QEvent::LayoutRequest
+            || event->type() == QEvent::Show)) {
+        applyRepairScrollContentFloor();
     }
     // Keep the shrink-only columns and the stretched Status column in step with
     // the pane width; a wrap-width change also changes the wrapped row heights.
@@ -9900,6 +9910,7 @@ QWidget *MainWindow::buildRepairPage()
     auto *content = new QWidget;
     content->setMinimumWidth(0);
     content->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    m_repairScrollContent = content;
     auto *layout = new QVBoxLayout(content);
     layout->setContentsMargins(0, 0, 6, 0);
     layout->setSpacing(8);
@@ -10185,11 +10196,17 @@ QWidget *MainWindow::buildRepairPage()
     detailHeader->addWidget(m_repairToolButton, 0, Qt::AlignVCenter);
     detailLayout->addLayout(detailHeader);
 
-    m_repairToolDescription = subtleLabel(tr("Select a tool to review its repair action."));
+    // The Selected-tool text must report its REAL wrapped height at the live
+    // pane width. Bare selectable wrapped QLabels report the construction-width
+    // trap minimum instead, so the detail layout's trailing stretch consumed
+    // the space the text needed and the nested splitter/outer scroll floor
+    // under-measured every long description/status (the T3.20 class).
+    m_repairToolDescription = new WrappedDialogLabel(
+        tr("Select a tool to review its repair action."));
     m_repairToolDescription->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Minimum);
     detailLayout->addWidget(m_repairToolDescription);
 
-    m_repairToolPlanStatus = subtleLabel(QString());
+    m_repairToolPlanStatus = new WrappedDialogLabel;
     QFont planStatusFont = m_repairToolPlanStatus->font();
     planStatusFont.setBold(true);
     m_repairToolPlanStatus->setFont(planStatusFont);
@@ -14921,10 +14938,12 @@ bool MainWindow::exitHostMaintenanceMode()
     // and re-entering Host Maintenance shows the banner again.
     updateHostRebootBanner();
     // Leaving host scope restores the ordinary target snapshot STORE probe
-    // (the bounded round-54 validation check); the full inventory loads on
-    // the Snapshots tab's demand.
+    // (the bounded round-54 validation check) and preloads the full inventory
+    // once for the restored scope. The tab-entry scheduler remains as a
+    // fallback; the generation/in-flight guards deduplicate the two paths.
     updateSnapshotControls();
     probeSnapshotStorePresence();
+    scheduleSnapshotPreload();
     // The firmware-entry page re-renders the restored target's cached
     // inventories (or resets when none are cached) through the scope guard.
     updateBootEntriesControls();
@@ -15039,9 +15058,17 @@ void MainWindow::selectHostForMaintenance()
     // Show a previously staged rollback reminder again and load the
     // running-host snapshot inventory. The scope identity change must be
     // observed before scheduling so the generation guard serves host scope.
+    // Round 9-snapshot (finding 1): the background scope-entry PRELOAD was
+    // missing here (the round-54 demand-driven redesign kept only the
+    // bounded store probe + the tab-entry load) — the restored schedule
+    // auto-loads the inventory on entry so the tab is populated when the
+    // user opens it; scope entry owns ONE automatic background inventory
+    // load, and the tab-entry demand load stays (the generation guard makes
+    // it a no-op after a completed entry load).
     updateHostRebootBanner();
     updateSnapshotControls();
     probeSnapshotStorePresence();
+    scheduleSnapshotPreload();
     // The firmware-entry page enables its actions only once the host scope is
     // committed; re-evaluate it on entry.
     updateBootEntriesControls();
@@ -15497,6 +15524,11 @@ void MainWindow::setPreviewTarget()
     appendLog(message);
     statusBar()->showMessage(tr("Repair drive selected: %1").arg(disk.path), 4000);
     probeSnapshotStorePresence();
+    // Target scope entry preloads the inventory in the background just like
+    // Host Maintenance; the tab-entry path only retries an unsatisfied load.
+    // updateTargetLabels() above already ran updateSnapshotControls(), so the
+    // NEW target's scope generation is active before this schedule.
+    scheduleSnapshotPreload();
     scheduleEvidenceRefresh(QStringLiteral("repair target selection changed"), /*force=*/true);
     // The committed component is either an unlocked Linux filesystem or the
     // physical disk itself (blank/data target). A locked LUKS container can
@@ -19465,8 +19497,8 @@ void MainWindow::resolveDeferredSnapshotQueuedState(const QString &reason)
 // Round 54 (the bounded environment validation): the validation phase
 // checks the snapshot STORE's presence only — the bounded dir listing (the
 // subdirectory count, never the per-snapshot info.xml reads that made the
-// 339-snapshot store stall the validation).  The full inventory loads on the
-// Snapshots tab's DEMAND through scheduleSnapshotPreload.
+// 339-snapshot store stall the validation). The full inventory preloads on
+// scope entry through scheduleSnapshotPreload; tab entry retries it on demand.
 void MainWindow::probeSnapshotStorePresence()
 {
     const QString scopeKey = snapshotScopeKey();
@@ -20885,21 +20917,47 @@ bool MainWindow::manualSnapshotCreateAvailable(QString *reason) const
             : tr("Run read-only diagnostics for the selected target first.")));
 }
 
-// The Snapshots tab is reachable only when rollback is actually available for
-// the active scope. Every other state — non-Btrfs, no store, no top-level root,
-// missing evidence AND a missing producer tool (snapper / btrfs-progs) — hides
-// the tab entirely: the install affordance lives in the Boot capabilities
-// table, and a hidden tab must never show an empty snapshot list that implies
-// availability.
+// The Snapshots tab is reachable when the active scope has an inventory/store
+// to display OR when the cached capability evidence proves the guarded
+// first-snapshot Enable/Install action is available. Non-Btrfs scopes,
+// stale/missing evidence and enable-able reasons WITHOUT the helper's
+// repository side-channel stay hidden (fail closed).
 bool MainWindow::snapshotsTabVisible() const
 {
-    // The tab carries the READ-ONLY snapshot inventory, so it is shown
-    // whenever the completed inventory found at least one snapshot.  The
+    // The store presence and the completed inventory keep their terms; the
     // rollback ACTION keeps its own guard (snapshotRollbackAvailable) with
-    // its specific reason — a scope whose rollback is refused (separate
-    // /boot, non-@ root, no snapper config) still shows its snapshots and
-    // the exact refusal on the Rollback button.
-    return m_snapshotStorePresent || m_snapshotInventoryCount > 0;
+    // its specific reason — a scope whose rollback is refused still shows a
+    // discovered inventory and the exact refusal on the Rollback button.
+    return m_snapshotStorePresent || m_snapshotInventoryCount > 0
+        || snapshotScopeCapable();
+}
+
+// Whether the active scope's cached evidence offers the guarded first-snapshot
+// path. A snapshot-capable scope with NO snapshots yet must not lose that path
+// merely because its store is empty. Reuse the Boot capabilities parser so this
+// is TRUE exactly when its Snapshot rollback row offers Enable/Install: the
+// derived packages are repository-proven, and the config-only Enable channel is
+// present when the packages already exist. The action dispatches
+// enable-snapshot-config / enable-host-snapshot-config.
+bool MainWindow::snapshotScopeCapable() const
+{
+    if (!m_hostMaintenanceMode
+        && m_targetDiagnosticCacheIdentity != currentTargetDiagnosticCacheIdentity()) {
+        return false;
+    }
+    const QMap<QString, QString> &cache = m_hostMaintenanceMode
+        ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QList<Capability> capabilities = CapabilityChecker::capabilitiesFromRepairEvidence(
+        cache.value(QStringLiteral("capabilities")), cache.value(QStringLiteral("backend")),
+        m_hostMaintenanceMode ? QCoreApplication::translate("CapabilityChecker", "Host") : QString(),
+        /*targetScope=*/!m_hostMaintenanceMode);
+    for (const Capability &capability : capabilities) {
+        if (!capability.available
+            && (capability.enableSnapshotConfig || capability.snapshotFullEnable)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // The EFI boot entries tab has something to display only when the cached
@@ -33188,6 +33246,98 @@ void MainWindow::applyDiagnosticsStackedContentFloor()
             if (m_diagnosticSplitter
                 && m_diagnosticSplitter->orientation() == Qt::Vertical) {
                 applyDiagnosticsStackedContentFloor();
+            }
+        });
+    }
+}
+
+// Round 9 + round 10 (the T3.22/T3.20 classes, Repair-only): the Repair
+// scroll-content minimum raised to the REAL laid-out requirement at the current
+// width — every visible row (the heading and the wrapped reboot banner) plus
+// both splitter levels' real content floors. Round 9 covered the banner's
+// growth; round 10 covers the bottom Selected-tool box too, whose long
+// description/status can otherwise be clipped INSIDE an already-reachable frame.
+//
+// The requirement is measured from the SETTLED layout, never a
+// construction-time estimate. The splitter is the only stretch item (the slack
+// absorber), so the pass is CONVERGENT and idempotent: the scroll-content floor
+// only raises, the nested pane floors track wrapped content in both directions,
+// a no-change pass schedules nothing, and the deferred re-apply self-terminates.
+// Nothing shared moves: the other tabs' floor/height/splitter code is untouched.
+void MainWindow::applyRepairScrollContentFloor()
+{
+    if (!m_repairScrollContent || !m_repairVerticalSplitter || !m_repairSplitter) {
+        return;
+    }
+    QLayout *contentLayout = m_repairScrollContent->layout();
+    if (!contentLayout) {
+        return;
+    }
+
+    bool changed = false;
+    auto *detailBox = m_repairToolDescription
+        ? qobject_cast<QGroupBox *>(m_repairToolDescription->parentWidget()) : nullptr;
+    auto *toolBox = m_repairToolTree
+        ? qobject_cast<QGroupBox *>(m_repairToolTree->parentWidget()) : nullptr;
+    if (detailBox && toolBox) {
+        // The authored floors stay the BASE. A bare fixed 180/380 floor lets
+        // QSplitter allocate below the corrected wrapped-label minimums, so
+        // propagate the LIVE detail requirement through BOTH splitter levels.
+        // Re-apply in both directions: selecting a shorter tool or widening the
+        // pane releases the extra room again, while no text is ever squeezed.
+        const int detailMinimum = qMax(180, detailBox->minimumSizeHint().height());
+        if (detailBox->minimumHeight() != detailMinimum) {
+            detailBox->setMinimumHeight(detailMinimum);
+            changed = true;
+        }
+        const int toolMinimum = qMax(toolBox->minimumHeight(),
+                                     toolBox->minimumSizeHint().height());
+        const bool stacked = m_repairSplitter->orientation() == Qt::Vertical;
+        const int baseMinimum = stacked ? 380 : 240;
+        const int contentMinimum = stacked
+            ? toolMinimum + m_repairSplitter->handleWidth() + detailMinimum
+            : qMax(toolMinimum, detailMinimum);
+        const int innerMinimum = qMax(baseMinimum, contentMinimum);
+        if (m_repairSplitter->minimumHeight() != innerMinimum) {
+            m_repairSplitter->setMinimumHeight(innerMinimum);
+            changed = true;
+        }
+
+        // Mirror updateFullRepairPlanHeight()'s existing stack formula: the
+        // plan's measured 2-row growth cap + handle + the lower pane's LIVE
+        // floor. Before that cap exists, leave the outer pass to the plan-height
+        // function rather than mistaking QWIDGETSIZE_MAX for a real cap.
+        const int planGrowthCap = m_fullRepairPlanBox
+            ? m_fullRepairPlanBox->maximumHeight() : -1;
+        if (planGrowthCap > 0 && planGrowthCap < QWIDGETSIZE_MAX) {
+            const int outerMinimum = planGrowthCap
+                + m_repairVerticalSplitter->handleWidth() + innerMinimum;
+            if (m_repairVerticalSplitter->minimumHeight() != outerMinimum) {
+                m_repairVerticalSplitter->setMinimumHeight(outerMinimum);
+                changed = true;
+            }
+        }
+    }
+
+    // The requirement IS the content layout's own live total minimum at the
+    // current width — every content row plus the splitter item's real minimum
+    // (the runtime fractional-pane minimum AND the panes' own minimums — never
+    // a separate estimate). Reading the layout's own value keeps the floor
+    // byte-exact with what the layout will lay out, so the last row can never
+    // be laid out below the scroll range (the T3.22 rule).
+    const int requirement = contentLayout->totalMinimumSize().height();
+    const int minimum = qMax(m_repairScrollContent->minimumHeight(), requirement);
+    if (minimum != m_repairScrollContent->minimumHeight()) {
+        m_repairScrollContent->setMinimumHeight(minimum);
+        changed = true;
+    }
+    // One deferred re-apply after the layout settles: wrapped labels and the
+    // scrollbar gutter re-measure one turn after the pass that engaged them.
+    // The deferred pass recomputes the same convergent values, so it terminates.
+    if (changed) {
+        QTimer::singleShot(0, this, [this] {
+            if (m_repairScrollContent) {
+                applyRepairScrollContentFloor();
             }
         });
     }

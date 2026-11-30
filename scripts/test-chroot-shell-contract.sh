@@ -4,6 +4,29 @@
 # per-disk lock helpers assign fds through printf -v (dynamic fdvar), which
 # ShellCheck cannot follow either.
 # shellcheck disable=SC1090,SC2034,SC2154
+
+# Global wall-time backstop. The contract normally completes in ~6 s, but a
+# blocked FIFO/protocol reader must never leave CTest waiting forever on this
+# process's output pipe. The outer invocation enters a fresh timeout process
+# group; on expiry TERM reaches the fixture tree, with a KILL escalation 2 s
+# later. The named rc is reported loudly with the actual budget. CTest carries
+# a slightly larger outer TIMEOUT as an independent final guard.
+contract_wall_seconds="${BOOT_BITCH_CHROOT_CONTRACT_WALL_SECONDS:-30}"
+if [[ ! "$contract_wall_seconds" =~ ^[1-9][0-9]*$ ]]; then
+    echo "FAIL: BOOT_BITCH_CHROOT_CONTRACT_WALL_SECONDS must be a positive integer (got '$contract_wall_seconds')." >&2
+    exit 2
+fi
+if [[ "${BOOT_BITCH_CHROOT_CONTRACT_BACKSTOP_ACTIVE:-0}" != "1" ]]; then
+    BOOT_BITCH_CHROOT_CONTRACT_BACKSTOP_ACTIVE=1 \
+        timeout --signal=TERM --kill-after=2s "${contract_wall_seconds}s" \
+        bash -- "${BASH_SOURCE[0]}" "$@"
+    contract_rc=$?
+    if (( contract_rc == 124 || contract_rc == 137 )); then
+        echo "FAIL: chroot-shell contract exceeded its global ${contract_wall_seconds}s wall-time budget (rc=$contract_rc)." >&2
+    fi
+    exit "$contract_rc"
+fi
+unset contract_wall_seconds
 set -euo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -476,6 +499,20 @@ HELPER_GLOBALS_RESTORE="$(
 reset_helper_state()
 {
     eval "$HELPER_GLOBALS_RESTORE"
+}
+
+# Reap every still-live direct fixture job and its descendants. Fixtures whose
+# broker/runner topology owns background readers install this as their EXIT
+# trap: a normal return, assertion failure or signal can never strand a reader
+# with the contract's stdout/stderr pipe still open.
+reap_contract_jobs()
+{
+    local pids="" pid=""
+    pids="$(jobs -pr)"
+    for pid in $pids; do
+        terminate_helper_tree "$pid"
+    done
+    wait 2>/dev/null || true
 }
 
 # populate_writable_dev copies the host device tree without recursing into the
@@ -1654,7 +1691,11 @@ lock_root="$(mktemp -d)"
 mkdir -p "$lock_root/broker"
 (
     reset_helper_state
-    trap - EXIT INT TERM HUP
+    # This fixture drives a REAL read-only diagnostic dispatch: its output
+    # forwarder and protocol input pump are background readers. Reap any
+    # survivor (and every descendant) on every subshell exit path.
+    trap reap_contract_jobs EXIT
+    trap - INT TERM HUP
     STATE_ROOT="$lock_root/broker"
     mkdir -p "$STATE_ROOT"
     ensure_state_root() { :; }
@@ -2282,7 +2323,14 @@ trap cleanup_browse_layout EXIT
     sleep 300 &
     recycled_pid=$!
     printf '%s\n' "$recycled_pid" > "$STATE_ROOT/session.RECY03/owner.pid"
-    cleanup_live() { kill "$live_pid" "$recycled_pid" 2>/dev/null || true; wait 2>/dev/null || true; }
+    cleanup_live() {
+        # session-helper.LIVE01 forks `sleep 300`; killing only its Bash parent
+        # strands that grandchild with the CTest output pipe open. Snapshot and
+        # terminate BOTH complete fixture trees before waiting for the jobs.
+        terminate_helper_tree "$live_pid"
+        terminate_helper_tree "$recycled_pid"
+        reap_contract_jobs
+    }
     trap 'cleanup_live; rm -rf -- "$sweep_root"' EXIT
 
     # The liveness probe itself (the guard the sweep consumes): live helper

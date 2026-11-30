@@ -514,6 +514,11 @@ private:
     // Logical tab visibility (the read-only test seam): true only when the
     // tab has something to show, independent of the tab-bar's actual index.
     bool snapshotsTabVisible() const;
+    // Whether the active scope's cached evidence offers the guarded
+    // first-snapshot Enable/Install action. This uses the same parser and
+    // fail-closed side-channels as the Boot capabilities row, so an empty
+    // store stays reachable exactly when that row offers the enable flow.
+    bool snapshotScopeCapable() const;
     bool bootEntriesTabVisible() const;
     // Stable logical-tab model. The AppTab enum stays the fixed logical index;
     // these map between the logical identity and the QTabWidget's actual index
@@ -1855,6 +1860,12 @@ private:
     // moves: the 480x500 window minimum and the splitter's 350/330 floors
     // stay byte-unchanged.
     void applyDiagnosticsStackedContentFloor();
+    // Round 9 + round 10 (T3.22/T3.20, Repair-only): the Repair scroll-content
+    // minimum raised to the REAL laid-out requirement at the current width —
+    // every visible row plus BOTH splitter levels' live content floors. The
+    // wrapped reboot banner and the bottom Selected-tool description/status
+    // stay fully reachable; no shared layout/height/splitter code is touched.
+    void applyRepairScrollContentFloor();
     void updateFullRepairSummary();
     void updateFullRepairPlanHeight();
     void updateSettingsSplitterDefaults();
@@ -1951,6 +1962,9 @@ private:
     // in the stacked branch of updateResponsiveLayout, cleared side-by-side).
     QWidget *m_diagnosticsScrollContent = nullptr;
     int m_diagnosticsStackedContentFloor = 0;
+    // Round 9 (the T3.22 class): the Repair page's scroll-area content
+    // widget — the repair-side floor pass target (the wrapped reboot banner).
+    QWidget *m_repairScrollContent = nullptr;
     QWidget *m_bootEntriesPage = nullptr;
     QWidget *m_repairPage = nullptr;
     QWidget *m_snapshotsPage = nullptr;
