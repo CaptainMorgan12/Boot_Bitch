@@ -9916,26 +9916,28 @@ QWidget *MainWindow::buildRepairPage()
     // F1 (round-6 follow-up — the user's TUXEDO finding): the generalized
     // per-repair reboot-required banner lives on the REPAIR tab — a system
     // WITHOUT Btrfs snapshots has no Snapshots tab, so the evidence would be
-    // invisible there.  The round-231 structural form is kept intact: the
-    // wrapped info line owns the FULL banner width on the top row and the
-    // Reboot Now/Later row is its own right-anchored container below, so the
-    // line and its buttons are ONE unit (never the line shifted up and apart
-    // from the buttons).  The frame hugs its content (the word-wrapped label,
-    // no stretch) and stays hidden unless a host-scope pending set exists;
-    // the Snapshots tab keeps its OWN rollback-only banner (the rollback
-    // staging message + Cancel un-stage — nothing generalized there).
+    // invisible there.  Round 8 (the user's layout refinement): the message
+    // and the Reboot Now/Later buttons share ONE row — the message label
+    // wraps to the available width BESIDE the right-anchored buttons and
+    // never pushes them onto a separate line (the round-231 stacked form is
+    // deliberately NOT used here; the Snapshots tab keeps its own
+    // rollback-only stacked banner).  The label is a WrappedDialogLabel (the
+    // wrapped-at-real-width hint class): its bounded natural-width hint
+    // cannot claim the row for itself, the (Preferred, Minimum) policy +
+    // zero minimum width let it shrink inside the row, and the stretch
+    // hands it exactly the remaining width so the text wraps there.  The
+    // frame hugs the row (margins + max(label, buttons)); it stays hidden
+    // unless a host-scope pending set exists.
     m_repairRebootBanner = new QFrame;
     m_repairRebootBanner->setObjectName(QStringLiteral("repairRebootBanner"));
     m_repairRebootBanner->setFrameShape(QFrame::StyledPanel);
     m_repairRebootBanner->setFrameShadow(QFrame::Plain);
-    auto *repairRebootBannerLayout = new QVBoxLayout(m_repairRebootBanner);
+    auto *repairRebootBannerLayout = new QHBoxLayout(m_repairRebootBanner);
     repairRebootBannerLayout->setContentsMargins(10, 8, 10, 8);
     repairRebootBannerLayout->setSpacing(8);
-    m_repairRebootBannerLabel = new QLabel;
-    m_repairRebootBannerLabel->setWordWrap(true);
-    m_repairRebootBannerLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_repairRebootBannerLabel = new WrappedDialogLabel;
     m_repairRebootBannerLabel->setAccessibleName(QStringLiteral("Reboot required"));
-    repairRebootBannerLayout->addWidget(m_repairRebootBannerLabel);
+    repairRebootBannerLayout->addWidget(m_repairRebootBannerLabel, 1);
     m_repairRebootNowButton = new ElidedPushButton(themedIcon(QStringLiteral("system-reboot")), tr("Reboot Now"));
     m_repairRebootNowButton->setToolTip(tr("Reboot the host after confirmation; all users are signed out."));
     m_repairRebootLaterButton = new ElidedPushButton(tr("Later"));
@@ -9948,15 +9950,8 @@ QWidget *MainWindow::buildRepairPage()
         updateHostRebootBanner();
         statusBar()->showMessage(tr("Reboot reminder hidden; the pending repairs stay in effect until the host is rebooted."), 5000);
     });
-    auto *repairRebootButtonRow = new QWidget(m_repairRebootBanner);
-    repairRebootButtonRow->setObjectName(QStringLiteral("repairRebootBannerButtonRow"));
-    auto *repairRebootButtonRowLayout = new QHBoxLayout(repairRebootButtonRow);
-    repairRebootButtonRowLayout->setContentsMargins(0, 0, 0, 0);
-    repairRebootButtonRowLayout->setSpacing(8);
-    repairRebootButtonRowLayout->addStretch(1);
-    repairRebootButtonRowLayout->addWidget(m_repairRebootNowButton);
-    repairRebootButtonRowLayout->addWidget(m_repairRebootLaterButton);
-    repairRebootBannerLayout->addWidget(repairRebootButtonRow);
+    repairRebootBannerLayout->addWidget(m_repairRebootNowButton, 0, Qt::AlignVCenter);
+    repairRebootBannerLayout->addWidget(m_repairRebootLaterButton, 0, Qt::AlignVCenter);
     m_repairRebootBanner->setVisible(false);
     layout->addWidget(m_repairRebootBanner);
 
