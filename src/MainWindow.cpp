@@ -33261,8 +33261,9 @@ void MainWindow::applyDiagnosticsStackedContentFloor()
 // The requirement is measured from the SETTLED layout, never a
 // construction-time estimate. The splitter is the only stretch item (the slack
 // absorber), so the pass is CONVERGENT and idempotent: the scroll-content floor
-// only raises, the nested pane floors track wrapped content in both directions,
-// a no-change pass schedules nothing, and the deferred re-apply self-terminates.
+// tracks the current requirement in BOTH directions (it is not a high-water
+// mark), the nested pane floors track wrapped content in both directions, a
+// no-change pass schedules nothing, and the deferred re-apply self-terminates.
 // Nothing shared moves: the other tabs' floor/height/splitter code is untouched.
 void MainWindow::applyRepairScrollContentFloor()
 {
@@ -33326,9 +33327,26 @@ void MainWindow::applyRepairScrollContentFloor()
     // byte-exact with what the layout will lay out, so the last row can never
     // be laid out below the scroll range (the T3.22 rule).
     const int requirement = contentLayout->totalMinimumSize().height();
-    const int minimum = qMax(m_repairScrollContent->minimumHeight(), requirement);
-    if (minimum != m_repairScrollContent->minimumHeight()) {
-        m_repairScrollContent->setMinimumHeight(minimum);
+    // Re-apply the CURRENT width's requirement in both directions. Keeping the
+    // greater of the old and new values made the narrow wrapped layout a
+    // permanent high-water mark: widening re-arranged the tools side by side,
+    // but their old floor kept hundreds of pixels of blank scroll range alive.
+    // The authored pane floors remain the bases inside `requirement`.
+    if (m_repairScrollContent->minimumHeight() != requirement) {
+        m_repairScrollContent->setMinimumHeight(requirement);
+        changed = true;
+    }
+    // QScrollArea also grows a resizable widget to its sizeHint(). The plan's
+    // QGroupBox hint is the known wrapped-label-inflated value (not the real
+    // hug measured by updateFullRepairPlanHeight), so leaving that hint
+    // unconstrained recreates blank scroll range even after the floor shrinks.
+    // Bound the content to the CURRENT requirement, or to the viewport when
+    // everything fits; the requirement already includes the plan's +2-row cap.
+    const int viewportHeight = m_repairScrollContent->parentWidget()
+        ? m_repairScrollContent->parentWidget()->height() : 0;
+    const int contentHeight = qMax(requirement, viewportHeight);
+    if (m_repairScrollContent->maximumHeight() != contentHeight) {
+        m_repairScrollContent->setMaximumHeight(contentHeight);
         changed = true;
     }
     // One deferred re-apply after the layout settles: wrapped labels and the
