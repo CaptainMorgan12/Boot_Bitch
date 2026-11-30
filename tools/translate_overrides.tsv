@@ -2648,3 +2648,4 @@ source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
 Browse the repaired system's folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.																							通过临时只读挂载浏览已修复系统的文件夹。浏览不会写入任何内容，每次复制都会在写入前重新校验所选路径。
 Open a read-only folder view; the mount is released when the browser closes.																							打开只读文件夹视图；浏览器关闭时释放挂载。
 The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.																							所选修复文件系统在整个浏览会话期间以只读方式挂载。浏览器关闭时释放挂载；主机文件系统永远不会被用作文件夹树。
+Reboot reminder hidden; the pending repairs stay in effect until the host is rebooted.																							已隐藏重启提醒；待处理的修复将在主机重启前保持生效。

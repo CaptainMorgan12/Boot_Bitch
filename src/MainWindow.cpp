@@ -9913,6 +9913,53 @@ QWidget *MainWindow::buildRepairPage()
     heading->addWidget(m_repairTargetLabel, 0, Qt::AlignRight | Qt::AlignVCenter);
     layout->addLayout(heading);
 
+    // F1 (round-6 follow-up — the user's TUXEDO finding): the generalized
+    // per-repair reboot-required banner lives on the REPAIR tab — a system
+    // WITHOUT Btrfs snapshots has no Snapshots tab, so the evidence would be
+    // invisible there.  The round-231 structural form is kept intact: the
+    // wrapped info line owns the FULL banner width on the top row and the
+    // Reboot Now/Later row is its own right-anchored container below, so the
+    // line and its buttons are ONE unit (never the line shifted up and apart
+    // from the buttons).  The frame hugs its content (the word-wrapped label,
+    // no stretch) and stays hidden unless a host-scope pending set exists;
+    // the Snapshots tab keeps its OWN rollback-only banner (the rollback
+    // staging message + Cancel un-stage — nothing generalized there).
+    m_repairRebootBanner = new QFrame;
+    m_repairRebootBanner->setObjectName(QStringLiteral("repairRebootBanner"));
+    m_repairRebootBanner->setFrameShape(QFrame::StyledPanel);
+    m_repairRebootBanner->setFrameShadow(QFrame::Plain);
+    auto *repairRebootBannerLayout = new QVBoxLayout(m_repairRebootBanner);
+    repairRebootBannerLayout->setContentsMargins(10, 8, 10, 8);
+    repairRebootBannerLayout->setSpacing(8);
+    m_repairRebootBannerLabel = new QLabel;
+    m_repairRebootBannerLabel->setWordWrap(true);
+    m_repairRebootBannerLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_repairRebootBannerLabel->setAccessibleName(QStringLiteral("Reboot required"));
+    repairRebootBannerLayout->addWidget(m_repairRebootBannerLabel);
+    m_repairRebootNowButton = new ElidedPushButton(themedIcon(QStringLiteral("system-reboot")), tr("Reboot Now"));
+    m_repairRebootNowButton->setToolTip(tr("Reboot the host after confirmation; all users are signed out."));
+    m_repairRebootLaterButton = new ElidedPushButton(tr("Later"));
+    m_repairRebootLaterButton->setToolTip(tr("Hide the reminder until Host Maintenance is re-entered."));
+    makeButtonShrinkable(m_repairRebootNowButton);
+    makeButtonShrinkable(m_repairRebootLaterButton);
+    connect(m_repairRebootNowButton, &QPushButton::clicked, this, &MainWindow::confirmAndRebootHost);
+    connect(m_repairRebootLaterButton, &QPushButton::clicked, this, [this] {
+        m_repairRebootBannerDismissed = true;
+        updateHostRebootBanner();
+        statusBar()->showMessage(tr("Reboot reminder hidden; the pending repairs stay in effect until the host is rebooted."), 5000);
+    });
+    auto *repairRebootButtonRow = new QWidget(m_repairRebootBanner);
+    repairRebootButtonRow->setObjectName(QStringLiteral("repairRebootBannerButtonRow"));
+    auto *repairRebootButtonRowLayout = new QHBoxLayout(repairRebootButtonRow);
+    repairRebootButtonRowLayout->setContentsMargins(0, 0, 0, 0);
+    repairRebootButtonRowLayout->setSpacing(8);
+    repairRebootButtonRowLayout->addStretch(1);
+    repairRebootButtonRowLayout->addWidget(m_repairRebootNowButton);
+    repairRebootButtonRowLayout->addWidget(m_repairRebootLaterButton);
+    repairRebootBannerLayout->addWidget(repairRebootButtonRow);
+    m_repairRebootBanner->setVisible(false);
+    layout->addWidget(m_repairRebootBanner);
+
     auto *planBox = new QGroupBox(tr("Full Repair plan"));
     m_fullRepairPlanBox = planBox;
     // The plan frame follows its content so the individual-tools pane below it
@@ -10226,9 +10273,13 @@ QWidget *MainWindow::buildSnapshotsPage()
     heading->addWidget(m_snapshotTargetLabel, 0, Qt::AlignRight | Qt::AlignVCenter);
     layout->addLayout(heading);
 
-    // Persistent reboot-required banner for a staged running-host rollback.
-    // Visible only while Host Maintenance is active; the persisted flag keeps
-    // the reminder across scope switches until the kernel boot id changes.
+    // Persistent reboot banner for a staged running-host ROLLBACK only (the
+    // round-6-follow-up split: the generalized per-repair reboot-required
+    // lines moved to the Repair tab's m_repairRebootBanner — this banner
+    // keeps its own rollback-only meaning: the rollback staging message +
+    // the Cancel un-stage).  Visible only while Host Maintenance is active;
+    // the persisted flag keeps the reminder across scope switches until the
+    // kernel boot id changes.
     m_hostRebootBanner = new QFrame;
     m_hostRebootBanner->setObjectName(QStringLiteral("hostRebootBanner"));
     m_hostRebootBanner->setFrameShape(QFrame::StyledPanel);
@@ -14936,6 +14987,7 @@ void MainWindow::selectHostForMaintenance()
     m_previewTargetComponentPath.clear();
     m_hostMaintenanceMode = true;
     m_hostRebootBannerDismissed = false;
+    m_repairRebootBannerDismissed = false;
     // Round 15 (0.2.32 — the user's Sparky re-entry finding): a deliberate
     // re-entry into Host Maintenance is a FRESH authorization attempt.  The
     // round-11 deferral (the published failed/cancelled state +
@@ -22041,12 +22093,6 @@ void MainWindow::updateHostRebootBanner()
     if (!m_hostRebootBanner) {
         return;
     }
-    const bool visible = (!m_pendingReboots.isEmpty() || m_hostRebootRequired)
-        && m_hostMaintenanceMode && !m_hostRebootBannerDismissed;
-    m_hostRebootBanner->setVisible(visible);
-    if (!visible) {
-        return;
-    }
     // Round 189 (the robust cancel): when the cached running-host evidence
     // shows the staging was already reversed (the helper's probe reports a
     // canonical running root while the record claims staged), the banner
@@ -22054,36 +22100,59 @@ void MainWindow::updateHostRebootBanner()
     // claim the helper refuses.  The Cancel button stays enabled either way:
     // the robust path resolves the already-un-staged truth and clears the
     // stale banner + record.
-    // F1 (P2): the banner renders the WHOLE pending set — one line per
-    // pending repair — on the same word-wrapped label (the round-231 stacked
-    // structural form).  The rollback entry keeps its composed wording; the
-    // other entries read "Reboot required for <repair>: <helper detail>"
-    // with the detail appended raw (the helper contract wording, never
-    // translated).
-    QStringList lines;
+    // F1 (P2) + the round-6 follow-up split: the pending set renders across
+    // TWO banners — the rollback entry keeps its composed wording + Cancel
+    // un-stage on the Snapshots tab's m_hostRebootBanner (its own
+    // rollback-only meaning), while the generalized per-repair entries read
+    // "Reboot required for <repair>: <helper detail>" (the detail appended
+    // raw — the helper contract wording, never translated) on the Repair
+    // tab's m_repairRebootBanner, inline with the Reboot Now/Later buttons.
+    QStringList rollbackLines;
+    QStringList repairLines;
     bool rollbackPending = false;
     for (const PendingRebootEntry &entry : m_pendingReboots) {
         if (entry.key == QStringLiteral("rollback")) {
             rollbackPending = true;
             if (hostRebootRecordStaleAgainstEvidence()) {
-                lines << tr("Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.");
+                rollbackLines << tr("Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.");
             } else {
                 const QString snapshot = m_hostRebootSnapshotId.isEmpty()
                     ? QStringLiteral("the rolled-back snapshot")
                     : QStringLiteral("snapshot %1").arg(m_hostRebootSnapshotId);
-                lines << QStringLiteral("Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.").arg(snapshot);
+                rollbackLines << QStringLiteral("Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.").arg(snapshot);
             }
         } else {
-            lines << tr("Reboot required for %1: %2")
-                         .arg(rebootRepairLabel(entry.key), entry.detail);
+            repairLines << tr("Reboot required for %1: %2")
+                              .arg(rebootRepairLabel(entry.key), entry.detail);
         }
     }
-    m_hostRebootBannerLabel->setText(lines.join(QLatin1Char('\n')));
-    m_hostRebootBannerLabel->setAccessibleDescription(lines.join(QLatin1Char('\n')));
+
+    // The Snapshots tab's rollback-only banner (its own meaning: the staging
+    // message + the Cancel un-stage — nothing generalized here).
+    const bool rollbackVisible = (rollbackPending || m_hostRebootRequired)
+        && m_hostMaintenanceMode && !m_hostRebootBannerDismissed;
+    m_hostRebootBanner->setVisible(rollbackVisible);
+    if (rollbackVisible) {
+        m_hostRebootBannerLabel->setText(rollbackLines.join(QLatin1Char('\n')));
+        m_hostRebootBannerLabel->setAccessibleDescription(rollbackLines.join(QLatin1Char('\n')));
+    }
     // The Cancel button is the rollback's deliberate un-stage — it shows
     // only while a rollback entry is actually pending (a numlock/input/...
     // pending set has nothing to un-stage).
     m_hostRebootCancelButton->setVisible(rollbackPending);
+
+    // The Repair tab's generalized banner (the line inline with its Reboot
+    // Now/Later buttons, the round-231 structural form).
+    if (m_repairRebootBanner) {
+        const bool repairVisible = !repairLines.isEmpty()
+            && m_hostMaintenanceMode && !m_repairRebootBannerDismissed;
+        m_repairRebootBanner->setVisible(repairVisible);
+        if (repairVisible) {
+            m_repairRebootBannerLabel->setText(repairLines.join(QLatin1Char('\n')));
+            m_repairRebootBannerLabel->setAccessibleDescription(repairLines.join(QLatin1Char('\n')));
+        }
+    }
+
     m_hostRebootNowButton->setAccessibleDescription(QStringLiteral("Reboots the running host after a separate confirmation; all users are signed out."));
     m_hostRebootLaterButton->setAccessibleDescription(QStringLiteral("Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect."));
     m_hostRebootCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root."));

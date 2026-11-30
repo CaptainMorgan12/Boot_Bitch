@@ -3242,6 +3242,8 @@ Reboot required for %1: %2
 # [feature]
 Reboot required for the completed change to take effect.
 # [feature]
+Reboot reminder hidden; the pending repairs stay in effect until the host is rebooted.
+# [feature]
 The %1 repair took effect at boot %2; the reboot reminder was cleared.
 # [feature]
 The following changes are staged and take effect at the next reboot:\n\n%1\n\nUse Reboot Now to reboot immediately, or Later to keep working and reboot manually.

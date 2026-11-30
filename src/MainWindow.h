@@ -2306,11 +2306,21 @@ private:
     // older/chained and the strict re-detection alone cannot resolve it.
     QString m_hostRebootUndoPoint;
     // F1 (plan-reboot-required-evidence): the generalized pending-reboot
-    // sets.  The host list renders on m_hostRebootBanner (one line per
-    // entry); the target map is keyed by the TARGET identity (the scope
+    // sets.  The ROLLBACK entry renders on m_hostRebootBanner (the
+    // Snapshots tab — its own rollback-only meaning, the round-6-follow-up
+    // split); the generalized per-repair entries render on
+    // m_repairRebootBanner (the Repair tab, inline with its Reboot
+    // Now/Later buttons — the user's ruling: a system without Btrfs
+    // snapshots has no Snapshots tab, so the evidence must be visible on
+    // Repair); the target map is keyed by the TARGET identity (the scope
     // state) and is never touched by the host boot-id reconciliation.
     QList<PendingRebootEntry> m_pendingReboots;
     QHash<QString, QList<PendingRebootEntry>> m_targetPendingReboots;
+    QFrame *m_repairRebootBanner = nullptr;
+    QLabel *m_repairRebootBannerLabel = nullptr;
+    QPushButton *m_repairRebootNowButton = nullptr;
+    QPushButton *m_repairRebootLaterButton = nullptr;
+    bool m_repairRebootBannerDismissed = false;
     // Round 174 (ITEM 1): the target-scoped staged-rollback banner state
     // (session-scoped, no persistence — the round-171 evaluation).
     QFrame *m_targetRollbackBanner = nullptr;
