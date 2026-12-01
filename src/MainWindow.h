@@ -682,6 +682,8 @@ private:
     // evidence reports a canonical running root (no -rollback-before- name) —
     // the staging was already reversed on disk and the record is stale.
     bool hostRebootRecordStaleAgainstEvidence() const;
+    // True for either the legacy rollback flag or a generalized rollback entry.
+    bool rollbackRebootPending() const;
     void confirmAndRebootHost();
     // Round 231 (plan §1 item 23): the reboot-request core — the busy scope,
     // the `host-reboot` privileged request and the HOST_REBOOT_SCHEDULED=1 /
@@ -2345,6 +2347,8 @@ private:
     QLabel *m_repairRebootBannerLabel = nullptr;
     QPushButton *m_repairRebootNowButton = nullptr;
     QPushButton *m_repairRebootLaterButton = nullptr;
+    // Later hides only the current Repair-tab reminder.  Every newly recorded
+    // non-rollback host marker clears this latch and re-arms the banner.
     bool m_repairRebootBannerDismissed = false;
     // Round 174 (ITEM 1): the target-scoped staged-rollback banner state
     // (session-scoped, no persistence — the round-171 evaluation).

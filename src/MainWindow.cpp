@@ -9958,7 +9958,7 @@ QWidget *MainWindow::buildRepairPage()
     m_repairRebootNowButton = new ElidedPushButton(themedIcon(QStringLiteral("system-reboot")), tr("Reboot Now"));
     m_repairRebootNowButton->setToolTip(tr("Reboot the host after confirmation; all users are signed out."));
     m_repairRebootLaterButton = new ElidedPushButton(tr("Later"));
-    m_repairRebootLaterButton->setToolTip(tr("Hide the reminder until Host Maintenance is re-entered."));
+    m_repairRebootLaterButton->setToolTip(tr("Reboot reminder hidden; the pending repairs stay in effect until the host is rebooted."));
     makeButtonShrinkable(m_repairRebootNowButton);
     makeButtonShrinkable(m_repairRebootLaterButton);
     connect(m_repairRebootNowButton, &QPushButton::clicked, this, &MainWindow::confirmAndRebootHost);
@@ -22023,7 +22023,39 @@ void MainWindow::recordRebootRequired(const QString &key, const QString &detail,
             m_pendingReboots.append(entry);
         }
         persistPendingReboot(entry);
+        // Later dismisses only the CURRENT Repair-tab reminder.  A newly
+        // recorded host repair marker is a new reminder and must re-arm the
+        // banner even when the same repair key was already pending.  Rollback
+        // keeps its separate Snapshots-tab dismissal/lifecycle.
+        const bool repairReminder = key != QStringLiteral("rollback");
+        if (repairReminder) {
+            m_repairRebootBannerDismissed = false;
+        }
         updateHostRebootBanner();
+        if (repairReminder && m_repairRebootBanner
+            && !m_repairRebootBanner->isHidden()) {
+            // The Repair page is scrollable and the user may have been near
+            // its bottom when the repair completed.  Reveal the new notice
+            // after layout settles without changing tabs or moving focus.
+            QTimer::singleShot(0, this, [this] {
+                if (!m_repairRebootBanner || m_repairRebootBanner->isHidden()
+                    || !m_repairPage) {
+                    return;
+                }
+                auto *scroll = m_repairPage->findChild<QScrollArea *>(
+                    QStringLiteral("repairPageScroll"));
+                if (scroll) {
+                    // Pin the banner's TOP to the viewport.  ensureWidgetVisible()
+                    // centers an item taller than the viewport, which can leave
+                    // the notice heading above the visible area at large font
+                    // scales; the page scrollbar still reaches the button row.
+                    const int bannerTop = m_repairRebootBanner->mapTo(
+                        scroll->widget(), QPoint(0, 0)).y();
+                    auto *bar = scroll->verticalScrollBar();
+                    bar->setValue(qBound(0, bannerTop, bar->maximum()));
+                }
+            });
+        }
         return;
     }
     const QString identity = snapshotScopeIdentity();
@@ -22353,9 +22385,48 @@ void MainWindow::updateTargetRollbackBanner()
     m_targetRollbackCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending target rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root."));
 }
 
+bool MainWindow::rollbackRebootPending() const
+{
+    if (m_hostRebootRequired) {
+        return true;
+    }
+    for (const PendingRebootEntry &entry : m_pendingReboots) {
+        if (entry.key == QStringLiteral("rollback")) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void MainWindow::confirmAndRebootHost()
 {
-    if (!m_hostMaintenanceMode || !m_hostRebootRequired) {
+    if (!m_hostMaintenanceMode) {
+        return;
+    }
+
+    const bool rollbackPending = rollbackRebootPending();
+    if (!rollbackPending) {
+        // Keep the no-pending-state early return: the banner action is
+        // meaningful only while Host Maintenance has a recorded reminder.
+        if (m_pendingReboots.isEmpty()) {
+            return;
+        }
+        QStringList repairLines;
+        for (const PendingRebootEntry &entry : m_pendingReboots) {
+            repairLines << tr("Reboot required for %1: %2")
+                               .arg(rebootRepairLabel(entry.key), entry.detail);
+        }
+        if (!runConfirmDialog(this, tr("Reboot the running host now?"),
+                              tr("Reboot the running host now?"),
+                              tr(
+            "The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.\n\n"
+            "The following repairs are pending:\n%1\n\n"
+            "The host reboots only after this separate confirmation.")
+            .arg(repairLines.join(QLatin1Char('\n'))),
+                              tr("Reboot Now"))) {
+            return;
+        }
+        requestHostReboot();
         return;
     }
 
@@ -22401,11 +22472,22 @@ void MainWindow::requestHostReboot()
                   QStringLiteral("WARNING"), LogEntryKind::Snapshot);
         return;
     }
-    appendLog(tr("Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect."),
-              QStringLiteral("ERROR"), LogEntryKind::Snapshot);
-    runOkDialog(this, tr("Host reboot not scheduled"), output.trimmed().isEmpty()
-                             ? tr("The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.")
-                             : output);
+    if (rollbackRebootPending()) {
+        appendLog(tr("Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect."),
+                  QStringLiteral("ERROR"), LogEntryKind::Snapshot);
+        runOkDialog(this, tr("Host reboot not scheduled"), output.trimmed().isEmpty()
+                                 ? tr("The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.")
+                                 : output);
+    } else {
+        appendLog(tr("Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect."),
+                  QStringLiteral("ERROR"), LogEntryKind::Repair);
+        const QString detail = output.trimmed();
+        const QString helperDetail = detail.isEmpty()
+            ? QString() : QStringLiteral("\n\n") + detail;
+        runOkDialog(this, tr("Host reboot not scheduled"),
+                    tr("The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1")
+                        .arg(helperDetail));
+    }
     updateHostRebootBanner();
 }
 
