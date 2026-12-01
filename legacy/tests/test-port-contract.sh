@@ -168,8 +168,13 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # responsiveness batch 2: array [@] expansions 1208 -> 1210 (the lazy rw
 # promotion's stage-count guard and final applicability re-check); no other
 # audited count changed.
+# responsiveness batch 3a: the canonical mount index adds three associative
+# arrays (19 -> 22 declarations); the mount, APT, desktop, journal and initramfs
+# caches add fifteen array [@] expansions (1210 -> 1225), legacy_assoc_get
+# 49 -> 54, legacy_assoc_has 1 -> 2 and legacy_assoc_set 77 -> 82; no other
+# audited count changed.
 for rule in \
-    'assoc declarations \(declare/local -A\) +19' \
+    'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
     'assoc accesses: bdf_drv +5' \
     'assoc accesses: nodisplay_bdf +2' \
@@ -178,6 +183,9 @@ for rule in \
     'assoc accesses: current_by_partition_label +6' \
     'assoc accesses: final_destination_count +3' \
     'assoc accesses: seen_destination_names +2' \
+    'assoc accesses: FS_SCOPE_MOUNT_SOURCE_CACHE +3' \
+    'assoc accesses: FS_SCOPE_MOUNT_ALL_INDEX +4' \
+    'assoc accesses: FS_SCOPE_MOUNT_INDEX +4' \
     'assoc accesses: FS_SCOPE_DEVICE_INDEX +4' \
     'assoc accesses: destination_priority +4' \
     'assoc accesses: destination_id +4' \
@@ -194,7 +202,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1210' \
+    'array \[@\] expansions \(all forms\) +1225' \
     'mapfile call sites +110' \
     'sed -i -E +12' \
     'sed -nE +128' \
@@ -223,11 +231,11 @@ for rule in \
     'shim calls: legacy_lc +86' \
     'shim calls: legacy_uc +20' \
     'shim calls: legacy_ucfirst +24' \
-    'shim calls: legacy_assoc_get +49' \
+    'shim calls: legacy_assoc_get +54' \
     'shim calls: legacy_assoc_get_num +2' \
     'shim calls: legacy_assoc_keys +4' \
-    'shim calls: legacy_assoc_has +1' \
-    'shim calls: legacy_assoc_set +77' \
+    'shim calls: legacy_assoc_has +2' \
+    'shim calls: legacy_assoc_set +82' \
     'shim calls: legacy_assoc_unset +0' \
     'prelude \(legacy/compat.sh\) ' \
     'overlay \(legacy/overlay.sh\) ' \
@@ -310,11 +318,11 @@ pass "verify_regex_operands guard flags unhoisted operands and passes safe input
 # --- port pipeline invariants (A9-07/A11-08) --------------------------------
 # The assoc rewrite must never corrupt a name that shares a tail with another
 # array (seen inside removed_seen); and every legacy_assoc_* first argument
-# must be one of the thirteen known assoc array names.
+# must be one of the known assoc array names.
 if grep -qE 'removed_legacy_assoc_set|removed_seen_legacy' "$HELPER"; then
     fail "generated helper contains a corrupted assoc-set rewrite"
 fi
-assoc_known='seen seen_namespaces seen_destination_names reasons destination_id destination_priority removed_seen final_destination_count order_index current_by_id current_by_key current_by_partition_label FS_SCOPE_DEVICE_INDEX essential_by_dev allowed_nodes emitted bdf_hw bdf_drv nodisplay_bdf modeset seen_drv'
+assoc_known='seen seen_namespaces seen_destination_names reasons destination_id destination_priority removed_seen final_destination_count order_index current_by_id current_by_key current_by_partition_label FS_SCOPE_DEVICE_INDEX FS_SCOPE_MOUNT_INDEX FS_SCOPE_MOUNT_ALL_INDEX FS_SCOPE_MOUNT_SOURCE_CACHE essential_by_dev allowed_nodes emitted bdf_hw bdf_drv nodisplay_bdf modeset seen_drv'
 assoc_unknown="$(grep -oE 'legacy_assoc_(get|get_num|keys|has|set|unset)[[:space:]]+[A-Za-z_][A-Za-z0-9_]*' "$HELPER" \
     | awk '{print $2}' | sort -u \
     | while IFS= read -r n; do

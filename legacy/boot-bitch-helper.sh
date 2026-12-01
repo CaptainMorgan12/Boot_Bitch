@@ -1744,8 +1744,9 @@ DISPLAY_MANAGER_VENDOR_T4_REASON=""
 # installed-desktop-environment detection consumed by BOTH the backend
 # profile's "Installed desktop environment:" fact and the display
 # diagnostic's vendor-default derivation (the Extension-3 placement — the
-# display section never re-probes the desktop groups).  Probed once per
-# helper invocation (INSTALLED_DESKTOP_PROBED).  Family evidence:
+# display section never re-probes the desktop groups).  Memoized once per
+# helper request (including command-substitution subshells) and invalidated
+# with the request evidence cache after a changed repair.  Family evidence:
 #   rpm:     the INSTALLED comps group state — `dnf -C group list --hidden
 #            --installed` + `dnf -C group info <group>` (cache-only, never
 #            a metadata refresh); the generic <name>-desktop pattern is the
@@ -3120,6 +3121,7 @@ cleanup_modern()
             # `btrfs check` fails "Device or resource busy".  Fail closed instead:
             # keep the mount visible and leave explicit leak evidence.
             umount "$mountpoint" 2>/dev/null || true
+            filesystem_mount_index_invalidate
             if mountpoint -q "$mountpoint" 2>/dev/null; then
                 # The cheap release failed: only now pay for the exact-holder
                 # /proc sweep, scoped to this mount.  The descendant sweep above
@@ -3138,6 +3140,7 @@ cleanup_modern()
             while mountpoint -q "$mountpoint" 2>/dev/null && (( attempt < 4 )); do
                 sleep 0.4
                 umount "$mountpoint" 2>/dev/null || true
+                filesystem_mount_index_invalidate
                 attempt=$((attempt + 1))
             done
             if mountpoint -q "$mountpoint" 2>/dev/null; then
@@ -4372,6 +4375,7 @@ mount_recorded_modern()
     # plain callers keep the fail-closed errexit behavior.
     mount "$@" -- "$source" "$destination" || rc=$?
     MOUNTS+=("$destination")
+    filesystem_mount_index_invalidate
     return "$rc"
 }
 
@@ -4689,6 +4693,7 @@ mount_special_modern()
             MOUNTS+=("$nested_target")
         done < <(findmnt -rn -o TARGET 2>/dev/null || true)
     fi
+    filesystem_mount_index_invalidate
 }
 
 mount_target_resolver_modern()
@@ -13420,15 +13425,9 @@ kernel_package_is_removal_candidate()
 
 apt_package_available()
 {
-    local package="$1"
-    # Round 198: the round-196 Origin/Label tolerance pair rides the read-only
-    # probe so a changed-Origin scope never mislabels the query as "not
-    # available"; the boolean stays fail-closed (no positive evidence, no
-    # offer).  Round 203: the run_apt_readonly_probe wrapper (the read-only
-    # /tmp mkstemp trap).
-    run_apt_readonly_probe /usr/bin/env \
-        HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-        apt-cache "${APT_READONLY_RELEASE_TOLERANCE_OPTIONS[@]:-}" show "$package" >/dev/null 2>&1
+    local package="$1" verdict=""
+    verdict="$(apt_availability_verdict "$package")"
+    [[ "$verdict" == available* ]]
 }
 
 # Read-only installability probe for one kernel's headers (apt/dpkg only), with
@@ -13607,6 +13606,169 @@ apt_list_decompress()
     esac
 }
 
+# Responsiveness batch 3a: request-scoped APT availability memoization.  A
+# diagnostic can ask about the same display-manager/package set from several
+# sections; the first uncached batch runs ONE read-only apt-cache show and the
+# parser records one verdict per requested package.  The cache lives under the
+# per-request evidence directory, so package operations invalidate it through
+# evidence_cache_invalidate and it can never cross helper runs.
+apt_availability_prefetch()
+{
+    (($# > 0)) || return 0
+    journal_cancel_requested && return 1
+    local dir cache output_file found_file tmp_cache pkg line rc=0
+    local absence_marker=0 unexpected_error=0 verdict="" reason=""
+    local -a pending_packages=()
+    dir="$(evidence_cache_dir)" || return 1
+    cache="$dir/apt-availability.tsv"
+    mkdir -p -- "$dir" 2>/dev/null || return 1
+    for pkg in "$@"; do
+        [[ -n "$pkg" ]] || continue
+        if [[ ! "$pkg" =~ ^[A-Za-z0-9][A-Za-z0-9+.:_-]*$ ]]; then
+            continue
+        fi
+        if ! awk -F '\t' -v p="$pkg" '$1 == p { found = 1 } END { exit(found ? 0 : 1) }' \
+            "$cache" 2>/dev/null; then
+            pending_packages+=("$pkg")
+        fi
+    done
+    ((${#pending_packages[@]} > 0)) || return 0
+
+    output_file="$dir/.apt-availability-output.$$"
+    found_file="$dir/.apt-availability-found.$$"
+    tmp_cache="$dir/.apt-availability-cache.$$"
+    set +e
+    run_apt_readonly_probe /usr/bin/env \
+        HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        apt-cache "${APT_READONLY_RELEASE_TOLERANCE_OPTIONS[@]:-}" show "${pending_packages[@]:-}" \
+        > "$output_file" 2>&1
+    rc=$?
+    set -e
+    journal_cancel_requested && { rm -f -- "$output_file" "$found_file" "$tmp_cache" 2>/dev/null || true; return 1; }
+
+    awk '
+        BEGIN { RS = ""; FS = "\n" }
+        {
+            for (i = 1; i <= NF; i++) {
+                if ($i ~ /^Package: /) print substr($i, 10)
+            }
+        }
+    ' "$output_file" > "$found_file" 2>/dev/null || true
+
+    # Preserve the old single-package verdict classes for the names a mixed
+    # batch omitted.  apt-cache can print valid stanzas for the names it found
+    # and still return 100 with "E: No packages found" for the others; those
+    # missing names are clean not-available evidence, not a probe failure.
+    while IFS= read -r line; do
+        case "$line" in
+            *'No packages found'*|*'Unable to locate package'*) absence_marker=1 ;;
+        esac
+        [[ "$line" == E:* ]] && unexpected_error=1
+    done < "$output_file"
+
+    : > "$tmp_cache"
+    for pkg in "${pending_packages[@]:-}"; do
+        if awk -v p="$pkg" '$0 == p { found = 1 } END { exit(found ? 0 : 1) }' "$found_file"; then
+            verdict='available (apt/dpkg)'
+        elif (( rc == 0 )) && [[ -s "$output_file" ]] && (( unexpected_error == 0 )); then
+            # A successful batch may silently omit a missing name.
+            verdict='not-available (apt/dpkg)'
+        elif (( rc == 100 )) && (( absence_marker == 1 )); then
+            verdict='not-available (apt/dpkg)'
+        else
+            case "$rc" in
+                0) reason='apt-cache returned no data for the package' ;;
+                124|127) reason='apt-cache probe failed' ;;
+                100)
+                    reason="$(awk 'NF { print substr($0, 1, 80); exit }' "$output_file")"
+                    reason="apt-cache error: ${reason:-probe failed}"
+                    ;;
+                *) reason="apt-cache probe failed, exit $rc" ;;
+            esac
+            verdict="probe-unavailable ($reason)"
+        fi
+        printf '%s\t%s\n' "$pkg" "$verdict" >> "$tmp_cache"
+    done
+    cat -- "$cache" "$tmp_cache" > "$tmp_cache.all" 2>/dev/null || true
+    mv -f -- "$tmp_cache.all" "$cache" 2>/dev/null || cp -- "$tmp_cache.all" "$cache"
+    rm -f -- "$output_file" "$found_file" "$tmp_cache" "$tmp_cache.all" 2>/dev/null || true
+    return 0
+}
+
+apt_availability_verdict()
+{
+    local pkg="$1" dir cache verdict=""
+    [[ -n "$pkg" ]] || { printf 'probe-unavailable (no package name)\n'; return 0; }
+    dir="$(evidence_cache_dir)" || { printf 'probe-unavailable (evidence cache unavailable)\n'; return 0; }
+    cache="$dir/apt-availability.tsv"
+    verdict="$(awk -F '\t' -v p="$pkg" '$1 == p { print substr($0, length(p) + 2); exit }' "$cache" 2>/dev/null || true)"
+    if [[ -z "$verdict" ]]; then
+        apt_availability_prefetch "$pkg" || true
+        verdict="$(awk -F '\t' -v p="$pkg" '$1 == p { print substr($0, length(p) + 2); exit }' "$cache" 2>/dev/null || true)"
+    fi
+    printf '%s\n' "${verdict:-probe-unavailable (apt availability probe unavailable)}"
+}
+
+# Parse the target's APT package indexes once per request into the compact
+# kernel-candidate shape consumed by apt_kernel_repo_latest,
+# apt_kernel_available_image_versions and apt_vendor_candidate_version.  The
+# sentinel paragraph before each file lets ONE awk pass retain vendor scope
+# without spawning a parser per index.  Read-only: the source files are only
+# decompressed, never refreshed or rewritten.
+apt_kernel_candidate_cache()
+{
+    journal_cancel_requested && return 1
+    local dir cache marker lists_dir file tmp
+    dir="$(evidence_cache_dir)" || return 1
+    cache="$dir/apt-kernel-candidates.tsv"
+    marker="$dir/.apt-kernel-candidates.fetched"
+    lists_dir="$TARGET_ROOT/var/lib/apt/lists"
+    [[ -d "$lists_dir" ]] || return 1
+    [[ -e "$marker" && -f "$cache" ]] && { printf '%s\n' "$cache"; return 0; }
+    tmp="$cache.tmp.$$"
+    {
+        while IFS= read -r file; do
+            [[ -n "$file" ]] || continue
+            journal_cancel_requested && return 1
+            printf '\n@@BOOT_BITCH_APT_INDEX\t%s\n\n' "$file"
+            apt_list_decompress "$file"
+        done < <(find "$lists_dir" -maxdepth 1 -type f -name '*_Packages*' 2>/dev/null | LC_ALL=C sort)
+    } | awk '
+        BEGIN { RS = ""; FS = "\n" }
+        {
+            if ($1 ~ /^@@BOOT_BITCH_APT_INDEX\t/) {
+                path = substr($1, index($1, "\t") + 1)
+                vendor = (path ~ /tuxedocomputers\.com/) ? 1 : 0
+                next
+            }
+            name = ""; ver = ""; deps = ""; image_dep = ""
+            for (i = 1; i <= NF; i++) {
+                line = $i
+                if (line ~ /^Package: /) name = substr(line, 10)
+                else if (line ~ /^Version: /) ver = substr(line, 10)
+                else if (line ~ /^(Depends|Pre-Depends): /) deps = deps " " substr(line, index(line, ": ") + 2)
+                else if (line ~ /^[[:space:]]/ && deps != "") deps = deps " " line
+            }
+            if (name == "") next
+            n = split(deps, tok, /[ ,|]+/)
+            for (j = 1; j <= n; j++) {
+                k = tok[j]
+                sub(/\(.*\)/, "", k)
+                if (k ~ /^linux-image-[0-9]/) {
+                    image_dep = k
+                    sub(/^linux-image-/, "", image_dep)
+                    break
+                }
+            }
+            printf "%s\t%s\t%d\t%s\n", name, ver, vendor, image_dep
+        }
+    ' > "$tmp" 2>/dev/null || { rm -f -- "$tmp" 2>/dev/null || true; return 1; }
+    journal_cancel_requested && { rm -f -- "$tmp" 2>/dev/null || true; return 1; }
+    mv -f -- "$tmp" "$cache" 2>/dev/null || { rm -f -- "$tmp" 2>/dev/null || true; return 1; }
+    : > "$marker"
+    printf '%s\n' "$cache"
+}
+
 # Read-only repository probe for the latest available kernel version of the
 # detected managed image metapackage (or, when no image metapackage is
 # installed, the newest installed versioned image package's own family).  Reads
@@ -13619,7 +13781,7 @@ apt_list_decompress()
 # network.
 apt_kernel_repo_latest()
 {
-    local meta metas_joined img rest lists_dir file best_version best_img direct=""
+    local meta metas_joined img rest cache best_version best_img direct=""
     local -a metas=()
     # Round 68 (the vendor-package evidence requirement): EVERY installed
     # linux-image-* metapackage is the evidence set — the TUXEDO transition
@@ -13656,59 +13818,26 @@ apt_kernel_repo_latest()
     # bare package Version.  The optional unsigned- prefix is stripped exactly
     # like apt_managed_kernel_versions.
 
-    lists_dir="$TARGET_ROOT/var/lib/apt/lists"
-    [[ -d "$lists_dir" ]] || return 1
+    cache="$(apt_kernel_candidate_cache)" || return 1
 
-    # The highest-versioned stanza for ANY of the installed metas across every
-    # index file names the candidate; its Depends pins the versioned
-    # linux-image-<V> whose <V> is the canonical kernel version (the vendor
-    # tokens — 7.3.4+tux.1.1-txos-amd64 — preserved verbatim).  One awk pass
-    # over the decompressed indexes, then a version sort of the candidate set.
-    # A stanza whose Depends names no versioned image contributes nothing
-    # (round 80: never fall back to the bare package Version — it is not a
-    # kernel version and maps to a nonexistent image name).
+    # The highest-versioned stanza for ANY of the installed metas names the
+    # candidate; the one-time index parser retained its first versioned
+    # linux-image dependency.  A stanza with no such dependency contributes
+    # nothing (round 80: never fall back to the bare package Version).
     best_version=""
     best_img=""
     while IFS=$'\t' read -r version img; do
         best_version="$version"
         best_img="$img"
     done < <(
-        {
-            while IFS= read -r file; do
-                [[ -n "$file" ]] || continue
-                apt_list_decompress "$file"
-            done < <(find "$lists_dir" -maxdepth 1 -type f -name '*_Packages*' 2>/dev/null | LC_ALL=C sort)
-        } | awk -v metas="$metas_joined" '
-            BEGIN {
-                RS = ""; FS = "\n"
-                nset = split(metas, mset, / /)
-            }
+        awk -F '\t' -v metas="$metas_joined" '
+            BEGIN { nset = split(metas, mset, / /) }
             {
-                name = ""; ver = ""; deps = ""
-                for (i = 1; i <= NF; i++) {
-                    line = $i
-                    if (line ~ /^Package: /) name = substr(line, 10)
-                    else if (line ~ /^Version: /) ver = substr(line, 10)
-                    else if (line ~ /^(Depends|Pre-Depends): /) deps = deps " " substr(line, index(line, ": ") + 2)
-                    else if (line ~ /^[[:space:]]/ && deps != "") deps = deps " " line
-                }
                 matched = 0
-                for (m = 1; m <= nset; m++) if (name == mset[m]) { matched = 1; break }
-                if (matched != 1 || ver == "") next
-                img = ""
-                n = split(deps, tok, /[ ,|]+/)
-                for (j = 1; j <= n; j++) {
-                    k = tok[j]
-                    sub(/\(.*\)/, "", k)
-                    if (k ~ /^linux-image-[0-9]/) {
-                        sub(/^linux-image-/, "", k)
-                        img = k
-                        break
-                    }
-                }
-                if (img != "") printf "%s\t%s\n", ver, img
+                for (m = 1; m <= nset; m++) if ($1 == mset[m]) { matched = 1; break }
+                if (matched == 1 && $2 != "" && $4 != "") printf "%s\t%s\n", $2, $4
             }
-        ' | LC_ALL=C legacy_sort_versions -k1,1 | tail -n 1
+        ' "$cache" | LC_ALL=C legacy_sort_versions -k1,1 | tail -n 1
     )
 
     # The final pick: the newest token across the versioned metas' own names
@@ -18474,13 +18603,9 @@ display_manager_package_control_fields()
 # closed — the fact renders probe-unavailable (<reason>) and the derivation
 # stays the honest not-derivable form.  Per-process cache: runs once per
 # helper invocation (INSTALLED_DESKTOP_PROBED).
-installed_desktop_environment()
+installed_desktop_environment_invalidate()
 {
-    local backend
-    if (( INSTALLED_DESKTOP_PROBED == 1 )); then
-        return 0
-    fi
-    INSTALLED_DESKTOP_PROBED=1
+    INSTALLED_DESKTOP_PROBED=0
     INSTALLED_DESKTOP_FACT=""
     INSTALLED_DESKTOP_PROBE_REASON=""
     INSTALLED_DESKTOP_GROUPS=()
@@ -18488,6 +18613,68 @@ installed_desktop_environment()
     INSTALLED_DESKTOP_GROUP_MANDATORY=()
     INSTALLED_DESKTOP_TASKS=()
     INSTALLED_DESKTOP_FACT_PARTS=()
+}
+
+installed_desktop_environment_cache_load()
+{
+    local dir="$1" line=""
+    [[ -n "$dir" && -e "$dir/.installed-desktop.fetched" \
+        && -f "$dir/installed-desktop.fact" ]] || return 1
+    IFS= read -r INSTALLED_DESKTOP_FACT < "$dir/installed-desktop.fact" || true
+    IFS= read -r INSTALLED_DESKTOP_PROBE_REASON < "$dir/installed-desktop.reason" || true
+    IFS= read -r INSTALLED_DESKTOP_GROUP_INFO_FAILED < "$dir/installed-desktop.group-info-failed" || true
+    INSTALLED_DESKTOP_GROUPS=()
+    while IFS= read -r line; do
+        [[ -n "$line" ]] && INSTALLED_DESKTOP_GROUPS+=("$line")
+    done < "$dir/installed-desktop.groups"
+    INSTALLED_DESKTOP_GROUP_MANDATORY=()
+    while IFS= read -r line; do
+        [[ -n "$line" ]] && INSTALLED_DESKTOP_GROUP_MANDATORY+=("$line")
+    done < "$dir/installed-desktop.group-mandatory"
+    INSTALLED_DESKTOP_TASKS=()
+    while IFS= read -r line; do
+        [[ -n "$line" ]] && INSTALLED_DESKTOP_TASKS+=("$line")
+    done < "$dir/installed-desktop.tasks"
+    INSTALLED_DESKTOP_FACT_PARTS=()
+    return 0
+}
+
+installed_desktop_environment_cache_store()
+{
+    local dir="$1" line=""
+    [[ -n "$dir" ]] || return 0
+    printf '%s\n' "$INSTALLED_DESKTOP_FACT" > "$dir/installed-desktop.fact"
+    printf '%s\n' "$INSTALLED_DESKTOP_PROBE_REASON" > "$dir/installed-desktop.reason"
+    printf '%s\n' "$INSTALLED_DESKTOP_GROUP_INFO_FAILED" > "$dir/installed-desktop.group-info-failed"
+    : > "$dir/installed-desktop.groups"
+    for line in "${INSTALLED_DESKTOP_GROUPS[@]:-}"; do
+        [[ -n "$line" ]] && printf '%s\n' "$line" >> "$dir/installed-desktop.groups"
+    done
+    : > "$dir/installed-desktop.group-mandatory"
+    for line in "${INSTALLED_DESKTOP_GROUP_MANDATORY[@]:-}"; do
+        [[ -n "$line" ]] && printf '%s\n' "$line" >> "$dir/installed-desktop.group-mandatory"
+    done
+    : > "$dir/installed-desktop.tasks"
+    for line in "${INSTALLED_DESKTOP_TASKS[@]:-}"; do
+        [[ -n "$line" ]] && printf '%s\n' "$line" >> "$dir/installed-desktop.tasks"
+    done
+    : > "$dir/.installed-desktop.fetched"
+}
+
+installed_desktop_environment()
+{
+    local backend dir=""
+    if (( INSTALLED_DESKTOP_PROBED == 1 )); then
+        return 0
+    fi
+    # File-backed memoization is visible to command-substitution subshells (the
+    # vendor-default renderers use them), unlike a shell-global guard alone.
+    dir="$(evidence_cache_dir 2>/dev/null || true)"
+    if [[ -n "$dir" ]] && installed_desktop_environment_cache_load "$dir"; then
+        INSTALLED_DESKTOP_PROBED=1
+        return 0
+    fi
+    installed_desktop_environment_invalidate
     ((${#TARGET_PACKAGE_MANAGERS[@]} > 0)) || profile_target_backends
     for backend in "${TARGET_PACKAGE_MANAGERS[@]:-}"; do
         case "$backend" in
@@ -18517,6 +18704,13 @@ installed_desktop_environment()
                 ;;
         esac
     fi
+    # A cancelled diagnostic never publishes partial evidence.
+    if journal_cancel_requested; then
+        installed_desktop_environment_invalidate
+        return 0
+    fi
+    installed_desktop_environment_cache_store "$dir"
+    INSTALLED_DESKTOP_PROBED=1
     return 0
 }
 
@@ -19352,47 +19546,11 @@ display_manager_repo_availability()
                     verdict='probe-unavailable (no package index lists in the scope; run the package-manager metadata refresh first)'
                     break
                 fi
-                # Round 203: the read-only /tmp mkstemp trap — see
-                # run_apt_readonly_probe: the tolerance options re-run the
-                # Release-info comparison and apt's clearsigned-InRelease
-                # verification writes /tmp/clearsigned.message.* (EROFS on a
-                # read-only-mounted target root).  The wrapper overlays the
-                # chroot's /tmp with a probe-scoped writable tmpfs for THIS
-                # query only; the query stays read-only otherwise.
-                set +e
-                output="$(
-                    run_apt_readonly_probe /usr/bin/env \
-                        HOME=/root LC_ALL=C \
-                        PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-                        apt-cache "${APT_READONLY_RELEASE_TOLERANCE_OPTIONS[@]:-}" show "$pkg" 2>&1
-                )"
-                rc=$?
-                set -e
-                case "$rc" in
-                    0)
-                        # Round 198: an rc-0 answer with NO data (apt-cache can
-                        # return success with an empty record set) is a probe
-                        # failure shape, never positive availability evidence.
-                        if [[ -n "$output" ]]; then
-                            verdict='available (apt/dpkg)'
-                        else
-                            verdict='probe-unavailable (apt-cache returned no data for the package)'
-                        fi
-                        ;;
-                    124|127) verdict='probe-unavailable (apt-cache probe failed)' ;;
-                    100)
-                        if [[ "$output" == *"No packages found"* || "$output" == *"Unable to locate package"* ]]; then
-                            # The package is provably absent from the CURRENT
-                            # (present + parseable) index lists — the only
-                            # evidence class that may honestly read as
-                            # not-available.
-                            verdict='not-available (apt/dpkg)'
-                        else
-                            verdict="probe-unavailable (apt-cache error: $(printf '%s' "$output" | grep -m1 -v '^$' | cut -c1-80))"
-                        fi
-                        ;;
-                    *) verdict="probe-unavailable (apt-cache probe failed, exit $rc)" ;;
-                esac
+                # Responsiveness batch 3a: the read-only /tmp mkstemp trap is
+                # still handled by run_apt_readonly_probe, but all pending
+                # display-manager names share ONE apt-cache invocation and ONE
+                # stanza parser through the request-scoped availability cache.
+                verdict="$(apt_availability_verdict "$pkg")"
                 break
                 ;;
             rpm)
@@ -20170,16 +20328,11 @@ confirm_display_manager_switch()
             && ! greetd_greeter_is_bare_wlgreet "$greeter_cmd"; then
             prompt_text+=" greetd keeps its already-configured graphical greeter ($(basename -- "$greeter_cmd" 2>/dev/null || printf '%s' "$greeter_cmd"))."
         else
-            local greeter_avail=""
-            greeter_avail="$(display_manager_repo_availability wlgreet)"
-            case "$greeter_avail" in
-                available*)
-                    prompt_text+=" This switch installs the wlgreet graphical greeter and configures it as part of the switch: the guarded install runs first, then /etc/greetd/config.toml's greeter command is set to the wlgreet compositor (the documented sway --config /etc/greetd/sway-config setup) and the greeter user joins the device-access groups it needs (offline — the greeter runs at the next login/reboot, never here). greetd alone would otherwise fall back to the console text login."
-                    ;;
-                *)
-                    prompt_text+=" greetd alone falls back to the console text login, and the wlgreet graphical greeter is not installable in this scope's repositories ($greeter_avail) — accepting this switch refuses with that reason (no text login is left behind)."
-                    ;;
-            esac
+            # Batch 3a: do not pay for a fresh repository probe while the user
+            # is still deciding.  The accepted action runs the read-only
+            # greetd landing preflight before any pre-apply change evidence and
+            # refuses honestly when wlgreet is unavailable.
+            prompt_text+=" This switch requires the wlgreet graphical greeter. After you confirm, its repository availability is verified before any change; if it is unavailable the switch refuses without changing the display manager. When available, the guarded install runs first, then /etc/greetd/config.toml's greeter command is set to the wlgreet compositor (the documented sway --config /etc/greetd/sway-config setup) and the greeter user joins the device-access groups it needs (offline — the greeter runs at the next login/reboot, never here). greetd alone would otherwise fall back to the console text login."
         fi
         local greetd_session_shell=""
         greetd_session_shell="$(display_manager_greetd_session_shell || true)"
@@ -20802,6 +20955,12 @@ display_manager_x11_stale_repair()
 {
     local unit_rel="$1" label="$2"
     display_manager_x11_registry_stale "$unit_rel" || return 1
+    # The automated repair already ran this step before reaching the shared
+    # registry repair.  In the walk-through, this accepted stale-registry fix is
+    # itself the mutation that earns the console-routing step.
+    if [[ "${DISPLAY_WALKTHROUGH_SESSION:-0}" == 1 ]]; then
+        repair_unlock_console_routing
+    fi
     repair_change_status_force display-switch changed
     display_manager_x11_registry_reconcile "$unit_rel" "$label"
     repair_change_status display changed
@@ -20879,6 +21038,11 @@ display_manager_switch()
             fail "The greetd landing preflight failed (exit code $greetd_preflight_rc)."
         fi
     fi
+    # Batch 3a: the walk-through reaches this function only after the user
+    # confirmed the switch.  Console classification/repair therefore stays
+    # read-only while menus are open and runs only on an accepted mutation.
+    repair_unlock_console_routing
+
     # Round 195 (task 2): publish the switch's change evidence BEFORE the dance
     # (the round-194 pre-apply pattern) — the map's `display-switch` row carries
     # the scoped set `package backend usage capabilities display` (usage
@@ -21853,6 +22017,10 @@ display_manager_resolve_conflict()
             return 1 ;;
     esac
 
+    # Accepted conflict resolution is an actual mutating display action; only
+    # now classify/repair the unlock-console routing.
+    repair_unlock_console_routing
+
     # 1. The stray ENABLED units (never the target): the guarded offline
     # disable, the round-192 order (the disables before the target's enable).
     for stray_unit in "${DISPLAY_MANAGER_CONFLICT_STRAY_UNITS[@]:-}"; do
@@ -22315,10 +22483,18 @@ display_manager_last_successful_login()
         # Round 52 (the targeted-fast pass): the _COMM server-side filters
         # narrow each boot's scan to the DM session workers (never a
         # full-journal walk — the rig's multi-GB journal is the stress case).
-        records="$("${journal_root[@]:-}" -b "$scan_boot" --no-pager -o short-iso \
-            _COMM=gdm-password _COMM=gdm-autologin _COMM=lightdm _COMM=ly _COMM=greetd _COMM=sddm-helper 2>/dev/null \
-            | grep -E 'pam_unix\((gdm-password|gdm-autologin|lightdm|lightdm-autologin|ly|greetd|sddm-helper|sddm-autologin):session\): session (opened|closed) for user ' \
-            || true)"
+        if (( scan_boot == 0 )); then
+            # Batch 3a: current-boot login records are already tagged by the
+            # one-pass journal cache (short-iso format, matching the old query).
+            records="$(journal_cached_display_lines dm-raw \
+                | grep -E 'pam_unix\((gdm-password|gdm-autologin|lightdm|lightdm-autologin|ly|greetd|sddm-helper|sddm-autologin):session\): session (opened|closed) for user ' \
+                || true)"
+        else
+            records="$("${journal_root[@]:-}" -b "$scan_boot" --no-pager -o short-iso \
+                _COMM=gdm-password _COMM=gdm-autologin _COMM=lightdm _COMM=ly _COMM=greetd _COMM=sddm-helper 2>/dev/null \
+                | grep -E 'pam_unix\((gdm-password|gdm-autologin|lightdm|lightdm-autologin|ly|greetd|sddm-helper|sddm-autologin):session\): session (opened|closed) for user ' \
+                || true)"
+        fi
         [[ -n "$records" ]] || continue
         # The registration verdict for this boot (the GDM's broken-class
         # marker — a session that never registered is a failed attempt even
@@ -22328,15 +22504,22 @@ display_manager_last_successful_login()
         # 2-17s-per-boot shape the timing probe caught); the capture drains
         # fully so no live-stream SIGPIPE hits the pipefail trap.
         local registration_failed=false verdict_text=""
-        verdict_text="$("${journal_root[@]:-}" -b "$scan_boot" --no-pager _COMM=gdm 2>/dev/null \
-            | grep -F 'Session never registered' || true)"
+        if (( scan_boot == 0 )); then
+            verdict_text="$(journal_cached_display_lines dm-raw | grep -F 'Session never registered' || true)"
+        else
+            verdict_text="$("${journal_root[@]:-}" -b "$scan_boot" --no-pager _COMM=gdm 2>/dev/null \
+                | grep -F 'Session never registered' || true)"
+        fi
         [[ "$verdict_text" == *"Session never registered"* ]] && registration_failed=true
         workers=(); worker_opens=(); worker_closes=()
         while IFS= read -r line; do
             [[ -n "$line" ]] || continue
             worker="$(printf '%s\n' "$line" | legacy_sed_ext 's/.*pam_unix\(([^:]+):session\): session (opened|closed) for user .*/\1/')"
             kind="$(printf '%s\n' "$line" | legacy_sed_ext 's/.*pam_unix\(([^:]+):session\): session (opened|closed) for user .*/\2/')"
-            ts="$(printf '%s\n' "$line" | awk '{print $1}')"
+            # The tagged current-boot stream keeps journalctl's default short
+            # format; prior-boot queries use short-iso.  Accept both timestamp
+            # shapes so the existing date -d comparison stays unchanged.
+            ts="$(printf '%s\n' "$line" | awk '{ if ($1 ~ /^[0-9][0-9][0-9][0-9]-/) print $1; else print $1 " " $2 " " $3 }')"
             [[ -n "$worker" && -n "$kind" && -n "$ts" ]] || continue
             widx=-1
             for i in "${!workers[@]}"; do
@@ -22575,6 +22758,10 @@ display_manager_restore_default()
                     return 1 ;;
             esac
         fi
+        # The restore is now confirmed (or is the no-prompt configured-manager
+        # fallback below); console validation/repair belongs to this accepted
+        # mutating path, never to menu rendering or an abort.
+        repair_unlock_console_routing
         # restore_display_manager_to re-points the restore globals at the
         # DERIVED default service before the shared body runs.
         restore_display_manager_to "$default_service"
@@ -22617,6 +22804,7 @@ display_manager_restore_default()
             repair_change_status display "unchanged|$(reason display-already-configured)"
             return 0
         fi
+        repair_unlock_console_routing
         restore_display_manager_to "$DISPLAY_MANAGER_SERVICE"
         # Round 48 (the single-primary rule): every OTHER installed DM is
         # purged (disabled + stopped — services, never packages).
@@ -22652,7 +22840,6 @@ display_manager_interactive_menu()
     # single-request gate while the menu stays open, so the re-run happens
     # here and the GUI commits it from the transcript).
     DISPLAY_WALKTHROUGH_SESSION=1
-    repair_unlock_console_routing
     local display_backend=""
     if [[ -n "${DISPLAY_BASELINE_B64:-}" ]]; then
         parse_cached_display_inventory
@@ -22681,6 +22868,7 @@ display_manager_interactive_menu()
             return 0
         fi
         if [[ "$HELPER_MENU_ANSWER" == "1" ]]; then
+            repair_unlock_console_routing
             adaptive_alpine_display_manager_repair
         fi
         unlock_console_display_final_status
@@ -27352,6 +27540,14 @@ FS_SCOPE_FSTYPES=()
 FS_SCOPE_UUIDS=()
 FS_SCOPE_TOOLS=()
 declare -a FS_SCOPE_DEVICE_INDEX=() FS_SCOPE_DEVICE_INDEX_keys=()
+# Responsiveness batch 3a: one canonical mount-table index per filesystem
+# scope.  The normal lookup keeps the historical TARGET_ROOT/ skip; the
+# still-mounted lookup deliberately does not.  Both are refreshed together
+# after a helper-owned mount change, so post-release checks never consult a
+# pre-release snapshot.
+declare -a FS_SCOPE_MOUNT_INDEX=() FS_SCOPE_MOUNT_INDEX_keys=()
+declare -a FS_SCOPE_MOUNT_ALL_INDEX=() FS_SCOPE_MOUNT_ALL_INDEX_keys=()
+declare -a FS_SCOPE_MOUNT_SOURCE_CACHE=() FS_SCOPE_MOUNT_SOURCE_CACHE_keys=()
 
 filesystem_normalize_fstype()
 {
@@ -27717,6 +27913,91 @@ filesystem_detail_line()
     printf 'File system check detail %s: tool=%s output=%s\n' "$device" "${tool:-none}" "${detail:-none}"
 }
 
+filesystem_mount_index_dir()
+{
+    local dir=""
+    if [[ -n "${SESSION_DIR:-}" && -d "${SESSION_DIR:-}" ]]; then
+        dir="$SESSION_DIR/mount-index"
+    elif [[ -n "${STATE_ROOT:-}" ]]; then
+        dir="$STATE_ROOT/mount-index.$$"
+    else
+        dir="${TMPDIR:-/tmp}/boot-bitch-mount-index.$$"
+    fi
+    printf '%s\n' "$dir"
+}
+
+filesystem_mount_index_invalidate()
+{
+    local dir=""
+    FS_SCOPE_MOUNT_INDEX=() FS_SCOPE_MOUNT_INDEX_keys=()
+    FS_SCOPE_MOUNT_ALL_INDEX=() FS_SCOPE_MOUNT_ALL_INDEX_keys=()
+    FS_SCOPE_MOUNT_SOURCE_CACHE=() FS_SCOPE_MOUNT_SOURCE_CACHE_keys=()
+    dir="$(filesystem_mount_index_dir 2>/dev/null || true)"
+    if [[ -n "$dir" && -d "$dir" ]]; then
+        rm -f -- "$dir/.ready" "$dir/.scope" "$dir/normal.tsv" "$dir/all.tsv" 2>/dev/null || true
+        rmdir -- "$dir" 2>/dev/null || true
+    fi
+}
+
+# Read findmnt once for the current filesystem scope.  Each distinct source
+# token is canonicalized once (the btrfs [/subvol] suffix is stripped before the
+# lookup, exactly as the historical per-device scan did), then its mountpoints
+# are indexed by canonical device.  The first match wins in both maps, matching
+# the old while-loop early return.  The ready marker/files make the index reusable
+# across command-substitution subshells as well as in the parent shell.
+filesystem_mount_index_refresh()
+{
+    local dir scope cached_scope="" source mountpoint raw canonical normal_file all_file
+    dir="$(filesystem_mount_index_dir)" || return 1
+    scope="$TARGET_ROOT|$RUNNING_HOST_MODE"
+    if [[ -e "$dir/.ready" && -f "$dir/.scope" ]]; then
+        IFS= read -r cached_scope < "$dir/.scope" 2>/dev/null || true
+    fi
+    if [[ "$cached_scope" == "$scope" ]]; then
+        while IFS=$'\t' read -r canonical mountpoint; do
+            [[ -n "$canonical" && -n "$mountpoint" ]] && legacy_assoc_set FS_SCOPE_MOUNT_INDEX "$canonical" "$mountpoint"
+        done < "$dir/normal.tsv"
+        while IFS=$'\t' read -r canonical mountpoint; do
+            [[ -n "$canonical" && -n "$mountpoint" ]] && legacy_assoc_set FS_SCOPE_MOUNT_ALL_INDEX "$canonical" "$mountpoint"
+        done < "$dir/all.tsv"
+        FS_SCOPE_MOUNT_SOURCE_CACHE=() FS_SCOPE_MOUNT_SOURCE_CACHE_keys=()
+        return 0
+    fi
+    FS_SCOPE_MOUNT_INDEX=() FS_SCOPE_MOUNT_INDEX_keys=()
+    FS_SCOPE_MOUNT_ALL_INDEX=() FS_SCOPE_MOUNT_ALL_INDEX_keys=()
+    FS_SCOPE_MOUNT_SOURCE_CACHE=() FS_SCOPE_MOUNT_SOURCE_CACHE_keys=()
+    mkdir -p -- "$dir" 2>/dev/null || return 1
+    normal_file="$dir/normal.tsv"
+    all_file="$dir/all.tsv"
+    : > "$normal_file"
+    : > "$all_file"
+    while IFS=' ' read -r source mountpoint; do
+        [[ -n "$source" && -n "$mountpoint" ]] || continue
+        raw="${source%%\[*}"
+        if [[ -n "$(legacy_assoc_has FS_SCOPE_MOUNT_SOURCE_CACHE "$raw" && printf present)" ]]; then
+            canonical="$(legacy_assoc_get FS_SCOPE_MOUNT_SOURCE_CACHE "$raw")"
+        else
+            canonical="$(canonical_block "$raw" 2>/dev/null || true)"
+            legacy_assoc_set FS_SCOPE_MOUNT_SOURCE_CACHE "$raw" "$canonical"
+        fi
+        [[ -n "$canonical" ]] || continue
+        if [[ -z "$(legacy_assoc_get FS_SCOPE_MOUNT_ALL_INDEX "$canonical")" ]]; then
+            legacy_assoc_set FS_SCOPE_MOUNT_ALL_INDEX "$canonical" "$mountpoint"
+            printf '%s\t%s\n' "$canonical" "$mountpoint" >> "$all_file"
+        fi
+        if [[ -n "$TARGET_ROOT" && "$mountpoint" == "$TARGET_ROOT/"* ]]; then
+            continue
+        fi
+        if [[ -z "$(legacy_assoc_get FS_SCOPE_MOUNT_INDEX "$canonical")" ]]; then
+            legacy_assoc_set FS_SCOPE_MOUNT_INDEX "$canonical" "$mountpoint"
+            printf '%s\t%s\n' "$canonical" "$mountpoint" >> "$normal_file"
+        fi
+    done < <(findmnt -rn -o SOURCE,TARGET 2>/dev/null || true)
+    printf '%s\n' "$scope" > "$dir/.scope"
+    : > "$dir/.ready"
+    return 0
+}
+
 filesystem_device_record()
 {
     local device="$1" mount_hint="${2:-}" canonical fstype uuid existing mountpoint pool
@@ -27755,28 +28036,17 @@ filesystem_device_record()
 # fallback for running-host maintenance.
 filesystem_mountpoint_for_device_modern()
 {
-    local device="$1" hint="${2:-}" source mountpoint
+    local device="$1" hint="${2:-}"
     # Running-host scope: TARGET_ROOT is "/" and the hint is a live mountpoint
-    # that is verified by the findmnt scan below.
+    # that is verified by the canonical index below.
     if (( RUNNING_HOST_MODE == 1 )); then
         hint=""
     elif [[ -n "$hint" && -n "$TARGET_ROOT" ]] && mountpoint -q "$TARGET_ROOT$hint" 2>/dev/null; then
         printf '%s\n' "$hint"
         return 0
     fi
-    while IFS=' ' read -r source mountpoint; do
-        [[ -n "$source" && -n "$mountpoint" ]] || continue
-        source="${source%%\[*}"
-        [[ "$(canonical_block "$source" 2>/dev/null || true)" == "$device" ]] || continue
-        # A live mount under the target's own temporary tree is the selected
-        # repair system, not the running host.
-        if [[ -n "$TARGET_ROOT" && "$mountpoint" == "$TARGET_ROOT/"* ]]; then
-            continue
-        fi
-        printf '%s\n' "$mountpoint"
-        return 0
-    done < <(findmnt -rn -o SOURCE,TARGET 2>/dev/null || true)
-    printf '\n'
+    filesystem_mount_index_refresh
+    printf '%s\n' "$(legacy_assoc_get FS_SCOPE_MOUNT_INDEX "$device")"
 }
 
 # Direct live mount-state probe for the post-release check path.  Unlike
@@ -27787,15 +28057,11 @@ filesystem_mountpoint_for_device_modern()
 # a real (busy) mount that offline-only checks must not run against.
 filesystem_device_still_mounted()
 {
-    local device="$1" source mountpoint
-    while IFS=' ' read -r source mountpoint; do
-        [[ -n "$source" && -n "$mountpoint" ]] || continue
-        source="${source%%\[*}"
-        [[ "$(canonical_block "$source" 2>/dev/null || true)" == "$device" ]] || continue
-        printf '%s\n' "$mountpoint"
-        return 0
-    done < <(findmnt -rn -o SOURCE,TARGET 2>/dev/null || true)
-    printf '\n'
+    local device="$1"
+    # filesystem_mount_index_refresh performs the single live
+    # findmnt -rn -o SOURCE,TARGET scan; its all-mount map has no TARGET_ROOT skip.
+    filesystem_mount_index_refresh
+    printf '%s\n' "$(legacy_assoc_get FS_SCOPE_MOUNT_ALL_INDEX "$device")"
     return 0
 }
 
@@ -27833,6 +28099,7 @@ filesystem_release_mounts_for_device()
             return 2
         fi
         released=1
+        filesystem_mount_index_invalidate
         unset 'MOUNTS[idx]'
     done
     MOUNTS=("${MOUNTS[@]:-}")
@@ -27858,6 +28125,7 @@ filesystem_release_all_mounts_modern()
                 continue
             fi
         fi
+        filesystem_mount_index_invalidate
         unset 'MOUNTS[idx]'
     done
     MOUNTS=("${MOUNTS[@]:-}")
@@ -27883,6 +28151,7 @@ filesystem_scope_resolve()
     FS_SCOPE_UUIDS=()
     FS_SCOPE_TOOLS=()
     FS_SCOPE_DEVICE_INDEX=() FS_SCOPE_DEVICE_INDEX_keys=()
+    filesystem_mount_index_invalidate
 
     if (( RUNNING_HOST_MODE == 1 )); then
         filesystem_scope_resolve_host
@@ -29292,17 +29561,16 @@ journal_cancel_guard()
     '
 }
 
+# Fetch the three bounded raw journal shapes once per request.  Display streams
+# use one additional tagged, server-side-filtered pass below; GPU/error/boot
+# consumers reuse these raw dumps and their filtered memo files.
 journal_cache_fetch()
 {
     local cache_dir window_file head_file err_file boots_file
     local since="" fetch_marker=""
-    # A cancelled run must not start (or continue) a slow journal capture.
     journal_cancel_requested && return 1
     cache_dir="$(journal_cache_dir)" || return 1
     fetch_marker="$cache_dir/.fetched"
-    # The marker is the cross-subshell idempotence guard (see the block
-    # comment above): the first consumer fetches, every later consumer — a
-    # pipeline subshell with a stale JOURNAL_CACHE_FETCHED copy — reuses it.
     [[ -e "$fetch_marker" ]] && { JOURNAL_CACHE_FETCHED=1; return 0; }
     command -v journalctl >/dev/null 2>&1 || return 1
     target_journal_evidence_present || return 1
@@ -29310,20 +29578,9 @@ journal_cache_fetch()
     head_file="$cache_dir/boot-head-4000.json"
     err_file="$cache_dir/errors-priority.json"
     boots_file="$cache_dir/list-boots.txt"
-    # The boot inventory is fetched FIRST: its current-boot line supplies the
-    # `--since` bound for the other captures.
     journalctl --root="$TARGET_ROOT" --list-boots --no-pager \
         > "$boots_file" 2>&1 || true
     since="$(journal_current_boot_since "$boots_file")"
-    # The window dump is stdout-only (the pre-cache 1600/1200 spawns used
-    # 2>/dev/null); the error-priority and boot-ID dumps keep the pre-cache
-    # 2>&1 merge so a journalctl warning is never silently dropped.  The boot
-    # head captures the earliest 4000 entries of the last boot in journal
-    # order (head exits after 4000 lines and journalctl stops on the broken
-    # pipe, so this stays cheap); it stays on -b 0 and never crosses a boot
-    # boundary.  The --since bound names the same boot boundary journalctl's
-    # -b 0 resolves, so the captured material is identical while the seek is
-    # bounded.
     if [[ -n "$since" ]]; then
         journal_cancel_requested && return 1
         journalctl --root="$TARGET_ROOT" -b 0 --since="$since" -o json --no-pager -n 1600 \
@@ -29343,13 +29600,9 @@ journal_cache_fetch()
         journalctl --root="$TARGET_ROOT" -b 0 -p err -n 200 -o json --no-pager \
             > "$err_file" 2>&1 || true
     fi
-    # A cancel that landed while the captures ran must not publish a cache the
-    # next pipeline stage would keep scanning; the guard stops those stages
-    # anyway, but skipping the marker keeps a cancelled run from ever warming
-    # the cache.
     journal_cancel_requested && return 1
     : > "$fetch_marker"
-    # shellcheck disable=SC2034 # vestigial round-16 guard copy; the marker file is the real idempotence signal
+    # shellcheck disable=SC2034 # marker-file guard; retained for fixture resets
     JOURNAL_CACHE_FETCHED=1
     return 0
 }
@@ -29392,6 +29645,264 @@ journal_cached_boot_ids()
     if journal_cache_fetch && cache_dir="$(journal_cache_dir)"; then
         cat -- "$cache_dir/list-boots.txt" 2>/dev/null || true
     fi
+    return 0
+}
+
+# Route one tagged physical journal line at a time.  The tag is the real
+# _COMM field (not the displayed identifier), which preserves audit records
+# whose SYSLOG_IDENTIFIER is "audit" but whose _COMM is a display manager.
+journal_display_tag_router()
+{
+    local cache_dir="$1"
+    awk \
+        -v dm_file="$cache_dir/display-dm.txt" \
+        -v gfx_file="$cache_dir/display-gfx.txt" \
+        -v raw_file="$cache_dir/display-dm-raw.txt" \
+        -v cancel_file="${SESSION_DIR:-/tmp}/cancel-requested" '
+        BEGIN {
+            nd = split("gdm gdm-password gdm-autologin gdm-launch-environment lightdm ly greetd sddm sddm-helper systemd-logind", dm_names, " ")
+            for (i = 1; i <= nd; i++) dm[dm_names[i]] = 1
+            ng = split("gdm gdm-password gdm-autologin gdm-launch-environment lightdm ly greetd sddm sddm-helper gnome-shell kwin_wayland kwin_x11 plasmashell Xorg", gfx_names, " ")
+            for (i = 1; i <= ng; i++) gfx[gfx_names[i]] = 1
+        }
+        {
+            if (NR == 1 || NR % 512 == 0) {
+                if (system("test -f \"" cancel_file "\"") == 0) exit 0
+            }
+            tab = index($0, "\t")
+            if (tab == 0) next
+            comm = substr($0, 1, tab - 1)
+            line = substr($0, tab + 1)
+            print line > raw_file
+            lowered = tolower(line)
+            if ((comm in dm) && lowered ~ /sddm|gdm|lightdm|greetd|(^|[^a-z0-9])ly([^a-z0-9]|$)/ \
+                && index(lowered, "gkr-pam: unable to locate daemon control file") == 0 \
+                && index(lowered, "pam_kwallet5: open_session called without kwallet5_key") == 0) {
+                print line > dm_file
+            }
+            if (comm in gfx) print line > gfx_file
+        }
+    '
+}
+
+# Python renderer for the tagged journal pass.  It is also the correctness
+# fallback for jq when a JSON MESSAGE is a byte array: jq's implode would emit
+# Latin-1 code points, while journalctl's text rendering replaces invalid UTF-8.
+journal_display_python_render()
+{
+    python3 -c '
+import json, os, sys, time
+
+cancel_file = sys.argv[1]
+count = 0
+
+def text_value(value):
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        try:
+            return bytes(value).decode("utf-8", "replace")
+        except (TypeError, ValueError):
+            return ""
+    return ""
+
+def identifier_text(entry):
+    identifier = entry.get("SYSLOG_IDENTIFIER") or entry.get("_COMM") or entry.get("_SYSTEMD_UNIT") or "journal"
+    if not isinstance(identifier, str) or not identifier:
+        identifier = "journal"
+    pid = entry.get("_PID") or entry.get("SYSLOG_PID")
+    if pid not in (None, ""):
+        identifier += "[%s]" % pid
+    return identifier
+
+def short_lines(entry, message):
+    stamp = entry.get("__REALTIME_TIMESTAMP")
+    prefix = ""
+    if stamp:
+        try:
+            prefix = time.strftime("%b %e %H:%M:%S", time.localtime(int(stamp) / 1000000)) + " "
+        except (TypeError, ValueError, OverflowError, OSError):
+            prefix = ""
+    hostname = entry.get("_HOSTNAME")
+    if prefix and isinstance(hostname, str) and hostname:
+        prefix += hostname + " "
+    head = "%s%s: " % (prefix, identifier_text(entry))
+    lines = message.split("\n")
+    rendered = [head + lines[0]]
+    if len(lines) > 1:
+        rendered.extend(" " * len(head) + line for line in lines[1:])
+    return rendered
+
+for raw in sys.stdin.buffer:
+    count += 1
+    if count == 1 or count % 512 == 0:
+        if os.path.exists(cancel_file):
+            sys.exit(3)
+    try:
+        entry = json.loads(raw.decode("utf-8", "replace"))
+    except ValueError:
+        continue
+    if not isinstance(entry, dict):
+        continue
+    comm = entry.get("_COMM")
+    if not isinstance(comm, str):
+        continue
+    message = text_value(entry.get("MESSAGE"))
+    for line in short_lines(entry, message):
+        sys.stdout.write(comm + "\t" + line + "\n")
+' "${SESSION_DIR:-/tmp}/cancel-requested"
+}
+
+# One tagged current-boot pass for every display stream.  The repeated _COMM
+# matches are ORed by journalctl, so the DM, graphics and login/registration
+# evidence share one bounded server-side scan instead of one query per consumer.
+# jq is used when present (fast startup); python3 is the compatible fallback.
+journal_display_cache_fetch()
+{
+    local cache_dir marker since="" status=""
+    local -a journal_args=()
+    local -a statuses=()
+    journal_cancel_requested && return 1
+    journal_cache_fetch || return 1
+    cache_dir="$(journal_cache_dir)" || return 1
+    marker="$cache_dir/.display.fetched"
+    [[ -e "$marker" ]] && return 0
+    since="$(journal_current_boot_since "$cache_dir/list-boots.txt")"
+    journal_args=(journalctl --root="$TARGET_ROOT" -b 0 -o json --no-pager)
+    [[ -n "$since" ]] && journal_args+=(--since="$since")
+    journal_args+=(
+        _COMM=gdm _COMM=gdm-password _COMM=gdm-autologin _COMM=gdm-launch-environment
+        _COMM=lightdm _COMM=ly _COMM=greetd _COMM=sddm _COMM=sddm-helper _COMM=systemd-logind
+        _COMM=gnome-shell _COMM=kwin_wayland _COMM=kwin_x11 _COMM=plasmashell _COMM=Xorg
+    )
+    : > "$cache_dir/display-dm.txt"
+    : > "$cache_dir/display-gfx.txt"
+    : > "$cache_dir/display-dm-raw.txt"
+    if command -v jq >/dev/null 2>&1; then
+        set +e
+        "${journal_args[@]:-}" 2>/dev/null \
+            | jq -r '
+                def text_value:
+                    if type == "string" then .
+                    else "" end;
+                . as $e |
+                ($e._COMM // "") as $comm |
+                ($e.SYSLOG_IDENTIFIER // $e._COMM // $e._SYSTEMD_UNIT // "journal") as $identifier |
+                (if ($identifier | type) != "string" or $identifier == "" then "journal" else $identifier end) as $identifier |
+                (if $e._PID then $identifier + "[" + ($e._PID | tostring) + "]" else $identifier end) as $ident |
+                (if $e.__REALTIME_TIMESTAMP then
+                    (($e.__REALTIME_TIMESTAMP | tonumber / 1000000 | localtime | strftime("%b %e %H:%M:%S")) + " ")
+                 else "" end) as $stamp |
+                (if ($e._HOSTNAME // "" | type) == "string" then ($e._HOSTNAME // "") else "" end) as $hostname |
+                ($stamp + (if $stamp != "" then ($hostname + " ") else "" end) + $ident + ": ") as $head |
+                (if ($e.MESSAGE | type) == "array" then error("binary journal message")
+                 else ($e.MESSAGE | text_value) end) as $message |
+                ($message | split("\n")) as $lines |
+                range(0; $lines | length) as $i |
+                (if $i == 0 then $head + $lines[$i]
+                 else (" " * ($head | length)) + $lines[$i] end) as $line |
+                "\($comm)\t\($line)"
+            ' 2>/dev/null \
+            | journal_display_tag_router "$cache_dir"
+        statuses=("${PIPESTATUS[@]:-}")
+        set -e
+        if (( statuses[0] == 0 && statuses[1] != 0 )) && command -v python3 >/dev/null 2>&1; then
+            : > "$cache_dir/display-dm.txt"
+            : > "$cache_dir/display-gfx.txt"
+            : > "$cache_dir/display-dm-raw.txt"
+            set +e
+            "${journal_args[@]:-}" 2>/dev/null \
+                | journal_display_python_render \
+                | journal_display_tag_router "$cache_dir"
+            statuses=("${PIPESTATUS[@]:-}")
+            set -e
+        fi
+    elif command -v python3 >/dev/null 2>&1; then
+        set +e
+        "${journal_args[@]:-}" 2>/dev/null \
+            | journal_display_python_render \
+            | journal_display_tag_router "$cache_dir"
+        statuses=("${PIPESTATUS[@]:-}")
+        set -e
+    else
+        return 1
+    fi
+    if journal_cancel_requested; then
+        rm -f -- "$cache_dir/display-dm.txt" "$cache_dir/display-dm-raw.txt" \
+            "$cache_dir/display-gfx.txt" "$marker" 2>/dev/null || true
+        return 1
+    fi
+    for status in "${statuses[@]:-}"; do
+        if (( status != 0 )); then
+            rm -f -- "$cache_dir/display-dm.txt" "$cache_dir/display-dm-raw.txt" \
+                "$cache_dir/display-gfx.txt" "$marker" 2>/dev/null || true
+            return 1
+        fi
+    done
+    : > "$marker"
+    return 0
+}
+
+# Current-boot display streams.  The normal jq/python path creates all three
+# files during the one tagged pass; a host with neither parser retains the old
+# targeted queries, memoized here once per stream.
+journal_cached_display_lines()
+{
+    local kind="$1" cache_dir file marker shared_ok=0
+    case "$kind" in
+        dm|dm-raw|gfx) ;;
+        *) return 1 ;;
+    esac
+    cache_dir="$(journal_cache_dir)" || return 1
+    case "$kind" in
+        dm) file="$cache_dir/display-dm.txt" ;;
+        dm-raw) file="$cache_dir/display-dm-raw.txt" ;;
+        gfx) file="$cache_dir/display-gfx.txt" ;;
+    esac
+    marker="$cache_dir/.display-$kind.fetched"
+    if [[ -f "$file" && ( -e "$cache_dir/.display.fetched" || -e "$marker" ) ]]; then
+        cat -- "$file" 2>/dev/null || true
+        return 0
+    fi
+    if command -v jq >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1; then
+        if journal_display_cache_fetch; then
+            shared_ok=1
+        else
+            journal_cancel_requested && return 1
+        fi
+    else
+        journal_cache_fetch || return 1
+    fi
+    if (( shared_ok == 1 )) && [[ -f "$file" ]]; then
+        cat -- "$file" 2>/dev/null || true
+        return 0
+    fi
+    local -a journal_root=(journalctl --root="$TARGET_ROOT")
+    local -a format_args=()
+    [[ "$kind" == dm-raw ]] && format_args=(-o short-iso)
+    if [[ "$kind" == gfx ]]; then
+        "${journal_root[@]:-}" -b 0 --no-pager "${format_args[@]:-}" \
+            _COMM=gdm _COMM=gdm-password _COMM=gdm-autologin _COMM=gdm-launch-environment \
+            _COMM=lightdm _COMM=ly _COMM=greetd _COMM=sddm _COMM=sddm-helper \
+            _COMM=gnome-shell _COMM=kwin_wayland _COMM=kwin_x11 _COMM=plasmashell _COMM=Xorg 2>/dev/null \
+            | journal_cancel_guard > "$file" || true
+    else
+        "${journal_root[@]:-}" -b 0 --no-pager "${format_args[@]:-}" \
+            _COMM=gdm _COMM=gdm-password _COMM=gdm-autologin _COMM=gdm-launch-environment \
+            _COMM=lightdm _COMM=ly _COMM=greetd _COMM=sddm _COMM=sddm-helper _COMM=systemd-logind 2>/dev/null \
+            | journal_cancel_guard > "$file.raw" || true
+        if [[ "$kind" == dm ]]; then
+            grep -Ei 'sddm|gdm|lightdm|greetd|(^|[^[:alnum:]])ly([^[:alnum:]]|$)' "$file.raw" \
+                | grep -Eiv 'gkr-pam: unable to locate daemon control file|pam_kwallet5: open_session called without kwallet5_key' \
+                > "$file" || true
+        else
+            cp -- "$file.raw" "$file" 2>/dev/null || true
+        fi
+        rm -f -- "$file.raw" 2>/dev/null || true
+    fi
+    journal_cancel_requested && { rm -f -- "$file" 2>/dev/null || true; return 1; }
+    : > "$marker"
+    cat -- "$file" 2>/dev/null || true
     return 0
 }
 
@@ -29447,12 +29958,27 @@ evidence_cache_invalidate()
     # fetched through the temporary fallback while this shell's cached copy
     # only knows the session path, and vice versa).
     [[ -n "$EVIDENCE_CACHE_DIR" ]] && rm -rf -- "$EVIDENCE_CACHE_DIR" 2>/dev/null || true
+    # The raw journal cache is request evidence too.  A changed repair must not
+    # leave a later section reading the pre-mutation boot stream.
+    if [[ -n "${JOURNAL_CACHE_DIR:-}" ]]; then
+        rm -rf -- "$JOURNAL_CACHE_DIR" 2>/dev/null || true
+    fi
+    # shellcheck disable=SC2034 # marker-file guard; retained for fixture resets
+    JOURNAL_CACHE_FETCHED=0
+    JOURNAL_CACHE_DIR=""
     if dir="$(journal_cache_dir 2>/dev/null)"; then
         rm -rf -- "$dir/evidence" 2>/dev/null || true
     fi
     [[ -n "${STATE_ROOT:-}" ]] && rm -rf -- "$STATE_ROOT/evidence-cache.$$" 2>/dev/null || true
     rm -rf -- "${TMPDIR:-/tmp}/boot-bitch-evidence.$$" 2>/dev/null || true
     EVIDENCE_CACHE_DIR=""
+    filesystem_mount_index_invalidate
+    installed_desktop_environment_invalidate
+    DISPLAY_MANAGER_AVAIL_CACHE=()
+    DISPLAY_MANAGER_BEARING_CACHE=()
+    BOOT_FAILURE_CLASSIFIED=0
+    BOOT_HISTORY_COLLECTED=0
+    GPU_EVIDENCE_COLLECTED=0
     return 0
 }
 
@@ -32082,7 +32608,21 @@ diagnostic_display()
     # candidate line below.
     echo
     echo "Available display managers in the repositories (not installed):"
+    # Batch the APT side of the per-service availability probes.  The cached
+    # verdicts are then shared by this human list and the machine candidate line
+    # below; non-APT backends keep their existing cache-only probes.
     local avail_pkg="" avail_verdict="" avail_any=false avail_suffix="" avail_bearing=""
+    local -a apt_repo_packages=()
+    if [[ " ${TARGET_PACKAGE_MANAGERS[*]:-} " == *" apt/dpkg "* ]]; then
+        for service in "${services[@]:-}"; do
+            journal_cancel_requested && break
+            avail_pkg="$(display_manager_package_for_service "$service")"
+            [[ -n "$avail_pkg" ]] || continue
+            target_package_installed "$avail_pkg" && continue
+            apt_repo_packages+=("$avail_pkg")
+        done
+        ((${#apt_repo_packages[@]} == 0)) || apt_availability_prefetch "${apt_repo_packages[@]:-}" || true
+    fi
     for service in "${services[@]:-}"; do
         journal_cancel_requested && break
         avail_pkg="$(display_manager_package_for_service "$service")"
@@ -32127,24 +32667,11 @@ diagnostic_display()
     echo
     echo "Recent ${scope_label} display-manager boot evidence (${scope_label} journal, latest boot):"
     if command -v journalctl >/dev/null 2>&1 && target_journal_evidence_present; then
-        # Round 52 (the boot-scoped targeted pass): the latest-boot evidence
-        # reads the CURRENT boot's DM-relevant lines through the server-side
-        # _COMM filters.  The round-232 cached-window reuse scrolled the
-        # boot's early DM lines past the window's tail on a long-running
-        # boot, so the honest failure evidence went missing; the verdict and
-        # the raw stream now share ONE bounded boot-scoped capture.  The
-        # systemd-logind comm joins the capture so the orderly-teardown
-        # reboot marker stays visible to the classifier (the round-232
-        # requirement — a unit-scoped query omits it and would misclassify
-        # an orderly teardown as a boot failure).
-        local dm_boot_journal_args=(journalctl)
-        (( RUNNING_HOST_MODE == 1 )) || dm_boot_journal_args=(journalctl --root="$TARGET_ROOT")
-        dm_boot_classifier_stream="$("${dm_boot_journal_args[@]:-}" -b 0 --no-pager \
-            _COMM=gdm _COMM=gdm-password _COMM=gdm-autologin _COMM=gdm-launch-environment \
-            _COMM=lightdm _COMM=ly _COMM=greetd _COMM=sddm _COMM=sddm-helper _COMM=systemd-logind 2>/dev/null \
-            | grep -Ei 'sddm|gdm|lightdm|greetd|(^|[^[:alnum:]])ly([^[:alnum:]]|$)' \
-            | grep -Eiv 'gkr-pam: unable to locate daemon control file|pam_kwallet5: open_session called without kwallet5_key' \
-            || true)"
+        # Batch 3a: the DM stream is tagged by the same single current-boot
+        # journal pass that feeds GPU/error/boot evidence.  It still spans the
+        # whole boot (not a newest-window suffix), and systemd-logind remains in
+        # the comm set so orderly teardown is not misclassified as a failure.
+        dm_boot_classifier_stream="$(journal_cached_display_lines dm || true)"
         dm_boot_failure_line="$(display_manager_boot_failure_line "${configured_manager}" \
             "$(printf '%s\n' "$dm_boot_classifier_stream" | tail -120 || true)")"
         [[ -n "$dm_boot_failure_line" ]] && printf '%s\n' "$dm_boot_failure_line"
@@ -32161,16 +32688,10 @@ diagnostic_display()
     echo
     echo "Recent ${scope_label} graphics/display errors (${scope_label} journal, latest boot):"
     if command -v journalctl >/dev/null 2>&1 && target_journal_evidence_present; then
-        # Round 52 (the boot-scoped targeted pass): the current boot's
-        # graphics/DM error lines via the server-side targeted filters (the
-        # cached-window reuse scrolled the boot's early errors past the
-        # tail on a long-running boot).
-        local gfx_journal_args=(journalctl)
-        (( RUNNING_HOST_MODE == 1 )) || gfx_journal_args=(journalctl --root="$TARGET_ROOT")
-        "${gfx_journal_args[@]:-}" -b 0 --no-pager \
-            _COMM=gdm _COMM=gdm-password _COMM=gdm-autologin _COMM=gdm-launch-environment \
-            _COMM=lightdm _COMM=ly _COMM=greetd _COMM=sddm _COMM=sddm-helper \
-            _COMM=gnome-shell _COMM=kwin_wayland _COMM=kwin_x11 _COMM=plasmashell _COMM=Xorg 2>/dev/null \
+        # The graphics/DM comm-tagged stream comes from the same one-pass
+        # current-boot capture; only the established error/tail/collapse
+        # shaping remains local.
+        journal_cached_display_lines gfx \
             | grep -iE 'warning|error|failed|failure|crash|signal|timeout|unable|denied|auth' \
             | tail -160 \
             | collapse_similar_journal_lines || true
@@ -34935,6 +35456,179 @@ input_bounded_initrd_reader()
     return "$rc"
 }
 
+# Resolve the target-side initramfs reader once.  Input, network and Num Lock
+# proofs use the same backend/path decision so an image read by one collector is
+# reusable by the others.
+initramfs_reader_for_backend()
+{
+    local reader="" host_tool=""
+    local -a readers=()
+    case "${TARGET_INITRAMFS_BACKEND:-}" in
+        initramfs-tools)
+            for host_tool in lsinitramfs lsinitrd; do
+                if command -v "$host_tool" >/dev/null 2>&1; then
+                    readers+=("host:$(command -v "$host_tool")")
+                    break
+                fi
+            done
+            if command -v zcat >/dev/null 2>&1 && command -v cpio >/dev/null 2>&1; then
+                readers+=("host:cpio")
+            fi
+            if target_has_executable /usr/sbin/lsinitramfs; then
+                readers+=("target:/usr/sbin/lsinitramfs")
+            elif target_has_executable /usr/bin/lsinitramfs; then
+                readers+=("target:/usr/bin/lsinitramfs")
+            elif target_has_executable /bin/cpio /usr/bin/cpio \
+                && target_has_executable /bin/zcat /usr/bin/zcat; then
+                readers+=("target:cpio")
+            fi
+            ;;
+        dracut)
+            if command -v lsinitrd >/dev/null 2>&1; then
+                readers+=("host:$(command -v lsinitrd)")
+            elif command -v lsinitramfs >/dev/null 2>&1; then
+                readers+=("host:$(command -v lsinitramfs)")
+            fi
+            if target_has_executable /usr/sbin/lsinitrd; then
+                readers+=("target:/usr/sbin/lsinitrd")
+            elif target_has_executable /usr/bin/lsinitrd; then
+                readers+=("target:/usr/bin/lsinitrd")
+            fi
+            ;;
+        mkinitcpio)
+            if command -v lsinitcpio >/dev/null 2>&1; then
+                readers+=("host:$(command -v lsinitcpio)")
+            elif command -v lsinitramfs >/dev/null 2>&1; then
+                readers+=("host:$(command -v lsinitramfs)")
+            fi
+            if target_has_executable /usr/bin/lsinitcpio /usr/sbin/lsinitcpio; then
+                readers+=("target:/usr/bin/lsinitcpio")
+            fi
+            ;;
+        mkinitfs)
+            if command -v cpio >/dev/null 2>&1 && command -v zcat >/dev/null 2>&1; then
+                readers+=("host:cpio")
+            elif command -v lsinitramfs >/dev/null 2>&1; then
+                readers+=("host:$(command -v lsinitramfs)")
+            fi
+            readers+=("target:cpio")
+            ;;
+    esac
+    local IFS='|'
+    printf '%s\n' "${readers[*]}"
+}
+
+# Bounded host-side reader used first when the recovery host has the matching
+# tool, with the target-side reader as fallback.  Output goes to files and the
+# whole process group is swept, so a stuck decompressor cannot hold a pipe open.
+initramfs_bounded_host_listing()
+{
+    local bound="$1" out_file="$2" reader="$3" image="$4" err_file="$5"
+    local leader_pid="" rc=0
+    : > "$out_file"
+    : > "$err_file"
+    if command -v setsid >/dev/null 2>&1; then
+        if [[ "$reader" == cpio ]]; then
+            setsid timeout --foreground --kill-after="$APT_TIMEOUT_KILL_AFTER_SECONDS" "$bound" \
+                sh -c 'zcat -- "$1" 2>/dev/null | cpio -t 2>/dev/null' sh "$image" \
+                > "$out_file" 2> "$err_file" &
+        else
+            setsid timeout --foreground --kill-after="$APT_TIMEOUT_KILL_AFTER_SECONDS" "$bound" \
+                "$reader" "$image" > "$out_file" 2> "$err_file" &
+        fi
+        leader_pid=$!
+        wait "$leader_pid" 2>/dev/null
+        rc=$?
+        terminate_process_group "$leader_pid"
+        return "$rc"
+    fi
+    if [[ "$reader" == cpio ]]; then
+        timeout --foreground --kill-after="$APT_TIMEOUT_KILL_AFTER_SECONDS" "$bound" \
+            sh -c 'zcat -- "$1" 2>/dev/null | cpio -t 2>/dev/null' sh "$image" \
+            > "$out_file" 2> "$err_file"
+    else
+        timeout --foreground --kill-after="$APT_TIMEOUT_KILL_AFTER_SECONDS" "$bound" \
+            "$reader" "$image" > "$out_file" 2> "$err_file"
+    fi
+}
+
+# One fresh listing per unique image within this helper run.  The cache key is
+# the full path + device/inode + size + mtime + reader (plus the process id as a
+# run nonce); a changed image or a changed repair status therefore misses the
+# cache.  Both successful and unreadable listings are memoized, so three
+# collectors never repeat the same bounded decompression.
+initramfs_listing_read_chain()
+{
+    local image="$1" initramfs_reader_specs="$2" out_file="$3" err_file="$4"
+    local spec="" actual_reader="" host_reader=0
+    local -a reader_specs_array=()
+    IFS='|' read -r -a reader_specs_array <<< "$initramfs_reader_specs"
+    for spec in "${reader_specs_array[@]:-}"; do
+        [[ -n "$spec" ]] || continue
+        journal_cancel_requested && return 1
+        host_reader=0
+        case "$spec" in
+            host:*) host_reader=1; actual_reader="${spec#host:}" ;;
+            target:*) actual_reader="${spec#target:}" ;;
+            *) actual_reader="$spec" ;;
+        esac
+        [[ -n "$actual_reader" ]] || continue
+        : > "$out_file"
+        : > "$err_file"
+        if (( host_reader == 1 )); then
+            initramfs_bounded_host_listing 12 "$out_file" "$actual_reader" "$image" "$err_file" || true
+        else
+            input_bounded_initrd_reader 12 "$out_file" "$actual_reader" "${image#"$TARGET_ROOT"}" "$err_file" || true
+        fi
+        journal_cancel_requested && return 1
+        [[ -s "$out_file" ]] && return 0
+    done
+    return 1
+}
+
+initramfs_listing_cached()
+{
+    local image="$1" reader="$2" out_file="$3" err_file="$4"
+    local meta="" key="" dir="" entry=""
+    journal_cancel_requested && return 1
+    : > "$out_file" || return 1
+    : > "$err_file" || return 1
+    [[ -n "${SESSION_DIR:-}" ]] || return 1
+    [[ -f "$image" ]] || return 1
+    dir="$(evidence_cache_dir 2>/dev/null || true)"
+    if [[ -n "$dir" ]] && command -v sha256sum >/dev/null 2>&1; then
+        meta="$(stat -Lc '%d:%i:%s:%Y' -- "$image" 2>/dev/null || true)"
+        if [[ -n "$meta" ]]; then
+            key="$(printf '%s\n%s\n%s\n%s\n' "$image" "$meta" "$reader" "$$" \
+                | sha256sum 2>/dev/null | awk '{print $1}')"
+        fi
+    fi
+    if [[ -n "$dir" && -n "$key" ]]; then
+        dir="$dir/initramfs-listings"
+        mkdir -p -- "$dir" 2>/dev/null || return 1
+        entry="$dir/$key"
+        if [[ -e "$entry.fetched" && -f "$entry.key" \
+            && "$(cat -- "$entry.key" 2>/dev/null || true)" == "$image|$meta|$reader|$$" ]]; then
+            cp -- "$entry.listing" "$out_file" 2>/dev/null || : > "$out_file"
+            cp -- "$entry.error" "$err_file" 2>/dev/null || : > "$err_file"
+            return 0
+        fi
+        initramfs_listing_read_chain "$image" "$reader" "$out_file" "$err_file" || true
+        if journal_cancel_requested; then
+            rm -f -- "$entry.listing" "$entry.error" "$entry.key" "$entry.fetched" 2>/dev/null || true
+            return 1
+        fi
+        cp -- "$out_file" "$entry.listing" 2>/dev/null || return 1
+        cp -- "$err_file" "$entry.error" 2>/dev/null || return 1
+        printf '%s\n' "$image|$meta|$reader|$$" > "$entry.key"
+        : > "$entry.fetched"
+        return 0
+    fi
+    initramfs_listing_read_chain "$image" "$reader" "$out_file" "$err_file" || true
+    journal_cancel_requested && return 1
+    return 0
+}
+
 # The LUKS-relevant proof: the built images' ACTUAL contents (lsinit* / cpio).
 # Target scope only — a running host's live keyboard state is authoritative.
 # Capped at three images, each read bounded through the chroot, cancel-aware.
@@ -34947,52 +35641,16 @@ input_initramfs_proof_collect()
         return 0
     fi
     local reader=""
-    case "${TARGET_INITRAMFS_BACKEND:-}" in
-        initramfs-tools)
-            # Round 87: resolve the path that ACTUALLY exists — current
-            # initramfs-tools ships lsinitramfs at /usr/bin (the traditional
-            # /usr/sbin path is gone), and the hardcoded /usr/sbin reader
-            # silently failed every proof with a bare "unreadable".
-            if target_has_executable /usr/sbin/lsinitramfs; then
-                reader="/usr/sbin/lsinitramfs"
-            elif target_has_executable /usr/bin/lsinitramfs; then
-                reader="/usr/bin/lsinitramfs"
-            elif target_has_executable /bin/cpio /usr/bin/cpio \
-                && target_has_executable /bin/zcat /usr/bin/zcat; then
-                # Round 130 (N5): the 2.6-era initramfs-tools (0.85, Etch)
-                # ships no lsinit* reader, so the rebuild verification failed
-                # closed with a spurious input-initramfs-rebuild-unverified on
-                # a SUCCESSFUL rebuild.  Its initrd.img is a plain gzip'd cpio
-                # archive: the gzip-cpio content check (the mkinitfs reader
-                # chain) reads it, so the proof reflects the actual image
-                # state instead of claiming unreadable.
-                reader="cpio"
-            fi
-            ;;
-        dracut)
-            # dracut ships lsinitrd at /usr/bin (Fedora); keep the /usr/sbin
-            # check first for older layouts.
-            if target_has_executable /usr/sbin/lsinitrd; then
-                reader="/usr/sbin/lsinitrd"
-            elif target_has_executable /usr/bin/lsinitrd; then
-                reader="/usr/bin/lsinitrd"
-            fi
-            ;;
-        mkinitcpio)
-            target_has_executable /usr/bin/lsinitcpio /usr/sbin/lsinitcpio && reader="/usr/bin/lsinitcpio"
-            ;;
-        mkinitfs)
-            reader="cpio"
-            ;;
-    esac
+    reader="$(initramfs_reader_for_backend)"
     [[ -n "$reader" ]] || { INPUT_INITRAMFS_PROOF="unreadable: no initramfs reader for backend ${TARGET_INITRAMFS_BACKEND:-none}"; return 0; }
 
     local alt
     alt="$(input_module_alternation "$INPUT_WATCH_MODULES")"
-    local image vpath kver listing found proof probed=0 unread_reason proof_err
+    local image kver listing found proof probed=0 unread_reason proof_err
+    local session_dir="${SESSION_DIR:-${TMPDIR:-/tmp}}"
     local -a proofs=()
     local -a image_glob_expr=()
-    proof_err="$SESSION_DIR/initramfs-proof.err"
+    proof_err="$session_dir/initramfs-proof.err"
     # Round 100/101: skip the non-image leftovers — a cancelled rebuild's
     # initrd.img-<v>.new (partial/corrupt, TUXEDO's compiled unmkinitramfs can
     # spin on it forever) and the dpkg/backup leftovers (<name>.dpkg-bak sits
@@ -35015,7 +35673,6 @@ input_initramfs_proof_collect()
         journal_cancel_requested && return 0
         (( probed < 3 )) || break
         probed=$((probed + 1))
-        vpath="${image#"$TARGET_ROOT"}"
         case "$image" in
             "$TARGET_ROOT/boot/initrd.img-"*) kver="${image##*initrd.img-}" ;;
             "$TARGET_ROOT/boot/initramfs-"*) kver="${image##*initramfs-}"; kver="${kver%.img}" ;;
@@ -35024,11 +35681,11 @@ input_initramfs_proof_collect()
         listing=""
         : > "$proof_err"
         # Round 100: the truly bounded reader (output to a session file, the
-        # whole reader tree swept at the bound) — the direct $(...) capture
-        # let an orphaned reader hold the substitution pipe open forever.
-        input_bounded_initrd_reader 12 "$SESSION_DIR/initramfs-proof.out" \
-            "$reader" "$vpath" "$proof_err" || true
-        listing="$(cat -- "$SESSION_DIR/initramfs-proof.out" 2>/dev/null || true)"
+        # whole reader tree swept at the bound).  Batch 3a: the listing cache
+        # shares that read with the network and Num Lock collectors.
+        initramfs_listing_cached "$image" "$reader" "$session_dir/initramfs-proof.out" \
+            "$proof_err" || true
+        listing="$(cat -- "$session_dir/initramfs-proof.out" 2>/dev/null || true)"
         if [[ -z "$listing" ]]; then
             # Round 87: name the reason instead of a bare "unreadable" (a
             # bounded first-line stderr capture; "no readable listing" when
@@ -35087,42 +35744,16 @@ network_initramfs_proof_collect()
         return 0
     fi
     local reader=""
-    case "${TARGET_INITRAMFS_BACKEND:-}" in
-        initramfs-tools)
-            if target_has_executable /usr/sbin/lsinitramfs; then
-                reader="/usr/sbin/lsinitramfs"
-            elif target_has_executable /usr/bin/lsinitramfs; then
-                reader="/usr/bin/lsinitramfs"
-            elif target_has_executable /bin/cpio /usr/bin/cpio \
-                && target_has_executable /bin/zcat /usr/bin/zcat; then
-                # The round-130 N5 fallback: the 2.6-era initramfs-tools ships
-                # no lsinit* reader; the gzip-cpio content check reads its
-                # native image format.
-                reader="cpio"
-            fi
-            ;;
-        dracut)
-            if target_has_executable /usr/sbin/lsinitrd; then
-                reader="/usr/sbin/lsinitrd"
-            elif target_has_executable /usr/bin/lsinitrd; then
-                reader="/usr/bin/lsinitrd"
-            fi
-            ;;
-        mkinitcpio)
-            target_has_executable /usr/bin/lsinitcpio /usr/sbin/lsinitcpio && reader="/usr/bin/lsinitcpio"
-            ;;
-        mkinitfs)
-            reader="cpio"
-            ;;
-    esac
+    reader="$(initramfs_reader_for_backend)"
     [[ -n "$reader" ]] || { NETWORK_INITRAMFS_PROOF="unreadable: no initramfs reader for backend ${TARGET_INITRAMFS_BACKEND:-none}"; return 0; }
 
     local alt
     alt="$(network_module_alternation "$NETWORK_WATCH_MODULES $NETWORK_BOUND_MODULES")"
-    local image vpath kver listing found proof probed=0 unread_reason proof_err
+    local image kver listing found proof probed=0 unread_reason proof_err
+    local session_dir="${SESSION_DIR:-${TMPDIR:-/tmp}}"
     local -a proofs=()
     local -a image_glob_expr=()
-    proof_err="$SESSION_DIR/network-initramfs-proof.err"
+    proof_err="$session_dir/network-initramfs-proof.err"
     if [[ "${TARGET_INITRAMFS_BACKEND:-}" == mkinitfs ]]; then
         image_glob_expr=( -name 'initramfs-*' )
     else
@@ -35134,7 +35765,6 @@ network_initramfs_proof_collect()
         journal_cancel_requested && return 0
         (( probed < 3 )) || break
         probed=$((probed + 1))
-        vpath="${image#"$TARGET_ROOT"}"
         case "$image" in
             "$TARGET_ROOT/boot/initrd.img-"*) kver="${image##*initrd.img-}" ;;
             "$TARGET_ROOT/boot/initramfs-"*) kver="${image##*initramfs-}"; kver="${kver%.img}" ;;
@@ -35142,9 +35772,9 @@ network_initramfs_proof_collect()
         esac
         listing=""
         : > "$proof_err"
-        input_bounded_initrd_reader 12 "$SESSION_DIR/network-initramfs-proof.out" \
-            "$reader" "$vpath" "$proof_err" || true
-        listing="$(cat -- "$SESSION_DIR/network-initramfs-proof.out" 2>/dev/null || true)"
+        initramfs_listing_cached "$image" "$reader" "$session_dir/network-initramfs-proof.out" \
+            "$proof_err" || true
+        listing="$(cat -- "$session_dir/network-initramfs-proof.out" 2>/dev/null || true)"
         if [[ -z "$listing" ]]; then
             unread_reason="$(sed -n '1,2p' "$proof_err" 2>/dev/null \
                 | tr '\n' ' ' | sed 's/[[:space:]]\+/ /g; s/^ *//; s/ *$//' || true)"
@@ -42898,7 +43528,35 @@ diagnostic_numlock()
     # `producer | grep -q` SIGPIPE false-negative when a proof matched early.
     local img="" existing="" duplicate=0 listing="" initrd_readable=no
     local initrd_numlock=absent initrd_setleds=absent initrd_kbdmode=absent
+    local reader="" host_tool="" proof_out="" proof_err=""
     local -a image_paths=()
+    reader="$(initramfs_reader_for_backend)"
+    if (( RUNNING_HOST_MODE == 1 )); then
+        for host_tool in lsinitramfs lsinitrd lsinitcpio; do
+            if command -v "$host_tool" >/dev/null 2>&1; then
+                reader="host:$(command -v "$host_tool")"
+                break
+            fi
+        done
+        if [[ -z "$reader" ]] && command -v zcat >/dev/null 2>&1 && command -v cpio >/dev/null 2>&1; then
+            reader="host:cpio"
+        fi
+    elif [[ -z "$reader" ]]; then
+        # Preserve the historical recovery-host fallback for a foreign target
+        # without its own reader, but keep it separately keyed and bounded.
+        for host_tool in lsinitramfs lsinitrd lsinitcpio; do
+            if command -v "$host_tool" >/dev/null 2>&1; then
+                reader="host:$(command -v "$host_tool")"
+                break
+            fi
+        done
+        if [[ -z "$reader" ]] && command -v zcat >/dev/null 2>&1 && command -v cpio >/dev/null 2>&1; then
+            reader="host:cpio"
+        fi
+    fi
+    [[ -n "$reader" ]] && initrd_readable=yes
+    proof_out="${SESSION_DIR:-/tmp}/numlock-initramfs-proof.out"
+    proof_err="${SESSION_DIR:-/tmp}/numlock-initramfs-proof.err"
     for img in "$TARGET_ROOT"/boot/initrd.img-* "$TARGET_ROOT"/boot/initrd-*.img \
                "$TARGET_ROOT"/boot/initramfs-*.img "$TARGET_ROOT"/boot/initramfs-*; do
         [[ -f "$img" ]] || continue
@@ -42916,19 +43574,11 @@ diagnostic_numlock()
     done
     for img in "${image_paths[@]:-}"; do
         [[ -n "$img" ]] || continue
+        journal_cancel_requested && return 0
         listing=""
-        if command -v lsinitramfs >/dev/null 2>&1; then
-            listing="$(lsinitramfs "$img" 2>/dev/null || true)"
-            initrd_readable=yes
-        elif command -v lsinitrd >/dev/null 2>&1; then
-            listing="$(lsinitrd "$img" 2>/dev/null || true)"
-            initrd_readable=yes
-        elif command -v lsinitcpio >/dev/null 2>&1; then
-            listing="$(lsinitcpio "$img" 2>/dev/null || true)"
-            initrd_readable=yes
-        elif command -v zcat >/dev/null 2>&1 && command -v cpio >/dev/null 2>&1; then
-            listing="$(zcat "$img" 2>/dev/null | cpio -t 2>/dev/null || true)"
-            initrd_readable=yes
+        if [[ -n "$reader" ]]; then
+            initramfs_listing_cached "$img" "$reader" "$proof_out" "$proof_err" || true
+            listing="$(cat -- "$proof_out" 2>/dev/null || true)"
         fi
         grep -qE 'numlock-on|bb-numlock' <<<"$listing" && initrd_numlock=present
         grep -qE '(^|/)setleds$' <<<"$listing" && initrd_setleds=present
@@ -55384,7 +56034,7 @@ dkms_zpool_usage()
 # per line, ascending.  Read-only, bounded.
 apt_kernel_available_image_versions()
 {
-    local meta metas_joined img rest lists_dir file
+    local meta metas_joined img cache
     local -a metas=()
     while IFS= read -r img; do
         [[ "$img" == linux-image-* ]] || continue
@@ -55394,28 +56044,14 @@ apt_kernel_available_image_versions()
     for meta in "${metas[@]:-}"; do
         metas_joined="${metas_joined:+$metas_joined }$meta"
     done
-    lists_dir="$TARGET_ROOT/var/lib/apt/lists"
-    [[ -d "$lists_dir" ]] || return 1
-    {
-        while IFS= read -r file; do
-            [[ -n "$file" ]] || continue
-            apt_list_decompress "$file"
-        done < <(find "$lists_dir" -maxdepth 1 -type f -name '*_Packages*' 2>/dev/null | LC_ALL=C sort)
-    } | awk -v metas="$metas_joined" '
-        BEGIN { RS = ""; FS = "\n"; nset = split(metas, mset, / /) }
+    cache="$(apt_kernel_candidate_cache)" || return 1
+    awk -F '\t' -v metas="$metas_joined" '
+        BEGIN { nset = split(metas, mset, / /) }
         {
-            name = ""; deps = ""
-            for (i = 1; i <= NF; i++) {
-                line = $i
-                if (line ~ /^Package: /) name = substr(line, 10)
-                else if (line ~ /^(Depends|Pre-Depends): /) deps = deps " " substr(line, index(line, ": ") + 2)
-                else if (line ~ /^[[:space:]]/ && deps != "") deps = deps " " line
-            }
+            name = $1
             if (name == "") next
-            # Round 72: the direct versioned-image scan — every concrete
-            # linux-image-<V> package name (7.2.12+deb14-amd64,
-            # 7.1.8-tuxedo-amd64, 7.3.4+tux.1.1-txos-amd64, ...).  The debug
-            # symbol/unsigned/meta names are excluded by the digit-first match.
+            # Round 72: every concrete versioned linux-image package is a
+            # candidate, not only the current metas dependency graph.
             if (name ~ /^linux-image-[0-9]+\.[0-9]+\.[0-9]+/ \
                 && name !~ /-dbg(-|$)/ && name !~ /-dbgsym(-|$)/) {
                 k = name
@@ -55424,19 +56060,9 @@ apt_kernel_available_image_versions()
             }
             matched = 0
             for (m = 1; m <= nset; m++) if (name == mset[m]) { matched = 1; break }
-            if (matched != 1) next
-            n = split(deps, tok, /[ ,|]+/)
-            for (j = 1; j <= n; j++) {
-                k = tok[j]
-                sub(/\(.*\)/, "", k)
-                if (k ~ /^linux-image-[0-9]/) {
-                    sub(/^linux-image-/, "", k)
-                    print k
-                    break
-                }
-            }
+            if (matched == 1 && $4 != "") print $4
         }
-    ' | LC_ALL=C legacy_sort_versions -u
+    ' "$cache" | LC_ALL=C legacy_sort_versions -u
 }
 
 # Round 69 (remedy 3): the repository's PRIOR kernel candidate the
@@ -56103,27 +56729,11 @@ target_has_vendor_apt_origins()
 # vendor host).  Prints the version or nothing (1).  Read-only, bounded.
 apt_vendor_candidate_version()
 {
-    local pkg="$1" lists_dir="$TARGET_ROOT/var/lib/apt/lists" file
+    local pkg="$1" cache
     [[ -n "$pkg" ]] || return 1
-    [[ -d "$lists_dir" ]] || return 1
-    {
-        while IFS= read -r file; do
-            [[ -n "$file" ]] || continue
-            [[ "$(basename -- "$file")" == *tuxedocomputers.com* ]] || continue
-            apt_list_decompress "$file"
-        done < <(find "$lists_dir" -maxdepth 1 -type f -name '*_Packages*' 2>/dev/null | LC_ALL=C sort)
-    } | awk -v pkg="$pkg" '
-        BEGIN { RS = ""; FS = "\n" }
-        {
-            name = ""; ver = ""
-            for (i = 1; i <= NF; i++) {
-                line = $i
-                if (line ~ /^Package: /) name = substr(line, 10)
-                else if (line ~ /^Version: /) ver = substr(line, 10)
-            }
-            if (name == pkg && ver != "") print ver
-        }
-    ' | LC_ALL=C legacy_sort_versions | tail -n 1
+    cache="$(apt_kernel_candidate_cache)" || return 1
+    awk -F '\t' -v pkg="$pkg" '$1 == pkg && $2 != "" && $3 == 1 { print $2 }' "$cache" \
+        | LC_ALL=C legacy_sort_versions | tail -n 1
 }
 
 # The installed version of <pkg> from the live dpkg status database

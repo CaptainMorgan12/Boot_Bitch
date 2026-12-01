@@ -207,6 +207,9 @@ transform_syntax()
         -e 's/^\([[:space:]]*\)local -A seen_namespaces=()$/\1local -a seen_namespaces=() seen_namespaces_keys=()/' \
         -e 's/^\([[:space:]]*\)local -A seen_destination_names=()$/\1local -a seen_destination_names=() seen_destination_names_keys=()/' \
         -e 's/^declare -A FS_SCOPE_DEVICE_INDEX=()$/declare -a FS_SCOPE_DEVICE_INDEX=() FS_SCOPE_DEVICE_INDEX_keys=()/' \
+        -e 's/^declare -A FS_SCOPE_MOUNT_INDEX=()$/declare -a FS_SCOPE_MOUNT_INDEX=() FS_SCOPE_MOUNT_INDEX_keys=()/' \
+        -e 's/^declare -A FS_SCOPE_MOUNT_ALL_INDEX=()$/declare -a FS_SCOPE_MOUNT_ALL_INDEX=() FS_SCOPE_MOUNT_ALL_INDEX_keys=()/' \
+        -e 's/^declare -A FS_SCOPE_MOUNT_SOURCE_CACHE=()$/declare -a FS_SCOPE_MOUNT_SOURCE_CACHE=() FS_SCOPE_MOUNT_SOURCE_CACHE_keys=()/' \
         -e 's/^\([[:space:]]*\)local -A reasons=()$/\1local -a reasons=() reasons_keys=()/' \
         -e 's/^\([[:space:]]*\)local -A destination_id=() destination_priority=()$/\1local -a destination_id=() destination_id_keys=() destination_priority=() destination_priority_keys=()/' \
         -e 's/^\([[:space:]]*\)local -A removed_seen=()$/\1local -a removed_seen=() removed_seen_keys=()/' \
@@ -220,6 +223,9 @@ transform_syntax()
         -e 's/^\([[:space:]]*\)local -A seen_drv=()$/\1local -a seen_drv=() seen_drv_keys=()/' \
         -e 's/^\([[:space:]]*\)local -A modeset=()$/\1local -a modeset=() modeset_keys=()/' \
         -e 's/^\([[:space:]]*\)FS_SCOPE_DEVICE_INDEX=()$/\1FS_SCOPE_DEVICE_INDEX=() FS_SCOPE_DEVICE_INDEX_keys=()/' \
+        -e 's/^\([[:space:]]*\)FS_SCOPE_MOUNT_INDEX=()$/\1FS_SCOPE_MOUNT_INDEX=() FS_SCOPE_MOUNT_INDEX_keys=()/' \
+        -e 's/^\([[:space:]]*\)FS_SCOPE_MOUNT_ALL_INDEX=()$/\1FS_SCOPE_MOUNT_ALL_INDEX=() FS_SCOPE_MOUNT_ALL_INDEX_keys=()/' \
+        -e 's/^\([[:space:]]*\)FS_SCOPE_MOUNT_SOURCE_CACHE=()$/\1FS_SCOPE_MOUNT_SOURCE_CACHE=() FS_SCOPE_MOUNT_SOURCE_CACHE_keys=()/' \
         -e 's/^\([[:space:]]*\)current_by_id=()$/\1current_by_id=() current_by_id_keys=()/' \
         -e 's/^\([[:space:]]*\)current_by_key=()$/\1current_by_key=() current_by_key_keys=()/' \
         -e 's/^\([[:space:]]*\)current_by_partition_label=()$/\1current_by_partition_label=() current_by_partition_label_keys=()/' \
@@ -261,7 +267,8 @@ transform_syntax()
     local name
     for name in bdf_hw bdf_drv nodisplay_bdf modeset seen_drv \
         current_by_partition_label final_destination_count \
-        seen_destination_names FS_SCOPE_DEVICE_INDEX destination_priority \
+        seen_destination_names FS_SCOPE_MOUNT_SOURCE_CACHE FS_SCOPE_MOUNT_ALL_INDEX \
+        FS_SCOPE_MOUNT_INDEX FS_SCOPE_DEVICE_INDEX destination_priority \
         destination_id current_by_key removed_seen current_by_id order_index \
         reasons seen emitted essential_by_dev allowed_nodes seen_namespaces; do
         note "assoc accesses: ${name}" \
@@ -275,6 +282,11 @@ transform_syntax()
     replace_block "$file" \
         '        if [[ -n "$current_order" && -z "${order_index[$id]+present}" ]]; then' \
         '        if [[ -n "$current_order" && -z "$(legacy_assoc_has order_index "$id" && printf present)" ]]; then' \
+        || return 1
+
+    replace_block "$file" \
+        '        if [[ -n "${FS_SCOPE_MOUNT_SOURCE_CACHE[$raw]+present}" ]]; then' \
+        '        if [[ -n "$(legacy_assoc_has FS_SCOPE_MOUNT_SOURCE_CACHE "$raw" && printf present)" ]]; then' \
         || return 1
 
     note "case conversion ,," "$(count_regex '\$\{[A-Za-z_][A-Za-z0-9_]*,,|\$\{[0-9]+,,|\$\{[A-Za-z_][A-Za-z0-9_]*\[[^]]*\],,' "$file")"
@@ -1057,11 +1069,11 @@ verify_transform_counts()
     check_count 'legacy_lc' 'legacy_lc ' 86
     check_count 'legacy_uc' 'legacy_uc ' 20
     check_count 'legacy_ucfirst' 'legacy_ucfirst ' 24
-    check_count 'legacy_assoc_get' 'legacy_assoc_get ' 49
+    check_count 'legacy_assoc_get' 'legacy_assoc_get ' 54
     check_count 'legacy_assoc_get_num' 'legacy_assoc_get_num ' 2
     check_count 'legacy_assoc_keys' 'legacy_assoc_keys ' 4
-    check_count 'legacy_assoc_has' 'legacy_assoc_has ' 1
-    check_count 'legacy_assoc_set' 'legacy_assoc_set ' 77
+    check_count 'legacy_assoc_has' 'legacy_assoc_has ' 2
+    check_count 'legacy_assoc_set' 'legacy_assoc_set ' 82
     check_count 'legacy_assoc_unset' 'legacy_assoc_unset ' 0
     return "$rc"
 }

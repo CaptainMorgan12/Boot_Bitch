@@ -2381,40 +2381,145 @@ trap cleanup_browse_layout EXIT
 (
     reset_helper_state
     trap - EXIT INT TERM HUP
+    mount_index_root="$browse_layout_root/mount-index"
+    mkdir -p "$mount_index_root/session" "$mount_index_root/mount/home"
+    SESSION_DIR="$mount_index_root/session"
+    TARGET_ROOT="$mount_index_root/mount"
+    RUNNING_HOST_MODE=0
+    findmnt_calls=0
+    canonical_calls=0
+    released=0
+    : > "$mount_index_root/canonical-calls"
+    : > "$mount_index_root/findmnt-calls"
+    findmnt() {
+        printf 'findmnt\n' >> "$mount_index_root/findmnt-calls"
+        printf '%s %s\n' /dev/fake-a /host-a
+        if (( released == 0 )); then
+            printf '%s %s\n' '/dev/fake-a[/@]' "$TARGET_ROOT"
+        fi
+        printf '%s %s\n' /dev/fake-b /host-b
+        if (( released == 0 )); then
+            printf '%s %s\n' /dev/fake-b "$TARGET_ROOT/home"
+            printf '%s %s\n' /dev/fake-c "$TARGET_ROOT/only-target"
+        fi
+    }
+    canonical_block() {
+        if [[ "${CANONICAL_SCAN:-0}" == 1 ]]; then
+            printf '%s\n' "$1" >> "$mount_index_root/canonical-calls"
+        fi
+        printf '%s\n' "$1"
+    }
+    lsblk() { printf 'ext4\n'; }
+    blkid() { printf 'fixture-uuid\n'; }
+    mountpoint() { [[ "${2:-}" == "$TARGET_ROOT" && "$released" == 0 ]]; }
+    umount() {
+        [[ "$*" != *"-l"* ]] || return 1
+        released=1
+        printf '%s\n' "$*" >> "$mount_index_root/umount-calls"
+    }
+
+    CANONICAL_SCAN=1
+    filesystem_mount_index_refresh
+    CANONICAL_SCAN=0
+    [[ "$(wc -l < "$mount_index_root/findmnt-calls")" == 1 && "$(wc -l < "$mount_index_root/canonical-calls")" == 3 ]] \
+        || { echo 'FAIL: the canonical mount index did not read/canonicalize once per unique source' >&2; exit 1; }
+    [[ "$(filesystem_mountpoint_for_device /dev/fake-a)" == /host-a \
+        && "$(filesystem_mountpoint_for_device /dev/fake-b)" == /host-b \
+        && -z "$(filesystem_mountpoint_for_device /dev/fake-c)" ]] \
+        || { echo 'FAIL: the canonical mount index changed the normal target-root skip mappings' >&2; exit 1; }
+    [[ "$(filesystem_device_still_mounted /dev/fake-a)" == /host-a \
+        && "$(filesystem_device_still_mounted /dev/fake-b)" == /host-b \
+        && "$(filesystem_device_still_mounted /dev/fake-c)" == "$TARGET_ROOT/only-target" ]] \
+        || { echo 'FAIL: the still-mounted index lost a target-tree mount' >&2; exit 1; }
+    [[ "$(wc -l < "$mount_index_root/findmnt-calls")" == 1 ]] \
+        || { echo 'FAIL: warm mount-index lookups spawned another findmnt' >&2; exit 1; }
+
+    FS_SCOPE_DEVICES=() FS_SCOPE_MOUNTS=() FS_SCOPE_FSTYPES=() FS_SCOPE_UUIDS=() FS_SCOPE_TOOLS=() FS_SCOPE_DEVICE_INDEX=()
+    filesystem_device_record /dev/fake-a ""
+    filesystem_device_record /dev/fake-b ""
+    filesystem_device_record /dev/fake-c ""
+    [[ "${FS_SCOPE_DEVICE_INDEX[/dev/fake-a]}" == 0 \
+        && "${FS_SCOPE_DEVICE_INDEX[/dev/fake-b]}" == 1 \
+        && "${FS_SCOPE_DEVICE_INDEX[/dev/fake-c]}" == 2 \
+        && "${FS_SCOPE_MOUNTS[0]}" == /host-a && "${FS_SCOPE_MOUNTS[1]}" == /host-b \
+        && -z "${FS_SCOPE_MOUNTS[2]}" && "$(wc -l < "$mount_index_root/findmnt-calls")" == 1 ]] \
+        || { echo 'FAIL: mountpoints were not mapped onto FS_SCOPE_DEVICE_INDEX from the one-pass index' >&2; exit 1; }
+
+    MOUNTS=("$TARGET_ROOT")
+    filesystem_release_all_mounts
+    [[ "$released" == 1 && "$(cat "$mount_index_root/umount-calls")" == "$TARGET_ROOT" ]] \
+        || { echo 'FAIL: the release fixture did not plainly umount the target root' >&2; exit 1; }
+    [[ "$(filesystem_device_still_mounted /dev/fake-c)" == '' && "$(wc -l < "$mount_index_root/findmnt-calls")" == 2 ]] \
+        || { echo 'FAIL: the post-release still-mounted check reused a stale mount index' >&2; exit 1; }
+    [[ "$(filesystem_device_still_mounted /dev/fake-a)" == /host-a && "$(wc -l < "$mount_index_root/findmnt-calls")" == 2 ]] \
+        || { echo 'FAIL: the refreshed post-release index was not reused' >&2; exit 1; }
+) || exit 1
+
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
     TARGET_ROOT="$browse_layout_root/numlock"
-    mkdir -p "$TARGET_ROOT/boot"
+    mkdir -p "$TARGET_ROOT/boot" "$TARGET_ROOT/usr/bin" "$TARGET_ROOT/session"
     : > "$TARGET_ROOT/boot/initrd.img-a"
     : > "$TARGET_ROOT/boot/initramfs-b.img"
-    : > "$TARGET_ROOT/boot/initrd-c.img"
+    : > "$TARGET_ROOT/boot/initramfs-c.img"
+    : > "$TARGET_ROOT/usr/bin/lsinitramfs"
+    chmod +x "$TARGET_ROOT/usr/bin/lsinitramfs"
+    SESSION_DIR="$TARGET_ROOT/session"
+    SESSION_LOG="$SESSION_DIR/session.log"
+    : > "$SESSION_LOG"
+    TARGET_INITRAMFS_BACKEND=initramfs-tools
     TARGET_DISPLAY_BACKEND=lightdm.service
     RUNNING_HOST_MODE=0
-    lsinitramfs() {
-        printf '%s\n' "$1" >> "$TARGET_ROOT/calls"
+    INPUT_WATCH_MODULES=usbhid
+    NETWORK_WATCH_MODULES=virtio_net
+    NETWORK_BOUND_MODULES=""
+    # Stub only the low-level bounded chroot reader (the contract is
+    # unprivileged); the resolver, freshness key and shared cache are real.
+    input_bounded_initrd_reader() {
+        printf '%s\n' "$4" >> "$TARGET_ROOT/calls"
         # Early matches used to make the producer take SIGPIPE under pipefail;
         # all three proofs must still be evaluated from this one full listing.
-        printf 'usr/libexec/boot-bitch/numlock-on\nusr/bin/setleds\nusr/bin/kbd_mode\n'
-        seq 1 4000
+        printf 'usr/libexec/boot-bitch/numlock-on\nusr/bin/setleds\nusr/bin/kbd_mode\nlib/modules/a/usbhid.ko\nlib/modules/a/virtio_net.ko\n' > "$2"
+        seq 1 4000 >> "$2"
+        : > "$5"
     }
-    lsinitrd() { lsinitramfs "$@"; }
-    lsinitcpio() { lsinitramfs "$@"; }
+    initramfs_bounded_host_listing() { input_bounded_initrd_reader "$@"; }
     numlock_boot_decrypt_prompt() { return 0; }
     numlock_openrc_enabled() { return 1; }
-    target_has_executable() { return 1; }
+
+    input_initramfs_proof_collect
+    network_initramfs_proof_collect
     out="$(diagnostic_numlock)"
     [[ "$(wc -l < "$TARGET_ROOT/calls")" == 3 ]] \
-        || { echo 'FAIL: overlapping initramfs globs were not deduplicated to one listing per unique image' >&2; cat "$TARGET_ROOT/calls" >&2; exit 1; }
-    for img in "$TARGET_ROOT/boot/initrd.img-a" "$TARGET_ROOT/boot/initramfs-b.img" "$TARGET_ROOT/boot/initrd-c.img"; do
+        || { echo 'FAIL: the three collectors did not share one listing per unique image' >&2; cat "$TARGET_ROOT/calls" >&2; exit 1; }
+    for img in "$TARGET_ROOT/boot/initrd.img-a" "$TARGET_ROOT/boot/initramfs-b.img" "$TARGET_ROOT/boot/initramfs-c.img"; do
         [[ "$(grep -Fxc "$img" "$TARGET_ROOT/calls")" == 1 ]] \
-            || { echo "FAIL: image was not listed exactly once: $img" >&2; cat "$TARGET_ROOT/calls" >&2; exit 1; }
+            || { echo "FAIL: image was not listed exactly once across all collectors: $img" >&2; cat "$TARGET_ROOT/calls" >&2; exit 1; }
     done
+    grep -Fq 'a=usbhid' <<<"$INPUT_INITRAMFS_PROOF" \
+        || { echo 'FAIL: the shared listing lost the input proof' >&2; exit 1; }
+    grep -Fq 'a=virtio_net' <<<"$NETWORK_INITRAMFS_PROOF" \
+        || { echo 'FAIL: the shared listing lost the network proof' >&2; exit 1; }
     grep -Fq 'Num Lock early mechanism: initrd-numlock=present initrd-setleds=present initrd-kbd-mode=present hook=absent' <<<"$out" \
-        || { echo 'FAIL: the single initrd listing lost one or more early-match proofs' >&2; printf '%s\n' "$out" >&2; exit 1; }
+        || { echo 'FAIL: the shared initrd listing lost one or more early-match proofs' >&2; printf '%s\n' "$out" >&2; exit 1; }
     for verdict in 'Num Lock at the drive-decryption prompt: enabled' \
                    'Num Lock at the graphical login: enabled' \
                    'Num Lock at the console login: enabled'; do
         grep -Fqx "$verdict" <<<"$out" \
-            || { echo "FAIL: the deduped evidence changed the verdict: $verdict" >&2; printf '%s\n' "$out" >&2; exit 1; }
+            || { echo "FAIL: the shared evidence changed the verdict: $verdict" >&2; printf '%s\n' "$out" >&2; exit 1; }
     done
+
+    # A changed image key refreshes only that image; a changed repair status
+    # invalidates the whole request-scoped listing cache.
+    printf 'changed\n' >> "$TARGET_ROOT/boot/initrd.img-a"
+    input_initramfs_proof_collect
+    [[ "$(wc -l < "$TARGET_ROOT/calls")" == 4 ]] \
+        || { echo 'FAIL: a changed image did not refresh exactly one cached listing' >&2; cat "$TARGET_ROOT/calls" >&2; exit 1; }
+    repair_change_status initramfs changed
+    input_initramfs_proof_collect
+    [[ "$(wc -l < "$TARGET_ROOT/calls")" == 7 ]] \
+        || { echo 'FAIL: changed repair status did not invalidate every cached listing' >&2; cat "$TARGET_ROOT/calls" >&2; exit 1; }
 ) || exit 1
 
 (

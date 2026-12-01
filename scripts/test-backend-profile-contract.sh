@@ -2215,11 +2215,10 @@ awk '
 ' "$HELPER" \
     || { echo 'FAIL: evidence_journal_filtered/collapse_similar_journal_lines are not wired into all diagnostic_boot_evidence and diagnostic_display cached-journal windows' >&2; exit 1; }
 
-# The four journal cache dumps are the only full-journal journalctl
-# invocations left: the 1600-entry window, the 4000-entry boot head, the
-# error-priority stream and the boot-ID inventory must each be captured exactly
-# once inside journal_cache_fetch, and no per-section -n 1200/-n 500 window
-# spawn may remain (the -u unit-scoped detection probe is exempt).
+# The raw journal cache keeps its three bounded dump shapes plus the boot-ID
+# inventory.  Display consumers add ONE tagged, server-side-filtered current-
+# boot pass, and no per-section -n 1200/-n 500 spawn may remain (the -u
+# unit-scoped detection probe is exempt).
 [[ "$(grep -c 'journalctl --root="$TARGET_ROOT" -b 0 -o json --no-pager -n 1600' "$HELPER")" -eq 1 ]] \
     || { echo 'FAIL: the 1600-entry journal window is not captured exactly once in the session cache' >&2; exit 1; }
 [[ "$(grep -cF 'journalctl --root="$TARGET_ROOT" -b 0 -o json --no-pager 2>/dev/null | head -n 4000' "$HELPER")" -eq 1 ]] \
@@ -2253,8 +2252,17 @@ fi
     : > "$journal_fixture"
     for ((jfi = 1; jfi <= 1800; jfi++)); do
         if (( jfi % 5 == 0 )); then jprio=3; else jprio=6; fi
-        printf '{"__REALTIME_TIMESTAMP":"%d","_HOSTNAME":"host","_TRANSPORT":"stdout","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"boot failure journal-entry-%04d","PRIORITY":"%d"}\n' \
-            "$((1726579000000000 + jfi * 1000000))" "$jfi" "$jprio"
+        jcomm=""
+        jmsg="boot failure journal-entry-%04d"
+        if (( jfi % 10 == 0 )); then
+            jcomm=',"_COMM":"sddm"'
+            printf -v jmsg 'sddm display error journal-entry-%04d' "$jfi"
+        elif (( jfi % 17 == 0 )); then
+            jcomm=',"_COMM":"Xorg"'
+            printf -v jmsg 'Xorg GPU failed journal-entry-%04d' "$jfi"
+        fi
+        printf '{"__REALTIME_TIMESTAMP":"%d","_HOSTNAME":"host","_TRANSPORT":"stdout","SYSLOG_IDENTIFIER":"systemd"%s,"MESSAGE":"%s","PRIORITY":"%d"}\n' \
+            "$((1726579000000000 + jfi * 1000000))" "$jcomm" "$jmsg" "$jprio"
     done > "$journal_fixture"
 
     cat > "$journal_bin/journalctl" <<'JCTL'
@@ -2275,6 +2283,35 @@ done
 if (( want_list == 1 )); then
     printf ' 0 fixture-boot-0 Thu 2026-09-20 10:00:00 UTC—2026-09-20 11:00:00 UTC\n'
     printf ' -1 fixture-boot-1 Thu 2026-09-19 10:00:00 UTC—2026-09-19 11:00:00 UTC\n'
+    exit 0
+fi
+if [[ "${JOURNAL_CANCEL_DURING:-0}" == 1 ]]; then
+    : > "${JOURNAL_CANCEL_FILE:?}"
+fi
+if [[ "${JOURNAL_DISPLAY_FETCH_FAIL:-0}" == 1 && "$*" == *"_COMM="* && "$*" == *"-o json"* ]]; then
+    exit 9
+fi
+if [[ "$*" == *"_COMM="* ]]; then
+    if [[ "$*" == *"-o json"* ]]; then
+        python3 - "$fixture" <<'PYDISPLAY'
+import json, sys
+for raw in open(sys.argv[1], encoding="utf-8"):
+    entry = json.loads(raw)
+    if entry.get("_COMM") in ("sddm", "Xorg"):
+        sys.stdout.write(raw)
+PYDISPLAY
+    else
+        python3 - "$fixture" <<'PYDISPLAY'
+import json, sys, time
+for raw in open(sys.argv[1], encoding="utf-8"):
+    entry = json.loads(raw)
+    comm = entry.get("_COMM")
+    if comm not in ("sddm", "Xorg"):
+        continue
+    stamp = time.strftime("%b %e %H:%M:%S", time.localtime(int(entry["__REALTIME_TIMESTAMP"]) / 1000000))
+    print("%s host %s[1]: %s" % (stamp, comm, entry["MESSAGE"]))
+PYDISPLAY
+    fi
     exit 0
 fi
 if (( want_err == 1 )); then
@@ -2302,6 +2339,7 @@ JCTL
     TARGET_OS_ID=debian
     TARGET_OS_LIKE=""
     SESSION_DIR="$journal_root/session"
+    export JOURNAL_CANCEL_FILE="$SESSION_DIR/cancel-requested"
     PATH="$journal_bin:$PATH"
 
     cached_window_fn="$(declare -f journal_cached_window_lines)"
@@ -2368,8 +2406,8 @@ JCTL
     cmp -s "$journal_root/ref-boots.txt" "$journal_root/cached-boots.txt" \
         || { echo 'FAIL: cached boot-ID inventory differs from a fresh --list-boots spawn' >&2; exit 1; }
 
-    # The cache is populated once (four dumps) on first use and then reused:
-    # warm cache reads spawn no further journalctl invocations.
+    # The raw cache is populated once (boot inventory + three bounded dumps)
+    # and then reused: warm raw reads spawn no journalctl.
     JOURNAL_CACHE_FETCHED=0
     JOURNAL_CACHE_DIR=""
     rm -rf -- "$SESSION_DIR/journal-cache"
@@ -2384,11 +2422,198 @@ JCTL
     journal_cached_boot_ids >/dev/null
     warm_use="$(wc -l < "$journal_root/invocations.log")"
     [[ "$first_use" -eq 4 ]] \
-        || { echo "FAIL: first cache use spawned $first_use journalctl calls, expected 4" >&2; exit 1; }
+        || { echo "FAIL: first raw-cache use spawned $first_use journalctl calls, expected 4" >&2; exit 1; }
     [[ "$warm_use" -eq 0 ]] \
         || { echo "FAIL: warm cache reads spawned $warm_use journalctl calls, expected 0" >&2; exit 1; }
 
+    # One additional tagged pass feeds every display stream and the current-
+    # boot login/registration lookback; later reads of those files are spawn-free.
+    : > "$journal_root/invocations.log"
+    journal_cached_display_lines dm > "$journal_root/display-dm.txt"
+    journal_cached_display_lines gfx > "$journal_root/display-gfx.txt"
+    journal_cached_display_lines dm-raw > "$journal_root/display-dm-raw.txt"
+    grep -Fq 'sddm display error journal-entry-0010' "$journal_root/display-dm.txt" \
+        || { echo 'FAIL: the tagged journal pass lost the display-manager stream' >&2; exit 1; }
+    grep -Fq 'Xorg GPU failed journal-entry-0017' "$journal_root/display-gfx.txt" \
+        || { echo 'FAIL: the tagged journal pass lost the graphics stream' >&2; exit 1; }
+    grep -Fq 'sddm display error journal-entry-0010' "$journal_root/display-dm-raw.txt" \
+        || { echo 'FAIL: the tagged journal pass lost the login/registration stream' >&2; exit 1; }
+    [[ "$(wc -l < "$journal_root/invocations.log")" == 1 ]] \
+        || { echo 'FAIL: display streams did not share exactly one tagged journalctl pass' >&2; exit 1; }
+    : > "$journal_root/invocations.log"
+    journal_cached_display_lines dm >/dev/null
+    journal_cached_display_lines gfx >/dev/null
+    journal_cached_display_lines dm-raw >/dev/null
+    [[ "$(wc -l < "$journal_root/invocations.log")" == 0 ]] \
+        || { echo 'FAIL: warm tagged display streams spawned another journalctl pass' >&2; exit 1; }
+
+    # A pre-existing cancel starts no capture; a cancel raised during the one
+    # pass prevents publication of a partial cache.
+    : > "$JOURNAL_CANCEL_FILE"
+    JOURNAL_CACHE_FETCHED=0
+    JOURNAL_CACHE_DIR=""
+    rm -rf -- "$SESSION_DIR/journal-cache"
+    : > "$journal_root/invocations.log"
+    if journal_cache_fetch; then
+        echo 'FAIL: a cancelled journal cache fetch succeeded' >&2
+        exit 1
+    fi
+    [[ "$(wc -l < "$journal_root/invocations.log")" == 0 ]] \
+        || { echo 'FAIL: a pre-cancelled journal fetch spawned journalctl' >&2; exit 1; }
+    rm -f -- "$JOURNAL_CANCEL_FILE"
+    export JOURNAL_CANCEL_DURING=1
+    JOURNAL_CACHE_FETCHED=0
+    JOURNAL_CACHE_DIR=""
+    if journal_cache_fetch; then
+        echo 'FAIL: a mid-pass cancelled journal cache fetch succeeded' >&2
+        exit 1
+    fi
+    [[ ! -e "$SESSION_DIR/journal-cache/.fetched" ]] \
+        || { echo 'FAIL: a mid-pass cancel published a partial journal cache' >&2; exit 1; }
+    unset JOURNAL_CANCEL_DURING
+    rm -f -- "$JOURNAL_CANCEL_FILE"
+
+    # The tagged display pass observes the same cancellation marker and never
+    # publishes a partial display cache.
+    JOURNAL_CACHE_FETCHED=0
+    JOURNAL_CACHE_DIR=""
+    rm -rf -- "$SESSION_DIR/journal-cache"
+    journal_cache_fetch
+    export JOURNAL_CANCEL_DURING=1
+    if journal_display_cache_fetch; then
+        echo 'FAIL: a mid-pass cancelled tagged display fetch succeeded' >&2
+        exit 1
+    fi
+    [[ ! -e "$SESSION_DIR/journal-cache/.display.fetched" ]] \
+        || { echo 'FAIL: a mid-pass cancel published a partial display cache' >&2; exit 1; }
+    unset JOURNAL_CANCEL_DURING
+    rm -f -- "$JOURNAL_CANCEL_FILE"
+
+    # Byte-array MESSAGE values take the Python correctness fallback rather than
+    # jq's Latin-1 implode; the resulting text still matches journalctl's UTF-8
+    # replacement rendering.
+    binary_fixture="$journal_root/binary.json"
+    printf '%s\n' '{"__REALTIME_TIMESTAMP":"1726579000000000","_HOSTNAME":"host","_COMM":"sddm","SYSLOG_IDENTIFIER":"sddm","_PID":"1","MESSAGE":[104,105]}' > "$binary_fixture"
+    export JOURNAL_FIXTURE_JSON="$binary_fixture"
+    rm -f -- "$SESSION_DIR/journal-cache"/display-*.txt "$SESSION_DIR/journal-cache"/.display*
+    : > "$journal_root/invocations.log"
+    journal_cached_display_lines dm > "$journal_root/binary-display.txt"
+    grep -Fq 'host sddm[1]: hi' "$journal_root/binary-display.txt" \
+        || { echo 'FAIL: byte-array journal MESSAGE rendering changed' >&2; exit 1; }
+    expected_display_passes=1
+    command -v jq >/dev/null 2>&1 && expected_display_passes=2
+    [[ "$(wc -l < "$journal_root/invocations.log")" == "$expected_display_passes" ]] \
+        || { echo 'FAIL: byte-array journal MESSAGE did not use the expected parser fallback' >&2; exit 1; }
+    export JOURNAL_FIXTURE_JSON="$journal_fixture"
+    rm -f -- "$binary_fixture"
+
+    # An upstream journalctl failure must not be masked by the downstream
+    # router's successful EOF exit, and no partial display file may become warm
+    # evidence.
+    rm -f -- "$SESSION_DIR/journal-cache"/display-*.txt "$SESSION_DIR/journal-cache"/.display*
+    export JOURNAL_DISPLAY_FETCH_FAIL=1
+    if journal_display_cache_fetch; then
+        echo 'FAIL: a failed display-journal fetch reported success' >&2
+        exit 1
+    fi
+    [[ ! -e "$SESSION_DIR/journal-cache/.display.fetched" \
+        && ! -e "$SESSION_DIR/journal-cache/display-dm.txt" \
+        && ! -e "$SESSION_DIR/journal-cache/display-dm-raw.txt" \
+        && ! -e "$SESSION_DIR/journal-cache/display-gfx.txt" ]] \
+        || { echo 'FAIL: a failed display-journal fetch published partial evidence' >&2; exit 1; }
+    unset JOURNAL_DISPLAY_FETCH_FAIL
+
     echo "PASS: journal cache reproduces the per-section spawn output byte-for-byte."
+)
+
+# Responsiveness batch 3a: package availability is batched into one read-only
+# apt-cache invocation and memoized only for this request.  Missing names in a
+# mixed rc-100 batch retain the old clean not-available verdict; a changed
+# repair status invalidates the memo and forces a fresh probe.
+(
+    apt_batch_root="$(mktemp -d)"
+    trap 'rm -rf -- "$apt_batch_root"' EXIT
+    mkdir -p "$apt_batch_root/session" "$apt_batch_root/target"
+    SESSION_DIR="$apt_batch_root/session"
+    STATE_ROOT=""
+    TARGET_ROOT="$apt_batch_root/target"
+    EVIDENCE_CACHE_DIR=""
+    JOURNAL_CACHE_DIR=""
+    probe_calls=0
+    run_apt_readonly_probe() {
+        probe_calls=$((probe_calls + 1))
+        local pkg="" missing=0
+        for pkg in "$@"; do
+            case "$pkg" in
+                fixture-alpha|fixture-gamma)
+                    printf 'Package: %s\nVersion: 1.0\nArchitecture: all\n\n' "$pkg"
+                    ;;
+                fixture-beta) missing=1 ;;
+            esac
+        done
+        if (( missing == 1 )); then
+            printf 'E: No packages found\n' >&2
+            return 100
+        fi
+        return 0
+    }
+    apt_availability_prefetch fixture-alpha fixture-beta fixture-gamma
+    [[ "$probe_calls" == 1 ]] \
+        || { echo 'FAIL: APT availability was not batched into one probe' >&2; exit 1; }
+    [[ "$(apt_availability_verdict fixture-alpha)" == 'available (apt/dpkg)' \
+        && "$(apt_availability_verdict fixture-beta)" == 'not-available (apt/dpkg)' \
+        && "$(apt_availability_verdict fixture-gamma)" == 'available (apt/dpkg)' \
+        && "$probe_calls" == 1 ]] \
+        || { echo 'FAIL: batched APT availability verdicts changed or were not memoized' >&2; exit 1; }
+    apt_package_available fixture-alpha && apt_package_available fixture-gamma
+    if apt_package_available fixture-beta; then
+        echo 'FAIL: a missing package became available in the batch' >&2
+        exit 1
+    fi
+    [[ "$probe_calls" == 1 ]] \
+        || { echo 'FAIL: boolean availability lookups bypassed the request memo' >&2; exit 1; }
+    evidence_cache_invalidate
+    apt_availability_prefetch fixture-alpha fixture-beta fixture-gamma
+    [[ "$probe_calls" == 2 ]] \
+        || { echo 'FAIL: changed-status invalidation did not refresh APT availability' >&2; exit 1; }
+
+    # Kernel-candidate queries share one parse of each package index as well.
+    mkdir -p "$TARGET_ROOT/var/lib/apt/lists"
+    cat > "$TARGET_ROOT/var/lib/apt/lists/deb.example_Packages" <<'PKG'
+Package: linux-image-fixture
+Version: 10.0
+Depends: linux-image-10.0-fixture
+
+Package: linux-image-7.0.0
+Version: 7.0.0
+
+PKG
+    cat > "$TARGET_ROOT/var/lib/apt/lists/deb.tuxedocomputers.com_Packages" <<'PKG'
+Package: linux-image-fixture
+Version: 9.0
+Depends: linux-image-9.0-fixture
+
+Package: linux-image-8.0.0
+Version: 8.0.0
+
+Package: fixture-vendor
+Version: 3.0
+
+PKG
+    apt_managed_kernel_metapackage() { printf 'linux-image-fixture\n'; }
+    : > "$apt_batch_root/decompressions"
+    apt_list_decompress() {
+        printf 'index\n' >> "$apt_batch_root/decompressions"
+        command cat -- "$1"
+    }
+    [[ "$(apt_kernel_repo_latest)" == 10.0-fixture ]] \
+        || { echo 'FAIL: batched kernel latest candidate changed' >&2; exit 1; }
+    [[ "$(apt_kernel_available_image_versions)" == $'7.0.0\n8.0.0\n9.0-fixture\n10.0-fixture' ]] \
+        || { echo 'FAIL: batched available-image candidates changed' >&2; exit 1; }
+    [[ "$(apt_vendor_candidate_version fixture-vendor)" == 3.0 ]] \
+        || { echo 'FAIL: batched vendor candidate changed' >&2; exit 1; }
+    [[ "$(wc -l < "$apt_batch_root/decompressions")" == 2 && "$probe_calls" == 2 ]] \
+        || { echo 'FAIL: kernel candidates did not share one parser pass per index' >&2; exit 1; }
 )
 
 # Running-host shell contract: Host Maintenance mode uses a dedicated

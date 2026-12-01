@@ -698,4 +698,130 @@ fi
     fi
 )
 
+# Responsiveness batch 3a: installed-desktop evidence is memoized across
+# command-substitution subshells and refreshed after changed-status invalidation.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    desktop_root="$(mktemp -d)"
+    trap 'rm -rf -- "$desktop_root"' EXIT
+    mkdir -p "$desktop_root/session" "$desktop_root/target"
+    SESSION_DIR="$desktop_root/session"
+    STATE_ROOT=""
+    TARGET_ROOT="$desktop_root/target"
+    EVIDENCE_CACHE_DIR=""
+    JOURNAL_CACHE_DIR=""
+    TARGET_PACKAGE_MANAGERS=(rpm)
+    TARGET_PACKAGE_MANAGER=rpm
+    : > "$desktop_root/probes"
+    rpm_dnf_tool() { printf 'dnf5\n'; }
+    run_selected_chroot_bounded() {
+        printf 'probe\n' >> "$desktop_root/probes"
+        if [[ "$*" == *"group list"* ]]; then
+            printf 'workstation-desktop Workstation Desktop yes\n'
+        else
+            printf 'Id: workstation-desktop\nMandatory packages:\n: gdm\n'
+        fi
+    }
+    installed_desktop_environment
+    first_fact="$INSTALLED_DESKTOP_FACT"
+    second_fact="$(installed_desktop_environment; printf '%s' "$INSTALLED_DESKTOP_FACT")"
+    [[ "$first_fact" == 'workstation-desktop (installed comps group)' \
+        && "$second_fact" == "$first_fact" && "$(wc -l < "$desktop_root/probes")" == 2 ]] \
+        || { echo 'FAIL: desktop evidence was not shared across subshells' >&2; exit 1; }
+    evidence_cache_invalidate
+    installed_desktop_environment
+    [[ "$(wc -l < "$desktop_root/probes")" == 4 ]] \
+        || { echo 'FAIL: changed-status invalidation did not refresh desktop evidence' >&2; exit 1; }
+)
+
+# Menu rendering/abort stays read-only: console classification/repair is not
+# run before the user chooses an actual mutating display action.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    defer_root="$(mktemp -d)"
+    trap 'rm -rf -- "$defer_root"' EXIT
+    mkdir -p "$defer_root/session" "$defer_root/target"
+    SESSION_DIR="$defer_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"
+    : > "$SESSION_LOG"
+    TARGET_ROOT="$defer_root/target"
+    DISPLAY_BASELINE_B64=""
+    : > "$defer_root/calls"
+    shell_interactive_enabled() { return 0; }
+    target_display_manager_backend() { printf 'systemd\n'; }
+    detect_display_manager() {
+        DISPLAY_MANAGER_SERVICE=lightdm.service
+        DISPLAY_MANAGER_PACKAGE=lightdm
+        DISPLAY_MANAGER_LABEL=LightDM
+        DISPLAY_MANAGER_UNIT_REL=/usr/lib/systemd/system/lightdm.service
+    }
+    display_manager_vendor_default() { return 0; }
+    display_manager_vendor_default_line() { printf 'not derivable\n'; }
+    display_manager_conflict_evidence() { DISPLAY_MANAGER_CONFLICT_LINE=""; }
+    display_manager_switch_candidates() { return 0; }
+    display_manager_already_correct() { return 1; }
+    boot_failure_classification() { BOOT_REACHED=desktop; }
+    helper_menu_prompt() { HELPER_MENU_ANSWER=0; return 0; }
+    repair_unlock_console_routing() { printf 'console\n' >> "$defer_root/calls"; }
+    ensure_target_rw_for_mutation() { printf 'promote\n' >> "$defer_root/calls"; }
+    display_manager_restore_default() { printf 'restore\n' >> "$defer_root/calls"; }
+    repair_change_status() { :; }
+    unlock_console_display_final_status() { :; }
+    mutating_cancel_checkpoint() { :; }
+    display_manager_interactive_menu
+    [[ ! -s "$defer_root/calls" ]] \
+        || { echo 'FAIL: aborting the display menu classified/repaired the console or promoted the target' >&2; cat "$defer_root/calls" >&2; exit 1; }
+)
+
+# The stale X11 registry repair is another accepted mutating display path.  In
+# the walk-through it must run the deferred console step before the registry
+# write; the automated caller, which already ran that step, must not double it.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    stale_root="$(mktemp -d)"
+    trap 'rm -rf -- "$stale_root"' EXIT
+    : > "$stale_root/calls"
+    display_manager_x11_registry_stale() { return 0; }
+    repair_unlock_console_routing() { printf 'console\n' >> "$stale_root/calls"; }
+    display_manager_x11_registry_reconcile() { printf 'registry\n' >> "$stale_root/calls"; }
+    repair_change_status_force() { :; }
+    repair_change_status() { :; }
+    display_manager_walkthrough_scoped_regen() { :; }
+    DISPLAY_WALKTHROUGH_SESSION=1
+    display_manager_x11_stale_repair /usr/lib/systemd/system/lightdm.service LightDM
+    [[ "$(cat "$stale_root/calls")" == $'console\nregistry' ]] \
+        || { echo 'FAIL: the accepted stale-registry repair skipped or reordered the console step' >&2; cat "$stale_root/calls" >&2; exit 1; }
+    : > "$stale_root/calls"
+    DISPLAY_WALKTHROUGH_SESSION=0
+    display_manager_x11_stale_repair /usr/lib/systemd/system/lightdm.service LightDM
+    [[ "$(cat "$stale_root/calls")" == registry ]] \
+        || { echo 'FAIL: the automated stale-registry repair repeated the console step' >&2; cat "$stale_root/calls" >&2; exit 1; }
+)
+
+# Repository validation for the greetd component is deferred until after the
+# switch CONFIRM as well; a decline cannot launch a fresh availability probe.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    repo_root="$(mktemp -d)"
+    trap 'rm -rf -- "$repo_root"' EXIT
+    TARGET_ROOT="$repo_root"
+    probes=0
+    greetd_configured_greeter() { return 0; }
+    display_manager_repo_availability() { probes=$((probes + 1)); printf 'available (apt/dpkg)\n'; }
+    display_manager_greetd_session_shell() { printf '/usr/bin/startplasma-wayland\n'; }
+    display_manager_greetd_shell_is_gnome_wayland() { return 1; }
+    display_manager_purge_summary() { return 0; }
+    helper_menu_prompt() { HELPER_MENU_ANSWER=n; return 0; }
+    if confirm_display_manager_switch LightDM greetd installable 0 greetd.service; then
+        echo 'FAIL: the greetd decline fixture proceeded' >&2
+        exit 1
+    fi
+    [[ "$probes" == 0 ]] \
+        || { echo 'FAIL: greetd repository validation ran before CONFIRM acceptance' >&2; exit 1; }
+)
+
 echo "PASS: graphical login manager detection, diagnostics, and repair contract is wired."
