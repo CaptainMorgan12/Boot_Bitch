@@ -61055,6 +61055,7 @@ efi_list_print_entry()
 run_efi_list()
 {
     local raw_disk="$1" raw_root="$2" include_grub="${3:-}" current current_order id line
+    local grub_esp_source=""
     local -a order_ids=()
     local -a emitted=() emitted_keys=()
     [[ -z "$include_grub" || "$include_grub" == --include-grub ]] \
@@ -61103,7 +61104,18 @@ run_efi_list()
         # for the immediately following GRUB evidence instead of preparing and
         # tearing down the same target twice.  Output stays the ordinary
         # efi-list transcript followed by the ordinary grub-list transcript.
+        # A standalone target grub-list starts without EFI discovery, so hide
+        # the prepared ESP from its correlation fields; otherwise the compound
+        # suffix alone gains a user-visible GRUB esp/drive annotation.  Host
+        # scope keeps its native prepare_running_host discovery semantics.
+        if [[ "$RUNNING_HOST_MODE" == 0 ]]; then
+            grub_esp_source="$EFI_ESP_SOURCE"
+            EFI_ESP_SOURCE=""
+        fi
         run_grub_list "$raw_disk" "$raw_root" prepared
+        if [[ "$RUNNING_HOST_MODE" == 0 ]]; then
+            EFI_ESP_SOURCE="$grub_esp_source"
+        fi
     fi
     return 0
 }

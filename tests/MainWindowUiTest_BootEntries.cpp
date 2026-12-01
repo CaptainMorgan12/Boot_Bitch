@@ -86,6 +86,8 @@ while IFS= read -r line; do
       printf 'OUT\t%s\tBoot0000\tLinux boot\tdevice-path-only\thost\tuki\t11111111-2222-3333-4444-555555555555\tTest Drive\tlisted\n' "$id"
       printf 'OUT\t%s\tBoot0001\tWindows Boot Manager\t\\EFI\\Microsoft\\Boot\\bootmgfw.efi\tforeign\tloader\tunknown\t\tlisted\n' "$id"
       printf 'OUT\t%s\tGRUB config: /boot/grub/grub.cfg\n' "$id"
+      printf 'OUT\t%s\tGRUB esp: 11111111-2222-3333-4444-555555555555\n' "$id"
+      printf 'OUT\t%s\tGRUB drive: Test Drive\n' "$id"
       printf 'OUT\t%s\tGRUB default: gnulinux-simple-abc\n' "$id"
       printf 'OUT\t%s\tUbuntu\tubuntu\tgnulinux-simple-abc\t0\t1\t0\tmenuentry\t\n' "$id"
       printf 'OUT\t%s\tAdvanced options for Ubuntu\tubuntu\tgnulinux-advanced-abc\t0\t0\t0\tsubmenu\t\n' "$id"
@@ -100,6 +102,8 @@ while IFS= read -r line; do
       ;;
     *grub-list*)
       printf 'OUT\t%s\tGRUB config: /boot/grub/grub.cfg\n' "$id"
+      printf 'OUT\t%s\tGRUB esp: 11111111-2222-3333-4444-555555555555\n' "$id"
+      printf 'OUT\t%s\tGRUB drive: Test Drive\n' "$id"
       printf 'OUT\t%s\tGRUB default: gnulinux-simple-abc\n' "$id"
       printf 'OUT\t%s\tUbuntu\tubuntu\tgnulinux-simple-abc\t0\t1\t0\tmenuentry\t\n' "$id"
       printf 'OUT\t%s\tAdvanced options for Ubuntu\tubuntu\tgnulinux-advanced-abc\t0\t0\t0\tsubmenu\t\n' "$id"
@@ -748,6 +752,18 @@ void MainWindowUiTest::bootEntriesFirstScopeVisitLoadsFirmwareAndMenu()
     QCOMPARE(window.m_grubMenuTree->topLevelItemCount(), 2);
     QCOMPARE(window.m_grubMenuTree->topLevelItem(0)->text(0), QStringLiteral("✓ Ubuntu"));
 
+    // The compound suffix must preserve the standalone GRUB correlation fields:
+    // selecting a row cross-references the firmware entry on the same ESP.
+    const QString grubEspPartuuid = QStringLiteral("11111111-2222-3333-4444-555555555555");
+    QCOMPARE(window.m_grubMenuInventory.espPartuuid, grubEspPartuuid);
+    QCOMPARE(window.m_grubMenuInventory.driveModel, QStringLiteral("Test Drive"));
+    window.m_grubMenuTree->setCurrentItem(window.m_grubMenuTree->topLevelItem(0));
+    const QString compoundDetails = window.m_grubMenuDetails->toPlainText();
+    QVERIFY2(compoundDetails.contains(QStringLiteral("Firmware boot entries on this disk")),
+             "the compound GRUB inventory must drive the firmware cross-reference");
+    QVERIFY2(compoundDetails.contains(QStringLiteral("Boot0000 — Linux boot")),
+             "the compound cross-reference must include the matching ESP firmware entry");
+
     // The scope key is now established for the target, so a later scope switch
     // parks/restores correctly instead of treating the entries as stale.
     QVERIFY(window.m_bootEntriesScopeKey.startsWith(QStringLiteral("target:")));
@@ -759,6 +775,17 @@ void MainWindowUiTest::bootEntriesFirstScopeVisitLoadsFirmwareAndMenu()
              "the first-scope-visit refresh must opt into the compound inventory");
     QVERIFY2(!args.contains(QStringLiteral("grub-list")),
              "the first menu population must consume the compound GRUB suffix");
+
+    // Force the standalone verb after the one-shot compound handoff is consumed.
+    // It must parse the same ESP field and render the identical cross-reference.
+    window.refreshGrubMenu();
+    QVERIFY(window.m_grubMenuLoaded);
+    QCOMPARE(window.m_grubMenuInventory.espPartuuid, grubEspPartuuid);
+    QCOMPARE(window.m_grubMenuInventory.driveModel, QStringLiteral("Test Drive"));
+    window.m_grubMenuTree->setCurrentItem(window.m_grubMenuTree->topLevelItem(0));
+    QCOMPARE(window.m_grubMenuDetails->toPlainText(), compoundDetails);
+    QVERIFY2(capturedHelperArguments(capturePath).contains(QStringLiteral("grub-list")),
+             "the comparison refresh must issue the standalone grub-list request");
 }
 
 // An older helper rejects the opt-in compound flag.  The GUI must fall back to

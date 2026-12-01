@@ -2429,32 +2429,54 @@ menuentry 'Ubuntu' --class ubuntu $menuentry_id_option 'gnulinux-simple-abc' {
 EOF
     RUNNING_HOST_MODE=0
     EFI_ESP_SOURCE=""
+    compound_esp="/dev/fake-esp"
+    compound_partuuid="aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
     prepare_calls=0
     boot_mount_calls=0
+    detect_calls=0
     is_running_host_target() { return 1; }
     prepare_target() { prepare_calls=$((prepare_calls + 1)); }
     prepare_running_host() { prepare_calls=$((prepare_calls + 1)); }
     mount_target_boot_entry() { boot_mount_calls=$((boot_mount_calls + 1)); }
     mount_target_esp_by_type() { return 0; }
     profile_target_backends() { return 0; }
-    detect_mounted_esp() { return 0; }
+    detect_mounted_esp() {
+        detect_calls=$((detect_calls + 1))
+        EFI_ESP_SOURCE="$compound_esp"
+        EFI_ESP_FSTYPE=vfat
+        return 0
+    }
     grub_config_path() { printf '/boot/grub/grub.cfg\n'; }
     grub_env_path() { printf '/boot/grub/grubenv\n'; }
     efi_set_inventory_esp_ids() { EFI_HOST_ESP_PARTUUID=""; EFI_TARGET_ESP_PARTUUID=""; }
     efibootmgr() { printf 'BootCurrent: \nBootOrder: \n'; }
-    blkid() { return 1; }
-    run_efi_list /dev/fake /dev/fake1 > "$TARGET_ROOT/sequential"
+    blkid() {
+        if [[ "$*" == *PARTUUID* && "$*" == *"$compound_esp"* ]]; then
+            printf '%s\n' "$compound_partuuid"
+            return 0
+        fi
+        return 1
+    }
+    # Standalone grub-list starts in a fresh helper process with no prepared ESP.
+    # Run it first so the sequential transcript cannot inherit efi-list's ESP.
     run_grub_list /dev/fake /dev/fake1 > "$TARGET_ROOT/grub-only"
+    run_efi_list /dev/fake /dev/fake1 > "$TARGET_ROOT/sequential"
     cat "$TARGET_ROOT/grub-only" >> "$TARGET_ROOT/sequential"
     [[ "$prepare_calls" == 2 && "$boot_mount_calls" == 4 ]] \
         || { echo 'FAIL: the sequential compatibility path did not perform its original two preparations' >&2; exit 1; }
     prepare_calls=0
     boot_mount_calls=0
+    detect_calls=0
+    EFI_ESP_SOURCE=""
     run_efi_list /dev/fake /dev/fake1 --include-grub > "$TARGET_ROOT/compound"
     cmp -s "$TARGET_ROOT/sequential" "$TARGET_ROOT/compound" \
         || { echo 'FAIL: compound EFI+GRUB output differs from the sequential protocol' >&2; diff -u "$TARGET_ROOT/sequential" "$TARGET_ROOT/compound" >&2 || true; exit 1; }
-    [[ "$prepare_calls" == 1 && "$boot_mount_calls" == 3 ]] \
-        || { echo "FAIL: the compound inventory must prepare once (prepare=$prepare_calls boot-mounts=$boot_mount_calls)" >&2; exit 1; }
+    [[ "$prepare_calls" == 1 && "$boot_mount_calls" == 3 && "$detect_calls" == 1 ]] \
+        || { echo "FAIL: the compound inventory must prepare once (prepare=$prepare_calls boot-mounts=$boot_mount_calls detect=$detect_calls)" >&2; exit 1; }
+    grep -Fqx 'GRUB esp: ' "$TARGET_ROOT/grub-only" \
+        || { echo 'FAIL: standalone GRUB must keep its empty ESP field on a fresh target invocation' >&2; cat "$TARGET_ROOT/grub-only" >&2; exit 1; }
+    grep -Fqx 'GRUB esp: ' "$TARGET_ROOT/compound" \
+        || { echo 'FAIL: compound GRUB inherited the prepared ESP PARTUUID instead of the standalone protocol' >&2; cat "$TARGET_ROOT/compound" >&2; exit 1; }
     if (run_efi_list /dev/fake /dev/fake1 --invalid-mode >/dev/null 2>&1); then
         echo 'FAIL: an unknown efi-list mode was accepted' >&2
         exit 1
