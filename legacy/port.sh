@@ -1069,7 +1069,7 @@ verify_transform_counts()
     check_count 'legacy_lc' 'legacy_lc ' 86
     check_count 'legacy_uc' 'legacy_uc ' 20
     check_count 'legacy_ucfirst' 'legacy_ucfirst ' 24
-    check_count 'legacy_assoc_get' 'legacy_assoc_get ' 54
+    check_count 'legacy_assoc_get' 'legacy_assoc_get ' 53
     check_count 'legacy_assoc_get_num' 'legacy_assoc_get_num ' 2
     check_count 'legacy_assoc_keys' 'legacy_assoc_keys ' 4
     check_count 'legacy_assoc_has' 'legacy_assoc_has ' 2

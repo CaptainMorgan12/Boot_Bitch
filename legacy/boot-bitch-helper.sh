@@ -13661,26 +13661,36 @@ apt_availability_prefetch()
     # missing names are clean not-available evidence, not a probe failure.
     while IFS= read -r line; do
         case "$line" in
-            *'No packages found'*|*'Unable to locate package'*) absence_marker=1 ;;
+            E:*'No packages found'*|E:*'Unable to locate package'*) absence_marker=1 ;;
+            E:*) unexpected_error=1 ;;
         esac
-        [[ "$line" == E:* ]] && unexpected_error=1
     done < "$output_file"
 
     : > "$tmp_cache"
     for pkg in "${pending_packages[@]:-}"; do
         if awk -v p="$pkg" '$0 == p { found = 1 } END { exit(found ? 0 : 1) }' "$found_file"; then
             verdict='available (apt/dpkg)'
-        elif (( rc == 0 )) && [[ -s "$output_file" ]] && (( unexpected_error == 0 )); then
-            # A successful batch may silently omit a missing name.
+        elif (( rc == 0 )) && [[ -s "$found_file" ]] && (( unexpected_error == 0 )); then
+            # A successful batch with at least one positive package record may
+            # silently omit a missing name.  Empty/no-record output is not
+            # positive batch context and stays probe-unavailable.
             verdict='not-available (apt/dpkg)'
-        elif (( rc == 100 )) && (( absence_marker == 1 )); then
+        elif (( rc == 100 )) && (( absence_marker == 1 && unexpected_error == 0 )); then
             verdict='not-available (apt/dpkg)'
         else
             case "$rc" in
-                0) reason='apt-cache returned no data for the package' ;;
+                0)
+                    if (( unexpected_error == 1 )); then
+                        reason="$(awk '/^E:/ { print substr($0, 1, 80); exit }' "$output_file")"
+                        reason="apt-cache error: ${reason:-probe failed}"
+                    else
+                        reason='apt-cache returned no package records for the batch'
+                    fi
+                    ;;
                 124|127) reason='apt-cache probe failed' ;;
                 100)
-                    reason="$(awk 'NF { print substr($0, 1, 80); exit }' "$output_file")"
+                    reason="$(awk '/^E:/ && $0 !~ /No packages found|Unable to locate package/ { print substr($0, 1, 80); exit }' "$output_file")"
+                    [[ -n "$reason" ]] || reason="$(awk 'NF { print substr($0, 1, 80); exit }' "$output_file")"
                     reason="apt-cache error: ${reason:-probe failed}"
                     ;;
                 *) reason="apt-cache probe failed, exit $rc" ;;
@@ -28049,19 +28059,38 @@ filesystem_mountpoint_for_device_modern()
     printf '%s\n' "$(legacy_assoc_get FS_SCOPE_MOUNT_INDEX "$device")"
 }
 
-# Direct live mount-state probe for the post-release check path.  Unlike
-# filesystem_mountpoint_for_device it never skips mounts under TARGET_ROOT, so
-# a btrfs device that still has any subvolume mounted (for example the /home
-# subvolume of the root device) is reported as mounted instead of unmounted.
-# Used only after helper-owned mounts were released, when a remaining mount is
-# a real (busy) mount that offline-only checks must not run against.
+# Direct live mount-state probe for the post-release safety check.  This is
+# deliberately NOT cached: a foreign mount can appear after the canonical index
+# was warmed, and an offline-only tool must never run because a stale index said
+# "unmounted".  The scan has no TARGET_ROOT skip, so a btrfs device with any
+# subvolume still mounted (for example /home of the root device) stays visible.
+# A failed scan is uncertain and returns nonzero; callers must fail closed
+# instead of treating it as an unmounted device.
 filesystem_device_still_mounted()
 {
-    local device="$1"
-    # filesystem_mount_index_refresh performs the single live
-    # findmnt -rn -o SOURCE,TARGET scan; its all-mount map has no TARGET_ROOT skip.
-    filesystem_mount_index_refresh
-    printf '%s\n' "$(legacy_assoc_get FS_SCOPE_MOUNT_ALL_INDEX "$device")"
+    local device="$1" hint="${2:-}" mount_rows="" source mountpoint raw canonical rc=0
+    mount_rows="$(findmnt -rn -o SOURCE,TARGET 2>/dev/null)" || rc=$?
+    if (( rc != 0 )); then
+        return 1
+    fi
+    while IFS=' ' read -r source mountpoint; do
+        [[ -n "$source" && -n "$mountpoint" ]] || continue
+        raw="${source%%\[*}"
+        if [[ "$raw" == "$device" ]]; then
+            canonical="$raw"
+        else
+            canonical="$(canonical_block "$raw" 2>/dev/null || true)"
+        fi
+        [[ -n "$canonical" && "$canonical" == "$device" ]] || continue
+        printf '%s\n' "$mountpoint"
+        return 0
+    done <<< "$mount_rows"
+    # The live table remains authoritative.  A known target-tree hint is an
+    # additional conservative check for environments whose mount table does not
+    # publish the helper's just-created mount yet; it never replaces the scan.
+    if [[ -n "$hint" && -n "$TARGET_ROOT" ]] && mountpoint -q "$(target_path "$hint")" 2>/dev/null; then
+        printf '%s\n' "$hint"
+    fi
     return 0
 }
 
@@ -28383,7 +28412,14 @@ fs_inspect_scope()
         # NOT skip mounts under TARGET_ROOT, so a btrfs device that still has a
         # subvolume mounted (for example /home of the root device) is detected
         # and skipped instead of being reported unmounted while still busy.
-        mountpoint="$(filesystem_device_still_mounted "$device")"
+        if ! mountpoint="$(filesystem_device_still_mounted "$device")"; then
+            printf 'File system check %s: %s uuid=%s mount=unknown tool=%s result=skipped\n' \
+                "$device" "${fstype:-unknown}" "$uuid" "${tool:-none}"
+            filesystem_detail_line "$device" "${tool:-none}" \
+                "not run: the live mount state of $device could not be determined"
+            ((summary_skipped += 1))
+            continue
+        fi
 
         if ! filesystem_mode_field "$fstype" check tool >/dev/null 2>&1; then
             printf 'File system check %s: %s uuid=%s mount=%s tool=none result=unsupported\n' \
@@ -28451,10 +28487,15 @@ fs_inspect_scope()
         # mounted device (the btrfs root + /home case mounts the SAME device
         # twice, so a missing mount row must never read as "safe to check").
         if [[ "$result" == "issues" ]] && filesystem_output_says_busy "$output"; then
-            mountpoint="$(filesystem_device_still_mounted "$device")"
+            if ! mountpoint="$(filesystem_device_still_mounted "$device")"; then
+                mountpoint="unknown"
+            fi
             printf 'File system check %s: %s uuid=%s mount=%s tool=%s result=skipped\n' \
-                "$device" "$fstype" "$uuid" "${mountpoint:-unmounted}" "$tool_name"
-            if [[ -n "$mountpoint" ]]; then
+                "$device" "$fstype" "$uuid" "$mountpoint" "$tool_name"
+            if [[ "$mountpoint" == unknown ]]; then
+                filesystem_detail_line "$device" "$tool_name" \
+                    "not run: the check tool reported the device busy and the live mount state could not be determined"
+            elif [[ -n "$mountpoint" ]]; then
                 filesystem_detail_line "$device" "$tool_name" \
                     "not run: the check tool reported the device busy; it is mounted at $mountpoint (offline-only checks must not run against a mounted filesystem)"
             else
@@ -28619,8 +28660,13 @@ fs_repair_modern()
         if (( release_rc == 2 )); then
             fail "Offline file system repair could not release the helper's read-only mount of $device. Unmount it manually and retry."
         fi
-        # Recompute the live mount state after releasing helper-owned mounts.
-        mountpoint="$(filesystem_mountpoint_for_device "$device" "${FS_SCOPE_MOUNTS[$idx]:-}")"
+        # Recompute the live all-mount state after releasing helper-owned
+        # mounts.  This safety check must not use the canonical cache: a foreign
+        # mount may have appeared since the scope was resolved, and an uncertain
+        # scan is a refusal rather than an "unmounted" verdict.
+        if ! mountpoint="$(filesystem_device_still_mounted "$device" "${FS_SCOPE_MOUNTS[$idx]:-}")"; then
+            fail "Offline file system repair cannot determine the live mount state of $device; refusing to run an offline-only tool."
+        fi
         if [[ -n "$mountpoint" ]]; then
             fail "Offline file system repair refuses mounted filesystem $device (mounted at $mountpoint). Unmount it first or use an online mode."
         fi
@@ -29848,7 +29894,8 @@ journal_display_cache_fetch()
 # targeted queries, memoized here once per stream.
 journal_cached_display_lines()
 {
-    local kind="$1" cache_dir file marker shared_ok=0
+    local kind="$1" cache_dir file marker shared_ok=0 status=""
+    local -a fallback_statuses=()
     case "$kind" in
         dm|dm-raw|gfx) ;;
         *) return 1 ;;
@@ -29881,16 +29928,34 @@ journal_cached_display_lines()
     local -a format_args=()
     [[ "$kind" == dm-raw ]] && format_args=(-o short-iso)
     if [[ "$kind" == gfx ]]; then
+        set +e
         "${journal_root[@]:-}" -b 0 --no-pager "${format_args[@]:-}" \
             _COMM=gdm _COMM=gdm-password _COMM=gdm-autologin _COMM=gdm-launch-environment \
             _COMM=lightdm _COMM=ly _COMM=greetd _COMM=sddm _COMM=sddm-helper \
             _COMM=gnome-shell _COMM=kwin_wayland _COMM=kwin_x11 _COMM=plasmashell _COMM=Xorg 2>/dev/null \
-            | journal_cancel_guard > "$file" || true
+            | journal_cancel_guard > "$file"
+        fallback_statuses=("${PIPESTATUS[@]:-}")
+        set -e
+        for status in "${fallback_statuses[@]:-}"; do
+            if (( status != 0 )); then
+                rm -f -- "$file" "$marker" 2>/dev/null || true
+                return 1
+            fi
+        done
     else
+        set +e
         "${journal_root[@]:-}" -b 0 --no-pager "${format_args[@]:-}" \
             _COMM=gdm _COMM=gdm-password _COMM=gdm-autologin _COMM=gdm-launch-environment \
             _COMM=lightdm _COMM=ly _COMM=greetd _COMM=sddm _COMM=sddm-helper _COMM=systemd-logind 2>/dev/null \
-            | journal_cancel_guard > "$file.raw" || true
+            | journal_cancel_guard > "$file.raw"
+        fallback_statuses=("${PIPESTATUS[@]:-}")
+        set -e
+        for status in "${fallback_statuses[@]:-}"; do
+            if (( status != 0 )); then
+                rm -f -- "$file" "$file.raw" "$marker" 2>/dev/null || true
+                return 1
+            fi
+        done
         if [[ "$kind" == dm ]]; then
             grep -Ei 'sddm|gdm|lightdm|greetd|(^|[^[:alnum:]])ly([^[:alnum:]]|$)' "$file.raw" \
                 | grep -Eiv 'gkr-pam: unable to locate daemon control file|pam_kwallet5: open_session called without kwallet5_key' \
@@ -29900,7 +29965,10 @@ journal_cached_display_lines()
         fi
         rm -f -- "$file.raw" 2>/dev/null || true
     fi
-    journal_cancel_requested && { rm -f -- "$file" 2>/dev/null || true; return 1; }
+    if journal_cancel_requested; then
+        rm -f -- "$file" "$file.raw" "$marker" 2>/dev/null || true
+        return 1
+    fi
     : > "$marker"
     cat -- "$file" 2>/dev/null || true
     return 0
@@ -35611,10 +35679,17 @@ initramfs_listing_cached()
             && "$(cat -- "$entry.key" 2>/dev/null || true)" == "$image|$meta|$reader|$$" ]]; then
             cp -- "$entry.listing" "$out_file" 2>/dev/null || : > "$out_file"
             cp -- "$entry.error" "$err_file" 2>/dev/null || : > "$err_file"
+            if journal_cancel_requested; then
+                : > "$out_file"
+                : > "$err_file"
+                return 1
+            fi
             return 0
         fi
         initramfs_listing_read_chain "$image" "$reader" "$out_file" "$err_file" || true
         if journal_cancel_requested; then
+            : > "$out_file"
+            : > "$err_file"
             rm -f -- "$entry.listing" "$entry.error" "$entry.key" "$entry.fetched" 2>/dev/null || true
             return 1
         fi
@@ -35625,7 +35700,11 @@ initramfs_listing_cached()
         return 0
     fi
     initramfs_listing_read_chain "$image" "$reader" "$out_file" "$err_file" || true
-    journal_cancel_requested && return 1
+    if journal_cancel_requested; then
+        : > "$out_file"
+        : > "$err_file"
+        return 1
+    fi
     return 0
 }
 
@@ -35685,6 +35764,13 @@ input_initramfs_proof_collect()
         # shares that read with the network and Num Lock collectors.
         initramfs_listing_cached "$image" "$reader" "$session_dir/initramfs-proof.out" \
             "$proof_err" || true
+        if journal_cancel_requested; then
+            INPUT_INITRAMFS_PROOF=""
+            INPUT_MODULE_OWNERSHIP=""
+            : > "$session_dir/initramfs-proof.out"
+            : > "$proof_err"
+            return 0
+        fi
         listing="$(cat -- "$session_dir/initramfs-proof.out" 2>/dev/null || true)"
         if [[ -z "$listing" ]]; then
             # Round 87: name the reason instead of a bare "unreadable" (a
@@ -35774,6 +35860,12 @@ network_initramfs_proof_collect()
         : > "$proof_err"
         initramfs_listing_cached "$image" "$reader" "$session_dir/network-initramfs-proof.out" \
             "$proof_err" || true
+        if journal_cancel_requested; then
+            NETWORK_INITRAMFS_PROOF=""
+            : > "$session_dir/network-initramfs-proof.out"
+            : > "$proof_err"
+            return 0
+        fi
         listing="$(cat -- "$session_dir/network-initramfs-proof.out" 2>/dev/null || true)"
         if [[ -z "$listing" ]]; then
             unread_reason="$(sed -n '1,2p' "$proof_err" 2>/dev/null \
@@ -43578,6 +43670,12 @@ diagnostic_numlock()
         listing=""
         if [[ -n "$reader" ]]; then
             initramfs_listing_cached "$img" "$reader" "$proof_out" "$proof_err" || true
+            if journal_cancel_requested; then
+                listing=""
+                : > "$proof_out"
+                : > "$proof_err"
+                return 0
+            fi
             listing="$(cat -- "$proof_out" 2>/dev/null || true)"
         fi
         grep -qE 'numlock-on|bb-numlock' <<<"$listing" && initrd_numlock=present

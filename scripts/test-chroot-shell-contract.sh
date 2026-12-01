@@ -2389,10 +2389,13 @@ trap cleanup_browse_layout EXIT
     findmnt_calls=0
     canonical_calls=0
     released=0
+    foreign_mounted=0
+    findmnt_fail=0
     : > "$mount_index_root/canonical-calls"
     : > "$mount_index_root/findmnt-calls"
     findmnt() {
         printf 'findmnt\n' >> "$mount_index_root/findmnt-calls"
+        (( findmnt_fail == 0 )) || return 9
         printf '%s %s\n' /dev/fake-a /host-a
         if (( released == 0 )); then
             printf '%s %s\n' '/dev/fake-a[/@]' "$TARGET_ROOT"
@@ -2401,6 +2404,9 @@ trap cleanup_browse_layout EXIT
         if (( released == 0 )); then
             printf '%s %s\n' /dev/fake-b "$TARGET_ROOT/home"
             printf '%s %s\n' /dev/fake-c "$TARGET_ROOT/only-target"
+        fi
+        if (( foreign_mounted == 1 )); then
+            printf '%s %s\n' /dev/foreign /foreign
         fi
     }
     canonical_block() {
@@ -2427,14 +2433,14 @@ trap cleanup_browse_layout EXIT
         && "$(filesystem_mountpoint_for_device /dev/fake-b)" == /host-b \
         && -z "$(filesystem_mountpoint_for_device /dev/fake-c)" ]] \
         || { echo 'FAIL: the canonical mount index changed the normal target-root skip mappings' >&2; exit 1; }
-    [[ "$(filesystem_device_still_mounted /dev/fake-a)" == /host-a \
-        && "$(filesystem_device_still_mounted /dev/fake-b)" == /host-b \
-        && "$(filesystem_device_still_mounted /dev/fake-c)" == "$TARGET_ROOT/only-target" ]] \
-        || { echo 'FAIL: the still-mounted index lost a target-tree mount' >&2; exit 1; }
-    [[ "$(wc -l < "$mount_index_root/findmnt-calls")" == 1 ]] \
-        || { echo 'FAIL: warm mount-index lookups spawned another findmnt' >&2; exit 1; }
+    before_still_calls="$(wc -l < "$mount_index_root/findmnt-calls")"
+    [[ "$(filesystem_device_still_mounted /dev/fake-c)" == "$TARGET_ROOT/only-target" ]] \
+        || { echo 'FAIL: the still-mounted probe lost a target-tree mount' >&2; exit 1; }
+    [[ "$(wc -l < "$mount_index_root/findmnt-calls")" -eq $((before_still_calls + 1)) ]] \
+        || { echo 'FAIL: the still-mounted probe did not perform a fresh scan' >&2; exit 1; }
 
     FS_SCOPE_DEVICES=() FS_SCOPE_MOUNTS=() FS_SCOPE_FSTYPES=() FS_SCOPE_UUIDS=() FS_SCOPE_TOOLS=() FS_SCOPE_DEVICE_INDEX=()
+    before_record_calls="$(wc -l < "$mount_index_root/findmnt-calls")"
     filesystem_device_record /dev/fake-a ""
     filesystem_device_record /dev/fake-b ""
     filesystem_device_record /dev/fake-c ""
@@ -2442,17 +2448,49 @@ trap cleanup_browse_layout EXIT
         && "${FS_SCOPE_DEVICE_INDEX[/dev/fake-b]}" == 1 \
         && "${FS_SCOPE_DEVICE_INDEX[/dev/fake-c]}" == 2 \
         && "${FS_SCOPE_MOUNTS[0]}" == /host-a && "${FS_SCOPE_MOUNTS[1]}" == /host-b \
-        && -z "${FS_SCOPE_MOUNTS[2]}" && "$(wc -l < "$mount_index_root/findmnt-calls")" == 1 ]] \
+        && -z "${FS_SCOPE_MOUNTS[2]}" && "$(wc -l < "$mount_index_root/findmnt-calls")" == "$before_record_calls" ]] \
         || { echo 'FAIL: mountpoints were not mapped onto FS_SCOPE_DEVICE_INDEX from the one-pass index' >&2; exit 1; }
+
+    # A foreign mount appears after the canonical index is warm.  The normal
+    # lookup may reuse that index, but the safety-critical still-mounted probe
+    # must see the new mount through a fresh all-mount scan.
+    foreign_mounted=1
+    before_foreign_calls="$(wc -l < "$mount_index_root/findmnt-calls")"
+    [[ "$(filesystem_device_still_mounted /dev/foreign)" == /foreign ]] \
+        || { echo 'FAIL: a foreign mount added after warmup was missed by the still-mounted probe' >&2; exit 1; }
+    after_foreign_calls="$(wc -l < "$mount_index_root/findmnt-calls")"
+    [[ "$after_foreign_calls" -eq $((before_foreign_calls + 1)) ]] \
+        || { echo 'FAIL: the foreign-mount safety check did not perform a new findmnt scan' >&2; exit 1; }
+    [[ -z "$(filesystem_mountpoint_for_device /dev/foreign)" \
+        && "$(wc -l < "$mount_index_root/findmnt-calls")" == "$after_foreign_calls" ]] \
+        || { echo 'FAIL: the normal mountpoint lookup did not retain its canonical cache' >&2; exit 1; }
+
+    # A failed/empty live scan is uncertain, never an "unmounted" verdict.
+    findmnt_fail=1
+    before_failed_calls="$(wc -l < "$mount_index_root/findmnt-calls")"
+    if filesystem_device_still_mounted /dev/fake-a > "$mount_index_root/still-failed.out"; then
+        echo 'FAIL: a failed live mount scan reported success' >&2
+        exit 1
+    fi
+    [[ ! -s "$mount_index_root/still-failed.out" \
+        && "$(wc -l < "$mount_index_root/findmnt-calls")" -eq $((before_failed_calls + 1)) ]] \
+        || { echo 'FAIL: a failed live mount scan produced an unmounted verdict or skipped the scan' >&2; exit 1; }
+    findmnt_fail=0
 
     MOUNTS=("$TARGET_ROOT")
     filesystem_release_all_mounts
     [[ "$released" == 1 && "$(cat "$mount_index_root/umount-calls")" == "$TARGET_ROOT" ]] \
         || { echo 'FAIL: the release fixture did not plainly umount the target root' >&2; exit 1; }
-    [[ "$(filesystem_device_still_mounted /dev/fake-c)" == '' && "$(wc -l < "$mount_index_root/findmnt-calls")" == 2 ]] \
-        || { echo 'FAIL: the post-release still-mounted check reused a stale mount index' >&2; exit 1; }
-    [[ "$(filesystem_device_still_mounted /dev/fake-a)" == /host-a && "$(wc -l < "$mount_index_root/findmnt-calls")" == 2 ]] \
-        || { echo 'FAIL: the refreshed post-release index was not reused' >&2; exit 1; }
+    before_post_release_calls="$(wc -l < "$mount_index_root/findmnt-calls")"
+    [[ "$(filesystem_device_still_mounted /dev/fake-c)" == '' ]] \
+        || { echo 'FAIL: the post-release still-mounted check retained a released target mount' >&2; exit 1; }
+    [[ "$(wc -l < "$mount_index_root/findmnt-calls")" -eq $((before_post_release_calls + 1)) ]] \
+        || { echo 'FAIL: the post-release still-mounted check did not scan the live table' >&2; exit 1; }
+    before_host_calls="$(wc -l < "$mount_index_root/findmnt-calls")"
+    [[ "$(filesystem_device_still_mounted /dev/fake-a)" == /host-a ]] \
+        || { echo 'FAIL: the post-release still-mounted check lost a host mount' >&2; exit 1; }
+    [[ "$(wc -l < "$mount_index_root/findmnt-calls")" -eq $((before_host_calls + 1)) ]] \
+        || { echo 'FAIL: the second post-release safety check reused a stale snapshot' >&2; exit 1; }
 ) || exit 1
 
 (
@@ -2520,6 +2558,59 @@ trap cleanup_browse_layout EXIT
     input_initramfs_proof_collect
     [[ "$(wc -l < "$TARGET_ROOT/calls")" == 7 ]] \
         || { echo 'FAIL: changed repair status did not invalidate every cached listing' >&2; cat "$TARGET_ROOT/calls" >&2; exit 1; }
+) || exit 1
+
+# HOLD-4: a reader that writes a partial listing and then requests cancellation
+# must not publish input, network or Num Lock proof from that partial file.
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    TARGET_ROOT="$browse_layout_root/initramfs-cancel"
+    mkdir -p "$TARGET_ROOT/boot" "$TARGET_ROOT/session"
+    : > "$TARGET_ROOT/boot/initrd.img-a"
+    SESSION_DIR="$TARGET_ROOT/session"
+    SESSION_LOG="$SESSION_DIR/session.log"
+    : > "$SESSION_LOG"
+    STATE_ROOT=""
+    TARGET_INITRAMFS_BACKEND=initramfs-tools
+    TARGET_DISPLAY_BACKEND=lightdm.service
+    RUNNING_HOST_MODE=0
+    EVIDENCE_CACHE_DIR=""
+    JOURNAL_CACHE_DIR=""
+    INPUT_WATCH_MODULES=usbhid
+    INPUT_KEYBOARD_MODULES=""
+    NETWORK_WATCH_MODULES=virtio_net
+    NETWORK_BOUND_MODULES=""
+    initramfs_reader_for_backend() { printf 'host:/bin/false\n'; }
+    input_module_alternation() { printf '%s' "$1"; }
+    network_module_alternation() { printf '%s' "$1"; }
+    input_module_owner() { printf 'fixture'; }
+    numlock_boot_decrypt_prompt() { return 0; }
+    numlock_openrc_enabled() { return 1; }
+    initramfs_listing_read_chain() {
+        printf '%s\n' 'usr/libexec/boot-bitch/numlock-on' 'usr/bin/setleds' 'usr/bin/kbd_mode' \
+            'lib/modules/a/usbhid.ko' 'lib/modules/a/virtio_net.ko' > "$3"
+        : > "$4"
+        : > "$SESSION_DIR/cancel-requested"
+        return 1
+    }
+
+    input_initramfs_proof_collect
+    [[ -e "$SESSION_DIR/cancel-requested" && -z "$INPUT_INITRAMFS_PROOF" \
+        && ! -s "$SESSION_DIR/initramfs-proof.out" ]] \
+        || { echo 'FAIL: cancelled input initramfs read published partial proof' >&2; exit 1; }
+
+    rm -f -- "$SESSION_DIR/cancel-requested"
+    network_initramfs_proof_collect
+    [[ -e "$SESSION_DIR/cancel-requested" && -z "$NETWORK_INITRAMFS_PROOF" \
+        && ! -s "$SESSION_DIR/network-initramfs-proof.out" ]] \
+        || { echo 'FAIL: cancelled network initramfs read published partial proof' >&2; exit 1; }
+
+    rm -f -- "$SESSION_DIR/cancel-requested"
+    cancel_numlock_out="$(diagnostic_numlock)"
+    [[ -e "$SESSION_DIR/cancel-requested" && -z "$cancel_numlock_out" \
+        && ! -s "$SESSION_DIR/numlock-initramfs-proof.out" ]] \
+        || { echo 'FAIL: cancelled Num Lock initramfs read published partial proof' >&2; printf '%s\n' "$cancel_numlock_out" >&2; exit 1; }
 ) || exit 1
 
 (

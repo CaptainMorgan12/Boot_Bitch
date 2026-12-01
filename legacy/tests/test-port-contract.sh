@@ -171,8 +171,10 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # responsiveness batch 3a: the canonical mount index adds three associative
 # arrays (19 -> 22 declarations); the mount, APT, desktop, journal and initramfs
 # caches add fifteen array [@] expansions (1210 -> 1225), legacy_assoc_get
-# 49 -> 54, legacy_assoc_has 1 -> 2 and legacy_assoc_set 77 -> 82; no other
-# audited count changed.
+# 49 -> 54, legacy_assoc_has 1 -> 2 and legacy_assoc_set 77 -> 82.
+# HOLD-1/3/4 follow-up: the live all-mount safety scan removes one assoc get,
+# while the fallback status arrays add four array [@] expansions (1225 -> 1229);
+# legacy_assoc_get 54 -> 53 and FS_SCOPE_MOUNT_ALL_INDEX accesses 4 -> 3.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -184,7 +186,7 @@ for rule in \
     'assoc accesses: final_destination_count +3' \
     'assoc accesses: seen_destination_names +2' \
     'assoc accesses: FS_SCOPE_MOUNT_SOURCE_CACHE +3' \
-    'assoc accesses: FS_SCOPE_MOUNT_ALL_INDEX +4' \
+    'assoc accesses: FS_SCOPE_MOUNT_ALL_INDEX +3' \
     'assoc accesses: FS_SCOPE_MOUNT_INDEX +4' \
     'assoc accesses: FS_SCOPE_DEVICE_INDEX +4' \
     'assoc accesses: destination_priority +4' \
@@ -202,7 +204,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1225' \
+    'array \[@\] expansions \(all forms\) +1229' \
     'mapfile call sites +110' \
     'sed -i -E +12' \
     'sed -nE +128' \
@@ -231,7 +233,7 @@ for rule in \
     'shim calls: legacy_lc +86' \
     'shim calls: legacy_uc +20' \
     'shim calls: legacy_ucfirst +24' \
-    'shim calls: legacy_assoc_get +54' \
+    'shim calls: legacy_assoc_get +53' \
     'shim calls: legacy_assoc_get_num +2' \
     'shim calls: legacy_assoc_keys +4' \
     'shim calls: legacy_assoc_has +2' \

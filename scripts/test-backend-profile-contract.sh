@@ -2288,7 +2288,8 @@ fi
 if [[ "${JOURNAL_CANCEL_DURING:-0}" == 1 ]]; then
     : > "${JOURNAL_CANCEL_FILE:?}"
 fi
-if [[ "${JOURNAL_DISPLAY_FETCH_FAIL:-0}" == 1 && "$*" == *"_COMM="* && "$*" == *"-o json"* ]]; then
+if [[ "${JOURNAL_DISPLAY_FETCH_FAIL:-0}" == 1 && "$*" == *"_COMM="* ]]; then
+    printf 'partial display line\n'
     exit 9
 fi
 if [[ "$*" == *"_COMM="* ]]; then
@@ -2523,6 +2524,34 @@ JCTL
         || { echo 'FAIL: a failed display-journal fetch published partial evidence' >&2; exit 1; }
     unset JOURNAL_DISPLAY_FETCH_FAIL
 
+    # With neither JSON parser available, the targeted-query fallback must also
+    # fail closed: a failing journalctl may have printed a partial line, but no
+    # stream file or completion marker may survive.
+    rm -f -- "$SESSION_DIR/journal-cache"/display-*.txt "$SESSION_DIR/journal-cache"/.display*
+    command() {
+        if [[ "${1:-}" == -v && ( "${2:-}" == jq || "${2:-}" == python3 ) ]]; then
+            return 1
+        fi
+        builtin command "$@"
+    }
+    export JOURNAL_DISPLAY_FETCH_FAIL=1
+    for fallback_kind in gfx dm; do
+        if journal_cached_display_lines "$fallback_kind" > "$journal_root/fallback-$fallback_kind.out"; then
+            echo "FAIL: the no-parser $fallback_kind fallback reported success after journalctl failed" >&2
+            exit 1
+        fi
+        [[ ! -s "$journal_root/fallback-$fallback_kind.out" \
+            && ! -e "$SESSION_DIR/journal-cache/.display-$fallback_kind.fetched" ]] \
+            || { echo "FAIL: the no-parser $fallback_kind fallback published partial evidence" >&2; exit 1; }
+    done
+    [[ ! -e "$SESSION_DIR/journal-cache/display-dm.txt" \
+        && ! -e "$SESSION_DIR/journal-cache/display-dm-raw.txt" \
+        && ! -e "$SESSION_DIR/journal-cache/display-gfx.txt" \
+        && ! -e "$SESSION_DIR/journal-cache/.display.fetched" ]] \
+        || { echo 'FAIL: the no-parser fallback left partial display files' >&2; exit 1; }
+    unset -f command
+    unset JOURNAL_DISPLAY_FETCH_FAIL
+
     echo "PASS: journal cache reproduces the per-section spawn output byte-for-byte."
 )
 
@@ -2551,8 +2580,11 @@ JCTL
                 fixture-beta) missing=1 ;;
             esac
         done
+        [[ "${APT_BATCH_RC0_EMPTY:-0}" == 0 ]] || return 0
+        [[ "${APT_BATCH_RC0_OMIT:-0}" == 0 ]] || return 0
         if (( missing == 1 )); then
             printf 'E: No packages found\n' >&2
+            [[ "${APT_BATCH_UNRELATED_ERROR:-0}" == 0 ]] || printf 'E: fixture repository metadata is corrupt\n' >&2
             return 100
         fi
         return 0
@@ -2576,6 +2608,29 @@ JCTL
     apt_availability_prefetch fixture-alpha fixture-beta fixture-gamma
     [[ "$probe_calls" == 2 ]] \
         || { echo 'FAIL: changed-status invalidation did not refresh APT availability' >&2; exit 1; }
+
+    # A clean absence marker does not excuse an unrelated repository error in
+    # the same rc-100 batch: the omitted package is uncertain, not absent.
+    evidence_cache_invalidate
+    APT_BATCH_UNRELATED_ERROR=1 apt_availability_prefetch fixture-alpha fixture-beta fixture-gamma
+    [[ "$(apt_availability_verdict fixture-alpha)" == 'available (apt/dpkg)' \
+        && "$(apt_availability_verdict fixture-beta)" == probe-unavailable* \
+        && "$(apt_availability_verdict fixture-gamma)" == 'available (apt/dpkg)' \
+        && "$probe_calls" == 3 ]] \
+        || { echo 'FAIL: an unrelated APT batch error was classified as package absence' >&2; exit 1; }
+    unset APT_BATCH_UNRELATED_ERROR
+
+    # rc-0 omission is clean absence only with positive batch context.
+    evidence_cache_invalidate
+    APT_BATCH_RC0_OMIT=1 apt_availability_prefetch fixture-alpha fixture-beta fixture-gamma
+    [[ "$(apt_availability_verdict fixture-beta)" == 'not-available (apt/dpkg)' && "$probe_calls" == 4 ]] \
+        || { echo 'FAIL: a positive rc-0 batch omission lost its clean-absence verdict' >&2; exit 1; }
+    unset APT_BATCH_RC0_OMIT
+    evidence_cache_invalidate
+    APT_BATCH_RC0_EMPTY=1 apt_availability_prefetch fixture-beta
+    [[ "$(apt_availability_verdict fixture-beta)" == probe-unavailable* && "$probe_calls" == 5 ]] \
+        || { echo 'FAIL: an empty rc-0 batch was treated as package absence' >&2; exit 1; }
+    unset APT_BATCH_RC0_EMPTY
 
     # Kernel-candidate queries share one parse of each package index as well.
     mkdir -p "$TARGET_ROOT/var/lib/apt/lists"
@@ -2612,7 +2667,7 @@ PKG
         || { echo 'FAIL: batched available-image candidates changed' >&2; exit 1; }
     [[ "$(apt_vendor_candidate_version fixture-vendor)" == 3.0 ]] \
         || { echo 'FAIL: batched vendor candidate changed' >&2; exit 1; }
-    [[ "$(wc -l < "$apt_batch_root/decompressions")" == 2 && "$probe_calls" == 2 ]] \
+    [[ "$(wc -l < "$apt_batch_root/decompressions")" == 2 && "$probe_calls" == 5 ]] \
         || { echo 'FAIL: kernel candidates did not share one parser pass per index' >&2; exit 1; }
 )
 
