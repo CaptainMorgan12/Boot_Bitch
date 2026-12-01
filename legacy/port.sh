@@ -790,6 +790,7 @@ Shell:' \
     # prepare_target_efi_readonly (the efi-list path); never mounts anything,
     # so the read-only diagnostic contract is unchanged.
     detect_mounted_esp || true
+    diagnostic_evidence_fingerprint
 
     if [[ "$requested" == "all" || "$requested" == "report" ]]; then' \
         '    prepare_target ro
@@ -802,6 +803,7 @@ Shell:' \
     # prepare_target_efi_readonly (the efi-list path); never mounts anything,
     # so the read-only diagnostic contract is unchanged.
     detect_mounted_esp || true
+    diagnostic_evidence_fingerprint
 
     # Round 23 (Debian Legacy #5): the legacy GUI'"'"'s cancel surface stops the
     # diagnostic before the first section runs (see the port transforms).
@@ -821,11 +823,13 @@ Shell:' \
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
     DIAGNOSTIC_SCOPE="Running Host"
+    diagnostic_evidence_fingerprint
     if [[ "$requested" == all || "$requested" == report ]]; then' \
         '    CURRENT_STAGE="host read-only diagnostic"
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
     DIAGNOSTIC_SCOPE="Running Host"
+    diagnostic_evidence_fingerprint
 
     # Round 23 (Debian Legacy #5): see the target-diagnostic pre-check.
     if legacy_cancel_requested; then

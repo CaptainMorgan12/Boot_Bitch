@@ -122,6 +122,15 @@ DIAGNOSTIC_SCOPE="Repair Target"
 # at the top instead of once per diagnostic section. Individual diagnostics
 # keep this at 0 so their output stays self-contained.
 REPORT_SHARED_PREAMBLE=0
+# Responsiveness batch 2: a capability report profiles the selected scope once.
+# Every reason/evidence probe (including command-substitution subshells) reuses
+# those globals; the report wrapper resets the guard on every entry and exit.
+BOOT_BITCH_CAPABILITY_REPORT_ACTIVE=0
+BOOT_BITCH_CAPABILITY_REPORT_PROFILED=0
+# Responsiveness batch 2: target repairs stay read-only until a menu selection
+# (or an automated stage) proves mutation intent.  The flag is request-scoped.
+TARGET_RW_PROMOTED=0
+REPAIR_ORCHESTRATION_ACTIVE=0
 
 # Display-manager selection is discovered from the target's existing
 # display-manager.service link and installed units.  Keep this state scoped to
@@ -1092,6 +1101,7 @@ usage()
 Usage:
   $PROGRAM_NAME unlock       <target-disk> <luks-device>
   $PROGRAM_NAME validate     <target-disk> <root-device>
+  $PROGRAM_NAME diagnostic-fingerprint <target-disk> <root-device>
   $PROGRAM_NAME diagnose     <target-disk> <root-device> <diagnostic|all>
   $PROGRAM_NAME config-read  <target-disk> <root-device> <config-key>
   $PROGRAM_NAME config-write <target-disk> <root-device> <config-key> --content-file <path> --content-owner <uid>
@@ -4751,6 +4761,14 @@ target_repair_backend_label()
 profile_target_backends()
 {
     local family="${TARGET_DISTRO_FAMILY:-}" esp_path backend
+    # Responsiveness batch 2: inside one capability report the initial profile
+    # is authoritative for every reason/evidence probe.  The state lives in the
+    # main shell and is inherited by probe subshells, so this removes the repeated
+    # read-only sweeps without changing a single capability verdict.
+    if [[ "${BOOT_BITCH_CAPABILITY_REPORT_ACTIVE:-0}" == 1 \
+        && "${BOOT_BITCH_CAPABILITY_REPORT_PROFILED:-0}" == 1 ]]; then
+        return 0
+    fi
     # Round 17: a cancelled diagnostic must not pay for the full backend
     # profile sweep (dozens of short probes); the interrupted run's output is
     # discarded, so the empty-profile early return is safe.
@@ -4873,6 +4891,9 @@ profile_target_backends()
     fi
 
     TARGET_REPAIR_BACKEND="$(target_repair_backend_label)"
+    if [[ "${BOOT_BITCH_CAPABILITY_REPORT_ACTIVE:-0}" == 1 ]]; then
+        BOOT_BITCH_CAPABILITY_REPORT_PROFILED=1
+    fi
 }
 
 profile_esp_root()
@@ -5681,6 +5702,35 @@ promote_target_rw()
     # without it apt-update inside the repair chroot sees the target's stale
     # systemd-resolved path and fails DNS resolution.
     mount_target_resolver
+}
+
+# Responsiveness batch 2: cross the write boundary only after mutation intent.
+# Interactive menus call this after a real action selection; automated stages
+# call it immediately before dispatch.  The read-only backend/EFI preflights have
+# already run, and this final applicability re-check runs against the promoted
+# live mount before the first mutating stage.  Host repair prepared its native
+# writable scope and completed the same preflight before reaching a menu.
+ensure_target_rw_for_mutation()
+{
+    # Direct menu-function callers (contracts/tools) do not own a repair
+    # orchestration frame and keep their historical already-prepared behavior.
+    [[ "${REPAIR_ORCHESTRATION_ACTIVE:-0}" == 1 ]] || return 0
+    [[ "${TARGET_RW_PROMOTED:-0}" == 1 ]] && return 0
+    if (( RUNNING_HOST_MODE == 1 )); then
+        [[ "${TARGET_WRITE_INTENT:-0}" == 1 ]] \
+            || fail "Running-host mutation requested before the writable-host preflight completed."
+        TARGET_RW_PROMOTED=1
+        return 0
+    fi
+    need chroot
+    promote_target_rw
+    mutating_cancel_checkpoint
+    if ((${#REPAIR_STAGES[@]} > 0)); then
+        validate_repair_stages_against_backends "${REPAIR_STAGES[@]}"
+        mutating_cancel_checkpoint
+    fi
+    msg_log mandatory-safety-preflight-pass
+    TARGET_RW_PROMOTED=1
 }
 
 # Promote only the target root and its Btrfs data subvolumes to rw for File
@@ -21236,6 +21286,7 @@ display_manager_abort_drop_collected_display()
                 # Round 50: the conflict resolution KEEPS the
                 # configured/in-use display manager (the decision evidence)
                 # as the primary and purges everything else.
+                ensure_target_rw_for_mutation
                 display_manager_resolve_conflict "$DISPLAY_MANAGER_SERVICE" "$current_label"
                 ;;
             restore-default)
@@ -21243,6 +21294,7 @@ display_manager_abort_drop_collected_display()
                 # separate choice; its CONFIRM warns it replaces the in-use
                 # display manager (the user's re-test: the old routing
                 # purged the DM serving the live session).
+                ensure_target_rw_for_mutation
                 display_manager_restore_default
                 ;;
             switch)
@@ -21293,6 +21345,7 @@ display_manager_abort_drop_collected_display()
                         repair_change_status display "unchanged|$(reason user-declined)"
                         continue
                     fi
+                    ensure_target_rw_for_mutation
                     # Round 78 (cycle plan §13.7): a greetd-landing refusal is
                     # a NON-fatal outcome — print the refusal line and
                     # re-display the candidate menu (the loop continues; the
@@ -26990,6 +27043,10 @@ bootstack_install_suggestion()
 diagnostic_repair_capabilities()
 {
     local key reason
+    local previous_capability_report_active="${BOOT_BITCH_CAPABILITY_REPORT_ACTIVE:-0}"
+    local previous_capability_report_profiled="${BOOT_BITCH_CAPABILITY_REPORT_PROFILED:-0}"
+    BOOT_BITCH_CAPABILITY_REPORT_ACTIVE=1
+    BOOT_BITCH_CAPABILITY_REPORT_PROFILED=0
     profile_target_backends
     local -a keys=(validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels numlock)
     local -A reasons=()
@@ -27350,6 +27407,8 @@ diagnostic_repair_capabilities()
             printf 'Repair capability evidence mdadm-installable: mdadm|unavailable\n'
         fi
     fi
+    BOOT_BITCH_CAPABILITY_REPORT_ACTIVE="$previous_capability_report_active"
+    BOOT_BITCH_CAPABILITY_REPORT_PROFILED="$previous_capability_report_profiled"
 }
 
 # Round 54 (M4): collapse the running-host mounts-list evidence.  findmnt -R
@@ -32541,6 +32600,7 @@ gpu_interactive_menu()
             continue
         fi
 
+        ensure_target_rw_for_mutation
         gpu_status_history_reset
         case "$choice" in
             driver-swap) repair_gpu_driver_swap ;;
@@ -35947,7 +36007,10 @@ network_collect_evidence()
     network_probe_failures_collect || true
     network_module_evidence_collect || true
     network_initramfs_inclusion_collect || true
-    network_initramfs_proof_collect || true
+    # Responsiveness batch 2: the built-image listing is deliberately NOT part
+    # of the cheap availability classification.  The diagnostic and the repair
+    # paths request it lazily; capability reports therefore keep their exact
+    # bytes without paying up to ~1.1 s for three initramfs listings.
     network_firmware_collect || true
     network_live_collect || true
     network_candidate_modules_collect || true
@@ -35999,6 +36062,9 @@ diagnostic_network()
     # Round 131 (N9): the built-image proof for the bound NIC drivers (the
     # input twin's keyboard proof) — the include repair's post-rebuild
     # verification and the re-run offer read this single source of truth.
+    # Responsiveness batch 2: collect it here, after the cheap classification,
+    # so the capability preamble and the first fast sections stay cheap.
+    network_initramfs_proof_collect || true
     printf 'Network initramfs driver proof: %s\n' "$NETWORK_INITRAMFS_PROOF"
     printf 'Network firmware: %s\n' "$NETWORK_FIRMWARE"
     printf 'Network firmware missing: %s\n' "$NETWORK_FIRMWARE_MISSING"
@@ -38485,6 +38551,7 @@ input_interactive_menu()
         label_plain="${labels[$((answer - 1))]}"
         label_plain="${label_plain%% (tried)}"
 
+        ensure_target_rw_for_mutation
         case "$choice" in
             load-module) input_repair_load_missing_module ;;
             load-controller) input_repair_load_controller ;;
@@ -40016,6 +40083,9 @@ network_reverify()
     msg_log network-reverify
     NETWORK_EVIDENCE_COLLECTED=0
     network_collect_evidence
+    # The next menu's inclusion delta consumes the built-image proof.  Generate
+    # it lazily for the repair re-verify, never for capability classification.
+    network_initramfs_proof_collect || true
     local after="${NETWORK_FAILURE_CLASS:-unknown}"
     msg_log network-reverify-verdict "$before" "$after"
     if [[ "$after" == verified ]]; then
@@ -40675,6 +40745,7 @@ network_interactive_menu()
         label_plain="${labels[$((answer - 1))]}"
         label_plain="${label_plain%% (tried)}"
 
+        ensure_target_rw_for_mutation
         case "$choice" in
             module-load) network_repair_module_load; reboot_pending=1 ;;
             remove-blacklist) network_repair_remove_blacklist; reboot_pending=1 ;;
@@ -41367,6 +41438,104 @@ diagnostic_numlock()
     echo "Num Lock decrypt prompt: $prompt ($scope_label)"
 }
 
+# Responsiveness batch 2: deterministic metadata manifest for one scope path.
+# Paths are printed relative to the mounted root so the helper's ephemeral
+# session directory never becomes part of the freshness identity.  ctime and
+# mtime are both included; a failed stat/find is an explicit uncertainty.
+diagnostic_fingerprint_path_manifest()
+{
+    local root="$1" depth="$2" path full listing meta output=""
+    shift 2
+    for path in "$@"; do
+        full="$root$path"
+        [[ -e "$full" ]] || continue
+        if [[ -d "$full" ]]; then
+            listing="$(cd "$full" && find . -maxdepth "$depth" -type f \
+                -exec stat -c '%n:%s:%Y:%Z:%a:%u:%g' {} + 2>/dev/null)" || return 1
+            while IFS= read -r meta; do
+                [[ -n "$meta" ]] || continue
+                output+="$path/${meta#./}"$'\n'
+            done <<<"$listing"
+        else
+            meta="$(stat -Lc '%s:%Y:%Z:%a:%u:%g' "$full" 2>/dev/null)" || return 1
+            output+="$path:$meta"$'\n'
+        fi
+    done
+    printf '%s' "$output" | LC_ALL=C sort
+}
+
+# Cheap, explicit diagnostic-cache freshness proof.  It deliberately avoids the
+# backend profiler and every package-manager command: scope disk/root identity,
+# the running boot id, mount/mapper state, package database/config metadata and
+# boot-config metadata are hashed into one stable token.  Any missing probe or
+# cancelled request prints `unavailable`, which makes the GUI take the existing
+# full-refresh path.
+diagnostic_evidence_fingerprint()
+{
+    local boot_id="" disk_identity="" root_identity="" mounts="" package_manifest="" boot_config="" digest=""
+    if journal_cancel_requested; then
+        printf 'Diagnostic evidence fingerprint: unavailable\n'
+        return 0
+    fi
+    command -v sha256sum >/dev/null 2>&1 || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
+    command -v lsblk >/dev/null 2>&1 || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
+    command -v findmnt >/dev/null 2>&1 || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
+    boot_id="$(cat /proc/sys/kernel/random/boot_id 2>/dev/null || true)"
+    [[ -n "$boot_id" ]] || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
+    disk_identity="$(lsblk -nrpo NAME,TYPE,FSTYPE,UUID,PARTUUID,PKNAME "$TARGET_DISK" 2>/dev/null | LC_ALL=C sort || true)"
+    root_identity="$(lsblk -nrpo NAME,TYPE,FSTYPE,UUID,PARTUUID,PKNAME "$ROOT_CANONICAL" 2>/dev/null | LC_ALL=C sort || true)"
+    [[ -n "$disk_identity" && -n "$root_identity" ]] \
+        || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
+    mounts="$(findmnt -rn -o SOURCE,TARGET,FSTYPE,OPTIONS 2>/dev/null \
+        | awk -v state_root="${STATE_ROOT:-}" 'state_root == "" || index($0, state_root "/session.") == 0' \
+        | LC_ALL=C sort || true)"
+    [[ -n "$mounts" ]] || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
+
+    package_manifest="$({
+        diagnostic_fingerprint_path_manifest "$TARGET_ROOT" 1 \
+            /var/lib/dpkg/status /var/lib/apt/lists /etc/apt/sources.list /etc/apt/sources.list.d \
+            /var/lib/rpm /etc/yum.repos.d /var/lib/pacman/sync /etc/pacman.conf \
+            /lib/apk/db /etc/apk/world /etc/apk/repositories
+        diagnostic_fingerprint_path_manifest "$TARGET_ROOT" 2 \
+            /var/lib/pacman/local
+    } 2>/dev/null)" || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
+    boot_config="$({
+        diagnostic_fingerprint_path_manifest "$TARGET_ROOT" 2 \
+            /boot /etc/default/grub /etc/grub.d /etc/kernel /etc/initramfs-tools /etc/mkinitcpio.d \
+            /etc/mkinitfs /etc/dracut.conf /etc/dracut.conf.d /etc/fstab /etc/crypttab \
+            /etc/modprobe.d /usr/lib/modprobe.d /boot/loader/entries
+        diagnostic_fingerprint_path_manifest "$TARGET_ROOT" 0 /etc/os-release
+    } 2>/dev/null)" || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
+
+    digest="$( {
+        printf 'scope:%s|%s|%s|%s\n' "$RUNNING_HOST_MODE" "$TARGET_DISK" "$ROOT_CANONICAL" "${TARGET_SUBVOL:-}"
+        printf 'boot:%s\n' "$boot_id"
+        printf 'disk:\n%s\nroot:\n%s\n' "$disk_identity" "$root_identity"
+        printf 'mounts:\n%s\npackages:\n%s\nboot-config:\n%s\n' "$mounts" "$package_manifest" "$boot_config"
+    } | sha256sum 2>/dev/null | awk '{print $1}' || true)"
+    [[ "$digest" =~ ^[0-9a-f]{64}$ ]] || digest="unavailable"
+    printf 'Diagnostic evidence fingerprint: %s\n' "$digest"
+}
+
+# Read-only helper verb used by the GUI on scope re-entry.  It mounts the same
+# scope read-only as a diagnostic, but performs none of the report's probes.
+run_diagnostic_fingerprint()
+{
+    if is_running_host_target "$TARGET_DISK" "$ROOT_DEVICE"; then
+        RUNNING_HOST_MODE=1
+        prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
+    else
+        RUNNING_HOST_MODE=0
+        prepare_target ro
+        mount_target_boot_entry "/boot" ro
+        mount_target_boot_entry "/boot/efi" ro
+        mount_target_boot_entry "/efi" ro
+        mount_target_esp_by_type ro || true
+        detect_mounted_esp || true
+    fi
+    diagnostic_evidence_fingerprint
+}
+
 run_one_diagnostic()
 {
     local key="$1" scope="${2:-Repair Target}" title rc=0
@@ -41551,6 +41720,7 @@ run_target_diagnostic()
     # prepare_target_efi_readonly (the efi-list path); never mounts anything,
     # so the read-only diagnostic contract is unchanged.
     detect_mounted_esp || true
+    diagnostic_evidence_fingerprint
 
     if [[ "$requested" == "all" || "$requested" == "report" ]]; then
         # Round 118 (performance): collect the heavy per-run evidence ONCE in
@@ -41626,6 +41796,7 @@ run_host_diagnostic()
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
     DIAGNOSTIC_SCOPE="Running Host"
+    diagnostic_evidence_fingerprint
     if [[ "$requested" == all || "$requested" == report ]]; then
         # Round 118 (performance): see run_target_diagnostic — collect the
         # heavy per-run evidence once in the main shell so the preamble's
@@ -57213,6 +57384,7 @@ kernel_interactive_menu()
                     fi
                     if [[ "$kanswer" =~ ^[0-9]+$ ]] && (( kanswer >= 1 && kanswer <= ${#ka_stages[@]} )); then
                         choice="${ka_stages[$((kanswer - 1))]}"
+                        ensure_target_rw_for_mutation
                         # Each sub-action runs in a subshell so a fail/exit
                         # inside it (the helper's hard-fail path) is contained:
                         # the error is reported, the session returns to the menu
@@ -57305,6 +57477,7 @@ kernel_interactive_menu()
                         break
                     fi
                     if [[ "$kanswer" == "1" ]]; then
+                        ensure_target_rw_for_mutation
                         kernel_status_history_reset
                         ( repair_kernel_reinstall ) || true
                         KERNEL_BASELINE_B64=""
@@ -57317,6 +57490,7 @@ kernel_interactive_menu()
                         fi
                         break
                     elif [[ "$kanswer" == "2" && "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]]; then
+                        ensure_target_rw_for_mutation
                         kernel_status_history_reset
                         ( repair_kernel_remove_partial "$pv" ) || true
                         KERNEL_BASELINE_B64=""
@@ -57336,6 +57510,9 @@ kernel_interactive_menu()
                 # Global actions share the same contained-failure semantics as
                 # the per-kernel sub-actions: a fail/exit inside one is
                 # contained by the subshell so the session returns to the menu.
+                if [[ "$choice" != verify-kernel ]]; then
+                    ensure_target_rw_for_mutation
+                fi
                 kernel_status_history_reset
                 case "$choice" in
                     remove-oldest) ( repair_kernel_remove_oldest ) || true ;;
@@ -60908,15 +61085,23 @@ run_repair()
         fi
         mutating_cancel_checkpoint
     fi
-    need chroot
-    promote_target_rw
-    mutating_cancel_checkpoint
-
-    msg_log mandatory-safety-preflight-pass
-
+    REPAIR_ORCHESTRATION_ACTIVE=1
     for stage in "${REPAIR_STAGES[@]}"; do
         mutating_cancel_checkpoint
         CURRENT_STAGE="$stage"
+        case "$stage" in
+            display-walkthrough|kernels|gpu|input-devices|network)
+                # These stages render their evidence/action menu from the
+                # read-only preflight.  The menu itself promotes only after a
+                # real mutating selection (verify/back/abort stay read-only).
+                ;;
+            *)
+                # An automated stage request is the mutation intent.  Promote
+                # here, after every read-only preflight above, and re-check the
+                # live backend applicability before dispatch.
+                ensure_target_rw_for_mutation
+                ;;
+        esac
         case "$stage" in
             dpkg-configure)
                 run_package_stage dpkg-configure dpkg
@@ -61027,10 +61212,12 @@ run_repair()
     mutating_cancel_checkpoint
     if [[ "$efi_requested" == true && "$grub_requested" != true \
         && ( "$boot_stack_requested" != true || "$REPAIR_POST_EFI" == true ) ]]; then
+        ensure_target_rw_for_mutation
         CURRENT_STAGE="grub (EFI follow-up)"
         msg_log efi-repair-regenerating-fallback
         adaptive_grub_stage
     fi
+    REPAIR_ORCHESTRATION_ACTIVE=0
 
     sync
     msg_log repair-stages-complete
@@ -62128,7 +62315,7 @@ session_server()
             continue
         fi
         case "$command" in
-            unlock|validate|diagnose|config-read|config-write|snapshots|repair|shell|browse-target|browse-session|copy-preview|copy|fs-inspect|fs-repair|install-target-package|install-host-package|enable-snapshot-config|numlock) ;;
+            unlock|validate|diagnostic-fingerprint|diagnose|config-read|config-write|snapshots|repair|shell|browse-target|browse-session|copy-preview|copy|fs-inspect|fs-repair|install-target-package|install-host-package|enable-snapshot-config|numlock) ;;
             host-validate|host-diagnose|host-repair|host-default|host-shell|host-fs-inspect|host-fs-repair|host-snapshots|host-reboot|enable-host-snapshot-config|host-numlock|efi-list|grub-list|extlinux-list|grub-legacy-list|efi-reorder|efi-delete|efi-rename|grub-reorder) ;;
             session-log-delete) ;;   # round 51 (modern GUI): GUI housekeeping delete of session logs in the caller's own log directory
             *)
@@ -62150,7 +62337,7 @@ session_server()
         # fs-inspect/browse/snapshot list|inspect|plan) skip the lock.
         request_lock_required=1
         case "$command" in
-            diagnose|validate|config-read|fs-inspect|browse-target|browse-session|host-diagnose|host-validate|host-fs-inspect|efi-list|grub-list|extlinux-list|grub-legacy-list)
+            diagnose|validate|diagnostic-fingerprint|config-read|fs-inspect|browse-target|browse-session|host-diagnose|host-validate|host-fs-inspect|efi-list|grub-list|extlinux-list|grub-legacy-list)
                 request_lock_required=0 ;;
             session-log-delete)
                 # Round 51 (modern GUI): this housekeeping delete removes
@@ -62207,7 +62394,7 @@ session_server()
             case "$command" in
                 repair|host-repair|shell|host-shell|fs-repair|host-fs-repair|copy|copy-preview)
                     ( umask 077; : > "$(mutating_cancel_marker_file "$$" "$request_id")" ) 2>/dev/null || true ;;
-                diagnose|host-diagnose)
+                diagnose|host-diagnose|diagnostic-fingerprint)
                     SESSION_CANCEL_REQUESTED=1 ;;
             esac
         else
@@ -62246,7 +62433,7 @@ session_server()
 
         set +e
         dispatch_rc_set=0
-        if [[ "$command" == "diagnose" || "$command" == "host-diagnose" ]]; then
+        if [[ "$command" == "diagnose" || "$command" == "host-diagnose" || "$command" == "diagnostic-fingerprint" ]]; then
             # A1-14: read-only diagnostics run in the background so a cancel
             # (SIGUSR1) can reach the broker while the child runs.  The helper
             # returns 126 when the FIFO could not be created, in which case we
@@ -62377,6 +62564,10 @@ main()
         validate)
             (($# == 0)) || fail "validate does not accept repair stages."
             validate_target
+            ;;
+        diagnostic-fingerprint)
+            (($# == 0)) || fail "diagnostic-fingerprint does not accept extra arguments."
+            run_diagnostic_fingerprint
             ;;
         diagnose)
             run_target_diagnostic "$@"

@@ -1090,6 +1090,11 @@ private:
     bool currentDiagnosticScopeReady(QString *reason = nullptr) const;
     bool currentScopeEvidenceStale(QString *reason = nullptr) const;
     bool shouldScheduleEvidenceRefresh(QString *reason = nullptr, bool force = false) const;
+    // Responsiveness batch 2: on a forced scope re-entry, ask the helper for
+    // the cheap explicit freshness proof and reuse the preserved cache only
+    // when it matches byte-for-byte.  Any uncertainty returns false and keeps
+    // the existing full-refresh path.
+    bool reuseCachedScopeEvidenceIfFresh();
     void scheduleEvidenceRefresh(const QString &reason, bool force = false);
     // Round 34 (translation completeness): maps a stable evidence-refresh
     // reason KEY to its localized display phrase (the reason keys stay the
@@ -2495,6 +2500,13 @@ private:
     QMap<QString, QDateTime> m_targetDiagnosticTimes;
     QMap<QString, QString> m_hostDiagnosticCache;
     QMap<QString, QDateTime> m_hostDiagnosticTimes;
+    // Responsiveness batch 2: the helper's explicit scope/boot/mount/package/
+    // boot-config proof captured with the last successful FULL report.  Scoped
+    // or individual runs deliberately do not advance it, so they cannot mask an
+    // external change in an un-refreshed section.  Empty means "not provable"
+    // and always takes the full-refresh path.
+    QString m_hostDiagnosticFingerprint;
+    QString m_targetDiagnosticFingerprint;
     QString m_targetDiagnosticCacheIdentity;
 
     // Round 152 (Item B): helper-confirmed target facts from the last
@@ -2525,10 +2537,10 @@ private:
     QString m_targetWordingIdentity;
 
     QTimer *m_evidenceRefreshTimer = nullptr;
-    // Coalescing delay for automatic evidence regeneration. Production keeps
-    // the 1200 ms default; the UI regression tests shorten it so the
-    // no-second-run assertions do not have to wait out the full delay.
-    int m_evidenceRefreshDelayMs = 1200;
+    // Coalescing delay for repair/invalidation bursts.  The first scope-entry
+    // request is dispatched with a zero-delay timer; only a burst restarts this
+    // short adaptive window.  UI tests shorten it for deterministic assertions.
+    int m_evidenceRefreshDelayMs = 200;
     QString m_evidenceRefreshReason;
     QTimer *m_bootEntriesRefreshTimer = nullptr;
     // Coalescing delay for the asynchronous boot-entries refresh that runs
@@ -2791,6 +2803,9 @@ private:
     // inject realistic helper output (including the shared capability
     // preamble) without a privileged session.
     QMap<QString, QString> m_uiTestDiagnosticResults;
+    // Test-only explicit freshness proof for the scope-entry reuse seam.  The
+    // production path obtains the same line from diagnostic-fingerprint.
+    QString m_uiTestEvidenceFingerprint;
     // Test-only one-shot launcher: when set, the concurrent session-log-delete
     // invocation runs this program (with the verb arguments appended) instead
     // of the resolved pkexec/helper, so the offscreen suite can prove the

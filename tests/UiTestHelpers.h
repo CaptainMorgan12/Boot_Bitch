@@ -636,9 +636,10 @@ inline void fillUnlockPassphrase(QObject *context, const QString &passphrase)
     poll->start();
 }
 
-// The scheduler's coalescing delay is 1200 ms; tests that observe a real
-// automatic run shorten it through MainWindow::m_evidenceRefreshDelayMs and
-// wait long enough that a second (unwanted) run would have fired.
+// The scheduler's repair/invalidation coalescing delay is 200 ms; tests that
+// observe a real automatic run shorten it through
+// MainWindow::m_evidenceRefreshDelayMs and wait long enough that a second
+// (unwanted) run would have fired.  The first scope-entry timer is zero-delay.
 constexpr int kEvidenceRefreshTestDelayMs = 50;
 
 // Route every test window's session files into a throwaway directory so real

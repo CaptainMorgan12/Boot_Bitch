@@ -294,7 +294,7 @@ void MainWindowUiTest::scopeSwitchingRejectsStaleTargetEvidence()
     QVERIFY(!window.m_runFullRepairButton->isEnabled());
 }
 
-void MainWindowUiTest::scopeSwitchAlwaysRegeneratesDiagnostics()
+void MainWindowUiTest::scopeSwitchReusesFreshEvidenceAndRegeneratesChangedInputs()
 {
     ScopedSessionLogDir logDir;
     QVERIFY(logDir.isValid());
@@ -313,39 +313,62 @@ void MainWindowUiTest::scopeSwitchAlwaysRegeneratesDiagnostics()
     prepareRepairScope(window, /*host=*/true);
     window.m_hostMaintenanceMode = false;
 
-    // Seed both scopes with FRESH evidence (non-empty report, matching target
-    // identity) so the freshness gate alone would suppress the regeneration on
-    // the pre-fix code path.
+    const QString hostFingerprint(64, QLatin1Char('a'));
+    const QString targetFingerprint(64, QLatin1Char('b'));
     window.m_targetDiagnosticCache.insert(
         QStringLiteral("report"), QStringLiteral("Diagnostic: report\nFROZEN-TARGET-EVIDENCE\n"));
+    window.m_targetDiagnosticFingerprint = targetFingerprint;
     window.m_hostDiagnosticCache.insert(
         QStringLiteral("report"), QStringLiteral("Diagnostic: report\nFROZEN-HOST-EVIDENCE\n"));
+    window.m_hostDiagnosticFingerprint = hostFingerprint;
 
-    // target → host: entering Host Maintenance must schedule a forced
-    // regeneration even though the running-host cache is still fresh.
+    // target → host: the FIRST scope-entry timer is zero-delay, and an exact
+    // freshness proof reuses the preserved report without scheduling the
+    // post-diagnostic EFI/GRUB reload.
+    window.m_uiTestEvidenceFingerprint = hostFingerprint;
     window.selectHostForMaintenance();
     QVERIFY(window.m_hostMaintenanceMode);
     QVERIFY(window.m_evidenceRefreshTimer);
     QVERIFY2(window.m_evidenceRefreshTimer->isActive(),
-             "entering Host Maintenance must schedule automatic diagnostics regeneration "
-             "even when the running-host cache is fresh");
+             "entering Host Maintenance must dispatch the first scope-entry request immediately");
+    QCOMPARE(window.m_evidenceRefreshTimer->remainingTime(), 0);
+
+    // A second request in the same turn is a burst: it restarts only the short
+    // adaptive coalescing window, never the old 1200 ms scope-entry delay.
+    window.scheduleEvidenceRefresh(QStringLiteral("scope-entry burst"), /*force=*/true);
+    QVERIFY(window.m_evidenceRefreshTimer->isActive());
+    QVERIFY2(window.m_evidenceRefreshTimer->remainingTime() > 0,
+             "a scope-entry burst must use the short coalescing window");
+    QTRY_VERIFY_WITH_TIMEOUT(!window.m_evidenceRefreshTimer->isActive(), 3000);
+    QVERIFY(window.m_hostDiagnosticCache.value(QStringLiteral("report"))
+                .contains(QStringLiteral("FROZEN-HOST-EVIDENCE")));
+
+    // host → target: the restored target's own exact proof is reused too.
+    window.m_uiTestEvidenceFingerprint = targetFingerprint;
+    window.exitHostMaintenanceMode();
+    QVERIFY(!window.m_hostMaintenanceMode);
+    QTRY_VERIFY_WITH_TIMEOUT(!window.m_evidenceRefreshTimer->isActive(), 3000);
+    QVERIFY(window.m_targetDiagnosticCache.value(QStringLiteral("report"))
+                .contains(QStringLiteral("FROZEN-TARGET-EVIDENCE")));
+
+    // Re-committing the identical disk/root is also a re-entry: it preserves
+    // the cache for the same proof instead of invalidating it unconditionally.
+    selectTopLevelDisk(window, window.m_previewTargetPath);
+    // The committed row deliberately disables the button; invoke the same
+    // handler directly to model a deliberate re-commit of that row.
+    window.setPreviewTarget();
+    QTRY_VERIFY_WITH_TIMEOUT(!window.m_evidenceRefreshTimer->isActive(), 3000);
+    QVERIFY(window.m_targetDiagnosticCache.value(QStringLiteral("report"))
+                .contains(QStringLiteral("FROZEN-TARGET-EVIDENCE")));
+
+    // A changed/uncertain proof takes the EXISTING full-refresh path.  The
+    // frozen report must be replaced, proving the reuse gate is discriminating.
+    window.m_uiTestEvidenceFingerprint = QString(64, QLatin1Char('c'));
+    window.selectHostForMaintenance();
     QTRY_VERIFY_WITH_TIMEOUT(!window.m_evidenceRefreshTimer->isActive(), 3000);
     QVERIFY2(!window.m_hostDiagnosticCache.value(QStringLiteral("report"))
                   .contains(QStringLiteral("FROZEN-HOST-EVIDENCE")),
-             "the host direction must regenerate diagnostics instead of reusing the fresh cache");
-
-    // host → target: leaving Host Maintenance must force the restored target's
-    // regeneration too (the parked target cache is still fresh).
-    window.exitHostMaintenanceMode();
-    QVERIFY(!window.m_hostMaintenanceMode);
-    QVERIFY(window.m_evidenceRefreshTimer);
-    QVERIFY2(window.m_evidenceRefreshTimer->isActive(),
-             "leaving Host Maintenance must schedule automatic diagnostics regeneration "
-             "for the restored target even when its cache is fresh");
-    QTRY_VERIFY_WITH_TIMEOUT(!window.m_evidenceRefreshTimer->isActive(), 3000);
-    QVERIFY2(!window.m_targetDiagnosticCache.value(QStringLiteral("report"))
-                  .contains(QStringLiteral("FROZEN-TARGET-EVIDENCE")),
-             "the target direction must regenerate diagnostics instead of reusing the fresh cache");
+             "a changed freshness proof must regenerate the full host report");
 }
 
 // The scope-transition announcement must be tagged with the NEW scope's

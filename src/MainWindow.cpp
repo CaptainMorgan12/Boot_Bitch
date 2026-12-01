@@ -7685,6 +7685,12 @@ QString MainWindow::localizedDiagnosticReport(const QString &raw) const
     static const QRegularExpression stampPrefix(
         QStringLiteral("(?m)^\\[[0-9]{2}:[0-9]{2}:[0-9]{2}\\] (?=msg:)"));
     unstamped.remove(stampPrefix);
+    // Responsiveness batch 2: the freshness token is machine state, not report
+    // content.  It stays in the raw cache/log contract but never renders in the
+    // user's diagnostic pane.
+    static const QRegularExpression fingerprintLine(
+        QStringLiteral("(?m)^Diagnostic evidence fingerprint: [^\\n]*(?:\\n|$)"));
+    unstamped.remove(fingerprintLine);
     // Round 18 (the uniformly-bannered report): the unbannered preamble
     // blocks gain the same ==== title ==== banners the diagnostic sections
     // carry (see wrapReportPreamble — the banner titles localize through the
@@ -15502,6 +15508,11 @@ void MainWindow::setPreviewTarget()
         runOkDialog(this, tr("Target unavailable"), tr("This drive has no resolvable target component. Refresh devices and select it again."), QString(), QMessageBox::Information);
         return;
     }
+    // Re-committing the identical disk/root is a scope RE-entry, not a new
+    // physical scope.  Preserve its cache so the explicit freshness proof can
+    // authorize reuse; a different disk/root still takes the full invalidation.
+    const bool sameCommittedTarget = m_previewTargetPath == disk.path
+        && m_previewTargetComponentPath == preferred->path;
     // Selecting a repair drive (or re-selecting one) is a scope change while a
     // read-only diagnostic is in flight: interrupt it early (SIGUSR1,
     // keep-session) so the new target's diagnostic can start sooner instead of
@@ -15556,10 +15567,11 @@ void MainWindow::setPreviewTarget()
         armVisiblePreparation(&m_refreshPreparationLabel,
                               tr("Preparing Target diagnostics…"));
     }
-    // Selecting a repair drive (or re-confirming it) is a scope change: every
-    // cached target diagnostic belongs to the previous selection and the
-    // complete set is regenerated automatically.
-    invalidateAllTargetDiagnostics();
+    // A different selection invalidates every cached target diagnostic.  The
+    // identical selection reaches the freshness-anchor path instead.
+    if (!sameCommittedTarget) {
+        invalidateAllTargetDiagnostics();
+    }
     updateTargetLabels();
 
     QString message = QStringLiteral("Repair drive selected: %1").arg(disk.path);
@@ -25600,6 +25612,7 @@ void MainWindow::clearTargetDiagnosticCache()
     m_targetDiagnosticCache.clear();
     m_targetDiagnosticTimes.clear();
     m_targetDiagnosticsStaleSections.clear();
+    m_targetDiagnosticFingerprint.clear();
     m_targetDiagnosticCacheIdentity = currentTargetDiagnosticCacheIdentity();
 }
 
@@ -25716,6 +25729,24 @@ static QMap<QString, QString> extractDiagnosticSections(const QString &bundle)
     return sections;
 }
 
+// Responsiveness batch 2: parse the helper's explicit freshness proof.  Only a
+// lowercase 64-hex sha256 token is reusable; `unavailable`, malformed or absent
+// evidence fails closed to the existing full-refresh path.
+static QString diagnosticEvidenceFingerprint(const QString &bundle)
+{
+    static const QString prefix = QStringLiteral("Diagnostic evidence fingerprint: ");
+    static const QRegularExpression tokenRe(QStringLiteral("^[0-9a-f]{64}$"));
+    const QStringList lines = bundle.split(QLatin1Char('\n'));
+    for (const QString &line : lines) {
+        if (!line.startsWith(prefix)) {
+            continue;
+        }
+        const QString token = line.mid(prefix.size()).trimmed();
+        return tokenRe.match(token).hasMatch() ? token : QString();
+    }
+    return QString();
+}
+
 // Shared bundle parsing for the host and target diagnostic caches: stores the
 // full report and splits out each per-diagnostic section around the stable
 // divider/marker format. Callers clear their scope cache before calling this.
@@ -25752,6 +25783,7 @@ void MainWindow::cacheHostDiagnosticBundle(const QString &bundle)
 {
     clearHostDiagnosticCache();
     cacheDiagnosticBundle(m_hostDiagnosticCache, m_hostDiagnosticTimes, bundle);
+    m_hostDiagnosticFingerprint = diagnosticEvidenceFingerprint(bundle);
     // Round 189 (the robust cancel): fresh running-host evidence re-runs the
     // record-vs-helper cross-check so the reboot banner flips to the honest
     // already-reversed wording (or back to the pending wording) the moment
@@ -27446,6 +27478,7 @@ void MainWindow::clearHostDiagnosticCache()
     m_hostDiagnosticCache.clear();
     m_hostDiagnosticTimes.clear();
     m_hostDiagnosticsStaleSections.clear();
+    m_hostDiagnosticFingerprint.clear();
 }
 
 void MainWindow::invalidateAllTargetDiagnostics()
@@ -28519,6 +28552,7 @@ void MainWindow::cacheTargetDiagnosticBundle(const QString &bundle)
 {
     clearTargetDiagnosticCache();
     cacheDiagnosticBundle(m_targetDiagnosticCache, m_targetDiagnosticTimes, bundle);
+    m_targetDiagnosticFingerprint = diagnosticEvidenceFingerprint(bundle);
 }
 
 void MainWindow::runSelectedDiagnostic()
@@ -29436,6 +29470,60 @@ QString MainWindow::localizedEvidenceRefreshReason(const QString &reason)
     return reason;
 }
 
+bool MainWindow::reuseCachedScopeEvidenceIfFresh()
+{
+    const bool targetScope = !diagnosticHostScope();
+    const QString expected = targetScope ? m_targetDiagnosticFingerprint : m_hostDiagnosticFingerprint;
+    const QString report = targetScope ? m_targetDiagnosticCache.value(QStringLiteral("report"))
+                                       : m_hostDiagnosticCache.value(QStringLiteral("report"));
+    if (expected.isEmpty() || report.trimmed().isEmpty() || currentScopeEvidenceStale()) {
+        return false;
+    }
+
+    const bool startHostScope = diagnosticHostScope();
+    const QString startTargetIdentity = currentTargetDiagnosticCacheIdentity();
+    QString observed;
+#ifdef BOOT_BITCH_UI_TEST
+    observed = m_uiTestEvidenceFingerprint;
+#else
+    m_evidenceRefreshInProgress = true;
+    updateShellRunButtonState();
+    {
+        BusyOperationScope busy(this, diagnosticRequestTitle(targetScope, QStringLiteral("report")));
+        bool ok = false;
+        const QString output = runPrivilegedRequest(
+            diagnosticRequestTitle(targetScope, QStringLiteral("report")),
+            {QStringLiteral("diagnostic-fingerprint"),
+             targetScope ? m_previewTargetPath : m_hostPrimaryPath,
+             targetScope ? m_previewTargetComponentPath : m_hostPrimaryComponentPath},
+            QByteArray(), &ok, false, LogEntryKind::Diagnostic,
+            statusEntryIdentity(QStringLiteral("diagnostic-fingerprint")));
+        observed = ok ? diagnosticEvidenceFingerprint(output) : QString();
+    }
+    m_evidenceRefreshInProgress = false;
+    updateShellRunButtonState();
+#endif
+
+    // A scope change during the proof owns the same discard rule as a diagnostic
+    // run.  Never let one scope's token authorize another scope's cache.
+    if (diagnosticHostScope() != startHostScope
+        || currentTargetDiagnosticCacheIdentity() != startTargetIdentity) {
+        return false;
+    }
+    if (observed.isEmpty() || observed != expected) {
+        return false;
+    }
+
+    appendStatusLog(statusEntryIdentity(QStringLiteral("auto-refresh-reused")),
+                    tr("Current-scope diagnostic evidence is fresh."),
+                    QStringLiteral("INFO"), LogEntryKind::Diagnostic);
+    statusBar()->showMessage(tr("Current-scope diagnostic evidence is fresh."), 6000);
+    updateDiagnosticDetails();
+    updateFullRepairSummary();
+    refreshCapabilities();
+    return true;
+}
+
 void MainWindow::scheduleEvidenceRefresh(const QString &reason, bool force)
 {
     if (!m_autoRefreshDiagnostics || !m_autoRefreshDiagnostics->isChecked()) {
@@ -29515,14 +29603,16 @@ void MainWindow::scheduleEvidenceRefresh(const QString &reason, bool force)
 
     m_evidenceRefreshPending = false;
     m_evidenceRefreshReason = reason;
+    const bool firstScopeEntry = m_forceScopeEvidenceRefresh && !m_evidenceRefreshTimer->isActive();
     if (!m_evidenceRefreshTimer->isActive()) {
         appendStatusLog(statusEntryIdentity(QStringLiteral("auto-refresh-scheduled"), reason),
                         tr("Automatic read-only diagnostics regeneration scheduled after %1.").arg(localizedEvidenceRefreshReason(reason)),
                         QStringLiteral("INFO"), LogEntryKind::Diagnostic);
     }
-    // Restarting the single-shot timer coalesces bursts of invalidations into
-    // one run; the timer callback re-checks scope and evidence freshness.
-    m_evidenceRefreshTimer->start(m_evidenceRefreshDelayMs);
+    // The first scope-entry request dispatch is immediate.  Only a burst of
+    // repair/invalidation (or rapid scope-switch) requests restarts the short
+    // adaptive coalescing window; the callback still re-checks every guard.
+    m_evidenceRefreshTimer->start(firstScopeEntry ? 0 : m_evidenceRefreshDelayMs);
     // Round 23 (ITEM 2): the pending run now resolves the preparation as armed
     // at THIS moment.  A later re-arm (a rapid scope switch) bumps the
     // generation, so this run will leave that newer preparation untouched.
@@ -29570,6 +29660,20 @@ void MainWindow::runScheduledEvidenceRefresh()
     if (!m_privilegedSessionReady) {
         m_evidenceRefreshPending = true;
         m_evidenceRefreshReason.clear();
+        return;
+    }
+
+    if (m_forceScopeEvidenceRefresh && reuseCachedScopeEvidenceIfFresh()) {
+        m_evidenceRefreshReason.clear();
+        if (m_scheduledRunPrepGeneration == m_refreshPreparationGeneration) {
+            disarmVisiblePreparation(&m_refreshPreparationLabel);
+        }
+        appendStatusLog(statusEntryIdentity(QStringLiteral("auto-refresh-complete")),
+                        tr("Current-scope diagnostic evidence is fresh."),
+                        QStringLiteral("INFO"), LogEntryKind::Diagnostic);
+        evalTimingLog(QStringLiteral("validation: auto-refresh cache reused"));
+        m_forceScopeEvidenceRefresh = false;
+        updateShellRunButtonState();
         return;
     }
 

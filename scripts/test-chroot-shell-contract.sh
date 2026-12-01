@@ -39,7 +39,7 @@ bash -n "$HELPER"
 # static contract test so it never mounts a real target or executes as root.
 grep -q '^  \$PROGRAM_NAME shell' "$HELPER"
 grep -q 'shell            Execute one reviewed command' "$HELPER"
-grep -q 'unlock|validate|diagnose|config-read|config-write|snapshots|repair|shell|' "$HELPER"
+grep -q 'unlock|validate|diagnostic-fingerprint|diagnose|config-read|config-write|snapshots|repair|shell|' "$HELPER"
 grep -q '^        shell)' "$HELPER"
 grep -q 'run_chroot_shell "\$1"' "$HELPER"
 
@@ -1646,7 +1646,7 @@ grep -Fq 'release_disk_lock "$request_lock_fd"' <<<"$server_block" \
     || { echo 'FAIL: the broker does not release the per-disk lock at request end' >&2; exit 1; }
 grep -Fq 'list|inspect|plan) request_lock_required=0' <<<"$server_block" \
     || { echo 'FAIL: read-only snapshot verbs do not skip the per-disk lock' >&2; exit 1; }
-grep -Fq 'diagnose|validate|config-read|fs-inspect|browse-target|browse-session|host-diagnose|host-validate|host-fs-inspect' <<<"$server_block" \
+grep -Fq 'diagnose|validate|diagnostic-fingerprint|config-read|fs-inspect|browse-target|browse-session|host-diagnose|host-validate|host-fs-inspect' <<<"$server_block" \
     || { echo 'FAIL: read-only request verbs do not skip the per-disk lock' >&2; exit 1; }
 grep -Fq 'command -v setsid >/dev/null 2>&1 && dispatch_setsid=setsid' <<<"$server_block" \
     || { echo 'FAIL: the broker does not prepare the setsid dispatch' >&2; exit 1; }
@@ -2636,6 +2636,189 @@ EOF
 
     cleanup_live
     trap 'rm -rf -- "$sweep_root"' EXIT
+) || exit 1
+
+# ---------------------------------------------------------------------------
+# Responsiveness batch 2: cheap network classification vs lazy initramfs proof,
+# and read-only interactive repair menus vs post-selection rw promotion.
+# ---------------------------------------------------------------------------
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    proof_root="$browse_layout_root/network-proof"
+    mkdir -p "$proof_root/session" "$proof_root/boot"
+    SESSION_DIR="$proof_root/session"
+    TARGET_ROOT="$proof_root"
+    RUNNING_HOST_MODE=0
+    TARGET_INITRAMFS_BACKEND=mkinitcpio
+    NETWORK_EVIDENCE_COLLECTED=0
+    proof_calls=0
+    profile_target_backends() { :; }
+    network_config_backend_collect() { NETWORK_CONFIG_BACKEND=none; }
+    network_adapter_collect() { :; }
+    network_adapter_hardware_collect() { :; }
+    network_bootlog_adapters_collect() { :; }
+    network_probe_failures_collect() { :; }
+    network_module_evidence_collect() { :; }
+    network_initramfs_inclusion_collect() { :; }
+    network_firmware_collect() { :; }
+    network_live_collect() { :; }
+    network_candidate_modules_collect() { :; }
+    network_driver_rebuild_evidence_collect() { :; }
+    network_package_versions_collect() { :; }
+    network_conflict_collect() { :; }
+    network_failure_classification() { NETWORK_FAILURE_CLASS=no-adapter; }
+    network_initramfs_proof_collect() {
+        proof_calls=$((proof_calls + 1))
+        NETWORK_INITRAMFS_PROOF="fixture=present"
+    }
+    if network_unavailable_reason >/dev/null; then
+        echo 'FAIL: the no-adapter fixture must remain unavailable' >&2
+        exit 1
+    fi
+    [[ "$proof_calls" == 0 ]] \
+        || { echo 'FAIL: capability classification paid for the lazy initramfs proof' >&2; exit 1; }
+    NETWORK_EVIDENCE_COLLECTED=0
+    diagnostic_network > "$proof_root/output"
+    [[ "$proof_calls" == 1 ]] \
+        || { echo 'FAIL: diagnostic_network did not collect the lazy proof exactly once' >&2; exit 1; }
+    grep -Fqx 'Network initramfs driver proof: fixture=present' "$proof_root/output" \
+        || { echo 'FAIL: the lazy network proof changed its diagnostic line' >&2; exit 1; }
+) || exit 1
+
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    fingerprint_root="$browse_layout_root/freshness-proof"
+    mkdir -p "$fingerprint_root/session" "$fingerprint_root/var/lib/dpkg" \
+        "$fingerprint_root/boot/grub" "$fingerprint_root/etc"
+    SESSION_DIR="$fingerprint_root/session"
+    TARGET_ROOT="$fingerprint_root"
+    TARGET_DISK=/dev/fake-disk
+    ROOT_CANONICAL=/dev/fake-root
+    TARGET_SUBVOL=""
+    RUNNING_HOST_MODE=0
+    STATE_ROOT=""
+    printf 'Package: base\nStatus: install ok installed\n' > "$TARGET_ROOT/var/lib/dpkg/status"
+    printf 'menuentry fixture\n' > "$TARGET_ROOT/boot/grub/grub.cfg"
+    printf 'UUID=fixture / ext4 defaults 0 1\n' > "$TARGET_ROOT/etc/fstab"
+    lsblk() {
+        printf '/dev/fake-disk disk ext4 fake - -\n/dev/fake-root part ext4 fake - /dev/fake-disk\n'
+    }
+    findmnt() { printf '/dev/fake-root / ext4 rw\n'; }
+    first="$(diagnostic_evidence_fingerprint)"
+    second="$(diagnostic_evidence_fingerprint)"
+    [[ "$first" == "$second" && "$first" =~ ^Diagnostic\ evidence\ fingerprint:\ [0-9a-f]{64}$ ]] \
+        || { echo 'FAIL: the freshness proof is not deterministic sha256 evidence' >&2; exit 1; }
+    sleep 0.02
+    printf '# changed\n' >> "$TARGET_ROOT/etc/fstab"
+    changed="$(diagnostic_evidence_fingerprint)"
+    [[ "$changed" != "$first" ]] \
+        || { echo 'FAIL: the freshness proof ignored a boot-config change' >&2; exit 1; }
+    prepare_calls=0
+    is_running_host_target() { return 0; }
+    prepare_running_host() { prepare_calls=$((prepare_calls + 1)); }
+    run_diagnostic_fingerprint > "$fingerprint_root/command-output"
+    command_output="$(cat "$fingerprint_root/command-output")"
+    [[ "$prepare_calls" == 1 && "$command_output" =~ ^Diagnostic\ evidence\ fingerprint:\ [0-9a-f]{64}$ ]] \
+        || { echo 'FAIL: diagnostic-fingerprint did not drive the read-only host preparation path' >&2; exit 1; }
+) || exit 1
+
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    menu_root="$browse_layout_root/readonly-menu"
+    mkdir -p "$menu_root/session" "$menu_root/mount"
+    SESSION_DIR="$menu_root/session"
+    MOUNT_BASE="$menu_root/mount"
+    TARGET_ROOT="$MOUNT_BASE"
+    TARGET_WRITE_INTENT=0
+    TARGET_RW_PROMOTED=0
+    RUNNING_HOST_MODE=0
+    calls="$menu_root/calls"
+    : > "$calls"
+    prepare_target() { printf 'prepare:%s\n' "$1" >> "$calls"; }
+    mount_target_boot_entry() { :; }
+    mount_target_esp_by_type() { :; }
+    profile_target_backends() { printf 'profile\n' >> "$calls"; }
+    validate_repair_stages_against_backends() { printf 'validate\n' >> "$calls"; }
+    mutating_cancel_checkpoint() { :; }
+    need() { printf 'need:%s\n' "$1" >> "$calls"; }
+    promote_target_rw() {
+        printf 'promote\n' >> "$calls"
+        TARGET_WRITE_INTENT=1
+    }
+    msg_log() { printf 'msg:%s\n' "$1" >> "$calls"; }
+    sync() { :; }
+    repair_change_status() { REPAIR_CHANGE_STATUS_LAST_STATE="${2%%|*}"; }
+    shell_interactive_enabled() { return 0; }
+    parse_cached_network_inventory() {
+        NETWORK_FAILURE_CLASS=verified
+        NETWORK_BOUND_MODULES=virtio_net
+        NETWORK_AVAILABLE_MODULES=virtio_net
+        NETWORK_BUILTIN_MODULES=none
+        NETWORK_LOADED_MODULES=none
+        NETWORK_INITRAMFS_INCLUSION=none-detected
+        NETWORK_INITRAMFS_PROOF=""
+    }
+    network_collect_evidence() { :; }
+    network_include_initramfs_delta() { printf 'virtio_net'; }
+    network_menu_inclusion_evidence() { :; }
+    network_repair_include_initramfs() {
+        printf 'action\n' >> "$calls"
+        repair_change_status network:include-initramfs changed
+    }
+    network_reverify() { :; }
+    interactive_menu_scoped_regen() { :; }
+    repair_reboot_required_emit() { :; }
+    menu_calls=0
+    helper_menu_prompt() {
+        menu_calls=$((menu_calls + 1))
+        if (( menu_calls == 1 )); then
+            HELPER_MENU_ANSWER=1
+        else
+            HELPER_MENU_ANSWER=0
+        fi
+        return 0
+    }
+
+    # Abort at the first menu: the target was prepared read-only and never
+    # promoted, so no write boundary or final rw verification was crossed.
+    : > "$calls"
+    menu_calls=0
+    helper_menu_prompt() { HELPER_MENU_ANSWER=0; return 0; }
+    run_repair network --network-baseline fixture
+    grep -Fxq 'prepare:ro' "$calls" \
+        || { echo 'FAIL: the menu path did not prepare the target read-only' >&2; exit 1; }
+    if grep -Eq '^(promote|need:chroot|action)$' "$calls"; then
+        echo 'FAIL: aborting the first menu promoted or mutated the target' >&2
+        cat "$calls" >&2
+        exit 1
+    fi
+
+    # A real selection promotes only after the menu choice, then re-runs the
+    # final applicability verification before the mutating action.
+    : > "$calls"
+    menu_calls=0
+    helper_menu_prompt() {
+        menu_calls=$((menu_calls + 1))
+        if (( menu_calls == 1 )); then
+            HELPER_MENU_ANSWER=1
+        else
+            HELPER_MENU_ANSWER=0
+        fi
+        return 0
+    }
+    run_repair network --network-baseline fixture
+    prepare_line="$(grep -n '^prepare:ro$' "$calls" | head -n1 | cut -d: -f1)"
+    promote_line="$(grep -n '^promote$' "$calls" | head -n1 | cut -d: -f1)"
+    validate_line="$(grep -n '^validate$' "$calls" | tail -n1 | cut -d: -f1)"
+    pass_line="$(grep -n '^msg:mandatory-safety-preflight-pass$' "$calls" | head -n1 | cut -d: -f1)"
+    action_line="$(grep -n '^action$' "$calls" | head -n1 | cut -d: -f1)"
+    [[ -n "$prepare_line" && -n "$promote_line" && -n "$validate_line" && -n "$pass_line" && -n "$action_line" \
+        && "$prepare_line" -lt "$promote_line" && "$promote_line" -lt "$validate_line" \
+        && "$validate_line" -lt "$pass_line" && "$pass_line" -lt "$action_line" ]] \
+        || { echo 'FAIL: post-selection promotion/final-verification/action ordering is wrong' >&2; cat "$calls" >&2; exit 1; }
 ) || exit 1
 
 echo "PASS: chroot shell helper contract is wired and ordinary commands are accepted."

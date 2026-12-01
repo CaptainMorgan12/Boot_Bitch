@@ -165,6 +165,9 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # per-line arrays and the GRUB-legacy saved-default reader); legacy_sed_ext
 # 182 -> 181.  The initramfs dedupe's small indexed array is included in the
 # new total; no other audited count changed.
+# responsiveness batch 2: array [@] expansions 1208 -> 1210 (the lazy rw
+# promotion's stage-count guard and final applicability re-check); no other
+# audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +19' \
     'assoc accesses: bdf_hw +2' \
@@ -191,7 +194,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1208' \
+    'array \[@\] expansions \(all forms\) +1210' \
     'mapfile call sites +110' \
     'sed -i -E +12' \
     'sed -nE +128' \

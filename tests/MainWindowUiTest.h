@@ -22,7 +22,7 @@ private slots:
     void reasonKeyTokensMapToLocalizedStringsAndUnknownKeysPassThrough();
     void blankAndDataTargetsSelectableWhileOpticalAndLuksStayGated();
     void scopeSwitchingRejectsStaleTargetEvidence();
-    void scopeSwitchAlwaysRegeneratesDiagnostics();
+    void scopeSwitchReusesFreshEvidenceAndRegeneratesChangedInputs();
     void scopeTransitionAnnouncementTaggedWithNewScope();
     void missingCapabilityEvidenceFailsClosed();
     void rawCapabilityReasonKeyFailsClosedOnForeignTargetCache();

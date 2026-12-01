@@ -460,6 +460,38 @@ findmnt() {
     command findmnt "$@"
 }
 
+# Responsiveness batch 2: one capability report profiles once, and the guard is
+# output-neutral.  The control wrapper deliberately clears the report's profiled
+# flag before every call (the pre-change repeated-sweep shape); the fixed wrapper
+# counts real profile entries.  Both reports must be byte-identical.
+profile_once_original="$(declare -f profile_target_backends)"
+eval "$(printf '%s\n' "$profile_once_original" | sed '1s/^profile_target_backends/__profile_target_backends_once/')"
+profile_once_calls="$cap_root/profile-once.calls"
+: > "$profile_once_calls"
+profile_target_backends() {
+    BOOT_BITCH_CAPABILITY_REPORT_PROFILED=0
+    __profile_target_backends_once
+}
+TARGET_ROOT="$cap_root" TARGET_OS_ID=arch TARGET_OS_LIKE="" TARGET_DISTRO_FAMILY=arch \
+    TARGET_INITRAMFS_BACKEND=mkinitcpio TARGET_BOOTLOADER_BACKEND=grub \
+    diagnostic_repair_capabilities > "$cap_root/profile-once.control"
+profile_target_backends() {
+    if [[ "${BOOT_BITCH_CAPABILITY_REPORT_ACTIVE:-0}" != 1 \
+        || "${BOOT_BITCH_CAPABILITY_REPORT_PROFILED:-0}" != 1 ]]; then
+        printf 'call\n' >> "$profile_once_calls"
+    fi
+    __profile_target_backends_once
+}
+TARGET_ROOT="$cap_root" TARGET_OS_ID=arch TARGET_OS_LIKE="" TARGET_DISTRO_FAMILY=arch \
+    TARGET_INITRAMFS_BACKEND=mkinitcpio TARGET_BOOTLOADER_BACKEND=grub \
+    diagnostic_repair_capabilities > "$cap_root/profile-once.fixed"
+[[ "$(wc -l < "$profile_once_calls")" == 1 ]] \
+    || { echo 'FAIL: capability report did not profile exactly once' >&2; cat "$profile_once_calls" >&2; exit 1; }
+cmp -s "$cap_root/profile-once.control" "$cap_root/profile-once.fixed" \
+    || { echo 'FAIL: profile-once capability report bytes changed' >&2; diff -u "$cap_root/profile-once.control" "$cap_root/profile-once.fixed" >&2 || true; exit 1; }
+eval "$profile_once_original"
+unset -v profile_once_original
+
 cap_expect \
     "$(TARGET_ROOT="$cap_root" TARGET_OS_ID=arch TARGET_OS_LIKE="" TARGET_DISTRO_FAMILY=arch \
         TARGET_INITRAMFS_BACKEND=mkinitcpio TARGET_BOOTLOADER_BACKEND=grub \
