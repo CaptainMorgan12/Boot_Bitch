@@ -575,6 +575,12 @@ private:
     void refreshBootEntries();
     void populateBootEntriesTable();
     void updateBootEntriesControls();
+    // Clears the live firmware/menu models and every staged mutation without
+    // contacting the helper. The scope-cache invalidation wrapper below also
+    // cancels a pending automatic refresh and drops the active scope's parked
+    // copy so a later scope round-trip cannot resurrect stale actionable rows.
+    void clearBootEntriesModels();
+    void clearBootEntriesAfterFailedTargetDiagnostics();
     // Round 16 (ITEM 3): re-applies the 65/35 page-budget default (or the
     // content-hugging minimum for a user-adjusted handle) for the CURRENT Boot
     // entries view.  remainingRetries bounds the convergence chase: the first
@@ -1110,9 +1116,11 @@ private:
     static QString localizedEvidenceRefreshReason(const QString &reason);
     void handlePrivilegedSessionEstablished();
     void runScheduledEvidenceRefresh();
-    // Coalescing asynchronous boot-entries refresh that runs after diagnostics
-    // complete (manual Run All, individual diagnostic, or automatic evidence
-    // regeneration after a boot-affecting repair or scope change). Read-only
+    // Coalescing asynchronous boot-entries refresh that runs after successful
+    // diagnostics (manual Run All, individual diagnostic, or automatic evidence
+    // regeneration after a boot-affecting repair or scope change). A failed or
+    // cancelled TARGET run clears the active inventory instead of repeating the
+    // same failed target preparation. Read-only
     // (`efi-list`/`grub-list`/`extlinux-list`/`grub-legacy-list`); never raises
     // its own Polkit prompt and never runs while a privileged operation owns
     // the gate.

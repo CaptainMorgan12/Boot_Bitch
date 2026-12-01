@@ -32,18 +32,33 @@ static QString bootEntriesFixture()
         "Boot0002\tDiagnostics\tdevice-path-only\tunknown\tfallback\tunknown\t\tunlisted\n");
 }
 
+static QString grubMenuFixture()
+{
+    return QStringLiteral(
+        "GRUB config: /boot/grub/grub.cfg\n"
+        "GRUB esp: 11111111-2222-3333-4444-555555555555\n"
+        "GRUB drive: Test Drive\n"
+        "GRUB default: gnulinux-simple-abc\n"
+        "Ubuntu\tubuntu\tgnulinux-simple-abc\t0\t1\t0\tmenuentry\t\n"
+        "Advanced options for Ubuntu\tubuntu\tgnulinux-advanced-abc\t0\t0\t0\tsubmenu\t\n");
+}
+
 // Persistent fake privileged session for the boot-entries requests. It records
 // every request and answers the efi-* commands with the helper's change-status
 // protocol so the mutation flows run headless; the efi-reorder answer is the
 // proven-unchanged shape, which keeps the reorder-only Save flow free of the
 // success information box (the CSV argument is what the test asserts).
 static QProcess *startBootEntriesFakeSession(MainWindow &window, const QString &capturePath,
-                                             bool compoundSupported = true)
+                                             bool compoundSupported = true,
+                                             const QString &diagnosticDelaySeconds = QStringLiteral("0"),
+                                             int diagnosticExitCode = 0)
 {
     auto *session = new QProcess(&window);
     const QString script = QStringLiteral(R"SCRIPT(
 capture="$1"
 compound_supported="$2"
+diagnostic_delay="$3"
+diagnostic_exit="$4"
 while IFS= read -r line; do
   tag="${line%%$'\t'*}"
   [ "$tag" = "BEGIN" ] || continue
@@ -64,6 +79,11 @@ while IFS= read -r line; do
   IFS= read -r endline
   printf '%s\n' "$endline" >> "$capture"
   case "$args" in
+    *diagnose*)
+      [ "$diagnostic_delay" = "0" ] || sleep "$diagnostic_delay"
+      printf 'DONE\t%s\t%s\n' "$id" "$diagnostic_exit"
+      [ "$diagnostic_exit" = "0" ] || exit "$diagnostic_exit"
+      ;;
     *efi-reorder*)
       printf 'OUT\t%s\tRepair change status efi-reorder: unchanged\n' "$id"
       printf 'DONE\t%s\t0\n' "$id"
@@ -117,7 +137,8 @@ done
 )SCRIPT");
     session->start(QStringLiteral("/bin/bash"),
                    {QStringLiteral("-c"), script, QStringLiteral("fake-boot-entries-session"), capturePath,
-                    compoundSupported ? QStringLiteral("1") : QStringLiteral("0")});
+                    compoundSupported ? QStringLiteral("1") : QStringLiteral("0"),
+                    diagnosticDelaySeconds, QString::number(diagnosticExitCode)});
     if (!session->waitForStarted(5000)) {
         delete session;
         return nullptr;
@@ -590,59 +611,332 @@ void MainWindowUiTest::bootEntriesAutoReloadOnTabShow()
     }
 }
 
-// Regression: entering the Boot entries tab while diagnostics are still
-// generating used to skip the tab-show auto-reload (the privileged-request
-// gate was held), and nothing re-triggered the load once diagnostics finished.
-// The fix schedules a coalescing boot-entries refresh at diagnostics
-// completion, so the entries appear without navigating away and back. This
-// proves the wiring: after runDiagnosticSections() completes, the refresh timer
-// is active and, once it fires, the read-only efi-list and grub-list requests
-// are both issued.
+// Regression: diagnostics completion schedules the coalescing boot-entries
+// refresh, but a failed/cancelled TARGET run must not repeat the same failed
+// mandatory target preparation through efi-list/grub-list. The failed path
+// clears loaded and parked inventory plus every staged mutation, keeps the
+// diagnostic stale/fail-closed gates, and leaves manual Load actions usable.
 void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
 {
     ScopedSessionLogDir logDir;
     QVERIFY(logDir.isValid());
 
-    MainWindow window;
-    window.show();
-    QTest::qWait(50);
-    window.m_snapshotPreloadScheduled = true;
-    prepareRepairScope(window, /*host=*/true);
-    window.updateBootEntriesControls();
-    // Keep the automatic evidence regeneration out of the picture so this test
-    // exercises exactly the diagnostics-completion hook.
-    window.m_autoRefreshDiagnostics->setChecked(false);
-    window.m_bootEntriesRefreshDelayMs = kEvidenceRefreshTestDelayMs;
+    const auto seedBootInventory = [](MainWindow &window) {
+        window.m_bootEntriesInventory = window.parseBootEntriesOutput(bootEntriesFixture());
+        window.m_bootEntriesLoaded = true;
+        window.m_bootEntriesPendingDelete.insert(QStringLiteral("0001"));
+        window.m_bootEntriesPendingRename.insert(QStringLiteral("0000"), QStringLiteral("Staged label"));
+        window.m_bootEntriesSavedOrder = QStringList{QStringLiteral("0002"),
+                                                     QStringLiteral("0001"),
+                                                     QStringLiteral("0000")};
+        window.populateBootEntriesTable();
+        window.m_bootEntriesTable->selectRow(0);
 
-    QTemporaryDir captureDir;
-    QVERIFY(captureDir.isValid());
-    const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-refresh-after-diagnostics.log"));
-    QVERIFY2(startBootEntriesFakeSession(window, capturePath),
-             "the scripted privileged session must start");
+        window.m_grubMenuInventory = window.parseGrubMenuOutput(grubMenuFixture());
+        window.m_grubMenuLoaded = true;
+        window.m_grubMenuSavedOrder = QStringList{QStringLiteral("staged-order")};
+        window.populateGrubMenuTable();
+        window.updateBootEntriesControls();
 
-    // Nothing is scheduled before diagnostics run.
-    QVERIFY(!window.m_bootEntriesRefreshTimer || !window.m_bootEntriesRefreshTimer->isActive());
+        MainWindow::BootEntriesScopeCache cached;
+        cached.entries = window.m_bootEntriesInventory;
+        cached.pendingDelete = window.m_bootEntriesPendingDelete;
+        cached.pendingRename = window.m_bootEntriesPendingRename;
+        cached.savedOrder = window.m_bootEntriesSavedOrder;
+        cached.entriesLoaded = window.m_bootEntriesLoaded;
+        cached.grubMenu = window.m_grubMenuInventory;
+        cached.extlinux = window.m_extlinuxInventory;
+        cached.grubLegacy = window.m_grubLegacyInventory;
+        cached.menuShowingExtlinux = window.m_bootMenuShowingExtlinux;
+        cached.menuShowingGrubLegacy = window.m_bootMenuShowingGrubLegacy;
+        cached.menuLoaded = window.m_grubMenuLoaded;
+        cached.grubMenuSavedOrder = window.m_grubMenuSavedOrder;
+        window.m_bootEntriesCache.insert(window.bootEntriesScopeCacheKey(), cached);
 
-    // Complete a scoped diagnostic run; its completion point schedules the
-    // boot-entries refresh.
-    window.runDiagnosticSections({QStringLiteral("grub")});
+        QCOMPARE(window.m_bootEntriesTable->rowCount(), 3);
+        QCOMPARE(window.m_grubMenuTree->topLevelItemCount(), 2);
+        QVERIFY(window.m_bootEntriesSaveOrderButton->isEnabled());
+        QVERIFY(window.m_grubMenuSaveOrderButton->isEnabled());
+    };
 
-    QVERIFY(window.m_bootEntriesRefreshTimer);
-    QVERIFY2(window.m_bootEntriesRefreshTimer->isActive(),
-             "completing diagnostics must schedule the boot-entries refresh");
+    const auto verifyBootInventoryCleared = [](MainWindow &window) {
+        QVERIFY(!window.m_bootEntriesLoaded);
+        QVERIFY(window.m_bootEntriesInventory.rows.isEmpty());
+        QVERIFY(window.m_bootEntriesPendingDelete.isEmpty());
+        QVERIFY(window.m_bootEntriesPendingRename.isEmpty());
+        QVERIFY(window.m_bootEntriesSavedOrder.isEmpty());
+        QCOMPARE(window.m_bootEntriesTable->rowCount(), 0);
+        QVERIFY(window.m_bootEntriesDetails->toPlainText().isEmpty());
+        QVERIFY(!window.m_grubMenuLoaded);
+        QVERIFY(!window.m_bootMenuShowingExtlinux);
+        QVERIFY(!window.m_bootMenuShowingGrubLegacy);
+        QVERIFY(window.m_grubMenuInventory.rows.isEmpty());
+        QVERIFY(window.m_extlinuxInventory.rows.isEmpty());
+        QVERIFY(window.m_grubLegacyInventory.rows.isEmpty());
+        QVERIFY(window.m_grubMenuSavedOrder.isEmpty());
+        QCOMPARE(window.m_grubMenuTree->topLevelItemCount(), 0);
+        QVERIFY(window.m_grubMenuDetails->toPlainText().isEmpty());
+        QVERIFY(window.m_compoundGrubMenuOutput.isEmpty());
+        QVERIFY(window.m_compoundGrubMenuScopeKey.isEmpty());
+        QVERIFY(!window.m_bootEntriesCache.contains(window.bootEntriesScopeCacheKey()));
+        QVERIFY(!window.m_bootEntriesRefreshTimer || !window.m_bootEntriesRefreshTimer->isActive());
+        QVERIFY(!window.m_bootEntriesRefreshInFlight);
+        QVERIFY(window.m_bootEntriesLoadButton->isEnabled());
+        QVERIFY(window.m_grubMenuLoadButton->isEnabled());
+        QVERIFY(!window.m_bootEntriesMoveUpButton->isEnabled());
+        QVERIFY(!window.m_bootEntriesMoveDownButton->isEnabled());
+        QVERIFY(!window.m_bootEntriesSaveOrderButton->isEnabled());
+        QVERIFY(!window.m_bootEntriesDeleteButton->isEnabled());
+        QVERIFY(!window.m_grubMenuMoveUpButton->isEnabled());
+        QVERIFY(!window.m_grubMenuMoveDownButton->isEnabled());
+        QVERIFY(!window.m_grubMenuSaveOrderButton->isEnabled());
+    };
 
-    // Let the timer fire and the read-only reloads complete.
-    QTest::qWait(300);
+    const auto verifyNoInventoryRequests = [](const QString &capturePath) {
+        const QStringList args = capturedHelperArguments(capturePath);
+        for (const QString &verb : {QStringLiteral("efi-list"), QStringLiteral("grub-list"),
+                                    QStringLiteral("extlinux-list"), QStringLiteral("grub-legacy-list")}) {
+            QVERIFY2(!args.contains(verb), qPrintable(QStringLiteral("unexpected automatic inventory request: %1").arg(verb)));
+        }
+    };
 
-    const QStringList args = capturedHelperArguments(capturePath);
-    QVERIFY2(args.contains(QStringLiteral("efi-list")),
-             "the post-diagnostics refresh must issue the read-only efi-list request");
-    QVERIFY2(args.contains(QStringLiteral("--include-grub")),
-             "the post-diagnostics refresh must opt into the compound inventory");
-    QVERIFY2(!args.contains(QStringLiteral("grub-list")),
-             "the immediately following menu population must consume the compound response");
-    QVERIFY(window.m_bootEntriesLoaded);
-    QVERIFY(window.m_grubMenuLoaded);
+    // HOST positive control: the existing completion path is unchanged.
+    {
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/true);
+        window.updateBootEntriesControls();
+        window.m_autoRefreshDiagnostics->setChecked(false);
+        window.m_bootEntriesRefreshDelayMs = kEvidenceRefreshTestDelayMs;
+
+        QTemporaryDir captureDir;
+        QVERIFY(captureDir.isValid());
+        const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-refresh-after-host-diagnostics.log"));
+        QVERIFY2(startBootEntriesFakeSession(window, capturePath),
+                 "the scripted privileged session must start");
+        QVERIFY(!window.m_bootEntriesRefreshTimer || !window.m_bootEntriesRefreshTimer->isActive());
+
+        window.runDiagnosticSections({QStringLiteral("grub")});
+        QVERIFY(window.m_bootEntriesRefreshTimer);
+        QVERIFY2(window.m_bootEntriesRefreshTimer->isActive(),
+                 "HOST diagnostics completion must still schedule the boot-entries refresh");
+        QTest::qWait(300);
+
+        const QStringList args = capturedHelperArguments(capturePath);
+        QVERIFY2(args.contains(QStringLiteral("efi-list")),
+                 "the HOST post-diagnostics refresh must issue the read-only efi-list request");
+        QVERIFY2(args.contains(QStringLiteral("--include-grub")),
+                 "the HOST post-diagnostics refresh must opt into the compound inventory");
+        QVERIFY2(!args.contains(QStringLiteral("grub-list")),
+                 "the HOST menu population must consume the compound response");
+        QVERIFY(window.m_bootEntriesLoaded);
+        QVERIFY(window.m_grubMenuLoaded);
+    }
+
+    // Failed TARGET Run All: no automatic inventory, stale regeneration kept,
+    // repair gates closed, live + parked models and staged edits cleared.
+    {
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/false);
+        window.updateBootEntriesControls();
+        window.m_autoRefreshDiagnostics->setChecked(false);
+        window.m_bootEntriesRefreshDelayMs = kEvidenceRefreshTestDelayMs;
+
+        QTemporaryDir captureDir;
+        QVERIFY(captureDir.isValid());
+        const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-failed-target-all.log"));
+        QVERIFY2(startBootEntriesFakeSession(window, capturePath),
+                 "the scripted privileged session must start");
+
+        seedBootInventory(window);
+        cacheRepairEvidence(window, capabilityEvidence(false, true));
+        QVERIFY(window.repairToolAvailable(QStringLiteral("efi")));
+        window.m_targetDiagnosticsNeedRegeneration = true;
+        window.scheduleBootEntriesRefresh(QStringLiteral("pre-existing completed diagnostic"));
+        QVERIFY(window.m_bootEntriesRefreshTimer);
+        QVERIFY(window.m_bootEntriesRefreshTimer->isActive());
+
+        // The UI-test diagnostic seam represents a failed helper request with an
+        // empty capture; production keeps the honest ERROR transcript.
+        window.m_uiTestDiagnosticResults.insert(QStringLiteral("all"), QString());
+        window.runAllDiagnostics();
+
+        verifyBootInventoryCleared(window);
+        QVERIFY2(window.m_targetDiagnosticsNeedRegeneration,
+                 "a failed TARGET Run All must retain the regeneration requirement");
+        QString reason;
+        QVERIFY2(!window.repairToolAvailable(QStringLiteral("efi"), &reason),
+                 "the EFI repair gate must fail closed after failed TARGET diagnostics");
+        QVERIFY2(!window.repairToolAvailable(QStringLiteral("grub"), &reason),
+                 "the GRUB repair gate must fail closed after failed TARGET diagnostics");
+        QVERIFY(!window.m_repairToolButton->isEnabled());
+        QVERIFY(!window.m_runFullRepairButton->isEnabled());
+
+        QTest::qWait(300);
+        verifyNoInventoryRequests(capturePath);
+
+        // Manual Load Entries is deliberately not suppressed: it still calls
+        // the helper and fails honestly if the target remains invalid.
+        window.m_bootEntriesLoadButton->click();
+        const QStringList manualArgs = capturedHelperArguments(capturePath);
+        QVERIFY2(manualArgs.contains(QStringLiteral("efi-list")),
+                 "manual Load Entries must still issue efi-list after the automatic skip");
+        QVERIFY2(manualArgs.contains(QStringLiteral("--include-grub")),
+                 "manual Load Entries must retain the compound inventory request");
+        QVERIFY(window.m_bootEntriesLoaded);
+    }
+
+    // Valid TARGET Run All positive control: the normal compound refresh runs.
+    {
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/false);
+        window.updateBootEntriesControls();
+        window.m_autoRefreshDiagnostics->setChecked(false);
+        window.m_bootEntriesRefreshDelayMs = kEvidenceRefreshTestDelayMs;
+
+        QTemporaryDir captureDir;
+        QVERIFY(captureDir.isValid());
+        const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-valid-target-all.log"));
+        QVERIFY2(startBootEntriesFakeSession(window, capturePath),
+                 "the scripted privileged session must start");
+
+        window.m_uiTestDiagnosticResults.insert(QStringLiteral("all"),
+            QStringLiteral("Repair capability probes (read-only, selected target):\n"
+                           "Repair tool efi: available\n"
+                           "Repair tool grub: available\n\n"
+                           "Diagnostic: report\nValid target report\n"));
+        window.runAllDiagnostics();
+        QVERIFY(window.m_bootEntriesRefreshTimer);
+        QVERIFY2(window.m_bootEntriesRefreshTimer->isActive(),
+                 "successful TARGET Run All must still schedule the boot-entries refresh");
+        QVERIFY(!window.m_targetDiagnosticsNeedRegeneration);
+        window.runScheduledBootEntriesRefresh();
+
+        const QStringList args = capturedHelperArguments(capturePath);
+        QVERIFY2(args.contains(QStringLiteral("efi-list")),
+                 "successful TARGET Run All must issue the read-only efi-list request");
+        QVERIFY2(args.contains(QStringLiteral("--include-grub")),
+                 "successful TARGET Run All must opt into the compound inventory");
+        QVERIFY2(!args.contains(QStringLiteral("grub-list")),
+                 "successful TARGET Run All must consume the compound menu response");
+        QVERIFY(window.m_bootEntriesLoaded);
+        QVERIFY(window.m_grubMenuLoaded);
+    }
+
+    // Valid TARGET section positive control: runDiagnosticSections() keeps its
+    // existing successful refresh path.
+    {
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/false);
+        window.updateBootEntriesControls();
+        window.m_autoRefreshDiagnostics->setChecked(false);
+        window.m_bootEntriesRefreshDelayMs = kEvidenceRefreshTestDelayMs;
+
+        QTemporaryDir captureDir;
+        QVERIFY(captureDir.isValid());
+        const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-valid-target-section.log"));
+        QVERIFY2(startBootEntriesFakeSession(window, capturePath),
+                 "the scripted privileged session must start");
+
+        window.markDiagnosticSectionsStale(false, {QStringLiteral("grub")});
+        window.m_uiTestDiagnosticResults.insert(QStringLiteral("grub"),
+            QStringLiteral("Repair capability probes (read-only, selected target):\n"
+                           "Repair tool grub: available\n\n"
+                           "Diagnostic: grub\nValid target GRUB section\n"));
+        window.runDiagnosticSections({QStringLiteral("grub")});
+        QVERIFY(!window.m_targetDiagnosticsStaleSections.contains(QStringLiteral("grub")));
+        QVERIFY(window.m_bootEntriesRefreshTimer);
+        QVERIFY2(window.m_bootEntriesRefreshTimer->isActive(),
+                 "successful TARGET section regeneration must still schedule the inventory refresh");
+        window.runScheduledBootEntriesRefresh();
+
+        const QStringList args = capturedHelperArguments(capturePath);
+        QVERIFY2(args.contains(QStringLiteral("efi-list")),
+                 "successful TARGET section regeneration must issue efi-list");
+        QVERIFY(window.m_bootEntriesLoaded);
+        QVERIFY(window.m_grubMenuLoaded);
+    }
+
+    // Failed TARGET section: the stale section stays stale and the automatic
+    // inventory chain is skipped just like failed Run All.
+    {
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/false);
+        window.updateBootEntriesControls();
+        window.m_autoRefreshDiagnostics->setChecked(false);
+        window.m_bootEntriesRefreshDelayMs = kEvidenceRefreshTestDelayMs;
+
+        QTemporaryDir captureDir;
+        QVERIFY(captureDir.isValid());
+        const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-failed-target-section.log"));
+        QVERIFY2(startBootEntriesFakeSession(window, capturePath),
+                 "the scripted privileged session must start");
+
+        seedBootInventory(window);
+        window.markDiagnosticSectionsStale(false, {QStringLiteral("grub")});
+        window.m_uiTestDiagnosticResults.insert(QStringLiteral("grub"), QString());
+        window.runDiagnosticSections({QStringLiteral("grub")});
+
+        verifyBootInventoryCleared(window);
+        QVERIFY2(window.m_targetDiagnosticsStaleSections.contains(QStringLiteral("grub")),
+                 "the failed TARGET section must remain stale");
+        QString reason;
+        QVERIFY2(!window.repairToolAvailable(QStringLiteral("grub"), &reason),
+                 "the failed TARGET section must keep its repair gate closed");
+        QTest::qWait(150);
+        verifyNoInventoryRequests(capturePath);
+    }
+
+    // Cancelled multi-section TARGET regeneration: cancellation is a failure
+    // for the automatic inventory decision even when the helper exits normally.
+    {
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/false);
+        window.updateBootEntriesControls();
+        window.m_autoRefreshDiagnostics->setChecked(false);
+        window.m_bootEntriesRefreshDelayMs = kEvidenceRefreshTestDelayMs;
+
+        QTemporaryDir captureDir;
+        QVERIFY(captureDir.isValid());
+        const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-cancelled-target-sections.log"));
+        QVERIFY2(startBootEntriesFakeSession(window, capturePath, true, QStringLiteral("0.05")),
+                 "the delayed scripted privileged session must start");
+
+        seedBootInventory(window);
+        window.markDiagnosticSectionsStale(false, {QStringLiteral("grub"), QStringLiteral("uki")});
+        QTimer::singleShot(10, &window, [&window] {
+            window.m_diagnosticsUserCancelled = true;
+        });
+        window.runDiagnosticSections({QStringLiteral("grub"), QStringLiteral("uki")});
+
+        verifyBootInventoryCleared(window);
+        QVERIFY2(window.m_targetDiagnosticsNeedRegeneration,
+                 "cancelled TARGET regeneration must retain the full regeneration requirement");
+        QString reason;
+        QVERIFY2(!window.repairToolAvailable(QStringLiteral("efi"), &reason),
+                 "cancelled TARGET regeneration must keep the EFI repair gate closed");
+        QVERIFY2(!window.repairToolAvailable(QStringLiteral("grub"), &reason),
+                 "cancelled TARGET regeneration must keep the GRUB repair gate closed");
+        QTest::qWait(150);
+        verifyNoInventoryRequests(capturePath);
+    }
 }
 
 // Regression: the firmware boot entries and boot menu must be cached per scope

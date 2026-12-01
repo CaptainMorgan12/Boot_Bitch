@@ -12247,6 +12247,43 @@ void MainWindow::populateGrubLegacyMenuTable()
                               m_grubMenuSplitterUserAdjusted);
 }
 
+void MainWindow::clearBootEntriesModels()
+{
+    // Local reset only: never synthesize helper output and never issue a
+    // read-only request. Both views lose their parsed inventories and staged
+    // mutations together so no old row remains actionable.
+    m_compoundGrubMenuOutput.clear();
+    m_compoundGrubMenuScopeKey.clear();
+
+    m_bootEntriesLoaded = false;
+    m_bootEntriesInventory = BootEntriesInventory();
+    m_bootEntriesPendingDelete.clear();
+    m_bootEntriesPendingRename.clear();
+    m_bootEntriesSavedOrder.clear();
+    if (m_bootEntriesTable) {
+        m_bootEntriesUpdating = true;
+        m_bootEntriesTable->setRowCount(0);
+        m_bootEntriesUpdating = false;
+    }
+    if (m_bootEntriesDetails) {
+        m_bootEntriesDetails->clear();
+    }
+
+    m_grubMenuLoaded = false;
+    m_bootMenuShowingExtlinux = false;
+    m_bootMenuShowingGrubLegacy = false;
+    m_grubMenuInventory = GrubMenuInventory();
+    m_extlinuxInventory = ExtlinuxInventory();
+    m_grubLegacyInventory = GrubLegacyInventory();
+    m_grubMenuSavedOrder.clear();
+    if (m_grubMenuTree) {
+        m_grubMenuTree->clear();
+    }
+    if (m_grubMenuDetails) {
+        m_grubMenuDetails->clear();
+    }
+}
+
 void MainWindow::updateBootEntriesControls()
 {
     if (!m_bootEntriesTable) {
@@ -12343,31 +12380,9 @@ void MainWindow::updateBootEntriesControls()
                 }
             }
         } else {
-            // No cached state for the incoming scope: reset to empty.
-            m_bootEntriesLoaded = false;
-            m_bootEntriesInventory = BootEntriesInventory();
-            m_bootEntriesPendingDelete.clear();
-            m_bootEntriesPendingRename.clear();
-            m_bootEntriesSavedOrder.clear();
-            m_bootEntriesUpdating = true;
-            m_bootEntriesTable->setRowCount(0);
-            m_bootEntriesUpdating = false;
-            if (m_bootEntriesDetails) {
-                m_bootEntriesDetails->clear();
-            }
-            m_grubMenuLoaded = false;
-            m_bootMenuShowingExtlinux = false;
-            m_bootMenuShowingGrubLegacy = false;
-            m_grubMenuInventory = GrubMenuInventory();
-            m_extlinuxInventory = ExtlinuxInventory();
-            m_grubLegacyInventory = GrubLegacyInventory();
-            m_grubMenuSavedOrder.clear();
-            if (m_grubMenuTree) {
-                m_grubMenuTree->clear();
-            }
-            if (m_grubMenuDetails) {
-                m_grubMenuDetails->clear();
-            }
+            // No cached state for the incoming scope: use the same local reset
+            // as the failed-TARGET diagnostic path.
+            clearBootEntriesModels();
         }
     }
 
@@ -12582,6 +12597,29 @@ void MainWindow::updateBootEntriesControls()
             m_bootEntriesRestoreButton->setToolTip(reason);
         }
     }
+}
+
+void MainWindow::clearBootEntriesAfterFailedTargetDiagnostics()
+{
+    // A previously completed diagnostic may already have armed the coalescing
+    // timer. Cancel it as well as the new completion path's schedule, otherwise
+    // the stale timer would repeat the same failed target preparation anyway.
+    if (m_bootEntriesRefreshTimer) {
+        m_bootEntriesRefreshTimer->stop();
+    }
+    m_bootEntriesRefreshReason.clear();
+
+    // Synchronize the live scope first so the outgoing scope (if any) is parked
+    // intact, then invalidate the active scope's parked copy before clearing the
+    // live models. The final control pass disables every mutation action while
+    // leaving the manual Load Entries / Load Menu actions available.
+    updateBootEntriesControls();
+    const QString scopeKey = bootEntriesScopeCacheKey();
+    if (!scopeKey.isEmpty()) {
+        m_bootEntriesCache.remove(scopeKey);
+    }
+    clearBootEntriesModels();
+    updateBootEntriesControls();
 }
 
 void MainWindow::moveBootEntry(bool up)
@@ -28346,6 +28384,11 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
     // preparation that does not belong to its own schedule; the run's busy
     // state still sequences in FRONT of the armed preparation.
     const bool targetScope = !diagnosticHostScope();
+    // Round 18a: a failed/cancelled requested TARGET section makes the automatic
+    // firmware/menu inventory unsafe to refresh: the helper would only repeat
+    // the same failed target preparation. Track the whole pass, including a
+    // successful multi-section response that omits one requested section.
+    bool targetDiagnosticsFailed = false;
     // Capture the scope identity for the whole run so a scope change while a
     // section is in flight can be detected and its result discarded instead of
     // being cached under the new scope.
@@ -28512,11 +28555,13 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
         // partial evidence: invalidate the scope's cache so repair tools stay
         // disabled until a fresh regeneration.
         if (m_diagnosticsUserCancelled) {
+            targetDiagnosticsFailed = true;
             m_diagnosticsUserCancelled = false;
             appendLog(tr("Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair."),
                       QStringLiteral("WARNING"), LogEntryKind::Diagnostic);
             invalidateAllActiveScopeDiagnostics();
         } else if (!multiOk || multiCapture.trimmed().isEmpty()) {
+            targetDiagnosticsFailed = true;
             // A failed run leaves every requested section stale and its
             // repair tool gated until a later regeneration succeeds.  Revert
             // the progressive commits so the register holds exactly what it
@@ -28538,6 +28583,7 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
                 const QString body = sections.value(key);
                 if (body.trimmed().isEmpty()) {
                     // Missing from the capture: stay stale (fail closed).
+                    targetDiagnosticsFailed = true;
                     continue;
                 }
                 if (targetScope) {
@@ -28623,6 +28669,7 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
             // invalidate the scope's cache so repair tools stay disabled until a
             // fresh regeneration.
             if (m_diagnosticsUserCancelled) {
+                targetDiagnosticsFailed = true;
                 m_diagnosticsUserCancelled = false;
                 appendLog(tr("Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair."),
                           QStringLiteral("WARNING"), LogEntryKind::Diagnostic);
@@ -28632,6 +28679,7 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
             if (!ok || captured.trimmed().isEmpty()) {
                 // A failed section stays stale and keeps its repair tool gated
                 // until a later regeneration succeeds.
+                targetDiagnosticsFailed = true;
                 continue;
             }
             // Keep the individual section free of the shared capability preamble;
@@ -28697,7 +28745,11 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
         m_inFlightDiagnosticKey.clear();
         clearProgressDetail();
     }
-    scheduleBootEntriesRefresh(QStringLiteral("read-only diagnostics completed"));
+    if (!targetScope || !targetDiagnosticsFailed) {
+        scheduleBootEntriesRefresh(QStringLiteral("read-only diagnostics completed"));
+    } else {
+        clearBootEntriesAfterFailedTargetDiagnostics();
+    }
     updateDiagnosticDetails();
     updateFullRepairSummary();
     // A12-06: the shell hint adapts to the detected package backend; re-apply
@@ -29318,6 +29370,7 @@ void MainWindow::runAllDiagnostics()
     const QString startTargetIdentity = currentTargetDiagnosticCacheIdentity();
     QString combined;
     bool ok = true;
+    bool targetDiagnosticsCancelled = false;
 
     // The shell Run Command button stays disabled while the evidence state is
     // half-refreshed; the completion update below re-enables it.
@@ -29421,9 +29474,9 @@ void MainWindow::runAllDiagnostics()
         m_progressiveRunningKey.clear();
     }
     if (targetScope) {
-        const bool cancelled = combined.contains(QString::fromLatin1(kDiagnosticCancelledMarker))
+        targetDiagnosticsCancelled = combined.contains(QString::fromLatin1(kDiagnosticCancelledMarker))
             || m_diagnosticsUserCancelled;
-        if (cancelled) {
+        if (targetDiagnosticsCancelled) {
             // A cancelled run must never cache partial evidence: clear the
             // register so repair tools stay disabled until regeneration.
             m_diagnosticsUserCancelled = false;
@@ -29535,7 +29588,16 @@ void MainWindow::runAllDiagnostics()
     // repair gates already observe the pending boot-entries refresh (and any
     // deferred snapshot preload) and stay closed until the chain clears —
     // never a transient enabled window against a background request's gate.
-    scheduleBootEntriesRefresh(QStringLiteral("read-only diagnostics completed"));
+    // Round 18a: a failed/cancelled TARGET report must not repeat the same
+    // failed mandatory target preparation through efi-list/grub-list. HOST
+    // completions keep the existing refresh path unchanged.
+    const bool targetDiagnosticsSucceeded = ok && !targetDiagnosticsCancelled
+        && !combined.trimmed().isEmpty();
+    if (!targetScope || targetDiagnosticsSucceeded) {
+        scheduleBootEntriesRefresh(QStringLiteral("read-only diagnostics completed"));
+    } else {
+        clearBootEntriesAfterFailedTargetDiagnostics();
+    }
     // The repair page has its own readiness controls. Refresh them immediately
     // after a successful full report so switching tabs is not required to
     // expose the newly cached evidence.
