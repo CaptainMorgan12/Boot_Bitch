@@ -719,9 +719,14 @@ private:
     void persistTargetPendingReboot(const QString &identity,
                                     const PendingRebootEntry &entry);
     void removePersistedReboot(const QString &key);
+    void removePersistedTargetReboot(const QString &identity, const QString &key);
     void recordRebootRequired(const QString &key, const QString &detail,
                               bool hostScope);
-    void recordRebootRequiredFromOutput(const QString &output, bool hostScope);
+    void clearRebootRequired(const QString &key, bool hostScope);
+    // Returns the host-scope reminder descriptions that remain after the
+    // ordered marker/clear records are applied.  A clear-only transcript
+    // therefore returns empty and never raises the reboot popup.
+    QStringList recordRebootRequiredFromOutput(const QString &output, bool hostScope);
     QString rebootRepairLabel(const QString &key) const;
     // Round 174 (ITEM 1): the target-side staged-rollback informational
     // banner — the host's below-title staged message WITHOUT the reboot

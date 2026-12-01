@@ -2003,6 +2003,17 @@ repair_reboot_required_emit()
     printf 'Repair reboot required: %s|%s\n' "$key" "${detail:+$detail — $scope_clause}"
 }
 
+# Ordered clear counterpart to the marker above.  A repair emits this only
+# after it proves the previously staged change is no longer needed.  The GUI
+# processes marker and clear records in transcript order, so a later marker in
+# the same interactive session still leaves a fresh reminder pending.
+repair_reboot_required_clear()
+{
+    local key="$1"
+    [[ -n "$key" ]] || return 0
+    printf 'Repair reboot required clear: %s\n' "$key"
+}
+
 
 # Restore the caller's locale for one display-only external-tool invocation.
 # Used as an /usr/bin/env argument (or a prefix assignment) so the tool's
@@ -18449,21 +18460,24 @@ adaptive_display_manager_repair_modern()
         || "$x11_stale_before" == true || "$DISPLAY_MANAGER_PACKAGE_WORK" == true ]]; then
         display_manager_purge_others "$DISPLAY_MANAGER_SERVICE"
         if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
-            && [[ "$DISPLAY_MANAGER_SERVICE" != "$DISPLAY_MANAGER_SESSION_SERVING" ]]; then
+            && ! display_manager_services_same_manager "$DISPLAY_MANAGER_SERVICE" "$DISPLAY_MANAGER_SESSION_SERVING"; then
             msg_log dm-staged-completion \
                 "$(display_manager_label_for_service "$DISPLAY_MANAGER_SERVICE")" \
                 "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
-            # F1 (P1): the staged switch/restore takes effect at the next
-            # login/reboot — the marker rides this changed path (D4: the
-            # no-op restore branch above never reaches it).
-            repair_reboot_required_emit display-switch \
-                "the display manager switch to $(display_manager_label_for_service "$DISPLAY_MANAGER_SERVICE")"
         fi
+        # A landing on the still-serving manager proves the previous staged
+        # switch was reverted; a different landing keeps the reboot marker.
+        display_manager_reboot_transition_outcome "$DISPLAY_MANAGER_SERVICE" \
+            "the display manager switch to $(display_manager_label_for_service "$DISPLAY_MANAGER_SERVICE")"
     fi
     # Only the offline links are proven unchanged; a preflight package install
     # is a system change even when the links happened to be correct already.
     if [[ "$links_before" == true && "$links_after" == true \
         && "$x11_stale_before" != true && "$DISPLAY_MANAGER_PACKAGE_WORK" != true ]]; then
+        # The already-configured automated restore is the same net-zero proof
+        # as the walk-through no-op: clear a stale display-switch reminder when
+        # this manager is still serving the live session.
+        display_manager_reboot_transition_outcome "$DISPLAY_MANAGER_SERVICE" ""
         # The config is a no-op restore either way (nothing is mutated), but a
         # boot that only reached a text console tells the user the DM was
         # configured correctly yet did not start: the failure is elsewhere.
@@ -21028,10 +21042,12 @@ display_manager_switch()
                 && noop_unit="$(display_manager_template_unit_rel "$noop_template" 2>/dev/null || true)"
         fi
         if display_manager_x11_stale_repair "$noop_unit" "$to_label"; then
+            display_manager_reboot_transition_outcome "$to_service" ""
             return 0
         fi
         msg_log dm-already-configured "$to_label"
         repair_change_status display "unchanged|$(reason display-already-configured)"
+        display_manager_reboot_transition_outcome "$to_service" ""
         return 0
     fi
     # Round 196 (ITEM 4): the interrupted-package-manager preflight — when the
@@ -21269,13 +21285,13 @@ display_manager_switch()
     # session-serving DM, the outcome names the completion point honestly —
     # the switch takes effect at the next login/reboot.
     if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
-        && [[ "$to_service" != "$DISPLAY_MANAGER_SESSION_SERVING" ]]; then
+        && ! display_manager_services_same_manager "$to_service" "$DISPLAY_MANAGER_SESSION_SERVING"; then
         msg_log dm-staged-completion "$to_label" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
-        # F1 (P1): the staged switch takes effect at the next login/reboot
-        # (the changed-switch path — D4).
-        repair_reboot_required_emit display-switch \
-            "the display manager switch to $to_label"
     fi
+    # A switch back to the manager still serving this session is net-zero:
+    # clear the stale reminder instead of staging another reboot.
+    display_manager_reboot_transition_outcome "$to_service" \
+        "the display manager switch to $to_label"
     msg_log dm-switch-complete "$from_label" "$to_label"
     msg_log dm-link-pass "$link"
     repair_change_status display changed
@@ -22134,13 +22150,12 @@ display_manager_resolve_conflict()
     display_manager_purge_others "$target_service"
     # Round 52 (the staged completion): the resolution's outcome names the
     # completion point when the session-serving DM was deferred.
-    if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]]         && [[ "$target_service" != "$DISPLAY_MANAGER_SESSION_SERVING" ]]; then
+    if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
+        && ! display_manager_services_same_manager "$target_service" "$DISPLAY_MANAGER_SESSION_SERVING"; then
         msg_log dm-staged-completion "$target_label" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
-        # F1 (P1): the staged conflict-resolution restore takes effect at
-        # the next login/reboot (the changed-restore path — D4).
-        repair_reboot_required_emit display-switch \
-            "the display manager restore to $target_label"
     fi
+    display_manager_reboot_transition_outcome "$target_service" \
+        "the display manager restore to $target_label"
 
     # 4. The outcome + the at-marker scoped regeneration (the changed-restore
     # pattern; the round-196 cache-drop so the re-displayed Found block
@@ -22419,6 +22434,40 @@ display_manager_session_serving_service()
         esac
     done < <(loginctl list-sessions --no-legend 2>/dev/null | awk '{print $1}')
     return 0
+}
+
+# Publish the reboot-required outcome of a completed DM transition.  A clear
+# is emitted only when the landed/configured manager is the SAME manager still
+# serving the live session (the alias-aware pair comparison included), which
+# proves the previous staged switch was reverted and a reboot would not change
+# the DM state.  A different landed manager keeps the existing marker.  An
+# empty detail requests clear-only semantics for the already-configured/no-op
+# restore paths; target scopes never invent a live-session proof.
+display_manager_reboot_transition_outcome()
+{
+    local landed_service="${1:-}" detail="${2:-}"
+    local session_service="" configured_service="" display_link=""
+    (( RUNNING_HOST_MODE == 1 )) || return 0
+    [[ -n "$landed_service" ]] || return 0
+    session_service="$(display_manager_session_serving_service 2>/dev/null || true)"
+    [[ -n "$session_service" ]] || return 0
+
+    if display_manager_services_same_manager "$landed_service" "$session_service"; then
+        display_link="$(readlink "$TARGET_ROOT/etc/systemd/system/display-manager.service" 2>/dev/null || true)"
+        [[ -n "$display_link" ]] || return 0
+        configured_service="$(basename -- "$display_link" 2>/dev/null || true)"
+        # A template alias names the template file; the manager identity is its
+        # base service (the same normalization resolve_display_manager uses).
+        if [[ "$configured_service" == *@.service ]]; then
+            configured_service="${configured_service%@.service}.service"
+        fi
+        display_manager_services_same_manager "$configured_service" "$landed_service" || return 0
+        repair_reboot_required_clear display-switch
+        return 0
+    fi
+
+    [[ -n "$detail" ]] || return 0
+    repair_reboot_required_emit display-switch "$detail"
 }
 
 # Round 50 (the reported rig login loop): the DM landing must never leave a
@@ -22750,10 +22799,12 @@ display_manager_restore_default()
         if [[ "$default_service" == "$DISPLAY_MANAGER_SERVICE" ]] \
             && display_manager_already_correct; then
             if display_manager_x11_stale_repair "$DISPLAY_MANAGER_UNIT_REL" "$current_label"; then
+                display_manager_reboot_transition_outcome "$default_service" ""
                 return 0
             fi
             msg_log dm-already-configured "$current_label"
             repair_change_status display "unchanged|$(reason display-already-configured)"
+            display_manager_reboot_transition_outcome "$default_service" ""
             return 0
         fi
         # Round 50 (the user's Fedora re-test): the vendor-default restore
@@ -22789,13 +22840,11 @@ display_manager_restore_default()
         # purged (disabled + stopped — services, never packages).
         display_manager_purge_others "$default_service"
         if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
-            && [[ "$default_service" != "$DISPLAY_MANAGER_SESSION_SERVING" ]]; then
+            && ! display_manager_services_same_manager "$default_service" "$DISPLAY_MANAGER_SESSION_SERVING"; then
             msg_log dm-staged-completion "$(display_manager_label_for_service "$default_service")" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
-            # F1 (P1): the staged vendor-default restore takes effect at the
-            # next login/reboot (the changed-restore path — D4).
-            repair_reboot_required_emit display-switch \
-                "the display manager restore to $(display_manager_label_for_service "$default_service")"
         fi
+        display_manager_reboot_transition_outcome "$default_service" \
+            "the display manager restore to $(display_manager_label_for_service "$default_service")"
         repair_change_status display changed
         # Round 201: the explicit per-action outcome — the user reads the
         # restore result in THIS terminal at the marker, never from the
@@ -22818,10 +22867,12 @@ display_manager_restore_default()
         # the same stale-registry repair as the derivable branch.
         if display_manager_already_correct; then
             if display_manager_x11_stale_repair "$DISPLAY_MANAGER_UNIT_REL" "$current_label"; then
+                display_manager_reboot_transition_outcome "$DISPLAY_MANAGER_SERVICE" ""
                 return 0
             fi
             msg_log dm-already-configured "$current_label"
             repair_change_status display "unchanged|$(reason display-already-configured)"
+            display_manager_reboot_transition_outcome "$DISPLAY_MANAGER_SERVICE" ""
             return 0
         fi
         repair_unlock_console_routing
@@ -22829,6 +22880,10 @@ display_manager_restore_default()
         # Round 48 (the single-primary rule): every OTHER installed DM is
         # purged (disabled + stopped — services, never packages).
         display_manager_purge_others "$DISPLAY_MANAGER_SERVICE"
+        # The undecidable fallback historically emitted no staged marker; keep
+        # that behaviour while still clearing a stale reminder when this
+        # restore lands on the manager serving the current session.
+        display_manager_reboot_transition_outcome "$DISPLAY_MANAGER_SERVICE" ""
         repair_change_status display changed
         # Round 201: the explicit per-action outcome for the configured-
         # manager fallback restore too (the result stated, never implied).

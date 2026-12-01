@@ -28,6 +28,10 @@ grep -q '^repair_reboot_required_emit()' "$HELPER" \
     || fail 'the shared emitter repair_reboot_required_emit() is missing'
 grep -q "printf 'Repair reboot required: %s|%s" "$HELPER" \
     || fail 'the emitter does not carry the stable marker line shape'
+grep -q '^repair_reboot_required_clear()' "$HELPER" \
+    || fail 'the shared clear emitter repair_reboot_required_clear() is missing'
+grep -q "printf 'Repair reboot required clear: %s" "$HELPER" \
+    || fail 'the clear emitter does not carry the stable ordered-clear line shape'
 
 # The rollback coexistence (F1 P1): the legacy HOST_ROLLBACK_REBOOT_REQUIRED=1
 # line stays BYTE-EXACTLY and the generalized rollback marker sits on the same
@@ -62,7 +66,7 @@ adjacent_after() {
 adjacent_after 'msg_log numlock-pending-reboot' \
     'repair_reboot_required_emit numlock ' 6
 adjacent_after 'msg_log dm-staged-completion' \
-    'repair_reboot_required_emit display-switch ' 8
+    'display_manager_reboot_transition_outcome ' 8
 adjacent_after 'repair_change_status efi-reorder changed' \
     'repair_reboot_required_emit boot-entry-save ' 8
 adjacent_after 'repair_change_status efi-delete changed' \
@@ -151,6 +155,11 @@ out="$(repair_reboot_required_emit kernels $'line1\nline2\tmore')"
     || fail "emitter detail sanitization: [$out]"
 out="$(repair_reboot_required_emit '' whatever)"
 [[ -z "$out" ]] || fail 'an empty key must emit nothing'
+out="$(repair_reboot_required_clear display-switch)"
+[[ "$out" == 'Repair reboot required clear: display-switch' ]] \
+    || fail "clear emitter shape: [$out]"
+out="$(repair_reboot_required_clear '')"
+[[ -z "$out" ]] || fail 'an empty clear key must emit nothing'
 
 # ---- numlock: the changed apply emits; the no-op does not -------------------
 numlock_payload_path() { printf '%s\n' "$sandbox/numlock-on"; }

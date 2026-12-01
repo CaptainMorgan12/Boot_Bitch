@@ -21993,6 +21993,22 @@ void MainWindow::removePersistedReboot(const QString &key)
     m_settings->sync();
 }
 
+void MainWindow::removePersistedTargetReboot(const QString &identity,
+                                             const QString &key)
+{
+    if (!m_settings || identity.isEmpty() || key.isEmpty()) {
+        return;
+    }
+    const QString encoded = QString::fromLatin1(
+        identity.toUtf8().toBase64(QByteArray::Base64UrlEncoding));
+    const QString group = QStringLiteral("rebootRequired/target/") + encoded
+        + QLatin1Char('/') + key;
+    m_settings->remove(group);
+    m_settings->remove(group + QStringLiteral("/detail"));
+    m_settings->remove(group + QStringLiteral("/at"));
+    m_settings->sync();
+}
+
 // F1 (P2/P3): record one pending-reboot marker.  hostScope routes the entry
 // into the host banner + the host boot-id store; a target-scope entry goes
 // to the PER-TARGET note-only store keyed by the target's identity (D3 — the
@@ -22082,21 +22098,86 @@ void MainWindow::recordRebootRequired(const QString &key, const QString &detail,
     persistTargetPendingReboot(identity, entry);
 }
 
-// F1 (P3): parse every `Repair reboot required:` marker of one completed
-// request and route each entry by the run's scope (E — the scope routing is
-// the run scope, never a guess from the marker text).
-void MainWindow::recordRebootRequiredFromOutput(const QString &output,
-                                                bool hostScope)
+void MainWindow::clearRebootRequired(const QString &key, bool hostScope)
 {
-    static const QRegularExpression markerRe(
-        QStringLiteral("^Repair reboot required: ([^ \\t\\n\\r]+)\\|(.*)$"),
+    if (key.isEmpty()) {
+        return;
+    }
+    if (hostScope) {
+        removePersistedReboot(key);
+        for (int i = m_pendingReboots.size() - 1; i >= 0; --i) {
+            if (m_pendingReboots.at(i).key == key) {
+                m_pendingReboots.removeAt(i);
+            }
+        }
+        updateHostRebootBanner();
+        return;
+    }
+
+    const QString identity = snapshotScopeIdentity();
+    if (identity.isEmpty()) {
+        return;
+    }
+    removePersistedTargetReboot(identity, key);
+    auto it = m_targetPendingReboots.find(identity);
+    if (it == m_targetPendingReboots.end()) {
+        return;
+    }
+    QList<PendingRebootEntry> &entries = it.value();
+    for (int i = entries.size() - 1; i >= 0; --i) {
+        if (entries.at(i).key == key) {
+            entries.removeAt(i);
+        }
+    }
+    if (entries.isEmpty()) {
+        m_targetPendingReboots.erase(it);
+    }
+}
+
+// F1 (P3): parse every ordered `Repair reboot required:` marker and
+// `Repair reboot required clear:` record of one completed request.  The single
+// pass preserves transcript order: clear → marker leaves the new reminder
+// pending, while marker → clear removes it.  The returned descriptions name
+// only host markers that survive this transcript, so clear-only output never
+// raises the reboot popup.
+QStringList MainWindow::recordRebootRequiredFromOutput(const QString &output,
+                                                       bool hostScope)
+{
+    static const QRegularExpression recordRe(
+        QStringLiteral("^Repair reboot required: ([^ \\t\\n\\r]+)\\|(.*)$|^Repair reboot required clear: ([^ \\t\\n\\r]+)$"),
         QRegularExpression::MultilineOption);
-    QRegularExpressionMatchIterator it = markerRe.globalMatch(output);
+    QStringList hostEntryKeys;
+    QStringList hostEntries;
+    const auto removeHostEntry = [&](const QString &key) {
+        for (int i = hostEntryKeys.size() - 1; i >= 0; --i) {
+            if (hostEntryKeys.at(i) == key) {
+                hostEntryKeys.removeAt(i);
+                hostEntries.removeAt(i);
+            }
+        }
+    };
+    QRegularExpressionMatchIterator it = recordRe.globalMatch(output);
     while (it.hasNext()) {
         const QRegularExpressionMatch match = it.next();
-        recordRebootRequired(match.captured(1), match.captured(2).trimmed(),
-                             hostScope);
+        const QString markerKey = match.captured(1);
+        if (!markerKey.isEmpty()) {
+            const QString markerDetail = match.captured(2).trimmed();
+            // A later marker for the same key supersedes the earlier popup
+            // entry; a later clear removes it entirely.
+            removeHostEntry(markerKey);
+            recordRebootRequired(markerKey, markerDetail, hostScope);
+            if (hostScope) {
+                hostEntryKeys << markerKey;
+                hostEntries << tr("Reboot required for %1: %2")
+                                   .arg(rebootRepairLabel(markerKey), markerDetail);
+            }
+            continue;
+        }
+        const QString clearKey = match.captured(3);
+        removeHostEntry(clearKey);
+        clearRebootRequired(clearKey, hostScope);
     }
+    return hostEntries;
 }
 
 QString MainWindow::currentBootId() const
@@ -36500,31 +36581,13 @@ void MainWindow::runRepairHelper(const QString &title, const QStringList &argume
                 m_efiBootloaderRepairedScope.clear();
             }
         }
-        // F1 (P2, the round-52 popup generalized): the helper's
-        // `Repair reboot required:` markers from THIS completion are parsed
-        // and routed by the run's scope (E): a host-scope marker feeds the
-        // host banner + the host boot-id store and shows ONE popup naming
-        // the pending set (the one-clean-prompt rule — exactly one popup,
-        // never stacked); a target-scope marker persists note-only against
-        // the target identity (D3) and never shows a host-reboot popup.
-        QStringList thisRunEntries;
-        {
-            static const QRegularExpression markerRe(
-                QStringLiteral("^Repair reboot required: ([^ \\t\\n\\r]+)\\|(.*)$"),
-                QRegularExpression::MultilineOption);
-            QRegularExpressionMatchIterator markerIt = markerRe.globalMatch(helperOutput);
-            while (markerIt.hasNext()) {
-                const QRegularExpressionMatch markerMatch = markerIt.next();
-                const QString markerKey = markerMatch.captured(1);
-                const QString markerDetail = markerMatch.captured(2).trimmed();
-                recordRebootRequired(markerKey, markerDetail, hostMode);
-                if (hostMode) {
-                    thisRunEntries << tr("Reboot required for %1: %2")
-                                          .arg(rebootRepairLabel(markerKey),
-                                               markerDetail);
-                }
-            }
-        }
+        // F1 (P2, the round-52 popup generalized): parse the helper's ordered
+        // marker + clear records and route them by the run's scope (E).  Only
+        // host markers that survive this transcript feed the ONE completion
+        // popup; a clear-only net-zero DM restore clears the persistent label
+        // without asking for a reboot.  Target entries stay note-only (D3).
+        const QStringList thisRunEntries =
+            recordRebootRequiredFromOutput(helperOutput, hostMode);
         if (hostMode && !thisRunEntries.isEmpty()) {
             QMessageBox stagedBox(this);
             stagedBox.setIcon(QMessageBox::Information);

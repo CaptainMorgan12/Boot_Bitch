@@ -824,4 +824,194 @@ fi
         || { echo 'FAIL: greetd repository validation ran before CONFIRM acceptance' >&2; exit 1; }
 )
 
+# Ordered reboot-reminder outcome: a completed transition back to the manager
+# still serving the live session clears the stale reminder; a different new
+# switch keeps the marker.  The configured alias must agree too, and the
+# gdm/gdm3 alias pair compares as one manager.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    outcome_root="$(mktemp -d)"
+    trap 'rm -rf -- "$outcome_root"' EXIT
+    mkdir -p "$outcome_root/etc/systemd/system"
+    TARGET_ROOT="$outcome_root"
+    RUNNING_HOST_MODE=1
+    ln -s /usr/lib/systemd/system/sddm.service "$outcome_root/etc/systemd/system/display-manager.service"
+    display_manager_session_serving_service() { printf 'sddm.service\n'; }
+    out="$(display_manager_reboot_transition_outcome sddm.service 'the display manager switch to SDDM')"
+    grep -Fqx 'Repair reboot required clear: display-switch' <<<"$out" \
+        || { echo 'FAIL: a net-zero switch back to the serving manager did not clear the reminder' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    if grep -Fq 'Repair reboot required:' <<<"$out"; then
+        echo 'FAIL: a net-zero serving-manager landing also emitted a reboot marker' >&2
+        exit 1
+    fi
+    display_manager_session_serving_service() { printf 'lightdm.service\n'; }
+    out="$(display_manager_reboot_transition_outcome sddm.service 'the display manager switch to SDDM')"
+    grep -Fq 'Repair reboot required: display-switch|the display manager switch to SDDM' <<<"$out" \
+        || { echo 'FAIL: a different new switch lost its reboot marker' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    if grep -Fq 'Repair reboot required clear:' <<<"$out"; then
+        echo 'FAIL: a different new switch incorrectly cleared the reminder' >&2
+        exit 1
+    fi
+    rm -f "$outcome_root/etc/systemd/system/display-manager.service"
+    ln -s /usr/lib/systemd/system/gdm3.service "$outcome_root/etc/systemd/system/display-manager.service"
+    display_manager_session_serving_service() { printf 'gdm.service\n'; }
+    out="$(display_manager_reboot_transition_outcome gdm.service 'the display manager restore to GDM')"
+    grep -Fqx 'Repair reboot required clear: display-switch' <<<"$out" \
+        || { echo 'FAIL: the alias-aware gdm/gdm3 serving-manager comparison did not clear' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    rm -f "$outcome_root/etc/systemd/system/display-manager.service"
+    ln -s /usr/lib/systemd/system/sddm.service "$outcome_root/etc/systemd/system/display-manager.service"
+    run_clear_then_different_switch() {
+        display_manager_session_serving_service() { printf 'sddm.service\n'; }
+        display_manager_reboot_transition_outcome sddm.service ""
+        display_manager_session_serving_service() { printf 'lightdm.service\n'; }
+        display_manager_reboot_transition_outcome sddm.service 'the display manager switch to SDDM'
+    }
+    out="$(run_clear_then_different_switch)"
+    [[ "$(sed -n '1p' <<<"$out")" == 'Repair reboot required clear: display-switch' ]] \
+        || { echo 'FAIL: the ordered clear record is missing before the different switch' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    grep -Fq 'Repair reboot required: display-switch|the display manager switch to SDDM' <<<"$out" \
+        || { echo 'FAIL: the different switch after a clear lost its new marker' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    rm -f "$outcome_root/etc/systemd/system/display-manager.service"
+    ln -s /usr/lib/systemd/system/lightdm.service "$outcome_root/etc/systemd/system/display-manager.service"
+    display_manager_session_serving_service() { printf 'sddm.service\n'; }
+    out="$(display_manager_reboot_transition_outcome sddm.service 'the display manager switch to SDDM')"
+    [[ -z "$out" ]] \
+        || { echo 'FAIL: a serving-manager claim with a mismatching configured alias was not fail-closed' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    RUNNING_HOST_MODE=0
+    out="$(display_manager_reboot_transition_outcome sddm.service 'the display manager switch to SDDM')"
+    [[ -z "$out" ]] \
+        || { echo 'FAIL: a target-scope transition invented a live-session clear proof' >&2; printf '%s\n' "$out" >&2; exit 1; }
+)
+
+# The already-configured switch path is a successful no-op restore to the
+# serving manager and must clear too (the stale-candidate-list shape).
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    noop_switch_root="$(mktemp -d)"
+    trap 'rm -rf -- "$noop_switch_root"' EXIT
+    mkdir -p "$noop_switch_root/etc/systemd/system" "$noop_switch_root/session"
+    ln -s /usr/lib/systemd/system/sddm.service "$noop_switch_root/etc/systemd/system/display-manager.service"
+    TARGET_ROOT="$noop_switch_root"
+    SESSION_DIR="$noop_switch_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    RUNNING_HOST_MODE=1
+    need() { :; }
+    display_manager_unit_rel() { printf '/usr/lib/systemd/system/sddm.service\n'; }
+    display_manager_x11_stale_repair() { return 1; }
+    display_manager_session_serving_service() { printf 'sddm.service\n'; }
+    repair_change_status() { :; }
+    out="$(display_manager_switch sddm.service sddm.service)"
+    grep -Fqx 'Repair reboot required clear: display-switch' <<<"$out" \
+        || { echo 'FAIL: the already-configured switch did not clear the stale reminder' >&2; printf '%s\n' "$out" >&2; exit 1; }
+)
+
+# Both restore-default no-op branches (derived default and undecidable
+# fallback) clear when the configured manager still serves the session.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    noop_restore_root="$(mktemp -d)"
+    trap 'rm -rf -- "$noop_restore_root"' EXIT
+    mkdir -p "$noop_restore_root/etc/systemd/system" "$noop_restore_root/session"
+    ln -s /usr/lib/systemd/system/sddm.service "$noop_restore_root/etc/systemd/system/display-manager.service"
+    TARGET_ROOT="$noop_restore_root"
+    SESSION_DIR="$noop_restore_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    DISPLAY_BASELINE_B64=""
+    RUNNING_HOST_MODE=1
+    detect_display_manager() {
+        DISPLAY_MANAGER_SERVICE=sddm.service
+        DISPLAY_MANAGER_PACKAGE=sddm
+        DISPLAY_MANAGER_LABEL=SDDM
+        DISPLAY_MANAGER_UNIT_REL=/usr/lib/systemd/system/sddm.service
+    }
+    display_manager_vendor_default() { printf 'sddm.service\n'; }
+    display_manager_already_correct() { return 0; }
+    display_manager_x11_stale_repair() { return 1; }
+    display_manager_session_serving_service() { printf 'sddm.service\n'; }
+    repair_change_status() { :; }
+    out="$(display_manager_restore_default)"
+    grep -Fqx 'Repair reboot required clear: display-switch' <<<"$out" \
+        || { echo 'FAIL: the derived-default already-configured restore did not clear' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    display_manager_vendor_default() { return 0; }
+    out="$(display_manager_restore_default)"
+    grep -Fqx 'Repair reboot required clear: display-switch' <<<"$out" \
+        || { echo 'FAIL: the undecidable-fallback already-configured restore did not clear' >&2; printf '%s\n' "$out" >&2; exit 1; }
+)
+
+# The automated individual-tool restore has its own already-correct
+# short-circuit; it must clear the same stale reminder without a popup.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    adaptive_root="$(mktemp -d)"
+    trap 'rm -rf -- "$adaptive_root"' EXIT
+    mkdir -p "$adaptive_root/etc/systemd/system" "$adaptive_root/session"
+    ln -s /usr/lib/systemd/system/sddm.service "$adaptive_root/etc/systemd/system/display-manager.service"
+    TARGET_ROOT="$adaptive_root"
+    SESSION_DIR="$adaptive_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    DISPLAY_BASELINE_B64=""
+    RUNNING_HOST_MODE=1
+    repair_unlock_console_routing() { :; }
+    target_display_manager_backend() { printf 'systemd\n'; }
+    preflight_display_manager() {
+        DISPLAY_MANAGER_SERVICE=sddm.service
+        DISPLAY_MANAGER_PACKAGE=sddm
+        DISPLAY_MANAGER_LABEL=SDDM
+        DISPLAY_MANAGER_UNIT_REL=/usr/lib/systemd/system/sddm.service
+    }
+    boot_failure_classification() { BOOT_REACHED=desktop; }
+    display_manager_x11_registry_stale() { return 1; }
+    display_manager_already_correct() { return 0; }
+    restore_display_manager() { :; }
+    display_manager_session_serving_service() { printf 'sddm.service\n'; }
+    repair_change_status() { :; }
+    unlock_console_display_final_status() { :; }
+    out="$(adaptive_display_manager_repair)"
+    grep -Fqx 'Repair reboot required clear: display-switch' <<<"$out" \
+        || { echo 'FAIL: the automated already-configured restore did not clear' >&2; printf '%s\n' "$out" >&2; exit 1; }
+)
+
+# A changed restore that lands on the still-serving manager is the user's
+# SDDM → GDM → SDDM shape: the net DM state is unchanged, so clear rather
+# than leaving the earlier display-switch reminder pending.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    changed_restore_root="$(mktemp -d)"
+    trap 'rm -rf -- "$changed_restore_root"' EXIT
+    mkdir -p "$changed_restore_root/etc/systemd/system" "$changed_restore_root/session"
+    ln -s /usr/lib/systemd/system/sddm.service "$changed_restore_root/etc/systemd/system/display-manager.service"
+    TARGET_ROOT="$changed_restore_root"
+    SESSION_DIR="$changed_restore_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    DISPLAY_BASELINE_B64=""
+    RUNNING_HOST_MODE=1
+    detect_display_manager() {
+        DISPLAY_MANAGER_SERVICE=lightdm.service
+        DISPLAY_MANAGER_PACKAGE=lightdm
+        DISPLAY_MANAGER_LABEL=LightDM
+        DISPLAY_MANAGER_UNIT_REL=/usr/lib/systemd/system/lightdm.service
+    }
+    display_manager_vendor_default() { printf 'sddm.service\n'; }
+    display_manager_already_correct() { return 1; }
+    helper_menu_prompt() { HELPER_MENU_ANSWER=y; return 0; }
+    repair_unlock_console_routing() { :; }
+    restore_display_manager_to() { :; }
+    display_manager_purge_others() { DISPLAY_MANAGER_SESSION_SERVING=sddm.service; }
+    display_manager_session_serving_service() { printf 'sddm.service\n'; }
+    repair_change_status() { :; }
+    display_manager_walkthrough_scoped_regen() { :; }
+    out="$(repair_reboot_required_emit display-switch 'the display manager switch to GDM'; display_manager_restore_default)"
+    marker_line="$(grep -nF 'Repair reboot required: display-switch|the display manager switch to GDM' <<<"$out" | head -n1 | cut -d: -f1)"
+    clear_line="$(grep -nFx 'Repair reboot required clear: display-switch' <<<"$out" | head -n1 | cut -d: -f1)"
+    [[ -n "$marker_line" && -n "$clear_line" && "$marker_line" -lt "$clear_line" ]] \
+        || { echo 'FAIL: the changed restore back to the serving manager did not clear the earlier marker in order' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    [[ "$(grep -cF 'Repair reboot required: display-switch|' <<<"$out")" == 1 ]] \
+        || { echo 'FAIL: the changed net-zero restore left an extra new reboot marker' >&2; printf '%s\n' "$out" >&2; exit 1; }
+)
+
 echo "PASS: graphical login manager detection, diagnostics, and repair contract is wired."
