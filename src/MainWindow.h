@@ -572,7 +572,10 @@ private:
     // ---- Boot entries (UEFI firmware entry manager; host and target scope) ----
 
     QWidget *buildBootEntriesPage();
-    void refreshBootEntries();
+    // allowCachedProof is reserved for the scheduled post-diagnostics refresh:
+    // it may render a locally proven empty BIOS firmware inventory. Manual
+    // loads always re-probe through the helper.
+    void refreshBootEntries(bool allowCachedProof = false);
     void populateBootEntriesTable();
     void updateBootEntriesControls();
     // Clears the live firmware/menu models and every staged mutation without
@@ -610,7 +613,7 @@ private:
     // the active scope and renders it without any editing affordance.  When the
     // GRUB menu is absent (BIOS/extlinux systems), it falls back to the helper's
     // extlinux-list protocol and renders the equivalent extlinux/syslinux menu.
-    void refreshGrubMenu();
+    void refreshGrubMenu(bool allowCachedProof = false);
     void populateGrubMenuTable();
     void populateExtlinuxMenuTable();
     void populateGrubLegacyMenuTable();
@@ -1102,6 +1105,10 @@ private:
     void clearTargetDiagnosticCache();
     bool currentDiagnosticScopeReady(QString *reason = nullptr) const;
     bool currentScopeEvidenceStale(QString *reason = nullptr) const;
+    // Optional proof consumed only by the scheduled boot-entry refresh. The
+    // current-scope boot-evidence register must be fresh and contain the exact
+    // legacy firmware line; the optional backend line must match exactly too.
+    bool cachedBiosBootEvidence(QString *bootloaderBackend = nullptr) const;
     bool shouldScheduleEvidenceRefresh(QString *reason = nullptr, bool force = false) const;
     // Responsiveness batch 2: on a forced scope re-entry, ask the helper for
     // the cheap explicit freshness proof and reuse the preserved cache only

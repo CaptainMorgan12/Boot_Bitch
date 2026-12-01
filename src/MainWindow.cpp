@@ -11639,7 +11639,7 @@ QString MainWindow::bootEntriesScopeCacheKey() const
                                       scopeDisk);
 }
 
-void MainWindow::refreshBootEntries()
+void MainWindow::refreshBootEntries(bool allowCachedProof)
 {
     if (!m_bootEntriesTable) {
         return;
@@ -11676,17 +11676,30 @@ void MainWindow::refreshBootEntries()
     QString root;
     bootEntriesScopeIdentity(&isHost, &disk, &root);
 
+    // Performance batch 18b: successful current-scope diagnostics have already
+    // proved legacy BIOS, so the automatic refresh can render the same empty
+    // firmware model locally. Manual loads never consume this proof.
+    const bool cachedBiosProof = allowCachedProof && cachedBiosBootEvidence();
+    if (cachedBiosProof) {
+        m_compoundGrubMenuOutput.clear();
+        m_compoundGrubMenuScopeKey.clear();
+    }
     BusyOperationScope busy(this, tr("Loading firmware boot entries"));
-    appendLog(tr("Loading %1 UEFI firmware boot entries read-only for %2 (%3).")
-                  .arg(isHost ? tr("running-host") : tr("repair-target"),
-                       disk, root),
-              QStringLiteral("INFO"), LogEntryKind::Repair);
-    bool succeeded = false;
-    QString output = runPrivilegedRequest(
-        tr("List firmware boot entries"),
-        {QStringLiteral("efi-list"), disk, root, QStringLiteral("--include-grub")},
-        QByteArray(), &succeeded, false, LogEntryKind::Repair);
-    if (succeeded) {
+    if (!cachedBiosProof) {
+        appendLog(tr("Loading %1 UEFI firmware boot entries read-only for %2 (%3).")
+                      .arg(isHost ? tr("running-host") : tr("repair-target"),
+                           disk, root),
+                  QStringLiteral("INFO"), LogEntryKind::Repair);
+    }
+    bool succeeded = cachedBiosProof;
+    QString output;
+    if (!cachedBiosProof) {
+        output = runPrivilegedRequest(
+            tr("List firmware boot entries"),
+            {QStringLiteral("efi-list"), disk, root, QStringLiteral("--include-grub")},
+            QByteArray(), &succeeded, false, LogEntryKind::Repair);
+    }
+    if (succeeded && !cachedBiosProof) {
         // One-shot handoff for the immediately following refreshGrubMenu().
         // The firmware parser safely ignores the GRUB suffix; the menu parser
         // starts at its own GRUB config header.  An older helper without the
@@ -11694,7 +11707,7 @@ void MainWindow::refreshBootEntries()
         // path below instead of weakening the response contract.
         m_compoundGrubMenuScopeKey = requestScopeKey;
         m_compoundGrubMenuOutput = output;
-    } else if (bootEntriesScopeCacheKey() == requestScopeKey) {
+    } else if (!succeeded && bootEntriesScopeCacheKey() == requestScopeKey) {
         // Compatibility fallback for a helper that predates --include-grub:
         // preserve the original two-request behavior byte-for-byte.
         m_compoundGrubMenuOutput.clear();
@@ -11774,7 +11787,7 @@ void MainWindow::refreshBootEntries()
     updateBootEntriesControls();
 }
 
-void MainWindow::refreshGrubMenu()
+void MainWindow::refreshGrubMenu(bool allowCachedProof)
 {
     if (!m_grubMenuTree) {
         return;
@@ -11809,9 +11822,23 @@ void MainWindow::refreshGrubMenu()
                   .arg(isHost ? tr("running-host") : tr("repair-target"),
                        disk, root),
               QStringLiteral("INFO"), LogEntryKind::Repair);
+    // BIOS/extlinux proof skips both the firmware compound handoff and the
+    // doomed standalone GRUB probe. The existing extlinux fallback below then
+    // parses/renders this direct response through the identical row path.
+    QString cachedBackend;
+    const bool directExtlinux = allowCachedProof
+        && cachedBiosBootEvidence(&cachedBackend)
+        && cachedBackend == QStringLiteral("syslinux/extlinux");
     bool succeeded = false;
     QString output;
-    if (m_compoundGrubMenuScopeKey == requestScopeKey
+    if (directExtlinux) {
+        m_compoundGrubMenuOutput.clear();
+        m_compoundGrubMenuScopeKey.clear();
+        output = runPrivilegedRequest(
+            tr("List boot menu"),
+            {QStringLiteral("extlinux-list"), disk, root},
+            QByteArray(), &succeeded, false, LogEntryKind::Repair);
+    } else if (m_compoundGrubMenuScopeKey == requestScopeKey
         && !m_compoundGrubMenuOutput.isEmpty()) {
         output = m_compoundGrubMenuOutput;
         const int grubHeader = output.indexOf(QStringLiteral("\nGRUB config:"));
@@ -11826,7 +11853,7 @@ void MainWindow::refreshGrubMenu()
     // falls through to the original standalone grub-list compatibility path.
     m_compoundGrubMenuOutput.clear();
     m_compoundGrubMenuScopeKey.clear();
-    if (output.isEmpty()) {
+    if (output.isEmpty() && !directExtlinux) {
         output = runPrivilegedRequest(
             tr("List boot menu"),
             {QStringLiteral("grub-list"), disk, root},
@@ -11859,9 +11886,14 @@ void MainWindow::refreshGrubMenu()
         return;
     }
 
-    m_grubMenuInventory = parseGrubMenuOutput(output);
-    m_grubMenuLoaded = true;
-    m_grubMenuSavedOrder = grubMenuDepth0Anchors(m_grubMenuInventory);
+    m_grubMenuSavedOrder.clear();
+    if (directExtlinux) {
+        m_grubMenuInventory = GrubMenuInventory();
+    } else {
+        m_grubMenuInventory = parseGrubMenuOutput(output);
+        m_grubMenuLoaded = true;
+        m_grubMenuSavedOrder = grubMenuDepth0Anchors(m_grubMenuInventory);
+    }
     evalTimingLog(QStringLiteral("validation: boot menu load completed"));
     m_bootMenuShowingExtlinux = false;
     m_bootMenuShowingGrubLegacy = false;
@@ -11873,11 +11905,15 @@ void MainWindow::refreshGrubMenu()
     // back to the extlinux/syslinux menu and then to the GRUB legacy menu.lst
     // (Debian Etch) — the BIOS-only "boot entries equivalent".  A menu with at
     // least one entry wins outright.
-    const bool grubAbsent = m_grubMenuInventory.rows.isEmpty()
+    const bool grubAbsent = directExtlinux
+        || m_grubMenuInventory.rows.isEmpty()
         || m_grubMenuInventory.configPath.contains(QStringLiteral("(not found)"));
 
     bool extAbsent = true;
-    if (grubAbsent) {
+    if (directExtlinux) {
+        m_extlinuxInventory = parseExtlinuxOutput(output);
+        m_grubMenuLoaded = true;
+    } else if (grubAbsent) {
         bool extSucceeded = false;
         const QString extOutput = runPrivilegedRequest(
             tr("List boot menu"),
@@ -11893,6 +11929,8 @@ void MainWindow::refreshGrubMenu()
             appendLog(tr("extlinux boot menu list failed."), QStringLiteral("ERROR"),
                       LogEntryKind::Repair);
         }
+    }
+    if (directExtlinux || grubAbsent) {
         extAbsent = m_extlinuxInventory.rows.isEmpty()
             || m_extlinuxInventory.configPath.contains(QStringLiteral("(not found)"));
         if (!extAbsent) {
@@ -11909,7 +11947,7 @@ void MainWindow::refreshGrubMenu()
     }
 
     bool legacyAbsent = true;
-    if (grubAbsent && extAbsent) {
+    if (grubAbsent && extAbsent && !directExtlinux) {
         bool legacySucceeded = false;
         const QString legacyOutput = runPrivilegedRequest(
             tr("List boot menu"),
@@ -26264,6 +26302,47 @@ bool MainWindow::currentScopeEvidenceStale(QString *reason) const
     return false;
 }
 
+bool MainWindow::cachedBiosBootEvidence(QString *bootloaderBackend) const
+{
+    if (bootloaderBackend) {
+        bootloaderBackend->clear();
+    }
+    // Any stale section, pending full regeneration, foreign target identity or
+    // missing report makes the proof uncertain: callers keep the helper path.
+    if (currentScopeEvidenceStale()) {
+        return false;
+    }
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QString evidence = cache.value(QStringLiteral("boot-evidence"));
+    if (evidence.trimmed().isEmpty()) {
+        return false;
+    }
+    const QStringList lines = evidence.split(QLatin1Char('\n'));
+    const QString biosMode = QStringLiteral("Firmware mode: BIOS/legacy");
+    const bool hasBiosMode = lines.contains(biosMode)
+        || lines.contains(biosMode + QStringLiteral(" (target ESP/partition-table evidence)"))
+        || lines.contains(biosMode + QStringLiteral(" (recovery host /sys/firmware/efi absent)"));
+    if (!hasBiosMode) {
+        return false;
+    }
+    // The backend classification is published in its own diagnostic register;
+    // boot-evidence owns the firmware-mode proof. Both registers are guarded by
+    // the same current-scope freshness/identity predicate above.
+    const QString backendPrefix = QStringLiteral("Bootloader backend: ");
+    const QStringList backendLines = cache.value(QStringLiteral("backend"))
+        .split(QLatin1Char('\n'));
+    for (const QString &line : backendLines) {
+        if (line.startsWith(backendPrefix)) {
+            const QString backend = line.mid(backendPrefix.size()).trimmed();
+            if (bootloaderBackend) {
+                *bootloaderBackend = backend;
+            }
+            break;
+        }
+    }
+    return true;
+}
+
 bool MainWindow::shouldScheduleEvidenceRefresh(QString *reason, bool force) const
 {
     auto reject = [reason](const QString &text) {
@@ -30017,8 +30096,8 @@ void MainWindow::runScheduledBootEntriesRefresh()
     // disabled through the window. The completion update below re-enables them
     // at the true end of the deferred chain.
     m_bootEntriesRefreshInFlight = true;
-    refreshBootEntries();
-    refreshGrubMenu();
+    refreshBootEntries(/*allowCachedProof=*/true);
+    refreshGrubMenu(/*allowCachedProof=*/true);
     m_bootEntriesRefreshInFlight = false;
     // The post-diagnostics chain has cleared: re-evaluate the repair gates
     // (the individual Run Tool button and the Full Repair plan's Run button)

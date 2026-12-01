@@ -43,6 +43,16 @@ static QString grubMenuFixture()
         "Advanced options for Ubuntu\tubuntu\tgnulinux-advanced-abc\t0\t0\t0\tsubmenu\t\n");
 }
 
+static QString extlinuxMenuFixture()
+{
+    return QStringLiteral(
+        "EXTLINUX config: /boot/extlinux.conf\n"
+        "EXTLINUX menu title: Alpine boot menu\n"
+        "EXTLINUX default: lts\n"
+        "lts\tAlpine LTS\t/vmlinuz-lts\tinitramfs-lts\t1\n"
+        "virt\tAlpine virt\t/vmlinuz-virt\tinitramfs-virt\t0\n");
+}
+
 // Persistent fake privileged session for the boot-entries requests. It records
 // every request and answers the efi-* commands with the helper's change-status
 // protocol so the mutation flows run headless; the efi-reorder answer is the
@@ -118,6 +128,14 @@ while IFS= read -r line; do
       printf 'OUT\t%s\tBootOrder: 0000,0001\n' "$id"
       printf 'OUT\t%s\tBoot0000\tLinux boot\tdevice-path-only\thost\tuki\t11111111-2222-3333-4444-555555555555\tTest Drive\tlisted\n' "$id"
       printf 'OUT\t%s\tBoot0001\tWindows Boot Manager\t\\EFI\\Microsoft\\Boot\\bootmgfw.efi\tforeign\tloader\tunknown\t\tlisted\n' "$id"
+      printf 'DONE\t%s\t0\n' "$id"
+      ;;
+    *extlinux-list*)
+      printf 'OUT\t%s\tEXTLINUX config: /boot/extlinux.conf\n' "$id"
+      printf 'OUT\t%s\tEXTLINUX menu title: Alpine boot menu\n' "$id"
+      printf 'OUT\t%s\tEXTLINUX default: lts\n' "$id"
+      printf 'OUT\t%s\tlts\tAlpine LTS\t/vmlinuz-lts\tinitramfs-lts\t1\n' "$id"
+      printf 'OUT\t%s\tvirt\tAlpine virt\t/vmlinuz-virt\tinitramfs-virt\t0\n' "$id"
       printf 'DONE\t%s\t0\n' "$id"
       ;;
     *grub-list*)
@@ -733,6 +751,167 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
                  "the HOST menu population must consume the compound response");
         QVERIFY(window.m_bootEntriesLoaded);
         QVERIFY(window.m_grubMenuLoaded);
+    }
+
+    const auto requestCount = [](const QStringList &args, const QString &verb) {
+        return int(std::count(args.begin(), args.end(), verb));
+    };
+    const auto cacheBiosEvidence = [](MainWindow &window, const QString &backend) {
+        QString evidence = capabilityEvidence(false, true);
+        evidence.replace(QStringLiteral("Bootloader backend: grub"),
+                         QStringLiteral("Bootloader backend: %1").arg(backend));
+        evidence.replace(QStringLiteral("Repair tool efi: available"),
+                         QStringLiteral("Repair tool efi: unavailable|syslinux-bios-no-efi"));
+        evidence += QStringLiteral("Firmware mode: BIOS/legacy (target ESP/partition-table evidence)\n");
+        // The BIOS proof is read from boot-evidence, never capabilities or the
+        // recovery host's NVRAM state.
+        cacheRepairEvidence(window, evidence);
+    };
+
+    // Alpine BIOS/extlinux: diagnostics prove BIOS, so the scheduled refresh
+    // renders the empty firmware model and consumes exactly one direct
+    // extlinux-list response. GRUB reorder stays read-only/disabled.
+    {
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/false);
+        window.updateBootEntriesControls();
+        window.m_autoRefreshDiagnostics->setChecked(false);
+        window.m_bootEntriesRefreshDelayMs = kEvidenceRefreshTestDelayMs;
+
+        QTemporaryDir captureDir;
+        QVERIFY(captureDir.isValid());
+        const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-bios-extlinux.log"));
+        QVERIFY2(startBootEntriesFakeSession(window, capturePath),
+                 "the scripted privileged session must start");
+        seedBootInventory(window);
+        window.m_extlinuxInventory = window.parseExtlinuxOutput(extlinuxMenuFixture());
+        cacheBiosEvidence(window, QStringLiteral("syslinux/extlinux"));
+        window.m_uiTestDiagnosticResults.insert(QStringLiteral("all"),
+            QStringLiteral("Repair tool efi: unavailable|syslinux-bios-no-efi\n"
+                           "Diagnostic: report\nFirmware mode: BIOS/legacy (target ESP/partition-table evidence)\n"
+                           "Diagnostic: backend\nBootloader backend: syslinux/extlinux\n"
+                           "Diagnostic: boot-evidence\nFirmware mode: BIOS/legacy (target ESP/partition-table evidence)\n"));
+        window.runAllDiagnostics();
+        QVERIFY(window.m_bootEntriesRefreshTimer);
+        QVERIFY(window.m_bootEntriesRefreshTimer->isActive());
+        window.runScheduledBootEntriesRefresh();
+
+        const QStringList args = capturedHelperArguments(capturePath);
+        QCOMPARE(requestCount(args, QStringLiteral("efi-list")), 0);
+        QCOMPARE(requestCount(args, QStringLiteral("grub-list")), 0);
+        QCOMPARE(requestCount(args, QStringLiteral("extlinux-list")), 1);
+        QVERIFY(!args.contains(QStringLiteral("--include-grub")));
+        QVERIFY(window.m_bootEntriesLoaded);
+        QVERIFY(window.m_bootEntriesInventory.rows.isEmpty());
+        QVERIFY(window.m_bootEntriesPendingDelete.isEmpty());
+        QVERIFY(window.m_bootEntriesPendingRename.isEmpty());
+        QVERIFY(window.m_bootEntriesSavedOrder.isEmpty());
+        QCOMPARE(window.m_bootEntriesTable->rowCount(), 0);
+        QVERIFY(window.m_bootEntriesDetails->toPlainText().contains(QStringLiteral("BIOS/legacy")));
+        QVERIFY(window.m_compoundGrubMenuOutput.isEmpty());
+        QVERIFY(window.m_compoundGrubMenuScopeKey.isEmpty());
+        QVERIFY(window.m_grubMenuLoaded);
+        QVERIFY(window.m_bootMenuShowingExtlinux);
+        QVERIFY(!window.m_bootMenuShowingGrubLegacy);
+        QVERIFY(window.m_grubMenuInventory.rows.isEmpty());
+        QCOMPARE(window.m_extlinuxInventory.rows.size(), 2);
+        QCOMPARE(window.m_extlinuxInventory.rows.at(0).label, QStringLiteral("lts"));
+        QCOMPARE(window.m_extlinuxInventory.rows.at(0).menuLabel, QStringLiteral("Alpine LTS"));
+        QVERIFY(window.m_extlinuxInventory.rows.at(0).isDefault);
+        QCOMPARE(window.m_grubMenuTree->topLevelItemCount(), 2);
+        QCOMPARE(window.m_grubMenuTree->topLevelItem(0)->text(0), QStringLiteral("✓ Alpine LTS"));
+        QVERIFY(window.m_grubMenuSavedOrder.isEmpty());
+        QVERIFY(!window.m_grubMenuMoveUpButton->isEnabled());
+        QVERIFY(!window.m_grubMenuMoveDownButton->isEnabled());
+        QVERIFY(!window.m_grubMenuSaveOrderButton->isEnabled());
+
+        // Manual Load Entries deliberately ignores the proof and re-probes via
+        // the compound helper path, even after the automatic BIOS skip.
+        window.m_bootEntriesLoadButton->click();
+        const QStringList manualArgs = capturedHelperArguments(capturePath);
+        QCOMPARE(requestCount(manualArgs, QStringLiteral("efi-list")), 1);
+        QVERIFY(manualArgs.contains(QStringLiteral("--include-grub")));
+    }
+
+    // Fedora BIOS/GRUB: no firmware request, and the existing standalone GRUB
+    // parser/model remains the menu result (no fabricated compound handoff).
+    {
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/false);
+        window.updateBootEntriesControls();
+        window.m_autoRefreshDiagnostics->setChecked(false);
+
+        QTemporaryDir captureDir;
+        QVERIFY(captureDir.isValid());
+        const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-bios-grub.log"));
+        QVERIFY2(startBootEntriesFakeSession(window, capturePath),
+                 "the scripted privileged session must start");
+        cacheBiosEvidence(window, QStringLiteral("grub"));
+        window.runScheduledBootEntriesRefresh();
+
+        const QStringList args = capturedHelperArguments(capturePath);
+        QCOMPARE(requestCount(args, QStringLiteral("efi-list")), 0);
+        QCOMPARE(requestCount(args, QStringLiteral("grub-list")), 1);
+        QVERIFY(!args.contains(QStringLiteral("--include-grub")));
+        QVERIFY(window.m_bootEntriesLoaded);
+        QVERIFY(window.m_bootEntriesInventory.rows.isEmpty());
+        QVERIFY(window.m_grubMenuLoaded);
+        QVERIFY(!window.m_bootMenuShowingExtlinux);
+        QVERIFY(window.m_extlinuxInventory.rows.isEmpty());
+        QCOMPARE(window.m_grubMenuInventory.rows.size(), 2);
+        QCOMPARE(window.m_grubMenuTree->topLevelItemCount(), 2);
+        QCOMPARE(window.m_grubMenuTree->topLevelItem(0)->text(0), QStringLiteral("✓ Ubuntu"));
+        window.m_grubMenuTree->setCurrentItem(window.m_grubMenuTree->topLevelItem(1));
+        window.updateBootEntriesControls();
+        QVERIFY(window.m_grubMenuMoveUpButton->isEnabled());
+    }
+
+    // Unknown, stale and foreign evidence retain the compound UEFI path.
+    for (int proofCase : {0, 1, 2}) {
+        const bool stale = proofCase == 1;
+        const bool foreign = proofCase == 2;
+        MainWindow window;
+        window.show();
+        QTest::qWait(50);
+        window.m_snapshotPreloadScheduled = true;
+        prepareRepairScope(window, /*host=*/false);
+        window.updateBootEntriesControls();
+        window.m_autoRefreshDiagnostics->setChecked(false);
+
+        QTemporaryDir captureDir;
+        QVERIFY(captureDir.isValid());
+        const QString capturePath = captureDir.filePath(
+            stale ? QStringLiteral("boot-entries-stale-proof.log")
+                  : (foreign ? QStringLiteral("boot-entries-foreign-proof.log")
+                             : QStringLiteral("boot-entries-unknown-proof.log")));
+        QVERIFY2(startBootEntriesFakeSession(window, capturePath),
+                 "the scripted privileged session must start");
+        if (stale || foreign) {
+            cacheBiosEvidence(window, QStringLiteral("syslinux/extlinux"));
+            if (stale) {
+                window.markDiagnosticSectionsStale(false, {QStringLiteral("display")});
+            } else {
+                window.m_targetDiagnosticCacheIdentity = QStringLiteral("foreign-target");
+            }
+        } else {
+            cacheRepairEvidence(window, capabilityEvidence(false, true)
+                + QStringLiteral("Firmware mode: UEFI (target ESP/partition-table evidence)\n"));
+        }
+        window.runScheduledBootEntriesRefresh();
+
+        const QStringList args = capturedHelperArguments(capturePath);
+        QCOMPARE(requestCount(args, QStringLiteral("efi-list")), 1);
+        QCOMPARE(requestCount(args, QStringLiteral("--include-grub")), 1);
+        QCOMPARE(requestCount(args, QStringLiteral("grub-list")), 0);
+        QCOMPARE(requestCount(args, QStringLiteral("extlinux-list")), 0);
+        QCOMPARE(window.m_bootEntriesTable->rowCount(), 2);
+        QCOMPARE(window.m_grubMenuTree->topLevelItemCount(), 2);
     }
 
     // Failed TARGET Run All: no automatic inventory, stale regeneration kept,
