@@ -172,6 +172,10 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # arrays (19 -> 22 declarations); the mount, APT, desktop, journal and initramfs
 # caches add fifteen array [@] expansions (1210 -> 1225), legacy_assoc_get
 # 49 -> 54, legacy_assoc_has 1 -> 2 and legacy_assoc_set 77 -> 82.
+# round 213 (L2): five PID-compat rewrite sites become three current-PID shim
+# calls; the vendor-default distinct and four apt source-array guards gain
+# bash-3.1 empty defaults (the source guards fire before distinct on the first candidate).
+# No pre-existing audited count changed.
 # HOLD-1/3/4 follow-up: the live all-mount safety scan removes one assoc get,
 # while the fallback status arrays add four array [@] expansions (1225 -> 1229);
 # legacy_assoc_get 54 -> 53 and FS_SCOPE_MOUNT_ALL_INDEX accesses 4 -> 3.
@@ -205,6 +209,9 @@ for rule in \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
     'array \[@\] expansions \(all forms\) +1229' \
+    'vendor-default distinct expansions +2' \
+    'vendor-default source-array expansions +4' \
+    'legacy PID-compat rewrite sites +5' \
     'mapfile call sites +110' \
     'sed -i -E +12' \
     'sed -nE +128' \
@@ -218,6 +225,9 @@ for rule in \
     'mount-sweep process substitutions rewritten +6' \
     'legacy boot-remount promotion sites +2' \
     'post-rewrite residual: mapfile +0' \
+    'post-rewrite residual: \$BASHPID +0' \
+    'post-rewrite residual: vendor-default distinct expansion without empty default +0' \
+    'post-rewrite residual: vendor-default source expansion without empty default +0' \
     'post-rewrite residual: sed -i -E +0' \
     'post-rewrite residual: sed -nE +0' \
     'post-rewrite residual: sed -E +0' \
@@ -226,6 +236,7 @@ for rule in \
     'post-rewrite residual: case conversion +0' \
     'post-rewrite residual: corrupted assoc set +0' \
     'shim calls: legacy_readarray +110' \
+    'shim calls: legacy_current_shell_pid +3' \
     'shim calls: legacy_remount_rw +2' \
     'shim calls: legacy_sed_ext +181' \
     'shim calls: legacy_sort_versions +23' \
@@ -253,6 +264,19 @@ pass "port --check in sync and lists every transformation with its audited count
 helper_code="$(mktemp "${TMPDIR:-/tmp}/legacy-helper-code.XXXXXX")"
 grep -vE '^[[:space:]]*#' "$HELPER" > "$helper_code"
 grep -q 'mapfile -t' "$helper_code" && fail "generated helper still calls mapfile"
+grep -qF '$BASHPID' "$helper_code" && fail "generated helper still references the bash-4 BASHPID variable"
+[[ "$(grep -cF '${distinct[*]:-}' "$helper_code" || true)" -eq 2 ]] \
+    || fail "both vendor-default distinct loops must use the bash-3.1 empty default"
+grep -qF '${distinct[*]}' "$helper_code" && fail "generated helper still has an unsafe empty distinct expansion"
+grep -qF '${sources[*]}' "$helper_code" && fail "generated helper still has an unsafe empty sources expansion"
+grep -qF '${recommends_sources[*]}' "$helper_code" && fail "generated helper still has an unsafe empty recommends_sources expansion"
+grep -qF '[[ " ${sources[*]:-} " != *" $metapkg_source "* ]]' "$helper_code" \
+    || fail "vendor-default apt metapackage source guard lost its empty default"
+grep -qF '[[ " ${recommends_sources[*]:-} " != *" $metapkg_source "* ]]' "$helper_code" \
+    || fail "vendor-default apt recommends source guard lost its empty default"
+grep -qF '[[ " ${sources[*]:-} " != *" $task_source "* ]]' "$helper_code" \
+    || fail "vendor-default apt task source guard lost its empty default"
+grep -q '^legacy_current_shell_pid()' "$helper_code" || fail "generated helper lost the current-PID shim"
 grep -qE '(declare|local) -A' "$helper_code" && fail "generated helper still declares associative arrays"
 grep -q '&>>' "$helper_code" && fail "generated helper still uses &>>"
 grep -qE 'wait +-n' "$helper_code" && fail "generated helper still uses wait -n"
@@ -355,6 +379,7 @@ awk '/^verify_no_bash4\(\)$/{f=1} f{print} f&&/^}$/{exit}' "$PORT" > "$checker_s
 bash4_fixture="$(mktemp "${TMPDIR:-/tmp}/legacy-bash4-fixture.XXXXXX")"
 cat > "$bash4_fixture" <<'BASH4FIXTURE'
 mapfile -t m < <(true)
+current=$BASHPID
 declare -A aa=()
 local -A la=()
 coproc co { :; }
@@ -383,7 +408,7 @@ checker_out="$( ( source "$checker_src"; verify_no_bash4 "$bash4_fixture" ) 2>&1
 checker_rc=$?
 set -e
 [[ "$checker_rc" -ne 0 ]] || fail "verify_no_bash4 accepted a fixture full of bash-4 constructs"
-for label in 'mapfile builtin' 'declare -A' 'local -A' 'coproc' 'printf -v' \
+for label in 'mapfile builtin' '$BASHPID' 'declare -A' 'local -A' 'coproc' 'printf -v' \
     'case fallthrough ;&' 'case fallthrough ;;&' 'pipe both streams |&' \
     '&> / &>> append both streams' '[[ -v var ]] test' 'declare -g' 'local -g' \
     'globstar' 'readarray builtin' 'wait -n' 'local -n' \
@@ -1092,6 +1117,104 @@ MOUNTS
 }
 ( shim_checks ) || fail "compat shim behaviour"
 pass "compat shims (readarray, case, assoc, sort, base64, realpath, mountpoint, findmnt, lsblk, timeout)"
+
+# --- L2: bash-3.1 PID identity and cleanup entry guard -----------------------
+l2_checks()
+{
+    local l2_dir fn broker_pid subshell_pid swept_pid cleanup_rc
+    l2_dir="$(mktemp -d "${TMPDIR:-/tmp}/legacy-l2.XXXXXX")"
+    for fn in legacy_current_shell_pid sweep_own_descendants sweep_mount_holders cleanup; do
+        awk -v fn="$fn" '$0 == fn "()" {f=1} f {print} f && /^}$/ {exit}' "$HELPER" \
+            > "$l2_dir/$fn.sh"
+        [[ -s "$l2_dir/$fn.sh" ]] || fail "could not extract $fn for the L2 fixture"
+    done
+    # shellcheck disable=SC1090
+    source "$l2_dir/legacy_current_shell_pid.sh"
+    # shellcheck disable=SC1090
+    source "$l2_dir/sweep_own_descendants.sh"
+    # shellcheck disable=SC1090
+    source "$l2_dir/sweep_mount_holders.sh"
+    # shellcheck disable=SC1090
+    source "$l2_dir/cleanup.sh"
+
+    # The shim must report the current shell, not a command-substitution child;
+    # inside a subshell $$ remains the broker PID and must not be returned.
+    broker_pid="$$"
+    legacy_current_shell_pid || fail "legacy_current_shell_pid could not read the current shell"
+    [[ "$LEGACY_CURRENT_PID" == "$broker_pid" ]] \
+        || fail "legacy_current_shell_pid did not report the current shell"
+    subshell_pid="$(
+        legacy_current_shell_pid || exit 1
+        [[ "$LEGACY_CURRENT_PID" != "$$" ]] || exit 1
+        printf '%s\n' "$LEGACY_CURRENT_PID"
+    )" || fail "legacy_current_shell_pid captured the broker PID in a subshell"
+    case "$subshell_pid" in
+        ''|*[!0-9]*) fail "legacy_current_shell_pid returned a non-numeric subshell PID" ;;
+    esac
+
+    # Drive the real transformed descendant sweep in a subshell and capture
+    # the identity it passes to the collector; it must differ from the broker.
+    collect_descendants() { printf '%s\n' "$1" > "$l2_dir/swept-self"; }
+    ( sweep_own_descendants ) || fail "sweep_own_descendants failed in the subshell fixture"
+    IFS= read -r swept_pid < "$l2_dir/swept-self" \
+        || fail "sweep_own_descendants did not invoke the collector"
+    [[ "$swept_pid" != "$broker_pid" && "$swept_pid" =~ ^[0-9]+$ ]] \
+        || fail "sweep_own_descendants used the broker PID in a subshell"
+    unset -f collect_descendants
+
+    # A failed PID read must fail closed to a no-sweep in BOTH process-sweep
+    # entry points, never fall back to $$ and never touch a process.
+    # shellcheck disable=SC2034  # consumed by the extracted sweep functions
+    (
+        read() { return 1; }
+        collect_descendants() { : > "$l2_dir/unexpected-descendants"; }
+        mountpoint() { return 0; }
+        readlink() { : > "$l2_dir/unexpected-readlink"; return 1; }
+        MOUNTS=("$l2_dir")
+        legacy_current_shell_pid && exit 1
+        [[ -z "$LEGACY_CURRENT_PID" ]] || exit 1
+        sweep_own_descendants || exit 1
+        sweep_mount_holders || exit 1
+        [[ ! -e "$l2_dir/unexpected-descendants" && ! -e "$l2_dir/unexpected-readlink" ]] \
+            || exit 1
+    ) || fail "a failed PID read did not fail closed to a no-sweep"
+
+    # Exercise the generated cleanup wrapper itself under errexit.  Resolver
+    # restoration deliberately fails; set +e must still reach cleanup_modern,
+    # with errexit disabled and the original status handed over unchanged.
+    : > "$l2_dir/resolver.destination"
+    : > "$l2_dir/resolver.backup"
+    set +e
+    # shellcheck disable=SC2034  # consumed by the extracted cleanup wrapper
+    (
+        set -euo pipefail
+        cmp() { return 0; }
+        cp() { return 42; }
+        rm() { return 43; }
+        log() { return 44; }
+        tee() { command cat >/dev/null; return 0; }
+        cleanup_modern()
+        {
+            printf 'MODERN_RC=%s\n' "$LEGACY_CLEANUP_RC"
+            [[ "$-" != *e* ]] || return 45
+            return 0
+        }
+        LEGACY_RESOLVER_DESTINATION="$l2_dir/resolver.destination"
+        LEGACY_RESOLVER_BACKUP="$l2_dir/resolver.backup"
+        LEGACY_RESOLVER_MARKER="$l2_dir/resolver.marker"
+        trap cleanup EXIT
+        exit 37
+    ) > "$l2_dir/cleanup.out" 2>&1
+    cleanup_rc=$?
+    set -e
+    [[ "$cleanup_rc" -eq 37 ]] || fail "legacy cleanup did not preserve the original rc: $cleanup_rc"
+    grep -q '^MODERN_RC=37$' "$l2_dir/cleanup.out" \
+        || fail "legacy cleanup aborted before cleanup_modern or lost the rc handover"
+    rm -rf -- "$l2_dir"
+    return 0
+}
+l2_checks || fail "L2 bash-3.1 PID/cleanup behaviour"
+pass "L2 current-PID shim (subshell identity + fail-closed no-sweep) and cleanup set +e/rc handover"
 
 # --- evidence-based feature gating ------------------------------------------
 gating_checks()

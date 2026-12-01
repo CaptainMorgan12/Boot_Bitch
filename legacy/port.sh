@@ -305,6 +305,20 @@ transform_syntax()
     apply_sed "$file" -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\)\[@\]}/${\1[@]:-}/g' \
         || return 1
 
+    # bash 3.1 treats an empty joined array as unset under set -u.  The
+    # vendor-default apt derivation checks its source arrays before the first
+    # candidate is appended, so those guards fail before the distinct loop is
+    # ever reached.  Give the two distinct loops AND the four apt source
+    # guards the same empty default as [@] above; non-empty arrays are
+    # byte-identical, and evidence-bearing derivations can reach their verdict.
+    note "vendor-default distinct expansions" "$(count_literal '${distinct[*]}' "$file")"
+    note "vendor-default source-array expansions" "$(( $(count_literal '${sources[*]}' "$file") + $(count_literal '${recommends_sources[*]}' "$file") ))"
+    apply_sed "$file" \
+        -e 's/${distinct\[\*\]}/${distinct[*]:-}/g' \
+        -e 's/${sources\[\*\]}/${sources[*]:-}/g' \
+        -e 's/${recommends_sources\[\*\]}/${recommends_sources[*]:-}/g' \
+        || return 1
+
     note "mapfile call sites" "$(count_literal 'mapfile ' "$file")"
     apply_sed "$file" -e 's/\bmapfile /legacy_readarray /g' \
         || return 1
@@ -337,6 +351,67 @@ transform_syntax()
     apply_sed "$file" \
         -e 's/^\( *\)printf -v stamp .%(%H:%M:%S)T. -1 2>\/dev\/null || stamp=""$/\1stamp="$(date '\''+%H:%M:%S'\'' 2>\/dev\/null || true)"/' \
         || return 1
+}
+
+# 1b-2. bash 3.1 has no BASHPID.  The legacy overlay resolves the CURRENT
+# shell through a builtin read of /proc/self/stat (no command substitution), so
+# every modern sweep use is rewritten to that mechanism.  A failed PID read
+# returns before any process is collected or signalled; in particular, a
+# subshell never falls back to the broker's $$.
+transform_legacy_pid_compat()
+{
+    local file="$1" count=0
+
+    pid_replacement()
+    {
+        local old="$1" new="$2"
+        replace_block "$file" "$old" "$new" || return 1
+        count=$((count + 1))
+    }
+
+    pid_replacement \
+        '    local self="$$" base="$BASHPID" ppid="${PPID:-0}"' \
+        '    local self="$$" base="" ppid="${PPID:-0}"
+    # bash 3.1 has no BASHPID.  Resolve THIS shell in the current shell;
+    # never fall back to the broker PID ($$) when running in a subshell.
+    legacy_current_shell_pid || return 0
+    base="$LEGACY_CURRENT_PID"'
+
+    pid_replacement \
+        '    # Round 60 (Finding 2 — the failure-path mount release): the sweep must
+    # target THIS process'"'"'s own descendants, so it uses BASHPID, not $$ —
+    # inside a subshell $$ still names the caller'"'"'s shell (the broker), and
+    # sweeping from $$ there would collect and kill the sweep'"'"'s own
+    # ancestors.  In the main helper process BASHPID and $$ are the same.
+    local self="$BASHPID" pid descendants=""' \
+        '    # Round 60 (Finding 2 — the failure-path mount release): the sweep must
+    # target THIS process'"'"'s own descendants, not $$ — inside a subshell $$
+    # still names the caller'"'"'s shell (the broker), and sweeping from $$
+    # there would collect and kill the sweep'"'"'s own ancestors.  The legacy
+    # PID shim reads /proc/self/stat in this shell, never a command-substitution
+    # subshell, and fails closed to a no-sweep when the PID cannot be read.
+    local self="" pid descendants=""
+    legacy_current_shell_pid || return 0
+    self="$LEGACY_CURRENT_PID"'
+
+    pid_replacement \
+        '    local target_disk="$1" target_top="$2" mntinfo pid line left right f s' \
+        '    local target_disk="$1" target_top="$2" mntinfo pid line left right f s
+    local current_pid=""'
+
+    pid_replacement \
+        '    command -v nsenter >/dev/null 2>&1 || return 0
+    [[ -n "$target_disk" && -n "$target_top" ]] || return 0' \
+        '    command -v nsenter >/dev/null 2>&1 || return 0
+    [[ -n "$target_disk" && -n "$target_top" ]] || return 0
+    legacy_current_shell_pid || return 0
+    current_pid="$LEGACY_CURRENT_PID"'
+
+    pid_replacement \
+        '        [[ "$pid" == "$$" || "$pid" == "$BASHPID" ]] && continue' \
+        '        [[ "$pid" == "$$" || "$pid" == "$current_pid" ]] && continue'
+
+    note "legacy PID-compat rewrite sites" "$count"
 }
 
 # 1c. A12-05: bash 3.1.17 corrupts its /dev/fd fifo bookkeeping
@@ -1054,6 +1129,9 @@ verify_transform_counts()
     }
 
     check_zero 'mapfile' 'mapfile'
+    check_zero '$BASHPID' '[$]BASHPID'
+    check_zero 'vendor-default distinct expansion without empty default' '[$][{]distinct\[[*]\][}]'
+    check_zero 'vendor-default source expansion without empty default' '[$][{]sources\[[*]\][}]|[$][{]recommends_sources\[[*]\][}]'
     check_zero 'sed -i -E' 'sed -i -E'
     check_zero 'sed -nE' 'sed -nE'
     check_zero 'sed -E' 'sed -E'
@@ -1062,6 +1140,7 @@ verify_transform_counts()
     check_zero 'case conversion' '[$][{][0-9A-Za-z_][0-9A-Za-z_]*(\[[^]]*\])?(\^\^|\^|,,)[}]'
     check_zero 'corrupted assoc set' 'removed_legacy_assoc_set|removed_seen_legacy'
     check_count 'legacy_readarray' 'legacy_readarray' 110
+    check_count 'legacy_current_shell_pid' 'legacy_current_shell_pid' 3
     check_count 'legacy_remount_rw' 'legacy_remount_rw' 2
     check_count 'legacy_sed_ext' 'legacy_sed_ext' 181
     check_count 'legacy_sort_versions' 'legacy_sort_versions' 23
@@ -1209,6 +1288,7 @@ verify_no_bash4()
         fi
     done <<'VERIFY_NO_BASH4_BLACKLIST'
 F~mapfile builtin~mapfile
+F~$BASHPID~$BASHPID
 F~declare -A~declare -A
 F~local -A~local -A
 F~coproc~coproc
@@ -1307,6 +1387,7 @@ generate()
     work="$(mktemp "${TMPDIR:-/tmp}/port-body.XXXXXX")" || return 1
     if ! cp -- "$MODERN" "$work" \
         || ! transform_syntax "$work" \
+        || ! transform_legacy_pid_compat "$work" \
         || ! transform_legacy_mount_sweep "$work" \
         || ! transform_legacy_remount_promotion "$work" \
         || ! verify_transform_counts "$work" \

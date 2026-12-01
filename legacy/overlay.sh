@@ -17,6 +17,27 @@
 # diagnostic_repair_capabilities_modern, mount_special_modern, ..._modern).
 # The modern helper (scripts/boot-bitch-helper.sh) is never modified.
 
+# bash 3.1 has no BASHPID.  Read THIS shell's PID through /proc/self/stat
+# with the read builtin in the current shell, never through a command
+# substitution (which would report the subshell's PID).  The result is handed
+# back in LEGACY_CURRENT_PID because bash 3.1 has no nameref variables.  A
+# failed or malformed read leaves it empty and returns nonzero so every sweep
+# caller can fail closed to a safe no-sweep instead of falling back to $$.
+LEGACY_CURRENT_PID=""
+legacy_current_shell_pid()
+{
+    local stat="" pid=""
+    LEGACY_CURRENT_PID=""
+    [[ -r /proc/self/stat ]] || return 1
+    IFS= read -r stat 2>/dev/null < /proc/self/stat || [[ -n "$stat" ]] || return 1
+    # /proc/self/stat starts with the PID; the following parenthesized comm
+    # may itself contain spaces or ')', so never split the whole line.
+    pid="${stat%% *}"
+    [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+    LEGACY_CURRENT_PID="$pid"
+    return 0
+}
+
 # State root: /run does not exist on Debian Etch; fall back to /var/run.
 if [[ -n "${BOOT_BITCH_STATE_ROOT:-}" ]]; then
     STATE_ROOT="$BOOT_BITCH_STATE_ROOT"
@@ -2289,6 +2310,9 @@ mount_target_resolver()
 cleanup()
 {
     local rc=$?
+    # Match cleanup_modern's entry guard: resolver restoration is best-effort,
+    # and no teardown failure may abort before the modern unmount loop.
+    set +e
     if [[ -n "$LEGACY_RESOLVER_DESTINATION" ]]; then
         # A9-09: restore only while the destination still equals the
         # recovery-host resolver (the copy we made).  A destination that was

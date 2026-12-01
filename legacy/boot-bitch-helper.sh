@@ -2943,7 +2943,11 @@ sweep_mount_holders()
     fi
     [[ "$mounted" == true ]] || return 0
 
-    local self="$$" base="$BASHPID" ppid="${PPID:-0}"
+    local self="$$" base="" ppid="${PPID:-0}"
+    # bash 3.1 has no BASHPID.  Resolve THIS shell in the current shell;
+    # never fall back to the broker PID ($$) when running in a subshell.
+    legacy_current_shell_pid || return 0
+    base="$LEGACY_CURRENT_PID"
     local entry pid link target fd pids="" fd_count
     for entry in /proc/[0-9]*; do
         pid="${entry##*/}"
@@ -3023,11 +3027,14 @@ mount_holder_target_matches()
 sweep_own_descendants()
 {
     # Round 60 (Finding 2 — the failure-path mount release): the sweep must
-    # target THIS process's own descendants, so it uses BASHPID, not $$ —
-    # inside a subshell $$ still names the caller's shell (the broker), and
-    # sweeping from $$ there would collect and kill the sweep's own
-    # ancestors.  In the main helper process BASHPID and $$ are the same.
-    local self="$BASHPID" pid descendants=""
+    # target THIS process's own descendants, not $$ — inside a subshell $$
+    # still names the caller's shell (the broker), and sweeping from $$
+    # there would collect and kill the sweep's own ancestors.  The legacy
+    # PID shim reads /proc/self/stat in this shell, never a command-substitution
+    # subshell, and fails closed to a no-sweep when the PID cannot be read.
+    local self="" pid descendants=""
+    legacy_current_shell_pid || return 0
+    self="$LEGACY_CURRENT_PID"
     descendants="$(collect_descendants "$self" 2>/dev/null || true)"
     for pid in $descendants; do
         [[ -n "$pid" && "$pid" =~ ^[0-9]+$ && "$pid" != "$self" ]] || continue
@@ -6639,6 +6646,7 @@ sweep_stale_target_mounts()
 sweep_stale_target_mounts_namespaces()
 {
     local target_disk="$1" target_top="$2" mntinfo pid line left right f s
+    local current_pid=""
     local target source source_dev top ns_id sess_root sess_name
     local -a ns_targets=() ns_sources=() ns_pids=() ns_order=()
     local -a seen_namespaces=() seen_namespaces_keys=()
@@ -6646,6 +6654,8 @@ sweep_stale_target_mounts_namespaces()
 
     command -v nsenter >/dev/null 2>&1 || return 0
     [[ -n "$target_disk" && -n "$target_top" ]] || return 0
+    legacy_current_shell_pid || return 0
+    current_pid="$LEGACY_CURRENT_PID"
 
     for mntinfo in /proc/[0-9]*/mountinfo; do
         [[ -r "$mntinfo" ]] || continue
@@ -6655,7 +6665,7 @@ sweep_stale_target_mounts_namespaces()
             ''|*[!0-9]*) continue ;;
         esac
         # The current namespace is covered by the init-namespace pass above.
-        [[ "$pid" == "$$" || "$pid" == "$BASHPID" ]] && continue
+        [[ "$pid" == "$$" || "$pid" == "$current_pid" ]] && continue
         # Process each mount namespace exactly once: many processes (and all
         # of a thread group's threads) share one namespace, and every detach
         # attempt after the first would only fail with duplicate leak
@@ -19317,7 +19327,7 @@ display_manager_vendor_default_apt()
                     for dm in $(display_manager_metadata_package_names); do
                         if [[ ",$deps," == *",$dm,"* ]]; then
                             depends_candidates+=("$dm")
-                            [[ " ${sources[*]} " != *" $metapkg_source "* ]] && sources+=("$metapkg_source")
+                            [[ " ${sources[*]:-} " != *" $metapkg_source "* ]] && sources+=("$metapkg_source")
                         fi
                     done
                     ;;
@@ -19332,7 +19342,7 @@ display_manager_vendor_default_apt()
                             # Recommends line, and the derived-from wording
                             # must name the metapackage whose metadata it
                             # read, never just the DM package itself.
-                            [[ " ${recommends_sources[*]} " != *" $metapkg_source "* ]] && recommends_sources+=("$metapkg_source")
+                            [[ " ${recommends_sources[*]:-} " != *" $metapkg_source "* ]] && recommends_sources+=("$metapkg_source")
                         fi
                     done
                     ;;
@@ -19357,7 +19367,7 @@ display_manager_vendor_default_apt()
                     for dm in $(display_manager_metadata_package_names); do
                         if [[ ",$deps," == *",$dm,"* ]]; then
                             depends_candidates+=("$dm")
-                            [[ " ${sources[*]} " != *" $task_source "* ]] && sources+=("$task_source")
+                            [[ " ${sources[*]:-} " != *" $task_source "* ]] && sources+=("$task_source")
                         fi
                     done
                     ;;
@@ -19366,7 +19376,7 @@ display_manager_vendor_default_apt()
                     for dm in $(display_manager_metadata_package_names); do
                         if [[ ",$recs," == *",$dm,"* ]]; then
                             recommends_candidates+=("$dm")
-                            [[ " ${recommends_sources[*]} " != *" $task_source "* ]] && recommends_sources+=("$task_source")
+                            [[ " ${recommends_sources[*]:-} " != *" $task_source "* ]] && recommends_sources+=("$task_source")
                         fi
                     done
                     ;;
@@ -19384,7 +19394,7 @@ display_manager_vendor_default_apt()
     # Distinct DM set.
     local -a distinct=()
     for dm in "${merged[@]:-}"; do
-        [[ " ${distinct[*]} " == *" $dm "* ]] && continue
+        [[ " ${distinct[*]:-} " == *" $dm "* ]] && continue
         distinct+=("$dm")
     done
     ((${#distinct[@]} == 1)) || return 0
@@ -19427,7 +19437,7 @@ display_manager_vendor_default_rpm()
     done
     local -a distinct=()
     for dm in "${candidates[@]:-}"; do
-        [[ " ${distinct[*]} " == *" $dm "* ]] && continue
+        [[ " ${distinct[*]:-} " == *" $dm "* ]] && continue
         distinct+=("$dm")
     done
     ((${#distinct[@]} == 1)) || return 0
@@ -65154,6 +65164,27 @@ main()
 # diagnostic_repair_capabilities_modern, mount_special_modern, ..._modern).
 # The modern helper (scripts/boot-bitch-helper.sh) is never modified.
 
+# bash 3.1 has no BASHPID.  Read THIS shell's PID through /proc/self/stat
+# with the read builtin in the current shell, never through a command
+# substitution (which would report the subshell's PID).  The result is handed
+# back in LEGACY_CURRENT_PID because bash 3.1 has no nameref variables.  A
+# failed or malformed read leaves it empty and returns nonzero so every sweep
+# caller can fail closed to a safe no-sweep instead of falling back to $$.
+LEGACY_CURRENT_PID=""
+legacy_current_shell_pid()
+{
+    local stat="" pid=""
+    LEGACY_CURRENT_PID=""
+    [[ -r /proc/self/stat ]] || return 1
+    IFS= read -r stat 2>/dev/null < /proc/self/stat || [[ -n "$stat" ]] || return 1
+    # /proc/self/stat starts with the PID; the following parenthesized comm
+    # may itself contain spaces or ')', so never split the whole line.
+    pid="${stat%% *}"
+    [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+    LEGACY_CURRENT_PID="$pid"
+    return 0
+}
+
 # State root: /run does not exist on Debian Etch; fall back to /var/run.
 if [[ -n "${BOOT_BITCH_STATE_ROOT:-}" ]]; then
     STATE_ROOT="$BOOT_BITCH_STATE_ROOT"
@@ -67426,6 +67457,9 @@ mount_target_resolver()
 cleanup()
 {
     local rc=$?
+    # Match cleanup_modern's entry guard: resolver restoration is best-effort,
+    # and no teardown failure may abort before the modern unmount loop.
+    set +e
     if [[ -n "$LEGACY_RESOLVER_DESTINATION" ]]; then
         # A9-09: restore only while the destination still equals the
         # recovery-host resolver (the copy we made).  A destination that was
