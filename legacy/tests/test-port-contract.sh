@@ -160,6 +160,11 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # round 83b: array [@] expansions 1217 -> 1219 (the greetd post-login
 # session-shell detection — the session-entry and desktop-fact token loops);
 # no other audited count changed.
+# responsiveness round 1: array [@] expansions 1219 -> 1208 and
+# sed -nE 129 -> 128 (the single-pass boot-menu parsers replaced the flat
+# per-line arrays and the GRUB-legacy saved-default reader); legacy_sed_ext
+# 182 -> 181.  The initramfs dedupe's small indexed array is included in the
+# new total; no other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +19' \
     'assoc accesses: bdf_hw +2' \
@@ -186,10 +191,10 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1219' \
+    'array \[@\] expansions \(all forms\) +1208' \
     'mapfile call sites +110' \
     'sed -i -E +12' \
-    'sed -nE +129' \
+    'sed -nE +128' \
     'sed -E +41' \
     'sort -V +23' \
     'date --iso-8601 +5' \
@@ -209,7 +214,7 @@ for rule in \
     'post-rewrite residual: corrupted assoc set +0' \
     'shim calls: legacy_readarray +110' \
     'shim calls: legacy_remount_rw +2' \
-    'shim calls: legacy_sed_ext +182' \
+    'shim calls: legacy_sed_ext +181' \
     'shim calls: legacy_sort_versions +23' \
     'shim calls: legacy_date_iso +5' \
     'shim calls: legacy_lc +86' \

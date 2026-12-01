@@ -83,6 +83,7 @@ private slots:
     void bootEntriesAutoReloadOnTabShow();
     void bootEntriesRefreshScheduledAfterDiagnosticsComplete();
     void bootEntriesFirstScopeVisitLoadsFirmwareAndMenu();
+    void bootEntriesCompoundFallsBackToPlainVerbs();
     void bootEntriesRenderFromCacheAcrossScopeRoundTrip();
     void bootEntriesRoundTripWithPopulatedEntriesDoesNotCrash();
     void bootEntriesMidRequestScopeSwitchDiscardsStaleResult();

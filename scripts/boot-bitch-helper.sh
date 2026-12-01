@@ -1109,7 +1109,7 @@ Usage:
   $PROGRAM_NAME host-diagnose <host-disk> <root-device> <diagnostic|all>
   $PROGRAM_NAME host-default <host-disk> <root-device>
   $PROGRAM_NAME host-shell   <host-disk> <root-device> <command>
-  $PROGRAM_NAME efi-list     <disk> <root-device>
+  $PROGRAM_NAME efi-list     <disk> <root-device> [--include-grub]
   $PROGRAM_NAME grub-list    <disk> <root-device>
   $PROGRAM_NAME extlinux-list <disk> <root-device>
   $PROGRAM_NAME grub-legacy-list <disk> <root-device>
@@ -1325,11 +1325,19 @@ mount_records_prune()
 # parent are excluded; a foreign process is never signalled.
 sweep_mount_holders()
 {
-    local m mounted=false
-    for m in "${MOUNTS[@]:-}"; do
-        [[ -n "$m" ]] || continue
-        mountpoint -q "$m" 2>/dev/null && { mounted=true; break; }
-    done
+    # Optional scope: cleanup calls this only AFTER the plain non-lazy umount
+    # of one mount failed.  Restrict both the liveness check and the holder
+    # match to that exact mount so every other recorded mount still gets its
+    # own cheap plain-umount-first attempt, and no unrelated process is swept.
+    local only_mount="${1:-}" m mounted=false
+    if [[ -n "$only_mount" ]]; then
+        mountpoint -q "$only_mount" 2>/dev/null && mounted=true
+    else
+        for m in "${MOUNTS[@]:-}"; do
+            [[ -n "$m" ]] || continue
+            mountpoint -q "$m" 2>/dev/null && { mounted=true; break; }
+        done
+    fi
     [[ "$mounted" == true ]] || return 0
 
     local self="$$" base="$BASHPID" ppid="${PPID:-0}"
@@ -1341,7 +1349,7 @@ sweep_mount_holders()
         for link in cwd root exe; do
             target="$(readlink -- "$entry/$link" 2>/dev/null || true)"
             target="${target% (deleted)}"
-            if mount_holder_target_matches "$target"; then
+            if mount_holder_target_matches "$target" "$only_mount"; then
                 pids+=" $pid"
                 break
             fi
@@ -1355,7 +1363,7 @@ sweep_mount_holders()
             (( ++fd_count <= 512 )) || break
             target="$(readlink -- "$fd" 2>/dev/null || true)"
             target="${target% (deleted)}"
-            if mount_holder_target_matches "$target"; then
+            if mount_holder_target_matches "$target" "$only_mount"; then
                 pids+=" $pid"
                 break
             fi
@@ -1383,8 +1391,14 @@ sweep_mount_holders()
 # foreign mount of the same filesystem is deliberately excluded).
 mount_holder_target_matches()
 {
-    local target="$1" m
+    local target="$1" only_mount="${2:-}" m
     [[ -n "$target" && "$target" == /* ]] || return 1
+    if [[ -n "$only_mount" ]]; then
+        case "$target/" in
+            "$only_mount/"*) return 0 ;;
+        esac
+        return 1
+    fi
     for m in "${MOUNTS[@]:-}"; do
         [[ -n "$m" ]] || continue
         case "$target/" in
@@ -1451,13 +1465,11 @@ cleanup()
     # the failure exits exactly like the success paths; the no-lazy rule is
     # unchanged.
     sweep_own_descendants
-    # Round 76 (the dkms failure-path mount release — the user's live
-    # finding): the descendant sweep cannot reach a REPARENTED stray (the
-    # failed apply's build/scan children adopted by the init namespace), which
-    # kept the session mounts busy on the user's exit-100 dkms repair.  The
-    # holder scan reaps the exact processes still using the helper's own
-    # session mounts, so the release applies to every failure exit.
-    sweep_mount_holders
+    # Round 76's reparented-holder fallback is deliberately deferred until a
+    # plain non-lazy umount below actually fails.  A clean release must not pay
+    # for the system-wide /proc holder scan; a busy mount still gets the exact
+    # holder sweep before the bounded plain-umount retries and MOUNT_LEAK
+    # evidence, with no lazy detach and no recursive delete through a mount.
 
     # Read-only diagnostics, validation and rollback preflight must remain
     # genuinely read-only.  Append the helper log into the repaired system only
@@ -1506,6 +1518,14 @@ cleanup()
             # `btrfs check` fails "Device or resource busy".  Fail closed instead:
             # keep the mount visible and leave explicit leak evidence.
             umount "$mountpoint" 2>/dev/null || true
+            if mountpoint -q "$mountpoint" 2>/dev/null; then
+                # The cheap release failed: only now pay for the exact-holder
+                # /proc sweep, scoped to this mount.  The descendant sweep above
+                # cannot reach a reparented stray from a failed apply; this
+                # fallback kills that holder and the plain retries below then
+                # detach the same mount, never a foreign mount of the device.
+                sweep_mount_holders "$mountpoint"
+            fi
             # Round 47: a force-stopped File Copy aborts while its in-flight
             # rsync/tee is still in its kernel teardown, so the first plain
             # umount can transiently fail busy even though the tree is reaped
@@ -18529,7 +18549,17 @@ confirm_display_manager_switch()
     fi
     prompt_text+=$'\n'
     prompt_text+="Answer: type y or yes to proceed with the switch; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave the current manager unchanged."
-    helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    # helper_menu_prompt succeeds for ANY non-empty answer; acceptance is a
+    # separate decision.  Mirror confirm_mutating_stage: only y/Y/yes proceeds.
+    # Every other answer (including n/no) declines, so the caller re-displays
+    # the walk-through menu and never reaches the mutation.
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
 }
 
 # Round 194 (ITEM 2): pre-seed the TARGET's own debconf so the dpkg "which
@@ -41181,34 +41211,48 @@ diagnostic_numlock()
 
     # --- the early-mechanism facts (the numlock-specific reads) ----------
     # Round 31 (the Fedora finding): the listing spans EVERY installed image
-    # (the lexically-first match can be a stale image) and is not truncated —
-    # the per-image greps stream directly.
-    local img="" initrd_readable=no
+    # (the lexically-first match can be a stale image) and is not truncated.
+    # The overlapping initramfs globs are deduplicated first, then ONE listing
+    # per unique image feeds all three proofs.  Besides avoiding three full
+    # decompressions per proof, the captured listing removes the old
+    # `producer | grep -q` SIGPIPE false-negative when a proof matched early.
+    local img="" existing="" duplicate=0 listing="" initrd_readable=no
     local initrd_numlock=absent initrd_setleds=absent initrd_kbdmode=absent
+    local -a image_paths=()
     for img in "$TARGET_ROOT"/boot/initrd.img-* "$TARGET_ROOT"/boot/initrd-*.img \
                "$TARGET_ROOT"/boot/initramfs-*.img "$TARGET_ROOT"/boot/initramfs-*; do
         [[ -f "$img" ]] || continue
+        duplicate=0
+        for existing in "${image_paths[@]:-}"; do
+            if [[ "$existing" == "$img" ]]; then
+                duplicate=1
+                break
+            fi
+        done
+        if (( duplicate == 1 )); then
+            continue
+        fi
+        image_paths+=("$img")
+    done
+    for img in "${image_paths[@]:-}"; do
+        [[ -n "$img" ]] || continue
+        listing=""
         if command -v lsinitramfs >/dev/null 2>&1; then
-            lsinitramfs "$img" 2>/dev/null | grep -qE 'numlock-on|bb-numlock' && initrd_numlock=present
-            lsinitramfs "$img" 2>/dev/null | grep -qE '(^|/)setleds$' && initrd_setleds=present
-            lsinitramfs "$img" 2>/dev/null | grep -qE '(^|/)kbd_mode$' && initrd_kbdmode=present
+            listing="$(lsinitramfs "$img" 2>/dev/null || true)"
             initrd_readable=yes
         elif command -v lsinitrd >/dev/null 2>&1; then
-            lsinitrd "$img" 2>/dev/null | grep -qE 'numlock-on|bb-numlock' && initrd_numlock=present
-            lsinitrd "$img" 2>/dev/null | grep -qE '(^|/)setleds$' && initrd_setleds=present
-            lsinitrd "$img" 2>/dev/null | grep -qE '(^|/)kbd_mode$' && initrd_kbdmode=present
+            listing="$(lsinitrd "$img" 2>/dev/null || true)"
             initrd_readable=yes
         elif command -v lsinitcpio >/dev/null 2>&1; then
-            lsinitcpio "$img" 2>/dev/null | grep -qE 'numlock-on|bb-numlock' && initrd_numlock=present
-            lsinitcpio "$img" 2>/dev/null | grep -qE '(^|/)setleds$' && initrd_setleds=present
-            lsinitcpio "$img" 2>/dev/null | grep -qE '(^|/)kbd_mode$' && initrd_kbdmode=present
+            listing="$(lsinitcpio "$img" 2>/dev/null || true)"
             initrd_readable=yes
         elif command -v zcat >/dev/null 2>&1 && command -v cpio >/dev/null 2>&1; then
-            zcat "$img" 2>/dev/null | cpio -t 2>/dev/null | grep -qE 'numlock-on|bb-numlock' && initrd_numlock=present
-            zcat "$img" 2>/dev/null | cpio -t 2>/dev/null | grep -qE '(^|/)setleds$' && initrd_setleds=present
-            zcat "$img" 2>/dev/null | cpio -t 2>/dev/null | grep -qE '(^|/)kbd_mode$' && initrd_kbdmode=present
+            listing="$(zcat "$img" 2>/dev/null | cpio -t 2>/dev/null || true)"
             initrd_readable=yes
         fi
+        grep -qE 'numlock-on|bb-numlock' <<<"$listing" && initrd_numlock=present
+        grep -qE '(^|/)setleds$' <<<"$listing" && initrd_setleds=present
+        grep -qE '(^|/)kbd_mode$' <<<"$listing" && initrd_kbdmode=present
     done
 
     local hook=absent
@@ -59368,9 +59412,11 @@ efi_list_print_entry()
 # writes efivars.
 run_efi_list()
 {
-    local raw_disk="$1" raw_root="$2" current current_order id line
+    local raw_disk="$1" raw_root="$2" include_grub="${3:-}" current current_order id line
     local -a order_ids=()
     local -A emitted=()
+    [[ -z "$include_grub" || "$include_grub" == --include-grub ]] \
+        || fail "efi-list accepts only --include-grub as an optional argument."
 
     CURRENT_STAGE="boot entries list"
     if is_running_host_target "$raw_disk" "$raw_root"; then
@@ -59408,6 +59454,15 @@ run_efi_list()
         emitted["$id"]=1
         efi_list_print_entry "$line" unlisted
     done < <(sed -nE '/^Boot[0-9A-Fa-f]{4}\*?[[:space:]]/p' <<<"$current")
+
+    if [[ "$include_grub" == --include-grub ]]; then
+        # Compound inventory: the preparation above already mounted the target
+        # root, /boot and the ESP candidates read-only.  Reuse that exact state
+        # for the immediately following GRUB evidence instead of preparing and
+        # tearing down the same target twice.  Output stays the ordinary
+        # efi-list transcript followed by the ordinary grub-list transcript.
+        run_grub_list "$raw_disk" "$raw_root" prepared
+    fi
     return 0
 }
 
@@ -59456,30 +59511,35 @@ grub_list_entry_configfile()
 
 run_grub_list()
 {
-    local raw_disk="$1" raw_root="$2" config="" line="" title="" cls="" id=""
+    local raw_disk="$1" raw_root="$2" prepared="${3:-}" config="" line="" title="" cls="" id=""
     local foreign="" default_mark="" i=""
     local grub_default="" saved_entry="" match_value="" label="" default_index=-1
     local grub_esp_partuuid="" grub_esp_model=""
-    local depth="" kind="" opens="" closes="" brace_depth=0 submenu_depth=0 if_depth=0 wrapped=""
-    local sub_index="" cfg_path=""
+    local depth="" kind="" cfg_path="" wrapped=""
     local -a titles=() classes=() ids=() foreign_flags=() depths=() kinds=()
-    local -a wrapped_flags=() configfiles=() submenu_open_depths=() submenu_open_indices=()
+    local -a wrapped_flags=() configfiles=()
+    [[ -z "$prepared" || "$prepared" == prepared ]] \
+        || fail "grub-list accepts only the internal 'prepared' reuse mode."
 
     CURRENT_STAGE="GRUB menu list"
     if is_running_host_target "$raw_disk" "$raw_root"; then
         RUNNING_HOST_MODE=1
-        prepare_running_host "$raw_disk" "$raw_root" no
+        [[ "$prepared" == prepared ]] || prepare_running_host "$raw_disk" "$raw_root" no
     else
         RUNNING_HOST_MODE=0
-        # U7@home (Finding B): the GRUB menu lives in the @ view and /boot —
-        # skip the fstab subvolume/data mounts (the read-only boot inventory
-        # class; the browse and the diagnostics keep the full set).
-        prepare_target ro skip-fstab
-        # The GRUB config lives on /boot, which is a SEPARATE filesystem on
-        # split-partition layouts.  prepare_target ro only mounts the root;
-        # mount the /boot entry read-only exactly as run_target_diagnostic does
-        # so the config below resolves instead of reporting "(not found)".
-        mount_target_boot_entry "/boot" ro
+        if [[ "$prepared" != prepared ]]; then
+            # U7@home (Finding B): the GRUB menu lives in the @ view and /boot —
+            # skip the fstab subvolume/data mounts (the read-only boot inventory
+            # class; the browse and the diagnostics keep the full set).
+            prepare_target ro skip-fstab
+            # The GRUB config lives on /boot, which is a SEPARATE filesystem on
+            # split-partition layouts.  prepare_target ro only mounts the root;
+            # mount the /boot entry read-only exactly as run_target_diagnostic does
+            # so the config below resolves instead of reporting "(not found)".
+            mount_target_boot_entry "/boot" ro
+        fi
+        # efi-list --include-grub already ran prepare_target_efi_readonly:
+        # root, /boot and every ESP candidate are mounted read-only exactly once.
     fi
 
     config="$(grub_config_path)"
@@ -59500,90 +59560,151 @@ run_grub_list()
     printf 'GRUB esp: %s\n' "$grub_esp_partuuid"
     printf 'GRUB drive: %s\n' "$grub_esp_model"
 
-    # Parse menuentry/submenu declarations in file order (never sorted or
-    # deduped): the menu order is exactly what the user wants to confirm.
-    # Submenu nesting is tracked via brace depth: grub.cfg uses `{`/`}` for
-    # menuentry, submenu and `function` bodies while `if`/`else` use
-    # `then`/`fi` (no braces), so `submenu {` blocks are the only constructs
-    # that open a deeper nesting level for their children.
-    while IFS= read -r line; do
-        if [[ "$line" =~ ^[[:space:]]*submenu[[:space:]] ]]; then
-            kind="submenu"
-            depth="$submenu_depth"
-            submenu_open_depths+=("$brace_depth")
-            submenu_depth=$((submenu_depth + 1))
-        elif [[ "$line" =~ ^[[:space:]]*menuentry[[:space:]] ]]; then
-            kind="menuentry"
-            depth="$submenu_depth"
-        else
-            kind=""
-            depth=""
-        fi
-        # Round 79 (plan-boot-menu-reorder): a depth-0 entry inside an
-        # `if … then / fi` wrapper (the 30_uefi-firmware / 31_efi_bootnext
-        # shape) is PINNED — the reorder never moves it out of its
-        # conditional.  The if/fi depth tracks only the top level (brace
-        # depth 0); conditionals inside a menuentry body never gate a
-        # depth-0 unit.
-        if [[ -n "$kind" ]]; then
-            if (( brace_depth == 0 && if_depth > 0 )); then
-                wrapped=1
-            else
-                wrapped=0
-            fi
-            title="$(grub_list_entry_title "$line" || true)"
-            cls="$(grub_list_entry_class "$line" || true)"
-            id="$(grub_list_entry_id "$line" || true)"
-            if grub_entry_is_foreign "$title $id"; then
-                foreign=1
-            else
-                foreign=0
-            fi
-            titles+=("$title")
-            classes+=("$cls")
-            ids+=("$id")
-            foreign_flags+=("$foreign")
-            depths+=("$depth")
-            kinds+=("$kind")
-            wrapped_flags+=("$wrapped")
-            configfiles+=("")
-            if [[ "$kind" == submenu ]]; then
-                # Remember this submenu's row index so a later configfile
-                # directive inside its body can be associated with it. The
-                # index is the row being appended (current titles size).
-                submenu_open_indices+=("$(( ${#titles[@]} - 1 ))")
-            fi
-        fi
-        # A `configfile` directive inside a submenu body names the external
-        # config the submenu loads (e.g. grub-btrfs.cfg snapshots): the
-        # submenu has no menuentry children of its own, so surface the target
-        # path on the submenu row. First occurrence wins (only the first
-        # configfile per submenu body is captured).
-        if (( submenu_depth > 0 )) && (( ${#submenu_open_indices[@]} > 0 )); then
-            cfg_path="$(grub_list_entry_configfile "$line" || true)"
-            if [[ -n "$cfg_path" ]]; then
-                sub_index="${submenu_open_indices[${#submenu_open_indices[@]} - 1]}"
-                if [[ -n "$sub_index" && -z "${configfiles[$sub_index]}" ]]; then
-                    configfiles[$sub_index]="$cfg_path"
-                fi
-            fi
-        fi
-        opens="$(tr -cd '{' <<<"$line" | wc -c)"
-        closes="$(tr -cd '}' <<<"$line" | wc -c)"
-        brace_depth=$((brace_depth + opens - closes))
-        if (( brace_depth == 0 )); then
-            if [[ "$line" =~ ^[[:space:]]*if[[:space:]] ]]; then
-                if_depth=$((if_depth + 1))
-            elif [[ "$line" =~ ^[[:space:]]*fi[[:space:]]*$ ]]; then
-                (( if_depth > 0 )) && if_depth=$((if_depth - 1))
-            fi
-        fi
-        while (( ${#submenu_open_depths[@]} > 0 )) && (( brace_depth <= submenu_open_depths[${#submenu_open_depths[@]} - 1] )); do
-            unset "submenu_open_depths[${#submenu_open_depths[@]} - 1]"
-            unset "submenu_open_indices[${#submenu_open_indices[@]} - 1]"
-            submenu_depth=$((submenu_depth - 1))
-        done
-    done < "$TARGET_ROOT$config"
+    # Parse the complete config in ONE structured awk pass.  Besides the
+    # declaration fields, this computes literal brace depth, submenu/configfile
+    # association, conditional-wrapper pinning and the foreign flag without
+    # spawning sed/grep/tr/wc pipelines per line.  The intermediate unit
+    # separator is non-whitespace so empty fields survive the Bash read exactly;
+    # the public TAB protocol emitted below is unchanged byte-for-byte.
+    while IFS=$'\034' read -r title cls id foreign depth kind cfg_path wrapped; do
+        [[ -n "$kind" ]] || continue
+        titles+=("$title")
+        classes+=("$cls")
+        ids+=("$id")
+        foreign_flags+=("$foreign")
+        depths+=("$depth")
+        kinds+=("$kind")
+        configfiles+=("$cfg_path")
+        wrapped_flags+=("$wrapped")
+    done < <(awk '
+        function ltrim(s) { sub(/^[ \t]+/, "", s); return s }
+        function decl_kind(s, t) {
+            t = ltrim(s)
+            if (t ~ /^submenu[ \t]/) return "submenu"
+            if (t ~ /^menuentry[ \t]/) return "menuentry"
+            return ""
+        }
+        function decl_title(s, rest, q, quote_pos) {
+            rest = ltrim(s)
+            sub(/^(menuentry|submenu)[ \t]+/, "", rest)
+            q = substr(rest, 1, 1)
+            if (q != "\047" && q != "\"") return ""
+            rest = substr(rest, 2)
+            quote_pos = index(rest, q)
+            if (quote_pos == 0) return ""
+            return substr(rest, 1, quote_pos - 1)
+        }
+        function decl_class(s, token) {
+            if (!match(s, /--class[ \t]+[^ \t]+/)) return ""
+            token = substr(s, RSTART, RLENGTH)
+            sub(/^--class[ \t]+/, "", token)
+            sub(/\{$/, "", token)
+            return token
+        }
+        function decl_id(s, rest, q, quote_pos, id) {
+            rest = s
+            id = ""
+            while (match(rest, /\$menuentry_id_option/)) {
+                rest = substr(rest, RSTART + RLENGTH)
+                sub(/^[ \t]+/, "", rest)
+                q = substr(rest, 1, 1)
+                if (q == "\047" || q == "\"") {
+                    quote_pos = index(substr(rest, 2), q)
+                    if (quote_pos > 0) id = substr(rest, 2, quote_pos - 1)
+                }
+                if (length(rest) <= 1) break
+            }
+            return id
+        }
+        function decl_configfile(s, rest, q, body, single, double, quote_pos, value) {
+            rest = s
+            value = ""
+            while (match(rest, /configfile[ \t]+["\047]/)) {
+                q = substr(rest, RSTART + RLENGTH - 1, 1)
+                body = substr(rest, RSTART + RLENGTH)
+                single = index(body, "\047")
+                double = index(body, "\"")
+                if (single == 0 && double == 0) {
+                    rest = body
+                    continue
+                }
+                if (single > 0 && (double == 0 || single < double)) quote_pos = single
+                else quote_pos = double
+                value = substr(body, 1, quote_pos - 1)
+                rest = substr(body, quote_pos + 1)
+            }
+            return value
+        }
+        BEGIN {
+            brace_depth = 0
+            submenu_depth = 0
+            if_depth = 0
+            stack_n = 0
+            row_count = 0
+            SEP = "\034"
+        }
+        {
+            line = $0
+            kind = decl_kind(line)
+            depth = ""
+            if (kind == "submenu") {
+                depth = submenu_depth
+                stack_n++
+                open_depth[stack_n] = brace_depth
+                open_index[stack_n] = row_count
+                submenu_depth++
+            } else if (kind == "menuentry") {
+                depth = submenu_depth
+            }
+
+            if (kind != "") {
+                wrapped = (brace_depth == 0 && if_depth > 0) ? 1 : 0
+                title = decl_title(line)
+                cls = decl_class(line)
+                id = decl_id(line)
+                foreign = ((title " " id) ~ /\(on \/dev\/|osprober-/) ? 1 : 0
+                titles[row_count] = title
+                classes[row_count] = cls
+                ids[row_count] = id
+                foreign_flags[row_count] = foreign
+                depths[row_count] = depth
+                kinds[row_count] = kind
+                configfiles[row_count] = ""
+                wrapped_flags[row_count] = wrapped
+                row_count++
+            }
+
+            if (submenu_depth > 0 && stack_n > 0) {
+                cfg_path = decl_configfile(line)
+                if (cfg_path != "" && configfiles[open_index[stack_n]] == "")
+                    configfiles[open_index[stack_n]] = cfg_path
+            }
+
+            opens = 0
+            closes = 0
+            for (char_index = 1; char_index <= length(line); char_index++) {
+                char = substr(line, char_index, 1)
+                if (char == "{") opens++
+                else if (char == "}") closes++
+            }
+            brace_depth += opens - closes
+            if (brace_depth == 0) {
+                if (line ~ /^[ \t]*if[ \t]/) if_depth++
+                else if (line ~ /^[ \t]*fi[ \t]*$/ && if_depth > 0) if_depth--
+            }
+            while (stack_n > 0 && brace_depth <= open_depth[stack_n]) {
+                stack_n--
+                submenu_depth--
+            }
+        }
+        END {
+            for (i = 0; i < row_count; i++) {
+                printf "%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s\n", \
+                    titles[i], SEP, classes[i], SEP, ids[i], SEP, foreign_flags[i], SEP, \
+                    depths[i], SEP, kinds[i], SEP, configfiles[i], SEP, wrapped_flags[i]
+            }
+        }
+    ' "$TARGET_ROOT$config")
 
     # Best-effort default entry.  GRUB_DEFAULT=saved resolves through the
     # grubenv saved_entry; a bare title/id string matches a title or id; a bare
@@ -60138,10 +60259,7 @@ extlinux_list_menu_title()
 run_extlinux_list()
 {
     local raw_disk="$1" raw_root="$2"
-    local config="" candidate="" line="" extracted=""
-    local label="" menu_label="" kernel="" initrd=""
-    local default_name="" menu_title="" default_index=-1 i="" default_mark=0
-    local -a labels=() menu_labels=() kernels=() initrds=()
+    local config="" candidate=""
 
     CURRENT_STAGE="extlinux menu list"
     if is_running_host_target "$raw_disk" "$raw_root"; then
@@ -60174,99 +60292,96 @@ run_extlinux_list()
     fi
     printf 'EXTLINUX config: %s\n' "$config"
 
-    default_name=""
-    menu_title=""
-    label=""
-    menu_label=""
-    kernel=""
-    initrd=""
-
-    # Parse LABEL blocks in file order (never sorted or deduped): the menu
-    # order is exactly what the user wants to confirm.  Each LABEL block is a
-    # flat run of directive lines; the first occurrence of each directive wins
-    # (extlinux.conf conventionally carries one KERNEL/INITRD/MENU LABEL per
-    # block).  DEFAULT and MENU TITLE are captured from the header (before the
-    # first LABEL), matching how update-extlinux emits them.
-    while IFS= read -r line; do
-        if [[ "$line" =~ ^[[:space:]]*LABEL[[:space:]] ]]; then
-            # Flush the previous block (if any), then begin the new one.
-            if [[ -n "$label" ]]; then
-                labels+=("$label")
-                menu_labels+=("$menu_label")
-                kernels+=("$kernel")
-                initrds+=("$initrd")
-            fi
-            label="$(extlinux_list_label "$line" || true)"
-            menu_label=""
-            kernel=""
-            initrd=""
-            continue
-        fi
-        if [[ -z "$label" ]]; then
-            # Header directives (before the first LABEL block).
-            if [[ -z "$default_name" ]]; then
-                default_name="$(extlinux_list_default_name "$line" || true)"
-            fi
-            if [[ -z "$menu_title" ]]; then
-                menu_title="$(extlinux_list_menu_title "$line" || true)"
-            fi
-            continue
-        fi
-        # Within a LABEL block: collect each directive once (first wins).
-        if [[ -z "$menu_label" ]]; then
-            extracted="$(extlinux_list_menu_label "$line" || true)"
-            if [[ -n "$extracted" ]]; then
-                menu_label="$extracted"
-                continue
-            fi
-        fi
-        if [[ -z "$kernel" ]]; then
-            extracted="$(extlinux_list_kernel "$line" || true)"
-            if [[ -n "$extracted" ]]; then
-                kernel="$extracted"
-                continue
-            fi
-        fi
-        if [[ -z "$initrd" ]]; then
-            extracted="$(extlinux_list_initrd "$line" || true)"
-            if [[ -n "$extracted" ]]; then
-                initrd="$extracted"
-                continue
-            fi
-        fi
-    done < "$TARGET_ROOT$config"
-
-    # Flush the final block (a config with no LABEL at all yields no rows).
-    if [[ -n "$label" ]]; then
-        labels+=("$label")
-        menu_labels+=("$menu_label")
-        kernels+=("$kernel")
-        initrds+=("$initrd")
-    fi
-
-    printf 'EXTLINUX menu title: %s\n' "$menu_title"
-    printf 'EXTLINUX default: %s\n' "$default_name"
-
-    # Resolve the DEFAULT header label to its row index.  Only a label that is
-    # actually listed is marked default; an unknown/absent DEFAULT marks none.
-    default_index=-1
-    if [[ -n "$default_name" ]]; then
-        for i in "${!labels[@]}"; do
-            if [[ "${labels[$i]}" == "$default_name" ]]; then
-                default_index=$i
-                break
-            fi
-        done
-    fi
-
-    for i in "${!labels[@]}"; do
-        menu_label="${menu_labels[$i]}"
-        [[ -z "$menu_label" ]] && menu_label="${labels[$i]}"
-        default_mark=0
-        [[ "$i" -eq "$default_index" ]] && default_mark=1
-        printf '%s\t%s\t%s\t%s\t%s\n' \
-            "${labels[$i]}" "$menu_label" "${kernels[$i]}" "${initrds[$i]}" "$default_mark"
-    done
+    # One structured pass emits the existing protocol verbatim: header first,
+    # then LABEL blocks in file order with first-directive-wins semantics and
+    # the DEFAULT annotation.  No per-line sed/head pipeline is spawned.
+    awk '
+        function first_token(line, keyword, rest) {
+            rest = line
+            sub("^[ \\t]*" keyword "[ \\t]+", "", rest)
+            sub(/[ \t].*$/, "", rest)
+            return rest
+        }
+        function remainder(line, keyword, rest) {
+            rest = line
+            sub("^[ \\t]*" keyword "[ \\t]+", "", rest)
+            return rest
+        }
+        function flush_entry() {
+            if (label == "") return
+            labels[entry_count] = label
+            menu_labels[entry_count] = menu_label
+            kernels[entry_count] = kernel
+            initrds[entry_count] = initrd
+            entry_count++
+        }
+        BEGIN {
+            label = ""
+            default_name = ""
+            menu_title = ""
+            default_index = -1
+            entry_count = 0
+        }
+        {
+            line = $0
+            if (line ~ /^[ \t]*LABEL[ \t]/) {
+                flush_entry()
+                label = first_token(line, "LABEL")
+                menu_label = ""
+                kernel = ""
+                initrd = ""
+                next
+            }
+            if (label == "") {
+                if (default_name == "" && line ~ /^[ \t]*DEFAULT[ \t]/) {
+                    extracted = first_token(line, "DEFAULT")
+                    if (extracted != "") default_name = extracted
+                }
+                if (menu_title == "" && line ~ /^[ \t]*MENU[ \t]+TITLE[ \t]/) {
+                    extracted = remainder(line, "MENU[ \\t]+TITLE")
+                    if (extracted != "") menu_title = extracted
+                }
+                next
+            }
+            if (menu_label == "" && line ~ /^[ \t]*MENU[ \t]+LABEL[ \t]/) {
+                extracted = remainder(line, "MENU[ \\t]+LABEL")
+                if (extracted != "") {
+                    menu_label = extracted
+                    next
+                }
+            }
+            if (kernel == "" && line ~ /^[ \t]*(KERNEL|LINUX)[ \t]/) {
+                extracted = line
+                sub(/^[ \t]*(KERNEL|LINUX)[ \t]+/, "", extracted)
+                sub(/[ \t].*$/, "", extracted)
+                if (extracted != "") {
+                    kernel = extracted
+                    next
+                }
+            }
+            if (initrd == "" && line ~ /^[ \t]*INITRD[ \t]/) {
+                extracted = first_token(line, "INITRD")
+                if (extracted != "") {
+                    initrd = extracted
+                    next
+                }
+            }
+        }
+        END {
+            flush_entry()
+            for (i = 0; i < entry_count; i++) {
+                if (default_index < 0 && default_name != "" && labels[i] == default_name)
+                    default_index = i
+            }
+            printf "EXTLINUX menu title: %s\n", menu_title
+            printf "EXTLINUX default: %s\n", default_name
+            for (i = 0; i < entry_count; i++) {
+                menu_label = (menu_labels[i] == "" ? labels[i] : menu_labels[i])
+                default_mark = (i == default_index ? 1 : 0)
+                printf "%s\t%s\t%s\t%s\t%s\n", labels[i], menu_label, kernels[i], initrds[i], default_mark
+            }
+        }
+    ' "$TARGET_ROOT$config"
     return 0
 }
 
@@ -60317,10 +60432,6 @@ run_grub_legacy_list()
 {
     local raw_disk="$1" raw_root="$2"
     local config="/boot/grub/menu.lst"
-    local line="" extracted=""
-    local title="" kernel="" initrd=""
-    local default_index=-1 default_saved=0 i="" default_mark=0
-    local -a titles=() kernels=() initrds=()
 
     CURRENT_STAGE="GRUB legacy menu list"
     if is_running_host_target "$raw_disk" "$raw_root"; then
@@ -60345,97 +60456,98 @@ run_grub_legacy_list()
     fi
     printf 'GRUB legacy config: %s\n' "$config"
 
-    title=""
-    kernel=""
-    initrd=""
-    default_index=-1
-    default_saved=0
+    local saved_default_file=""
+    [[ -r "$TARGET_ROOT/boot/grub/default" ]] && saved_default_file="$TARGET_ROOT/boot/grub/default"
 
-    # Parse title blocks in file order (never sorted or deduped): the menu
-    # order is exactly what the user wants to confirm.  Each title block is a
-    # flat run of directive lines; the first occurrence of kernel/initrd wins.
-    # The header (before the first title) captures the `default` directive;
-    # `default saved` is resolved afterwards through /boot/grub/default.
-    while IFS= read -r line; do
-        [[ "$line" =~ ^[[:space:]]*# ]] && continue
-        if [[ "$line" =~ ^[[:space:]]*title[[:space:]] ]]; then
-            # Flush the previous entry (if any), then begin the new one.
-            if [[ -n "$title" ]]; then
-                titles+=("$title")
-                kernels+=("$kernel")
-                initrds+=("$initrd")
-            fi
-            title="$(grub_legacy_list_title "$line" || true)"
-            kernel=""
-            initrd=""
-            continue
-        fi
-        if [[ -z "$title" ]]; then
-            # Header directives (before the first title block).
-            if [[ "$line" =~ ^[[:space:]]*default[[:space:]] ]] && (( default_index < 0 )) && (( default_saved == 0 )); then
-                if [[ "$line" =~ ^[[:space:]]*default[[:space:]]+saved[[:space:]]*$ ]]; then
-                    default_saved=1
-                else
-                    extracted="$(grub_legacy_list_default_index "$line" || true)"
-                    if [[ -n "$extracted" ]]; then
-                        default_index="$extracted"
-                    fi
-                fi
-            fi
-            continue
-        fi
-        # Within a title block: collect each directive once (first wins).
-        if [[ -z "$kernel" ]]; then
-            extracted="$(grub_legacy_list_kernel "$line" || true)"
-            if [[ -n "$extracted" ]]; then
-                kernel="$extracted"
-                continue
-            fi
-        fi
-        if [[ -z "$initrd" ]]; then
-            extracted="$(grub_legacy_list_initrd "$line" || true)"
-            if [[ -n "$extracted" ]]; then
-                initrd="$extracted"
-                continue
-            fi
-        fi
-    done < "$TARGET_ROOT$config"
-
-    # Flush the final entry (a config with no title at all yields no rows).
-    if [[ -n "$title" ]]; then
-        titles+=("$title")
-        kernels+=("$kernel")
-        initrds+=("$initrd")
-    fi
-
-    # Resolve `default saved` from /boot/grub/default (a plain text file holding
-    # the 0-based saved index).  Best-effort: an absent/unreadable/non-numeric
-    # value marks no row.
-    if (( default_saved == 1 )); then
-        extracted="$(sed -nE 's/^[[:space:]]*([0-9]+)[[:space:]]*$/\1/p' \
-            "$TARGET_ROOT/boot/grub/default" 2>/dev/null | head -n1 || true)"
-        if [[ -n "$extracted" ]]; then
-            default_index="$extracted"
-        else
-            default_index=-1
-        fi
-    fi
-
-    # Only an index that actually resolves to a known entry is marked default.
-    (( default_index >= 0 && default_index < ${#titles[@]} )) || default_index=-1
-
-    if (( default_index >= 0 )); then
-        printf 'GRUB legacy default: %s\n' "$default_index"
-    else
-        printf 'GRUB legacy default: \n'
-    fi
-
-    for i in "${!titles[@]}"; do
-        default_mark=0
-        [[ "$i" -eq "$default_index" ]] && default_mark=1
-        printf '%s\t%s\t%s\t%s\n' \
-            "${titles[$i]}" "${kernels[$i]}" "${initrds[$i]}" "$default_mark"
-    done
+    # One structured pass over menu.lst (plus the optional saved-default file)
+    # emits the same protocol: first kernel/initrd per title block, file order,
+    # and the best-effort default annotation.  Kernel options are never exposed.
+    awk -v saved_default_file="$saved_default_file" '
+        function first_token(line, keyword, rest) {
+            rest = line
+            sub("^[ \\t]*" keyword "[ \\t]+", "", rest)
+            sub(/[ \t].*$/, "", rest)
+            return rest
+        }
+        function remainder(line, keyword, rest) {
+            rest = line
+            sub("^[ \\t]*" keyword "[ \\t]+", "", rest)
+            return rest
+        }
+        function flush_entry() {
+            if (title == "") return
+            titles[entry_count] = title
+            kernels[entry_count] = kernel
+            initrds[entry_count] = initrd
+            entry_count++
+        }
+        BEGIN {
+            title = ""
+            default_index = -1
+            default_saved = 0
+            entry_count = 0
+        }
+        {
+            line = $0
+            if (line ~ /^[ \t]*#/) next
+            if (line ~ /^[ \t]*title[ \t]/) {
+                flush_entry()
+                title = remainder(line, "title")
+                kernel = ""
+                initrd = ""
+                next
+            }
+            if (title == "") {
+                if (line ~ /^[ \t]*default[ \t]/ && default_index < 0 && default_saved == 0) {
+                    if (line ~ /^[ \t]*default[ \t]+saved[ \t]*$/) {
+                        default_saved = 1
+                    } else {
+                        extracted = first_token(line, "default")
+                        if (extracted ~ /^[0-9]+$/) default_index = extracted
+                    }
+                }
+                next
+            }
+            if (kernel == "" && line ~ /^[ \t]*kernel[ \t]/) {
+                extracted = first_token(line, "kernel")
+                if (extracted != "") {
+                    kernel = extracted
+                    next
+                }
+            }
+            if (initrd == "" && line ~ /^[ \t]*initrd[ \t]/) {
+                extracted = first_token(line, "initrd")
+                if (extracted != "") {
+                    initrd = extracted
+                    next
+                }
+            }
+        }
+        END {
+            flush_entry()
+            if (default_saved == 1) {
+                default_index = -1
+                if (saved_default_file != "") {
+                    while ((getline saved_line < saved_default_file) > 0) {
+                        if (saved_line ~ /^[ \t]*[0-9]+[ \t]*$/) {
+                            default_index = saved_line
+                            sub(/^[ \t]+/, "", default_index)
+                            sub(/[ \t]+$/, "", default_index)
+                            break
+                        }
+                    }
+                    close(saved_default_file)
+                }
+            }
+            if (default_index < 0 || default_index >= entry_count) default_index = -1
+            if (default_index >= 0) printf "GRUB legacy default: %s\n", default_index
+            else printf "GRUB legacy default: \n"
+            for (i = 0; i < entry_count; i++) {
+                default_mark = (i == default_index ? 1 : 0)
+                printf "%s\t%s\t%s\t%s\n", titles[i], kernels[i], initrds[i], default_mark
+            }
+        }
+    ' "$TARGET_ROOT$config"
     return 0
 }
 
@@ -62364,8 +62476,15 @@ main()
             run_host_default "$TARGET_DISK" "$ROOT_DEVICE"
             ;;
         efi-list)
-            [[ $# -eq 0 ]] || fail "efi-list does not accept extra arguments."
-            run_efi_list "$TARGET_DISK" "$ROOT_DEVICE"
+            case "$#" in
+                0) run_efi_list "$TARGET_DISK" "$ROOT_DEVICE" ;;
+                1)
+                    [[ "$1" == --include-grub ]] \
+                        || fail "efi-list accepts only --include-grub as an optional argument."
+                    run_efi_list "$TARGET_DISK" "$ROOT_DEVICE" --include-grub
+                    ;;
+                *) fail "efi-list accepts only --include-grub as an optional argument." ;;
+            esac
             ;;
         grub-list)
             [[ $# -eq 0 ]] || fail "grub-list does not accept extra arguments."

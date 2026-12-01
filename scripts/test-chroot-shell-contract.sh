@@ -2252,6 +2252,215 @@ trap cleanup_browse_layout EXIT
         || { echo 'FAIL: the plain-root /home must list its ordinary directory content' >&2; exit 1; }
 ) || exit 1
 
+# --- the responsiveness fixtures: plain-umount-first cleanup, one initrd ---
+# --- listing per unique image, and one-preparation EFI+GRUB inventory.   ---
+# --- These are behavioral A/B pins: a pre-change helper pays the holder ---
+# --- sweep on the clean path, calls the initrd reader for every regex, and ---
+# --- prepares the target separately for efi-list and grub-list.          ---
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    mount_root="$browse_layout_root/mount-clean"
+    mkdir -p "$mount_root/session/mount"
+    STATE_ROOT="$mount_root/state"
+    SESSION_DIR="$mount_root/session"
+    SESSION_HELPER_COPY="" SESSION_LOG="" TARGET_ROOT="" TARGET_WRITE_INTENT=0
+    TEMP_TARGET_PATHS=() SESSION_OWNED_MAPPERS=() TEMP_MAPPER_ALIASES=()
+    MOUNTS=("$SESSION_DIR/mount")
+    kill_registered_children() { :; }
+    unregister_active_child() { :; }
+    sweep_own_descendants() { :; }
+    umount() {
+        printf 'umount:%s\n' "$*" >> "$mount_root/calls"
+        : > "$mount_root/detached"
+        return 0
+    }
+    mountpoint() {
+        [[ "${2:-}" == "$SESSION_DIR/mount" && ! -e "$mount_root/detached" ]] && return 0
+        return 1
+    }
+    sweep_mount_holders() { printf 'sweep:%s\n' "${1:-}" >> "$mount_root/calls"; }
+    (cleanup) > "$mount_root/output" 2>&1 || true
+    grep -Fxq 'umount:'"$SESSION_DIR/mount" "$mount_root/calls" \
+        || { echo 'FAIL: the clean release must attempt the plain umount first' >&2; cat "$mount_root/calls" >&2; exit 1; }
+    if grep -q '^sweep:' "$mount_root/calls"; then
+        echo 'FAIL: a cleanly detached mount paid for the holder sweep' >&2
+        cat "$mount_root/calls" >&2
+        exit 1
+    fi
+    [[ ! -d "$SESSION_DIR" ]] \
+        || { echo 'FAIL: the cleanly detached session directory was not removed' >&2; exit 1; }
+) || exit 1
+
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    mount_root="$browse_layout_root/mount-busy"
+    mkdir -p "$mount_root/session/mount"
+    STATE_ROOT="$mount_root/state"
+    SESSION_DIR="$mount_root/session"
+    SESSION_HELPER_COPY="" SESSION_LOG="" TARGET_ROOT="" TARGET_WRITE_INTENT=0
+    TEMP_TARGET_PATHS=() SESSION_OWNED_MAPPERS=() TEMP_MAPPER_ALIASES=()
+    MOUNTS=("$SESSION_DIR/mount")
+    kill_registered_children() { :; }
+    unregister_active_child() { :; }
+    sweep_own_descendants() { :; }
+    sleep() { return 0; }
+    umount_calls=0
+    umount() {
+        umount_calls=$((umount_calls + 1))
+        printf 'umount:%s\n' "$*" >> "$mount_root/calls"
+        if (( umount_calls == 1 )); then return 1; fi
+        : > "$mount_root/detached"
+        return 0
+    }
+    mountpoint() {
+        [[ "${2:-}" == "$SESSION_DIR/mount" && ! -e "$mount_root/detached" ]] && return 0
+        return 1
+    }
+    sweep_mount_holders() {
+        printf 'sweep:%s\n' "${1:-}" >> "$mount_root/calls"
+        : > "$mount_root/holder-killed"
+    }
+    (cleanup) > "$mount_root/output" 2>&1 || true
+    [[ "$(grep -c '^umount:' "$mount_root/calls")" == 2 ]] \
+        || { echo 'FAIL: a busy mount must fail the first plain umount then detach after the holder sweep' >&2; cat "$mount_root/calls" >&2; exit 1; }
+    grep -Fxq 'sweep:'"$SESSION_DIR/mount" "$mount_root/calls" \
+        || { echo 'FAIL: the fallback sweep was not scoped to the exact busy mount' >&2; cat "$mount_root/calls" >&2; exit 1; }
+    [[ -e "$mount_root/holder-killed" && -e "$mount_root/detached" && ! -d "$SESSION_DIR" ]] \
+        || { echo 'FAIL: the exact-holder fallback did not release the mount and finish target-clean' >&2; exit 1; }
+    if grep -q 'MOUNT_LEAK' "$mount_root/output"; then
+        echo 'FAIL: the successfully recovered busy mount emitted a leak' >&2
+        cat "$mount_root/output" >&2
+        exit 1
+    fi
+    # The holder matcher has the same exact-mount containment: no same-device
+    # or sibling mount is ever selected by the fallback.
+    MOUNTS=("$SESSION_DIR/mount" "$SESSION_DIR/other")
+    mount_holder_target_matches "$SESSION_DIR/mount/etc/fstab" "$SESSION_DIR/mount" \
+        || { echo 'FAIL: the exact busy mount did not match its own holder' >&2; exit 1; }
+    if mount_holder_target_matches "$SESSION_DIR/other/etc/fstab" "$SESSION_DIR/mount"; then
+        echo 'FAIL: the fallback matched a sibling mount holder' >&2
+        exit 1
+    fi
+) || exit 1
+
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    mount_root="$browse_layout_root/mount-leak"
+    mkdir -p "$mount_root/session/mount"
+    printf 'precious\n' > "$mount_root/session/mount/must-survive"
+    STATE_ROOT="$mount_root/state"
+    SESSION_DIR="$mount_root/session"
+    SESSION_HELPER_COPY="" SESSION_LOG="" TARGET_ROOT="" TARGET_WRITE_INTENT=0
+    TEMP_TARGET_PATHS=() SESSION_OWNED_MAPPERS=() TEMP_MAPPER_ALIASES=()
+    MOUNTS=("$SESSION_DIR/mount")
+    kill_registered_children() { :; }
+    unregister_active_child() { :; }
+    sweep_own_descendants() { :; }
+    sweep_mount_holders() { return 0; }
+    sleep() { return 0; }
+    umount_calls=0
+    umount() { umount_calls=$((umount_calls + 1)); printf 'umount:%s\n' "$*" >> "$mount_root/calls"; return 1; }
+    mountpoint() { [[ "${2:-}" == "$SESSION_DIR/mount" ]] && return 0; return 1; }
+    (cleanup) > "$mount_root/output" 2>&1 || true
+    [[ "$(grep -c '^umount:' "$mount_root/calls")" == 5 ]] \
+        || { echo 'FAIL: the persistent-busy path must keep the initial attempt plus four bounded retries' >&2; cat "$mount_root/calls" >&2; exit 1; }
+    grep -q 'MOUNT_LEAK path='"$SESSION_DIR/mount" "$mount_root/output" \
+        || { echo 'FAIL: a permanently busy mount lost its MOUNT_LEAK evidence' >&2; cat "$mount_root/output" >&2; exit 1; }
+    [[ -f "$SESSION_DIR/mount/must-survive" ]] \
+        || { echo 'FAIL: cleanup recursively deleted through a still-mounted target' >&2; exit 1; }
+    if grep -Eq 'umount:.* -l([[:space:]]|$)' "$mount_root/calls"; then
+        echo 'FAIL: cleanup attempted a lazy detach' >&2
+        cat "$mount_root/calls" >&2
+        exit 1
+    fi
+) || exit 1
+
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    TARGET_ROOT="$browse_layout_root/numlock"
+    mkdir -p "$TARGET_ROOT/boot"
+    : > "$TARGET_ROOT/boot/initrd.img-a"
+    : > "$TARGET_ROOT/boot/initramfs-b.img"
+    : > "$TARGET_ROOT/boot/initrd-c.img"
+    TARGET_DISPLAY_BACKEND=lightdm.service
+    RUNNING_HOST_MODE=0
+    lsinitramfs() {
+        printf '%s\n' "$1" >> "$TARGET_ROOT/calls"
+        # Early matches used to make the producer take SIGPIPE under pipefail;
+        # all three proofs must still be evaluated from this one full listing.
+        printf 'usr/libexec/boot-bitch/numlock-on\nusr/bin/setleds\nusr/bin/kbd_mode\n'
+        seq 1 4000
+    }
+    lsinitrd() { lsinitramfs "$@"; }
+    lsinitcpio() { lsinitramfs "$@"; }
+    numlock_boot_decrypt_prompt() { return 0; }
+    numlock_openrc_enabled() { return 1; }
+    target_has_executable() { return 1; }
+    out="$(diagnostic_numlock)"
+    [[ "$(wc -l < "$TARGET_ROOT/calls")" == 3 ]] \
+        || { echo 'FAIL: overlapping initramfs globs were not deduplicated to one listing per unique image' >&2; cat "$TARGET_ROOT/calls" >&2; exit 1; }
+    for img in "$TARGET_ROOT/boot/initrd.img-a" "$TARGET_ROOT/boot/initramfs-b.img" "$TARGET_ROOT/boot/initrd-c.img"; do
+        [[ "$(grep -Fxc "$img" "$TARGET_ROOT/calls")" == 1 ]] \
+            || { echo "FAIL: image was not listed exactly once: $img" >&2; cat "$TARGET_ROOT/calls" >&2; exit 1; }
+    done
+    grep -Fq 'Num Lock early mechanism: initrd-numlock=present initrd-setleds=present initrd-kbd-mode=present hook=absent' <<<"$out" \
+        || { echo 'FAIL: the single initrd listing lost one or more early-match proofs' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    for verdict in 'Num Lock at the drive-decryption prompt: enabled' \
+                   'Num Lock at the graphical login: enabled' \
+                   'Num Lock at the console login: enabled'; do
+        grep -Fqx "$verdict" <<<"$out" \
+            || { echo "FAIL: the deduped evidence changed the verdict: $verdict" >&2; printf '%s\n' "$out" >&2; exit 1; }
+    done
+) || exit 1
+
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    TARGET_ROOT="$browse_layout_root/compound"
+    mkdir -p "$TARGET_ROOT/boot/grub"
+    cat > "$TARGET_ROOT/boot/grub/grub.cfg" <<'EOF'
+menuentry 'Ubuntu' --class ubuntu $menuentry_id_option 'gnulinux-simple-abc' {
+    linux /vmlinuz-linux
+}
+EOF
+    RUNNING_HOST_MODE=0
+    EFI_ESP_SOURCE=""
+    prepare_calls=0
+    boot_mount_calls=0
+    is_running_host_target() { return 1; }
+    prepare_target() { prepare_calls=$((prepare_calls + 1)); }
+    prepare_running_host() { prepare_calls=$((prepare_calls + 1)); }
+    mount_target_boot_entry() { boot_mount_calls=$((boot_mount_calls + 1)); }
+    mount_target_esp_by_type() { return 0; }
+    profile_target_backends() { return 0; }
+    detect_mounted_esp() { return 0; }
+    grub_config_path() { printf '/boot/grub/grub.cfg\n'; }
+    grub_env_path() { printf '/boot/grub/grubenv\n'; }
+    efi_set_inventory_esp_ids() { EFI_HOST_ESP_PARTUUID=""; EFI_TARGET_ESP_PARTUUID=""; }
+    efibootmgr() { printf 'BootCurrent: \nBootOrder: \n'; }
+    blkid() { return 1; }
+    run_efi_list /dev/fake /dev/fake1 > "$TARGET_ROOT/sequential"
+    run_grub_list /dev/fake /dev/fake1 > "$TARGET_ROOT/grub-only"
+    cat "$TARGET_ROOT/grub-only" >> "$TARGET_ROOT/sequential"
+    [[ "$prepare_calls" == 2 && "$boot_mount_calls" == 4 ]] \
+        || { echo 'FAIL: the sequential compatibility path did not perform its original two preparations' >&2; exit 1; }
+    prepare_calls=0
+    boot_mount_calls=0
+    run_efi_list /dev/fake /dev/fake1 --include-grub > "$TARGET_ROOT/compound"
+    cmp -s "$TARGET_ROOT/sequential" "$TARGET_ROOT/compound" \
+        || { echo 'FAIL: compound EFI+GRUB output differs from the sequential protocol' >&2; diff -u "$TARGET_ROOT/sequential" "$TARGET_ROOT/compound" >&2 || true; exit 1; }
+    [[ "$prepare_calls" == 1 && "$boot_mount_calls" == 3 ]] \
+        || { echo "FAIL: the compound inventory must prepare once (prepare=$prepare_calls boot-mounts=$boot_mount_calls)" >&2; exit 1; }
+    if (run_efi_list /dev/fake /dev/fake1 --invalid-mode >/dev/null 2>&1); then
+        echo 'FAIL: an unknown efi-list mode was accepted' >&2
+        exit 1
+    fi
+) || exit 1
+
 # --- the round-6 released-mount honest-error fixture (the browse side of ---
 # --- the live-session fix): when the session's own mount anchor is no     ---
 # --- longer attached (the mount was released mid-session), the emit must  ---

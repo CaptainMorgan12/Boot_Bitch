@@ -656,4 +656,46 @@ fi
         || { echo 'FAIL: the pair member vanished with an unrelated restore target' >&2; printf '%s\n' "$out" >&2; exit 1; }
 )
 
+# The switch CONFIRM is a correctness gate, not a non-empty-answer check:
+# helper_menu_prompt() succeeding for n/no must still decline before any switch
+# mutation; only y/Y/yes proceeds, and a timeout/empty answer declines too.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    confirm_root="$(mktemp -d)"
+    trap 'rm -rf -- "$confirm_root"' EXIT
+    answer=""
+    helper_menu_prompt() { HELPER_MENU_ANSWER="$answer"; return 0; }
+    display_manager_purge_summary() { return 0; }
+    outcomes="$confirm_root/outcomes"
+    : > "$outcomes"
+    run_switch_decision() {
+        answer="$1"
+        if confirm_display_manager_switch LightDM SDDM installed 0 sddm.service >/dev/null; then
+            printf 'proceed:%s\n' "$answer" >> "$outcomes"
+        else
+            printf 'decline:%s\n' "$answer" >> "$outcomes"
+        fi
+    }
+    run_switch_decision n
+    run_switch_decision no
+    run_switch_decision maybe
+    run_switch_decision y
+    run_switch_decision Y
+    run_switch_decision yes
+    expected=$'decline:n\ndecline:no\ndecline:maybe\nproceed:y\nproceed:Y\nproceed:yes'
+    [[ "$(cat "$outcomes")" == "$expected" ]] \
+        || { echo 'FAIL: display-manager confirmation does not enforce y/Y/yes-only acceptance' >&2; cat "$outcomes" >&2; exit 1; }
+    # The first three answers produced NO proceed evidence (the exact defect:
+    # n used to fall through to display_manager_switch and change LightDM).
+    [[ "$(grep -c '^proceed:' "$outcomes")" == 3 ]] \
+        || { echo 'FAIL: a non-yes answer reached the simulated switch mutation' >&2; cat "$outcomes" >&2; exit 1; }
+    answer=y
+    helper_menu_prompt() { HELPER_MENU_ANSWER="$answer"; return 1; }
+    if confirm_display_manager_switch LightDM SDDM installed 0 sddm.service >/dev/null; then
+        echo 'FAIL: an expired/unanswered display-manager confirmation proceeded' >&2
+        exit 1
+    fi
+)
+
 echo "PASS: graphical login manager detection, diagnostics, and repair contract is wired."

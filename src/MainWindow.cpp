@@ -11676,10 +11676,28 @@ void MainWindow::refreshBootEntries()
                        disk, root),
               QStringLiteral("INFO"), LogEntryKind::Repair);
     bool succeeded = false;
-    const QString output = runPrivilegedRequest(
+    QString output = runPrivilegedRequest(
         tr("List firmware boot entries"),
-        {QStringLiteral("efi-list"), disk, root},
+        {QStringLiteral("efi-list"), disk, root, QStringLiteral("--include-grub")},
         QByteArray(), &succeeded, false, LogEntryKind::Repair);
+    if (succeeded) {
+        // One-shot handoff for the immediately following refreshGrubMenu().
+        // The firmware parser safely ignores the GRUB suffix; the menu parser
+        // starts at its own GRUB config header.  An older helper without the
+        // opt-in flag fails the compound request and takes the compatibility
+        // path below instead of weakening the response contract.
+        m_compoundGrubMenuScopeKey = requestScopeKey;
+        m_compoundGrubMenuOutput = output;
+    } else if (bootEntriesScopeCacheKey() == requestScopeKey) {
+        // Compatibility fallback for a helper that predates --include-grub:
+        // preserve the original two-request behavior byte-for-byte.
+        m_compoundGrubMenuOutput.clear();
+        m_compoundGrubMenuScopeKey.clear();
+        output = runPrivilegedRequest(
+            tr("List firmware boot entries"),
+            {QStringLiteral("efi-list"), disk, root},
+            QByteArray(), &succeeded, false, LogEntryKind::Repair);
+    }
 
     if (bootEntriesScopeCacheKey() != requestScopeKey) {
         // The scope changed while the request was in flight: this result
@@ -11691,6 +11709,8 @@ void MainWindow::refreshBootEntries()
     }
 
     if (!succeeded) {
+        m_compoundGrubMenuOutput.clear();
+        m_compoundGrubMenuScopeKey.clear();
         m_bootEntriesLoaded = false;
         m_bootEntriesInventory = BootEntriesInventory();
         m_bootEntriesPendingDelete.clear();
@@ -11713,7 +11733,15 @@ void MainWindow::refreshBootEntries()
         return;
     }
 
-    m_bootEntriesInventory = parseBootEntriesOutput(output);
+    // Keep the protocols separated at their explicit boundary.  A GRUB title
+    // or comment that happens to resemble a Boot#### row or BootOrder header
+    // must never enter the firmware model when the responses are compound.
+    QString efiOutput = output;
+    const int grubHeader = efiOutput.indexOf(QStringLiteral("\nGRUB config:"));
+    if (grubHeader >= 0) {
+        efiOutput.truncate(grubHeader + 1);
+    }
+    m_bootEntriesInventory = parseBootEntriesOutput(efiOutput);
     m_bootEntriesLoaded = true;
     // A fresh load supersedes every staged mutation: the table now reflects the
     // firmware exactly, so the pending delete/rename set and the saved order
@@ -11776,10 +11804,28 @@ void MainWindow::refreshGrubMenu()
                        disk, root),
               QStringLiteral("INFO"), LogEntryKind::Repair);
     bool succeeded = false;
-    const QString output = runPrivilegedRequest(
-        tr("List boot menu"),
-        {QStringLiteral("grub-list"), disk, root},
-        QByteArray(), &succeeded, false, LogEntryKind::Repair);
+    QString output;
+    if (m_compoundGrubMenuScopeKey == requestScopeKey
+        && !m_compoundGrubMenuOutput.isEmpty()) {
+        output = m_compoundGrubMenuOutput;
+        const int grubHeader = output.indexOf(QStringLiteral("\nGRUB config:"));
+        if (grubHeader >= 0) {
+            output = output.mid(grubHeader + 1);
+            succeeded = true;
+        } else {
+            output.clear();
+        }
+    }
+    // Consumption is always one-shot.  A missing/malformed compound suffix
+    // falls through to the original standalone grub-list compatibility path.
+    m_compoundGrubMenuOutput.clear();
+    m_compoundGrubMenuScopeKey.clear();
+    if (output.isEmpty()) {
+        output = runPrivilegedRequest(
+            tr("List boot menu"),
+            {QStringLiteral("grub-list"), disk, root},
+            QByteArray(), &succeeded, false, LogEntryKind::Repair);
+    }
 
     if (bootEntriesScopeCacheKey() != requestScopeKey) {
         updateBootEntriesControls();
@@ -12215,6 +12261,10 @@ void MainWindow::updateBootEntriesControls()
     bootEntriesScopeIdentity(&scopeIsHost, &scopeDisk, &scopeRoot);
     const QString scopeKey = bootEntriesScopeCacheKey();
     if (m_bootEntriesScopeKey != scopeKey) {
+        // A compound response belongs only to its originating scope and its
+        // immediate menu population; never carry it across this boundary.
+        m_compoundGrubMenuOutput.clear();
+        m_compoundGrubMenuScopeKey.clear();
         // Park the outgoing scope's live state (a real scope only; the empty
         // initial key is never cached).
         if (!m_bootEntriesScopeKey.isEmpty()) {
@@ -17105,7 +17155,9 @@ bool MainWindow::safeHelperArgument(const QStringList &arguments, int index, QSt
                                                  // tools were refused before dispatch.
                                                  QStringLiteral("--input-baseline"),
                                                  QStringLiteral("--network-baseline"),
-                                                 QStringLiteral("--evidence")};
+                                                 QStringLiteral("--evidence"),
+                                                  // Opt-in compound read-only boot inventory.
+                                                  QStringLiteral("--include-grub")};
         if (!knownFlags.contains(argument)) {
             return refuse(QStringLiteral("Privileged helper option '%1' is not a recognized flag.").arg(argument));
         }
@@ -29630,8 +29682,8 @@ void MainWindow::runScheduledBootEntriesRefresh()
         return;
     }
 
-    // Round 31 (TUXEDO post-diagnostics race): the refresh's two read-only
-    // requests own the single-request gate from here until both return; the
+    // Round 31 (TUXEDO post-diagnostics race): the refresh's read-only
+    // inventory request(s) own the single-request gate from here until both views return; the
     // repair gates observe this flag (postDiagnosticsChainPending()) and stay
     // disabled through the window. The completion update below re-enables them
     // at the true end of the deferred chain.

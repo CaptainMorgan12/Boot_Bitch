@@ -37,11 +37,13 @@ static QString bootEntriesFixture()
 // protocol so the mutation flows run headless; the efi-reorder answer is the
 // proven-unchanged shape, which keeps the reorder-only Save flow free of the
 // success information box (the CSV argument is what the test asserts).
-static QProcess *startBootEntriesFakeSession(MainWindow &window, const QString &capturePath)
+static QProcess *startBootEntriesFakeSession(MainWindow &window, const QString &capturePath,
+                                             bool compoundSupported = true)
 {
     auto *session = new QProcess(&window);
     const QString script = QStringLiteral(R"SCRIPT(
 capture="$1"
+compound_supported="$2"
 while IFS= read -r line; do
   tag="${line%%$'\t'*}"
   [ "$tag" = "BEGIN" ] || continue
@@ -74,6 +76,21 @@ while IFS= read -r line; do
       printf 'OUT\t%s\tRepair change status efi-rename: changed\n' "$id"
       printf 'DONE\t%s\t0\n' "$id"
       ;;
+    *efi-list*--include-grub*)
+      if [ "$compound_supported" != "1" ]; then
+        printf 'DONE\t%s\t1\n' "$id"
+        continue
+      fi
+      printf 'OUT\t%s\tBootCurrent: 0000\n' "$id"
+      printf 'OUT\t%s\tBootOrder: 0000,0001\n' "$id"
+      printf 'OUT\t%s\tBoot0000\tLinux boot\tdevice-path-only\thost\tuki\t11111111-2222-3333-4444-555555555555\tTest Drive\tlisted\n' "$id"
+      printf 'OUT\t%s\tBoot0001\tWindows Boot Manager\t\\EFI\\Microsoft\\Boot\\bootmgfw.efi\tforeign\tloader\tunknown\t\tlisted\n' "$id"
+      printf 'OUT\t%s\tGRUB config: /boot/grub/grub.cfg\n' "$id"
+      printf 'OUT\t%s\tGRUB default: gnulinux-simple-abc\n' "$id"
+      printf 'OUT\t%s\tUbuntu\tubuntu\tgnulinux-simple-abc\t0\t1\t0\tmenuentry\t\n' "$id"
+      printf 'OUT\t%s\tAdvanced options for Ubuntu\tubuntu\tgnulinux-advanced-abc\t0\t0\t0\tsubmenu\t\n' "$id"
+      printf 'DONE\t%s\t0\n' "$id"
+      ;;
     *efi-list*)
       printf 'OUT\t%s\tBootCurrent: 0000\n' "$id"
       printf 'OUT\t%s\tBootOrder: 0000,0001\n' "$id"
@@ -95,7 +112,8 @@ while IFS= read -r line; do
 done
 )SCRIPT");
     session->start(QStringLiteral("/bin/bash"),
-                   {QStringLiteral("-c"), script, QStringLiteral("fake-boot-entries-session"), capturePath});
+                   {QStringLiteral("-c"), script, QStringLiteral("fake-boot-entries-session"), capturePath,
+                    compoundSupported ? QStringLiteral("1") : QStringLiteral("0")});
     if (!session->waitForStarted(5000)) {
         delete session;
         return nullptr;
@@ -615,9 +633,12 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
     const QStringList args = capturedHelperArguments(capturePath);
     QVERIFY2(args.contains(QStringLiteral("efi-list")),
              "the post-diagnostics refresh must issue the read-only efi-list request");
-    QVERIFY2(args.contains(QStringLiteral("grub-list")),
-             "the post-diagnostics refresh must issue the read-only grub-list request");
+    QVERIFY2(args.contains(QStringLiteral("--include-grub")),
+             "the post-diagnostics refresh must opt into the compound inventory");
+    QVERIFY2(!args.contains(QStringLiteral("grub-list")),
+             "the immediately following menu population must consume the compound response");
     QVERIFY(window.m_bootEntriesLoaded);
+    QVERIFY(window.m_grubMenuLoaded);
 }
 
 // Regression: the firmware boot entries and boot menu must be cached per scope
@@ -734,8 +755,60 @@ void MainWindowUiTest::bootEntriesFirstScopeVisitLoadsFirmwareAndMenu()
     const QStringList args = capturedHelperArguments(capturePath);
     QVERIFY2(args.contains(QStringLiteral("efi-list")),
              "the first-scope-visit refresh must issue the read-only efi-list request");
-    QVERIFY2(args.contains(QStringLiteral("grub-list")),
-             "the first-scope-visit refresh must issue the read-only grub-list request");
+    QVERIFY2(args.contains(QStringLiteral("--include-grub")),
+             "the first-scope-visit refresh must opt into the compound inventory");
+    QVERIFY2(!args.contains(QStringLiteral("grub-list")),
+             "the first menu population must consume the compound GRUB suffix");
+}
+
+// An older helper rejects the opt-in compound flag.  The GUI must fall back to
+// the original standalone efi-list and grub-list requests (never lose either
+// inventory), while a direct menu-only load keeps that compatibility path too.
+void MainWindowUiTest::bootEntriesCompoundFallsBackToPlainVerbs()
+{
+    ScopedSessionLogDir logDir;
+    QVERIFY(logDir.isValid());
+
+    MainWindow window;
+    window.show();
+    QTest::qWait(50);
+    window.m_snapshotPreloadScheduled = true;
+    prepareRepairScope(window, /*host=*/false);
+    window.updateBootEntriesControls();
+
+    QTemporaryDir captureDir;
+    QVERIFY(captureDir.isValid());
+    const QString capturePath = captureDir.filePath(QStringLiteral("boot-entries-legacy-helper.log"));
+    QVERIFY2(startBootEntriesFakeSession(window, capturePath, /*compoundSupported=*/false),
+             "the legacy-helper fake session must start");
+
+    window.refreshBootEntries();
+    window.refreshGrubMenu();
+
+    QVERIFY(window.m_bootEntriesLoaded);
+    QVERIFY(window.m_grubMenuLoaded);
+    QCOMPARE(window.m_bootEntriesTable->rowCount(), 2);
+    QCOMPARE(window.m_grubMenuTree->topLevelItemCount(), 2);
+    QVERIFY(window.m_compoundGrubMenuOutput.isEmpty());
+    QVERIFY(window.m_compoundGrubMenuScopeKey.isEmpty());
+
+    const QStringList args = capturedHelperArguments(capturePath);
+    int compoundRequests = 0;
+    int plainEfiRequests = 0;
+    int plainGrubRequests = 0;
+    for (int i = 0; i < args.size(); ++i) {
+        if (args.at(i) == QStringLiteral("--include-grub")) {
+            ++compoundRequests;
+        } else if (args.at(i) == QStringLiteral("efi-list")
+                   && (i + 3 >= args.size() || args.at(i + 3) != QStringLiteral("--include-grub"))) {
+            ++plainEfiRequests;
+        } else if (args.at(i) == QStringLiteral("grub-list")) {
+            ++plainGrubRequests;
+        }
+    }
+    QCOMPARE(compoundRequests, 1);
+    QCOMPARE(plainEfiRequests, 1);
+    QCOMPARE(plainGrubRequests, 1);
 }
 
 // Regression: a host→target→host round-trip plus exit-host, with both the

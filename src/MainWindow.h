@@ -2250,6 +2250,12 @@ private:
     GrubMenuInventory m_grubMenuInventory;
     ExtlinuxInventory m_extlinuxInventory;
     GrubLegacyInventory m_grubLegacyInventory;
+    // One-shot compound response from efi-list --include-grub, consumed by the
+    // immediately following refreshGrubMenu() for the same scope.  This is a
+    // request-scoped handoff, not a freshness/TTL cache: any scope change,
+    // failed compound load or consumption clears it before a fallback request.
+    QString m_compoundGrubMenuOutput;
+    QString m_compoundGrubMenuScopeKey;
     // True when the boot-menu tree currently renders extlinux rows (the fallback
     // path) rather than GRUB menuentry rows.  The selection/details handlers use
     // it to pick the right inventory for the rendered rows.
