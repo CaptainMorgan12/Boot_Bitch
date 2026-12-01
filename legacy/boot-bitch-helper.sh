@@ -43104,7 +43104,7 @@ diagnostic_evidence_fingerprint()
         diagnostic_fingerprint_path_manifest "$TARGET_ROOT" 1 \
             /var/lib/dpkg/status /var/lib/apt/lists /etc/apt/sources.list /etc/apt/sources.list.d \
             /var/lib/rpm /etc/yum.repos.d /var/lib/pacman/sync /etc/pacman.conf \
-            /lib/apk/db /etc/apk/world /etc/apk/repositories
+            /lib/apk/db /etc/apk/world /etc/apk/repositories || return 1
         diagnostic_fingerprint_path_manifest "$TARGET_ROOT" 2 \
             /var/lib/pacman/local
     } 2>/dev/null)" || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
@@ -43112,7 +43112,7 @@ diagnostic_evidence_fingerprint()
         diagnostic_fingerprint_path_manifest "$TARGET_ROOT" 2 \
             /boot /etc/default/grub /etc/grub.d /etc/kernel /etc/initramfs-tools /etc/mkinitcpio.d \
             /etc/mkinitfs /etc/dracut.conf /etc/dracut.conf.d /etc/fstab /etc/crypttab \
-            /etc/modprobe.d /usr/lib/modprobe.d /boot/loader/entries
+            /etc/modprobe.d /usr/lib/modprobe.d /boot/loader/entries || return 1
         diagnostic_fingerprint_path_manifest "$TARGET_ROOT" 0 /etc/os-release
     } 2>/dev/null)" || { printf 'Diagnostic evidence fingerprint: unavailable\n'; return 0; }
 
@@ -43139,7 +43139,9 @@ run_diagnostic_fingerprint()
         mount_target_boot_entry "/boot" ro
         mount_target_boot_entry "/boot/efi" ro
         mount_target_boot_entry "/efi" ro
-        mount_target_esp_by_type ro || true
+        # Match run_target_diagnostic's mount set exactly.  An extra GPT-ESP
+        # discovery mount can nest the same ESP at /boot/efi when /boot is
+        # already the ESP (Arch), changing the evidence manifest.
         detect_mounted_esp || true
     fi
     diagnostic_evidence_fingerprint

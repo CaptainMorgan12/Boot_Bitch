@@ -2691,7 +2691,7 @@ EOF
     trap - EXIT INT TERM HUP
     fingerprint_root="$browse_layout_root/freshness-proof"
     mkdir -p "$fingerprint_root/session" "$fingerprint_root/var/lib/dpkg" \
-        "$fingerprint_root/boot/grub" "$fingerprint_root/etc"
+        "$fingerprint_root/var/lib/pacman/local" "$fingerprint_root/boot/grub" "$fingerprint_root/etc"
     SESSION_DIR="$fingerprint_root/session"
     TARGET_ROOT="$fingerprint_root"
     TARGET_DISK=/dev/fake-disk
@@ -2700,8 +2700,10 @@ EOF
     RUNNING_HOST_MODE=0
     STATE_ROOT=""
     printf 'Package: base\nStatus: install ok installed\n' > "$TARGET_ROOT/var/lib/dpkg/status"
+    printf 'fixture\n' > "$TARGET_ROOT/var/lib/pacman/local/fixture-desc"
     printf 'menuentry fixture\n' > "$TARGET_ROOT/boot/grub/grub.cfg"
     printf 'UUID=fixture / ext4 defaults 0 1\n' > "$TARGET_ROOT/etc/fstab"
+    printf 'ID=arch\n' > "$TARGET_ROOT/etc/os-release"
     lsblk() {
         printf '/dev/fake-disk disk ext4 fake - -\n/dev/fake-root part ext4 fake - /dev/fake-disk\n'
     }
@@ -2722,6 +2724,68 @@ EOF
     command_output="$(cat "$fingerprint_root/command-output")"
     [[ "$prepare_calls" == 1 && "$command_output" =~ ^Diagnostic\ evidence\ fingerprint:\ [0-9a-f]{64}$ ]] \
         || { echo 'FAIL: diagnostic-fingerprint did not drive the read-only host preparation path' >&2; exit 1; }
+
+    # Arch ESP-at-/boot regression: the full report and the standalone proof
+    # must mount the same set.  Model the old extra GPT discovery mount as a
+    # nested /boot/efi mount that makes the /boot find fail; a proof-only GPT
+    # mount therefore cannot produce the report's token.
+    is_running_host_target() { return 1; }
+    prepare_target() { prepare_calls=$((prepare_calls + 1)); }
+    mount_calls=""
+    nested_esp_mounted=0
+    fail_manifest_path=""
+    mount_target_boot_entry() { mount_calls+="$1"$'\n'; }
+    mount_target_esp_by_type() {
+        mount_calls+="/boot/efi:gpt"$'\n'
+        nested_esp_mounted=1
+    }
+    detect_mounted_esp() { :; }
+    find() {
+        if [[ -n "$fail_manifest_path" && "$PWD" == "$TARGET_ROOT$fail_manifest_path" ]]; then
+            return 1
+        fi
+        if (( nested_esp_mounted == 1 )) && [[ "$PWD" == "$TARGET_ROOT/boot" ]]; then
+            return 1
+        fi
+        command find "$@"
+    }
+    stat() {
+        local stat_arg
+        if [[ -n "$fail_manifest_path" ]]; then
+            for stat_arg in "$@"; do
+                [[ "$stat_arg" != "$TARGET_ROOT$fail_manifest_path"* ]] || return 1
+            done
+        fi
+        command stat "$@"
+    }
+    target_root_needs_snapshot_recovery() { return 1; }
+    input_collect_evidence() { :; }
+    network_collect_evidence() { :; }
+    kernel_inventory_collect() { :; }
+    diagnostic_repair_capabilities() { :; }
+    run_one_target_diagnostic() { :; }
+
+    RUNNING_HOST_MODE=0
+    report_output="$(run_target_diagnostic all)"
+    report_token="${report_output%%$'\n'*}"
+    [[ "$report_token" =~ ^Diagnostic\ evidence\ fingerprint:\ [0-9a-f]{64}$ ]] \
+        || { echo 'FAIL: the Arch-shaped full report did not produce a freshness token' >&2; exit 1; }
+    run_diagnostic_fingerprint > "$fingerprint_root/proof-output"
+    command_output="$(cat "$fingerprint_root/proof-output")"
+    [[ "$command_output" == "$report_token" ]] \
+        || { echo "FAIL: Arch ESP-at-/boot full-report and proof-only freshness tokens differ: $report_token != $command_output" >&2; exit 1; }
+    [[ "$mount_calls" == $'/boot\n/boot/efi\n/efi\n' ]] \
+        || { echo 'FAIL: the freshness proof did not match the full report mount set' >&2; exit 1; }
+
+    # Every manifest component is all-or-nothing.  In each case a later
+    # component still succeeds, proving an earlier find failure cannot be
+    # masked into a partial token by the manifest group.
+    for failed_path in /var/lib/dpkg /boot; do
+        fail_manifest_path="$failed_path"
+        failed_output="$(diagnostic_evidence_fingerprint)"
+        [[ "$failed_output" == 'Diagnostic evidence fingerprint: unavailable' ]] \
+            || { echo "FAIL: a failed $failed_path manifest produced a partial freshness token" >&2; exit 1; }
+    done
 ) || exit 1
 
 (
