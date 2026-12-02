@@ -1237,7 +1237,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3153"/>
         <source>DKMS is not installed in the Alpine target system.</source>
-        <translation>DSKMS没有安装在Alpine目标系统中.</translation>
+        <translation>DKMS没有安装在Alpine目标系统中.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3154"/>

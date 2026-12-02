@@ -184,6 +184,33 @@ PROJECT_VERSION="$(sed -n 's/^[[:space:]]*VERSION[[:space:]]\+\([0-9][0-9.]*\).*
     exit 1
 }
 
+# D-C20 (reproducible containers, 2026-12-02): pin the packaging clock.
+# SOURCE_DATE_EPOCH drives CPack's .deb member timestamps, the generated
+# Debian-format changelog date (R6) and the AppImage phase (build-appimage.sh
+# normalizes the AppDir mtimes to it and stamps the AppImage before
+# zsyncmake).  An explicit environment value always wins.  The canonical tree
+# has no git metadata, so the default derives from the newest shipped-source
+# mtime: deterministic per tree state (a clean rebuild of an unchanged tree
+# reproduces byte-identical containers), never the build wall clock.
+resolve_source_date_epoch()
+{
+    if [[ -n "${SOURCE_DATE_EPOCH:-}" ]]; then
+        printf '%s\n' "$SOURCE_DATE_EPOCH"
+        return 0
+    fi
+    find "$ROOT_DIR/CMakeLists.txt" "$ROOT_DIR/src" "$ROOT_DIR/scripts" \
+        "$ROOT_DIR/data" "$ROOT_DIR/translations" "$ROOT_DIR/legacy" \
+        -type f -printf '%T@\n' 2>/dev/null | sort -n | tail -n1 | cut -d. -f1
+}
+SOURCE_DATE_EPOCH="$(resolve_source_date_epoch)"
+[[ -n "$SOURCE_DATE_EPOCH" ]] || SOURCE_DATE_EPOCH=1
+export SOURCE_DATE_EPOCH
+# LC_ALL=C: the changelog date must be RFC-2822 English (lintian parses it);
+# a de_DE host would otherwise emit "Mi, 02 Dez ..." and re-flag the R6
+# syntax warnings.
+changelog_date="$(LC_ALL=C date -u -d "@$SOURCE_DATE_EPOCH" '+%a, %d %b %Y %H:%M:%S +0000' 2>/dev/null \
+    || LC_ALL=C date -u -R)"
+
 # Whitelist the build directory before rm -rf: only a path that resolves
 # under $ROOT_DIR/build-* or $ROOT_DIR/Development/*build* (which covers
 # Development/build-*) may be removed. Everything else — $HOME, /tmp,
@@ -455,16 +482,37 @@ compute_appimage_key()
 
 configure_and_build()
 {
-    local configure_args=()
+    local configure_args=() build_output
     configure_args+=(-S "$ROOT_DIR" -B "$BUILD_DIR" -G Ninja)
     configure_args+=("-DCMAKE_BUILD_TYPE=$BUILD_TYPE")
     configure_args+=(-DCMAKE_INSTALL_PREFIX=/usr)
+    # The Debian-format changelog date (R6): derived from the pinned
+    # SOURCE_DATE_EPOCH so the .deb stays reproducible (D-C20).
+    configure_args+=("-DBOOT_BITCH_CHANGELOG_DATE=$changelog_date")
     if command -v ccache >/dev/null 2>&1 && [[ -z "${NO_CCACHE:-}" ]]; then
         configure_args+=(-DCMAKE_CXX_COMPILER_LAUNCHER=ccache)
         echo "ccache detected: enabling CMAKE_CXX_COMPILER_LAUNCHER=ccache (set NO_CCACHE=1 to disable)."
     fi
     cmake "${configure_args[@]}"
-    cmake --build "$BUILD_DIR" -j"$JOBS"
+    if ! build_output="$(cmake --build "$BUILD_DIR" -j"$JOBS" 2>&1)"; then
+        printf '%s\n' "$build_output" >&2
+        # D-C16 (2026-12-02): fail fast with the NAMED cause instead of the
+        # bare ninja message — a copied/shared build tree with skewed
+        # timestamps (clock skew or coarse timestamp granularity between the
+        # copy source and the build tree) makes ninja consider build.ninja
+        # permanently dirty and spin its 100-try regeneration loop.
+        if grep -q "manifest 'build.ninja' dirty after" <<<"$build_output"; then
+            cat >&2 <<EOF
+ERROR: ninja reported a permanently dirty build.ninja manifest — the build
+       tree's timestamps are inconsistent (the rsync'd/copied-tree class:
+       clock skew, or a filesystem with coarse timestamp granularity,
+       between the copy source and $BUILD_DIR).  Build in a guest-local
+       directory synced with rsync (never build directly in a virtiofs
+       share), or remove and re-create $BUILD_DIR, then re-run.
+EOF
+        fi
+        exit 1
+    fi
 
     echo
     echo "Application build complete:"

@@ -217,9 +217,31 @@ install(FILES data/org.bootbitch.BootBitch.policy
 # source builds on other systems.
 find_program(GZIP_EXECUTABLE gzip)
 if(GZIP_EXECUTABLE)
+    # R6 (2026-12-02): lintian parses every /usr/share/doc/<pkg>/changelog.gz
+    # as a DEBIAN-format changelog; shipping the project's Markdown changelog
+    # under that name produced ~40 syntax-error-in-debian-changelog warnings.
+    # The Markdown now ships as changelog.md.gz (its real format), and a
+    # minimal Debian-format changelog.gz is generated at configure time (the
+    # RPM %changelog pattern).  BOOT_BITCH_CHANGELOG_DATE is supplied by
+    # scripts/build.sh from SOURCE_DATE_EPOCH (the D-C20 reproducible-build
+    # pin); without it the real build date is used (a plain non-release
+    # configure).
+    if(NOT DEFINED BOOT_BITCH_CHANGELOG_DATE)
+        string(TIMESTAMP BOOT_BITCH_CHANGELOG_DATE "%a, %d %b %Y %H:%M:%S +0000" UTC)
+    endif()
+    file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/debian-changelog"
+        "boot-bitch (${PROJECT_VERSION}) unstable; urgency=low\n\n"
+        "  * Boot Bitch ${PROJECT_VERSION} release — see changelog.md.gz for the project changelog.\n\n"
+        " -- CaptainMorgan12 <CaptainMorgan12@users.noreply.github.com>  ${BOOT_BITCH_CHANGELOG_DATE}\n"
+    )
+    execute_process(
+        COMMAND ${GZIP_EXECUTABLE} -9 -n -c ${CMAKE_CURRENT_BINARY_DIR}/debian-changelog
+        OUTPUT_FILE ${CMAKE_CURRENT_BINARY_DIR}/changelog.gz
+        COMMAND_ERROR_IS_FATAL ANY
+    )
     execute_process(
         COMMAND ${GZIP_EXECUTABLE} -9 -n -c ${CMAKE_CURRENT_SOURCE_DIR}/CHANGELOG.md
-        OUTPUT_FILE ${CMAKE_CURRENT_BINARY_DIR}/changelog.gz
+        OUTPUT_FILE ${CMAKE_CURRENT_BINARY_DIR}/changelog.md.gz
         COMMAND_ERROR_IS_FATAL ANY
     )
     execute_process(
@@ -229,6 +251,7 @@ if(GZIP_EXECUTABLE)
     )
 
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/changelog.gz
+                  ${CMAKE_CURRENT_BINARY_DIR}/changelog.md.gz
         DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/boot-bitch
     )
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/boot-bitch.1.gz

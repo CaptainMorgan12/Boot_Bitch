@@ -75,6 +75,26 @@ filesystem_check_tool_available()
     command -v "$tool" >/dev/null 2>&1
 }
 
+# The typed-INSTALL confirmation (D-C22, 2026-12-02): an explicit decline
+# AND an EOF/aborted stdin both take the graceful "Installation cancelled."
+# path with exit 0.  Without the explicit read check, a failed read on EOF
+# (the packaging-profile contract drives install.sh with stdin=/dev/null)
+# trips `set -e` and the script exits 1 with no message at all — an aborted
+# prompt IS a cancellation and must read like one.
+confirm_install()
+{
+    local confirm
+    if ! read -r -p "Type INSTALL to continue: " confirm; then
+        printf '\n'
+        echo "Installation cancelled."
+        exit 0
+    fi
+    [[ "$confirm" == INSTALL ]] || {
+        echo "Installation cancelled."
+        exit 0
+    }
+}
+
 report_filesystem_check_tools()
 {
     local entry tool filesystems
@@ -244,11 +264,7 @@ if (( ! SOURCE_MODE )) && [[ -n "$PACKAGE_PATH" && -f "$PACKAGE_PATH" ]]; then
 This will install Boot Bitch through the native package manager.
 No installation occurs unless you type INSTALL exactly.
 EOT
-    read -r -p "Type INSTALL to continue: " confirm
-    [[ "$confirm" == INSTALL ]] || {
-        echo "Installation cancelled."
-        exit 0
-    }
+    confirm_install
 
     case "$PACKAGE_KIND" in
         deb)
@@ -324,11 +340,7 @@ cat <<EOT
 This will install the staged CMake build under $SOURCE_PREFIX.
 No installation occurs unless you type INSTALL exactly.
 EOT
-read -r -p "Type INSTALL to continue: " confirm
-[[ "$confirm" == INSTALL ]] || {
-    echo "Installation cancelled."
-    exit 0
-}
+confirm_install
 
 # The privileged install below runs cmake scripts from this build tree.  A
 # tree another user can write (group/other-writable entries) or a tree owned

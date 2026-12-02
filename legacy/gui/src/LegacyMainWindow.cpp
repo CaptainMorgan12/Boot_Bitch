@@ -4569,9 +4569,14 @@ void LegacyMainWindow::showUsageHelp()
     buttons->addWidget(close);
     QObject::connect(close, SIGNAL(clicked()), &dialog, SLOT(accept()));
     // Round 153 (the modern popup contract, Etch scale): the floor's HEIGHT
-    // is content-derived — the Close button row (the measured bottom 267) +
-    // the margin, so the buttons never clip at the floor.
-    dialog.setFloor(360, 280);
+    // is content-derived — the Close button row + the margin, so the buttons
+    // never clip at the floor.  Round 21b re-measure (D-C19): the usage-help
+    // body grew after round 153 (the Host Maintenance paragraph), the Close
+    // button row now sits at bottom=425 at the 360-px width, so the old
+    // 280-px floor clipped the buttons by ~155 px (the smoke's
+    // recordPopupFloorMeasurement gap).  The floor height is the re-measured
+    // button bottom (425) + the layout's bottom margin (8) = 433.
+    dialog.setFloor(360, 433);
     dialog.exec();
 }
 
@@ -16617,11 +16622,18 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
                 }
             }
             // Round 99 (ITEM 1): the input-devices and network capability
-            // rows sit DIRECTLY after the gpu row (the modern parity).
+            // rows sit DIRECTLY after the gpu row (the modern parity).  The
+            // numlock row (the early-boot Num Lock tool, registered after
+            // round 99) sits between input-devices and network in BOTH GUIs
+            // (the modern order input-devices, numlock, network —
+            // CapabilityChecker.cpp), so the check asserts the full
+            // gpu -> input-devices -> numlock -> network sequence.
             if (gpuRow < 0
                 || m_capabilityTable->text(gpuRow + 1, 0)
                     != QString::fromLatin1("Input device repair")
                 || m_capabilityTable->text(gpuRow + 2, 0)
+                    != QString::fromLatin1("Num Lock at early boot stages")
+                || m_capabilityTable->text(gpuRow + 3, 0)
                     != QString::fromLatin1("Network / connectivity repair")) {
                 QString dump;
                 for (int dRow = 0; dRow < m_capabilityTable->numRows(); ++dRow) {
@@ -16630,8 +16642,8 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
                         .arg(m_capabilityTable->text(dRow, 0).left(24));
                 }
                 problems->append(QString::fromLatin1(
-                    "input/network capability rows are not directly after the "
-                    "gpu row (gpuRow=%1 rows: %2)")
+                    "input/numlock/network capability rows are not in the "
+                    "modern order directly after the gpu row (gpuRow=%1 rows: %2)")
                     .arg(gpuRow).arg(dump));
                 ok = false;
             }

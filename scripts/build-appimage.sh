@@ -39,6 +39,30 @@ set -euo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="${BUILD_DIR:-$ROOT_DIR/build-appimage}"
+
+# D-C20 (reproducible containers, 2026-12-02): pin the packaging clock.  An
+# explicit SOURCE_DATE_EPOCH always wins (scripts/build.sh resolves and
+# exports it before invoking this script); a standalone run derives the same
+# deterministic default from the newest shipped-source mtime (never the build
+# wall clock).
+resolve_source_date_epoch()
+{
+    if [[ -n "${SOURCE_DATE_EPOCH:-}" ]]; then
+        printf '%s\n' "$SOURCE_DATE_EPOCH"
+        return 0
+    fi
+    find "$ROOT_DIR/CMakeLists.txt" "$ROOT_DIR/src" "$ROOT_DIR/scripts" \
+        "$ROOT_DIR/data" "$ROOT_DIR/translations" "$ROOT_DIR/legacy" \
+        -type f -printf '%T@\n' 2>/dev/null | sort -n | tail -n1 | cut -d. -f1
+}
+SOURCE_DATE_EPOCH="$(resolve_source_date_epoch)"
+[[ -n "$SOURCE_DATE_EPOCH" ]] || SOURCE_DATE_EPOCH=1
+export SOURCE_DATE_EPOCH
+# LC_ALL=C: the changelog date must be RFC-2822 English (lintian parses it);
+# a de_DE host would otherwise emit "Mi, 02 Dez ..." and re-flag the R6
+# syntax warnings.
+changelog_date="$(LC_ALL=C date -u -d "@$SOURCE_DATE_EPOCH" '+%a, %d %b %Y %H:%M:%S +0000' 2>/dev/null \
+    || LC_ALL=C date -u -R)"
 BUILD_TYPE="${BUILD_TYPE:-Release}"
 JOBS="${JOBS:-$(nproc 2>/dev/null || echo 2)}"
 APPIMAGETOOL="${APPIMAGETOOL:-}"
@@ -531,6 +555,9 @@ rm -rf -- "$BUILD_DIR"
 configure_args=(-S "$ROOT_DIR" -B "$BUILD_DIR" -G Ninja)
 configure_args+=("-DCMAKE_BUILD_TYPE=$BUILD_TYPE")
 configure_args+=(-DCMAKE_INSTALL_PREFIX=/usr)
+# The Debian-format changelog date (R6), derived from the pinned epoch so the
+# AppImage payload is reproducible too (D-C20).
+configure_args+=("-DBOOT_BITCH_CHANGELOG_DATE=$changelog_date")
 if command -v ccache >/dev/null 2>&1 && [[ -z "${NO_CCACHE:-}" ]]; then
     configure_args+=(-DCMAKE_CXX_COMPILER_LAUNCHER=ccache)
 fi
@@ -566,6 +593,29 @@ assert_appdir_executables()
 }
 
 assert_appdir_executables
+
+# D-C10 (2026-12-02): bundle the minimal offscreen platform plugin next to
+# the desktop xcb plugin linuxdeploy-plugin-qt deploys, so the packaged
+# AppImage smoke runs headless WITHOUT pointing QT_QPA_PLATFORM_PLUGIN_PATH at
+# the host plugins (the pre-fix offscreen attempt failed rc 127 — the plugin
+# was simply absent from the image).  The host's plugin is ABI-matched to the
+# Qt libraries this same build bundles.
+bundle_offscreen_platform_plugin()
+{
+    local plugin_src plugins_dir="$APPDIR/usr/plugins/platforms"
+    mkdir -p -- "$plugins_dir"
+    plugin_src="$("$QMAKE" -query QT_INSTALL_PLUGINS 2>/dev/null || true)/platforms/libqoffscreen.so"
+    if [[ -n "$plugin_src" && -f "$plugin_src" ]]; then
+        cp -- "$plugin_src" "$plugins_dir/libqoffscreen.so"
+        chmod 0755 "$plugins_dir/libqoffscreen.so"
+        OFFSCREEN_PLUGIN_BUNDLED=1
+        echo "Bundled the offscreen Qt platform plugin (the headless AppImage smoke is self-contained)."
+    else
+        echo "WARN: no host offscreen platform plugin at ${plugin_src:-<unknown>}; the AppImage headless smoke will need QT_QPA_PLATFORM_PLUGIN_PATH." >&2
+    fi
+}
+
+bundle_offscreen_platform_plugin
 
 # Bundle the compiled UI translations so the AppImage localizes under Gear
 # Lever and other launchers. The cmake --install above already stages them at
@@ -612,6 +662,14 @@ assert_appdir_qt_plugins()
         echo "      Build the release AppImage on a Debian-family desktop (reference host: TUXEDO OS) with plasma-integration, qt6-gtk-platformtheme and qgnomeplatform-qt6 installed." >&2
     else
         echo "Bundled Qt platform themes: ${themes[*]}"
+    fi
+    # D-C10: when the host's offscreen plugin was bundled, it must survive the
+    # linuxdeploy pass (the plugin dir is re-written) — its loss would
+    # silently re-break the self-contained headless smoke.
+    local offscreen_plugin="$APPDIR/usr/plugins/platforms/libqoffscreen.so"
+    if [[ -n "${OFFSCREEN_PLUGIN_BUNDLED:-}" && ! -f "$offscreen_plugin" ]]; then
+        echo "ERROR: the offscreen platform plugin was bundled but did not survive the linuxdeploy pass: $offscreen_plugin" >&2
+        exit 1
     fi
 }
 
@@ -684,17 +742,74 @@ PLUGIN_WRAPPER
         else
             export DEPLOY_PLATFORM_THEMES=1
         fi
+        # D-C11 (2026-12-02): the plugin's Qt-translations deployment emits a
+        # 23-pair "Creating symlink ... / ERROR: symlink creation failed"
+        # noise per build — its relative symlink target
+        # (`../share/boot-bitch/translations/boot-bitch_<lang>.qm`) is computed
+        # from the DEPLOY dir cwd, so it can never resolve against the AppDir
+        # and every creation fails (harmless: the catalogs stay at the
+        # canonical usr/share/boot-bitch/translations path the GUI resolves;
+        # assert_appdir_catalogs re-asserts the 23-catalog set after the
+        # pass).  Both noise lines carry the translations/boot-bitch_<lang>.qm
+        # path token, so the filter below removes exactly that upstream noise
+        # and nothing else — sed keeps the pipeline rc at run_tool's own.
         PATH="$plugin_dir:$PATH" ARCH="$ARCH" QMAKE="$QMAKE" run_tool "$LINUXDEPLOY" \
             --appdir "$APPDIR" \
             --desktop-file "$APPDIR/org.bootbitch.BootBitch.desktop" \
             --icon-file "$APPDIR/org.bootbitch.BootBitch.png" \
-            --plugin qt
+            --plugin qt 2>&1 \
+            | sed -e '/translations\/boot-bitch_.*\.qm/d'
     )
     # linuxdeploy may rewrite AppDir entries; never package a helper without
     # the executable bit, and never package without the runtime-loaded Qt
     # plugins the GUI needs.
     assert_appdir_executables
     assert_appdir_qt_plugins
+fi
+
+# D-C11 (2026-12-02): the shipped catalog set must survive the linuxdeploy
+# pass unchanged — exactly the 23 catalogs at the canonical
+# usr/share/boot-bitch/translations path, nothing outside the set, and no
+# stray usr/translations payload (the plugin's failed symlinks land nowhere).
+assert_appdir_catalogs()
+{
+    local appdir_translations="$APPDIR/usr/share/boot-bitch/translations"
+    local catalog count extra
+    # The exact 23-catalog set (the quoted-string convention of
+    # test-rpm.sh/test-apk.sh — the quoted `fi` keeps shellcheck literal).
+    local shipped_catalogs='ar cs da de el es fi fr hu it ja ko nb nl no pl pt ro ru sv tr uk zh'
+    for catalog in $shipped_catalogs; do
+        [[ -f "$appdir_translations/boot-bitch_$catalog.qm" ]] || {
+            echo "ERROR: the AppDir lost the $catalog catalog after the linuxdeploy pass" >&2
+            exit 1
+        }
+    done
+    count="$(find "$appdir_translations" -maxdepth 1 -type f -name 'boot-bitch_*.qm' -printf . 2>/dev/null | wc -c)"
+    [[ "$count" == "23" ]] || {
+        echo "ERROR: the AppDir carries $count boot-bitch_*.qm catalogs, expected exactly 23" >&2
+        exit 1
+    }
+    extra="$(find "$appdir_translations" -maxdepth 1 -type f -name '*.qm' ! -name 'boot-bitch_*.qm' -printf '%f\n' 2>/dev/null | head -n1)"
+    [[ -z "$extra" ]] || {
+        echo "ERROR: an out-of-set catalog appeared in the AppDir: $extra" >&2
+        exit 1
+    }
+    if [[ -d "$APPDIR/usr/translations" ]] \
+            && [[ -n "$(find "$APPDIR/usr/translations" -maxdepth 1 -name 'boot-bitch_*.qm' -print -quit 2>/dev/null)" ]]; then
+        echo "ERROR: a boot-bitch catalog landed under usr/translations (the failed-symlink noise must not create entries there)" >&2
+        exit 1
+    fi
+    echo "AppDir catalogs: the exact 23-catalog set at usr/share/boot-bitch/translations."
+}
+assert_appdir_catalogs
+
+# D-C20: normalize every AppDir entry's mtime to the pinned SOURCE_DATE_EPOCH
+# before appimagetool packs the squashfs (the squashfs carries the file
+# mtimes), so a clean rebuild of an unchanged tree produces a byte-identical
+# AppImage.
+find "$APPDIR" -exec touch -d "@$SOURCE_DATE_EPOCH" {} +
+
+if (( USE_LINUXDEPLOY )); then
     ARCH="$ARCH" run_appimagetool "$APPIMAGETOOL" "${runtime_args[@]}" "${update_args[@]}" "$APPDIR" "$OUTPUT"
 else
     ARCH="$ARCH" run_appimagetool "$APPIMAGETOOL" "${runtime_args[@]}" "${update_args[@]}" "$APPDIR" "$OUTPUT"
@@ -733,6 +848,10 @@ fi
 # zsyncmake, but under --appimage-extract-and-run it runs from the discarded
 # extraction directory. The relative URL matches what zsync clients resolve
 # against the published .zsync asset URL.
+# D-C20: stamp the AppImage with the pinned SOURCE_DATE_EPOCH first —
+# zsyncmake embeds the input file's MTime in the .zsync header, so the pinned
+# mtime makes the .zsync reproducible exactly when the AppImage is.
+touch -d "@$SOURCE_DATE_EPOCH" "$OUTPUT"
 ZSYNC_OUTPUT="$OUTPUT.zsync"
 "$ZSYNCMAKE" -u "$(basename -- "$OUTPUT")" -o "$ZSYNC_OUTPUT" "$OUTPUT"
 [[ -s "$ZSYNC_OUTPUT" ]] || {

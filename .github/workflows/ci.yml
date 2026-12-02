@@ -202,23 +202,17 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: |
           # The packaging-profile contract must never join the parallel pool:
-          # it fails whenever Development/release-* holds a built package
-          # (install.sh finds the artifact and skips the guidance text the
-          # test greps for), which is a capture-side trap, not a test
-          # regression — dev-check --full excludes the label the same way.
-          # Run the parallel-2 pool with the label excluded; the UI/parsers
-          # QSettings race is serialized by the shared RESOURCE_LOCK in
-          # CMakeLists.txt.  The packaging contract then runs on its own,
-          # serially, only when the tree holds no package artifact, so a
-          # clean checkout still runs the complete public suite.
+          # it drives install.sh against a throwaway capture directory
+          # (capture-isolated since D-C1), and the contract state must not
+          # race the other tests — dev-check --full excludes the label the
+          # same way.  Run the parallel-2 pool with the label excluded; the
+          # UI/parsers QSettings race is serialized by the shared
+          # RESOURCE_LOCK in CMakeLists.txt.  The packaging contract then
+          # runs on its own, serially, unconditionally (D-C23: the
+          # capture-isolation made the old "no package artifact present"
+          # conditional obsolete).
           ctest --test-dir build --output-on-failure --parallel 2 -LE packaging
-          if ! find . -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.apk' \
-                -o -name '*.pkg.tar.*' -o -name '*.AppImage' \) -print -quit | grep -q .; then
-            echo 'No package artifact present: running the packaging-profile contract serially.'
-            ctest --test-dir build --output-on-failure -R boot-bitch-packaging-profile-contract
-          else
-            echo 'Package artifact present: excluding the packaging-profile contract (known capture trap).'
-          fi
+          ctest --test-dir build --output-on-failure -R boot-bitch-packaging-profile-contract
 
       - name: Shell syntax
         run: |

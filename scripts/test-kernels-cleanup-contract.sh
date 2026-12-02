@@ -174,10 +174,15 @@ write_list() {
 }
 
 # Reset every fixture-owned path so one fixture never pollutes the next.
+# R8 (2026-12-02): /var/lib/dkms joins the wiped set — the round-80/81
+# fixtures plant DKMS trees per scenario, and the pre-fix reset left them
+# behind for every later scenario (a cosmetic leak the fixtures happened to
+# tolerate).  Each scenario now starts from an empty DKMS state and plants
+# exactly the trees it asserts.
 reset_fixture() {
     rm -rf "$fake_root/var/lib/dpkg/info" "$fake_root/usr/lib/modules" \
         "$fake_root/lib/modules" "$fake_root/boot" "$fake_root/usr/src" \
-        "$fake_root/var/lib/apt/lists"
+        "$fake_root/var/lib/apt/lists" "$fake_root/var/lib/dkms"
     mkdir -p "$fake_root/var/lib/dpkg/info" "$fake_root/boot" "$fake_root/usr/src"
     : > "$fake_root/var/lib/dpkg/status"
     # Round 118: the owner map is built ONCE per session into a fixed path

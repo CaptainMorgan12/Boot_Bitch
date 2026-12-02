@@ -286,6 +286,39 @@ if grep -q 'package-arch.sh' <<<"$trap_output"; then
 fi
 rm -rf -- "$trap_capture"
 
+# D-C22 (2026-12-02): an aborted/EOF confirmation is a graceful cancel — the
+# typed-INSTALL prompt must exit 0 with "Installation cancelled." on BOTH an
+# EOF stdin (the failed read tripped `set -e` in the pre-fix shape: rc 1 and
+# no message) and an explicit decline.  The fixture drives the package path
+# (the planted package) so the prompt is actually reached, and never types
+# INSTALL, so no package-manager invocation can occur.
+: > "$search_override_dir/boot-bitch-9.9.9-x86_64.pkg.tar.zst"
+if eof_cancel="$(env BOOT_BITCH_PACKAGE_FAMILY=arch BOOT_BITCH_PACKAGE_SEARCH_DIRS="$search_override_dir" \
+    PATH=/usr/bin:/bin "$ROOT_DIR/scripts/install.sh" </dev/null 2>&1)"; then
+    eof_rc=0
+else
+    eof_rc=$?
+fi
+if (( eof_rc != 0 )); then
+    echo "FAIL: install.sh exited $eof_rc on an EOF confirmation instead of the graceful cancel (rc 0)." >&2
+    exit 1
+fi
+grep -q 'Installation cancelled.' <<<"$eof_cancel" \
+    || { echo "FAIL: the EOF confirmation path did not print 'Installation cancelled.'" >&2; exit 1; }
+if decline_cancel="$(printf 'NO\n' | env BOOT_BITCH_PACKAGE_FAMILY=arch BOOT_BITCH_PACKAGE_SEARCH_DIRS="$search_override_dir" \
+    PATH=/usr/bin:/bin "$ROOT_DIR/scripts/install.sh" 2>&1)"; then
+    decline_rc=0
+else
+    decline_rc=$?
+fi
+if (( decline_rc != 0 )); then
+    echo "FAIL: install.sh exited $decline_rc on an explicit decline instead of the graceful cancel (rc 0)." >&2
+    exit 1
+fi
+grep -q 'Installation cancelled.' <<<"$decline_cancel" \
+    || { echo "FAIL: the explicit-decline path did not print 'Installation cancelled.'" >&2; exit 1; }
+rm -f -- "$search_override_dir/boot-bitch-9.9.9-x86_64.pkg.tar.zst"
+
 # install.sh reports missing filesystem check tools (and the filesystems they
 # cover) as a non-fatal warning. Stub availability so the outcome does not
 # depend on the tools installed on the test host.

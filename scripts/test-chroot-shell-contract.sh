@@ -1655,6 +1655,27 @@ cleanup_registry_line="$(grep -n 'registry_file="\$(active_children_file)"' <<<"
 [[ -n "$cleanup_registry_line" && "$cleanup_unregister_line" -lt "$cleanup_registry_line" ]] \
     || { echo 'FAIL: the empty-registry removal must run AFTER the unregister' >&2; exit 1; }
 
+# ---------------------------------------------------------------------------
+# R12 (2026-12-02, the round-6 review residual — the live-namespace fixture
+# formally DECLINED, the static pin landed): the namespace-pass live-skip (a
+# LIVE session keeps its propagated mount copies in every mount namespace) is
+# covered code-verified only by design: the pass walks the REAL /proc and
+# detaches through nsenter, so an unprivileged static contract can never
+# drive it with fake namespaces, and a real-namespace fixture would need
+# root.  The SHARED liveness decision (session_owner_alive) is pinned
+# behaviorally by the main-sweep fixture above; the pass-specific skip line
+# is therefore pinned statically here instead — dropping it fails this
+# contract (the declined behavioral drill is recorded in the D-C6/R12 debt
+# row with this rationale).
+# ---------------------------------------------------------------------------
+sweep_ns_block="$(sed -n '/^sweep_stale_target_mounts_namespaces()/,/^}/p' "$HELPER")"
+[[ -n "$sweep_ns_block" ]] \
+    || { echo 'FAIL: the namespace sweep pass is missing' >&2; exit 1; }
+grep -Fq 'session_owner_alive "$STATE_ROOT/$sess_name" && continue' <<<"$sweep_ns_block" \
+    || { echo 'FAIL: the namespace pass lost the live-session owner skip' >&2; exit 1; }
+grep -Fq 'nsenter -t "$pid" -m -- umount "$target"' <<<"$sweep_ns_block" \
+    || { echo 'FAIL: the namespace pass lost its plain-umount detach' >&2; exit 1; }
+
 
 # ---------------------------------------------------------------------------
 # A1-04/A2-06 (static): per-target-disk mutual exclusion wiring.  The broker
