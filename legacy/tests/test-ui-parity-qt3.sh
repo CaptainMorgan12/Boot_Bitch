@@ -558,6 +558,10 @@ check_cnote_pair 'extlinux' "Alternative bootloader; not the standard"
 check_cnote_pair 'bootstack' 'One guarded pass: mapper/crypttab, initramfs and bootloader'
 check_cnote_pair 'lvm' 'Optional LVM storage-stack support'
 check_cnote_pair 'raid' 'Optional Linux MD RAID support'
+# D-C18 fleet-leg fix (2026-12-02): the numlock capability note joins the
+# locked set — the legacy host table renders the numlock row since the
+# fleet-leg fix, so its shared note is locked like every other row's.
+check_cnote_pair 'numlock' "Enables Num Lock at the earliest boot point (the initramfs) and reports the per-stage state"
 # The status vocabulary + the renamed Packages header (round 105 ITEM 2/4):
 # the exact tr() literals must exist in BOTH GUI sources.
 check_vocab_pair()
@@ -577,7 +581,7 @@ check_vocab_pair 'Packages'
 if [[ "$CNOTE_HITS" -gt 0 ]]; then
     fail "$CNOTE_HITS legacy capability-table string(s) drifted from the modern reference"
 fi
-printf '  capability-note parity: PASS (%d shared notes + status vocabulary + Packages header locked)\n' 19
+printf '  capability-note parity: PASS (%d shared notes + status vocabulary + Packages header locked)\n' 20
 
 # ===== capability-packages parity block (round 106, ITEM 2): the shared
 # capability -> package table (data/capability-packages.tsv) + the honest

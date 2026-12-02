@@ -83,7 +83,7 @@ grep -q 'Legacy feature ' "$PARSER" \
     || fail "parser lost the 'Legacy feature' prefix"
 grep -q 'Legacy config ' "$PARSER" \
     || fail "parser lost the 'Legacy config' prefix"
-for key in validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels; do
+for key in validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels numlock; do
     grep -q "\"$key\"" "$PARSER" || fail "capability key missing from the parser: $key"
 done
 for feature in file-copy shell host-shell host-maintenance snapshots host-default; do
@@ -99,7 +99,7 @@ for key in fstab inittab menu-lst crypttab modules interfaces sources-list apt-c
 done
 grep -q 'configFileAvailable' "$PARSER" || fail "parser lost the fail-closed configuration probe gate"
 grep -q 'configFileState' "$PARSER" || fail "parser lost the configuration state helper"
-pass "17-key evidence contract + 6 legacy feature probes + 8 Etch config keys + 20 diagnostic keys"
+pass "18-key evidence contract + 6 legacy feature probes + 8 Etch config keys + 20 diagnostic keys"
 
 # --- Qt3 widget/toolkit usage ------------------------------------------------
 for symbol in QMainWindow QListView QTextEdit QTabWidget QProcess; do

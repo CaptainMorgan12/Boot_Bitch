@@ -1935,7 +1935,9 @@ const CapabilityNoteSpec capabilityNoteSpecs[] = {
     { "extlinux",
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Alternative bootloader; not the standard") },
     { "bootstack",
-      QT_TRANSLATE_NOOP("LegacyMainWindow", "One guarded pass: mapper/crypttab, initramfs and bootloader") }
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "One guarded pass: mapper/crypttab, initramfs and bootloader") },
+    { "numlock",
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "Enables Num Lock at the earliest boot point (the initramfs) and reports the per-stage state") }
 };
 const int capabilityNoteSpecCount = sizeof(capabilityNoteSpecs) / sizeof(capabilityNoteSpecs[0]);
 
@@ -4575,8 +4577,12 @@ void LegacyMainWindow::showUsageHelp()
     // button row now sits at bottom=425 at the 360-px width, so the old
     // 280-px floor clipped the buttons by ~155 px (the smoke's
     // recordPopupFloorMeasurement gap).  The floor height is the re-measured
-    // button bottom (425) + the layout's bottom margin (8) = 433.
-    dialog.setFloor(360, 433);
+    // button bottom (425) + the dialog's REAL Qt3 layout margin (10 — the
+    // QVBoxLayout(&dialog, 10, 8) constructor's FIRST argument is the
+    // margin, its second the 8-px spacing; the fleet leg measured the
+    // 8-px assumption 2 px short: buttons CLIPPED bottom=425 gap=-2 at
+    // floor 433) = 435.
+    dialog.setFloor(360, 435);
     dialog.exec();
 }
 
@@ -9707,14 +9713,17 @@ void LegacyMainWindow::refreshCapabilities()
         // Host scope: the 18 consolidated capabilitySpecs rows (the modern
         // feature list plus the two Etch-specific rows), probed read-only from
         // the running host's PATH plus the standard system directories, PLUS
-        // (round 99, ITEM 1) the two helper-evidence capability rows —
-        // input-devices and network — in the MODERN position (directly AFTER
-        // the gpu row).  Those two rows are sourced from the cached
-        // running-host diagnostic capability lines (`Repair tool
-        // input-devices:` / `Repair tool network:` plus the proven
-        // install side-channels), exactly like the repair-target scope;
-        // they fail closed with the "run host diagnostics" state while no
-        // host evidence is cached.
+        // (round 99, ITEM 1) the helper-evidence capability rows — and the
+        // fleet-leg D-C18 fix (2026-12-02): THREE of them, input-devices,
+        // numlock and network, in the MODERN position (directly AFTER the gpu
+        // row — the modern repairToolKeyOrder() renders input-devices,
+        // numlock, network; the pre-fix table skipped numlock entirely).
+        // Those rows are sourced from the cached running-host diagnostic
+        // capability lines (`Repair tool input-devices:` / `Repair tool
+        // numlock:` / `Repair tool network:` plus the proven install
+        // side-channels where the key has one), exactly like the
+        // repair-target scope; they fail closed with the "run host
+        // diagnostics" state while no host evidence is cached.
         // Round 105 (ITEM 1): the Scope column reads "Host" for EVERY row —
         // the table is scoped to the running host here, so a mixed
         // Host/Target/Host+Target scope display must never appear (the
@@ -9722,7 +9731,7 @@ void LegacyMainWindow::refreshCapabilities()
         const QString hostIdentity = QString::fromLatin1("host|")
             + selectedDisk();
         const bool hostEvidenceCached = m_model.hasDiagnostics(toStd(hostIdentity));
-        m_capabilityTable->setNumRows(capabilitySpecCount + 2);
+        m_capabilityTable->setNumRows(capabilitySpecCount + 3);
         int outRow = 0;
         for (int row = 0; row < capabilitySpecCount; ++row, ++outRow) {
             const CapabilitySpec &spec = capabilitySpecs[row];
@@ -9797,19 +9806,22 @@ void LegacyMainWindow::refreshCapabilities()
                 installable ? tr("Install")
                             : QString::fromLatin1(kCapabilityActionCell));
             // The GPU row (the "lspci" probe) ends the modern display/GPU
-            // group: the input-devices and network capability rows follow it
-            // directly (the round-99 ordering parity).
+            // group: the input-devices, numlock and network capability rows
+            // follow it directly (the modern repairToolKeyOrder() order —
+            // the round-99 ordering parity, the D-C18 fleet-leg fix adds
+            // the numlock row).
             if (command == QString::fromLatin1("lspci")) {
-                static const char *const evidenceKeys[2] = {
-                    "input-devices", "network"
+                static const char *const evidenceKeys[3] = {
+                    "input-devices", "numlock", "network"
                 };
-                for (int e = 0; e < 2; ++e) {
+                for (int e = 0; e < 3; ++e) {
                     // The evidence rows land AFTER the gpu row (the increment
                     // runs before the fill so the first one never overwrites
                     // the gpu row just written at outRow).
                     ++outRow;
                     const QString key = QString::fromLatin1(evidenceKeys[e]);
                     const bool inputRow = e == 0;
+                    const bool numlockRow = e == 1;
                     const std::string rawState = m_model.state(toStd(key));
                     std::string reason;
                     const bool capable = hostEvidenceCached
@@ -9845,17 +9857,21 @@ void LegacyMainWindow::refreshCapabilities()
                     // missing prerequisite row the helper proved installable —
                     // the input/network side-channel names a missing
                     // firmware/module piece of an AVAILABLE capability, so the
-                    // package is information, not a one-click install).
+                    // package is information, not a one-click install).  The
+                    // numlock row has no installable side-channel (the modern
+                    // parity: the package cell stays empty).
                     // Round 106 (ITEM 2): the package names the cell for
                     // either suffix; a |unavailable proof lands the honest
                     // not-available caveat in the Notes.
                     QString suggestedPackage;
                     bool sideProvedAvailable = false;
-                    const std::string sideChannel = m_model.evidence(toStd(
-                        inputRow ? QString::fromLatin1("input-installable")
-                                 : QString::fromLatin1("network-installable")));
-                    suggestedPackage = legacySideChannelPackage(
-                        sideChannel, &sideProvedAvailable);
+                    if (!numlockRow) {
+                        const std::string sideChannel = m_model.evidence(toStd(
+                            inputRow ? QString::fromLatin1("input-installable")
+                                     : QString::fromLatin1("network-installable")));
+                        suggestedPackage = legacySideChannelPackage(
+                            sideChannel, &sideProvedAvailable);
+                    }
                     QString evidenceNoteText = noteText;
                     if (!suggestedPackage.isEmpty() && !sideProvedAvailable) {
                         evidenceNoteText += QString::fromLatin1(" (")
@@ -9864,7 +9880,9 @@ void LegacyMainWindow::refreshCapabilities()
                     }
                     m_capabilityTable->setText(outRow, 0,
                         inputRow ? tr("Input device repair")
-                                 : tr("Network / connectivity repair"));
+                                 : (numlockRow
+                                     ? tr("Num Lock at early boot stages")
+                                     : tr("Network / connectivity repair")));
                     m_capabilityTable->setText(outRow, 1,
                         fromStd(m_model.evidence(toStd(key))));
                     m_capabilityTable->setText(outRow, 2, tr("Host"));
@@ -16528,14 +16546,15 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
     // Modern 1:1 capability table: seven columns (the trailing Action column
     // is a read-only placeholder), the 16 modern-mirrored probe rows plus the
     // two legacy-specific rows (LUKS support and process-namespace isolation)
-    // plus (round 99) the two helper-evidence capability rows (input-devices
-    // and network) in the modern position directly after the gpu row, and the
+    // plus the helper-evidence capability rows (round 99: input-devices and
+    // network; the D-C18 fleet-leg fix adds numlock between them — the modern
+    // repairToolKeyOrder() order) directly after the gpu row, and the
     // disabled Install Missing Support... button with the modern tooltip.
     if (m_capabilityTable) {
         if (m_capabilityTable->numCols() != 7
-            || m_capabilityTable->numRows() != capabilitySpecCount + 2) {
+            || m_capabilityTable->numRows() != capabilitySpecCount + 3) {
             problems->append(QString::fromLatin1(
-                "host capability table is %1x%2, expected 20x7")
+                "host capability table is %1x%2, expected 21x7")
                 .arg(m_capabilityTable->numRows())
                 .arg(m_capabilityTable->numCols()));
             ok = false;
@@ -16554,7 +16573,7 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
             }
             bool unshareRow = false;
             int gpuRow = -1;
-            for (int row = 0; row < capabilitySpecCount + 2; ++row) {
+            for (int row = 0; row < capabilitySpecCount + 3; ++row) {
                 // Round 105 (ITEM 1): the host table is scoped to the running
                 // host — EVERY row's Scope cell must read "Host" (the mixed
                 // Host/Target/Host+Target scope display is the round-105 bug).
@@ -16626,7 +16645,9 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
             // numlock row (the early-boot Num Lock tool, registered after
             // round 99) sits between input-devices and network in BOTH GUIs
             // (the modern order input-devices, numlock, network —
-            // CapabilityChecker.cpp), so the check asserts the full
+            // CapabilityChecker.cpp repairToolKeyOrder()); the legacy host
+            // table renders all three evidence rows since the D-C18
+            // fleet-leg fix, so the check asserts the full
             // gpu -> input-devices -> numlock -> network sequence.
             if (gpuRow < 0
                 || m_capabilityTable->text(gpuRow + 1, 0)
@@ -16743,7 +16764,9 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
     }
     // Round 99 (ITEM 1b): the input and network diagnostics sit directly
     // BELOW the graphics driver stack diagnostic (the modern round-97
-    // order, mirrored to the live list).
+    // order, mirrored to the live list) — with the numlock diagnostic
+    // (registered after round 99) between them, so the check asserts the
+    // real registered order gpu -> input -> numlock -> network.
     if (m_diagnosticList) {
         QListViewItem *gpuItem = 0;
         for (QListViewItem *item = m_diagnosticList->firstChild(); item;
@@ -16753,15 +16776,18 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
                 break;
             }
         }
-        if (!gpuItem || !gpuItem->nextSibling()
-            || gpuItem->nextSibling()->text(0)
-                != QString::fromLatin1("Input devices / keyboard")
-            || !gpuItem->nextSibling()->nextSibling()
-            || gpuItem->nextSibling()->nextSibling()->text(0)
-                != QString::fromLatin1("Network / connectivity")) {
+        QListViewItem *inputItem = gpuItem ? gpuItem->nextSibling() : 0;
+        QListViewItem *numlockItem = inputItem ? inputItem->nextSibling() : 0;
+        QListViewItem *networkItem = numlockItem ? numlockItem->nextSibling() : 0;
+        if (!inputItem
+            || inputItem->text(0) != QString::fromLatin1("Input devices / keyboard")
+            || !numlockItem
+            || numlockItem->text(0) != QString::fromLatin1("Num Lock at early boot stages")
+            || !networkItem
+            || networkItem->text(0) != QString::fromLatin1("Network / connectivity")) {
             problems->append(QString::fromLatin1(
-                "input/network diagnostics are not directly after the gpu "
-                "diagnostic"));
+                "input/numlock/network diagnostics are not directly after "
+                "the gpu diagnostic (the modern order)"));
             ok = false;
         }
     }
