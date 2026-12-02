@@ -1269,7 +1269,7 @@ legacy_timeout_watchdog()
 {
     local signal="TERM" kill_after=0 duration="" arg="" rc=0
     local tmp="" pid=0 wd=0 seconds=0 leader=0 setsid_bin="" descendants=""
-    local -a cmd=()
+    local -a cmd_parts=()
     while (( $# > 0 )); do
         arg="$1"
         case "$arg" in
@@ -1282,8 +1282,8 @@ legacy_timeout_watchdog()
             *) duration="$arg"; shift; break ;;
         esac
     done
-    cmd=("$@")
-    (( ${#cmd[@]} > 0 )) || return 1
+    cmd_parts=("$@")
+    (( ${#cmd_parts[@]} > 0 )) || return 1
     [[ "$kill_after" =~ ^[0-9]+$ ]] || kill_after=0
     seconds="$(legacy_duration_seconds "$duration")"
     tmp="$(mktemp "${TMPDIR:-/tmp}/legacy-timeout.XXXXXX" 2>/dev/null)" || return 1
@@ -1296,10 +1296,10 @@ legacy_timeout_watchdog()
     setsid_bin="$(legacy_real_tool_path setsid 2>/dev/null || true)"
     if [[ -n "$setsid_bin" ]]; then
         leader=1
-        "$setsid_bin" "${cmd[@]}" &
+        "$setsid_bin" "${cmd_parts[@]}" &
     else
         leader=0
-        "${cmd[@]}" &
+        "${cmd_parts[@]}" &
     fi
     pid=$!
     (

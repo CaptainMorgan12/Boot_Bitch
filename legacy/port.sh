@@ -293,9 +293,9 @@ transform_syntax()
     note "case conversion ^^" "$(count_regex '\$\{[A-Za-z_][A-Za-z0-9_]*\^\^|\$\{[0-9]+\^\^|\$\{[A-Za-z_][A-Za-z0-9_]*\[[^]]*\]\^\^' "$file")"
     note "case conversion ^" "$(count_regex '\$\{[A-Za-z_][A-Za-z0-9_]*\^\}|\$\{[0-9]+\^\}|\$\{[A-Za-z_][A-Za-z0-9_]*\[[^]]*\]\^\}' "$file")"
     apply_sed "$file" \
-        -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\)\[\([^]]*\)\],,}/$(legacy_lc "$\1[\2]")/g' \
-        -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\)\[\([^]]*\)\]\^\^}/$(legacy_uc "$\1[\2]")/g' \
-        -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\)\[\([^]]*\)\]\^}/$(legacy_ucfirst "$\1[\2]")/g' \
+        -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\)\[\([^]]*\)\],,}/$(legacy_lc "${\1[\2]}")/g' \
+        -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\)\[\([^]]*\)\]\^\^}/$(legacy_uc "${\1[\2]}")/g' \
+        -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\)\[\([^]]*\)\]\^}/$(legacy_ucfirst "${\1[\2]}")/g' \
         -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\|[0-9][0-9]*\),,}/$(legacy_lc "$\1")/g' \
         -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\|[0-9][0-9]*\)\^\^}/$(legacy_uc "$\1")/g' \
         -e 's/\${\([A-Za-z_][A-Za-z0-9_]*\|[0-9][0-9]*\)\^}/$(legacy_ucfirst "$\1")/g' \

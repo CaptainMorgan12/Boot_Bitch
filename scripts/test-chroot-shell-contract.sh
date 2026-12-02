@@ -2098,7 +2098,7 @@ trap cleanup_browse_layout EXIT
     # subvolume mount (the recorded failure + the continue), never die the
     # whole session (the pre-fix EROFS death).
     BROWSE_SUBVOL_MOUNT_FAILURES=""
-    rm -rf "$TARGET_ROOT/home"
+    rm -rf "${TARGET_ROOT:?}/home"
     mkdir() {
         [[ "$2" == "$TARGET_ROOT/home" ]] && { printf 'mkdir: cannot create directory: Read-only file system\n' >&2; return 1; }
         command mkdir "$@"

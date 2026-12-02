@@ -179,6 +179,11 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # HOLD-1/3/4 follow-up: the live all-mount safety scan removes one assoc get,
 # while the fallback status arrays add four array [@] expansions (1225 -> 1229);
 # legacy_assoc_get 54 -> 53 and FS_SCOPE_MOUNT_ALL_INDEX accesses 4 -> 3.
+# D-C4(a) (the debt-cleanup wave P1): the unlocked-root probe's host-root
+# exclusion and the root-candidate collection add five array [@] expansions
+# (1229 -> 1234; the host_roots exclusion loop + the root_candidates
+# collection/decision loops in legacy/overlay.sh). No other audited count
+# changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -208,7 +213,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1229' \
+    'array \[@\] expansions \(all forms\) +1234' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

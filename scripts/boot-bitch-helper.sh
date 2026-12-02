@@ -309,7 +309,7 @@ safe_rm_tree_target()
         "$base_real"*) ;;
         *) return 1 ;;
     esac
-    rm -rf -- "/$rel"
+    rm -rf -- "/${rel:?}"
     return 0
 }
 
@@ -13954,7 +13954,8 @@ numlock_getty_layout_recognizable()
 
 numlock_write_getty_dropin()
 {
-    local dropin="$TARGET_ROOT$(numlock_getty_dropin_path)"
+    local dropin=""
+    dropin="$TARGET_ROOT$(numlock_getty_dropin_path || true)"
     mkdir -p -- "$(dirname -- "$dropin")"
     cat > "$dropin" <<'EOF'
 [Service]
@@ -14264,7 +14265,7 @@ INST
         # lines. Register the hook in every editable options line, before
         # encrypt|sd-encrypt|block|filesystems (the entry-preserving edit);
         # an ineditable shape refuses honestly.
-        local preset="" edited=0
+        local preset=""
         for preset in "$TARGET_ROOT"/etc/mkinitcpio.d/*.preset; do
             [[ -f "$preset" ]] || continue
             local p_tmp="$preset.boot-bitch-tmp" changed=0
@@ -14290,7 +14291,6 @@ INST
             if (( changed )) && grep -q 'bb-numlock' "$p_tmp"; then
                 install -m 0644 "$p_tmp" "$preset" \
                     || fail "Failed to register bb-numlock in the mkinitcpio preset $preset."
-                edited=1
             fi
             rm -f -- "$p_tmp"
         done
@@ -14389,9 +14389,10 @@ run_numlock_repair()
     # resolves it) and the REVERT removes it with the hook and the script.
     # The host scope requires the payload on the host itself (the running
     # host IS the recovery host).
-    local host_payload="$(numlock_payload_path)"
-    local payload="$TARGET_ROOT$(numlock_payload_path)"
-    local payload_placed=false
+    local host_payload=""
+    host_payload="$(numlock_payload_path || true)"
+    local payload=""
+    payload="$TARGET_ROOT$(numlock_payload_path || true)"
     if (( RUNNING_HOST_MODE == 1 )); then
         # Round 38 (the user's ruling — the D1 escape hatch promoted): a
         # MISSING payload is no longer a refusal — the repair PLACES it
@@ -14399,8 +14400,8 @@ run_numlock_repair()
         # round-38 constant). The honest refusal stays only for the
         # genuinely impossible case (the embedded copy absent). The
         # REVERSION rule: the revert removes the payload ONLY when the
-        # repair placed it (payload_placed — the pre-state was absent);
-        # a package-owned payload is left untouched.
+        # repair placed it (the pre-state was absent); a package-owned
+        # payload is left untouched.
         [[ -x "$payload" ]] || [[ -n "${NUMLOCK_PAYLOAD_B64:-}" ]] \
             || fail "The Num Lock payload is not installed and the embedded copy is missing."
     else
@@ -14499,7 +14500,6 @@ run_numlock_repair()
             rm -f -- "$payload"
             fail "Failed to place the Num Lock payload on the running host."
         fi
-        payload_placed=true
         msg_log numlock-payload-placed
     fi
 
@@ -14914,7 +14914,7 @@ dkms_repair_failure_resolution()
     # declared-ceiling evidence past the old 256 KiB head).  Read-only and
     # bounded (the dkms tree IS the module set).
     local -a cand_modvers=() cand_kvers=()
-    local e modpart verpart logpath found_log log_kver logtext i
+    local e modpart verpart logpath found_log logtext i
     for e in "${failures[@]}"; do
         kver="${e%%$'\t'*}"
         mod_ver="${e#*$'\t'}"
@@ -15179,6 +15179,8 @@ display_manager_label_for_service()
         ly.service|ly) printf '%s\n' 'ly' ;;
         slim) printf '%s\n' 'SLiM' ;;
         lxdm) printf '%s\n' 'LXDM' ;;
+        kdm) printf '%s\n' 'KDM' ;;
+        xdm) printf '%s\n' 'XDM' ;;
         *) printf '%s\n' "${1%.service}" ;;
     esac
 }
@@ -15244,6 +15246,13 @@ display_manager_service_for_label()
         LightDM) printf '%s\n' lightdm.service ;;
         greetd) printf '%s\n' greetd.service ;;
         ly) printf '%s\n' ly.service ;;
+        # D-C4(b): the SysV installed-set labels (the walk-through never acts
+        # on a SysV scope, but the cached-baseline parser must still resolve
+        # an honest SysV vendor-default line without failing hard).
+        SLiM) printf '%s\n' slim ;;
+        LXDM) printf '%s\n' lxdm ;;
+        KDM) printf '%s\n' kdm ;;
+        XDM) printf '%s\n' xdm ;;
         *) return 1 ;;
     esac
 }
@@ -15767,6 +15776,7 @@ display_manager_conflict_evidence()
     # comma-without-space join (the round-45 line contract).
     display_manager_conflict_side_name()
     {
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
         local base="$1" part names=""
         local -a parts=()
         [[ " ${stray_has_unit[*]} " == *" $base "* ]] && parts+=("enabled unit")
@@ -15785,8 +15795,10 @@ display_manager_conflict_evidence()
         fi
         if ((${#parts[@]} > 0)); then
             for part in "${parts[@]}"; do
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
                 names="${names:+$names, }$part"
             done
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
             printf '%s' "$base ($names)"
         else
             printf '%s' "$base"
@@ -15794,7 +15806,6 @@ display_manager_conflict_evidence()
     }
 
     local -a unit_bases=()
-    local first_unit_base="" other_base="" merged_other=""
     for stray_base in "${stray_bases[@]}"; do
         [[ " ${stray_has_unit[*]} " == *" $stray_base "* ]] && unit_bases+=("$stray_base")
     done
@@ -17571,8 +17582,19 @@ display_manager_vendor_default_install_history()
 # (package installed + unit or template unit present, same-real-unit families
 # deduplicated by the resolved unit path) is the ASSUMED default; several
 # installed managers make the assumption honestly undecidable.
+# D-C4(b) (the Etch post-L2 residual): on a SysV-init scope the systemd
+# unit-based probe can never see the display manager, so the tier used to
+# report the misleading "no display manager is installed" while the SysV
+# evidence branch listed gdm and kdm.  The SysV scope now derives the set
+# from the SAME init-script evidence that branch lists (one installed script
+# = the assumed default; several = honestly undecidable naming them).
 display_manager_vendor_default_installed_set()
 {
+    if [[ "${TARGET_DISPLAY_BACKEND:-}" == sysvinit \
+        || "${TARGET_SERVICE_MANAGER:-}" == sysvinit ]]; then
+        display_manager_vendor_default_installed_set_sysv
+        return $?
+    fi
     local candidate service pkg resolved unit_rel=""
     local -a installed=() seen_units=()
     DISPLAY_MANAGER_VENDOR_T4_REASON=""
@@ -17619,6 +17641,52 @@ display_manager_vendor_default_installed_set()
     else
         DISPLAY_MANAGER_VENDOR_T4_REASON="multiple display managers are installed (the installed set cannot name a single default)"
     fi
+    return 1
+}
+
+# The SysV display-manager init-script vocabulary: the script and the
+# Etch-era package share the name (the round-48 convention).  The single
+# source the SysV diagnostic branch and the D-C4(b) installed-set tier both
+# list from, so the two can never disagree again.
+display_manager_sysv_init_scripts()
+{
+    printf '%s\n' lightdm slim gdm gdm3 sddm lxdm kdm xdm
+}
+
+# D-C4(b) (the Etch post-L2 residual): the SysV-init installed-set tier.
+# The installed evidence on a SysV scope is the init-script list the SysV
+# diagnostic branch reports — never the systemd units this tier probes on
+# modern scopes.  Exactly one installed SysV display manager is the assumed
+# default (the same installed-set assumption as the systemd shape); several
+# (the Etch rigs carry gdm and kdm) are honestly undecidable and NAMED in
+# the reason; none keeps the plain absent wording.  Reads the target root
+# only, never starts or touches anything.
+display_manager_vendor_default_installed_set_sysv()
+{
+    local script label sysv_labels=""
+    local -a installed=()
+    DISPLAY_MANAGER_VENDOR_T4_REASON=""
+    while IFS= read -r script; do
+        [[ -n "$script" ]] || continue
+        [[ -e "$TARGET_ROOT/etc/init.d/$script" ]] || continue
+        installed+=("$script")
+    done < <(display_manager_sysv_init_scripts)
+    if ((${#installed[@]} == 1)); then
+        DISPLAY_MANAGER_VENDOR_DEFAULT_TIER="installed-set"
+        DISPLAY_MANAGER_VENDOR_DEFAULT_SERVICE="${installed[0]}"
+        DISPLAY_MANAGER_VENDOR_DEFAULT_SOURCE="the installed set (the only installed SysV display manager)"
+        printf '%s\n' "${installed[0]}"
+        return 0
+    fi
+    if ((${#installed[@]} == 0)); then
+        DISPLAY_MANAGER_VENDOR_T4_REASON="no SysV display-manager init script is installed"
+        return 1
+    fi
+    for script in "${installed[@]}"; do
+        label="$(display_manager_label_for_service "$script" 2>/dev/null || true)"
+        sysv_labels="${sysv_labels:+$sysv_labels, }${label:-$script}"
+    done
+    DISPLAY_MANAGER_VENDOR_T4_REASON="multiple SysV display-manager init scripts are installed ($sysv_labels; the installed set cannot name a single default)"
     return 1
 }
 
@@ -20559,21 +20627,26 @@ display_manager_resolve_conflict()
 # shape: "LightDM (enabled unit) and the running ly process(es)").
 display_manager_conflict_from_names()
 {
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     local target_service="$1" stray names=""
     for stray in "${DISPLAY_MANAGER_CONFLICT_STRAY_UNITS[@]}"; do
         [[ -n "$stray" && "$stray" != "$target_service" ]] || continue
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
         names="${names:+$names and }$(display_manager_label_for_service "$stray") (enabled unit)"
     done
     for stray in "${DISPLAY_MANAGER_CONFLICT_STRAY_RUNNING[@]}"; do
         [[ -n "$stray" && "$stray" != "$target_service" ]] || continue
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
         names="${names:+$names and }the running ${stray%.service} process(es)"
     done
     # Round 45: the stray template instances (the ly@tty1/ly@tty2 class).
     if ((${#DISPLAY_MANAGER_CONFLICT_STRAY_INSTANCES[@]} > 0)); then
         local inst_names=""
         inst_names="$(IFS=', '; printf '%s' "${DISPLAY_MANAGER_CONFLICT_STRAY_INSTANCES[*]}")"
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
         names="${names:+$names and }the template instance(s) $inst_names"
     fi
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     [[ -n "$names" ]] || names="the conflicting display manager"
     printf '%s\n' "$names"
 }
@@ -23291,16 +23364,19 @@ fedora_default_entry_ensure()
 # Print the exactly-one GPT BIOS boot partition device of the selected disk.
 fedora_bios_grub_partition()
 {
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     local disk_name count=0 found="" line
     [[ -n "${TARGET_DISK:-}" && -e "$TARGET_DISK" ]] || return 1
     disk_name="$(basename -- "$TARGET_DISK")"
     while IFS= read -r line; do
         [[ -n "$line" ]] || continue
         count=$((count + 1))
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
         found="${line%% *}"
     done < <(lsblk -rno NAME,PARTTYPE "$TARGET_DISK" 2>/dev/null \
         | awk -v disk="$disk_name" '$1 != disk && $2 == "21686148-6449-6e6f-744e-656564454649" {print $1}')
     (( count == 1 )) || return 1
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     printf '/dev/%s\n' "$found"
 }
 
@@ -24062,7 +24138,7 @@ extlinux_default_restore_backup()
 # generated copy and keep the backup for rollback.
 extlinux_conf_with_default()
 {
-    local src="$1" out="$2" label="$3" overwrite="${4:-}"
+    local awk_src="$1" awk_out="$2" label="$3" overwrite="${4:-}"
     awk -v label="$label" -v overwrite="$overwrite" '
         /^[[:space:]]*default[[:space:]]*=/ { print "default=" label; done = 1; next }
         /^[[:space:]]*overwrite[[:space:]]*=/ {
@@ -24070,7 +24146,7 @@ extlinux_conf_with_default()
         }
         { print }
         END { if (!done) print "default=" label }
-    ' "$src" > "$out"
+    ' "$awk_src" > "$awk_out"
 }
 
 # Replace $dst with the contents of $src while preserving $dst's original mode
@@ -30318,14 +30394,17 @@ unlock_bounded_initrd_run()
 # reader spins on can neither hang the section nor hold a capture pipe.
 unlock_console_initrd_crypttab()
 {
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     local img="$1" out="" dir=""
     local out_file="${SESSION_DIR:-/tmp}/unlock-console-initrd-crypttab.out"
     local err_file="${SESSION_DIR:-/tmp}/unlock-console-initrd-crypttab.err"
     if command -v lsinitrd >/dev/null 2>&1; then
         if unlock_bounded_initrd_run 12 "$out_file" "$err_file" \
             lsinitrd "$img" -f etc/crypttab; then
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
             out="$(cat -- "$out_file" 2>/dev/null || true)"
         fi
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
         if [[ -n "$out" ]]; then
             printf '%s\n' "$out"
             return 0
@@ -30926,12 +31005,13 @@ diagnostic_display()
         sysv_entry="$(awk '!/^[[:space:]]*#/ && NF >= 1 { print $1; exit }' "$TARGET_ROOT/etc/X11/default-display-manager" 2>/dev/null || true)"
         echo "Configured display manager: ${sysv_entry:-none}"
         echo "SysVinit display-manager scripts:"
-        for service in lightdm slim gdm gdm3 sddm lxdm kdm xdm; do
+        while IFS= read -r service; do
+            [[ -n "$service" ]] || continue
             if [[ -e "$TARGET_ROOT/etc/init.d/$service" ]]; then
                 printf '%s: /etc/init.d/%s present\n' \
                     "$(display_manager_label_for_service "$service")" "$service"
             fi
-        done
+        done < <(display_manager_sysv_init_scripts)
         # The machine-parseable decision mirrors the systemd shape with
         # backend=sysvinit; the package name follows the Etch-era convention
         # (the package and the init script share the name: gdm/kdm/xdm/...).
@@ -30949,8 +31029,11 @@ diagnostic_display()
         echo "Display manager switch candidates: none"
         # Round 199 (gap 4/7): the vendor-default line, captured at diagnostic
         # time so the cached-section contract stays uniform across the
-        # backends (a SysV-init scope carries the honest not-derivable form —
-        # the derivation requires a present systemd unit).
+        # backends.  D-C4(b): the SysV-init scope derives the installed-set
+        # tier from the SAME init-script evidence listed above (one installed
+        # script = the assumed default; several = the honest undecidable form
+        # naming them) instead of the misleading "no display manager is
+        # installed" claim the systemd-unit tier used to produce here.
         echo "Vendor default display manager: $(display_manager_vendor_default_line)"
         # Round 39: the conflict line's `none` form (the systemd-shape probe
         # does not apply to a SysV-init scope).
@@ -42191,7 +42274,7 @@ diagnostic_numlock()
         done < "$f"
     done
     grep -l 'numlock-state' "$TARGET_ROOT"/etc/gdm3/greeter.dconf-defaults \
-        "$TARGET_ROOT"/etc/dconf/db/gdm.d/* 2>/dev/null | grep -q . && gdm_dconf=set
+        "$TARGET_ROOT"/etc/dconf/db/gdm.d/* 2>/dev/null | grep -q . && gdm_dconf='set'
     grep -l 'greeter-setup-script' "$TARGET_ROOT"/etc/lightdm/lightdm.conf \
         "$TARGET_ROOT"/etc/lightdm/lightdm.conf.d/*.conf 2>/dev/null | grep -q . && lightdm_script=present
 
@@ -43489,6 +43572,7 @@ validate_snapshot_crypttab_for_rollback()
 
 snapshot_kernel_pair_audit()
 {
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     local root="$1" kernel version failures=0
     local -a kernels=()
     shopt -s nullglob
@@ -43511,6 +43595,7 @@ snapshot_kernel_pair_audit()
             echo "  PASS: $version has matching initramfs."
         else
             echo "  FAIL: $version has no matching initramfs."
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
             failures=$((failures + 1))
         fi
     done
@@ -44027,6 +44112,7 @@ snapshot_mount_promoted_root_rw()
 
 snapshot_verify_installed_kernels()
 {
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     local kernel version failures=0
     local -a kernels=()
     shopt -s nullglob
@@ -44049,6 +44135,7 @@ snapshot_verify_installed_kernels()
         fi
         [[ -d "$TARGET_ROOT/usr/lib/modules/$version" || -d "$TARGET_ROOT/lib/modules/$version" ]] || {
             msg_log rollback-kernel-no-modules "$version"
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
             failures=$((failures + 1))
         }
     done
@@ -47491,7 +47578,7 @@ shell_filter_byte()
             SHELL_FILTER_ESC=0
             SHELL_FILTER_SEQ_BYTES=0
         else
-            if [[ "$byte" == '\' ]]; then
+            if [[ "$byte" == \\ ]]; then
                 SHELL_FILTER_ESC=0
                 SHELL_FILTER_SEQ_BYTES=0
             else
@@ -54107,10 +54194,12 @@ apt_kernel_managed_downgrade_is_safe()
 # Read-only: parses a captured transcript, never runs a tool.
 dpkg_configure_failure_reason()
 {
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     local output="$1" line pkg pkgs="" dkms_kver="" dkms_mod=""
     while IFS= read -r line; do
         pkg="$(sed -nE 's/^dpkg: error processing package ([^ ]+) \(--[a-z-]+\):.*/\1/p' <<<"$line")"
         [[ -n "$pkg" ]] || continue
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
         [[ ",$pkgs," == *",$pkg,"* ]] || pkgs="${pkgs:+$pkgs,}$pkg"
     done <<<"$output"
     while IFS= read -r line; do
@@ -54120,6 +54209,7 @@ dpkg_configure_failure_reason()
             dkms_mod="$(sed -nE 's|.*/var/lib/dkms/([^/]+)/([^/]+)/build/make\.log.*|\1 \2|p' <<<"$line")"
         fi
     done <<<"$output"
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     [[ -n "$pkgs" ]] || return 1
     sanitize_reason_text "$pkgs"
     if [[ -n "$dkms_kver" || -n "$dkms_mod" ]]; then
@@ -54208,6 +54298,7 @@ dkms_make_log_compat_bound()
 dpkg_half_configured_failure_report()
 {
     local status_key="$1" output="$2"
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     local pkgs="" dkms_info="" class="" bound="" kver="" mod_ver=""
     local -a lines=()
     mapfile -t lines < <(dpkg_configure_failure_reason "$output" 2>/dev/null || true)
@@ -54215,12 +54306,14 @@ dpkg_half_configured_failure_report()
     [[ -n "$pkgs" ]] || return 1
     dkms_info="${lines[1]:-}"
     class="${lines[2]:-}"
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     bound="${lines[3]:-}"
     # Round 71: the shared resolver (the kver-less shape resolves the kernel
     # from the make.log header — never the "unknown" leak).
     IFS=$'\t' read -r kver mod_ver <<< "$(dpkg_dkms_info_parts "$dkms_info" 2>/dev/null || true)"
     [[ -n "$kver" ]] || kver="unknown"
     [[ -n "$mod_ver" ]] || mod_ver="unknown"
+        # shellcheck disable=SC2178,SC2128 # cross-function local-name type collision (tools/shellcheck-pins.md)
     [[ -n "$bound" ]] || bound="unknown"
     case "$class" in
         genuine-incompatibility)
@@ -55139,7 +55232,7 @@ dkms_incompat_update_availability()
     [[ -n "$mod_ver" && -n "$pkgs" ]] || { printf 'no-op|the owning package set could not be derived\n'; return 0; }
     local vendor_ver="" installed_ver="" vpkg candidate
     if target_has_vendor_apt_origins; then
-        for vpkg in $(tr ',' ' ' <<<"$pkgs"); do
+        for vpkg in ${pkgs//,/ }; do
             [[ -n "$vpkg" ]] || continue
             candidate="$(apt_vendor_candidate_version "$vpkg" 2>/dev/null || true)"
             [[ -n "$candidate" ]] || continue
@@ -55160,13 +55253,15 @@ dkms_incompat_update_availability()
     # fallback and the final word when the vendor scope carries a newer
     # version (the target's lists may or may not resolve it).
     local output rc
+    local -a pkg_args=()
+    IFS=',' read -r -a pkg_args <<<"$pkgs" || true
     set +e
     output="$(
         run_apt_bounded probe /usr/bin/env \
             HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
             DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
             APT_LISTCHANGES_FRONTEND=none \
-            apt-get -s -o Debug::NoLocking=1 install $(tr ',' ' ' <<<"$pkgs") 2>&1
+            apt-get -s -o Debug::NoLocking=1 install "${pkg_args[@]}" 2>&1
     )"
     rc=$?
     set -e
@@ -55362,7 +55457,8 @@ dkms_incompat_remedy_update_module()
     # Round 195 (task 3a): the pre-apply change evidence on the caller's
     # status key so a cancel mid-install still carries it in the transcript.
     PACKAGE_INSTALL_PRE_APPLY_KEY="$status_key"
-    safe_apt_install_packages "$(msg update-incompatible-module "$mod_ver")" "Update the incompatible module $mod_ver" no $(tr ',' ' ' <<<"$pkgs")
+            # shellcheck disable=SC2086 # the comma-split is the intended expansion
+    safe_apt_install_packages "$(msg update-incompatible-module "$mod_ver")" "Update the incompatible module $mod_ver" no ${pkgs//,/ }
     msg_log module-update-outcome "$mod_ver"
     repair_change_status "$status_key" "changed|$(reason module-updated "$mod_ver")"
 }
@@ -55396,13 +55492,15 @@ dkms_incompat_remedy_remove_module()
         return 0
     fi
     local output rc
+    local -a pkg_args=()
+    IFS=',' read -r -a pkg_args <<<"$pkgs" || true
     set +e
     output="$(
         run_apt_bounded probe /usr/bin/env \
             HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
             DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
             APT_LISTCHANGES_FRONTEND=none \
-            apt-get -s -o Debug::NoLocking=1 remove --purge $(tr ',' ' ' <<<"$pkgs") 2>&1
+            apt-get -s -o Debug::NoLocking=1 remove --purge "${pkg_args[@]}" 2>&1
     )"
     rc=$?
     set -e
@@ -55413,14 +55511,15 @@ dkms_incompat_remedy_remove_module()
     # Round 195 (task 3a): the pre-apply change evidence (the removal is the
     # mutation that must invalidate even when a cancel/failure follows).
     repair_change_status_force "$status_key" changed
-    run_chroot_try_display_bounded "$(msg remove-incompatible-module "$mod_ver")" apt-get -y "${APT_NEVER_PROMPT_OPTIONS[@]}" remove --purge $(tr ',' ' ' <<<"$pkgs")
+            # shellcheck disable=SC2086 # the comma-split is the intended expansion
+    run_chroot_try_display_bounded "$(msg remove-incompatible-module "$mod_ver")" apt-get -y "${APT_NEVER_PROMPT_OPTIONS[@]}" remove --purge ${pkgs//,/ }
     if (( CHROOT_TRY_RC != 0 )); then
         # The exit-100 class (the round-60 shape): the removal's own packages
         # are already taken but the unrelated half-configured packages'
         # postinsts re-failed mid-transaction — the removal COMPLETES on the
         # positive absence evidence (never a reinstall loop).
         local all_absent=true pkg
-        for pkg in $(tr ',' ' ' <<<"$pkgs"); do
+        for pkg in ${pkgs//,/ }; do
             if target_dpkg_package_installed "$pkg"; then
                 all_absent=false
             fi
@@ -60929,7 +61028,7 @@ grub_reorder_assemble()
             && (( i == ${_gro_slot_starts[$slot_idx]} )); then
             # The SLOT's own file range drives the skip (the emitted block may
             # come from a different file region with a different length).
-            read -r skip_start block_end <<< "${_gro_ranges[$slot_idx]}"
+            read -r _skip_start block_end <<< "${_gro_ranges[$slot_idx]}"
             read -r emit_start emit_end <<< "${_gro_emit_ranges[$slot_idx]}"
             sed -n "${emit_start},${emit_end}p" "$config" >> "$out" || return 1
             in_block=1
@@ -60945,7 +61044,8 @@ grub_reorder_assemble()
 # Returns 1 when the file is absent or names a different GRUB config.
 grub_reorder_read_state()
 {
-    local state="$(grub_reorder_state_path)" cfg=""
+    local state="" cfg=""
+    state="$(grub_reorder_state_path || true)"
     [[ -f "$TARGET_ROOT$state" ]] || return 1
     cfg="$(sed -n '1s/^GRUB config: //p' "$TARGET_ROOT$state" 2>/dev/null | head -n1 || true)"
     [[ "$cfg" == "$(grub_config_path)" ]] || return 1
@@ -60955,7 +61055,8 @@ grub_reorder_read_state()
 # Write the saved depth-0 order to the state file (atomic temp + mv).
 grub_reorder_write_state()
 {
-    local csv="$1" state="$(grub_reorder_state_path)" tmp="" token=""
+    local csv="$1" state="" tmp="" token=""
+    state="$(grub_reorder_state_path || true)"
     local -a _gro_wtoks=()
     mkdir -p -- "$TARGET_ROOT/etc/boot-bitch" 2>/dev/null \
         || fail "Unable to create the Boot Bitch state directory in the target."
@@ -61158,7 +61259,8 @@ run_grub_reorder()
 # reorder).  The verified-commit discipline is the same as the verb's.
 grub_reorder_reapply_after_regeneration()
 {
-    local config="$(grub_config_path)" state_anchors_csv="" out="" backup=""
+    local config="" state_anchors_csv="" out="" backup=""
+    config="$(grub_config_path || true)"
     local -a _grra_saved=() _grra_current=() _grra_keep=() _grra_new=()
     local anchor="" token="" found=""
     state_anchors_csv="$(grub_reorder_read_state | paste -sd, - 2>/dev/null || true)"

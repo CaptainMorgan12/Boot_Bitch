@@ -631,7 +631,7 @@ legacy_grub_variants_verified()
 # fail-closed protection.
 legacy_grub_relax_derived_variants()
 {
-    local missing="$1" after_keys="$2" manifest="${3:-}" fatal="$4"
+    local missing_decls="$1" after_keys="$2" manifest="${3:-}" fatal="$4"
     local line="" parent="" variant_file="" relaxed=0
     : > "$fatal" || return 1
     while IFS= read -r line; do
@@ -657,31 +657,31 @@ legacy_grub_relax_derived_variants()
         else
             printf '%s\n' "$line" >> "$fatal"
         fi
-    done < "$missing"
+    done < "$missing_decls"
     return 0
 }
 
 legacy_grub_guard_entries_preserved()
 {
     local before="$1" after="$2" after_keys="$SESSION_DIR/grub-menu-declarations.after"
-    local missing="$SESSION_DIR/grub-menu-declarations.missing"
+    local missing_decls="$SESSION_DIR/grub-menu-declarations.missing"
     local token="" escaped="" kernel_lines=""
     [[ -s "$before" ]] || return 0
     # Cycle 12: compare with the defoptions/kopt-managed arguments stripped
     # from the kernel lines, so a regeneration that expands the menu's own
     # defoptions/kopt comments is not mistaken for entry removal.
     legacy_grub_entry_declarations "$after" "$LEGACY_GRUB_MANAGED" > "$after_keys"
-    comm -23 "$before" "$after_keys" > "$missing" || true
-    if [[ -s "$missing" ]]; then
+    comm -23 "$before" "$after_keys" > "$missing_decls" || true
+    if [[ -s "$missing_decls" ]]; then
         # A12-04: a missing declaration that belongs to a derived single-user
         # variant whose parent entry survived regeneration is a derived
         # variant, not a removed boot entry (the legacy repair restores it);
         # every other missing declaration stays fatal.
-        legacy_grub_relax_derived_variants "$missing" "$after_keys" \
-            "$LEGACY_GRUB_VARIANT_MANIFEST" "$missing.fatal"
-        if [[ -s "$missing.fatal" ]]; then
+        legacy_grub_relax_derived_variants "$missing_decls" "$after_keys" \
+            "$LEGACY_GRUB_VARIANT_MANIFEST" "$missing_decls.fatal"
+        if [[ -s "$missing_decls.fatal" ]]; then
             log "ERROR: GRUB legacy regeneration would remove existing menu declarations; the target configuration was rolled back." | tee -a "$SESSION_LOG"
-            sed 's/^/  preserved-declaration-required: /' "$missing.fatal" | tee -a "$SESSION_LOG"
+            sed 's/^/  preserved-declaration-required: /' "$missing_decls.fatal" | tee -a "$SESSION_LOG"
             return 1
         fi
     fi
@@ -1705,12 +1705,12 @@ legacy_chown_reference_for_item()
 legacy_run_copy_item()
 {
     local mode="$1" source="$2" destination="$3" reference="$4"
-    local source_name="" files=0 bytes=0
+    local source_name="" file_count=0 bytes=0
     source_name="$(basename -- "$source")"
     if [[ "$mode" == "preview" ]]; then
-        files="$(find "$source" -type f 2>/dev/null | wc -l | tr -d '[:space:]')"
+        file_count="$(find "$source" -type f 2>/dev/null | wc -l | tr -d '[:space:]')"
         bytes="$(du -sk "$source" 2>/dev/null | awk '{print $1}')"
-        log "PREVIEW: would copy $source -> $destination/ (${files:-0} file(s), ${bytes:-0} KiB, ownership reference ${reference:-preserved})" | tee -a "$SESSION_LOG"
+        log "PREVIEW: would copy $source -> $destination/ (${file_count:-0} file(s), ${bytes:-0} KiB, ownership reference ${reference:-preserved})" | tee -a "$SESSION_LOG"
         return 0
     fi
     cp -a -- "$source" "$destination/" \
@@ -2589,12 +2589,57 @@ legacy_blkid_uuid_path()
 # probe falls back to the previous unscoped behaviour with a WARNING - the
 # candidate is never silently dropped and the later same-disk/host guards
 # remain the hard backstop.
+#
+# D-C4(a) (the Etch post-L2 residual): two honesty fixes on top of B6/A9-08.
+# (1) The running host's OWN root device(s) (read from /proc/mounts) are
+# excluded from the candidates: assert_target_not_host already proved the
+# selected disk is not the host's disk, so the host root can never be the
+# unlocked target's root.  This closes the observed class - the unscoped
+# probe used to name /dev/mapper/debian1-root (the RUNNING host's root) for a
+# /dev/hdb unlock, because Etch's LVM2 2.02.07 lacks the lv_path report field
+# (the scoping fallback) and 'debian1-root' merely shares the *root* suffix.
+# (2) When several root-named candidates remain and their volume group cannot
+# be scoped to the unlocked PV, the probe no longer silently picks the
+# sort-last one: it emits the honest UNLOCKED_ROOT_UNRESOLVED form naming the
+# candidates and NO UNLOCKED_ROOT line, so the GUI keeps its fail-closed
+# behavior instead of committing a possibly-running-host root.
+#
+# The VG-scoped listing itself now tries the lv_path report field first (the
+# modern shape) and falls back to the lv_name field that Etch's LVM2 2.02.07
+# actually supports, so the scope is established on the Etch rig instead of
+# degrading to the unscoped probe.
+
+# Print the canonicalized device(s) the running host mounts at / (read-only
+# /proc/mounts).  The unlock's same-disk guards prove the selected target
+# cannot be the host's disk, so these devices must never be offered as the
+# unlocked root.
+legacy_running_host_root_devices()
+{
+    awk '$2 == "/" && $1 ~ /^\/dev\// { print $1 }' /proc/mounts 2>/dev/null \
+        | while IFS= read -r dev; do
+            canonical="$(readlink -f -- "$dev" 2>/dev/null || true)"
+            [[ -n "$canonical" ]] && printf '%s\n' "$canonical"
+        done || true
+}
+
 legacy_unlock_root_probe()
 {
     local mapper_path="$1" unlocked_root="" unlocked_fstype=""
-    local candidate_name="" fstype_probe="" root_match="" fallback_name="" fallback_fstype=""
+    local candidate_name="" fstype_probe="" fallback_name="" fallback_fstype=""
     local pvs_bin="" lvs_bin="" vg_name="" lv_item="" lv_path="" in_vg=0 scope_vg=0
+    local entry_real="" host_dev="" root_fstype=""
     local -a vg_lvs=()
+    local -a host_roots=()
+    local -a root_candidates=()
+    # D-C4(a): exclude the running host's own root device(s) from the
+    # candidates (the evidence-driven exclusion above).
+    while IFS= read -r host_dev; do
+        [[ -n "$host_dev" ]] || continue
+        host_roots+=("$host_dev")
+    done < <(legacy_running_host_root_devices)
+    if (( ${#host_roots[@]} > 0 )); then
+        log "Unlocked-root probe: excluding the running host root device(s) (${#host_roots[@]}); the same-disk guards prove the target cannot be the host"
+    fi
     pvs_bin="$(legacy_real_tool_path pvs || true)"
     lvs_bin="$(legacy_real_tool_path lvs || true)"
     vg_name=""
@@ -2603,21 +2648,31 @@ legacy_unlock_root_probe()
             | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v '^$' | head -n1 || true)"
     fi
     if [[ -n "$vg_name" && -n "$lvs_bin" ]]; then
+        # D-C4(a): lv_path (the modern field) first; lv_name when the older
+        # tooling reports no lv_path column (Etch's LVM2 2.02.07).  The
+        # basename comparison below accepts both shapes.
         while IFS= read -r lv_path; do
             lv_path="$(printf '%s' "$lv_path" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
             [[ -n "$lv_path" ]] || continue
             vg_lvs+=("$lv_path")
         done < <("$lvs_bin" --noheadings -o lv_path -- "$vg_name" 2>/dev/null || true)
+        if (( ${#vg_lvs[@]} == 0 )); then
+            while IFS= read -r lv_path; do
+                lv_path="$(printf '%s' "$lv_path" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+                [[ -n "$lv_path" ]] || continue
+                vg_lvs+=("$lv_path")
+            done < <("$lvs_bin" --noheadings -o lv_name -- "$vg_name" 2>/dev/null || true)
+        fi
         if (( ${#vg_lvs[@]} > 0 )); then
             scope_vg=1
             log "Unlocked-root probe scoped to volume group '$vg_name' (${#vg_lvs[@]} logical volume(s))"
         else
-            log "WARNING: volume group '$vg_name' was proven for $mapper_path but no logical volumes could be listed; falling back to the unscoped unlocked-root probe (the same-disk/host guards remain the hard backstop)"
+            log "WARNING: volume group '$vg_name' was proven for $mapper_path but no logical volumes could be listed; falling back to the unscoped unlocked-root probe (the host-root exclusion and the same-disk/host guards remain the backstops)"
         fi
     elif [[ -n "$vg_name" ]]; then
-        log "WARNING: volume group '$vg_name' was proven for $mapper_path but lvs is not installed in the recovery environment; falling back to the unscoped unlocked-root probe (the same-disk/host guards remain the hard backstop)"
+        log "WARNING: volume group '$vg_name' was proven for $mapper_path but lvs is not installed in the recovery environment; falling back to the unscoped unlocked-root probe (the host-root exclusion and the same-disk/host guards remain the backstops)"
     else
-        log "WARNING: no volume group could be proven for $mapper_path (LVM tooling missing or the device is not a PV); falling back to the unscoped unlocked-root probe (the same-disk/host guards remain the hard backstop)"
+        log "WARNING: no volume group could be proven for $mapper_path (LVM tooling missing or the device is not a PV); falling back to the unscoped unlocked-root probe (the host-root exclusion and the same-disk/host guards remain the backstops)"
     fi
     while IFS= read -r entry; do
         [[ -n "$entry" ]] || continue
@@ -2625,8 +2680,16 @@ legacy_unlock_root_probe()
         if (( scope_vg == 1 )); then
             in_vg=0
             for lv_item in "${vg_lvs[@]}"; do
+                # D-C4(a): the lv_path listing compares as a path; the
+                # lv_name fallback (Etch's LVM2 2.02.07 has no lv_path
+                # column) compares as the VG-LV mapper name (<vg>-<lv>,
+                # the LVM default naming on that era).  The VG-LV clause is
+                # harmless for a lv_path item (its "$vg_name-<full path>"
+                # form can never equal a basename), so no shape flag is
+                # needed.
                 if [[ "$entry" == "$lv_item" \
-                    || "$(basename -- "$entry")" == "$(basename -- "$lv_item")" ]]; then
+                    || "$(basename -- "$entry")" == "$(basename -- "$lv_item")" \
+                    || "$(basename -- "$entry")" == "$vg_name-$lv_item" ]]; then
                     in_vg=1
                     break
                 fi
@@ -2638,13 +2701,23 @@ legacy_unlock_root_probe()
         fi
         candidate_name="${entry##*/}"
         [[ -n "$candidate_name" ]] || continue
+        # D-C4(a): skip the running host's own root device(s) in every scope
+        # shape (the exclusion is evidence-based, never a name heuristic).
+        entry_real="$(readlink -f -- "$entry" 2>/dev/null || true)"
+        [[ -n "$entry_real" ]] || continue
+        for host_dev in "${host_roots[@]}"; do
+            [[ "$entry_real" == "$host_dev" ]] && continue 2
+        done
         # /dev/mapper entries on Etch are real block nodes (readlink -f is the
         # identity), so the path is probed directly.
         fstype_probe="$(legacy_blkid_value_path "$entry")"
         case "$fstype_probe" in
             ext2|ext3|ext4|reiserfs|xfs|jfs)
                 case "$candidate_name" in
-                    *root*|*ROOT*) root_match="$entry"; unlocked_fstype="$fstype_probe" ;;
+                    *root*|*ROOT*)
+                        root_candidates+=("$entry")
+                        [[ -n "$root_fstype" ]] || root_fstype="$fstype_probe"
+                        ;;
                 esac
                 if [[ -z "$fallback_name" ]]; then
                     fallback_name="$entry"
@@ -2653,8 +2726,21 @@ legacy_unlock_root_probe()
                 ;;
         esac
     done < <(find /dev/mapper -maxdepth 1 \( -type b -o -type l \) 2>/dev/null | sort)
-    if [[ -n "$root_match" ]]; then
-        unlocked_root="$root_match"
+    if (( ${#root_candidates[@]} == 1 )); then
+        unlocked_root="${root_candidates[0]}"
+        unlocked_fstype="$root_fstype"
+    elif (( ${#root_candidates[@]} > 1 )); then
+        # D-C4(a): several root-named candidates and no way to scope them to
+        # the unlocked PV - the honest unresolved form (the GUI keeps its
+        # fail-closed behavior; no UNLOCKED_ROOT line is emitted).
+        local candidate_list=""
+        local root_candidate=""
+        for root_candidate in "${root_candidates[@]}"; do
+            candidate_list="${candidate_list:+$candidate_list, }$root_candidate"
+        done
+        log "Unlocked-root probe unresolved: ${#root_candidates[@]} root-named candidates remain after the volume-group scope and the host-root exclusion ($candidate_list); emitting the honest UNLOCKED_ROOT_UNRESOLVED form"
+        printf 'UNLOCKED_ROOT_UNRESOLVED=%s\n' "$candidate_list"
+        return 0
     else
         unlocked_root="$fallback_name"
         unlocked_fstype="$fallback_fstype"
@@ -4292,7 +4378,7 @@ function legacy_timeout_watchdog()
 {
     local signal="TERM" kill_after=0 duration="" arg="" rc=0
     local tmp="" pid=0 wd=0 seconds=0 leader=0 setsid_bin="" descendants="" slept=0
-    local -a cmd=()
+    local -a cmd_parts=()
     while (( $# > 0 )); do
         arg="$1"
         case "$arg" in
@@ -4305,8 +4391,8 @@ function legacy_timeout_watchdog()
             *) duration="$arg"; shift; break ;;
         esac
     done
-    cmd=("$@")
-    (( ${#cmd[@]} > 0 )) || return 1
+    cmd_parts=("$@")
+    (( ${#cmd_parts[@]} > 0 )) || return 1
     [[ "$kill_after" =~ ^[0-9]+$ ]] || kill_after=0
     seconds="$(legacy_duration_seconds "$duration")"
     tmp="$(mktemp "${TMPDIR:-/tmp}/legacy-timeout.XXXXXX" 2>/dev/null)" || return 1
@@ -4319,10 +4405,10 @@ function legacy_timeout_watchdog()
     setsid_bin="$(legacy_real_tool_path setsid 2>/dev/null || true)"
     if [[ -n "$setsid_bin" ]]; then
         leader=1
-        "$setsid_bin" "${cmd[@]}" &
+        "$setsid_bin" "${cmd_parts[@]}" &
     else
         leader=0
-        "${cmd[@]}" &
+        "${cmd_parts[@]}" &
     fi
     pid=$!
     (

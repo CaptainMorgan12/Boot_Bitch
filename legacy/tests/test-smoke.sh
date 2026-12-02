@@ -1036,7 +1036,14 @@ EOF
 chmod +x "$FIXTURE/lvm-bin/pvs"
 cat > "$FIXTURE/lvm-bin/lvs" <<'EOF'
 #!/bin/sh
-# Fake lvs: `lvs --noheadings -o lv_path -- <vg>`.
+# Fake lvs: `lvs --noheadings -o lv_path|-- <vg>`.
+# D-C4(a): the lv_name column shape (Etch's LVM2 2.02.07 has no lv_path
+# column) is driven through LVS_NAMES (bare names, one per word).
+if [ "${2:-}" = "-o" ] && [ "${3:-}" = "lv_name" ]; then
+    [ -n "${LVS_NAMES:-}" ] || exit 0
+    for n in ${LVS_NAMES}; do printf '  %s\n' "$n"; done
+    exit 0
+fi
 if [ "${LVS_NONE:-}" = "1" ]; then
     exit 0
 fi
@@ -1083,9 +1090,30 @@ printf '%s\n' "$strict_out" | grep -q 'UNLOCKED_ROOT=/dev/mapper/etch-home' \
 printf '%s\n' "$strict_out" | grep -q 'hostvg' \
     && fail "VG-scoped probe leaked a foreign running-host LV: $strict_out"
 
-# Missing LVM tooling: WARNING + unscoped fallback (current behaviour, which
-# prefers the last root-name match - the foreign LV here - and is never
-# silently empty).
+# D-C4(a) (the Etch rig shape): the lv_path column is absent (Etch's LVM2
+# 2.02.07), so the scoping falls back to the lv_name column whose bare names
+# must still match the VG-LV mapper paths (<vg>-<lv>): etch-root is the
+# target VG's root, hostvg-root stays excluded.
+(
+    PATH="$FIXTURE/lvm-bin:$PATH"
+    LVS_NONE=1
+    LVS_NAMES='root var'
+    export PATH LVS_NONE LVS_NAMES
+    probe_out="$(legacy_unlock_root_probe /dev/mapper/luks-etchroot)"
+    printf '%s\n' "$probe_out" > "$FIXTURE/unlock-probe-lvname.txt"
+)
+strict_out="$(cat "$FIXTURE/unlock-probe-lvname.txt")"
+printf '%s\n' "$strict_out" | grep -q 'UNLOCKED_ROOT=/dev/mapper/etch-root' \
+    || fail "lv_name-scoped probe did not select the target VG root LV: $strict_out"
+printf '%s\n' "$strict_out" | grep -q 'hostvg' \
+    && fail "lv_name-scoped probe leaked a foreign running-host LV: $strict_out"
+
+# Missing LVM tooling: WARNING + unscoped fallback.  D-C4(a): with two
+# root-named candidates left (the running-host exclusion does not match the
+# fixture's fictional hostvg-root), the probe no longer silently picks the
+# sort-last (foreign) one - it emits the honest UNLOCKED_ROOT_UNRESOLVED form
+# naming both candidates and NO UNLOCKED_ROOT line (the GUI keeps its
+# fail-closed behavior).
 legacy_real_tool_path() {
     case "$1" in
         pvs|lvs) return 1 ;;
@@ -1099,10 +1127,14 @@ legacy_real_tool_path() {
 fallback_out="$(cat "$FIXTURE/unlock-probe-notools.txt")"
 printf '%s\n' "$fallback_out" | grep -q 'no volume group could be proven' \
     || fail "missing-tooling probe lost the fallback WARNING: $fallback_out"
+printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT_UNRESOLVED=.*etch-root.*hostvg-root' \
+    || fail "missing-tooling fallback did not name the ambiguous candidates honestly: $fallback_out"
 printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT=' \
-    || fail "missing-tooling fallback silently dropped the candidate: $fallback_out"
+    && fail "missing-tooling fallback still emits the silent pick: $fallback_out"
+printf '%s\n' "$fallback_out" | grep -q 'excluding the running host root device(s)' \
+    || fail "missing-tooling probe left no host-root exclusion evidence: $fallback_out"
 
-# VG proven but lvs missing: WARNING + fallback.
+# VG proven but lvs missing: WARNING + fallback (same honest unresolved form).
 legacy_real_tool_path() {
     case "$1" in
         lvs) return 1 ;;
@@ -1117,8 +1149,10 @@ legacy_real_tool_path() {
 fallback_out="$(cat "$FIXTURE/unlock-probe-nolvs.txt")"
 printf '%s\n' "$fallback_out" | grep -q 'lvs is not installed' \
     || fail "lvs-missing probe lost the fallback WARNING: $fallback_out"
+printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT_UNRESOLVED=.*etch-root.*hostvg-root' \
+    || fail "lvs-missing fallback did not name the ambiguous candidates honestly: $fallback_out"
 printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT=' \
-    || fail "lvs-missing fallback silently dropped the candidate: $fallback_out"
+    && fail "lvs-missing fallback still emits the silent pick: $fallback_out"
 
 # pvs reports no VG (the device is not a provable PV): WARNING + fallback.
 legacy_real_tool_path() { type -P "$1"; }
@@ -1132,8 +1166,10 @@ legacy_real_tool_path() { type -P "$1"; }
 fallback_out="$(cat "$FIXTURE/unlock-probe-novg.txt")"
 printf '%s\n' "$fallback_out" | grep -q 'no volume group could be proven' \
     || fail "no-VG probe lost the fallback WARNING: $fallback_out"
+printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT_UNRESOLVED=.*etch-root.*hostvg-root' \
+    || fail "no-VG fallback did not name the ambiguous candidates honestly: $fallback_out"
 printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT=' \
-    || fail "no-VG fallback silently dropped the candidate: $fallback_out"
+    && fail "no-VG fallback still emits the silent pick: $fallback_out"
 
 # VG proven but lvs lists zero logical volumes: WARNING + fallback.
 (
@@ -1146,9 +1182,11 @@ printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT=' \
 fallback_out="$(cat "$FIXTURE/unlock-probe-zerolvs.txt")"
 printf '%s\n' "$fallback_out" | grep -q 'no logical volumes could be listed' \
     || fail "zero-LV probe lost the fallback WARNING: $fallback_out"
+printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT_UNRESOLVED=.*etch-root.*hostvg-root' \
+    || fail "zero-LV fallback did not name the ambiguous candidates honestly: $fallback_out"
 printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT=' \
-    || fail "zero-LV fallback silently dropped the candidate: $fallback_out"
-pass "legacy unlock root probe (VG-scoped; foreign LVs excluded; unscoped fallback with WARNING)"
+    && fail "zero-LV fallback still emits the silent pick: $fallback_out"
+pass "legacy unlock root probe (VG-scoped; foreign LVs excluded; unscoped fallback names the ambiguity honestly)"
 
 # --- B6/A9-05: noload kept on the first ro mount, stripped only on retry ----
 # Etch's util-linux 2.12r can reject `ro,noload` on ext3; the filter must keep
