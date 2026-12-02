@@ -1465,7 +1465,7 @@ sweep_own_descendants()
 cleanup()
 {
     local rc=$?
-    local session_target_log session_root_real session_logdir_real
+    local session_target_log session_root_real session_logdir_real registry_file
     set +e
 
     # A5-02: reap registered still-alive helpers FIRST, before the session-log
@@ -1477,6 +1477,22 @@ cleanup()
     # its teardown.
     kill_registered_children "$$"
     unregister_active_child "$$"
+    # D-C7 (tool-side session reaping): when this was the last registered
+    # tool process, the active-children registry is now empty.  Remove the
+    # 0-byte file so a finished session leaves no registry behind.  Safe
+    # without a lock: a concurrently starting helper re-creates the file with
+    # its own registration (registration appends, which creates), so the
+    # worst case of the unavoidable window is a single lost registration —
+    # the same consequence class the registry's unregister rewrite (temp+mv
+    # without locking) already has.  Every registered live helper keeps the
+    # file non-empty, so this removal only ever fires for the last exiting
+    # process of a session.  The emptiness is re-checked immediately before
+    # the rm to keep the window as small as possible.
+    registry_file="$(active_children_file)"
+    if [[ -f "$registry_file" && ! -s "$registry_file" ]]; then
+        [[ -f "$registry_file" && ! -s "$registry_file" ]] \
+            && rm -f -- "$registry_file" 2>/dev/null || true
+    fi
 
     # Round 60 (Finding 2 — the failure-path mount release): a FAILED stage
     # can leave orphaned descendants (the dkms postinst's make jobs, the
@@ -5187,6 +5203,106 @@ path_is_mountpoint()
     [[ -n "$target" ]] || return 1
     found="$(awk -v p="$target" '$5 == p {print $5}' /proc/self/mountinfo 2>/dev/null | head -n1 || true)"
     [[ -n "$found" ]]
+}
+
+# ---------------------------------------------------------------------------
+# D-C7 (tool-side session reaping): bounded sweep of THIS tool's own dead
+# helper artifacts.
+# ---------------------------------------------------------------------------
+# A completed request's session.* tree is removed by the request helper's own
+# cleanup() on every exit path (success, failure, cancel) once its mounts are
+# released; the broker's session-helper.<pid>.<token> snapshot is removed by
+# the broker's cleanup() when the authorized session ends.  What accumulates
+# is only what a hard-killed process left behind: a SIGKILLed broker's
+# snapshot copy and a SIGKILLed request helper's mount-free session directory.
+# (A busy mount is deliberately NOT swept here: it stays as the MOUNT_LEAK
+# evidence carrier, and sweep_stale_target_mounts owns the mount side, scoped
+# to the selected target disk.)
+#
+# This sweep therefore runs at the START of every helper run that is not a
+# broker-dispatched request child (the broker itself at authorization, and
+# standalone/legacy one-shot runs), and removes ONLY artifacts it can prove
+# belong to a dead Boot Bitch process:
+#   - a session-helper.<pid>.<token> snapshot: removed iff its recorded owner
+#     pid is dead, or alive with a non-helper cmdline (the round-6
+#     pid-recycle guard).  Snapshots in the pre-pid mktemp format carry no
+#     ownership proof and are left in place (the fail-closed boundary —
+#     never guessed orphaned);
+#   - a session.<token> directory: removed iff its owner.pid records a dead
+#     or non-helper pid (session_owner_alive, the round-6 proof) AND no mount
+#     is attached at or beneath it in this namespace (the never-rm-rf-
+#     through-a-mount invariant).  A still-mounted directory is left with
+#     evidence; a directory without an owner record is left in place.
+#   - a LIVE session's artifacts are never touched (the round-6 live-session
+#     rule: the sweep exists for DEAD sessions only — never a concurrent or
+#     foreign session, never the running host).
+# A leaked mount in ANOTHER namespace cannot be traversed by this namespace's
+# rm -rf (namespaces do not share a dentry tree across a mount), so the
+# mountproof below is the complete data-loss protection; the namespace pass
+# of sweep_stale_target_mounts remains responsible for the mount copies.
+# The sweep is bounded: one pass over the state root's session-helper.* and
+# session.* entries, O(1) work per entry, no process kill, no mount detach,
+# no lazy umount.
+sweep_orphaned_session_artifacts()
+{
+    local entry base pid
+    local snapshot_pid_re='^session-helper\.([0-9]+)\.[^.]+$'
+    [[ -n "$STATE_ROOT" && -d "$STATE_ROOT" ]] || return 0
+
+    # 1) Dead broker snapshots.
+    for entry in "$STATE_ROOT"/session-helper.*; do
+        [[ -f "$entry" ]] || continue
+        base="${entry##*/}"
+        if [[ "$base" =~ $snapshot_pid_re ]]; then
+            pid="${BASH_REMATCH[1]}"
+            if helper_pid_alive "$pid"; then
+                continue
+            fi
+            rm -f -- "$entry" 2>/dev/null || true
+            msg_log session-artifact-reaped "$entry" dead-helper-snapshot
+        else
+            msg_log session-artifact-kept "$entry" snapshot-without-owner
+        fi
+    done
+
+    # 2) Dead, mount-free session directories.
+    for entry in "$STATE_ROOT"/session.*; do
+        [[ -d "$entry" ]] || continue
+        [[ -n "$SESSION_DIR" && "$entry" == "$SESSION_DIR" ]] && continue
+        if [[ ! -f "$entry/owner.pid" ]]; then
+            # No ownership proof (a pre-owner-record tree, or a record whose
+            # write failed): fail closed, leave it with evidence.
+            msg_log session-artifact-kept "$entry" session-without-owner
+            continue
+        fi
+        session_owner_alive "$entry" && continue
+        # The never-rm-rf-through-a-mount invariant: refuse the recursive
+        # delete while ANY mount is attached at or beneath the directory in
+        # this namespace.  A still-mounted dead session stays visible as the
+        # leak-evidence carrier; the mount-side reaper is unchanged.
+        if path_is_mountpoint "$entry" \
+            || findmnt -rn -o TARGET 2>/dev/null | grep -Fq -- "$entry/"; then
+            msg_log session-artifact-kept "$entry" mounted
+            continue
+        fi
+        rm -rf -- "$entry" 2>/dev/null || true
+        msg_log session-artifact-reaped "$entry" dead-session-dir
+    done
+    return 0
+}
+
+# True when the pid is alive and its cmdline proves a Boot Bitch helper run
+# (the round-6 ownership proof: a recycled pid carrying an unrelated cmdline
+# proves nothing and reads as dead).  Shared by the D-C7 artifact sweep.
+helper_pid_alive()
+{
+    local pid="$1" cmd=""
+    [[ -n "$pid" && "$pid" =~ ^[0-9]+$ ]] || return 1
+    [[ -r "/proc/$pid/cmdline" ]] || return 1
+    cmd="$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null || true)"
+    [[ -n "$cmd" ]] || return 1
+    [[ "$cmd" == *"/session-helper."* || "$cmd" == *"boot-bitch-helper"* ]] || return 1
+    return 0
 }
 
 # Pin this session's mounts to the helper's own namespace before the first
@@ -62971,8 +63087,11 @@ session_server()
     # equivalent.
     ensure_state_root
     # mktemp atomically creates the destination, avoiding a symlink race on a
-    # predictable PID-based filename before the helper source is copied.
-    SESSION_HELPER_COPY="$(mktemp "$STATE_ROOT/session-helper.XXXXXX")"
+    # predictable PID-based filename before the helper source is copied.  The
+    # template embeds this broker's pid (session-helper.<pid>.<mktemp>) so the
+    # D-C7 artifact sweep can prove per file whether its owner is a live Boot
+    # Bitch process — the sweep never has to guess.
+    SESSION_HELPER_COPY="$(mktemp "$STATE_ROOT/session-helper.$$.XXXXXX")"
     cp -- "$SELF_PATH" "$SESSION_HELPER_COPY"
     chown root:root -- "$SESSION_HELPER_COPY"
     chmod 0700 -- "$SESSION_HELPER_COPY"
@@ -63444,6 +63563,16 @@ main()
 
     (($# >= 1)) || { usage; exit 2; }
     local command="$1"; shift
+    # D-C7: reap this tool's own dead-session artifacts at the start of a new
+    # tool session.  The broker runs the sweep once at authorization;
+    # standalone/legacy one-shot runs (which are their own session) run it
+    # too.  A broker-dispatched request child skips it (the broker marks its
+    # children with BOOT_BITCH_SESSION_BROKER): the child runs while the
+    # broker's live session exists, and the sweep exists for DEAD sessions
+    # only — the live-session guard is the point.
+    if [[ -z "${BOOT_BITCH_SESSION_BROKER:-}" ]]; then
+        sweep_orphaned_session_artifacts
+    fi
     case "$command" in
         -h|--help|help)
             usage

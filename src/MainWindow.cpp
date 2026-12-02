@@ -4116,6 +4116,8 @@ const MsgSpec kMsgSpecs[] = {
     { "sources-count", QT_TRANSLATE_NOOP("MainWindow", "Sources: %1") },
     { "stale-mount-swept", QT_TRANSLATE_NOOP("MainWindow", "Removed leaked Boot Bitch session mount at %1 (source=%2)") },
     { "stale-mount-swept-ns", QT_TRANSLATE_NOOP("MainWindow", "Removed propagated Boot Bitch session mount copy at %1 (source=%2, namespace pid=%3)") },
+    { "session-artifact-reaped", QT_TRANSLATE_NOOP("MainWindow", "Removed a leftover Boot Bitch session artifact at %1 (%2)") },
+    { "session-artifact-kept", QT_TRANSLATE_NOOP("MainWindow", "Kept the Boot Bitch session artifact at %1 (%2)") },
     { "target-dev-tmpfs", QT_TRANSLATE_NOOP("MainWindow", "Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.") },
     { "target-disk", QT_TRANSLATE_NOOP("MainWindow", "Target disk: %1") },
     { "target-root-mount", QT_TRANSLATE_NOOP("MainWindow", "Target root mount: %1 (subvolume=%2)") },

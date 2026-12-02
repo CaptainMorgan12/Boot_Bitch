@@ -1622,6 +1622,39 @@ cleanup_unmount_line="$(grep -n 'for (( idx=${#MOUNTS\[@\]}-1' <<<"$cleanup_bloc
     && "$cleanup_append_line" -lt "$cleanup_unmount_line" ]] \
     || { echo 'FAIL: cleanup() must kill registered children BEFORE the session-log append and the unmount loop' >&2; exit 1; }
 
+# ---------------------------------------------------------------------------
+# D-C7 (static): tool-side session reaping wiring.  The dead-artifact sweep
+# exists, runs at main() entry for every non-broker-dispatched helper run
+# (the broker at authorization + standalone/legacy one-shots), refuses the
+# recursive delete through a mount (the incident invariant — the mount
+# refusal must sit BEFORE the rm), and the broker snapshot carries its owner
+# pid so the sweep proves ownership per file instead of guessing.  The
+# registry-empty removal sits in cleanup() AFTER the unregister, so a
+# finished session leaves no 0-byte active-children behind.
+# ---------------------------------------------------------------------------
+grep -q '^sweep_orphaned_session_artifacts()' "$HELPER" \
+    || { echo 'FAIL: the dead-session artifact sweep function is missing' >&2; exit 1; }
+grep -q '^helper_pid_alive()' "$HELPER" \
+    || { echo 'FAIL: the helper-run ownership proof is missing' >&2; exit 1; }
+grep -Fq 'mktemp "$STATE_ROOT/session-helper.$$.XXXXXX"' "$HELPER" \
+    || { echo 'FAIL: the broker snapshot no longer carries its owner pid' >&2; exit 1; }
+grep -Fq 'sweep_orphaned_session_artifacts' <<<"$main_block" \
+    || { echo 'FAIL: main() does not run the dead-session artifact sweep' >&2; exit 1; }
+grep -Fq 'BOOT_BITCH_SESSION_BROKER' <<<"$main_block" \
+    || { echo 'FAIL: the broker-dispatched request child skip is missing' >&2; exit 1; }
+sweep_block="$(sed -n '/^sweep_orphaned_session_artifacts()/,/^}/p' "$HELPER")"
+grep -Fq 'session_owner_alive "$entry" && continue' <<<"$sweep_block" \
+    || { echo 'FAIL: the artifact sweep lost the live-session owner skip' >&2; exit 1; }
+grep -Fq 'findmnt -rn -o TARGET' <<<"$sweep_block" \
+    || { echo 'FAIL: the artifact sweep lost the mount-attached refusal' >&2; exit 1; }
+sweep_rm_line="$(grep -n 'rm -rf -- "\$entry"' <<<"$sweep_block" | head -n1 | cut -d: -f1 || true)"
+sweep_mount_line="$(grep -n 'findmnt -rn -o TARGET' <<<"$sweep_block" | head -n1 | cut -d: -f1 || true)"
+[[ -n "$sweep_rm_line" && -n "$sweep_mount_line" && "$sweep_mount_line" -lt "$sweep_rm_line" ]] \
+    || { echo 'FAIL: the artifact sweep must refuse the mount case BEFORE the recursive delete' >&2; exit 1; }
+cleanup_registry_line="$(grep -n 'registry_file="\$(active_children_file)"' <<<"$cleanup_block" | head -n1 | cut -d: -f1 || true)"
+[[ -n "$cleanup_registry_line" && "$cleanup_unregister_line" -lt "$cleanup_registry_line" ]] \
+    || { echo 'FAIL: the empty-registry removal must run AFTER the unregister' >&2; exit 1; }
+
 
 # ---------------------------------------------------------------------------
 # A1-04/A2-06 (static): per-target-disk mutual exclusion wiring.  The broker
@@ -2829,6 +2862,126 @@ EOF
     # non-helper cmdline proves nothing — the recycle guard keeps the sweep).
     grep -Fxq "$STATE_ROOT/session.RECY03/mount" <<<"$(printf '%s\n' "${detached[@]:-}")" \
         || { echo 'FAIL: a recycled-pid session must still be swept' >&2; exit 1; }
+
+    cleanup_live
+    trap 'rm -rf -- "$sweep_root"' EXIT
+) || exit 1
+
+# ---------------------------------------------------------------------------
+# D-C7 (behavioural): the dead-artifact sweep — the tool reaps ONLY what it
+# can prove belongs to a dead Boot Bitch process:
+#   - a dead-owner, mount-free session directory is removed;
+#   - a recycled-pid (non-helper cmdline) session directory is removed;
+#   - a LIVE session's directory SURVIVES (the round-6 rule);
+#   - a busy-mount dead session directory is KEPT with the `mounted`
+#     evidence (the never-rm-rf-through-a-mount incident invariant — the
+#     sweep never forces a stuck mount);
+#   - an owner-record-less directory is KEPT (the fail-closed boundary);
+#   - a dead-owner helper snapshot is removed, a live-owner snapshot is
+#     KEPT, a pid-less pre-format snapshot is KEPT (the boundary).
+# A/B: dropping the owner-alive skip removes the live dir (the A-side
+# assertions fail); dropping the mount refusal removes the busy dir through
+# its mount (the incident class the guard exists for).
+# ---------------------------------------------------------------------------
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    sweep_root="$(mktemp -d)"
+    trap 'rm -rf -- "$sweep_root"' EXIT
+    STATE_ROOT="$sweep_root/state"
+    SESSION_DIR=""
+    mkdir -p "$STATE_ROOT"
+    for sdir in session.LIVE01 session.DEAD02 session.RECY03 session.BUSY04 session.NOOWN05; do
+        mkdir -p "$STATE_ROOT/$sdir"
+    done
+
+    # The live owner: a genuinely running helper-shaped process (a real
+    # session-helper.* script on disk).
+    printf '#!/bin/bash\nsleep 300\nexit 0\n' > "$sweep_root/session-helper.LIVE01"
+    chmod +x "$sweep_root/session-helper.LIVE01"
+    bash "$sweep_root/session-helper.LIVE01" &
+    live_pid=$!
+    printf '%s\n' "$live_pid" > "$STATE_ROOT/session.LIVE01/owner.pid"
+    # The dead owner: a pid that has already exited (reaped before the sweep).
+    sleep 0.05 &
+    dead_pid=$!
+    wait "$dead_pid"
+    printf '%s\n' "$dead_pid" > "$STATE_ROOT/session.DEAD02/owner.pid"
+    # The recycled-pid owner: a LIVE process whose cmdline is NOT a helper
+    # (the recycle guard must treat the session as dead, never skip it).
+    sleep 300 &
+    recycled_pid=$!
+    printf '%s\n' "$recycled_pid" > "$STATE_ROOT/session.RECY03/owner.pid"
+    # The busy-mount dead session: same dead pid, with a mount reported
+    # under it by the stubbed mount table.
+    printf '%s\n' "$dead_pid" > "$STATE_ROOT/session.BUSY04/owner.pid"
+    # session.NOOWN05: no owner record at all (the boundary).
+    # Snapshots: live-owner (kept), dead-owner (reaped), pid-less (kept).
+    : > "$STATE_ROOT/session-helper.$live_pid.XYZ"
+    : > "$STATE_ROOT/session-helper.$dead_pid.XYZ"
+    : > "$STATE_ROOT/session-helper.ABCDEF"
+    cleanup_live() {
+        # session-helper.LIVE01 forks `sleep 300`; snapshot and terminate
+        # BOTH complete fixture trees before waiting for the jobs.
+        terminate_helper_tree "$live_pid"
+        terminate_helper_tree "$recycled_pid"
+        reap_contract_jobs
+    }
+    trap 'cleanup_live; rm -rf -- "$sweep_root"' EXIT
+
+    findmnt() {
+        case "${*:-}" in
+            *"-o TARGET"*)
+                printf '%s\n' "$STATE_ROOT/session.BUSY04/mount"
+                printf '%s\n' "$STATE_ROOT/session.BUSY04/mount/home"
+                ;;
+            *)
+                printf '%s %s\n' '/dev/fake-loop' "$STATE_ROOT/session.BUSY04/mount"
+                printf '%s %s\n' '/dev/fake-loop' "$STATE_ROOT/session.BUSY04/mount/home"
+                ;;
+        esac
+    }
+
+    sweep_orphaned_session_artifacts > "$sweep_root/sweep.out"
+
+    # A (the live direction): the LIVE session's directory SURVIVES.
+    [[ -d "$STATE_ROOT/session.LIVE01" ]] \
+        || { echo 'FAIL: a live session directory was removed by the artifact sweep' >&2; exit 1; }
+    # B (the dead directions): DEAD and RECY are reaped.
+    [[ ! -e "$STATE_ROOT/session.DEAD02" ]] \
+        || { echo 'FAIL: a dead-owner mount-free session directory was not reaped' >&2; exit 1; }
+    [[ ! -e "$STATE_ROOT/session.RECY03" ]] \
+        || { echo 'FAIL: a recycled-pid session directory was not reaped' >&2; exit 1; }
+    # The incident invariant: the busy-mount directory is KEPT, never
+    # deleted through its mount.
+    [[ -d "$STATE_ROOT/session.BUSY04" ]] \
+        || { echo 'FAIL: a busy-mount session directory was removed through its mount (the incident invariant)' >&2; exit 1; }
+    # The fail-closed boundary: no owner record, no removal.
+    [[ -d "$STATE_ROOT/session.NOOWN05" ]] \
+        || { echo 'FAIL: an owner-record-less session directory must be kept (fail-closed boundary)' >&2; exit 1; }
+    # The snapshot proofs: live kept, dead reaped, pid-less kept.
+    [[ -e "$STATE_ROOT/session-helper.$live_pid.XYZ" ]] \
+        || { echo 'FAIL: a live broker snapshot was removed' >&2; exit 1; }
+    [[ ! -e "$STATE_ROOT/session-helper.$dead_pid.XYZ" ]] \
+        || { echo 'FAIL: a dead-owner helper snapshot was not reaped' >&2; exit 1; }
+    [[ -e "$STATE_ROOT/session-helper.ABCDEF" ]] \
+        || { echo 'FAIL: a pid-less snapshot must be kept (fail-closed boundary)' >&2; exit 1; }
+
+    # The evidence lines: reaped DEAD02/RECY03 + the dead snapshot; kept
+    # BUSY04 (mounted), NOOWN05 (session-without-owner) and ABCDEF
+    # (snapshot-without-owner).
+    grep -Fq "msg:session-artifact-reaped|param:$STATE_ROOT/session.DEAD02|param:dead-session-dir" "$sweep_root/sweep.out" \
+        || { echo 'FAIL: the dead-session-dir reap evidence is missing' >&2; cat "$sweep_root/sweep.out" >&2; exit 1; }
+    grep -Fq "msg:session-artifact-reaped|param:$STATE_ROOT/session.RECY03|param:dead-session-dir" "$sweep_root/sweep.out" \
+        || { echo 'FAIL: the recycled-pid reap evidence is missing' >&2; exit 1; }
+    grep -Fq "msg:session-artifact-kept|param:$STATE_ROOT/session.BUSY04|param:mounted" "$sweep_root/sweep.out" \
+        || { echo 'FAIL: the busy-mount keep evidence is missing' >&2; exit 1; }
+    grep -Fq "msg:session-artifact-kept|param:$STATE_ROOT/session.NOOWN05|param:session-without-owner" "$sweep_root/sweep.out" \
+        || { echo 'FAIL: the owner-less keep evidence is missing' >&2; exit 1; }
+    grep -Fq "msg:session-artifact-reaped|param:$STATE_ROOT/session-helper.$dead_pid.XYZ|param:dead-helper-snapshot" "$sweep_root/sweep.out" \
+        || { echo 'FAIL: the dead-snapshot reap evidence is missing' >&2; exit 1; }
+    grep -Fq "msg:session-artifact-kept|param:$STATE_ROOT/session-helper.ABCDEF|param:snapshot-without-owner" "$sweep_root/sweep.out" \
+        || { echo 'FAIL: the pid-less snapshot keep evidence is missing' >&2; exit 1; }
 
     cleanup_live
     trap 'rm -rf -- "$sweep_root"' EXIT

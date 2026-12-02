@@ -1171,6 +1171,11 @@ Remove the incomplete kernel
 Removed firmware boot entry Boot%1.
 Removed leaked Boot Bitch session mount at %1 (source=%2)
 Removed propagated Boot Bitch session mount copy at %1 (source=%2, namespace pid=%3)
+# --- [helper] D-C7 tool-side session reaping evidence (the legacy GUI shows
+# --- these msg keys verbatim from the ported helper; the modern GUI carries
+# --- the same strings in kMsgSpecs) ---
+Kept the Boot Bitch session artifact at %1 (%2)
+Removed a leftover Boot Bitch session artifact at %1 (%2)
 Removing an incomplete kernel is not supported on the %1 package backend; reinstall the kernel to complete it instead.
 Removing duplicate/legacy selected-ESP firmware destination Boot%1.
 Removing the newest kernel would also remove the managed metapackage(s) %1 (they depend on it), and re-pointing them to the surviving kernel %2 could not be resolved; no kernel was removed.
