@@ -764,7 +764,7 @@ Discarded the Btrfs snapshot inventory for %1 (%2) because the active scope chan
 Discarded the read-only target diagnostic '%1' because the active repair target changed while the request was running.						أُهمل تشخيص الهدف للقراءة فقط '%1' لأن هدف الإصلاح النشط تغير أثناء تنفيذ الطلب.																	
 Discovered %1 top-level physical disk(s).	%1 physische Laufwerke der obersten Ebene erkannt.	%1 disque(s) physique(s) de niveau supérieur découvert(s).	%1 disco(s) físico(s) de nivel superior descubierto(s).	Виявлено %1 фізичних дисків верхнього рівня.		تم اكتشاف %1 من الأقراص الفعلية ذات المستوى الأعلى.	Nalezeno %1 fyzických disků nejvyšší úrovně.																
 Display-manager preflight plan: set graphical.target default, enable %1, and repair display-manager.service offline.						خطة الفحص المسبق لمدير العرض: تعيين graphical.target افتراضياً، وتمكين %1، وإصلاح display-manager.service دون اتصال.																	
-Downgrade the managed kernel metapackage(s) %1 to pin the surviving kernel																							将受管kernel元软件包%1降级以固定存活的kernel
+Downgrade the managed kernel metapackage(s) %1 to pin the surviving kernel	Herunterstufen des verwalteten Kernel-Metapakets %1, um den überlebenden Kernel zu fixieren																						将受管kernel元软件包%1降级以固定存活的kernel
 Downgrading package %1 to the older version %2 (newest available: %3).	Paket %1 wird auf die ältere Version %2 herabgestuft (neueste verfügbare: %3).	Rétrogradation du paquet %1 vers la version antérieure %2 (plus récente disponible : %3).	Degradando el paquete %1 a la versión anterior %2 (más reciente disponible: %3).																			%1 paketi eski sürüm %2'ye düşürülüyor (mevcut en yeni: %3).	
 Drive					드라이브									Drive								Sürücü	
 Drive: %1														Drive: %1									
@@ -1026,7 +1026,7 @@ REFUSED: apk simulation reported unresolved or conflicting packages.												
 REFUSED: apk simulation would remove '%1', which is not an approved removable kernel package.	"REFUSED: apk-Simulation würde ""%1"" entfernen, das kein genehmigtes entfernbares Kernel-Paket ist."	REFUSÉ: La simulation apk supprimerait '%1', qui n'est pas un paquet de noyau amovible approuvé.	REFUSED: La simulación apk eliminaría '%1', que no es un paquete de kernel extraíble aprobado.			مرفوض: محاكاة apk ستزيل '%1'، وهي ليست حزمة نواة قابلة للإزالة معتمدة.				EVÄTTY: apk-simulaatio poistaisi '%1', joka ei ole hyväksytty poistettavissa oleva kernel-paketti.											VÄGRAT: apk-simuleringen skulle ta bort '%1', som inte är ett godkänt flyttbart kernel-paket.		拒绝:apk模拟将移除'%1',它不是已批准的可移除kernel软件包。
 REFUSED: dnf5 reinstall would replace '%1', which is not one of the reinstalled packages.						مرفوض: إعادة تثبيت dnf5 ستستبدل '%1'، وهي ليست من الحزم المُعاد تثبيتها.																	
 REFUSED: dnf5 upgrade would obsolete critical package '%1'.	VERWEIGERT: Das dnf5-Upgrade würde das kritische Paket „%1“ obsolet machen.	REFUSÉ : la mise à niveau dnf5 rendrait obsolète le paquet critique « %1 ».	RECHAZADO: la actualización dnf5 dejaría obsoleto el paquete crítico «%1».			مرفوض: ترقية dnf5 ستجعل الحزمة الحرجة '%1' قديمة.																	
-REFUSED: the managed metapackage %1 was not downgraded to pin the surviving kernel %2.													拒否:生き残ったkernel %2を固定するため、管理対象メタパッケージ%1はダウングレードされませんでした。				ODMOWA: zarządzany metapakiet %1 nie został obniżony, aby przypiąć pozostały kernel %2.						拒绝:受管元软件包%1未降级以固定存活的kernel %2。
+REFUSED: the managed metapackage %1 was not downgraded to pin the surviving kernel %2.	REFUSED: Das verwaltete Metapaket %1 wurde nicht heruntergestuft, um den überlebenden Kernel %2 zu fixieren.												拒否:生き残ったkernel %2を固定するため、管理対象メタパッケージ%1はダウングレードされませんでした。				ODMOWA: zarządzany metapakiet %1 nie został obniżony, aby przypiąć pozostały kernel %2.						拒绝:受管元软件包%1未降级以固定存活的kernel %2。
 REPAIR: %1 (%2) on %3 (fstype=%4, uuid=%5, mount=%6)																							修复: %1(%2)在%3上(fstype=%4, uuid=%5, mount=%6)
 ROLLBACK FAILED SAFELY: original @ restored; failed candidate retained as %1.																			DERULARE ÎNAPOI EȘUATĂ ÎN SIGURANȚĂ: @-ul original a fost restaurat; candidatul eșuat a fost păstrat ca %1.				
 ROLLBACK: restored BootOrder=%1 and removed created entry Boot%2; firmware state equals the pre-change capture.										ROLLBACK: palautettu Käynnistysjärjestys=%1 ja poistettu luotu merkintä Boot%2; firmware tila on yhtä kuin ennen muutosta kaappaus.													
@@ -1089,7 +1089,7 @@ Removed propagated Boot Bitch session mount copy at %1 (source=%2, namespace pid
 Removed the input module blacklist entries for %1.	Die Blacklist-Einträge für das Eingabemodul %1 wurden entfernt.	Les entrées de liste noire du module d'entrée %1 ont été retirées.	Se eliminaron las entradas de lista negra del módulo de entrada %1.			أزيلت إدخالات قائمة حظر وحدات الإدخال لـ %1.																	
 Removed the network module blacklist entries for %1.	Die Blacklist-Einträge für das Netzwerkmodul %1 wurden entfernt.	Les entrées de liste noire du module réseau %1 ont été retirées.	Se eliminaron las entradas de lista negra del módulo de red %1.			أزيلت إدخالات قائمة حظر وحدات الشبكة لـ %1.																	
 Removing an incomplete kernel is not supported on the %1 package backend; reinstall the kernel to complete it instead.					불완전한 kernel 제거는 %1 패키지 백엔드에서 지원되지 않습니다. 대신 kernel을 다시 설치하여 완성하십시오.	إزالة نواة غير مكتملة غير مدعومة في الواجهة الخلفية للحزم %1؛ أعد تثبيت النواة لإكمالها بدلاً من ذلك.																	%1软件包后端不支持移除不完整的kernel;请重新安装kernel以补全它。
-Removing the newest kernel would also remove the managed metapackage(s) %1 (they depend on it), and re-pointing them to the surviving kernel %2 could not be resolved; no kernel was removed.																						En yeni kernel kaldırılırsa, yönetilen metapaket(ler) %1 de kaldırılır (ona bağımlıdırlar) ve bunların hayatta kalan kernel %2'ye yeniden yönlendirilmesi çözülemedi; hiçbir kernel kaldırılmadı.	移除最新的kernel也会移除受管元软件包%1(它们依赖它),且无法将它们重新指向存活的kernel %2;未移除任何kernel。
+Removing the newest kernel would also remove the managed metapackage(s) %1 (they depend on it), and re-pointing them to the surviving kernel %2 could not be resolved; no kernel was removed.	Das Entfernen des neuesten Kernel würde auch die verwalteten Metapakete %1 entfernen (sie hängen davon ab), und das erneute Zeigen auf den überlebenden Kernel %2 konnte nicht gelöst werden; kein Kernel wurde entfernt.																					En yeni kernel kaldırılırsa, yönetilen metapaket(ler) %1 de kaldırılır (ona bağımlıdırlar) ve bunların hayatta kalan kernel %2'ye yeniden yönlendirilmesi çözülemedi; hiçbir kernel kaldırılmadı.	移除最新的kernel也会移除受管元软件包%1(它们依赖它),且无法将它们重新指向存活的kernel %2;未移除任何kernel。
 Renamed firmware boot entry Boot%1 to '%2'.						أُعيدت تسمية إدخال إقلاع البرنامج الثابت Boot%1 إلى '%2'.																	"将固件启动条目 Boot%1重命名为""%2""."
 "Renamed to ""%1"" — Save applies it."						"أُعيدت التسمية إلى ""%1"" — يُطبَّق بالحفظ."																	
 Renewing the DHCP lease on %1 (%2).	Erneuere den DHCP-Lease auf %1 (%2).	Renouvellement du bail DHCP sur %1 (%2).	Renovando la concesión DHCP en %1 (%2).			تجديد عقد DHCP على %1 (%2).																	
@@ -1969,6 +1969,61 @@ Kernel build compiler: %1.	Kernel-Build-Compiler: %1.	Compilateur de constructio
 # --- Round 172 (the round-171 target-rollback strings (the round-171 target-rollback strings + the round-152.3/155
 # argos gaps in ar/el/es/uk — hand-curated from each catalog's own
 # finished sibling terminology).
+Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.	Snapshot Inventar vollständig: %1 Snapshot(s) + %2 Rollback-Backup(s) gefunden.						Inventura snímků dokončena: nalezeno %1 snímků + %2 rollback zálohování.												Inventarul instantaneelor este complet: s-au găsit %1 instantaneu(e) + %2 copii de rezervă rollback.				快照目录完成:发现 %1快照 + %2回滚备份.
+"Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
+
+No snapshot or host file was modified."	"%1 Snapshot(s) + %2 Rollback-Backup(s) des laufenden Hosts schreibgeschützt unter %3 geladen. Wählen Sie eine Zeile und dann „Auswahl prüfen“, oder doppelklicken Sie auf eine Zeile, für die snapshot-spezifische Validierung.
+
+Es wurden kein Snapshot und keine Host-Datei verändert."	"%1 instantané(s) + %2 sauvegarde(s) de retour Btrfs de l'hôte en cours d'exécution chargé(s) en lecture seule dans %3. Sélectionnez une ligne et choisissez Inspecter la sélection, ou double-cliquez sur une ligne, pour une validation spécifique à l'instantané.
+
+Aucun instantané ni fichier de l'hôte n'a été modifié."	"Se cargaron %1 instantánea(s) + %2 copia(s) de seguridad de retroceso del host en ejecución en modo de solo lectura en %3. Seleccione una fila y elija Inspeccionar selección, o haga doble clic en una fila, para la validación específica de la instantánea.
+
+No se modificó ninguna instantánea ni ningún archivo del host."																"Încărcat %1 running-host Btrfs instantanee (s) + %2 copii de rezervă rollback citit numai la %3. Selectaţi un rând şi alegeţi Inspect Selected, sau dublu-click un rând, pentru validarea instantanee specifice.
+
+Nu a fost modificat niciun instantaneu sau fișier gazdă."				"装入了 %1快照(s) + %2回滚备份(s) 仅读于 %3. 选择一行并选择选中的“ 检查” , 或者双击一行, 进行特定快照验证 。
+
+没有修改快照或主机文件 。"
+"Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
+
+No snapshot or target file was modified."	"Geladen: %1 Snapshot(s) + %2 Rollback-Backup(s) schreibgeschützt unter %3. Wählen Sie eine Zeile und dann „Auswahl prüfen“, oder doppelklicken Sie auf eine Zeile, für die snapshot-spezifische Validierung.
+
+Keine Snapshot- oder Zieldatei wurde geändert."	"Instantané(s) racine %1 + %2 sauvegarde(s) de retour Btrfs chargé(s) en lecture seule à %3. Sélectionnez une ligne et choisissez Inspect Selected, ou double-cliquez sur une ligne, pour une validation spécifique à un instantané.
+
+Aucun instantané ou fichier cible n'a été modifié."	"%1 instantánea(s) + %2 copia(s) de seguridad de retroceso Btrfs sólo lectura en %3. Seleccione una fila y seleccione Inspeccionar Seleccione, o haga doble clic en una fila, para la validación específica de instantáneas.
+
+No se modificó ninguna instantánea o archivo de destino."																"Încărcat %1 Btrfs instantanee rădăcină (s) + %2 copii de rezervă rollback citit-doar la %3. Selectaţi un rând şi alegeţi Inspect Selected, sau dublu-click un rând, pentru validarea instantanee specifice.
+
+Nu a fost modificat niciun instantaneu sau fișier țintă."				"装入%1快照(s) + %2回滚备份(s)仅读于%3. 选择一行并选择选中的“ 检查” , 或者双击一行, 进行特定快照验证 。
+
+没有修改快照或目标文件 。"
+"Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
+
+No snapshot or host file was modified."	"%1 Rollback-Backup(s) des laufenden Hosts schreibgeschützt unter %2 geladen. Wählen Sie eine Zeile und dann „Auswahl prüfen“, oder doppelklicken Sie auf eine Zeile, für die backup-spezifische Validierung.
+
+Es wurden kein Snapshot und keine Host-Datei verändert."			"Завантажений %1 запущено-host Btrfs резервна копія (s) rollback читати-тільки на %2. Виберіть ряд і виберіть Inspect Selected, або double-click a ряд, для перевірки конкретної резервної копії.
+
+Не було змінено знімок або файл хосту."			"Načteno %1 running-host Btrfs rollback zálohování read-pouze na %2. Vyberte řádek a vyberte kontrolu zvolenou, nebo dvakrát klepněte na řádek, pro konkrétní ověření.
+
+Žádný snímek nebo hostitelský soubor nebyl upraven."																"装入了 %1回滚备份(s) 仅读于 %2. 选择一行并选择选中的“ 检查” , 或者双击一行, 进行特定备份验证 。
+
+没有修改快照或主机文件 。"
+"Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
+
+No snapshot or target file was modified."	"Geladen: %1 Rollback-Backup(s) schreibgeschützt unter %2. Wählen Sie eine Zeile und dann „Auswahl prüfen“, oder doppelklicken Sie auf eine Zeile, für die backup-spezifische Validierung.
+
+Keine Snapshot- oder Zieldatei wurde geändert."			"Завантажено %1 резервних копій rollback Btrfs лише для читання в %2. Виберіть рядок і оберіть «Огляд вибраного» або двічі клацніть рядок для перевірки конкретної резервної копії.
+
+Жоден знімок або файл цілі не було змінено."			"Načteno %1 Btrfs rollback zálohování pouze pro čtení na %2. Vyberte řádek a zvolte Zkontrolovat výběr, nebo na řádek dvakrát klepněte, pro ověření konkrétní zálohy.
+
+Žádný snímek ani cílový soubor nebyl upraven."																"装入%1回滚备份(s)仅读于%2. 选择一行并选择选中的“ 检查” , 或者双击一行, 进行特定备份验证 。
+
+没有修改快照或目标文件 。"
+Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.	%1 Snapshot(s) + %2 Rollback-Backup(s) des laufenden Hosts schreibgeschützt geladen.	Chargé %1 instantané(s) + %2 sauvegarde(s) de retour Btrfs de l'hôte en cours d'exécution en lecture seule.																	Încărcat %1 running-host btrfs instantaneu (s) + %2 copii de rezervă rollback doar citit.				装入了 %1快照(s) + %2回滚备份(s) 只读 。
+Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.	Geladen: %1 Snapshot(s) + %2 Rollback-Backup(s) schreibgeschützt für das ausgewählte Reparaturziel.	Snapshots %1 + %2 sauvegarde(s) de retour btrfs chargés en lecture seule pour la cible de réparation sélectionnée.	%1 instantánea(s) + %2 copia(s) de seguridad de retroceso btrfs solo para el objetivo de reparación seleccionado.																S-au încărcat %1 instantaneu(e) + %2 copii de rezervă rollback btrfs doar în citire pentru ținta de reparare selectată.				已装入 %1快照(s) + %2回滚备份(s) 只读用于选定修复目标 。
+Loaded %1 rollback backup(s) read-only.	%1 Rollback-Backup(s) des laufenden Hosts schreibgeschützt geladen.																				Loaded %1 running-host btrfs rullbackup(s) lättläst.		装入了 %1回滚备份(s) 只读 。
+Kept the Boot Bitch session artifact at %1 (%2)			Mantener el artefacto de la sesión Boot Bitch en %1 (%2)			تم الاحتفاظ بأثر جلسة Boot Bitch في %1 (%2)																	保留了 %1 (%2) 处的 Boot Bitch 会话工件
+Removed a leftover Boot Bitch session artifact at %1 (%2)						تمت إزالة أثر جلسة Boot Bitch المتبقي في %1 (%2)																Kalan Boot Bitch seansı yapıtı %1'de (%2) kaldırıldı	移除了 %1 (%2) 处遗留的 Boot Bitch 会话工件
+Loaded %1 rollback backup(s) read-only for the selected repair target.	Geladen: %1 Rollback-Backup(s) schreibgeschützt für das ausgewählte Reparaturziel.																						已装入 %1回滚备份(s) 只读用于选定修复目标 。
 source	de	fr	es	ar	el	uk
 snapshot %1 rollback staged the promoted root for the repair target's next boot; cached target diagnostics were invalidated. The snapshot catalogue is kept (the snapshots are preserved with the promoted root).				أُدرج تراجع الطلقة %1 مرحليًا: الجذر المروّج يبدأ عند التشغيل التالي لهدف الإصلاح؛ وأُبطلت تشخيصات الهدف المخزنة مؤقتًا. ويُحتفظ بفهرس الطلقات (تُحفظ الطلقات بالجذر المروّج).		
 Snapshot rollback staged			Regreso de instantánea preparada			

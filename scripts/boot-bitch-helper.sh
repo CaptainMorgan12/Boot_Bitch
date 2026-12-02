@@ -210,6 +210,17 @@ DISPLAY_MANAGER_CACHED_CANDIDATES=()
 # terminal and the restore-label choice.
 DISPLAY_MANAGER_CACHED_VENDOR_DEFAULT=""
 DISPLAY_MANAGER_CACHED_VENDOR_SERVICE=""
+# Round 31 (U1): the staged-transition line reconstructed from the CACHED
+# `display` diagnostic section (the optional `Display manager transition:`
+# line) — the walk-through Found block renders the pending-transition context
+# from exactly this cached payload on the first display (never a live
+# re-probe in the menu); the live probe (display_manager_conflict_evidence →
+# DISPLAY_MANAGER_TRANSITION_LINE) covers the post-mutation re-display after
+# the round-196 cache drop.  The line is OPTIONAL — only a pending staged
+# restore emits it, so an absent line means "no pending transition" (never a
+# fail-closed gap, unlike the mandatory decision/candidates/vendor-default/
+# conflict lines).
+DISPLAY_MANAGER_CACHED_TRANSITION=""
 # True when the display-manager preflight had to install a package; the offline
 # link state alone cannot prove "unchanged" after a package write.
 DISPLAY_MANAGER_PACKAGE_WORK=false
@@ -15997,6 +16008,7 @@ parse_cached_display_inventory()
     DISPLAY_MANAGER_CACHED_VENDOR_DEFAULT=""
     DISPLAY_MANAGER_CACHED_VENDOR_SERVICE=""
     DISPLAY_MANAGER_CACHED_CONFLICT=""
+    DISPLAY_MANAGER_CACHED_TRANSITION=""
 
     while IFS= read -r line; do
         line="${line%$'\r'}"
@@ -16086,6 +16098,20 @@ parse_cached_display_inventory()
     [[ -n "$conflict_line" ]] \
         || fail "The cached display baseline carries no conflict evidence; run the display diagnostic again."
     [[ "$conflict_line" == none ]] || DISPLAY_MANAGER_CACHED_CONFLICT="$conflict_line"
+    # Round 31 (U1): the staged-transition line — OPTIONAL, unlike the lines
+    # above.  The diagnostic emits `Display manager transition:` only while a
+    # staged restore is pending (the persistent dm-deferred-state marker), so
+    # an absent line is the honest "no pending transition" state, never a
+    # stale-baseline failure.  An older cached section (pre-round-52
+    # diagnostic) also lacks the line and falls back to the same empty state.
+    local transition_line=""
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ "$line" == "Display manager transition:"* ]] || continue
+        transition_line="${line#Display manager transition: }"
+        break
+    done <<<"$baseline"
+    [[ -n "$transition_line" ]] && DISPLAY_MANAGER_CACHED_TRANSITION="$transition_line"
     DISPLAY_MANAGER_CACHED_PARSED=1
 }
 
@@ -19885,6 +19911,7 @@ display_manager_switch()
     DISPLAY_MANAGER_CACHED_VENDOR_DEFAULT=""
     DISPLAY_MANAGER_CACHED_VENDOR_SERVICE=""
     DISPLAY_MANAGER_CACHED_CONFLICT=""
+    DISPLAY_MANAGER_CACHED_TRANSITION=""
     # Round 200 (ITEM 3): the per-switch success marker re-emits the scoped
     # diagnostic sections from the fresh post-mutation state — the GUI
     # commits them while the walk-through stays open and the menu loop
@@ -20745,6 +20772,7 @@ display_manager_resolve_conflict()
     DISPLAY_MANAGER_CACHED_VENDOR_DEFAULT=""
     DISPLAY_MANAGER_CACHED_VENDOR_SERVICE=""
     DISPLAY_MANAGER_CACHED_CONFLICT=""
+    DISPLAY_MANAGER_CACHED_TRANSITION=""
     display_manager_walkthrough_scoped_regen
     return 0
 }
@@ -21600,6 +21628,21 @@ display_manager_abort_drop_collected_display()
             display_manager_conflict_evidence
             conflict_line="$DISPLAY_MANAGER_CONFLICT_LINE"
         fi
+        # Round 31 (U1): the pending-transition context — when a staged
+        # restore is pending (the tool's own dm-deferred-state marker) the
+        # Found block names the honest transition pair, so a post-restore
+        # menu never reads as a contradiction (the restored manager is
+        # enabled while the former one still serves the current session).
+        # First display renders from the cached diagnostic section; the
+        # post-mutation re-display uses the live probe
+        # (DISPLAY_MANAGER_TRANSITION_LINE was just set by
+        # display_manager_conflict_evidence above).
+        local transition_line=""
+        if (( DISPLAY_MANAGER_CACHED_PARSED == 1 )); then
+            transition_line="${DISPLAY_MANAGER_CACHED_TRANSITION:-}"
+        else
+            transition_line="${DISPLAY_MANAGER_TRANSITION_LINE:-}"
+        fi
 
         labels=()
         stages=()
@@ -21654,6 +21697,9 @@ display_manager_abort_drop_collected_display()
         # sees the exact conflicting pair before choosing the resolution.
         if [[ -n "$conflict_line" ]]; then
             found_lines+="display manager conflict: $conflict_line"$'\n'
+        fi
+        if [[ -n "$transition_line" ]]; then
+            found_lines+="pending display manager transition: $transition_line"$'\n'
         fi
         if ((${#candidates[@]} > 0)); then
             local cand_summary=""
@@ -41112,9 +41158,15 @@ network_reverify()
     network_initramfs_proof_collect || true
     local after="${NETWORK_FAILURE_CLASS:-unknown}"
     msg_log network-reverify-verdict "$before" "$after"
-    if [[ "$after" == verified ]]; then
+    # Round 31 (U2, the round-83c §13.8 hygiene mirrored): the "FIXED" line
+    # fires only for a GENUINE transition into the verified class — an
+    # already-healthy stack (verified → verified, the no-op attempt shape)
+    # reports the honest no-change transition line alone, never
+    # "FIXED — the evidence now classifies the network as verified" on top of
+    # the last-attempt "not fixed (reason:…no-op)" (the input_reverify pair).
+    if [[ "$after" == verified && "$before" != verified ]]; then
         msg_log network-reverify-fixed
-    else
+    elif [[ "$after" != verified ]]; then
         msg_log network-reverify-not-fixed "$after"
     fi
 }
@@ -43289,7 +43341,7 @@ list_rollback_undo_points()
 # Round 176 (ITEM 2).
 target_list_snapshots()
 {
-    local output undo_output count
+    local output undo_output snap_count undo_count
 
     output="$(list_snapshots)"
     printf '%s\n' "$output"
@@ -43297,9 +43349,20 @@ target_list_snapshots()
     if [[ -n "$undo_output" ]]; then
         printf '%s\n' "$undo_output"
     fi
-    count="$(grep -c '^SNAPSHOT' <<<"$output" || true)"
-    count=$((count + $(grep -c '^SNAPSHOT' <<<"$undo_output" || true)))
-    msg_log snapshot-inventory-complete "$count"
+    snap_count="$(grep -c '^SNAPSHOT' <<<"$output" || true)"
+    undo_count="$(grep -c '^SNAPSHOT' <<<"$undo_output" || true)"
+    # Round 31 (U6): the completion summary splits per class — the Snapper
+    # root snapshots and the Boot Bitch rollback undo points are separate
+    # stores, so the merged count read as a discrepancy against the store's
+    # own snapshot count (the 6 = 3 + 3 TUXEDO case).  Whenever the store
+    # carries rollback backups the split key reports BOTH classes (an
+    # undo-only store reads "0 snapshot(s) + N rollback backup(s)"), the
+    # snapshot-only and empty shapes keep the historical key.
+    if (( undo_count > 0 )); then
+        msg_log snapshot-inventory-complete-split "$snap_count" "$undo_count"
+    else
+        msg_log snapshot-inventory-complete "$snap_count"
+    fi
 }
 
 # Round 175 (ITEM 1): true when $1 is a preserved undo-point NAME — the
@@ -46353,7 +46416,7 @@ host_reboot_unavailable_reason()
 # marked and never offered as a rollback target.  Read-only.
 host_list_snapshots()
 {
-    local active_id output undo_output count
+    local active_id output undo_output snap_count undo_count
 
     active_id="$(btrfs_subvol_id / 2>/dev/null || true)"
     output="$(list_snapshots "$active_id")"
@@ -46362,10 +46425,16 @@ host_list_snapshots()
     if [[ -n "$undo_output" ]]; then
         printf '%s\n' "$undo_output"
     fi
-    count="$(grep -c '^SNAPSHOT' <<<"$output" || true)"
-    count=$((count + $(grep -c '^SNAPSHOT' <<<"$undo_output" || true)))
-    msg_log snapshot-inventory-complete "$count"
-    printf 'Host snapshot inventory: %s root snapshot(s)\n' "$count"
+    snap_count="$(grep -c '^SNAPSHOT' <<<"$output" || true)"
+    undo_count="$(grep -c '^SNAPSHOT' <<<"$undo_output" || true)"
+    # Round 31 (U6): the per-class split (the target list's twin).
+    if (( undo_count > 0 )); then
+        msg_log snapshot-inventory-complete-split "$snap_count" "$undo_count"
+        printf 'Host snapshot inventory: %s root snapshot(s) + %s rollback backup(s)\n' "$snap_count" "$undo_count"
+    else
+        msg_log snapshot-inventory-complete "$snap_count"
+        printf 'Host snapshot inventory: %s root snapshot(s)\n' "$snap_count"
+    fi
 }
 
 host_inspect_snapshot()

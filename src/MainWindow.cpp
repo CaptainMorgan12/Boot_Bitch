@@ -4069,6 +4069,7 @@ const MsgSpec kMsgSpecs[] = {
     { "snapshot-bootstack-pass", QT_TRANSLATE_NOOP("MainWindow", "Initramfs/UKI/GRUB reconciliation: PASS") },
     { "snapshot-default-points-promoted", QT_TRANSLATE_NOOP("MainWindow", "Btrfs default subvolume now points to the promoted @.") },
     { "snapshot-inventory-complete", QT_TRANSLATE_NOOP("MainWindow", "Snapshot inventory complete: %1 snapshot(s) found.") },
+    { "snapshot-inventory-complete-split", QT_TRANSLATE_NOOP("MainWindow", "Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.") },
     { "snapshot-inventory-skipped", QT_TRANSLATE_NOOP("MainWindow", "Snapshot inventory skipped: %1 is not Btrfs.") },
     { "snapshot-previous-root", QT_TRANSLATE_NOOP("MainWindow", "Previous root retained as: %1") },
     { "snapshot-rollback-complete", QT_TRANSLATE_NOOP("MainWindow", "SNAPSHOT ROLLBACK COMPLETE") },
@@ -20030,6 +20031,19 @@ void MainWindow::loadSnapshots(bool background)
 
     const int count = rows.size();
     m_snapshotInventoryCount = count;
+    // Round 31 (U6): the loaded-count summary splits per class — the
+    // Snapper root snapshots vs the Boot Bitch rollback undo points (the
+    // rows whose type field carries "rollback-backup").  The merged count
+    // read as a discrepancy against the store's own snapshot count (the
+    // 6 = 3 + 3 TUXEDO case), so the summary names both classes whenever
+    // the inventory mixes them.
+    int rollbackCount = 0;
+    for (const SnapshotInventoryRow &snapshot : rows) {
+        if (snapshot.type == QStringLiteral("rollback-backup")) {
+            ++rollbackCount;
+        }
+    }
+    const int snapshotCount = count - rollbackCount;
     // The tab visibility keys on the completed inventory, so a scope whose
     // rollback is guarded away still shows its snapshots (and the Rollback
     // button carries the specific refusal reason).
@@ -20037,21 +20051,47 @@ void MainWindow::loadSnapshots(bool background)
     if (m_snapshotDetails) {
         const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
         if (count > 0) {
-            m_snapshotDetails->setPlainText(hostScope
-                ? tr("Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.")
-                      .arg(count).arg(stamp)
-                : tr("Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.")
-                      .arg(count).arg(stamp));
+            if (rollbackCount > 0 && snapshotCount > 0) {
+                m_snapshotDetails->setPlainText(hostScope
+                    ? tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.")
+                          .arg(snapshotCount).arg(rollbackCount).arg(stamp)
+                    : tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.")
+                          .arg(snapshotCount).arg(rollbackCount).arg(stamp));
+            } else if (rollbackCount > 0) {
+                m_snapshotDetails->setPlainText(hostScope
+                    ? tr("Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.\n\nNo snapshot or host file was modified.")
+                          .arg(rollbackCount).arg(stamp)
+                    : tr("Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.\n\nNo snapshot or target file was modified.")
+                          .arg(rollbackCount).arg(stamp));
+            } else {
+                m_snapshotDetails->setPlainText(hostScope
+                    ? tr("Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.")
+                          .arg(count).arg(stamp)
+                    : tr("Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.")
+                          .arg(count).arg(stamp));
+            }
         } else {
             m_snapshotDetails->setPlainText(hostScope
                 ? tr("No Snapper-style Btrfs root snapshots or Boot Bitch rollback backups were found on the running host. The scan was read-only.")
                 : tr("No Snapper-style Btrfs root snapshots were found on the selected target. The scan was read-only."));
         }
     }
-    appendLog(hostScope
-                  ? tr("Loaded %1 running-host Btrfs snapshot(s) read-only.").arg(count)
-                  : tr("Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.").arg(count),
-              QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    if (rollbackCount > 0 && snapshotCount > 0) {
+        appendLog(hostScope
+                      ? tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.").arg(snapshotCount).arg(rollbackCount)
+                      : tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.").arg(snapshotCount).arg(rollbackCount),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    } else if (rollbackCount > 0) {
+        appendLog(hostScope
+                      ? tr("Loaded %1 rollback backup(s) read-only.").arg(rollbackCount)
+                      : tr("Loaded %1 rollback backup(s) read-only for the selected repair target.").arg(rollbackCount),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    } else {
+        appendLog(hostScope
+                      ? tr("Loaded %1 running-host Btrfs snapshot(s) read-only.").arg(count)
+                      : tr("Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.").arg(count),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    }
     updateSnapshotControls();
     // Round 228 (ITEM 2): the staged state must survive an app restart — the
     // target banner + Cancel are session-scoped GUI state while the staging

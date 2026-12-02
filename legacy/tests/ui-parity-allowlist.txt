@@ -1296,6 +1296,7 @@ Shell command made no diagnostic-relevant filesystem change; cached diagnostics 
 Simulation exit code for '%1': %2
 Simulation exit code for '--fix-broken install': %1
 Snapshot inventory complete: %1 snapshot(s) found.
+Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.
 Snapshot inventory skipped: %1 is not Btrfs.
 Source items: %1
 Source snapshot retained unchanged.
@@ -2110,6 +2111,17 @@ Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.
 Loaded %1 running-host Btrfs snapshot(s) read-only.
 Loading Btrfs snapshots read-only for %1 (%2).
 Loading running-host Btrfs snapshots read-only for %1 (%2).
+# round 31 (U6): the per-class loaded-count summary (the split wording for
+# stores mixing root snapshots and rollback undo points — the modern
+# Snapshots surface; Etch has no Btrfs snapshots at all)
+Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.
+Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.
+Loaded %1 rollback backup(s) read-only.
+Loaded %1 rollback backup(s) read-only for the selected repair target.
+Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.
+Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.
+Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.\n\nNo snapshot or host file was modified.
+Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.\n\nNo snapshot or target file was modified.
 # round 73 (A1): the deferred snapshot-load resolution lines — the legacy GUI
 # has no snapshot inventory preload/queued-load machinery (Btrfs snapshots are
 # a greyed modern-only feature there), so the queued state cannot occur.

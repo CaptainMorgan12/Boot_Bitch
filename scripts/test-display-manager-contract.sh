@@ -1014,4 +1014,155 @@ fi
         || { echo 'FAIL: the changed net-zero restore left an extra new reboot marker' >&2; printf '%s\n' "$out" >&2; exit 1; }
 )
 
+# ---------------------------------------------------------------------------
+# Round 31 (U4/U5): the multi-DE session-shell detection-match precedence
+# (the evidence-first evaluation, pinned).  The selection ladder is:
+#   (1) the entry matching the single-source desktop-environment fact (the
+#       round-202 detection, case-insensitive, either direction — the
+#       EVIDENCE-FIRST step that always beats collection order),
+#   (2) the scope's exactly-one entry,
+#   (3) otherwise NOTHING (the honest 0-for-no-result).
+# Within a fact-matched family the first-collected entry wins (the glob
+# order under the helper's LC_ALL=C pin: wayland-sessions before xsessions,
+# byte collation — deterministic, never random).  The evaluation (the
+# throwaway U4/U5 probe): the collation pick is OUTCOME-NEUTRAL for the
+# greetd landing (every GNOME-wayland variant is the same refused class;
+# every KDE/XFCE wayland variant is usable), so the family-level match is
+# the precedence that matters and it is evidence-first.  Pinned here:
+# the family precedence, the same-family class outcome, the determinism,
+# the exactly-one fallback and the no-fact multi-entry honest empty state.
+# ---------------------------------------------------------------------------
+
+# U5 (precedence): several installed desktop sessions, the fact names KDE —
+# the fact-matched plasma entry wins over the byte-earlier gnome entry, and
+# the landing writes the plasma session command (never the gnome one).
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    md_root="$(mktemp -d)"
+    trap 'rm -rf -- "$md_root"' EXIT
+    SESSION_LOG="$md_root/session.log"; : > "$SESSION_LOG"
+    SESSION_DIR="$md_root/session"; mkdir -p "$SESSION_DIR"
+    mkdir -p "$md_root/etc/greetd" "$md_root/usr/share/wayland-sessions" \
+        "$md_root/usr/share/xsessions" "$md_root/usr/bin"
+    printf '[default_session]\ncommand = "sway --config /etc/greetd/sway-config"\nuser = "_greetd"\n' \
+        > "$md_root/etc/greetd/config.toml"
+    printf 'command = "sway"\n' > "$md_root/etc/greetd/wlgreet.toml"
+    printf '[Desktop Entry]\nName=GNOME\nExec=/usr/bin/gnome-session --session=gnome\n' \
+        > "$md_root/usr/share/wayland-sessions/gnome.desktop"
+    printf '[Desktop Entry]\nName=Plasma\nExec=/usr/bin/startplasma-wayland\n' \
+        > "$md_root/usr/share/wayland-sessions/plasma.desktop"
+    printf '[Desktop Entry]\nName=Plasma X11\nExec=/usr/bin/startplasma-x11\n' \
+        > "$md_root/usr/share/xsessions/plasma-xorg.desktop"
+    printf '[Desktop Entry]\nName=Xfce Session\nExec=/usr/bin/startxfce4\n' \
+        > "$md_root/usr/share/xsessions/xfce.desktop"
+    for bin in gnome-session startplasma-wayland startplasma-x11 startxfce4; do
+        printf '#!/bin/sh\n' > "$md_root/usr/bin/$bin"; chmod +x "$md_root/usr/bin/$bin"
+    done
+    TARGET_ROOT="$md_root"
+    RUNNING_HOST_MODE=0
+    INSTALLED_DESKTOP_PROBED=1
+    INSTALLED_DESKTOP_FACT="KDE Plasma (installed comps groups)"
+    target_package_installed() { [[ "$1" == wlgreet ]]; }
+    display_manager_repo_availability() { printf 'available\n'; }
+    shell="$(display_manager_greetd_session_shell)"
+    [[ "$shell" == "/usr/bin/startplasma-wayland" ]] \
+        || { echo "FAIL: the multi-DE fact match did not pick the KDE session (got: $shell)" >&2; exit 1; }
+    if display_manager_greetd_shell_is_gnome_wayland "$shell"; then
+        echo 'FAIL: the picked KDE shell was misclassified GNOME-Wayland' >&2
+        exit 1
+    fi
+    rc=0
+    display_manager_greetd_landing || rc=$?
+    [[ "$rc" == 0 ]] || { echo "FAIL: the multi-DE landing did not succeed (rc=$rc)" >&2; exit 1; }
+    grep -Fq 'command = "/usr/bin/startplasma-wayland"' "$md_root/etc/greetd/wlgreet.toml" \
+        || { echo 'FAIL: the multi-DE landing did not write the fact-matched session command' >&2; cat "$md_root/etc/greetd/wlgreet.toml" >&2; exit 1; }
+    if grep -Fq '/usr/bin/gnome-session' "$md_root/etc/greetd/wlgreet.toml"; then
+        echo 'FAIL: the multi-DE landing wrote the non-matched gnome session' >&2
+        exit 1
+    fi
+)
+
+# U4 (same-family variants + the class outcome): two GNOME wayland entries —
+# the first-collected variant wins deterministically (the byte collation
+# picks gnome-classic over gnome: '-' < '.'), and whatever the variant, the
+# picked shell classifies GNOME-Wayland and the landing refuses (the
+# round-83c class — the pick never changes the OUTCOME).
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    gv_root="$(mktemp -d)"
+    trap 'rm -rf -- "$gv_root"' EXIT
+    SESSION_LOG="$gv_root/session.log"; : > "$SESSION_LOG"
+    SESSION_DIR="$gv_root/session"; mkdir -p "$SESSION_DIR"
+    mkdir -p "$gv_root/etc/greetd" "$gv_root/usr/share/wayland-sessions" "$gv_root/usr/bin"
+    printf '[default_session]\ncommand = "sway --config /etc/greetd/sway-config"\nuser = "_greetd"\n' \
+        > "$gv_root/etc/greetd/config.toml"
+    printf 'command = "sway"\n' > "$gv_root/etc/greetd/wlgreet.toml"
+    printf '[Desktop Entry]\nName=GNOME\nExec=/usr/bin/gnome-session --session=gnome\n' \
+        > "$gv_root/usr/share/wayland-sessions/gnome.desktop"
+    printf '[Desktop Entry]\nName=GNOME Classic\nExec=/usr/bin/gnome-session --session=gnome-classic\n' \
+        > "$gv_root/usr/share/wayland-sessions/gnome-classic.desktop"
+    printf '#!/bin/sh\n' > "$gv_root/usr/bin/gnome-session"; chmod +x "$gv_root/usr/bin/gnome-session"
+    TARGET_ROOT="$gv_root"
+    RUNNING_HOST_MODE=0
+    INSTALLED_DESKTOP_PROBED=1
+    INSTALLED_DESKTOP_FACT="GNOME (installed desktop metapackage)"
+    target_package_installed() { [[ "$1" == wlgreet ]]; }
+    display_manager_repo_availability() { printf 'available\n'; }
+    repair_change_status() { printf 'Repair change status %s: %s\n' "$1" "$2"; }
+    shell="$(display_manager_greetd_session_shell)"
+    [[ "$shell" == /usr/bin/gnome-session* ]] \
+        || { echo "FAIL: the same-family store did not detect a gnome-session shell (got: $shell)" >&2; exit 1; }
+    # Determinism: re-creating the entries in the reverse creation order
+    # leaves the pick byte-identical (the glob collation, never the
+    # filesystem creation order).
+    rm -f "$gv_root"/usr/share/wayland-sessions/*.desktop
+    printf '[Desktop Entry]\nName=GNOME Classic\nExec=/usr/bin/gnome-session --session=gnome-classic\n' \
+        > "$gv_root/usr/share/wayland-sessions/gnome-classic.desktop"
+    printf '[Desktop Entry]\nName=GNOME\nExec=/usr/bin/gnome-session --session=gnome\n' \
+        > "$gv_root/usr/share/wayland-sessions/gnome.desktop"
+    shell_again="$(display_manager_greetd_session_shell)"
+    [[ "$shell_again" == "$shell" ]] \
+        || { echo "FAIL: the session-shell pick was not deterministic (got: $shell_again)" >&2; exit 1; }
+    display_manager_greetd_shell_is_gnome_wayland "$shell" \
+        || { echo 'FAIL: the picked same-family variant was not classified GNOME-Wayland' >&2; exit 1; }
+    rc=0
+    display_manager_greetd_landing || rc=$?
+    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+        || { echo "FAIL: the same-family GNOME landing did not refuse (rc=$rc)" >&2; exit 1; }
+    [[ "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" == greetd-gnome-wayland-unsupported ]] \
+        || { echo 'FAIL: the same-family GNOME refusal reason is wrong' >&2; exit 1; }
+    grep -Fq 'command = "sway"' "$gv_root/etc/greetd/wlgreet.toml" \
+        || { echo 'FAIL: the same-family GNOME refusal wrote the wlgreet.toml' >&2; exit 1; }
+)
+
+# U4 (the honest empty states): no desktop fact + MULTIPLE entries derives
+# NOTHING (the caller keeps the wlgreet session picker); no fact + exactly
+# ONE entry takes the exactly-one fallback.
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    es_root="$(mktemp -d)"
+    trap 'rm -rf -- "$es_root"' EXIT
+    SESSION_LOG="$es_root/session.log"; : > "$SESSION_LOG"
+    SESSION_DIR="$es_root/session"; mkdir -p "$SESSION_DIR"
+    mkdir -p "$es_root/usr/share/wayland-sessions" "$es_root/usr/bin"
+    printf '[Desktop Entry]\nName=A\nExec=/usr/bin/shell-a\n' > "$es_root/usr/share/wayland-sessions/a.desktop"
+    printf '[Desktop Entry]\nName=B\nExec=/usr/bin/shell-b\n' > "$es_root/usr/share/wayland-sessions/b.desktop"
+    printf '#!/bin/sh\n' > "$es_root/usr/bin/shell-a"; chmod +x "$es_root/usr/bin/shell-a"
+    printf '#!/bin/sh\n' > "$es_root/usr/bin/shell-b"; chmod +x "$es_root/usr/bin/shell-b"
+    TARGET_ROOT="$es_root"
+    RUNNING_HOST_MODE=0
+    INSTALLED_DESKTOP_PROBED=1
+    INSTALLED_DESKTOP_FACT="none detected"
+    shell="$(display_manager_greetd_session_shell)"
+    [[ -z "$shell" ]] \
+        || { echo "FAIL: the no-fact multi-entry store derived a shell (got: $shell)" >&2; exit 1; }
+    rm -f "$es_root/usr/share/wayland-sessions/b.desktop"
+    shell="$(display_manager_greetd_session_shell)"
+    [[ "$shell" == "/usr/bin/shell-a" ]] \
+        || { echo "FAIL: the exactly-one fallback did not resolve (got: $shell)" >&2; exit 1; }
+)
+
 echo "PASS: graphical login manager detection, diagnostics, and repair contract is wired."
