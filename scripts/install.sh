@@ -49,6 +49,23 @@ if [[ -n "${BOOT_BITCH_PACKAGE_FAMILY:-}" ]]; then
     host_family="$BOOT_BITCH_PACKAGE_FAMILY"
 fi
 
+# The package-search roots for find_one/find_apk.  A maintainer can replace
+# the whole set with BOOT_BITCH_PACKAGE_SEARCH_DIRS (space-separated
+# directories): the packaging-profile contract points install.sh at a
+# throwaway capture directory through it, so a populated
+# Development/release-* capture can never satisfy find_one/find_apk and hide
+# the no-package guidance the contract asserts.
+package_search_dirs=()
+if [[ -n "${BOOT_BITCH_PACKAGE_SEARCH_DIRS:-}" ]]; then
+    read -r -a package_search_dirs <<<"$BOOT_BITCH_PACKAGE_SEARCH_DIRS"
+fi
+if ((${#package_search_dirs[@]} == 0)); then
+    package_search_dirs=(
+        "$ROOT_DIR/build-release" "$ROOT_DIR/build-deb" "$ROOT_DIR/build-rpm"
+        "$ROOT_DIR/build-alpine" "$ROOT_DIR/Development"
+    )
+fi
+
 filesystem_check_tool_available()
 {
     local tool="$1" path
@@ -92,8 +109,7 @@ report_filesystem_check_tools
 find_one()
 {
     local pattern="$1"
-    find "$ROOT_DIR/build-release" "$ROOT_DIR/build-deb" "$ROOT_DIR/build-rpm" \
-        "$ROOT_DIR/Development" -maxdepth 2 -type f -name "$pattern" -print 2>/dev/null \
+    find "${package_search_dirs[@]}" -maxdepth 2 -type f -name "$pattern" -print 2>/dev/null \
         | sort -V | tail -1
 }
 
@@ -102,8 +118,7 @@ find_one()
 find_apk()
 {
     local pattern="$1"
-    find "$ROOT_DIR/build-alpine" "$ROOT_DIR/build-release" "$ROOT_DIR/Development" \
-        -maxdepth 5 -type f -name "$pattern" -print 2>/dev/null \
+    find "${package_search_dirs[@]}" -maxdepth 5 -type f -name "$pattern" -print 2>/dev/null \
         | sort -V | tail -1
 }
 

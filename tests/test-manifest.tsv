@@ -10,12 +10,12 @@
 #   - CI and the Alpine abuild check(): ctest --parallel 2
 #   - workstation (dev-check.sh, DEV_CHECK_CTEST_JOBS): --parallel 8
 #   - The packaging tier is EXCLUDED from every parallel pool (dev-check --full
-#     and CI alike): boot-bitch-packaging-profile-contract fails whenever
-#     Development/release-* holds a built package (install.sh finds the
-#     artifact and skips the guidance text the test greps for) — a capture
-#     trap, never a regression, and it must never run inside the parallel
-#     pool.  CI runs it as a separate serial step only when the checkout
-#     holds no package artifact.
+#     and CI alike) — it never runs alongside other tests.  Since D-C1
+#     (2026-12-01) the packaging-profile contract is capture-isolated (it
+#     points install.sh at a throwaway capture directory through the
+#     BOOT_BITCH_PACKAGE_SEARCH_DIRS override), so it is deterministic in
+#     every environment; dev-check --full runs it SERIALLY after the parallel
+#     pool.
 #   - boot-bitch-ui-read-only and boot-bitch-boot-menu-parsers run the same
 #     test binary and share a ctest RESOURCE_LOCK (bootbitch-qsettings,
 #     CMakeLists.txt) so they never overlap under a parallel pool; nothing

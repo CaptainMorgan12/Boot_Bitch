@@ -243,9 +243,48 @@ grep -q 'INSTALL_MANIFEST' "$ROOT_DIR/scripts/uninstall.sh"
 # Exercise install.sh's no-package path without building or invoking a package
 # manager. This checks that an Arch/SUSE host receives the native-package and
 # source-install guidance instead of an unconditional apt-get failure.
-output="$(env BOOT_BITCH_PACKAGE_FAMILY=arch PATH=/usr/bin:/bin "$ROOT_DIR/scripts/install.sh" 2>&1 || true)"
+# D-C1 (2026-12-01): the fixture points install.sh at a THROWAWAY capture
+# directory through the BOOT_BITCH_PACKAGE_SEARCH_DIRS override, so a
+# populated Development/release-* capture can never satisfy find_one and the
+# guidance is asserted in every environment.
+search_override_dir="$(mktemp -d)"
+trap 'rm -rf "$rewrite_dir" "$search_override_dir"' EXIT
+output="$(env BOOT_BITCH_PACKAGE_FAMILY=arch BOOT_BITCH_PACKAGE_SEARCH_DIRS="$search_override_dir" \
+    PATH=/usr/bin:/bin "$ROOT_DIR/scripts/install.sh" </dev/null 2>&1 || true)"
 grep -q 'package-arch.sh' <<<"$output"
 grep -q -- '--source' <<<"$output"
+
+# The override must be live, not decorative: with a package sitting in the
+# pointed-at capture directory, install.sh takes the native-package path and
+# suppresses the guidance (the behavioral A/B for the search-dir override).
+: > "$search_override_dir/boot-bitch-9.9.9-x86_64.pkg.tar.zst"
+override_hit="$(env BOOT_BITCH_PACKAGE_FAMILY=arch BOOT_BITCH_PACKAGE_SEARCH_DIRS="$search_override_dir" \
+    PATH=/usr/bin:/bin "$ROOT_DIR/scripts/install.sh" </dev/null 2>&1 || true)"
+grep -q 'Boot Bitch package for arch host' <<<"$override_hit"
+grep -qF 'boot-bitch-9.9.9-x86_64.pkg.tar.zst' <<<"$override_hit"
+if grep -q 'package-arch.sh' <<<"$override_hit"; then
+    echo 'FAIL: the package-search override did not take the native-package path.' >&2
+    exit 1
+fi
+rm -f -- "$search_override_dir/boot-bitch-9.9.9-x86_64.pkg.tar.zst"
+
+# Negative control: with the override removed, find_one's default roots still
+# include the Development captures, so an artifact there takes the package
+# path and suppresses the guidance (the pre-D-C1 trap).  The fixture plants
+# its own artifact under Development/release-* so the control holds on a
+# clean clone too; the real release captures coexist with it.
+trap_capture="$ROOT_DIR/Development/release-9.9.9-packaging-contract-trap.$$"
+mkdir -p "$trap_capture"
+: > "$trap_capture/boot-bitch-9.9.9-x86_64.pkg.tar.zst"
+trap 'rm -rf "$rewrite_dir" "$search_override_dir" "$trap_capture"' EXIT
+trap_output="$(env BOOT_BITCH_PACKAGE_FAMILY=arch PATH=/usr/bin:/bin \
+    "$ROOT_DIR/scripts/install.sh" </dev/null 2>&1 || true)"
+grep -q 'Boot Bitch package for arch host' <<<"$trap_output"
+if grep -q 'package-arch.sh' <<<"$trap_output"; then
+    echo 'FAIL: the no-override negative control still printed the source-install guidance.' >&2
+    exit 1
+fi
+rm -rf -- "$trap_capture"
 
 # install.sh reports missing filesystem check tools (and the filesystems they
 # cover) as a non-fatal warning. Stub availability so the outcome does not

@@ -335,7 +335,14 @@ touch "$fake_root/etc/pacman.conf" "$fake_root/usr/bin/pacman"
 chmod +x "$fake_root/usr/bin/pacman"
 TARGET_DISTRO_FAMILY=arch
 TARGET_PACKAGE_MANAGER=pacman
+# D-C2 (2026-12-01): the fixtures below (and every capability report) drive
+# input_initramfs_proof_collect, whose bounded-reader outputs land under the
+# session directory — the production shape.  The fixture creates the session
+# dir up front instead of pointing the collector at a nonexistent path and
+# emitting "No such file or directory" noise; the EXIT trap tears it down
+# with $fake_root.
 SESSION_DIR="$fake_root/session.contract"
+mkdir -p "$SESSION_DIR"
 arch_pacman_prepare_sandbox
 cmp "$fake_root/var/lib/pacman/local/example-1/desc" "$TARGET_ROOT$ARCH_PACMAN_DB_REL/local/example-1/desc"
 [[ -d "$TARGET_ROOT$ARCH_PACMAN_DB_REL/sync" ]]
@@ -1094,6 +1101,15 @@ grep -Fqx 'Repair capability evidence extlinux: update-extlinux present; /boot/e
     || { echo 'FAIL: Alpine extlinux evidence is missing' >&2; exit 1; }
 grep -Fqx 'Repair capability evidence bootstack: Alpine uses OpenRC, mkinitfs and syslinux/extlinux; boot-stack reconciliation is not enabled (run the initramfs and extlinux stages separately)' <<<"$cap_alpine_output" \
     || { echo 'FAIL: Alpine boot-stack evidence is missing' >&2; exit 1; }
+
+# D-C2 (2026-12-01): the input proof collector's bounded-reader outputs must
+# land under the session directory (the production shape the fixture now
+# models).  The Alpine fixture carries mkinitfs images (initramfs-lts/virt),
+# so the capability probe's input-devices row ran the collector: assert the
+# proof files landed there instead of emitting path noise.
+[[ -d "$SESSION_DIR" ]] || { echo 'FAIL: the fixture session directory is missing' >&2; exit 1; }
+[[ -f "$SESSION_DIR/initramfs-proof.out" && -f "$SESSION_DIR/initramfs-proof.err" ]] \
+    || { echo 'FAIL: the input initramfs proof did not land in the session directory' >&2; exit 1; }
 
 # Missing apk prerequisites must fail closed with Alpine-specific reasons.
 mv "$cap_alpine/etc/apk/repositories" "$cap_alpine/etc/apk/repositories.disabled"

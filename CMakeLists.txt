@@ -494,8 +494,10 @@ add_test(NAME boot-bitch-efi-label-update
 #   fast      - quick shell/contract gate, run per change (`ctest -L fast`)
 #   ui        - MainWindow regression suite, run only when UI/UX changed
 #   slow      - long-running contract test, run at checkpoints (`--full`)
-#   packaging - packaging-profile contract; known trap: fails while a built
-#               package sits in the local release capture
+#   packaging - packaging-profile contract; capture-isolated (D-C1): the
+#               contract points install.sh at a throwaway capture directory,
+#               so it runs green in every environment; dev-check --full runs
+#               it serially after the parallel pool, never inside it
 # A test may carry more than one label; `ctest -L fast` is the default quick
 # gate and must stay fast (the backend-profile contract runs in the slow tier).
 # The maintainer contracts (release-preparation, repository-hygiene,
