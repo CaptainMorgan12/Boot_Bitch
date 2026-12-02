@@ -1400,9 +1400,12 @@ kernel_package_is_removable linux-image-tuxedo \
 
 # ---- TUXEDO split kernel removal stage: no protected refusal -----------------
 # Simulate apt proposing to remove the old kernel's whole split package set
-# (including the versioned image metapackage that apt cascade-removes); the
-# removal validator must accept the now-complete plan instead of refusing
-# linux-image-<v> as apt-refused-protected.
+# (including the versioned image metapackage that apt cascade-removes, and
+# linux-base-<v> — depended on only by the removed binary/modules, so the
+# real apt cascade takes it too); the removal validator must accept the
+# now-complete plan instead of refusing linux-image-<v> as
+# apt-refused-protected, and the completion's fresh absence proof (H9) must
+# see the whole lineage gone.
 write_tuxedo_split_fixture
 DPKG_PATH_OWNER_INDEX=""
 recollect_kernel_inventory
@@ -1414,9 +1417,10 @@ run_selected_chroot() {
         'Remv linux-image-7.1.8.2-tuxedo [7.1.8.2]' \
         'Remv linux-binary-7.1.8.2-tuxedo [7.1.8.2]' \
         'Remv linux-modules-7.1.8.2-tuxedo [7.1.8.2]' \
+        'Remv linux-base-7.1.8.2-tuxedo [7.1.8.2]' \
         'Remv linux-headers-7.1.8.2-tuxedo [7.1.8.2]' \
         'Remv linux-headers-7.1.8.2-common-tuxedo [7.1.8.2]' \
-        '0 upgraded, 0 newly installed, 5 to remove and 0 not upgraded.'
+        '0 upgraded, 0 newly installed, 6 to remove and 0 not upgraded.'
     return 0
 }
 run_chroot_try_display() {
@@ -1431,8 +1435,8 @@ run_chroot_try_display() {
     CHROOT_TRY_OUTPUT=''
     printf '%s\n' "$@" >> "$sandbox/apply.log"
     emulate_apply_removal linux-image-7.1.8.2-tuxedo linux-binary-7.1.8.2-tuxedo \
-        linux-modules-7.1.8.2-tuxedo linux-headers-7.1.8.2-tuxedo \
-        linux-headers-7.1.8.2-common-tuxedo
+        linux-modules-7.1.8.2-tuxedo linux-base-7.1.8.2-tuxedo \
+        linux-headers-7.1.8.2-tuxedo linux-headers-7.1.8.2-common-tuxedo
     return 0
 }
 REPAIR_CHANGE_STATUS_COLLECT=0
@@ -4274,8 +4278,10 @@ mkdir -p "$fake_root/var/lib/dkms/nvidia-current-open/560.0/7.1.9.1-tuxedo-amd64
          "$fake_root/var/lib/dkms/zfs/2.2.6/7.1.8.2-tuxedo-amd64"
 touch "$fake_root/var/lib/dkms/nvidia-current-open/560.0/7.1.9.1-tuxedo-amd64/dkms.conf" \
       "$fake_root/var/lib/dkms/zfs/2.2.6/7.1.8.2-tuxedo-amd64/dkms.conf"
-# The forceful path's dpkg-record purge runs a BARE `dpkg --purge` (the
-# reconcile step); the harness must never touch the host dpkg database.
+# The forceful path's dpkg-record purge reconcile now runs through the
+# scoped run_selected_chroot channel (the H10 fix — never a bare host
+# dpkg); the bare-dpkg guard below stays as defense-in-depth so the
+# harness can never touch the host dpkg database.
 dpkg() { return 0; }
 : > "$sandbox/apply.log"
 : > "$sandbox/rollback.log"
@@ -4888,5 +4894,193 @@ note_out="$(diagnostic_kernel_inventory || true)"
 grep -q 'Kernel dkms tree note' <<<"$note_out" \
     && fail 'the clean fixture must not emit the empty-dir note'
 
+# ===========================================================================
+# Round 0.2.33 H9 + H10 (the kernel-surface safety siblings)
+# ===========================================================================
+# H9: the PLAIN-path success completion re-derives its absence proof from
+# the THEN-CURRENT package state (the H5-sibling freshening) — the
+# mid-session drill below must fail closed, never a stale-proof `changed`.
+# H10: the dpkg-record purge reconcile is scoped to the session — the
+# TARGET-mode purge acts on the repair chroot's dpkg database (emulated
+# here as the fixture status) and the bare recovery-host `dpkg --purge`
+# shape is gone (the TUXEDO-host-repairs-TUXEDO-target class can no longer
+# touch the host's record); the HOST-mode purge keeps its scoped behavior
+# (TARGET_ROOT=/ → the chroot is a no-op, the host's own dpkg runs).
+source <(sed '/^main "$@"/d' "$HELPER")
+TARGET_ROOT="$fake_root"
+RUNNING_HOST_MODE=0
+SESSION_DIR="$sandbox/session"
+SESSION_LOG="$sandbox/session.log"
+mkdir -p "$SESSION_DIR"
+: > "$SESSION_LOG"
+DPKG_PATH_OWNER_INDEX=""
+rearm_preflight_stub
+profile_target_backends() {
+    TARGET_DISTRO_FAMILY=debian
+    TARGET_PACKAGE_MANAGERS=(apt/dpkg)
+    TARGET_PACKAGE_MANAGER=apt/dpkg
+    TARGET_SERVICE_MANAGERS=(systemd)
+    TARGET_SERVICE_MANAGER=systemd
+    TARGET_DISPLAY_BACKEND=systemd
+    TARGET_INITRAMFS_BACKENDS=(initramfs-tools)
+    TARGET_INITRAMFS_BACKEND=initramfs-tools
+    TARGET_LOGGING_BACKEND=journald
+    TARGET_BOOTLOADER_BACKEND=grub
+    TARGET_ESP_MOUNT=unresolved
+    TARGET_KERNEL_LAYOUT='versioned vmlinuz-* kernels'
+    TARGET_REPAIR_BACKEND='Debian/APT'
+}
+running_kernel_version() { printf '%s\n' "${FAKE_RUNNING-7.1.9.1-tuxedo-amd64}"; }
+INITRAMFS_STUB_RAN=0
+adaptive_initramfs_repair() { INITRAMFS_STUB_RAN=1; }
+adaptive_grub_stage() { :; }
+adaptive_extlinux_repair() { :; }
+
+# ---- H9 plain-path completion freshening (the mid-session drill) -----------
+# (The clean plain-path apply — the "removal backend (apply argv
+# correctness)" scenario above — is the positive control: its completion
+# now re-derives the proof set fresh at completion time and still reports
+# `changed` with the whole lineage absent.)
+# A versioned support package of the removed kernel appears between the
+# PLAN and the COMPLETION (the apply stub appends it to the live database —
+# the half-configured-headers class, the plain-path sibling of the H5
+# drill).  The FRESH completion proof must see it and fail closed — the
+# pre-fix cached-set proof would have reported the stale-proof `changed`.
+write_tuxedo_fixture
+FAKE_RUNNING=7.1.9.1-tuxedo-amd64
+recollect_kernel_inventory
+KERNEL_REMOVE_MODE=""
+KERNEL_STAGE_STATUS_KEY="kernels"
+: > "$sandbox/apply.log"
+: > "$sandbox/rollback.log"
+run_selected_chroot() {
+    local arg joined
+    local -a cmd=()
+    for arg in "$@"; do cmd+=("$arg"); done
+    joined="${cmd[*]}"
+    case "$joined" in
+        *" apt-get -s -o Debug::NoLocking=1 remove --purge"*)
+            printf 'Reading package lists...\n'
+            printf 'Remv linux-image-7.1.8.2-tuxedo-amd64 [7.1.8.2]\n'
+            printf 'Remv linux-modules-7.1.8.2-tuxedo-amd64 [7.1.8.2]\n'
+            printf 'Remv linux-headers-7.1.8.2-tuxedo-amd64 [7.1.8.2]\n'
+            printf 'Remv linux-headers-7.1.8.2-common-tuxedo [7.1.8.2]\n'
+            printf '0 upgraded, 0 newly installed, 4 to remove and 0 not upgraded.\n'
+            ;;
+    esac
+    return 0
+}
+run_chroot_try_display() {
+    local label="$1"; shift
+    if [[ "$label" == *reinstall-protected-kernels* ]]; then
+        printf 'reinstall\n' >> "$sandbox/rollback.log"
+        printf '%s\n' "$@" >> "$sandbox/rollback.log"
+        CHROOT_TRY_RC=0
+        return 0
+    fi
+    CHROOT_TRY_RC=0
+    CHROOT_TRY_OUTPUT=''
+    printf '%s\n' "$@" >> "$sandbox/apply.log"
+    emulate_apply_removal linux-image-7.1.8.2-tuxedo-amd64 linux-modules-7.1.8.2-tuxedo-amd64 \
+        linux-headers-7.1.8.2-tuxedo-amd64 linux-headers-7.1.8.2-common-tuxedo
+    # The real prerm also removed the planned kernel's on-disk files, so only
+    # the mid-session package can block the absence proof.
+    rm -rf "$fake_root/usr/lib/modules/7.1.8.2-tuxedo-amd64" \
+           "$fake_root/usr/src/linux-headers-7.1.8.2-tuxedo-amd64"
+    rm -f "$fake_root/boot/vmlinuz-7.1.8.2-tuxedo-amd64"
+    # The mid-session change (the apply window): a versioned support package
+    # of the kernel being removed appears AFTER the plan was built — it is in
+    # the live database only, never the cached inventory grouping.
+    cat >> "$fake_root/var/lib/dpkg/status" <<'STATUS'
+
+Package: linux-base-7.1.8.2-tuxedo-amd64
+Version: 7.1.8.2
+Status: install ok installed
+
+STATUS
+    return 0
+}
+REPAIR_CHANGE_STATUS_COLLECT=0
+REPAIR_CHANGE_STATUS_COLLECTED=()
+set +e
+h9_out="$(apt_kernel_cleanup_stage 2>&1)"
+h9_rc=$?
+set -e
+[[ "$h9_rc" -ne 0 ]] || fail 'the mid-session package must fail the plain-path completion closed'
+if grep -q '^Repair change status kernels: changed' <<<"$h9_out"; then
+    fail "the plain-path completion must never report a stale-proof changed (got: $h9_out)"
+fi
+grep -q 'is not provably absent' <<<"$h9_out" \
+    || fail "the mid-session drill must fail the plain-path completion honestly (got: $h9_out)"
+target_dpkg_package_installed linux-base-7.1.8.2-tuxedo-amd64 \
+    || fail 'the mid-session package must still be present (nothing purged it behind the refusal)'
+KERNEL_REMOVE_MODE=""
+KERNEL_STAGE_STATUS_KEY="kernels"
+
+# ---- H10 scope safety: the dpkg-record purge reconcile is scoped ----------
+# (a) TARGET-mode shape (the TUXEDO-host-repairs-TUXEDO-target class): a
+# lingering config-files record of an already-removed kernel sits in the
+# TARGET's dpkg database.  The purge must run the SCOPE's own dpkg — the
+# repair chroot (emulated here as the fixture status: the record leaves the
+# TARGET database) — never a bare recovery-host `dpkg --purge`.  The bare
+# dpkg() poison stub proves the host-database channel is never taken (the
+# pre-fix bare call was the only path that could touch the host's record).
+write_tuxedo_fixture
+cat >> "$fake_root/var/lib/dpkg/status" <<'STATUS'
+
+Package: linux-image-9.9.9-fixture-amd64
+Status: deinstall ok config-files
+
+STATUS
+: > "$sandbox/purge-calls.log"
+: > "$sandbox/host-dpkg-touch.log"
+dpkg() { printf 'BARE-DPKG: %s\n' "$*" >> "$sandbox/host-dpkg-touch.log"; return 0; }
+run_selected_chroot() {
+    local arg
+    local -a cmd=()
+    for arg in "$@"; do cmd+=("$arg"); done
+    printf 'scope=%s cmd=%s\n' "$TARGET_ROOT" "${cmd[*]}" >> "$sandbox/purge-calls.log"
+    # Emulate the scoped dpkg acting on the SCOPE's own database: the named
+    # package's record leaves the fixture status (the repair chroot's db).
+    for arg in "${cmd[@]}"; do
+        case "$arg" in
+            /usr/bin/env|dpkg|--*|*=*) ;;
+            *) emulate_apply_removal "$arg" ;;
+        esac
+    done
+    return 0
+}
+dpkg_purge_removed_kernel_records "linux-image-9.9.9-fixture-amd64"
+[[ ! -s "$sandbox/host-dpkg-touch.log" ]] \
+    || fail "the reconcile must never invoke a bare recovery-host dpkg (got: $(cat "$sandbox/host-dpkg-touch.log"))"
+grep -Fq "scope=$fake_root" "$sandbox/purge-calls.log" \
+    || fail "the TARGET-mode purge must run through the repair-chroot channel (got: $(cat "$sandbox/purge-calls.log"))"
+grep -Fq 'dpkg --force-confdef --force-confold --purge linux-image-9.9.9-fixture-amd64' "$sandbox/purge-calls.log" \
+    || fail "the scoped purge must keep the never-prompt pair and the package (got: $(cat "$sandbox/purge-calls.log"))"
+grep -q '^Package: linux-image-9.9.9-fixture-amd64$' "$fake_root/var/lib/dpkg/status" \
+    && fail 'the TARGET-mode purge must remove the record from the TARGET dpkg database'
+
+# (b) HOST-mode shape: TARGET_ROOT=/ makes the repair chroot a no-op, so the
+# scoped channel runs the HOST's own dpkg — the pre-fix scoped behavior,
+# unchanged.  A package name the host cannot hold keeps the read-only
+# installed-state probe out of the way without touching any host record.
+TARGET_ROOT=/
+: > "$sandbox/purge-calls.log"
+run_selected_chroot() {
+    local arg
+    local -a cmd=()
+    for arg in "$@"; do cmd+=("$arg"); done
+    printf 'scope=%s cmd=%s\n' "$TARGET_ROOT" "${cmd[*]}" >> "$sandbox/purge-calls.log"
+    return 0
+}
+dpkg_purge_removed_kernel_records "boot-bitch-fixture-nonexistent-9.9.9.9"
+[[ ! -s "$sandbox/host-dpkg-touch.log" ]] \
+    || fail "the HOST-mode purge must never bypass the scoped channel (got: $(cat "$sandbox/host-dpkg-touch.log"))"
+grep -Fq 'scope=/' "$sandbox/purge-calls.log" \
+    || fail "the HOST-mode purge must run the host's own dpkg through the scoped channel (got: $(cat "$sandbox/purge-calls.log"))"
+grep -Fq 'dpkg --force-confdef --force-confold --purge boot-bitch-fixture-nonexistent-9.9.9.9' "$sandbox/purge-calls.log" \
+    || fail "the HOST-mode purge keeps its scoped behavior (dpkg --purge with the never-prompt pair) (got: $(cat "$sandbox/purge-calls.log"))"
+TARGET_ROOT="$fake_root"
+unset -f dpkg
 
 echo 'kernels-cleanup-contract: PASS'

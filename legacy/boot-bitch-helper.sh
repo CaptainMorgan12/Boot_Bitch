@@ -57508,6 +57508,16 @@ apt_kernel_is_fully_removed()
 # UNRELATED half-configured packages while the removal's own packages were
 # already taken).  Bounded + honest: a purge failure is reported, never a
 # second package operation loop.  Returns 0.
+# Round 0.2.33 H10 (the scope-safety fix): the purge runs the SCOPE's own
+# dpkg — the repair chroot for a target, the native host for host
+# maintenance (TARGET_ROOT=/ makes the chroot a no-op) — never a bare
+# recovery-host `dpkg --purge`.  The pre-fix bare call acted on the
+# RECOVERY HOST's dpkg database with target package names: a warning-only
+# no-op for foreign names, but a TUXEDO-host-repairs-TUXEDO-target run
+# could purge the HOST's own record.  run_selected_chroot is the same
+# scoped convention every other dpkg mutation uses, with the round-196
+# noninteractive environment (the never-prompt standard for a dpkg-direct
+# transaction; the conffile pair rides DPKG_NEVER_PROMPT_OPTIONS).
 dpkg_purge_removed_kernel_records()
 {
     local joined="$1" pkg rc
@@ -57515,7 +57525,11 @@ dpkg_purge_removed_kernel_records()
     for pkg in $(tr ',' ' ' <<<"$joined"); do
         [[ -n "$pkg" ]] || continue
         target_dpkg_package_installed "$pkg" && continue
-        dpkg --purge "${DPKG_NEVER_PROMPT_OPTIONS[@]:-}" "$pkg" >/dev/null 2>&1 || rc=$?
+        run_selected_chroot /usr/bin/env \
+            HOME=/root \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
+            dpkg "${DPKG_NEVER_PROMPT_OPTIONS[@]:-}" --purge "$pkg" >/dev/null 2>&1 || rc=$?
     done
     return 0
 }
@@ -58494,15 +58508,26 @@ apt_kernel_cleanup_stage()
     # completion sweeps the residue of every removal candidate whose packages
     # are provably gone and verifies the ABSENT state before the changed
     # verdict — never "changed" for a kernel that still exists.
-    local i ver
+    # Round 0.2.33 H9 (the H5-sibling freshening): the absence proof
+    # re-derives the removed version's grouped package set from the
+    # THEN-CURRENT package state (apt_fresh_kernel_package_set — the same
+    # live probe the plan uses), never the session cache alone; the cached
+    # set stays the fallback exactly when the fresh probe finds nothing
+    # (everything already gone — the round-82 plan pattern).  A package that
+    # appeared mid-session AFTER the plan was built is found by the fresh
+    # probe and its continued presence fails the absence proof closed —
+    # never a stale-proof `changed`.
+    local i ver fresh_joined proof_joined
     for i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
         ver="${KERNEL_INVENTORY_VERSIONS[$i]}"
         kernel_was_removal_target "${KERNEL_INVENTORY_PKGS[$i]}" "${remove_packages[@]:-}" || continue
-        if ! kernel_version_has_installed_packages "${KERNEL_INVENTORY_PKGS[$i]}"; then
+        fresh_joined="$(apt_fresh_kernel_package_set "$ver" | paste -sd, -)"
+        proof_joined="${fresh_joined:-${KERNEL_INVENTORY_PKGS[$i]}}"
+        if ! kernel_version_has_installed_packages "$proof_joined"; then
             msg_log kernel-removal-residue "$ver"
             apt_kernel_zombie_cleanup "$ver" "${remove_packages[@]:-}"
         fi
-        apt_kernel_is_fully_removed "$ver" "${KERNEL_INVENTORY_PKGS[$i]}" \
+        apt_kernel_is_fully_removed "$ver" "$proof_joined" \
             || fail "Kernel removal reported success but kernel $ver is not provably absent (on-disk residue could not be swept)."
     done
 
