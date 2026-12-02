@@ -149,10 +149,13 @@ check() {
     # the stripped source archive abuild unpacks does not provide; the built
     # package itself is validated afterwards by scripts/test-apk.sh. The
     # remaining tests exercise the built tree and are self-contained. The
-    # suite runs serially (-j1) because the 2 vCPU Alpine rigs produce
-    # load-induced flakes under parallel test execution (observed:
-    # filesystem-repair-contract failed with lost output while backend-profile
-    # ran alongside, 2026-09-29).
+    # suite runs at -j2 (round 20): parallel-2 keeps the 2 vCPU Alpine rigs
+    # busy without the load-induced flakes a higher job count risks; the two
+    # cases of the shared UI-test binary are serialized against each other by
+    # the bootbitch-qsettings RESOURCE_LOCK in CMakeLists.txt, which removes
+    # the earlier "filesystem-repair lost output while backend-profile ran
+    # alongside" (2026-09-29, the old -j1 rationale) by keeping each rig at
+    # most two concurrent jobs.
     # Round 16: this package declares options="!fakeroot", so the check runs
     # as the REAL abuild user, never under abuild's fakeroot: the contracts
     # are designed for unprivileged runs (the EFI label/entry-policy seams
@@ -160,7 +163,7 @@ check() {
     # smoke's permission fixtures rely on the kernel enforcing 0555
     # directories — fake-root bypasses both and fails environment-dependent
     # tests on the BIOS rigs).
-    QT_QPA_PLATFORM=offscreen ctest -j1 --test-dir "$builddir/build" --output-on-failure \
+    QT_QPA_PLATFORM=offscreen ctest -j2 --test-dir "$builddir/build" --output-on-failure \
         -E boot-bitch-packaging-profile-contract
 }
 

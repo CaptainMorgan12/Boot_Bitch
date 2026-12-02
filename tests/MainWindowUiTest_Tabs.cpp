@@ -37,7 +37,7 @@ void MainWindowUiTest::snapshotsTabVisibilityFollowsSnapshotCapability()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         QString evidence = capabilityEvidence(false, true);
@@ -53,7 +53,7 @@ void MainWindowUiTest::snapshotsTabVisibilityFollowsSnapshotCapability()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         cacheRepairEvidence(window, capabilityEvidence(false, true));
@@ -69,7 +69,7 @@ void MainWindowUiTest::snapshotsTabVisibilityFollowsSnapshotCapability()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         QString evidence = capabilityEvidence(false, true);
@@ -89,7 +89,7 @@ void MainWindowUiTest::snapshotsTabVisibilityFollowsSnapshotCapability()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         QString evidence = capabilityEvidence(false, true);
@@ -109,7 +109,7 @@ void MainWindowUiTest::snapshotsTabVisibilityFollowsSnapshotCapability()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         QString evidence = capabilityEvidence(false, true);
@@ -128,7 +128,7 @@ void MainWindowUiTest::snapshotsTabVisibilityFollowsSnapshotCapability()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         QString evidence = capabilityEvidence(false, true);
@@ -154,7 +154,7 @@ void MainWindowUiTest::bootEntriesTabVisibilityFollowsBootEvidence()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         QString evidence = capabilityEvidence(false, true);
@@ -173,7 +173,7 @@ void MainWindowUiTest::bootEntriesTabVisibilityFollowsBootEvidence()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.refreshCapabilities();
@@ -186,7 +186,7 @@ void MainWindowUiTest::bootEntriesTabVisibilityFollowsBootEvidence()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         cacheRepairEvidence(window, capabilityEvidence(false, true)); // efi + grub available
@@ -201,7 +201,7 @@ void MainWindowUiTest::bootEntriesTabVisibilityFollowsBootEvidence()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         QString evidence = capabilityEvidence(false, true);

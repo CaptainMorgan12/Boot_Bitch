@@ -754,9 +754,32 @@ network_collect_evidence() {
 eval "\${HARNESS_CODE:?missing HARNESS_CODE}"
 HARNESS
 
+# Source the unchanged harness preamble ONCE in this process instead of
+# re-sourcing the ~50k-line helper in a fresh bash for every scenario.  Each
+# scenario still runs in its own subshell, so helper globals and scenario
+# function/variable stubs cannot leak back into this pristine parent state;
+# only the repeated helper source is amortized (measured ~12.6 -> ~9.6 s).
+# The helper derives STATE_ROOT from BOOT_BITCH_STATE_ROOT at source time, so
+# the parent must source it with the same environment the per-process harness
+# used.  The preamble disarms the script's EXIT trap and installs the
+# mockbin-injecting DEBUG trap; both are restored/adjusted here.
+sed '$d' "$sandbox/harness.sh" > "$sandbox/harness-parent.sh"
+export BOOT_BITCH_STATE_ROOT="$sandbox/state"
+source "$sandbox/harness-parent.sh"
+trap - DEBUG
+trap cleanup_sandbox EXIT
 run_harness() {
-    PATH="$sandbox/mockbin:$PATH" HARNESS_CODE="$1" BOOT_BITCH_STATE_ROOT="$sandbox/state" \
-        bash --noprofile --norc "$sandbox/harness.sh"
+    (
+        PATH="$sandbox/mockbin:$PATH"
+        BOOT_BITCH_STATE_ROOT="$sandbox/state"
+        export PATH BOOT_BITCH_STATE_ROOT
+        # The per-scenario mock injection the per-process harness had: the
+        # helper hardens PATH at source time, so re-prepend the sandbox after
+        # every PATH assignment (the DEBUG trap, disarmed only in the parent).
+        trap 'PATH="$sandbox/mockbin:$PATH"; export PATH' DEBUG
+        : > "$SESSION_LOG"
+        eval "$1"
+    )
 }
 
 # The canonical target-scope repair invocation.

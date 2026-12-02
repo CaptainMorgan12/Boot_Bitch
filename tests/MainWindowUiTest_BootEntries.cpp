@@ -312,7 +312,7 @@ void MainWindowUiTest::bootEntriesReadyInTargetScope()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
 
     // Nothing selected: fail closed with a reason naming both entry points.
@@ -351,7 +351,7 @@ void MainWindowUiTest::bootEntriesPageGatedOutsideHostMaintenance()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
 
     QVERIFY(window.m_bootEntriesLoadButton);
@@ -396,7 +396,7 @@ void MainWindowUiTest::bootEntriesHostClassRefusedClientSideInTargetScope()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window, /*host=*/false);
     window.updateBootEntriesControls();
@@ -442,7 +442,7 @@ void MainWindowUiTest::bootEntriesRestoreButtonGatedAndIssuesEfiRepair()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         QVERIFY(window.m_bootEntriesRestoreButton);
         window.updateBootEntriesControls();
@@ -456,7 +456,7 @@ void MainWindowUiTest::bootEntriesRestoreButtonGatedAndIssuesEfiRepair()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.m_autoRefreshDiagnostics->setChecked(false);
@@ -478,7 +478,7 @@ void MainWindowUiTest::bootEntriesRestoreButtonGatedAndIssuesEfiRepair()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/true);
         window.m_autoRefreshDiagnostics->setChecked(false);
@@ -495,7 +495,9 @@ void MainWindowUiTest::bootEntriesRestoreButtonGatedAndIssuesEfiRepair()
         acceptNextMessageBox(&window, QMessageBox::Yes);
 
         window.m_bootEntriesRestoreButton->click();
-        QTest::qWait(50);
+        // Bounded condition wait: exit as soon as the request record lands.
+        QTRY_VERIFY_WITH_TIMEOUT(
+            capturedHelperArguments(capturePath).contains(QStringLiteral("host-repair")), 3000);
 
         const QStringList args = capturedHelperArguments(capturePath);
         bool sawHostRepair = false;
@@ -516,7 +518,7 @@ void MainWindowUiTest::bootEntriesRestoreButtonGatedAndIssuesEfiRepair()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.m_autoRefreshDiagnostics->setChecked(false);
@@ -533,7 +535,9 @@ void MainWindowUiTest::bootEntriesRestoreButtonGatedAndIssuesEfiRepair()
         acceptNextMessageBox(&window, QMessageBox::Yes);
 
         window.m_bootEntriesRestoreButton->click();
-        QTest::qWait(50);
+        // Bounded condition wait: exit as soon as the request record lands.
+        QTRY_VERIFY_WITH_TIMEOUT(
+            capturedHelperArguments(capturePath).contains(QStringLiteral("repair")), 3000);
 
         const QStringList args = capturedHelperArguments(capturePath);
         bool sawRepair = false;
@@ -559,7 +563,7 @@ void MainWindowUiTest::bootEntriesRestoreRefusesWhenEfiUnavailable()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window, /*host=*/false);
     window.m_autoRefreshDiagnostics->setChecked(false);
@@ -603,7 +607,7 @@ void MainWindowUiTest::bootEntriesAutoReloadOnTabShow()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/true);
         window.updateBootEntriesControls();
@@ -722,7 +726,7 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/true);
         window.updateBootEntriesControls();
@@ -740,7 +744,9 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
         QVERIFY(window.m_bootEntriesRefreshTimer);
         QVERIFY2(window.m_bootEntriesRefreshTimer->isActive(),
                  "HOST diagnostics completion must still schedule the boot-entries refresh");
-        QTest::qWait(300);
+        // Bounded condition wait: exit as soon as the refresh request lands.
+        QTRY_VERIFY_WITH_TIMEOUT(
+            capturedHelperArguments(capturePath).contains(QStringLiteral("efi-list")), 3000);
 
         const QStringList args = capturedHelperArguments(capturePath);
         QVERIFY2(args.contains(QStringLiteral("efi-list")),
@@ -774,7 +780,7 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.updateBootEntriesControls();
@@ -841,7 +847,7 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.updateBootEntriesControls();
@@ -878,7 +884,7 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
         const bool foreign = proofCase == 2;
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.updateBootEntriesControls();
@@ -919,7 +925,7 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.updateBootEntriesControls();
@@ -974,7 +980,7 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.updateBootEntriesControls();
@@ -1015,7 +1021,7 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.updateBootEntriesControls();
@@ -1052,7 +1058,7 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.updateBootEntriesControls();
@@ -1085,7 +1091,7 @@ void MainWindowUiTest::bootEntriesRefreshScheduledAfterDiagnosticsComplete()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window, /*host=*/false);
         window.updateBootEntriesControls();
@@ -1130,7 +1136,7 @@ void MainWindowUiTest::bootEntriesRenderFromCacheAcrossScopeRoundTrip()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     window.m_privilegedSessionReady = true;
@@ -1193,7 +1199,7 @@ void MainWindowUiTest::bootEntriesFirstScopeVisitLoadsFirmwareAndMenu()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
 
@@ -1271,7 +1277,7 @@ void MainWindowUiTest::bootEntriesCompoundFallsBackToPlainVerbs()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window, /*host=*/false);
     window.updateBootEntriesControls();
@@ -1326,7 +1332,7 @@ void MainWindowUiTest::bootEntriesRoundTripWithPopulatedEntriesDoesNotCrash()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
 
@@ -1399,7 +1405,7 @@ void MainWindowUiTest::bootEntriesMidRequestScopeSwitchDiscardsStaleResult()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
 
@@ -1457,7 +1463,7 @@ void MainWindowUiTest::bootEntriesDeleteStagesPendingWithoutHelperWrite()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window, /*host=*/true);
     window.updateBootEntriesControls();
@@ -1496,7 +1502,7 @@ void MainWindowUiTest::bootEntriesRenameStagesPendingWithoutHelperWrite()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window, /*host=*/true);
     window.updateBootEntriesControls();
@@ -1541,7 +1547,7 @@ void MainWindowUiTest::bootEntriesSaveIssuesReorderDeleteRenameAndClearsPending(
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window, /*host=*/true);
     window.updateBootEntriesControls();
@@ -1704,7 +1710,7 @@ void MainWindowUiTest::grubMenuViewSwitchIssuesGrubListAndReadOnly()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window, /*host=*/false);
     window.updateBootEntriesControls();
@@ -1717,8 +1723,6 @@ void MainWindowUiTest::grubMenuViewSwitchIssuesGrubListAndReadOnly()
 
     QVERIFY(window.m_bootEntriesViewCombo);
     QCOMPARE(window.m_bootEntriesViewCombo->count(), 2);
-    window.m_bootEntriesViewCombo->setCurrentIndex(1); // GRUB menu
-    QTest::qWait(300);
 
     // The switch issues exactly one read-only grub-list request with the
     // repair-target identity.  Each entry is "<disk>|<root>" so the identity
@@ -1733,6 +1737,11 @@ void MainWindowUiTest::grubMenuViewSwitchIssuesGrubListAndReadOnly()
         }
         return identities;
     };
+    window.m_bootEntriesViewCombo->setCurrentIndex(1); // GRUB menu
+    // Bounded condition wait: exit as soon as the single grub-list request
+    // landed, then assert its identity below.
+    QTRY_VERIFY_WITH_TIMEOUT(grubListRequests().size() == 1, 3000);
+
     {
         const QStringList requests = grubListRequests();
         QCOMPARE(requests.size(), 1);
@@ -1757,8 +1766,9 @@ void MainWindowUiTest::grubMenuViewSwitchIssuesGrubListAndReadOnly()
     // menu: it only swaps which already-loaded model is displayed.  The loaded
     // menu stays intact and no second grub-list request is issued.
     window.m_bootEntriesViewCombo->setCurrentIndex(0); // EFI/UKI entries
-    QTest::qWait(50);
-    QCOMPARE(window.m_bootEntriesStack->currentIndex(), 0);
+    // Bounded condition wait: the stacked-page swap is synchronous; exit as
+    // soon as the EFI page is current.
+    QTRY_COMPARE_WITH_TIMEOUT(window.m_bootEntriesStack->currentIndex(), 0, 2000);
     window.m_bootEntriesViewCombo->setCurrentIndex(1); // Boot menu (again)
     QTest::qWait(300);
     QCOMPARE(window.m_bootEntriesStack->currentIndex(), 1);

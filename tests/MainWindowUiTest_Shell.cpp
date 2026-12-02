@@ -13,7 +13,7 @@ void MainWindowUiTest::targetShellDispatchStillUsesShell()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.resize(1180, 760);
     QTest::qWait(50);
     window.m_snapshotPreloadScheduled = true;
@@ -52,7 +52,7 @@ void MainWindowUiTest::shellRunCommandDisabledDuringDiagnosticsRefresh()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
     window.updateTargetLabels();
@@ -111,7 +111,7 @@ void MainWindowUiTest::capabilityGateReadsOnlyCapabilitiesEntry()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     prepareRepairScope(window);
 
     // A per-key section quoting an available line can never open the gate
@@ -169,7 +169,7 @@ void MainWindowUiTest::fallbackAdoptionRefusesProtectedAndCrossDisk()
     QVERIFY(logDir.isValid());
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
 
     DeviceNode bootA;

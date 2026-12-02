@@ -29,7 +29,7 @@ void MainWindowUiTest::clearRegisterClearsDiagnosticCachesWithConfirmation()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
     // Warm both scopes' caches so the confirmation path is exercised.
@@ -68,7 +68,7 @@ void MainWindowUiTest::repairToolStatusLineNamesMissingDiagnosticByTitle()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
     // GPU capability evidence is available, but the gpu diagnostic section is
@@ -98,7 +98,7 @@ void MainWindowUiTest::diagnosticListItemTooltipsAreShort()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     QVERIFY(window.m_diagnosticList);
     QCOMPARE(window.m_diagnosticList->count(), 21);
 
@@ -143,7 +143,7 @@ void MainWindowUiTest::filesystemRepairToolRowIsGatedByCapabilityEvidence()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
 
     prepareRepairScope(window);
@@ -195,7 +195,7 @@ void MainWindowUiTest::kernelRepairActionsDeriveFromEvidenceAndProtectRunning()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     prepareRepairScope(window);
 
     // Evidence with every action class present (running != latest so the newest
@@ -311,7 +311,7 @@ void MainWindowUiTest::kernelRepairSessionSerializesCachedBaseline()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     prepareRepairScope(window);
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
@@ -357,7 +357,7 @@ void MainWindowUiTest::gpuRepairSessionSerializesGpuAndKernelBaselines()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     prepareRepairScope(window);
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
@@ -421,7 +421,7 @@ void MainWindowUiTest::inputNetworkRepairSessionsSerializeBaselinesAndDispatch()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     prepareRepairScope(window);
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
@@ -502,7 +502,7 @@ void MainWindowUiTest::bootstackSerializesComponentBaselines()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     prepareRepairScope(window);
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
@@ -552,7 +552,7 @@ void MainWindowUiTest::repairToolRefusesRunWhenRequiredDiagnosticMissing()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     prepareRepairScope(window);
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
@@ -609,7 +609,7 @@ void MainWindowUiTest::promptInputEnterSendsAnswerAndCancelFocusStillCancels()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         prepareRepairScope(window);
         window.m_snapshotPreloadScheduled = true;
         window.m_autoRefreshDiagnostics->setChecked(false);
@@ -690,7 +690,7 @@ void MainWindowUiTest::promptInputEnterSendsAnswerAndCancelFocusStillCancels()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         prepareRepairScope(window);
         window.m_snapshotPreloadScheduled = true;
         window.m_autoRefreshDiagnostics->setChecked(false);
@@ -793,7 +793,7 @@ void MainWindowUiTest::reasonKeyTokensMapToLocalizedStringsAndUnknownKeysPassThr
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 

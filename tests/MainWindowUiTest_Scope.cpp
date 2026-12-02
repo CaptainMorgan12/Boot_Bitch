@@ -17,7 +17,7 @@ void MainWindowUiTest::blankAndDataTargetsSelectableWhileOpticalAndLuksStayGated
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_uiTestPrivilegedSessionGranted = false;
 
@@ -175,7 +175,7 @@ void MainWindowUiTest::unlockRoutesThroughSharedSessionAndQueuesBehindBusyGate()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
 
@@ -301,7 +301,7 @@ void MainWindowUiTest::scopeSwitchReusesFreshEvidenceAndRegeneratesChangedInputs
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(true);
     window.m_privilegedSessionReady = true;
@@ -392,7 +392,7 @@ void MainWindowUiTest::scopeTransitionAnnouncementTaggedWithNewScope()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
 
@@ -486,7 +486,7 @@ void MainWindowUiTest::unavailablePlanStagesAreDisabledAndUnchecked()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 
@@ -677,7 +677,7 @@ void MainWindowUiTest::settingsStageSelectionSurvivesRelaunchWithoutCleanClose()
         // is torn down without a clean close (no saveSettings()).
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window);
         QString evidence = capabilityEvidence(false, true);
@@ -695,7 +695,7 @@ void MainWindowUiTest::settingsStageSelectionSurvivesRelaunchWithoutCleanClose()
         // no-evidence path.
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         prepareRepairScope(window);
         window.updateFullRepairSummary();
@@ -769,7 +769,7 @@ void MainWindowUiTest::hostMaintenanceSwitchAfterFullRepairDoesNotCrash()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
 
@@ -927,7 +927,7 @@ void MainWindowUiTest::hostMaintenanceSwitchAfterResizeDoesNotCrash()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     window.m_uiTestPrivilegedSessionGranted = false;
@@ -999,7 +999,9 @@ void MainWindowUiTest::hostMaintenanceSwitchAfterResizeDoesNotCrash()
     // button and drain the event loop so the deferred snapshot preload and
     // repaint paths run, exactly like the real GUI.
     window.m_hostMaintenanceButton->click();
-    QTest::qWait(150);
+    // Bounded condition wait: the maintenance switch is synchronous; drain
+    // the loop until the mode flag lands, then process the repaint paths.
+    QTRY_VERIFY_WITH_TIMEOUT(window.m_hostMaintenanceMode, 3000);
     QCoreApplication::processEvents();
     QVERIFY(window.m_hostMaintenanceMode);
     QVERIFY(window.m_previewTargetPath.isEmpty());
@@ -1034,7 +1036,7 @@ void MainWindowUiTest::hostExitWithSelectedSnapshotRowDoesNotCrash()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
 
@@ -1104,7 +1106,7 @@ void MainWindowUiTest::privilegedSessionCancellationPublishesFailureAndDefersWit
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     window.m_uiTestPrivilegedSessionGranted = false;
@@ -1116,7 +1118,9 @@ void MainWindowUiTest::privilegedSessionCancellationPublishesFailureAndDefersWit
     // The scope-commit authorization request. In the offscreen seam the
     // request is "cancelled" (grant flag is false) and returns promptly.
     window.requestPrivilegedSessionForScope(scopeKey);
-    QTest::qWait(100);
+    // Bounded condition wait: exit as soon as the request counter recorded
+    // the single cancelled authorization attempt.
+    QTRY_COMPARE_WITH_TIMEOUT(window.m_privilegedSessionRequestCount, quint64(1), 3000);
     QCoreApplication::processEvents();
 
     // One request, exactly once: the cancellation published its failure and
@@ -1138,7 +1142,8 @@ void MainWindowUiTest::privilegedSessionCancellationPublishesFailureAndDefersWit
 
     // The explicit Authorize retry is what starts the next request.
     window.authorizePrivilegedSessionNow();
-    QTest::qWait(100);
+    // Bounded condition wait: exit as soon as the retry was recorded.
+    QTRY_COMPARE_WITH_TIMEOUT(window.m_privilegedSessionRequestCount, quint64(2), 3000);
     QCoreApplication::processEvents();
     QCOMPARE(window.m_privilegedSessionRequestCount, quint64(2));
 }
@@ -1152,7 +1157,7 @@ void MainWindowUiTest::privilegedSessionGrantProducesSingleRequest()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     window.m_uiTestPrivilegedSessionGranted = true;
@@ -1162,7 +1167,9 @@ void MainWindowUiTest::privilegedSessionGrantProducesSingleRequest()
     QCOMPARE(window.currentPrivilegedScopeKey(), scopeKey);
 
     window.requestPrivilegedSessionForScope(scopeKey);
-    QTest::qWait(100);
+    // Bounded condition wait: exit as soon as the granted request was
+    // recorded.
+    QTRY_COMPARE_WITH_TIMEOUT(window.m_privilegedSessionRequestCount, quint64(1), 3000);
     QCoreApplication::processEvents();
 
     // One request, and the session is established (no deferred state).
@@ -1274,7 +1281,7 @@ void MainWindowUiTest::backgroundSnapshotPreloadDoesNotClaimBusyLabel()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     prepareRepairScope(window, /*host=*/false);
@@ -1323,7 +1330,7 @@ void MainWindowUiTest::closeDuringDiagnosticShowsCancelState()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
 
     // Simulate an in-flight read-only diagnostic owning the privileged gate and

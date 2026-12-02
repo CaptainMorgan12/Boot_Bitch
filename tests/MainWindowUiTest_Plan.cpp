@@ -19,7 +19,7 @@ void MainWindowUiTest::fullRepairPlanRowsAreTightAndUniform()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     prepareRepairScope(window);
@@ -175,7 +175,7 @@ void MainWindowUiTest::fullRepairPlanFrameShrinksToContentAndGrowsOutputPane()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     prepareRepairScope(window);
@@ -236,7 +236,7 @@ void MainWindowUiTest::fullRepairSummaryNamesDetectedModuleBuildSystem()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 
@@ -270,7 +270,7 @@ void MainWindowUiTest::fullRepairPlanLabelsNameDetectedModuleBuildSystem()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     prepareRepairScope(window);
@@ -300,7 +300,7 @@ void MainWindowUiTest::displayedLogNamesDetectedModuleBuildSystem()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 
@@ -354,7 +354,7 @@ void MainWindowUiTest::fullRepairPlanShrinksForFewStagesAndGrowsDetailsPane()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     prepareRepairScope(window);
@@ -447,7 +447,7 @@ void MainWindowUiTest::fullRepairPlanFrameHasNoTrailingGapForSevenStages()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     prepareRepairScope(window);
@@ -539,7 +539,7 @@ void MainWindowUiTest::fullRepairPlanUsesTwoColumnWrapping()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     prepareRepairScope(window);
@@ -610,7 +610,7 @@ void MainWindowUiTest::safetyControlsUseTwoColumnWrapping()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_tabs->setCurrentIndex(window.m_tabs->indexOf(window.m_settingsPage));
     window.resize(1180, 760);
@@ -654,7 +654,7 @@ void MainWindowUiTest::repairChangeStatusInvalidatesMappedSectionsOrFailsSafe()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     prepareRepairScope(window);
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
@@ -707,7 +707,7 @@ void MainWindowUiTest::repairChangeStatusInvalidatesMappedSectionsOrFailsSafe()
 
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         prepareRepairScope(window);
         window.m_snapshotPreloadScheduled = true;
         window.m_autoRefreshDiagnostics->setChecked(false);
@@ -758,7 +758,7 @@ void MainWindowUiTest::privilegedSessionCoalescingWaitDoesNotNestEventLoop()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_autoRefreshDiagnostics->setChecked(false);
         window.m_uiTestPrivilegedSessionGranted = true;
 
@@ -791,7 +791,7 @@ void MainWindowUiTest::privilegedSessionCoalescingWaitDoesNotNestEventLoop()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_autoRefreshDiagnostics->setChecked(false);
         window.m_uiTestPrivilegedSessionGranted = false;
 
@@ -829,7 +829,7 @@ void MainWindowUiTest::fullRepairPlanScrollsVerticallyWhenWrapped()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     prepareRepairScope(window);
@@ -950,7 +950,7 @@ void MainWindowUiTest::fullRepairPlanGrowsWithSplitterWithoutReflowingRows()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     prepareRepairScope(window);

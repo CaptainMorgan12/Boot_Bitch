@@ -106,8 +106,10 @@ jobs:
           # command needs a compiled binary (boot-bitch-boot-menu-parsers
           # runs slots of the boot-bitch-ui-tests executable — the
           # round-232 freeze-push CI failure was exactly this exclusion
-          # missing) alongside the slow contracts.
-          ctest --test-dir build --output-on-failure -L fast \
+          # missing) alongside the slow contracts.  Parallel-2 keeps the
+          # two-vCPU runner busy without the load-induced flakes a higher
+          # job count risks on the shared contract fixtures.
+          ctest --test-dir build --output-on-failure --parallel 2 -L fast \
             -E 'boot-bitch-(chroot-shell|filesystem-repair|host-default)-contract|boot-bitch-boot-menu-parsers'
 
       - name: Changed slow-contract tests
@@ -199,17 +201,23 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
-          # The packaging-profile contract fails while a built package sits in
-          # the tree (install.sh finds the artifact and skips the guidance text
-          # the test greps for). The public checkout normally has no package;
-          # exclude the test only when one is present so a clean tree still
-          # runs the complete public suite.
-          if find . -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.apk' \
+          # The packaging-profile contract must never join the parallel pool:
+          # it fails whenever Development/release-* holds a built package
+          # (install.sh finds the artifact and skips the guidance text the
+          # test greps for), which is a capture-side trap, not a test
+          # regression — dev-check --full excludes the label the same way.
+          # Run the parallel-2 pool with the label excluded; the UI/parsers
+          # QSettings race is serialized by the shared RESOURCE_LOCK in
+          # CMakeLists.txt.  The packaging contract then runs on its own,
+          # serially, only when the tree holds no package artifact, so a
+          # clean checkout still runs the complete public suite.
+          ctest --test-dir build --output-on-failure --parallel 2 -LE packaging
+          if ! find . -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.apk' \
                 -o -name '*.pkg.tar.*' -o -name '*.AppImage' \) -print -quit | grep -q .; then
-            echo 'Package artifact present: excluding the packaging-profile contract.'
-            ctest --test-dir build --output-on-failure -LE packaging
+            echo 'No package artifact present: running the packaging-profile contract serially.'
+            ctest --test-dir build --output-on-failure -R boot-bitch-packaging-profile-contract
           else
-            ctest --test-dir build --output-on-failure
+            echo 'Package artifact present: excluding the packaging-profile contract (known capture trap).'
           fi
 
       - name: Shell syntax

@@ -550,10 +550,14 @@ set_tests_properties(boot-bitch-legacy-kernel-parity-contract
     PROPERTIES LABELS "fast")
 set_tests_properties(boot-bitch-backend-profile-contract
     PROPERTIES LABELS "slow")
+# The ui-read-only and boot-menu-parsers cases run the SAME test binary
+# (boot-bitch-ui-tests).  Under ctest --parallel both would race the shared
+# QSettings store (initTestCase clears it), so the two cases share a resource
+# lock: they may run in parallel with everything else, never with each other.
 set_tests_properties(boot-bitch-ui-read-only
-    PROPERTIES LABELS "ui")
+    PROPERTIES LABELS "ui" RESOURCE_LOCK bootbitch-qsettings)
 set_tests_properties(boot-bitch-boot-menu-parsers
-    PROPERTIES LABELS "fast")
+    PROPERTIES LABELS "fast" RESOURCE_LOCK bootbitch-qsettings)
 set_tests_properties(boot-bitch-packaging-profile-contract
     PROPERTIES LABELS "packaging")
 

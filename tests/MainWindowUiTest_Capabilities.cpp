@@ -451,7 +451,7 @@ void MainWindowUiTest::capabilityTablePopulatesFromCacheWithoutProbe()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 
@@ -498,7 +498,7 @@ void MainWindowUiTest::capabilityScopeSelectorSwitchesCaches()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 
@@ -540,7 +540,7 @@ void MainWindowUiTest::capabilityRefreshAfterDiagnosticsAndClear()
 
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 
@@ -588,7 +588,7 @@ void MainWindowUiTest::repairDetailPaneShowsMissingToolGuidance()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 
@@ -678,7 +678,7 @@ void MainWindowUiTest::capabilityUnavailableRowsRenderAsMissing()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 
@@ -734,7 +734,7 @@ void MainWindowUiTest::settingsSplitterSeparatesPlanFromCapabilitiesAndWidensCom
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_tabs->setCurrentIndex(window.m_tabs->indexOf(window.m_settingsPage));
     QTest::qWait(50);
@@ -990,7 +990,7 @@ void MainWindowUiTest::capabilityTableKeepsFixedHeightWhenEmpty()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_tabs->setCurrentIndex(window.m_tabs->indexOf(window.m_settingsPage));
     QTest::qWait(50);
@@ -1274,7 +1274,7 @@ void MainWindowUiTest::capabilityRowsCachedAcrossScopeSwitch()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window, /*host=*/false);
 
@@ -1316,7 +1316,7 @@ void MainWindowUiTest::capabilityRowsSurviveHostMaintenanceRoundTrip()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     window.m_autoRefreshDiagnostics->setChecked(false);
     window.m_privilegedSessionReady = true;
@@ -1390,7 +1390,7 @@ void MainWindowUiTest::capabilityTableSortKeepsInstallWidgetsOnTheirRows()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
     prepareRepairScope(window);
 
@@ -1509,7 +1509,7 @@ void MainWindowUiTest::capabilityInstallRoutesHostVsTarget()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         window.m_autoRefreshDiagnostics->setChecked(false);
         prepareRepairScope(window, /*host=*/true);
@@ -1537,7 +1537,7 @@ void MainWindowUiTest::capabilityInstallRoutesHostVsTarget()
     {
         MainWindow window;
         window.show();
-        QTest::qWait(50);
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
         window.m_snapshotPreloadScheduled = true;
         window.m_autoRefreshDiagnostics->setChecked(false);
         prepareRepairScope(window, /*host=*/false);
@@ -1571,7 +1571,7 @@ void MainWindowUiTest::rawCapabilityReasonKeyFailsClosedOnForeignTargetCache()
 {
     MainWindow window;
     window.show();
-    QTest::qWait(50);
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
     window.m_snapshotPreloadScheduled = true;
 
     // A matching (fresh) target cache yields the reason key.
