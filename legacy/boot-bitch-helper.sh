@@ -30206,6 +30206,30 @@ evidence_dkms_status()
     printf '%s\n' "$cache_file"
 }
 
+# Round 21a (Candidate A): the full `efibootmgr -v` firmware transcript of
+# the running host, fetched ONCE per request.  The read-only EFI diagnostic
+# sections (boot evidence, UKI, registration state, EFI-variable support)
+# all consume this capture instead of re-reading NVRAM per section.
+# plain-keep-rc merges stderr, so the legacy-BIOS
+# "EFI variables are not supported" transcript is captured exactly like a
+# direct read.  Read-only diagnostics never invalidate the cache; a changed
+# repair invalidates it (evidence_cache_invalidate <- repair_change_status
+# changed), and every mutation path (the ESP/firmware reconcilers, the
+# write-time preflights/verifies and the before/after fingerprints) keeps
+# calling efibootmgr directly — this capture is never consulted at write
+# time (the HOLD-1 class).  The binary is resolved once through
+# `command -v` so the fetch reads exactly what the callers' own
+# `command -v` gates found.  Prints the capture file path.
+evidence_nvram()
+{
+    local cache_file efibootmgr_bin
+    journal_cancel_requested && return 1
+    efibootmgr_bin="$(command -v efibootmgr 2>/dev/null || true)"
+    [[ -n "$efibootmgr_bin" ]] || return 1
+    cache_file="$(evidence_cache_fetch "efi-nvram.txt" plain-keep-rc "$efibootmgr_bin" -v)" || return 1
+    printf '%s\n' "$cache_file"
+}
+
 # Boot-relevant filtered text of one cached journal slice, computed ONCE per
 # run per slice size (the python JSON filter is the expensive stage the
 # display/errors/gpu/classification sections used to re-run per pipeline).
@@ -30557,11 +30581,11 @@ boot_firmware_mode()
 # report that instead of an empty "unknown (unresolved)" firmware inventory.
 efi_variables_supported()
 {
-    local output
+    local nvram
     command -v efibootmgr >/dev/null 2>&1 || return 1
-    output="$(efibootmgr -v 2>&1 || true)"
-    [[ -n "$output" ]] || return 1
-    ! grep -qi 'EFI variables are not supported' <<<"$output"
+    nvram="$(evidence_nvram 2>/dev/null || true)"
+    [[ -n "$nvram" && -s "$nvram" ]] || return 1
+    ! grep -qi 'EFI variables are not supported' "$nvram"
 }
 
 # Resolve the extlinux/syslinux configuration visible for the selected scope.
@@ -30650,9 +30674,11 @@ extlinux_default_entry()
 # used.
 diagnostic_uki_registration_state()
 {
-    local partuuid="" order lead current_id ids esp_source
+    local partuuid="" order lead current_id ids esp_source nvram=""
     command -v efibootmgr >/dev/null 2>&1 || { printf 'unavailable efibootmgr is not installed\n'; return 0; }
     efi_variables_supported || { printf 'unavailable EFI variables are not supported on this system\n'; return 0; }
+    nvram="$(evidence_nvram 2>/dev/null || true)"
+    [[ -n "$nvram" ]] || { printf 'unavailable the firmware NVRAM transcript could not be captured\n'; return 0; }
     efi_set_inventory_esp_ids
     if (( RUNNING_HOST_MODE == 1 )); then
         partuuid="$(legacy_lc "$EFI_HOST_ESP_PARTUUID")"
@@ -30669,15 +30695,15 @@ diagnostic_uki_registration_state()
         fi
     fi
     [[ -n "$partuuid" ]] || { printf 'unavailable the scope ESP PARTUUID could not be determined\n'; return 0; }
-    ids="$(efi_entry_ids_for_partuuid_loader "$partuuid" '\efi\boot\tux.efi' 2>/dev/null | sort -u | paste -sd, -)"
+    ids="$(efi_entry_ids_for_partuuid_loader_file "$nvram" "$partuuid" '\efi\boot\tux.efi' 2>/dev/null | sort -u | paste -sd, -)"
     if [[ -z "$ids" ]]; then
         printf 'unregistered %s\n' "$partuuid"
         return 0
     fi
-    order="$(efibootmgr -v 2>/dev/null | sed -n 's/^BootOrder: //p' | head -n1 || true)"
+    order="$(sed -n 's/^BootOrder: //p' "$nvram" | head -n1 || true)"
     lead="${order%%,*}"
     lead="$(legacy_uc "$lead")"
-    current_id="$(efibootmgr -v 2>/dev/null | legacy_sed_ext -n 's/^BootCurrent: ([0-9A-Fa-f]{4}).*/\1/p' | head -n1 | tr '[:lower:]' '[:upper:]' || true)"
+    current_id="$(legacy_sed_ext -n 's/^BootCurrent: ([0-9A-Fa-f]{4}).*/\1/p' "$nvram" | head -n1 | tr '[:lower:]' '[:upper:]' || true)"
     if [[ "$lead" == "${ids%%,*}" ]]; then
         printf 'registered %s first lead=%s current=%s\n' "${ids%%,*}" "${lead:-none}" "${current_id:-none}"
     else
@@ -30979,14 +31005,20 @@ diagnostic_boot_evidence()
         fi
     fi
     if command -v efibootmgr >/dev/null 2>&1; then
-        efi_nvram_evidence="$SESSION_DIR/boot-evidence-efi-nvram.txt"
-        efibootmgr -v > "$efi_nvram_evidence" 2>&1 || true
+        efi_nvram_evidence="$(evidence_nvram 2>/dev/null || true)"
+        if [[ -z "$efi_nvram_evidence" ]]; then
+            # The per-run evidence cache is unavailable (no session dir): fall
+            # back to the direct read so the transcript is never silently
+            # dropped from the report.
+            efi_nvram_evidence="$SESSION_DIR/boot-evidence-efi-nvram.txt"
+            efibootmgr -v > "$efi_nvram_evidence" 2>&1 || true
+        fi
         if grep -qi 'EFI variables are not supported' "$efi_nvram_evidence" 2>/dev/null; then
             echo "Firmware boot selection: EFI variables are not supported on this system; this legacy BIOS boot uses no firmware entries."
         else
             echo "Firmware boot selection and ownership (host NVRAM context):"
             efi_print_firmware_inventory "$efi_nvram_evidence"
-            efibootmgr -v 2>&1 | grep -E '^(Boot(Current|Next|Order):)' | head -20 || true
+            grep -E '^(Boot(Current|Next|Order):)' "$efi_nvram_evidence" | head -20 || true
         fi
     fi
     echo
@@ -31647,20 +31679,25 @@ diagnostic_uki()
             && mountpoint -q "$TARGET_ROOT$TARGET_ESP_MOUNT" 2>/dev/null; then
             EFI_ESP_SOURCE="$(findmnt -rn -o SOURCE --target "$TARGET_ROOT$TARGET_ESP_MOUNT" 2>/dev/null | head -1 || true)"
         fi
-        efi_nvram_diag="$SESSION_DIR/diag-efi-nvram.txt"
-        efibootmgr -v > "$efi_nvram_diag" 2>&1 || true
+        efi_nvram_diag="$(evidence_nvram 2>/dev/null || true)"
+        if [[ -z "$efi_nvram_diag" ]]; then
+            # The per-run evidence cache is unavailable: fall back to the
+            # direct read so the inventory is never silently dropped.
+            efi_nvram_diag="$SESSION_DIR/diag-efi-nvram.txt"
+            efibootmgr -v > "$efi_nvram_diag" 2>&1 || true
+        fi
         efi_print_firmware_inventory "$efi_nvram_diag"
         read -r bootorder_lead lead_ownership < <(efi_bootorder_lead_ownership "$efi_nvram_diag")
         echo
         echo "Entries referencing the selected ${scope_label} ESP only:"
         partuuid="$(blkid -s PARTUUID -o value "$EFI_ESP_SOURCE" 2>/dev/null || true)"
         if [[ -n "$partuuid" ]]; then
-            efibootmgr -v 2>&1 | grep -iF "$partuuid" || echo "No NVRAM entries reference selected ESP PARTUUID $partuuid."
+            grep -iF "$partuuid" "$efi_nvram_diag" || echo "No NVRAM entries reference selected ESP PARTUUID $partuuid."
         else
             echo "Selected ESP PARTUUID could not be determined."
         fi
         echo
-        efibootmgr 2>/dev/null | grep -E '^Boot(Current|Next|Order):' || true
+        grep -E '^Boot(Current|Next|Order):' "$efi_nvram_diag" || true
     elif [[ ! -d /sys/firmware/efi ]]; then
         echo "EFI variables are not supported on this system (legacy BIOS boot); no firmware entry inventory is applicable."
     else
@@ -52470,20 +52507,36 @@ efi_label_with_selected_model()
     fi
 }
 
+# Pure read-only parser over a captured `efibootmgr -v` transcript (never
+# executes efibootmgr): prints the Boot#### ids on the given GPT PARTUUID
+# whose decoded loader equals the wanted loader path.  The caller normalizes
+# partuuid and wanted_loader to lowercase.  Shared by the fresh-read wrapper
+# below (the mutation paths) and the cached diagnostic capture (round 21a)
+# so the two paths can never disagree on entry identity.
+efi_entry_ids_for_partuuid_loader_file()
+{
+    local nvram="$1" partuuid="$2" wanted_loader="$3" line part loader id
+    [[ -e "$nvram" && -n "$partuuid" && -n "$wanted_loader" ]] || return 1
+    legacy_sed_ext -n '/^Boot[0-9A-Fa-f]{4}\*?[[:space:]]/p' "$nvram" \
+        | while IFS= read -r line; do
+            part="$(efi_entry_partuuid_line "$line")"
+            [[ "$part" == "$partuuid" ]] || continue
+            loader="$(efi_entry_loader_line "$line" || true)"
+            [[ "$(legacy_lc "$loader")" == "$wanted_loader" ]] || continue
+            id="$(efi_entry_id_line "$line")"
+            [[ -n "$id" ]] && printf '%s\n' "$id"
+        done
+}
+
 efi_entry_ids_for_partuuid_loader()
 {
-    local partuuid="$(legacy_lc "$1")" wanted_loader="$(legacy_lc "$2")" line part loader id
+    local partuuid="$(legacy_lc "$1")" wanted_loader="$(legacy_lc "$2")"
     command -v efibootmgr >/dev/null 2>&1 || return 1
     [[ -n "$partuuid" && -n "$wanted_loader" ]] || return 1
-
-    while IFS= read -r line; do
-        part="$(efi_entry_partuuid_line "$line")"
-        [[ "$part" == "$partuuid" ]] || continue
-        loader="$(efi_entry_loader_line "$line" || true)"
-        [[ "$(legacy_lc "$loader")" == "$wanted_loader" ]] || continue
-        id="$(efi_entry_id_line "$line")"
-        [[ -n "$id" ]] && printf '%s\n' "$id"
-    done < <(efibootmgr -v 2>/dev/null | legacy_sed_ext -n '/^Boot[0-9A-Fa-f]{4}\*?[[:space:]]/p')
+    # Fresh read: the mutation paths (reconcilers, preflights, verifies)
+    # never consume the memoized diagnostic capture (the HOLD-1 class).
+    efi_entry_ids_for_partuuid_loader_file \
+        <(efibootmgr -v 2>/dev/null) "$partuuid" "$wanted_loader"
 }
 
 # Round 42 (the user's Arch full-repair finding): the VOLATILE-NVRAM firmware

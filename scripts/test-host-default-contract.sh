@@ -978,6 +978,9 @@ EOF
 reg_state="$(diagnostic_uki_registration_state)"
 [[ "$reg_state" == "unregistered $HOST_PARTUUID" ]] \
     || fail_test "diagnostic registration state is wrong: $reg_state"
+# Round 21a: the NVRAM capture is per request (per session scope).  The next
+# state simulates a NEW request, so reset the session before it.
+reset_fixture
 cat > "$EFI_TEST_STATE" <<EOF
 BootCurrent: 0009
 BootOrder: 0009,0002

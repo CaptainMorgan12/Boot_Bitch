@@ -859,4 +859,70 @@ grep -q '^BootOrder: 0000,0001,0002,0003$' "$EFI_TEST_STATE" \
 cmp -s <(grep -E '^Boot000[23]' "$EFI_TEST_STATE") "$WORK_ROOT/p9-removable-before.txt" \
     || fail_test 'P9 modified a removable/no-PARTUUID entry'
 
+# ---------------------------------------------------------------------------
+# Round 21a A/B: per-request efibootmgr memoization (Candidate A).
+#   A: every read-only diagnostic consumer of the firmware NVRAM shares ONE
+#      `efibootmgr -v` capture per helper request, however many consumers ask.
+#   B: the repair/reconcile readers keep FRESH reads — a warm capture must not
+#      reduce their call count (the discriminator: the capture is
+#      diagnostic-only, never served to a mutation path).
+#   C: a changed repair status invalidates the capture, so the next diagnostic
+#      in the same process re-fetches.
+# ---------------------------------------------------------------------------
+reset_fixture
+cat > "$EFI_TEST_STATE" <<EOF
+BootCurrent: 0000
+Timeout: 0 seconds
+BootOrder: 0000,0001
+Boot0000* TUXEDO UKI TestModel HD(1,GPT,$HOST_PARTUUID,0x1000,0x200000)/\\EFI\\BOOT\\TUX.EFI
+Boot0001* UEFI OS TestModel HD(1,GPT,$HOST_PARTUUID,0x1000,0x200000)/\\EFI\\BOOT\\BOOTX64.EFI
+EOF
+: > "$EFI_TEST_CALLS"
+efi_variables_supported || fail_test 'A: efi_variables_supported failed on a supported EFI state'
+reg_state="$(diagnostic_uki_registration_state)"
+[[ "$reg_state" == 'registered 0000 first lead=0000 current=0000' ]] \
+    || { printf 'A registration state: %s\n' "$reg_state" >&2; fail_test 'A: registration state is wrong'; }
+efi_variables_supported || fail_test 'A: the repeated efi_variables_supported probe failed'
+reg_state2="$(diagnostic_uki_registration_state)"
+[[ "$reg_state2" == "$reg_state" ]] \
+    || fail_test 'A: the repeated registration state changed'
+[[ "$(grep -c -- '-v' "$EFI_TEST_CALLS")" -eq 1 ]] \
+    || { cat "$EFI_TEST_CALLS" >&2; \
+         fail_test "A: the diagnostic consumers issued $(grep -c -- '-v' "$EFI_TEST_CALLS") efibootmgr -v reads across one request; expected 1"; }
+
+reset_fixture
+cat > "$EFI_TEST_STATE" <<EOF
+BootCurrent: 0005
+BootOrder: 0005,0007
+Boot0005* TUXEDO UKI TestModel HD(1,GPT,$HOST_PARTUUID,0x1000,0x200000)/\\EFI\\BOOT\\TUX.EFI
+Boot0007* UEFI OS TestModel HD(1,GPT,$HOST_PARTUUID,0x1000,0x200000)/\\EFI\\BOOT\\BOOTX64.EFI
+EOF
+: > "$EFI_TEST_CALLS"
+# Warm the capture exactly like a preceding diagnostic section would.
+efi_variables_supported || fail_test 'B: efi_variables_supported failed'
+# The repair-path readers must IGNORE the warm capture and read fresh.
+[[ -n "$(efi_entry_ids_for_partuuid_role "$HOST_PARTUUID" fallback)" ]] \
+    || fail_test 'B: no fallback entry resolved'
+[[ -n "$(efi_entry_ids_for_partuuid_loader "$HOST_PARTUUID" '\efi\boot\tux.efi')" ]] \
+    || fail_test 'B: no UKI entry resolved'
+[[ "$(grep -c -- '-v' "$EFI_TEST_CALLS")" -eq 3 ]] \
+    || { cat "$EFI_TEST_CALLS" >&2; \
+         fail_test "B: expected 3 fresh reads (1 diagnostic capture + 2 repair readers) with a warm capture, got $(grep -c -- '-v' "$EFI_TEST_CALLS")"; }
+
+reset_fixture
+cat > "$EFI_TEST_STATE" <<EOF
+BootCurrent: 0000
+BootOrder: 0000
+Boot0000* TUXEDO UKI TestModel HD(1,GPT,$HOST_PARTUUID,0x1000,0x200000)/\\EFI\\BOOT\\TUX.EFI
+EOF
+: > "$EFI_TEST_CALLS"
+efi_variables_supported || fail_test 'C: efi_variables_supported failed'
+[[ "$(grep -c -- '-v' "$EFI_TEST_CALLS")" -eq 1 ]] \
+    || fail_test 'C: the initial capture did not read NVRAM once'
+repair_change_status efi changed
+efi_variables_supported || fail_test 'C: efi_variables_supported failed after invalidation'
+[[ "$(grep -c -- '-v' "$EFI_TEST_CALLS")" -eq 2 ]] \
+    || { cat "$EFI_TEST_CALLS" >&2; \
+         fail_test 'C: a changed repair status did not invalidate the NVRAM capture (the post-change probe did not re-fetch)'; }
+
 echo "PASS: EFI entry policy (one per drive, reuse/relabel, shim decision, foreign preservation, primary/WebFAI/managed/removable ranking) holds."
