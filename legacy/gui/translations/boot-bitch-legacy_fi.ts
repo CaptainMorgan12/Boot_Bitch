@@ -4719,5 +4719,17 @@ Komentoa ei aloitettu.</translation>
         <source>default</source>
         <translation>oletus</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Valitse kansio korjatusta järjestelmästä</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>Valittu korjaustiedostojärjestelmä on liitetty vain luku -tilassa koko selausistunnon ajaksi. Liitos vapautetaan, kun selain sulkeutuu; isännän tiedostojärjestelmää ei koskaan käytetä kansiopuuna.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Korjattua järjestelmäkansiota ei voitu lukea. Tarkista lokit auttajan virheen varalta.</translation>
+    </message>
 </context>
 </TS>

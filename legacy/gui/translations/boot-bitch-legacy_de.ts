@@ -4719,5 +4719,17 @@ Der Befehl wurde nicht gestartet.</translation>
         <source>default</source>
         <translation>Ausfall</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Wählen Sie einen Ordner aus dem reparierten System</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>Das ausgewählte Reparaturdateisystem wird während der gesamten Browsersitzung schreibgeschützt montiert. Das Mount wird freigegeben, wenn der Browser schließt; das Host-Dateisystem wird nie als Ordnerbaum verwendet.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Kann diesen reparierten Systemordner nicht lesen. Überprüfen Sie Logs für den Helferfehler.</translation>
+    </message>
 </context>
 </TS>

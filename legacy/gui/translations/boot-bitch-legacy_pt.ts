@@ -4719,5 +4719,17 @@ O comando não foi iniciado.</translation>
         <source>default</source>
         <translation>padrão</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Escolha uma pasta do sistema reparado</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>O sistema de arquivos de reparo selecionado é montado somente para leitura durante toda a sessão de navegação. A montagem é liberada quando o navegador fecha; o sistema de arquivos da máquina nunca é usado como árvore de pastas.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Não foi possível ler esta pasta do sistema reparado. Consulte os Logs para ver o erro do helper.</translation>
+    </message>
 </context>
 </TS>

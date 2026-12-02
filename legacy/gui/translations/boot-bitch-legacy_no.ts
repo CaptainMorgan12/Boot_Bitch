@@ -4719,5 +4719,17 @@ Kommandoen ble ikke startet.</translation>
         <source>default</source>
         <translation>standard</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Velg en mappe fra det reparerte systemet</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>Det valgte reparasjonsfilsystemet er montert skrivebeskyttet under hele nettleserøkten. Monteringen frigjøres når nettleseren stenger; vertsfilsystemet brukes aldri som mappetre.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Kan ikke lese denne reparerte systemmappen. Se logger for hjelperfeilen.</translation>
+    </message>
 </context>
 </TS>

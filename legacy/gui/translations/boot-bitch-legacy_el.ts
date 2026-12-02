@@ -4719,5 +4719,17 @@ The command was not started.</source>
         <source>default</source>
         <translation>προκαθορισμένο</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Επιλέξτε ένα φάκελο από το επισκευασμένο σύστημα</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>Το επιλεγμένο σύστημα αρχείων επισκευής είναι τοποθετημένο μόνο για ανάγνωση για όλη τη συνεδρία περιήγησης. Η προσάρτηση απελευθερώνεται όταν κλείνει ο περιηγητής· το σύστημα αρχείων host δεν χρησιμοποιείται ποτέ ως δέντρο φακέλου.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Αδυναμία ανάγνωσης αυτού του φακέλου του επισκευασμένου συστήματος. Δείτε τα αρχεία καταγραφής για το σφάλμα του βοηθού.</translation>
+    </message>
 </context>
 </TS>

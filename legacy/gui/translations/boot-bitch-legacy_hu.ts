@@ -4719,5 +4719,17 @@ A parancs még nem kezdődött el.</translation>
         <source>default</source>
         <translation>alapértelmezés</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Válasszon egy mappát a javított rendszerből</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>A kiválasztott javítófájlrendszer csak olvasható módban csatlakoztatott a teljes böngészési munkamenet során. A csatlakoztatás felszabadul, amikor a böngésző bezárul; a gazdagép fájlrendszerét soha nem használjuk mappafaként.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Nem sikerült elolvasni ezt a javított rendszermappát. Tekintse meg a Logs naplókat a segítő hibájához.</translation>
+    </message>
 </context>
 </TS>

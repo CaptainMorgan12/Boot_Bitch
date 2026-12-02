@@ -348,15 +348,25 @@ private slots:
     // button requests the level-2 picker at the entered path (the dialog
     // closes; the picker's Choose This Folder re-opens the entry dialog).
     void fileCopyBrowseEntryBrowse();
-    // Level-2 picker navigation actions (Up / Open Selected / Refresh):
-    // each issues the next read-only browse-target request; the picker STAYS
-    // OPEN (disabled/busy) and the response updates it in place — round 59.
-    // Round 60: the response is driven to completion synchronously while the
-    // picker stays visible (legacyFileCopyBrowsePump), so the update can
-    // never land in a hidden/new dialog instance.
+    // Level-2 picker navigation actions (Up / Open Selected / Refresh).
+    // Round 21b (L4): each navigation step rides ONE read-only browse-session
+    // helper request per dialog (the modern runRepairFolderBrowser parity) —
+    // the next path travels through the legacy menu-answer file and the
+    // picker STAYS OPEN (disabled/busy) while the next listing streams in;
+    // helperLine's session branch updates it in place.  The response is
+    // driven synchronously while the picker stays visible
+    // (legacyFileCopyBrowseSessionPump), so the update can never land in a
+    // hidden/new dialog instance (the round-60 discipline).
     void fileCopyBrowsePickerUp();
     void fileCopyBrowsePickerOpen();
     void fileCopyBrowsePickerRefresh();
+    // Round 21b (L4): issues the ONE read-only browse-session helper request
+    // for the whole folder-picker dialog (the modern runRepairFolderBrowser
+    // parity): prepare the mount once, stream the per-step listings, and
+    // release on close.  The first listing is issued through a zero timer so
+    // it runs INSIDE the picker's exec loop (the round-60 rule — a modal Qt3
+    // exec loop delivers QTimer events but not the QProcess completion).
+    void fileCopyBrowseSessionStart();
     void showHelpPopup(const QString &href);
     void toolListHeaderClicked(int column);
     int toolIndexForTitle(const QString &title) const;
@@ -676,6 +686,13 @@ private:
                                   const QString &root, const QString &fstype,
                                   const QString &uuid = QString::null);
     bool startFileCopyCommand(bool realCopy);
+    // Round 21b (L4): the completion hook for the ONE browse-session helper
+    // request per dialog.  The per-step listings stream through helperLine's
+    // session branch while the session runs; this hook only resolves the
+    // session's end state (a session that died while the picker awaited its
+    // next listing re-enables the picker with the previous listing and the
+    // honest failure warning; a session ended by BROWSE_END after the picker
+    // closed is dropped quietly — never rebuilt from the transcript).
     void handleFileCopyBrowseResult(const std::string &transcript, bool ok);
     // The level-1 destination-entry dialog (modern repairDestinationDialog
     // parity): entry field + Browse repair folders... + OK/Cancel (round 68:
@@ -685,27 +702,43 @@ private:
     // its chosen path); a null string starts from the staged destination or
     // /home.
     void fileCopyBrowseEntry(const QString &initial);
-    // Round 60: builds the level-2 picker ONCE and keeps it up (visible,
-    // greyed while each request is in flight) for the whole browse session.
-    // The first read-only browse-target listing is issued through a zero
-    // timer so it runs INSIDE the picker's exec loop; the level-1 entry
+    // Round 21b (L4): builds the level-2 picker ONCE and keeps it up for the
+    // whole browse-session dialog (visible, greyed while each listing is in
+    // flight).  The ONE read-only browse-session request is issued through a
+    // zero timer so it runs INSIDE the picker's exec loop; the level-1 entry
     // dialog hands over directly with no blank background window in between.
     void openFileCopyBrowsePicker();
-    // Issues the next read-only browse-target helper request for a level-2
-    // navigation action.  Round 60: after a successful start the completion
-    // is pumped to delivery while the picker stays visible
-    // (legacyFileCopyBrowsePump) — Qt 3.3.7 does not deliver the QProcess
-    // completion through the picker's modal exec loop on the rig, so the
-    // round-59 passive wait left the picker disabled until the user closed
-    // it (the response then rebuilt a NEW dialog — the wrong instance).
-    void legacyFileCopyBrowseIssue(const QString &path);
-    // Bounded request-to-response pump for an in-flight browse-target
-    // request (processEvents + QProcess::isRunning(), whose Qt 3.3.7
-    // implementation synchronously reaps the child and triggers the
-    // sigchld-pipe processExited delivery).  On the deadline the request is
+    // Sends the next navigation step to the running browse session: writes
+    // the raw path into the mode-600 menu-answer file (the helper's
+    // legacy_answer_file_read_record consumes it), then pumps until the next
+    // BROWSE_READY resolves the picker.  A session that is not alive starts a
+    // fresh one at the current folder.
+    void legacyFileCopyBrowseNavigate();
+    // Bounded response pump for one browse-session navigation step: re-enters
+    // the event loop (processEvents delivers the streamed BROWSE records;
+    // QProcess::isRunning()'s Qt 3.3.7 implementation synchronously reaps the
+    // child and triggers the sigchld-pipe processExited delivery via
+    // pollFinished — the round-60 rule) until the next listing resolves the
+    // awaiting latch or the helper dies.  On the deadline the request is
     // cancelled and the picker resolves to the previous listing with the
     // failure warning — the disabled-while-in-flight state always resolves.
-    void legacyFileCopyBrowsePump();
+    void legacyFileCopyBrowseSessionPump();
+    // Bounded wait for the browse session's helper to finish (BROWSE_END was
+    // written on the close/refresh path).  Returns true when the helper
+    // finished, false on the deadline.
+    bool legacyFileCopyBrowseWaitFinished(int seconds);
+    // Commits one listing into the open picker (the modern commitListing
+    // parity): the path label, the folder list, the Up/Choose states and the
+    // status line; hadError keeps the previous listing and the honest error
+    // wording.  The READY that always follows a BROWSE_ERROR for the same
+    // folder is absorbed (the error presentation stays until a real listing
+    // lands).
+    void commitFileCopyBrowseListing(const QString &path, bool hadError);
+    // helperLine's browse-session branch: consumes the streamed
+    // BROWSE_ENTRY/BROWSE_READY/BROWSE_ERROR records live (the modern
+    // outputLineSink parity); the records never enter the transcript or the
+    // log register.
+    void handleFileCopyBrowseSessionLine(const QString &line);
     void updateChrootShellState();
     void updateChrootShellMode();
     // Round 27 (Debian Legacy #8): stick-to-bottom append for the shell
@@ -1234,22 +1267,34 @@ private:
     bool m_fileCopyBrowseEntryBrowse;
     // The level-2 folder picker currently open plus its folder list; valid
     // only while openFileCopyBrowsePicker() runs the picker's exec() loop.
-    // Round 59 (picker persistence): the navigation slots keep the picker
-    // OPEN (disabled/busy) while the next read-only browse-target request is
-    // in flight and handleFileCopyBrowseResult() updates the list in place —
-    // no close/reopen flicker. m_fileCopyBrowsePickerHint / ...PickerUp are
-    // the in-place-updated children; m_fileCopyBrowsePickerAwaiting latches
-    // the in-flight navigation request.  Round 60: the request is pumped to
-    // completion inside the open picker (legacyFileCopyBrowsePump), so the
-    // response can never rebuild a second dialog; m_fileCopyBrowsePickerLate
-    // swallows the late completion of a request the pump timed out and
-    // cancelled (the failure was already reported and the picker re-enabled).
+    // Round 21b (L4): the whole dialog rides ONE browse-session helper
+    // request (m_fileCopyBrowseSession); the navigation slots keep the picker
+    // OPEN (disabled/busy) while the next listing streams in and
+    // commitFileCopyBrowseListing() updates it in place — no close/reopen
+    // flicker.  m_fileCopyBrowsePickerHint / ...PickerUp / ...PickerChoose /
+    // ...PickerStatus are the in-place-updated children;
+    // m_fileCopyBrowsePickerAwaiting latches the in-flight navigation step;
+    // m_fileCopyBrowsePickerLate swallows the late completion of a session
+    // the pump timed out and cancelled (the failure was already reported and
+    // the picker re-enabled); m_fileCopyBrowsePendingNames buffers the
+    // streamed BROWSE_ENTRY names until the BROWSE_READY marker commits them;
+    // m_fileCopyBrowseChosenPath is the last COMMITTED folder (a Choose click
+    // can never race a not-yet-committed listing — the review finding-1
+    // class); m_fileCopyBrowseErrorPath absorbs the READY that follows an
+    // ERROR for the same folder.
     QDialog *m_fileCopyBrowsePickerDialog;
     QListView *m_fileCopyBrowsePickerList;
     QLabel *m_fileCopyBrowsePickerHint;
     QPushButton *m_fileCopyBrowsePickerUp;
+    QPushButton *m_fileCopyBrowsePickerChoose;
+    QLabel *m_fileCopyBrowsePickerStatus;
     bool m_fileCopyBrowsePickerAwaiting;
     bool m_fileCopyBrowsePickerLate;
+    bool m_fileCopyBrowseSession;
+    QStringList m_fileCopyBrowsePendingNames;
+    QString m_fileCopyBrowseChosenPath;
+    QString m_fileCopyBrowseErrorPath;
+    bool m_fileCopyBrowseFallbackToRootDone;
     QString m_lastDiagnosticKey;
     QString m_lastDiagnosticIdentity;
     // Round 41: per-key USER-RUN latch (modern parity) — the set of diagnostic

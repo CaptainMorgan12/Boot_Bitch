@@ -2691,24 +2691,44 @@ run_chroot_shell()
 # only the four record-breaking bytes (%, TAB, CR, LF); the Qt3 picker
 # decodes them inline.  A directory whose name embeds a newline stays
 # unlistable on the Qt3 picker (documented deviation).
-browse_target_directory()
+#
+# Round 21b (L4): the listing is factored into legacy_browse_listing_emit —
+# the per-step emitter the per-request browse_target_directory verb AND the
+# browse-session loop share.  The emit carries the round-6/round-4 guards
+# from the modern browse_target_directory_emit: a released-mount detach
+# must never list a silently empty folder, and a fstab subvolume whose
+# read-only mount FAILED this session must never list as an empty folder
+# (the honest per-step error names the mount failure instead).  Returns 0
+# and emits the percent-encoded BROWSE_ENTRY records, or returns 1 with the
+# honest reason in BROWSE_EMIT_ERROR (never `fail` — the browse SESSION
+# catches a per-step failure and keeps serving the loop).
+legacy_browse_listing_emit()
 {
     local virtual_path="$1" candidate root_real candidate_real entry name encoded
-    validate_browse_virtual_path "$virtual_path"
-    need find
-
-    prepare_target ro
-    maybe_mount_target_path "$virtual_path" ro
-
+    local failed_mp
+    BROWSE_EMIT_ERROR=""
+    if [[ -n "${MOUNT_BASE:-}" ]] && ! path_is_mountpoint "$MOUNT_BASE"; then
+        BROWSE_EMIT_ERROR="The folder browser's target mount was released (it is no longer attached); close and reopen the folder browser."
+        return 1
+    fi
+    for failed_mp in ${BROWSE_SUBVOL_MOUNT_FAILURES}; do
+        [[ -n "$failed_mp" ]] || continue
+        if [[ "$virtual_path" == "$failed_mp" || "$virtual_path" == "$failed_mp"/* ]]; then
+            BROWSE_EMIT_ERROR="The target's $failed_mp filesystem could not be mounted read-only."
+            return 1
+        fi
+    done
     candidate="$TARGET_ROOT$virtual_path"
-    [[ -d "$candidate" && ! -L "$candidate" ]] \
-        || fail "Repair-system folder does not exist: $virtual_path"
+    if [[ ! -d "$candidate" || -L "$candidate" ]]; then
+        BROWSE_EMIT_ERROR="Repair-system folder does not exist: $virtual_path"
+        return 1
+    fi
     root_real="$(realpath_existing "$TARGET_ROOT")" \
-        || fail "Unable to resolve mounted target root."
+        || { BROWSE_EMIT_ERROR="Unable to resolve mounted target root."; return 1; }
     candidate_real="$(realpath_existing "$candidate")" \
-        || fail "Unable to resolve repair-system folder: $virtual_path"
+        || { BROWSE_EMIT_ERROR="Unable to resolve repair-system folder: $virtual_path"; return 1; }
     path_within "$candidate_real" "$root_real" \
-        || fail "Repair-system folder escapes the selected target through a symlink: $virtual_path"
+        || { BROWSE_EMIT_ERROR="Repair-system folder escapes the selected target through a symlink: $virtual_path"; return 1; }
 
     while IFS= read -r -d '' entry; do
         name="${entry##*/}"
@@ -2717,6 +2737,110 @@ browse_target_directory()
         encoded="$(printf '%s' "$name" | sed -e 's/%/%25/g' -e 's/\t/%09/g' -e 's/\r/%0D/g' -e 's/\n/%0A/g' | tr -d '\n')"
         printf 'BROWSE_ENTRY\t%s\n' "$encoded"
     done < <(find "$candidate_real" -mindepth 1 -maxdepth 1 -type d ! -type l -print0)
+}
+
+# Round 21b (L4, the rig-caught port gap): the modern path_is_mountpoint()
+# reads /proc/self/mountinfo, which the Etch 2.6.18 kernel does not have
+# (mountinfo landed in 2.6.26) — the browse-session's released-mount guard
+# then fired on EVERY Etch browse with the false "target mount was released"
+# error while the mount was attached.  The Etch-correct probe parses the
+# shared legacy_mountinfo_table (compat.sh), which falls back to /proc/mounts
+# on the pre-mountinfo kernel — the same fallback the findmnt shim uses.
+# The `function` form marks this as a deliberate override of the ported
+# modern definition (the helper_menu_prompt mechanism); the last definition
+# wins at runtime.
+function path_is_mountpoint {
+    local target="$1" found=""
+    [[ -n "$target" ]] || return 1
+    found="$(legacy_mountinfo_table 2>/dev/null \
+        | awk -F '\t' -v p="$target" '$2 == p {print $2}' | head -n1 || true)"
+    [[ -n "$found" ]]
+}
+
+# The obsolete per-request listing verb.  Kept for the registered contracts
+# that still drive the percent-encoded record format directly
+# (legacy/tests/test-smoke.sh, the record-format block; the gui-contract's
+# overlay pins) — the legacy GUI picker rides the browse-session below.
+browse_target_directory()
+{
+    local virtual_path="$1"
+    validate_browse_virtual_path "$virtual_path"
+    need find
+
+    # Every browse request gets its own temporary read-only target mount.  No
+    # target path is left mounted when this request exits, including on error.
+    prepare_target ro
+    maybe_mount_target_path "$virtual_path" ro
+
+    legacy_browse_listing_emit "$virtual_path" \
+        || fail "${BROWSE_EMIT_ERROR:-Repair-system folder does not exist: $virtual_path}"
+}
+
+# Round 21b (L4): the legacy browse-SESSION — the U7 modern
+# run_browse_target_session parity over the Qt3 answer-FILE channel.  ONE
+# temporary read-only target mount for the WHOLE browse dialog, released
+# when the session ends (never a per-click mount + tree walk); the listing
+# is incremental per navigation step (a bounded single-folder find over the
+# already-mounted tree, sub-second per click).  The ported modern loop reads
+# its next path from the session protocol pipe (helper_menu_read_answer),
+# which the Qt3 GUI cannot deliver — the legacy channel is the mode-600
+# menu-answer file (BOOT_BITCH_LEGACY_MENU_ANSWER_FILE): the GUI writes the
+# raw next path (or BROWSE_END) plus a single newline on each navigation
+# action, and this loop consumes it through legacy_answer_file_read_record
+# with the MENU_ANSWER_WINDOW_SECONDS window and the round-101 cancel-
+# surface poll (the helper_menu_prompt pattern).  The `function` form marks
+# this as a deliberate override of the ported modern definition (the
+# helper_menu_prompt mechanism); the last definition wins at runtime.  The
+# read-only contract is untouched: nothing is ever written while browsing,
+# and the mount is released by the shared EXIT cleanup with a plain
+# non-lazy umount when the loop returns.
+function run_browse_target_session {
+    local virtual_path="$1" answer="" deadline=0 now=0
+    validate_browse_virtual_path "$virtual_path"
+    need find
+    # A browse session is channel-driven: without the GUI's menu-answer
+    # file there is nobody to answer the navigation steps.
+    [[ -n "${BOOT_BITCH_LEGACY_MENU_ANSWER_FILE:-}" ]] \
+        || fail "The folder browser needs the interactive session channel."
+
+    prepare_target ro
+    maybe_mount_target_path "$virtual_path" ro
+
+    while :; do
+        # The incremental listing for the current path; a folder that
+        # disappeared mid-session (or a failed subvolume mount) reports the
+        # honest per-step error and the loop keeps serving (never kills the
+        # session).
+        if ! legacy_browse_listing_emit "$virtual_path"; then
+            printf 'BROWSE_ERROR\t%s\t%s\n' "$virtual_path" "${BROWSE_EMIT_ERROR:-unknown}"
+        fi
+        printf 'BROWSE_READY\t%s\n' "$virtual_path"
+        answer=""
+        deadline=$(( $(shell_now_epoch) + MENU_ANSWER_WINDOW_SECONDS ))
+        while :; do
+            if legacy_answer_file_read_record; then
+                answer="$LEGACY_ANSWER_RAW"
+                break
+            fi
+            # Round 101 (abort parity): the GUI's cancel surface stops a
+            # browse session exactly like a menu wait.
+            if legacy_cancel_requested; then
+                return 0
+            fi
+            now="$(shell_now_epoch)"
+            (( now >= deadline )) && break
+            # The browse navigation wants sub-second per-click latency, so
+            # the poll tick is 0.2 s; the pacing runs as a BACKGROUND job
+            # reaped by `wait` (the round-46 pattern — a foreground sleep
+            # killed by the tree-TERM leaks the bash 3.1 "Terminated" notify
+            # into the merged transcript).
+            sleep 0.2 & wait $! || true
+        done
+        [[ -n "$answer" ]] || return 0
+        [[ "$answer" == "BROWSE_END" ]] && return 0
+        validate_browse_virtual_path "$answer" || return 1
+        virtual_path="$answer"
+    done
 }
 
 # Etch's apt(8) predates the apt command frontend (Debian 4.0 ships apt 0.6

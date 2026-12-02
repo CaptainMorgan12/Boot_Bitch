@@ -4719,5 +4719,17 @@ Komut başlamadı.</translation>
         <source>default</source>
         <translation>varsayılan varsayılan varsayılan varsayılan varsayılan</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Onarılan sistemden bir klasör seçin</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>Seçilen onarım dosya sistemi, tüm göz atma oturumu boyunca salt okunur olarak bağlanır. Tarayıcı kapandığında bağlama serbest bırakılır; ana makine dosya sistemi asla klasör ağacı olarak kullanılmaz.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Bu onarılmış sistem klasörü okunamıyor. Yardımcı hatası için günlükleri inceleyin.</translation>
+    </message>
 </context>
 </TS>

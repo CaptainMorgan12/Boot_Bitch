@@ -4719,5 +4719,17 @@ Het commando is niet gestart.</translation>
         <source>default</source>
         <translation>standaard</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Kies een map uit het gerepareerde systeem</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>Het geselecteerde reparatiebestandssysteem is alleen-lezen gemount voor de hele browsesessie. De mount wordt vrijgegeven wanneer de browser sluit; het hostbestandssysteem wordt nooit gebruikt als mappenboom.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Kan deze gerepareerde systeemmap niet lezen. Raadpleeg Logs voor de helperfout.</translation>
+    </message>
 </context>
 </TS>

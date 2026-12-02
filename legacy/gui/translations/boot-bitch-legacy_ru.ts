@@ -4719,5 +4719,17 @@ The command was not started.</source>
         <source>default</source>
         <translation>по умолчанию</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Выберите папку из отремонтированной системы</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>Выбранная файловая система отремонтированной системы смонтирована только для чтения на протяжении всего сеанса просмотра. Монтирование освобождается, когда браузер закрывается; файловая система хоста никогда не используется в качестве дерева папок.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Невозможно прочитать эту папку отремонтированной системы. См. журналы для сведений об ошибке помощника.</translation>
+    </message>
 </context>
 </TS>

@@ -4719,5 +4719,17 @@ Comanda nu a început.</translation>
         <source>default</source>
         <translation>implicit</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Alegeți un dosar din sistemul reparat</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>Sistemul de fișiere al sistemului reparat selectat este montat doar pentru citire pe toată durata sesiunii de navigare. Montarea este eliberată atunci când browserul se închide; sistemul de fișiere al gazdei nu este niciodată folosit ca arbore de foldere.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Nu se poate citi acest dosar al sistemului reparat. Consultați jurnalele pentru eroarea ajutorului.</translation>
+    </message>
 </context>
 </TS>

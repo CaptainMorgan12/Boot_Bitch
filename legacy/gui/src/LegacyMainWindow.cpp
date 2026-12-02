@@ -2774,7 +2774,8 @@ bool LegacyMainWindow::applyCommandTranscriptMapped(const ParsedTranscript &pars
         }
         full = true;
     } else if (m_pendingVerb == QString::fromLatin1("copy-preview")
-               || m_pendingVerb == QString::fromLatin1("browse-target")) {
+               || m_pendingVerb == QString::fromLatin1("browse-target")
+               || m_pendingVerb == QString::fromLatin1("browse-session")) {
         return false; // read-only
     } else if (!commandOk && !cancelled) {
         // Round 43 (the modern mirror — the user's Fedora finding): a genuine
@@ -3797,8 +3798,12 @@ LegacyMainWindow::LegacyMainWindow(QWidget *parent, const char *name)
       m_fileCopyBrowsePickerList(0),
       m_fileCopyBrowsePickerHint(0),
       m_fileCopyBrowsePickerUp(0),
+      m_fileCopyBrowsePickerChoose(0),
+      m_fileCopyBrowsePickerStatus(0),
       m_fileCopyBrowsePickerAwaiting(false),
       m_fileCopyBrowsePickerLate(false),
+      m_fileCopyBrowseSession(false),
+      m_fileCopyBrowseFallbackToRootDone(false),
       m_logEntryKind(LogEntry::Application),
       m_updatingSelection(false),
       m_running(false),
@@ -13202,6 +13207,16 @@ void LegacyMainWindow::helperLine(const QString &line)
             return;
         }
     }
+    // Round 21b (L4): the browse-session records stream live into the open
+    // picker (the modern outputLineSink parity) — they never enter the
+    // transcript, the log register or the result pane.
+    if (m_fileCopyBrowseSession
+        && (line.startsWith(QString::fromLatin1("BROWSE_ENTRY\t"))
+            || line.startsWith(QString::fromLatin1("BROWSE_READY\t"))
+            || line.startsWith(QString::fromLatin1("BROWSE_ERROR\t")))) {
+        handleFileCopyBrowseSessionLine(line);
+        return;
+    }
     m_transcript += line;
     m_transcript += QString::fromLatin1("\n");
     // Round 108 (0.2.30 #10, modern parity): the combined diagnostic run also
@@ -15007,6 +15022,23 @@ void LegacyMainWindow::runPopupFloorDrill()
                                                         Qt::Key_Escape, 0, 0));
     qApp->processEvents();
 
+    // Round 21b (L4): the file-copy browse pickers joined the drill — the
+    // level-1 destination-entry dialog and the level-2 folder picker (the
+    // browse-session port's popup-geometry acceptance).  The picker opens
+    // without a helper round-trip in smoke mode (the session start is
+    // smoke-guarded), so the drill measures the real construction-time
+    // geometry: the heading/description rows, the content-derived floor and
+    // the resize clamp.
+    m_smokePopupFloorExpect = QString::fromLatin1("legacy-file-copy-destination");
+    QTimer::singleShot(150, this, SLOT(popupFloorDrillTimer()));
+    fileCopyBrowseEntry(QString::null);
+
+    m_smokePopupFloorExpect = QString::fromLatin1("legacy-file-copy-browse");
+    QTimer::singleShot(150, this, SLOT(popupFloorDrillTimer()));
+    m_fileCopyBrowseMode = 0;
+    m_fileCopyBrowsePath = QString::fromLatin1("/home");
+    openFileCopyBrowsePicker();
+
     if (!m_smokePopupFloorOk) {
         appendLog(QString::fromLatin1(
             "smoke popup-floor drill problems:\n%1").arg(m_smokePopupFloorReport));
@@ -15066,7 +15098,9 @@ void LegacyMainWindow::reassertPopupFloors()
             || name == QString::fromLatin1("legacy-confirm")
             || name == QString::fromLatin1("legacy-usage-help")
             || name == QString::fromLatin1("legacy-repair-result")
-            || name == QString::fromLatin1("smoke-floor-terminal")) {
+            || name == QString::fromLatin1("smoke-floor-terminal")
+            || name == QString::fromLatin1("legacy-file-copy-destination")
+            || name == QString::fromLatin1("legacy-file-copy-browse")) {
             static_cast<LegacyFlooredDialog *>(widget)->reassertFloor();
         }
     }
@@ -15133,19 +15167,54 @@ void LegacyMainWindow::recordPopupFloorMeasurement(QString &report,
     }
     // The hug walk: narrow (the floor width) then wide (the opening) —
     // the height follows the re-wrapped content both ways with the bottom
-    // edge on the button row.
-    dialog->resize(achievedW, 1);
-    qApp->sendPostedEvents();
-    qApp->processEvents();
-    const int narrowH = dialog->height();
-    dialog->resize(openW, 1);
-    qApp->sendPostedEvents();
-    qApp->processEvents();
-    const int wideH = dialog->height();
-    const bool hugOk = narrowH >= achievedH - 4 && wideH >= narrowH;
-    report += QString::fromLatin1("; hug narrowH=%1 wideH=%2 %3")
-        .arg(narrowH).arg(wideH)
-        .arg(hugOk ? QString::fromLatin1("ok") : QString::fromLatin1("FAIL"));
+    // edge on the button row.  Round 21b (L4): the assertion is
+    // wrapping-body-aware — the old directional `wideH >= narrowH` encodes
+    // the single-line confirm shape and FAILS every dialog whose wrapped
+    // description is TALLER at the narrow floor width than at the wide
+    // opening (the unlock popup and the file-copy browse dialogs hug
+    // correctly; the condition was wrong for them).  The real contract is
+    // the comment's own: at BOTH widths the height hugs the content — the
+    // bottom edge sits on the button row with no dead gap and no clipping
+    // (the gap range checked per width).
+    bool hugOk = true;
+    QString hugReport;
+    for (int walk = 0; walk < 2 && hugOk; ++walk) {
+        dialog->resize(walk == 0 ? achievedW : openW, 1);
+        qApp->sendPostedEvents();
+        qApp->processEvents();
+        const int walkH = dialog->height();
+        int walkButtonBottom = -1;
+        QObjectList *walkButtons = dialog->queryList("QPushButton");
+        for (uint walkIndex = 0; walkButtons
+             && walkIndex < walkButtons->count(); ++walkIndex) {
+            QPushButton *walkButton =
+                (QPushButton *)walkButtons->at(walkIndex);
+            if (!walkButton->isVisible()) {
+                continue;
+            }
+            const int bottom = walkButton->mapTo(dialog, QPoint(0, 0)).y()
+                + walkButton->height();
+            walkButtonBottom = QMAX(walkButtonBottom, bottom);
+        }
+        int walkGap = 0;
+        if (walkButtonBottom >= 0) {
+            walkGap = walkH - walkButtonBottom
+                - (dialog->layout() ? dialog->layout()->margin() : 8);
+        }
+        const bool walkOk = walkButtonBottom < 0
+            || (walkGap >= 0 && walkGap <= 10);
+        if (!walkOk) {
+            hugOk = false;
+        }
+        hugReport += QString::fromLatin1(" %1:%2(%3)")
+            .arg(walk == 0 ? QString::fromLatin1("narrowH")
+                           : QString::fromLatin1("wideH"))
+            .arg(walkH).arg(walkButtonBottom < 0
+                ? QString::fromLatin1("no-buttons") : QString::number(walkGap));
+    }
+    report += QString::fromLatin1("; hug %1")
+        .arg(hugOk ? QString::fromLatin1("ok")
+                   : QString::fromLatin1("FAIL") + hugReport);
     if (!hugOk) {
         m_smokePopupFloorOk = false;
     }
@@ -18830,7 +18899,8 @@ void LegacyMainWindow::fileCopyDirectionChanged()
 // Browse Target Folders... (modern browseFileCopyDestination): Repair -> Host
 // picks a host folder through QFileDialog; Host -> Repair walks the selected
 // repair tree one directory view at a time through the helper's read-only
-// browse-target verb (BROWSE_ENTRY records, base64-encoded names).
+// browse-session verb (ONE read-only mount per dialog; BROWSE_ENTRY records,
+// raw percent-encoded names on the legacy port).
 void LegacyMainWindow::fileCopyBrowse()
 {
     if (m_running) {
@@ -18911,8 +18981,9 @@ void LegacyMainWindow::fileCopyBrowseEntry(const QString &initial)
         heading->setMaximumWidth(520);
         layout->addWidget(heading);
         QLabel *description = new QLabel(tr(
-            "Browse folders from the selected repaired system through "
-            "temporary read-only mounts. Nothing is written while browsing, "
+            "The selected repair filesystem is mounted read-only for the "
+            "whole browse session. The mount is released when the browser "
+            "closes; the host filesystem is never used as the folder tree, "
             "and the guarded copy validates the chosen path again before any "
             "write."), &dialog);
         enableLabelWordWrap(description);
@@ -18927,7 +18998,7 @@ void LegacyMainWindow::fileCopyBrowseEntry(const QString &initial)
         pathRow->addWidget(m_fileCopyBrowseEntryEdit, 1);
         QPushButton *browse = makeButton(tr("Browse repair folders..."), &dialog);
         QToolTip::add(browse, tr(
-            "Open a read-only folder view; the target is unmounted after each listing."));
+            "Open a read-only folder view; the mount is released when the browser closes."));
         // Qt 3.3.7 QDialog::accept()/reject()/done() are all protected: the
         // closing slot is reached through the metaobject (the signal->slot
         // connection), while the member slot only latches the Browse intent.
@@ -19025,10 +19096,10 @@ void LegacyMainWindow::fileCopyBrowseEntryBrowse()
 }
 
 // Browse... on the repaired-system SOURCE side (Repair -> Host, modern
-// browseFileCopySource parity): the same read-only browse-target picker as the
+// browseFileCopySource parity): the same read-only browse-session picker as the
 // destination browse, but the chosen folder is staged as a source instead of
 // filling the destination edit. Needs a committed repair target (the helper
-// mounts that target read-only per request).
+// mounts that target read-only for the one browse session).
 void LegacyMainWindow::fileCopyBrowseSource()
 {
     if (m_running) {
@@ -19084,37 +19155,20 @@ static void browsePumpSleep()
     }
 }
 
-// The browse-target transcript drives the folder picker: immediate
-// subdirectories arrive as BROWSE_ENTRY records (the legacy port emits the
-// raw percent-encoded name). The user can step into a folder, move up, or
-// choose the current folder as the destination.
-static QStringList legacyBrowseEntriesFromTranscript(const std::string &transcript)
-{
-    QStringList entries;
-    const QStringList lines = QStringList::split(QString::fromLatin1("\n"),
-                                                fromStd(transcript), false);
-    for (QStringList::ConstIterator it = lines.begin(); it != lines.end(); ++it) {
-        if (!(*it).startsWith(QString::fromLatin1("BROWSE_ENTRY\t"))) {
-            continue;
-        }
-        entries.append(legacyPercentDecode((*it).mid(13)));
-    }
-    entries.sort();
-    return entries;
-}
-
+// Round 21b (L4): the browse-SESSION completion hook.  The picker dialog is
+// created ONCE by openFileCopyBrowsePicker() and the whole dialog rides ONE
+// read-only browse-session helper request; the per-step listings stream
+// through helperLine's session branch (handleFileCopyBrowseSessionLine)
+// while the session runs, so this completion hook only resolves the
+// session's end state.  A session that died while the picker awaited its
+// next listing re-enables the picker with the previous listing and the
+// honest failure warning (the user can retry or cancel); a session ended by
+// BROWSE_END after the picker closed is dropped quietly — the browse
+// surface is never rebuilt from a stale transcript (the round-60 rule).
 void LegacyMainWindow::handleFileCopyBrowseResult(const std::string &transcript,
                                                   bool ok)
 {
-    // Round 59/60 (picker persistence): the picker dialog is created ONCE by
-    // openFileCopyBrowsePicker() and every browse-target response — the first
-    // listing and each navigation (Up / Open Selected / Refresh) — updates
-    // that SAME visible dialog in place (re-enable, refresh the list, path
-    // label and Up state), never a rebuilt second dialog.  Round 60: the
-    // request is pumped to completion inside the open picker
-    // (legacyFileCopyBrowsePump), so this handler always runs while the
-    // dialog pointer is live; a failed listing re-enables the picker with
-    // the previous listing so the user can retry or cancel.
+    m_fileCopyBrowseSession = false;
     if (m_fileCopyBrowsePickerDialog && m_fileCopyBrowsePickerAwaiting) {
         m_fileCopyBrowsePickerAwaiting = false;
         m_fileCopyBrowsePickerDialog->setEnabled(true);
@@ -19129,24 +19183,6 @@ void LegacyMainWindow::handleFileCopyBrowseResult(const std::string &transcript,
                 QMessageBox::Ok, QMessageBox::NoButton);
             return;
         }
-        if (m_fileCopyBrowsePickerList) {
-            m_fileCopyBrowsePickerList->clear();
-            const QStringList entries =
-                legacyBrowseEntriesFromTranscript(transcript);
-            for (QStringList::ConstIterator it = entries.begin();
-                 it != entries.end(); ++it) {
-                new QListViewItem(m_fileCopyBrowsePickerList, *it);
-            }
-        }
-        if (m_fileCopyBrowsePickerHint) {
-            m_fileCopyBrowsePickerHint->setText(
-                tr("Current repaired-system folder: %1")
-                    .arg(m_fileCopyBrowsePath));
-        }
-        if (m_fileCopyBrowsePickerUp) {
-            m_fileCopyBrowsePickerUp->setEnabled(
-                m_fileCopyBrowsePath != QString::fromLatin1("/"));
-        }
         return;
     }
     // The late completion of a browse request the pump timed out and
@@ -19156,27 +19192,20 @@ void LegacyMainWindow::handleFileCopyBrowseResult(const std::string &transcript,
         m_fileCopyBrowsePickerLate = false;
         return;
     }
-    if (!ok) {
-        // A listing failed while the picker was NOT awaiting (impossible in
-        // the round-60 flow: every request completes inside the open picker
-        // through legacyFileCopyBrowsePump).  Fail quiet and stay closed —
-        // never rebuild a new dialog from a stale response.
-        return;
-    }
-    // No picker is open and no request was in flight: a stale completion
-    // must never rebuild a NEW dialog instance (round 60 — this was the
-    // round-59 failure mode: the response landed after the user closed the
-    // picker and the old code created a second picker, so the refreshed list
-    // appeared in the WRONG window).  The browse surface stays closed.
+    // No picker is open and no listing was awaited: a completed session (the
+    // BROWSE_END close path) or a stale completion — never rebuild a dialog.
 }
 
-// Round 60: builds the level-2 picker ONCE and keeps it up for the whole
-// browse session.  The first read-only browse-target listing is issued
-// through a zero timer so it runs INSIDE the picker's exec loop (the picker
-// is already visible, greyed while in flight) — the level-1 entry dialog
-// hands over directly with no blank background window in between.
-// Stack-allocated picker (the config-editor pattern): every child is
-// parented to the stack dialog, so the whole browse-picker lifecycle
+// Round 21b (L4): builds the level-2 picker ONCE and keeps it up for the
+// whole browse-session dialog.  The ONE read-only browse-session request is
+// issued through a zero timer so it runs INSIDE the picker's exec loop (the
+// picker is already visible, greyed while the first listing is in flight) —
+// the level-1 entry dialog hands over directly with no blank background
+// window in between.  On every close path (Choose, Cancel, Escape, the
+// window close) the session is ended with BROWSE_END and its completion is
+// pumped so the helper releases the read-only mount before this function
+// returns.  Stack-allocated picker (the config-editor pattern): every child
+// is parented to the stack dialog, so the whole browse-picker lifecycle
 // stays inside this frame and nothing is heap-allocated without a parent.
 // (Qt3's static QInputDialog::getItem heap-allocates and deletes its
 // dialog around the modal exec; the stack dialog avoids that pattern.)
@@ -19188,6 +19217,25 @@ void LegacyMainWindow::openFileCopyBrowsePicker()
                           ? tr("Select repair-system source folder")
                           : tr("Select repair-system destination"));
     QVBoxLayout *pickerLayout = new QVBoxLayout(&picker, 10, 8);
+    // Round 21b (L4, the heading peg — the modern runRepairFolderBrowser
+    // rows): the wrapped heading + the session description follow the legacy
+    // entry-dialog conventions (wrapped labels, 520 max width, AlignTop).
+    QLabel *pickerHeading = new QLabel(
+        tr("Choose a folder from the repaired system"), &picker);
+    QFont pickerHeadingFont = pickerHeading->font();
+    pickerHeadingFont.setBold(true);
+    pickerHeadingFont.setPointSize(pickerHeadingFont.pointSize() + 2);
+    pickerHeading->setFont(pickerHeadingFont);
+    enableLabelWordWrap(pickerHeading);
+    pickerHeading->setMaximumWidth(520);
+    pickerLayout->addWidget(pickerHeading, 0, Qt::AlignTop);
+    QLabel *pickerDescription = new QLabel(tr(
+        "The selected repair filesystem is mounted read-only for the whole "
+        "browse session. The mount is released when the browser closes; the "
+        "host filesystem is never used as the folder tree."), &picker);
+    enableLabelWordWrap(pickerDescription);
+    pickerDescription->setMaximumWidth(520);
+    pickerLayout->addWidget(pickerDescription);
     QLabel *pickerHint = new QLabel(
         tr("Current repaired-system folder: %1").arg(m_fileCopyBrowsePath),
         &picker);
@@ -19202,13 +19250,14 @@ void LegacyMainWindow::openFileCopyBrowsePicker()
     // Round 57 (modern runRepairFolderBrowser parity): the navigation row
     // carries Up / Open Selected / Refresh (replacing the old
     // "(parent folder)" pseudo-entries and the single Open button), and the
-    // confirmation row carries Choose This Folder / Cancel.  Round 59: each
-    // navigation action issues the next read-only browse-target request
-    // through the member slot and KEEPS the picker open (disabled/busy while
-    // the request is in flight — the completion updates the list in place,
-    // see handleFileCopyBrowseResult); Choose This Folder accepts with the
-    // current folder (the destination mode then re-opens the level-1 entry
-    // dialog for the OK confirmation — the modern two-level workflow).
+    // confirmation row carries Choose This Folder / Cancel.  Round 21b (L4):
+    // each navigation action sends the next path through the browse-session
+    // answer channel and KEEPS the picker open (disabled/busy while the
+    // listing is in flight — the streamed completion updates the list in
+    // place, see commitFileCopyBrowseListing); Choose This Folder accepts
+    // with the COMMITTED folder (the destination mode then re-opens the
+    // level-1 entry dialog for the OK confirmation — the modern two-level
+    // workflow).
     QHBoxLayout *navigation = new QHBoxLayout(pickerLayout);
     navigation->setSpacing(6);
     QPushButton *upButton = makeButton(tr("Up"), &picker);
@@ -19223,10 +19272,17 @@ void LegacyMainWindow::openFileCopyBrowsePicker()
     navigation->addWidget(openButton);
     navigation->addWidget(refreshButton);
     // Round 153.2 (the complete audit): the content-derived width floor
-    // (the navigation row + the margins); the list grows — the free-
-    // vertical class (the modern picker exception).
-    picker.setFloor(QMAX(360, navigation->sizeHint().width()
-                         + 2 * pickerLayout->margin()), 320);
+    // (the widest fixed row + the margins); the list grows — the free-
+    // vertical class (the modern picker exception; no content hug, the
+    // list takes the vertical space).  Round 21b (L4): the wrapped
+    // heading/description rows join the floor derivation — the width floor
+    // from the widest fixed row, the height floor from the REAL wrapped
+    // description height at the opening width plus the fixed chrome (the
+    // §6 real-geometry discipline: the font-metrics boundingRect, never a
+    // wrapped-QLabel sizeHint).
+    const int floorWidth = QMAX(360, QMAX(navigation->sizeHint().width(),
+                                          pickerHeading->sizeHint().width())
+                                          + 2 * pickerLayout->margin());
     picker.setVerticalLocked(false);
     navigation->addStretch();
     QLabel *pickerStatus = new QLabel(
@@ -19240,17 +19296,47 @@ void LegacyMainWindow::openFileCopyBrowsePicker()
     QPushButton *pickerCancel = makeButton(tr("Cancel"), &picker);
     QPushButton *pickerChoose = makeButton(tr("Choose This Folder"), &picker);
     pickerChoose->setDefault(true);
+    // Round 21b (L4): Choose is disabled until the first listing commits (a
+    // Choose click can never race a not-yet-committed listing — the review
+    // finding-1 class) and while a listing is in flight.
+    pickerChoose->setEnabled(false);
     // Round 72 (modern parity, TUXEDO button order): Choose This Folder sits
     // LEFT of Cancel with the Choose default (the modern folder browser's
     // addUniformDialogButtons [Choose This Folder][Cancel] convention).
     pickerButtons->addWidget(pickerChoose);
     pickerButtons->addWidget(pickerCancel);
+    // The height floor: the fixed chrome plus the description's real
+    // wrapped height at the 520 opening width (the §6 measurement
+    // discipline — the font-metrics boundingRect, never a wrapped-QLabel
+    // sizeHint at its ~80-px probe width).  The list contributes TWO ROW
+    // heights, never its QListView::sizeHint — Qt3's QListView sizeHint is
+    // generously inflated even when empty (the round-25 class; using it
+    // blew the picker's floor open to 500 px and forced the opening taller).
+    {
+        QFontMetrics pickerMetrics(pickerDescription->fontMetrics());
+        const int descriptionWrap = QMAX(40, 520
+            - 2 * pickerLayout->margin());
+        const QRect wrapped = pickerMetrics.boundingRect(
+            0, 0, descriptionWrap, 1000000,
+            Qt::WordBreak | Qt::AlignLeft | Qt::AlignTop,
+            pickerDescription->text());
+        const int chrome = 2 * pickerLayout->margin()
+            + 6 * pickerLayout->spacing()
+            + pickerHeading->sizeHint().height()
+            + QMAX(pickerMetrics.lineSpacing(), wrapped.height())
+            + pickerHint->sizeHint().height()
+            + 2 * pickerList->fontMetrics().lineSpacing()
+            + navigation->sizeHint().height()
+            + pickerStatus->sizeHint().height()
+            + pickerButtons->sizeHint().height();
+        picker.setFloor(floorWidth, QMAX(320, chrome));
+    }
     QObject::connect(pickerCancel, SIGNAL(clicked()), &picker, SLOT(reject()));
     QObject::connect(pickerChoose, SIGNAL(clicked()), &picker, SLOT(accept()));
     // Qt 3.3.7 QDialog::accept()/reject()/done() are all protected.  Only the
     // confirmation row reaches the closing slots; each navigation action is
-    // wired to the member slot alone (the picker stays open — round 59) and
-    // the member slot latches the busy state in legacyFileCopyBrowseIssue().
+    // wired to the member slot alone (the picker stays open) and the member
+    // slot latches the busy state before the answer is sent.
     QObject::connect(upButton, SIGNAL(clicked()), this,
                      SLOT(fileCopyBrowsePickerUp()));
     QObject::connect(openButton, SIGNAL(clicked()), this,
@@ -19263,101 +19349,200 @@ void LegacyMainWindow::openFileCopyBrowsePicker()
     m_fileCopyBrowsePickerList = pickerList;
     m_fileCopyBrowsePickerHint = pickerHint;
     m_fileCopyBrowsePickerUp = upButton;
+    m_fileCopyBrowsePickerChoose = pickerChoose;
+    m_fileCopyBrowsePickerStatus = pickerStatus;
     m_fileCopyBrowsePickerAwaiting = false;
     m_fileCopyBrowsePickerLate = false;
+    m_fileCopyBrowseSession = false;
+    m_fileCopyBrowsePendingNames.clear();
+    m_fileCopyBrowseChosenPath = QString::null;
+    m_fileCopyBrowseErrorPath = QString::null;
+    m_fileCopyBrowseFallbackToRootDone = false;
     picker.resize(520, 380);
-    // The FIRST listing is issued through a zero timer so it runs inside the
-    // picker's own exec loop (a modal Qt3 exec loop delivers QTimer events;
-    // it does not deliver the QProcess completion — round 60, see
-    // legacyFileCopyBrowsePump).  The picker shows immediately and greys out
-    // while the listing is in flight — no blank window between the levels.
-    QTimer::singleShot(0, this, SLOT(fileCopyBrowsePickerRefresh()));
+    // The browse-session request is issued through a zero timer so it runs
+    // INSIDE the picker's own exec loop (a modal Qt3 exec loop delivers
+    // QTimer events; it does not deliver the QProcess completion — round 60,
+    // see legacyFileCopyBrowseSessionPump).  The picker shows immediately
+    // and greys out while the first listing is in flight — no blank window
+    // between the levels.  In smoke mode the session stays unstarted (the
+    // popup-floor drill measures the construction-time geometry without a
+    // helper round-trip).
+    if (!m_smokeMode) {
+        QTimer::singleShot(0, this, SLOT(fileCopyBrowseSessionStart()));
+    }
     const int pickerResult = picker.exec();
+    // End the browse session on EVERY close path (Choose, Cancel, Escape,
+    // the window close): the helper must release the read-only mount before
+    // this function returns.  BROWSE_END makes the session loop return; the
+    // bounded wait then drives the helper's completion (the modal loop is
+    // gone, so the normal signal path delivers it; the poll is the round-60
+    // safety net).
+    if (m_fileCopyBrowseSession && m_running) {
+        if (!m_promptAnswerFile.isEmpty()) {
+            writeMenuAnswerRecord(QString::fromLatin1("BROWSE_END"));
+        }
+        if (!legacyFileCopyBrowseWaitFinished(30) && m_runner) {
+            m_runner->cancel();
+            legacyFileCopyBrowseWaitFinished(10);
+        }
+    }
     m_fileCopyBrowsePickerDialog = 0;
     m_fileCopyBrowsePickerList = 0;
     m_fileCopyBrowsePickerHint = 0;
     m_fileCopyBrowsePickerUp = 0;
+    m_fileCopyBrowsePickerChoose = 0;
+    m_fileCopyBrowsePickerStatus = 0;
     m_fileCopyBrowsePickerAwaiting = false;
     m_fileCopyBrowsePickerLate = false;
+    m_fileCopyBrowseSession = false;
     if (pickerResult != QDialog::Accepted) {
         // Cancel (a navigation action never closes the picker; its
-        // completion updates the open dialog in place — rounds 59/60).
+        // completion updates the open dialog in place).
         return;
     }
-    // Choose This Folder with the current folder.
+    // Choose This Folder with the last COMMITTED folder (a Choose click can
+    // never carry a not-yet-committed path).
+    const QString chosen = m_fileCopyBrowseChosenPath.isEmpty()
+        ? m_fileCopyBrowsePath : m_fileCopyBrowseChosenPath;
     if (sourceMode) {
         // Stage the chosen in-chroot folder as a source (deduplicated),
         // exactly like the modern browseFileCopySource staging path.
-        if (!m_fileCopySources.contains(m_fileCopyBrowsePath)) {
-            m_fileCopySources.append(m_fileCopyBrowsePath);
+        if (!m_fileCopySources.contains(chosen)) {
+            m_fileCopySources.append(chosen);
             if (m_fileCopySourceList) {
-                new QListViewItem(m_fileCopySourceList, m_fileCopyBrowsePath);
+                new QListViewItem(m_fileCopySourceList, chosen);
             }
         }
         appendLog(tr(
             "Added repaired-system folder path to the Repair \xE2\x86\x92 "
             "Host staging list: %1. No copy occurred.")
-            .arg(m_fileCopyBrowsePath));
+            .arg(chosen));
         updateFileCopyTab();
         return;
     }
     // Destination mode: return the chosen folder to the level-1 entry dialog
     // (pre-filled) so OK confirms it — the modern two-level workflow.
-    fileCopyBrowseEntry(m_fileCopyBrowsePath);
+    fileCopyBrowseEntry(chosen);
 }
 
-// Issues the next read-only browse-target helper request for a navigation
-// action (Up / Open Selected / Refresh) or the picker's first listing.
-// Round 59 (picker persistence): the picker STAYS OPEN — the member slot
-// latches the in-flight state (awaiting + disabled/busy dialog) before the
-// request starts; handleFileCopyBrowseResult() re-enables and updates the
-// dialog in place when the listing lands.  Round 60: after a successful
-// start the completion is pumped to delivery while the picker stays visible
-// (legacyFileCopyBrowsePump) — Qt 3.3.7 does not deliver the QProcess
-// completion through the picker's modal exec loop on the rig, so the
-// round-59 passive wait left the picker disabled until the user closed it
-// and the response then rebuilt a NEW dialog (the wrong window).  The
-// dialog's accept()/reject()/done() are protected members and cannot be
-// called from here (Qt 3.3.7); only the confirmation row closes it.
-void LegacyMainWindow::legacyFileCopyBrowseIssue(const QString &path)
+// Round 21b (L4): issues the ONE read-only browse-session helper request for
+// the whole folder-picker dialog.  The first listing (the zero timer) and a
+// Refresh restart call this; a navigation step whose session died also
+// restarts here.  The picker STAYS OPEN — the member latches the in-flight
+// state (awaiting + disabled/busy dialog) before the request starts; the
+// streamed BROWSE records resolve it in place (handleFileCopyBrowseSessionLine).
+// The interactive flag hands the helper the legacy menu-answer file (the
+// answer channel the browse session consumes); a refused start un-latches so
+// the picker does not stay disabled.  The dialog's accept()/reject()/done()
+// are protected members and cannot be called from here (Qt 3.3.7); only the
+// confirmation row closes it.
+void LegacyMainWindow::fileCopyBrowseSessionStart()
 {
-    if (m_fileCopyBrowsePickerDialog) {
-        m_fileCopyBrowsePickerAwaiting = true;
-        m_fileCopyBrowsePickerDialog->setEnabled(false);
+    if (!m_fileCopyBrowsePickerDialog) {
+        return;
+    }
+    // A wedged/cancelled session may still own the helper: drive its
+    // completion before the fresh start (the round-60 discipline).
+    if (m_running) {
+        if (!legacyFileCopyBrowseWaitFinished(30) && m_runner) {
+            m_runner->cancel();
+            legacyFileCopyBrowseWaitFinished(10);
+        }
+        if (m_running) {
+            return;
+        }
+    }
+    m_fileCopyBrowseSession = true;
+    m_fileCopyBrowsePendingNames.clear();
+    m_fileCopyBrowseFallbackToRootDone = false;
+    m_fileCopyBrowsePickerAwaiting = true;
+    m_fileCopyBrowsePickerDialog->setEnabled(false);
+    if (m_fileCopyBrowsePickerChoose) {
+        m_fileCopyBrowsePickerChoose->setEnabled(false);
     }
     QStringList args;
-    args << QString::fromLatin1("browse-target")
-         << m_committedDisk << m_committedRoot << path;
+    args << QString::fromLatin1("browse-session")
+         << m_committedDisk << m_committedRoot << m_fileCopyBrowsePath;
     const bool started = startCommand(args, false,
                  m_fileCopyBrowseMode == 1
                      ? tr("File Copy - Browse Source Folders")
                      : tr("File Copy - Browse Target Folders"),
                  false, false, false, false, QString::null, QString::null,
-                 true);
+                 true, true);
     // A refused start (expired authorization, smoke-mode elevation fail)
     // never completes: un-latch so the picker does not stay disabled.
-    if (!started && m_fileCopyBrowsePickerDialog) {
-        m_fileCopyBrowsePickerAwaiting = false;
-        m_fileCopyBrowsePickerDialog->setEnabled(true);
-    }
     if (!started) {
+        m_fileCopyBrowseSession = false;
+        m_fileCopyBrowsePickerAwaiting = false;
+        if (m_fileCopyBrowsePickerDialog) {
+            m_fileCopyBrowsePickerDialog->setEnabled(true);
+        }
+        if (m_fileCopyBrowsePickerChoose) {
+            m_fileCopyBrowsePickerChoose->setEnabled(
+                !m_fileCopyBrowseChosenPath.isEmpty());
+        }
         return;
     }
-    legacyFileCopyBrowsePump();
+    legacyFileCopyBrowseSessionPump();
 }
 
-// Bounded request-to-response pump for an in-flight browse-target request
-// (round 60).  The picker's modal exec loop delivers QTimer events (the
-// busy-indicator animation proves that) but on the rig it does NOT deliver
-// the QProcess completion, so the round-59 passive wait could never update
-// the visible picker.  This pump re-enters the event loop directly and
-// additionally polls QProcess::isRunning(), whose Qt 3.3.7 implementation
-// synchronously reaps the exited child and, through the sigchld pipe,
-// triggers the processExited delivery even when the loop has not activated
-// the notifier.  The in-place handler resolves the awaiting state on every
-// path (success, failure, refusal and this timeout), so the disabled picker
-// can never stay greyed.
-void LegacyMainWindow::legacyFileCopyBrowsePump()
+// Sends the next navigation step to the running browse session: the raw
+// path travels through the mode-600 menu-answer file (the same channel the
+// interactive menus use — the helper's legacy_answer_file_read_record
+// consumes it), then the bounded pump drives the next listing to delivery.
+// A session that is not alive starts a fresh one at the current folder.
+void LegacyMainWindow::legacyFileCopyBrowseNavigate()
+{
+    if (!m_fileCopyBrowsePickerDialog) {
+        return;
+    }
+    // A session whose answer window expired leaves m_running stale while the
+    // picker's modal loop has not delivered the completion (the round-60
+    // rule): drive the reaped child's report first so the click never
+    // answers a dead helper.
+    if (m_runner && !m_runner->isRunning()) {
+        m_runner->pollFinished();
+    }
+    if (!m_fileCopyBrowseSession || !m_running
+        || m_promptAnswerFile.isEmpty()) {
+        fileCopyBrowseSessionStart();
+        return;
+    }
+    m_fileCopyBrowsePickerAwaiting = true;
+    m_fileCopyBrowsePickerDialog->setEnabled(false);
+    if (m_fileCopyBrowsePickerChoose) {
+        m_fileCopyBrowsePickerChoose->setEnabled(false);
+    }
+    if (!writeMenuAnswerRecord(m_fileCopyBrowsePath)) {
+        m_fileCopyBrowsePickerAwaiting = false;
+        m_fileCopyBrowsePickerDialog->setEnabled(true);
+        if (m_fileCopyBrowsePickerChoose) {
+            m_fileCopyBrowsePickerChoose->setEnabled(
+                !m_fileCopyBrowseChosenPath.isEmpty());
+        }
+        QMessageBox::warning(
+            this, tr("Browse Target Folders"),
+            tr("The folder browser could not send the next navigation step; "
+               "reopen the browser to try again."),
+            QMessageBox::Ok, QMessageBox::NoButton);
+        return;
+    }
+    legacyFileCopyBrowseSessionPump();
+}
+
+// Bounded response pump for one browse-session navigation step (round 60,
+// the browse-session shape).  The picker's modal exec loop delivers QTimer
+// events but on the rig it does NOT deliver the QProcess completion, so the
+// round-59 passive wait could never update the visible picker.  This pump
+// re-enters the event loop directly (processEvents delivers the streamed
+// BROWSE records into helperLine) and additionally polls
+// QProcess::isRunning(), whose Qt 3.3.7 implementation synchronously reaps
+// the exited child and, through the sigchld pipe, triggers the processExited
+// delivery even when the loop has not activated the notifier.  The in-place
+// handlers resolve the awaiting state on every path (streamed listing,
+// success, failure, refusal and this timeout), so the disabled picker can
+// never stay greyed.
+void LegacyMainWindow::legacyFileCopyBrowseSessionPump()
 {
     QTime deadline = QTime::currentTime().addSecs(60);
     while (m_fileCopyBrowsePickerDialog && m_fileCopyBrowsePickerAwaiting
@@ -19386,19 +19571,141 @@ void LegacyMainWindow::legacyFileCopyBrowsePump()
         // completion of the cancelled request is swallowed quietly (the
         // m_fileCopyBrowsePickerLate latch in handleFileCopyBrowseResult).
         m_fileCopyBrowsePickerLate = true;
-        m_runner->cancel();
+        if (m_runner) {
+            m_runner->cancel();
+        }
         handleFileCopyBrowseResult(toStd(m_transcript), false);
+    }
+}
+
+// Bounded wait for the browse session's helper to finish (the BROWSE_END
+// close/refresh path).  The picker's modal loop is already gone, so the
+// completion arrives through the normal signal path; the poll is the
+// round-60 safety net.  Returns true when the helper finished.
+bool LegacyMainWindow::legacyFileCopyBrowseWaitFinished(int seconds)
+{
+    QTime deadline = QTime::currentTime().addSecs(seconds);
+    while (m_running && QTime::currentTime() < deadline) {
+        qApp->processEvents();
+        if (!m_running) {
+            return true;
+        }
+        if (m_runner && !m_runner->isRunning()) {
+            m_runner->pollFinished();
+        }
+        if (!m_running) {
+            return true;
+        }
+        browsePumpSleep();
+    }
+    return !m_running;
+}
+
+// Commits one listing into the open picker (the modern commitListing
+// parity).  A success repopulates the folder list and re-arms Choose/Up;
+// hadError keeps the previous listing and the honest error wording on the
+// status line.  The READY that always follows a BROWSE_ERROR for the same
+// folder is absorbed (the error presentation stays until a real listing
+// lands — never a success state for a folder that failed).
+void LegacyMainWindow::commitFileCopyBrowseListing(const QString &path,
+                                                   bool hadError)
+{
+    if (!hadError && !m_fileCopyBrowseErrorPath.isEmpty()
+        && path == m_fileCopyBrowseErrorPath) {
+        return;
+    }
+    m_fileCopyBrowsePath = path;
+    if (hadError) {
+        m_fileCopyBrowseErrorPath = path;
+    } else {
+        m_fileCopyBrowseErrorPath = QString::null;
+        // The chosen result is the COMMITTED path (captured here, at the
+        // READY marker) — a Choose click inside a sub-second resolve window
+        // yields the last committed folder, never the not-yet-committed one
+        // (the review finding-1 class).
+        m_fileCopyBrowseChosenPath = path;
+    }
+    if (m_fileCopyBrowsePickerHint) {
+        // The label ALWAYS reflects the browsed folder — set at every
+        // navigation step and committed at every READY marker (never a
+        // blank label during or after the resolve).
+        m_fileCopyBrowsePickerHint->setText(
+            tr("Current repaired-system folder: %1").arg(path));
+    }
+    if (m_fileCopyBrowsePickerList && !hadError) {
+        m_fileCopyBrowsePickerList->clear();
+        for (QStringList::ConstIterator it = m_fileCopyBrowsePendingNames.begin();
+             it != m_fileCopyBrowsePendingNames.end(); ++it) {
+            new QListViewItem(m_fileCopyBrowsePickerList, *it);
+        }
+    }
+    m_fileCopyBrowsePendingNames.clear();
+    if (m_fileCopyBrowsePickerUp) {
+        m_fileCopyBrowsePickerUp->setEnabled(
+            !hadError && path != QString::fromLatin1("/"));
+    }
+    if (m_fileCopyBrowsePickerChoose) {
+        m_fileCopyBrowsePickerChoose->setEnabled(!hadError);
+    }
+    if (m_fileCopyBrowsePickerStatus) {
+        m_fileCopyBrowsePickerStatus->setText(hadError
+            ? tr("Unable to read this repaired-system folder. Review Logs for the helper error.")
+            : tr("Read-only target view; no files are modified."));
+    }
+    m_fileCopyBrowsePickerAwaiting = false;
+    if (m_fileCopyBrowsePickerDialog) {
+        m_fileCopyBrowsePickerDialog->setEnabled(true);
+    }
+}
+
+// helperLine's browse-session branch: consumes the streamed
+// BROWSE_ENTRY/BROWSE_READY/BROWSE_ERROR records live (the modern
+// outputLineSink parity) and keeps them out of the transcript and the log
+// register.  A failed listing that is not the root offers the root
+// namespace once (the modern round-46 fallback) — the next navigation
+// sends "/" through the session's answer channel.
+void LegacyMainWindow::handleFileCopyBrowseSessionLine(const QString &line)
+{
+    if (line.startsWith(QString::fromLatin1("BROWSE_ENTRY\t"))) {
+        m_fileCopyBrowsePendingNames.append(legacyPercentDecode(line.mid(13)));
+        return;
+    }
+    if (line.startsWith(QString::fromLatin1("BROWSE_READY\t"))) {
+        commitFileCopyBrowseListing(line.mid(13).stripWhiteSpace(),
+                                    /*hadError=*/false);
+        return;
+    }
+    if (line.startsWith(QString::fromLatin1("BROWSE_ERROR\t"))) {
+        const QString rest = line.mid(13);
+        const QString path = rest.section(QChar('\t'), 0, 0).stripWhiteSpace();
+        commitFileCopyBrowseListing(path, /*hadError=*/true);
+        if (!m_fileCopyBrowseFallbackToRootDone
+            && path != QString::fromLatin1("/")) {
+            m_fileCopyBrowseFallbackToRootDone = true;
+            m_fileCopyBrowsePath = QString::fromLatin1("/");
+            legacyFileCopyBrowseNavigate();
+        }
+        return;
     }
 }
 
 void LegacyMainWindow::fileCopyBrowsePickerUp()
 {
+    // The move-up navigation: the parent of the CURRENT folder — guarded
+    // against an unresolved state (never above the mount root).
     if (m_fileCopyBrowsePath != QString::fromLatin1("/")) {
         const int slash = m_fileCopyBrowsePath.findRev('/');
         m_fileCopyBrowsePath = slash > 0
             ? m_fileCopyBrowsePath.left(slash) : QString::fromLatin1("/");
     }
-    legacyFileCopyBrowseIssue(m_fileCopyBrowsePath);
+    if (m_fileCopyBrowsePickerHint) {
+        // The label follows the navigation IMMEDIATELY (the modern
+        // progressive label — the resolve shows the target folder while the
+        // listing streams in, never a blank line).
+        m_fileCopyBrowsePickerHint->setText(
+            tr("Current repaired-system folder: %1").arg(m_fileCopyBrowsePath));
+    }
+    legacyFileCopyBrowseNavigate();
 }
 
 void LegacyMainWindow::fileCopyBrowsePickerOpen()
@@ -19414,12 +19721,27 @@ void LegacyMainWindow::fileCopyBrowsePickerOpen()
     m_fileCopyBrowsePath = m_fileCopyBrowsePath == QString::fromLatin1("/")
         ? QString::fromLatin1("/") + picked
         : m_fileCopyBrowsePath + QString::fromLatin1("/") + picked;
-    legacyFileCopyBrowseIssue(m_fileCopyBrowsePath);
+    if (m_fileCopyBrowsePickerHint) {
+        m_fileCopyBrowsePickerHint->setText(
+            tr("Current repaired-system folder: %1").arg(m_fileCopyBrowsePath));
+    }
+    legacyFileCopyBrowseNavigate();
 }
 
 void LegacyMainWindow::fileCopyBrowsePickerRefresh()
 {
-    legacyFileCopyBrowseIssue(m_fileCopyBrowsePath);
+    // The explicit fresh-mount refresh (the tooltip contract): end the
+    // session and restart it at the current folder — a genuinely fresh
+    // read-only mount.
+    if (m_fileCopyBrowseSession && m_running
+        && !m_promptAnswerFile.isEmpty()) {
+        writeMenuAnswerRecord(QString::fromLatin1("BROWSE_END"));
+        if (!legacyFileCopyBrowseWaitFinished(30) && m_runner) {
+            m_runner->cancel();
+            legacyFileCopyBrowseWaitFinished(10);
+        }
+    }
+    fileCopyBrowseSessionStart();
 }
 
 void LegacyMainWindow::fileCopyAddFiles()

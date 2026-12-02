@@ -4719,5 +4719,17 @@ Le commandement n&apos;a pas commencé.</translation>
         <source>default</source>
         <translation>par défaut</translation>
     </message>
+    <message>
+        <source>Choose a folder from the repaired system</source>
+        <translation>Choisissez un dossier dans le système réparé</translation>
+    </message>
+    <message>
+        <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
+        <translation>Le système de fichiers de réparation sélectionné est monté en lecture seule pour toute la session de navigation. Le montage est libéré lorsque le navigateur se ferme ; le système de fichiers hôte n&apos;est jamais utilisé comme arborescence de dossiers.</translation>
+    </message>
+    <message>
+        <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
+        <translation>Impossible de lire ce dossier système réparé. Consultez les journaux pour connaître l&apos;erreur de l&apos;aide.</translation>
+    </message>
 </context>
 </TS>
