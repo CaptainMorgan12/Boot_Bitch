@@ -256,6 +256,17 @@ Read-only check of root, /boot, ESP and /home, then per-device repair.
 Read-only; switch to the EFI/UKI view to restore.
 Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.
 Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.\n\nUse Reboot Now to reboot immediately, or Later to keep working and reboot manually.
+# P2b/T4 (2026-12-02): modern-only rollback-banner wording — the legacy Qt3 GUI
+# composes its own banner (staged wording + Cancel un-stage), so this modern
+# tr() literal has no legacy counterpart. N/A justification: modern-only chrome.
+Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.
+# P2b/T4 follow-up (2026-12-02): the same banner line's fallback + the three
+# reboot-banner accessible descriptions are modern-only chrome (the legacy
+# banner composes its own wording). N/A justification: modern-only.
+the rolled-back snapshot
+Reboots the running host after a separate confirmation; all users are signed out.
+Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.
+Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.
 Rebuild %1 kernel modules.
 Rebuild AKMS
 Rebuild AKMS modules

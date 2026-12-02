@@ -106,8 +106,8 @@
         <translation>Στόχος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21016"/>
-        <location filename="../src/MainWindow.cpp" line="24362"/>
+        <location filename="../src/MainWindow.cpp" line="21092"/>
+        <location filename="../src/MainWindow.cpp" line="24519"/>
         <source>Host</source>
         <translation>Υπολογιστής</translation>
     </message>
@@ -377,7 +377,7 @@
         <location filename="../src/MainWindow.cpp" line="2334"/>
         <location filename="../src/MainWindow.cpp" line="4504"/>
         <location filename="../src/MainWindow.cpp" line="10146"/>
-        <location filename="../src/MainWindow.cpp" line="34861"/>
+        <location filename="../src/MainWindow.cpp" line="35083"/>
         <source>GRUB configuration</source>
         <translation>configuration GRUB</translation>
     </message>
@@ -421,7 +421,7 @@
         <location filename="../src/MainWindow.cpp" line="2336"/>
         <location filename="../src/MainWindow.cpp" line="4506"/>
         <location filename="../src/MainWindow.cpp" line="10140"/>
-        <location filename="../src/MainWindow.cpp" line="34764"/>
+        <location filename="../src/MainWindow.cpp" line="34986"/>
         <source>Graphical login / display manager</source>
         <translation>Γραφικός διαχειριστής σύνδεσης / οθόνης</translation>
     </message>
@@ -611,7 +611,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2353"/>
         <location filename="../src/MainWindow.cpp" line="4515"/>
-        <location filename="../src/MainWindow.cpp" line="29467"/>
+        <location filename="../src/MainWindow.cpp" line="29689"/>
         <source>Full diagnostic report</source>
         <translation>Πλήρης διαγνωστική αναφορά</translation>
     </message>
@@ -815,7 +815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2344"/>
         <location filename="../src/MainWindow.cpp" line="10143"/>
-        <location filename="../src/MainWindow.cpp" line="34904"/>
+        <location filename="../src/MainWindow.cpp" line="35126"/>
         <source>Num Lock at early boot stages</source>
         <translation>Num Κλείδωμα στα πρώτα στάδια εκκίνησης</translation>
     </message>
@@ -3304,7 +3304,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3638"/>
         <source>The greetd landing was refused: %1 (no display manager change was applied; pick another candidate or abort).</source>
-        <translation>Η χαιρετισμένη προσγείωση απορρίφθηκε: %1 (δεν εφαρμόστηκε αλλαγή διαχειριστή οθόνης· επιλέξτε άλλον υποψήφιο ή εγκαταλείψτε).</translation>
+        <translation>Η μετάβαση στο greetd απορρίφθηκε: %1 (δεν εφαρμόστηκε αλλαγή διαχειριστή οθόνης· επιλέξτε άλλον υποψήφιο ή εγκαταλείψτε).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3642"/>
@@ -5869,7 +5869,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4196"/>
-        <location filename="../src/MainWindow.cpp" line="30391"/>
+        <location filename="../src/MainWindow.cpp" line="30613"/>
         <source>Rebuild AKMS modules</source>
         <translation>Επανακατασκευή αρθρωμάτων AKMS</translation>
     </message>
@@ -5980,7 +5980,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
-        <location filename="../src/MainWindow.cpp" line="34581"/>
+        <location filename="../src/MainWindow.cpp" line="34803"/>
         <source>Remove orphaned kernel build support</source>
         <translation>Αφαίρεση υποστήριξης κατασκευής ορφανού πυρήνα</translation>
     </message>
@@ -6707,19 +6707,19 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4768"/>
-        <location filename="../src/MainWindow.cpp" line="26267"/>
+        <location filename="../src/MainWindow.cpp" line="26465"/>
         <source>Repair tool %1 is unavailable.</source>
         <translation>Το εργαλείο επισκευής %1 δεν είναι διαθέσιμο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4774"/>
-        <location filename="../src/MainWindow.cpp" line="26272"/>
+        <location filename="../src/MainWindow.cpp" line="26470"/>
         <source>Repair tool %1 has unknown or unavailable diagnostic evidence.</source>
         <translation>Το εργαλείο επισκευής %1 έχει άγνωστα ή μη διαθέσιμα διαγνωστικά στοιχεία.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4781"/>
-        <location filename="../src/MainWindow.cpp" line="26275"/>
+        <location filename="../src/MainWindow.cpp" line="26473"/>
         <source>No capability evidence for repair tool %1 in the selected scope. Run diagnostics first.</source>
         <translation>Δεν υπάρχουν στοιχεία ικανότητας για το εργαλείο επισκευής %1 στο επιλεγμένο πεδίο εφαρμογής. Εκτέλεση διαγνωστικών πρώτα.</translation>
     </message>
@@ -6738,9 +6738,9 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="6378"/>
-        <location filename="../src/MainWindow.cpp" line="23164"/>
+        <location filename="../src/MainWindow.cpp" line="23321"/>
         <source>OK</source>
-        <translation>Εντάξει.</translation>
+        <translation>Εντάξει</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="6582"/>
@@ -6749,8 +6749,8 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="7156"/>
-        <location filename="../src/MainWindow.cpp" line="15346"/>
-        <location filename="../src/MainWindow.cpp" line="19246"/>
+        <location filename="../src/MainWindow.cpp" line="15422"/>
+        <location filename="../src/MainWindow.cpp" line="19322"/>
         <source>Linux detected — %1</source>
         <translation>Linux ανιχνεύθηκε — %1</translation>
     </message>
@@ -6811,7 +6811,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8060"/>
-        <location filename="../src/MainWindow.cpp" line="13397"/>
+        <location filename="../src/MainWindow.cpp" line="13473"/>
         <source>Send</source>
         <translation>Αποστολή</translation>
     </message>
@@ -6933,82 +6933,82 @@ Use the view selector above to switch between the UEFI/UKI firmware entries and 
         <translation>Δημιουργημένο μενού εκκίνησης σε σειρά αρχείων; Μετακίνηση Up/Down αναδιάταξε τις καταχωρήσεις ανώτατου επιπέδου και αποθηκεύστε την εφαρμογή της παραγγελίας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12501"/>
+        <location filename="../src/MainWindow.cpp" line="12554"/>
         <source>Move the selected boot menu entry up; not applied until Save.</source>
         <translation>Μετακίνηση της επιλεγμένης καταχώρησης μενού εκκίνησης επάνω; δεν εφαρμόζεται μέχρι την αποθήκευση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12505"/>
-        <location filename="../src/MainWindow.cpp" line="12519"/>
-        <location filename="../src/MainWindow.cpp" line="12533"/>
-        <location filename="../src/MainWindow.cpp" line="12978"/>
+        <location filename="../src/MainWindow.cpp" line="12558"/>
+        <location filename="../src/MainWindow.cpp" line="12572"/>
+        <location filename="../src/MainWindow.cpp" line="12586"/>
+        <location filename="../src/MainWindow.cpp" line="13054"/>
         <source>Reorder is available for the GRUB boot menu only.</source>
         <translation>Η παραγγελία είναι διαθέσιμη μόνο για το μενού εκκίνησης GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12509"/>
-        <location filename="../src/MainWindow.cpp" line="12523"/>
+        <location filename="../src/MainWindow.cpp" line="12562"/>
+        <location filename="../src/MainWindow.cpp" line="12576"/>
         <source>Nested entries move with their parent; select a top-level entry to reorder.</source>
         <translation>Οι φωλιασμένες καταχωρήσεις κινούνται με τον γονέα τους· επιλέξτε μια κορυφαία είσοδο για την επαναπαραγγελία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12510"/>
+        <location filename="../src/MainWindow.cpp" line="12563"/>
         <source>The first boot menu entry is already at the top.</source>
         <translation>Η πρώτη καταχώρηση μενού εκκίνησης είναι ήδη στην κορυφή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12515"/>
+        <location filename="../src/MainWindow.cpp" line="12568"/>
         <source>Move the selected boot menu entry down; not applied until Save.</source>
         <translation>Μετακίνηση της επιλεγμένης καταχώρησης μενού εκκίνησης προς τα κάτω; δεν εφαρμόζεται μέχρι την αποθήκευση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12524"/>
+        <location filename="../src/MainWindow.cpp" line="12577"/>
         <source>The last boot menu entry is already at the bottom.</source>
         <translation>Η τελευταία καταχώρηση του μενού εκκίνησης είναι ήδη στο κάτω μέρος.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12529"/>
+        <location filename="../src/MainWindow.cpp" line="12582"/>
         <source>Apply the boot menu reorder; the first entry becomes the default.</source>
         <translation>Εφαρμογή της διάταξης του μενού εκκίνησης. Η πρώτη καταχώρηση γίνεται προεπιλεγμένη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12534"/>
+        <location filename="../src/MainWindow.cpp" line="12587"/>
         <source>No pending boot menu reorder. Move rows first.</source>
         <translation>Δεν εκκρεμεί η αναδιάταξη μενού εκκίνησης. Μετακίνηση γραμμών πρώτα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12848"/>
+        <location filename="../src/MainWindow.cpp" line="12924"/>
         <source>firmware boot entry changes were incomplete after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>Οι αλλαγές εισόδου εκκίνησης του firmware ήταν ελλιπείς μετά από μια ενέργεια τροποποίησης. Αναγεννήστε τα διαγνωστικά πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12970"/>
+        <location filename="../src/MainWindow.cpp" line="13046"/>
         <source>Save boot menu order refused: %1</source>
         <translation>Αποθήκευση παραγγελίας μενού εκκίνησης που απορρίπτεται: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12974"/>
+        <location filename="../src/MainWindow.cpp" line="13050"/>
         <source>Save boot menu order unavailable</source>
         <translation>Αποθήκευση διαταγής μενού εκκίνησης μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12983"/>
+        <location filename="../src/MainWindow.cpp" line="13059"/>
         <source>No pending boot menu reorder to save.</source>
         <translation>Δεν υπάρχει αναδιαταξη μενού εκκίνησης για αποθήκευση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12996"/>
+        <location filename="../src/MainWindow.cpp" line="13072"/>
         <source>Apply the boot menu reorder?</source>
         <translation>Εφαρμογή της παραγγελίας μενού εκκίνησης;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12997"/>
-        <location filename="../src/MainWindow.cpp" line="13017"/>
+        <location filename="../src/MainWindow.cpp" line="13073"/>
+        <location filename="../src/MainWindow.cpp" line="13093"/>
         <source>Save boot menu order</source>
         <translation>Αποθήκευση παραγγελίας μενού εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12998"/>
+        <location filename="../src/MainWindow.cpp" line="13074"/>
         <source>%1 disk: %2
 Root: %3
 
@@ -7025,37 +7025,37 @@ The first entry becomes the boot default (on GRUB_DEFAULT=saved systems the save
 Η πρώτη καταχώρηση γίνεται η προεπιλεγμένη εκκίνηση (στο GRUB DEFAULT=αποθηκευμένα συστήματα το αποθηκευμένο προεπιλεγμένο ενημερώνεται σε αυτό; όπου το firmware/UKI μπότες πρώτα, η αναδιάταξη διέπει μόνο το μενού GRUB). Ο επαληθευμένος βοηθός ελέγχει εκ νέου το μενού, το γράφει και αποκαθιστά τις προηγούμενες ρυθμίσεις σε κάθε αναντιστοιχία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13000"/>
+        <location filename="../src/MainWindow.cpp" line="13076"/>
         <source>%1 (first)</source>
         <translation>%1 (πρώτο)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13007"/>
+        <location filename="../src/MainWindow.cpp" line="13083"/>
         <source>Starting privileged boot menu reorder on %1 (%2).</source>
         <translation>Εκκίνηση προνομιακής παραγγελίας μενού εκκίνησης στο %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13040"/>
+        <location filename="../src/MainWindow.cpp" line="13116"/>
         <source>Boot menu order saved.</source>
         <translation>Η σειρά μενού εκκίνησης αποθηκεύτηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13044"/>
+        <location filename="../src/MainWindow.cpp" line="13120"/>
         <source>Boot menu reorder failed: %1</source>
         <translation>Η επαναπαραγγελία του μενού εκκίνησης απέτυχε: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13048"/>
+        <location filename="../src/MainWindow.cpp" line="13124"/>
         <source>Boot menu order save failed.</source>
         <translation>Η εντολή μενού εκκίνησης απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13049"/>
+        <location filename="../src/MainWindow.cpp" line="13125"/>
         <source>Boot menu order save failed</source>
         <translation>Αποτυχία αποθήκευσης της παραγγελίας μενού εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13049"/>
+        <location filename="../src/MainWindow.cpp" line="13125"/>
         <source>The boot menu reorder failed:
 %1
 
@@ -7066,126 +7066,126 @@ Your reordered view was kept so you can retry. Full helper output is available i
 Η αναδιάτακτη θέα σου διατηρήθηκε για να μπορέσεις να ξαναπροσπαθήσεις. Πλήρης έξοδος βοηθού είναι διαθέσιμη σε Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14152"/>
-        <location filename="../src/MainWindow.cpp" line="14229"/>
+        <location filename="../src/MainWindow.cpp" line="14228"/>
+        <location filename="../src/MainWindow.cpp" line="14305"/>
         <source>Packages</source>
         <translation>Πακέτα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16016"/>
-        <location filename="../src/MainWindow.cpp" line="16323"/>
+        <location filename="../src/MainWindow.cpp" line="16092"/>
+        <location filename="../src/MainWindow.cpp" line="16399"/>
         <source>Authorization attempt: exit %1, class %2, first-popup %3</source>
         <translation>Προσπάθεια εξουσιοδότησης: έξοδος %1, κατηγορία %2, πρώτη-popup %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16055"/>
-        <location filename="../src/MainWindow.cpp" line="16371"/>
+        <location filename="../src/MainWindow.cpp" line="16131"/>
+        <location filename="../src/MainWindow.cpp" line="16447"/>
         <source>The administrator password was not accepted. Try again — the password prompt will reopen.</source>
         <translation>Ο κωδικός δεν έγινε δεκτός. Δοκιμάστε ξανά — ο κωδικός πρόσβασης θα ανοίξει ξανά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16058"/>
-        <location filename="../src/MainWindow.cpp" line="16374"/>
+        <location filename="../src/MainWindow.cpp" line="16134"/>
+        <location filename="../src/MainWindow.cpp" line="16450"/>
         <source>The administrator authorization failed. Try again — press Authorize to reopen the password prompt.</source>
         <translation>Η εξουσιοδότηση διαχειριστή απέτυχε. Δοκιμάστε ξανά — πατήστε Εξουσιοδότηση για να ξανανοίξετε τον κωδικό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16231"/>
+        <location filename="../src/MainWindow.cpp" line="16307"/>
         <source>In-app authorization agent registration failed: %1 (external-agent fallback)</source>
         <translation>Αποτυχία εγγραφής του εντολοδόχου στην αίτηση: %1 (external-agent fallback)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16237"/>
+        <location filename="../src/MainWindow.cpp" line="16313"/>
         <source>In-app authorization agent registered for process %1</source>
         <translation>In-app Agency Agent εγγεγραμμένος για τη διαδικασία %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16672"/>
+        <location filename="../src/MainWindow.cpp" line="16748"/>
         <source>Administrator authorization</source>
         <translation>Άδεια διαχειριστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16691"/>
+        <location filename="../src/MainWindow.cpp" line="16767"/>
         <source>User: %1</source>
         <translation>Χρήστης: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16735"/>
+        <location filename="../src/MainWindow.cpp" line="16811"/>
         <source>In-app authorization agent: the password dialog was dismissed — quiet outcome.</source>
         <translation>In-app εξουσιοδότηση παράγοντα: ο διάλογος κωδικού πρόσβασης απορρίφθηκε - ήσυχο αποτέλεσμα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16752"/>
+        <location filename="../src/MainWindow.cpp" line="16828"/>
         <source>In-app authorization agent: the password was not accepted — one popup + one re-open.</source>
         <translation>In-app εξουσιοδότηση παράγοντα: ο κωδικός πρόσβασης δεν έγινε αποδεκτός - ένα αναδυόμενο + ένα ξανά ανοιχτό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16758"/>
+        <location filename="../src/MainWindow.cpp" line="16834"/>
         <source>In-app authorization agent: initiateAuthentication for %1 (%2)</source>
         <translation>Παράγοντας έγκρισης κατά την εφαρμογή: έναρξηAuthentication for %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16768"/>
+        <location filename="../src/MainWindow.cpp" line="16844"/>
         <source>Polkit agent: a foreign action (%1) was refused while the Boot Bitch authorization was pending.</source>
         <translation>Polkit πράκτορας: μια ξένη ενέργεια (%1) απορρίφθηκε ενώ εκκρεμούσε η έγκριση Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17262"/>
+        <location filename="../src/MainWindow.cpp" line="17338"/>
         <source>%1 stage(s) reported changes before the stop; those changes are applied and the affected diagnostics were regenerated</source>
         <translation>%1 στάδιο ή τα αναφερόμενα αλλαγές πριν από τη διακοπή; αυτές οι αλλαγές εφαρμόζονται και τα πληγείσα διαγνωστικά αναγεννήθηκαν</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19441"/>
+        <location filename="../src/MainWindow.cpp" line="19517"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the running host after the confirmation prompt.</source>
         <translation>Δημιουργία ενός μονοτύπου &apos;Boot Bitch χειροκίνητου στιγμιότυπου&apos; στον τρέχοντα υπολογιστή μετά την ειδοποίηση επιβεβαίωσης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19442"/>
+        <location filename="../src/MainWindow.cpp" line="19518"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target after the confirmation prompt.</source>
         <translation>Δημιουργία ενός μονοτύπου &apos;Boot Bitch χειροκίνητου στιγμιότυπου&apos; στον στόχο επισκευής μετά την ειδοποίηση επιβεβαίωσης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19490"/>
+        <location filename="../src/MainWindow.cpp" line="19566"/>
         <source>Rollback undo points are recovery artifacts and cannot be deleted.</source>
         <translation>Τα σημεία αναστροφής είναι αντικείμενα αποκατάστασης και δεν μπορούν να διαγραφούν.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19491"/>
+        <location filename="../src/MainWindow.cpp" line="19567"/>
         <source>Select one or more snapshots first.</source>
         <translation>Επιλέξτε πρώτα ένα ή περισσότερα στιγμιότυπα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19499"/>
+        <location filename="../src/MainWindow.cpp" line="19575"/>
         <source>Delete %1 snapshot(s)…</source>
         <translation>Διαγραφή %1 στιγμιοτύπου( ών)…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19900"/>
+        <location filename="../src/MainWindow.cpp" line="19976"/>
         <source>Snapshot inventory failed: %1</source>
         <translation>Αποτυχία απογραφής στιγμιότυπου: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19908"/>
+        <location filename="../src/MainWindow.cpp" line="19984"/>
         <source>Btrfs snapshot inventory failed: %1</source>
         <translation>Αποτυχία απογραφής στιγμιότυπου btrfs: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20022"/>
+        <location filename="../src/MainWindow.cpp" line="20098"/>
         <source>Resolve the staged target rollback state</source>
         <translation>Επίλυση της σταθερής κατάστασης επαναφοράς του στόχου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20063"/>
+        <location filename="../src/MainWindow.cpp" line="20139"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
         <translation>Επαναδιαλύθηκε η σταθερή επισκευή-στόχος rollback για %1: το στιγμιότυπο %2 είναι στημένο ως η επόμενη ρίζα και το διατηρημένο σημείο αναίρεσης είναι %3. Το στημένο banner και το Ακύρωση αποκαθίστανται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20387"/>
+        <location filename="../src/MainWindow.cpp" line="20463"/>
         <source>The automatic inspection of snapshot %1 did not complete; choose Inspect Selected to retry.</source>
         <translation>Η αυτόματη επιθεώρηση του στιγμιότυπου %1 δεν ολοκληρώθηκε· επιλέξτε Επιθεώρηση Επιλεγμένη για επανεκκίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20619"/>
+        <location filename="../src/MainWindow.cpp" line="20695"/>
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7194,7 +7194,7 @@ Review the Logs for the outcome.</source>
 Επανεξέτασε τα αρχεία καταγραφής για το αποτέλεσμα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21195"/>
+        <location filename="../src/MainWindow.cpp" line="21271"/>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7203,398 +7203,398 @@ Review the Logs for the outcome.</source>
 Επανεξέτασε τα αρχεία καταγραφής για το αποτέλεσμα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21498"/>
+        <location filename="../src/MainWindow.cpp" line="21574"/>
         <source>The new snapshot could not be identified in the reloaded inventory; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Το νέο στιγμιότυπο δεν μπόρεσε να εντοπιστεί στην επαναφορτωμένη απογραφή· επιλέξτε το στη λίστα στιγμιότυπου και επιλέξτε Επιθεώρηση Επιλεγμένη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21499"/>
+        <location filename="../src/MainWindow.cpp" line="21575"/>
         <source>The automatic inspection of the new snapshot did not complete; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Η αυτόματη επιθεώρηση του νέου στιγμιότυπου δεν ολοκληρώθηκε· επιλέξτε το στη λίστα στιγμιότυπου και επιλέξτε Επιθεώρηση Επιλεγμένη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20574"/>
+        <location filename="../src/MainWindow.cpp" line="20650"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
         <translation>Snapshot %1 είναι ήδη στημένο για την επιστροφή — καμία ενέργεια ή αλλαγή είναι απαραίτητη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20588"/>
+        <location filename="../src/MainWindow.cpp" line="20664"/>
         <source>Snapshot rollback</source>
         <translation>Αναστροφή στιγμιότυπου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20592"/>
+        <location filename="../src/MainWindow.cpp" line="20668"/>
         <source>The transactional rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>Το σχέδιο επαναπατρισμού των συναλλαγών ετοιμάζεται. Το σχέδιο εμφανίζεται παρακάτω· η ειδοποίηση επιβεβαίωσης απαντάται σε αυτό το παράθυρο πριν αλλάξει κάτι.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20617"/>
+        <location filename="../src/MainWindow.cpp" line="20693"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
         <translation>Η επιστροφή απέτυχε, δεν άλλαξαν τα δεδομένα στόχου. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20716"/>
+        <location filename="../src/MainWindow.cpp" line="20792"/>
         <source>Snapshot %1 rollback was declined at the confirmation prompt; no target data was changed.</source>
         <translation>Το στιγμιότυπο %1 rollback μειώθηκε στην εντολή επιβεβαίωσης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20718"/>
+        <location filename="../src/MainWindow.cpp" line="20794"/>
         <source>Snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Παρέλειψε η επιστροφή στιγμιότυπων — η επιβεβαίωση απορρίφθηκε ή έληξε · δεν έγιναν αλλαγές. Κλείσε αυτό το παράθυρο για να συνεχίσεις.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20756"/>
+        <location filename="../src/MainWindow.cpp" line="20832"/>
         <source>Snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Snapshot %1 rollback σταμάτησε κατόπιν αιτήματός σας μετά την πρόθεση μετάλλαξης που έχει οριστεί? τα επηρεασμένα λανθάνοντα διαγνωστικά ακυρώθηκαν και η απογραφή στιγμιότυπο εκκαθαρίστηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20759"/>
+        <location filename="../src/MainWindow.cpp" line="20835"/>
         <source>Snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot %1 rollback ακυρώθηκε πριν από οποιαδήποτε αλλαγή? τίποτα δεν τροποποιήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20763"/>
+        <location filename="../src/MainWindow.cpp" line="20839"/>
         <source>Snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>Η επιστροφή στιγμιότυπων ακυρώθηκε. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20765"/>
+        <location filename="../src/MainWindow.cpp" line="20841"/>
         <source>Snapshot rollback stopped at your request.</source>
         <translation>Η επιστροφή στιγμιότυπων σταμάτησε κατόπιν αιτήματός σας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20766"/>
+        <location filename="../src/MainWindow.cpp" line="20842"/>
         <source>Snapshot rollback cancelled</source>
         <translation>Η επιστροφή στιγμιότυπων ακυρώθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20768"/>
+        <location filename="../src/MainWindow.cpp" line="20844"/>
         <source>The snapshot rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Η επιστροφή στιγμιότυπων σταμάτησε κατόπιν αιτήματός σας μετά την έναρξη της μετάλλαξης.Τα προσβεβλημένα λανθάνοντα διαγνωστικά ακυρώθηκαν και θα αναγεννηθούν αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20769"/>
+        <location filename="../src/MainWindow.cpp" line="20845"/>
         <source>The snapshot rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>Η αναστροφή στιγμιότυπων σταμάτησε κατόπιν αιτήματός σας πριν γίνει οποιαδήποτε αλλαγή. Τίποτα δεν τροποποιήθηκε.Η απογραφή στιγμιότυπο και τα κρυφά διαγνωστικά παραμένουν έγκυρα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20799"/>
+        <location filename="../src/MainWindow.cpp" line="20875"/>
         <source>The snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Το στιγμιότυπο rollback δεν ολοκληρώθηκε με επιτυχία. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20960"/>
+        <location filename="../src/MainWindow.cpp" line="21036"/>
         <source>A manual snapshot can be created on the running host after the confirmation.</source>
         <translation>Ένα χειροκίνητο στιγμιότυπο μπορεί να δημιουργηθεί στον τρέχοντα υπολογιστή μετά την επιβεβαίωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20961"/>
+        <location filename="../src/MainWindow.cpp" line="21037"/>
         <source>A manual snapshot can be created on the repair target after the confirmation.</source>
         <translation>Ένα χειροκίνητο στιγμιότυπο μπορεί να δημιουργηθεί στον στόχο επισκευής μετά την επιβεβαίωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20977"/>
+        <location filename="../src/MainWindow.cpp" line="21053"/>
         <source>Running-host snapshot creation is unavailable.</source>
         <translation>Η δημιουργία στιγμιότυπου Running-host δεν είναι διαθέσιμη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20978"/>
+        <location filename="../src/MainWindow.cpp" line="21054"/>
         <source>Snapshot creation is unavailable for the selected target.</source>
         <translation>Η δημιουργία snapshot δεν είναι διαθέσιμη για τον επιλεγμένο στόχο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21164"/>
+        <location filename="../src/MainWindow.cpp" line="21240"/>
         <source>Running-host snapshot rollback</source>
         <translation>Επανάληψη στιγμιότυπου Running-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21168"/>
+        <location filename="../src/MainWindow.cpp" line="21244"/>
         <source>The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>Το σχέδιο επαναφοράς running-host ετοιμάζεται. Το σχέδιο εμφανίζεται παρακάτω· η ειδοποίηση επιβεβαίωσης απαντάται σε αυτό το παράθυρο πριν αλλάξει κάτι.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21193"/>
+        <location filename="../src/MainWindow.cpp" line="21269"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
         <translation>Το rollback running-host απέτυχε στην προ πτήσης· δεν άλλαξαν δεδομένα host. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21267"/>
+        <location filename="../src/MainWindow.cpp" line="21343"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
         <translation>Αναδρομή σε λειτουργία. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21297"/>
+        <location filename="../src/MainWindow.cpp" line="21373"/>
         <source>Running-host snapshot %1 rollback was declined at the confirmation prompt; no host data was changed.</source>
         <translation>Το Running-host στιγμιότυπο %1 rollback μειώθηκε με την εντολή επιβεβαίωσης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21299"/>
+        <location filename="../src/MainWindow.cpp" line="21375"/>
         <source>Running-host rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Running-host rollback παραλείψατε — η επιβεβαίωση απορρίφθηκε ή έληξε? δεν έγιναν αλλαγές. Κλείσε αυτό το παράθυρο για να συνεχίσεις.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21337"/>
+        <location filename="../src/MainWindow.cpp" line="21413"/>
         <source>Running-host snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached host diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Το στιγμιότυπο Running-host %1 rollback σταμάτησε κατόπιν αιτήματός σας μετά την τοποθέτηση της πρόθεσης μετάλλαξης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21340"/>
+        <location filename="../src/MainWindow.cpp" line="21416"/>
         <source>Running-host snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Το Running-host στιγμιότυπο %1 rollback ακυρώθηκε πριν από οποιαδήποτε αλλαγή· τίποτα δεν τροποποιήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21344"/>
+        <location filename="../src/MainWindow.cpp" line="21420"/>
         <source>Running-host rollback cancelled. Review the output, then close this window.</source>
         <translation>Η επιστροφή των επιβατών ακυρώθηκε. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21346"/>
+        <location filename="../src/MainWindow.cpp" line="21422"/>
         <source>Running-host rollback stopped at your request.</source>
         <translation>Η επιστροφή των επιβατών σταμάτησε κατόπιν αιτήματός σας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21347"/>
+        <location filename="../src/MainWindow.cpp" line="21423"/>
         <source>Running-host rollback cancelled</source>
         <translation>Το Running-host rollback ακυρώθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21349"/>
+        <location filename="../src/MainWindow.cpp" line="21425"/>
         <source>The running-host rollback was stopped at your request after the mutation began; the affected cached host diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Το rollback running-host σταμάτησε κατόπιν αιτήματος σας μετά την έναρξη της μετάλλαξης.Τα λανθάνοντα διαγνωστικά ξενιστών ακυρώθηκαν και θα αναγεννηθούν αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21350"/>
+        <location filename="../src/MainWindow.cpp" line="21426"/>
         <source>The running-host rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached host diagnostics remain valid.</source>
         <translation>Η επιστροφή run-host σταμάτησε κατόπιν αιτήματός σας πριν γίνει οποιαδήποτε αλλαγή. Τίποτα δεν τροποποιήθηκε.Η απογραφή στιγμιότυπο και τα κρυφά διαγνωστικά υπολογιστών παραμένουν έγκυρα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21381"/>
+        <location filename="../src/MainWindow.cpp" line="21457"/>
         <source>The running-host rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Το rollback running-host δεν ολοκληρώθηκε με επιτυχία. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21402"/>
-        <location filename="../src/MainWindow.cpp" line="21406"/>
+        <location filename="../src/MainWindow.cpp" line="21478"/>
+        <location filename="../src/MainWindow.cpp" line="21482"/>
         <source>Snapshot creation unavailable</source>
         <translation>Δημιουργία στιγμιότυπου μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21411"/>
+        <location filename="../src/MainWindow.cpp" line="21487"/>
         <source>Creating a manual snapshot on the running host</source>
         <translation>Δημιουργία ενός χειροκίνητου στιγμιότυπου στον τρέχοντα υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21412"/>
+        <location filename="../src/MainWindow.cpp" line="21488"/>
         <source>Creating a manual snapshot on the repair target</source>
         <translation>Δημιουργία χειροκίνητου στιγμιότυπου για τον στόχο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21416"/>
+        <location filename="../src/MainWindow.cpp" line="21492"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the running host %1 (%2).</source>
         <translation>Δημιουργία ενός μονοτύπου &apos;Boot Bitch χειροκίνητου στιγμιότυπου&apos; στον τρέχοντα ξενιστή %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21418"/>
+        <location filename="../src/MainWindow.cpp" line="21494"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target %1 (%2).</source>
         <translation>Δημιουργία ενός μονοτύπου «χειροκίνητου στιγμιότυπου Boot Bitch» για τον στόχο επισκευής %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21422"/>
+        <location filename="../src/MainWindow.cpp" line="21498"/>
         <source>Create a manual snapshot on the running host</source>
         <translation>Δημιουργία ενός χειροκίνητου στιγμιότυπου στον τρέχοντα υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21423"/>
+        <location filename="../src/MainWindow.cpp" line="21499"/>
         <source>Create a manual snapshot on the repair target</source>
         <translation>Δημιουργία χειροκίνητου στιγμιότυπου για τον στόχο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21510"/>
+        <location filename="../src/MainWindow.cpp" line="21586"/>
         <source>The manual snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Η χειροκίνητη δημιουργία στιγμιότυπου μειώθηκε με την ειδοποίηση επιβεβαίωσης· τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21560"/>
+        <location filename="../src/MainWindow.cpp" line="21636"/>
         <source>The manual snapshot creation failed.</source>
         <translation>Η χειροκίνητη δημιουργία στιγμιότυπου απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21562"/>
+        <location filename="../src/MainWindow.cpp" line="21638"/>
         <source>Snapshot creation failed</source>
         <translation>Η δημιουργία στιγμιότυπου απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24324"/>
+        <location filename="../src/MainWindow.cpp" line="24481"/>
         <source>Installed</source>
         <translation>Εγκαταστάθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24693"/>
-        <location filename="../src/MainWindow.cpp" line="24735"/>
+        <location filename="../src/MainWindow.cpp" line="24850"/>
+        <location filename="../src/MainWindow.cpp" line="24892"/>
         <source>Enable snapshot configuration</source>
         <translation>Ενεργοποίηση ρυθμίσεων στιγμιότυπου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24697"/>
+        <location filename="../src/MainWindow.cpp" line="24854"/>
         <source>Enable snapshot configuration on the running host</source>
         <translation>Ενεργοποίηση ρυθμίσεων στιγμιότυπου στον τρέχοντα υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24708"/>
-        <location filename="../src/MainWindow.cpp" line="24719"/>
-        <location filename="../src/MainWindow.cpp" line="24750"/>
-        <location filename="../src/MainWindow.cpp" line="24761"/>
+        <location filename="../src/MainWindow.cpp" line="24865"/>
+        <location filename="../src/MainWindow.cpp" line="24876"/>
+        <location filename="../src/MainWindow.cpp" line="24907"/>
+        <location filename="../src/MainWindow.cpp" line="24918"/>
         <source>Enable snapshot configuration output
 %1</source>
         <translation>Ενεργοποίηση εξόδου ρύθμισης στιγμιότυπου
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24710"/>
-        <location filename="../src/MainWindow.cpp" line="24752"/>
+        <location filename="../src/MainWindow.cpp" line="24867"/>
+        <location filename="../src/MainWindow.cpp" line="24909"/>
         <source>Enable snapshot configuration failed</source>
         <translation>Αποτυχία ενεργοποίησης ρυθμίσεων στιγμιοτύπου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24711"/>
-        <location filename="../src/MainWindow.cpp" line="24753"/>
+        <location filename="../src/MainWindow.cpp" line="24868"/>
+        <location filename="../src/MainWindow.cpp" line="24910"/>
         <source>The guarded snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Η αποθηκευμένη δημιουργία ρυθμίσεων στιγμιότυπου απέτυχε. Επανεξέταση της συλλεγόμενης εξόδου βοηθού σε Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24739"/>
+        <location filename="../src/MainWindow.cpp" line="24896"/>
         <source>Enable snapshot configuration for the repair target</source>
         <translation>Ενεργοποίηση ρυθμίσεων στιγμιότυπου για τον στόχο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24797"/>
+        <location filename="../src/MainWindow.cpp" line="24954"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>Η διαμόρφωση του στιγμιότυπου μειώθηκε· τίποτα δεν άλλαξε στον τρέχοντα υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24798"/>
+        <location filename="../src/MainWindow.cpp" line="24955"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>Η διαμόρφωση του στιγμιότυπου μειώθηκε· τίποτα δεν άλλαξε στον στόχο επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24804"/>
+        <location filename="../src/MainWindow.cpp" line="24961"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Οι ρυθμίσεις ρίζας Snapper υπάρχουν ήδη στον τρέχοντα υπολογιστή· δεν έγιναν αλλαγές. Τα στοιχεία δυνατότητας είναι εκ νέου αποδειχθεί έτσι ώστε η σειρά δυνατοτήτων εκκίνησης αντανακλά την τρέχουσα κατάσταση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24805"/>
+        <location filename="../src/MainWindow.cpp" line="24962"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Η ρύθμιση της ρίζας Snapper υπάρχει ήδη στο στόχο επισκευής· δεν έγιναν αλλαγές. Τα στοιχεία δυνατότητας είναι εκ νέου αποδειχθεί έτσι ώστε η σειρά δυνατοτήτων εκκίνησης αντανακλά την τρέχουσα κατάσταση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24846"/>
+        <location filename="../src/MainWindow.cpp" line="25003"/>
         <source>Enable</source>
         <translation>Ενεργοποίηση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26580"/>
+        <location filename="../src/MainWindow.cpp" line="26778"/>
         <source>GRUB EFI tooling</source>
         <translation>Εργαλειοθήκη GRUB EFI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26582"/>
+        <location filename="../src/MainWindow.cpp" line="26780"/>
         <source>TUXEDO UKI builder</source>
         <translation>Κατασκευαστής TUXEDO UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26584"/>
-        <location filename="../src/MainWindow.cpp" line="26602"/>
+        <location filename="../src/MainWindow.cpp" line="26782"/>
+        <location filename="../src/MainWindow.cpp" line="26800"/>
         <source>GRUB installation tooling</source>
         <translation>Εργαλείο εγκατάστασης GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26586"/>
-        <location filename="../src/MainWindow.cpp" line="26606"/>
+        <location filename="../src/MainWindow.cpp" line="26784"/>
+        <location filename="../src/MainWindow.cpp" line="26804"/>
         <source>GRUB configuration tooling</source>
         <translation>Εργαλείο διαμόρφωσης GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26594"/>
+        <location filename="../src/MainWindow.cpp" line="26792"/>
         <source>mkinitfs</source>
         <translation>mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26596"/>
+        <location filename="../src/MainWindow.cpp" line="26794"/>
         <source>mkinitcpio</source>
         <translation>mkinitcpio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26598"/>
+        <location filename="../src/MainWindow.cpp" line="26796"/>
         <source>dracut</source>
         <translation>dracut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26600"/>
+        <location filename="../src/MainWindow.cpp" line="26798"/>
         <source>initramfs-tools</source>
         <translation>εργαλεία initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26604"/>
+        <location filename="../src/MainWindow.cpp" line="26802"/>
         <source>boot-stack prerequisite</source>
         <translation>Προϋπόθεση εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26637"/>
+        <location filename="../src/MainWindow.cpp" line="26835"/>
         <source>Missing %1: install the matching package(s) %2 from the Boot capabilities table.</source>
         <translation>Λείπει %1: εγκαταστήστε το πακέτο(α) που ταιριάζει %2 από τον πίνακα δυνατοτήτων εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26644"/>
+        <location filename="../src/MainWindow.cpp" line="26842"/>
         <source>Missing %1: install the matching package from the Boot capabilities table.</source>
         <translation>Λείπει %1: εγκαταστήστε το πακέτο που ταιριάζει από τον πίνακα δυνατοτήτων εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27499"/>
+        <location filename="../src/MainWindow.cpp" line="27697"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
         <translation>— το σχέδιο σταμάτησε κατόπιν αιτήσεως σας· τα στάδια που ανέφεραν αλλαγές πριν από τη διακοπή εξακολουθούν να εφαρμόζονται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34790"/>
+        <location filename="../src/MainWindow.cpp" line="35012"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Περπατήστε μια διαδραστική συνεδρία με γνώμονα στοιχεία για την επισκευή του οδηγού GPU; το μενού προσαρμόζεται στα διαγνωστικά στοιχεία, κάθε φυλασσόμενο βήμα επαληθεύεται εκ νέου σε αυτό το παράθυρο πριν από την επόμενη επιλογή, και ένα one-boot nomodeset fallback κρατά μια κονσόλα προσβάσιμη σε ένα σπασμένο οδηγό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34800"/>
+        <location filename="../src/MainWindow.cpp" line="35022"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>Περπατήστε μια διαδραστική συνεδρία με βάση τα στοιχεία για την επισκευή πληκτρολογίου, ποντικιού και αφής εισόδου; το μενού προσαρμόζεται στα διαγνωστικά στοιχεία, κάθε ενέργεια επανεπιβεβαιώνεται σε αυτό το παράθυρο πριν από την επόμενη επιλογή, και τα φυλασσόμενα βήματα καλύπτουν οδηγούς, ενότητες, firmware, μαύρες λίστες, το HID fallback και τις ενότητες πληκτρολογίου initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34811"/>
+        <location filename="../src/MainWindow.cpp" line="35033"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>Περπατήστε μια διαδραστική συνεδρία με βάση τα στοιχεία για την επισκευή της στοίβας δικτύου· το μενού προσαρμόζεται στα διαγνωστικά στοιχεία, κάθε ενέργεια επανεπιβεβαιώνεται σε αυτό το παράθυρο πριν από την επόμενη επιλογή, και τα φυλασσόμενα βήματα καλύπτουν οδηγούς, ενότητες, firmware, μαύρες λίστες, ενότητες initramfs NIC, διεύθυνση, διαδρομές και DNS. Οι ζωντανές αλλαγές συνδεσιμότητας δεν αγγίζουν ποτέ τη διασύνδεση που κρατά την προκαθορισμένη διαδρομή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34880"/>
+        <location filename="../src/MainWindow.cpp" line="35102"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>Ελέγξτε πρώτα τη ρίζα του τρέχοντος υπολογιστή ή του επιλεγμένου συστήματος επισκευής, /boot, ESP και /home συστήματα αρχείων μόνο ανάγνωση-μόνο, στη συνέχεια, επιδιορθώστε μόνο τις συσκευές που ανέφεραν σφάλματα με τα εντοπισμένα εγγενή εργαλεία ελέγχου, κάθε αποτέλεσμα αναφέρθηκε πίσω σε αυτό το παράθυρο. Η επισκευή offline αρνείται τα συστήματα αρχείων που είναι ακόμα προσαρτημένα, η τρέχοντας ρίζα host δεν επισκευάζεται ποτέ εκτός σύνδεσης, και τα μη υποστηριζόμενα συστήματα αρχείων αναφέρονται μάλλον παρά μαντεύονται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34891"/>
+        <location filename="../src/MainWindow.cpp" line="35113"/>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
         <translation>Συμφιλιώστε τη ρίζα του τρέχοντα υπολογιστή ή του επιλεγμένου συστήματος επισκευής με τα τεχνουργήματα εκκίνησης του από τα λανθάνοντα διαγνωστικά μόνο ανάγνωσης: επικυρώστε το mapper/crypttab, ανακατασκευάστε τις εγκατεστημένες εικόνες-kernel initramfs, επισκευάστε τη διαδρομή του ανιχνευθέντος φορτωτή εκκίνησης και αναγεννήστε τις ρυθμίσεις του, κάθε συστατικό επαναεπιβεβαιωμένο σε αυτό το παράθυρο. Αυτή είναι η εστιασμένη ανάκτηση για μια αναντιστοιχία root/boot μετά από μια μερική ενημέρωση ή αποκατάσταση στιγμιότυπου.Ποτέ δεν διαγράφει πυρήνες ή άσχετες καταχωρήσεις εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34898"/>
+        <location filename="../src/MainWindow.cpp" line="35120"/>
         <source>When the EFI / UKI bootloader repair already ran for this system in this session, it is reused here while mapper/crypttab validation and initramfs reconciliation still run.</source>
         <translation>Όταν η επισκευή bootloader EFI / UKI ήδη έτρεξε για αυτό το σύστημα σε αυτή τη συνεδρία, επαναχρησιμοποιείται εδώ ενώ η επικύρωση mapper/crypttab και η συμφιλίωση initramfs εξακολουθούν να εκτελούνται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36531"/>
+        <location filename="../src/MainWindow.cpp" line="36735"/>
         <source>Reboot required</source>
         <translation>Απαιτείται επανεκκίνηση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36532"/>
+        <location filename="../src/MainWindow.cpp" line="36736"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>Επανεκκίνηση που απαιτείται για την ολοκλήρωση της αλλαγής για να τεθεί σε ισχύ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36533"/>
+        <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -7607,12 +7607,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Χρήση επανεκκίνησης Τώρα για επανεκκίνηση αμέσως, ή αργότερα για να συνεχίσετε να εργάζεστε και επανεκκίνηση χειροκίνητα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37045"/>
+        <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Το πλήρες σχέδιο επισκευής ολοκληρώθηκε με αποτυχίες. Ανασκόπηση των αποτελεσμάτων ανά στάδιο (%1) σε Logs, στη συνέχεια, κλείστε αυτό το παράθυρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37047"/>
+        <location filename="../src/MainWindow.cpp" line="37251"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Το πλήρες σχέδιο επισκευής ολοκληρώθηκε. Ανασκόπηση των αποτελεσμάτων ανά στάδιο (%1) σε Logs, στη συνέχεια, κλείστε αυτό το παράθυρο.</translation>
     </message>
@@ -7624,9 +7624,9 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="9660"/>
         <location filename="../src/MainWindow.cpp" line="10333"/>
         <location filename="../src/MainWindow.cpp" line="10380"/>
-        <location filename="../src/MainWindow.cpp" line="13331"/>
-        <location filename="../src/MainWindow.cpp" line="16709"/>
-        <location filename="../src/MainWindow.cpp" line="18550"/>
+        <location filename="../src/MainWindow.cpp" line="13407"/>
+        <location filename="../src/MainWindow.cpp" line="16785"/>
+        <location filename="../src/MainWindow.cpp" line="18626"/>
         <source>Cancel</source>
         <translation>Ακύρωση</translation>
     </message>
@@ -7637,8 +7637,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8316"/>
-        <location filename="../src/MainWindow.cpp" line="33995"/>
-        <location filename="../src/MainWindow.cpp" line="37457"/>
+        <location filename="../src/MainWindow.cpp" line="34217"/>
+        <location filename="../src/MainWindow.cpp" line="37661"/>
         <source>Repair file system errors</source>
         <translation>Σφάλματα συστήματος αρχείων επισκευής</translation>
     </message>
@@ -7687,7 +7687,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8773"/>
-        <location filename="../src/MainWindow.cpp" line="21124"/>
+        <location filename="../src/MainWindow.cpp" line="21200"/>
         <source>Manage UEFI firmware boot entries and view the boot menu.</source>
         <translation>Διαχείριση καταχωρήσεων εκκίνησης του UEFI και προβολή του μενού εκκίνησης.</translation>
     </message>
@@ -7698,7 +7698,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8775"/>
-        <location filename="../src/MainWindow.cpp" line="21127"/>
+        <location filename="../src/MainWindow.cpp" line="21203"/>
         <source>Inspect and roll back Btrfs root snapshots.</source>
         <translation>Επιθεώρησε και γύρνα πίσω Btrfs στιγμιότυπα ρίζας.</translation>
     </message>
@@ -7729,7 +7729,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9463"/>
-        <location filename="../src/MainWindow.cpp" line="16805"/>
+        <location filename="../src/MainWindow.cpp" line="16881"/>
         <source>Authorization deferred; press Authorize.</source>
         <translation>Η άδεια αναβάλλεται.</translation>
     </message>
@@ -7761,8 +7761,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10141"/>
-        <location filename="../src/MainWindow.cpp" line="34786"/>
-        <location filename="../src/MainWindow.cpp" line="36810"/>
+        <location filename="../src/MainWindow.cpp" line="35008"/>
+        <location filename="../src/MainWindow.cpp" line="37014"/>
         <source>GPU driver repair</source>
         <translation>Επισκευή οδηγού GPU</translation>
     </message>
@@ -7772,750 +7772,750 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>Οι εγγραφές εκκίνησης απορρίφθηκαν: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11680"/>
+        <location filename="../src/MainWindow.cpp" line="11689"/>
         <source>Loading %1 UEFI firmware boot entries read-only for %2 (%3).</source>
         <translation>Φόρτωση καταχωρήσεων firmware %1 UEFI μόνο για %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11681"/>
-        <location filename="../src/MainWindow.cpp" line="11770"/>
-        <location filename="../src/MainWindow.cpp" line="11809"/>
-        <location filename="../src/MainWindow.cpp" line="11966"/>
-        <location filename="../src/MainWindow.cpp" line="25456"/>
-        <location filename="../src/MainWindow.cpp" line="25468"/>
+        <location filename="../src/MainWindow.cpp" line="11690"/>
+        <location filename="../src/MainWindow.cpp" line="11783"/>
+        <location filename="../src/MainWindow.cpp" line="11822"/>
+        <location filename="../src/MainWindow.cpp" line="12004"/>
+        <location filename="../src/MainWindow.cpp" line="25613"/>
+        <location filename="../src/MainWindow.cpp" line="25625"/>
         <source>running-host</source>
         <translation>run-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11681"/>
-        <location filename="../src/MainWindow.cpp" line="11770"/>
-        <location filename="../src/MainWindow.cpp" line="11809"/>
-        <location filename="../src/MainWindow.cpp" line="11966"/>
+        <location filename="../src/MainWindow.cpp" line="11690"/>
+        <location filename="../src/MainWindow.cpp" line="11783"/>
+        <location filename="../src/MainWindow.cpp" line="11822"/>
+        <location filename="../src/MainWindow.cpp" line="12004"/>
         <source>repair-target</source>
         <translation>στόχος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11736"/>
+        <location filename="../src/MainWindow.cpp" line="11749"/>
         <source>Firmware boot entry list failed.</source>
         <translation>Η λίστα εκκίνησης firmware απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11768"/>
+        <location filename="../src/MainWindow.cpp" line="11781"/>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
         <translation>Φορτωμένο %1 %2 firmware εκκίνησης endr%3 μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11784"/>
+        <location filename="../src/MainWindow.cpp" line="11797"/>
         <source>Boot menu refresh refused: %1</source>
         <translation>Άρνηση ανανέωσης μενού εκκίνησης: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11808"/>
+        <location filename="../src/MainWindow.cpp" line="11821"/>
         <source>Loading %1 boot menu read-only for %2 (%3).</source>
         <translation>Φόρτωση του μενού εκκίνησης %1 μόνο για %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11856"/>
+        <location filename="../src/MainWindow.cpp" line="11883"/>
         <source>Boot menu list failed.</source>
         <translation>Η λίστα μενού εκκίνησης απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11893"/>
+        <location filename="../src/MainWindow.cpp" line="11929"/>
         <source>extlinux boot menu list failed.</source>
         <translation>Η λίστα μενού εκκίνησης extlinux απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11901"/>
+        <location filename="../src/MainWindow.cpp" line="11939"/>
         <source>Loaded %1 extlinux menu entr%2 read-only.</source>
         <translation>Φορτώθηκε %1 καταχώρ%2 του μενού extlinux μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11925"/>
+        <location filename="../src/MainWindow.cpp" line="11963"/>
         <source>GRUB legacy boot menu list failed.</source>
         <translation>Η λίστα μενού εκκίνησης του GRUB απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11933"/>
+        <location filename="../src/MainWindow.cpp" line="11971"/>
         <source>Loaded %1 GRUB legacy menu entr%2 read-only.</source>
         <translation>Φορτωμένο %1 GRUB κληροδοτημένο μενού endr%2 μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11953"/>
+        <location filename="../src/MainWindow.cpp" line="11991"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
         <translation>Φόρτωση 0 καταχωρήσεις μενού εκκίνησης μόνο ανάγνωσης (όχι GRUB, extlinux ή GRUB κληρονομιά ρυθμίσεων).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11964"/>
+        <location filename="../src/MainWindow.cpp" line="12002"/>
         <source>Loaded %1 %2 GRUB menu entr%3 read-only.</source>
         <translation>Φορτωμένο %1 %2 GRUB μενού endr%3 μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12615"/>
+        <location filename="../src/MainWindow.cpp" line="12691"/>
         <source>Save firmware boot entry changes refused: %1</source>
         <translation>Αποθήκευση αλλαγών εισόδου εκκίνησης firmware: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12704"/>
+        <location filename="../src/MainWindow.cpp" line="12780"/>
         <source>Starting privileged firmware boot entry changes on %1 (%2).</source>
         <translation>Εκκίνηση αλλαγών εισόδου εκκίνησης firmware στο %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28033"/>
+        <location filename="../src/MainWindow.cpp" line="28231"/>
         <source>firmware boot entries were changed by the Save action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>Οι καταχωρήσεις εκκίνησης firmware άλλαξαν από την ενέργεια Αποθήκευση. Σταθερά λανθάνοντα διαγνωστικά τμήματα: %1. Θα αναγεννηθούν αυτόματα πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12832"/>
+        <location filename="../src/MainWindow.cpp" line="12908"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Ατελείς αλλαγές εισόδου εκκίνησης firmware: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13061"/>
+        <location filename="../src/MainWindow.cpp" line="13137"/>
         <source>Boot entry delete refused: %1</source>
         <translation>Διαγραφή καταχώρησης εκκίνησης: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13112"/>
+        <location filename="../src/MainWindow.cpp" line="13188"/>
         <source>Deletion of Boot%1 cancelled (still pending until Save).</source>
         <translation>Η διαγραφή του Boot%1 ακυρώθηκε (ακόμα εκκρεμεί μέχρι να σωθεί).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13119"/>
+        <location filename="../src/MainWindow.cpp" line="13195"/>
         <source>Boot%1 marked for deletion (pending until Save).</source>
         <translation>Boot%1 σημειώνονται για διαγραφή (εν αναμονή έως την αποθήκευση).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13144"/>
+        <location filename="../src/MainWindow.cpp" line="13220"/>
         <source>Boot entry rename refused: %1</source>
         <translation>Η εγγραφή εκκίνησης απορρίπτεται: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13179"/>
+        <location filename="../src/MainWindow.cpp" line="13255"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
         <translation>Boot%1 μετονομασία σε stage%2&quot; (εν αναμονή έως την αποθήκευση).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13230"/>
-        <location filename="../src/MainWindow.cpp" line="13241"/>
+        <location filename="../src/MainWindow.cpp" line="13306"/>
+        <location filename="../src/MainWindow.cpp" line="13317"/>
         <source>Boot entries restore refused: %1</source>
         <translation>Αποκατάσταση καταχωρήσεων εκκίνησης: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13292"/>
-        <location filename="../src/MainWindow.cpp" line="23799"/>
-        <location filename="../src/MainWindow.cpp" line="23826"/>
+        <location filename="../src/MainWindow.cpp" line="13368"/>
+        <location filename="../src/MainWindow.cpp" line="23956"/>
+        <location filename="../src/MainWindow.cpp" line="23983"/>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Εκτέλεση μιας εντολής στο εσωτερικό του επιλεγμένου συστήματος επισκευής ως ρίζα (δεν απαιτείται sudo). Οι εντολές εκτελούνται ένας-ένας σε ένα φρέσκο chroot. Όταν μια εντολή κάνει μια ερώτηση, εμφανίζεται στο παράθυρο εξόδου και την απαντάτε στη γραμμή απάντησης κάτω από την έξοδο; ακύρωση (ή αφήνοντας την απάντηση κενή) σταματά την εντολή. Μη-διαδραστικές σημαίες όπως η ενημέρωση dnf -y ή apt-get-y αναβάθμιση εξακολουθούν να συνιστώνται για αφύλακτες διαδρομές. Η έξοδος διατηρείται σε αυτό το παράθυρο και στο αρχείο καταγραφής εφαρμογών.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13334"/>
+        <location filename="../src/MainWindow.cpp" line="13410"/>
         <source>Stop the running shell command.</source>
         <translation>Σταματήστε την εντολή Shell.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13509"/>
-        <location filename="../src/MainWindow.cpp" line="22958"/>
-        <location filename="../src/MainWindow.cpp" line="23036"/>
+        <location filename="../src/MainWindow.cpp" line="13585"/>
+        <location filename="../src/MainWindow.cpp" line="23115"/>
+        <location filename="../src/MainWindow.cpp" line="23193"/>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Περιήγηση στους φακέλους του επισκευασμένου συστήματος μόνο για ανάγνωση και στάδιο του επιλεγμένου φακέλου.</translation>
+        <translation>Περιηγηθείτε στους φακέλους του επισκευασμένου συστήματος μόνο για ανάγνωση και επιλέξτε τον φάκελο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13593"/>
+        <location filename="../src/MainWindow.cpp" line="13669"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
         <translation>Η κατεύθυνση αντιγραφής αρχείων άλλαξε σε %1· οι βαθμιδωμένες διαδρομές εκκαθαρίστηκαν για να αποφευχθεί η ανάμειξη χώρων ονομάτων πηγής/προορισμού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14098"/>
+        <location filename="../src/MainWindow.cpp" line="14174"/>
         <source>Capabilities and dependencies</source>
         <translation>Δυνατότητες και εξαρτήσεις</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14127"/>
-        <location filename="../src/MainWindow.cpp" line="14219"/>
+        <location filename="../src/MainWindow.cpp" line="14203"/>
+        <location filename="../src/MainWindow.cpp" line="14295"/>
         <source>Repair target</source>
         <translation>Στόχος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14129"/>
+        <location filename="../src/MainWindow.cpp" line="14205"/>
         <source>Choose which cached scope&apos;s capabilities the table shows.</source>
         <translation>Επιλέξτε τις δυνατότητες του πίνακα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14139"/>
+        <location filename="../src/MainWindow.cpp" line="14215"/>
         <source>Show capabilities for:</source>
         <translation>Εμφάνιση δυνατοτήτων για:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14152"/>
+        <location filename="../src/MainWindow.cpp" line="14228"/>
         <source>Action</source>
         <translation>Δράση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14607"/>
+        <location filename="../src/MainWindow.cpp" line="14683"/>
         <source>lsblk scan completed successfully.</source>
         <translation>Η σάρωση του lsblk ολοκληρώθηκε επιτυχώς.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14614"/>
+        <location filename="../src/MainWindow.cpp" line="14690"/>
         <source>Discovered %1 top-level physical disk(s).</source>
         <translation>Ανακάλυψε %1 κορυφαίου επιπέδου φυσικός δίσκος(ες).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14626"/>
+        <location filename="../src/MainWindow.cpp" line="14702"/>
         <source>Launch detection: %1 device(s) scanned; protected running host %2; repair target %3; privileged helper %4 (%5); pkexec %6.</source>
         <translation>Ανίχνευση εκτόξευσης: συσκευή(-ες) %1 σαρωμένη(-ες); προστατευμένος/-ές ξενιστής %2; στόχος επισκευής %3; προνομιούχος βοηθός %4 (%5)· pkexec %6.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14629"/>
+        <location filename="../src/MainWindow.cpp" line="14705"/>
         <source>not selected</source>
         <translation>δεν επιλέχθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14966"/>
-        <location filename="../src/MainWindow.cpp" line="15568"/>
+        <location filename="../src/MainWindow.cpp" line="15042"/>
+        <location filename="../src/MainWindow.cpp" line="15644"/>
         <source>Preparing Target diagnostics…</source>
         <translation>Προετοιμασία διαγνωστικών στόχων…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14991"/>
+        <location filename="../src/MainWindow.cpp" line="15067"/>
         <source>Running-host maintenance deselected; ordinary repair-target mode restored. Diagnostics scope returned to Repair Target.</source>
         <translation>Λειτουργία-ξενιστής συντήρησης deselected? συνήθης τρόπος επισκευής-στόχος αποκατασταθεί. Το πεδίο διαγνωστικών επέστρεψε στον στόχο επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15097"/>
+        <location filename="../src/MainWindow.cpp" line="15173"/>
         <source>Preparing Host diagnostics…</source>
         <translation>Προετοιμασία διαγνωστικών υπολογιστών…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15111"/>
+        <location filename="../src/MainWindow.cpp" line="15187"/>
         <source>Running host selected for explicit maintenance: %1 (%2). All supported repair stages are available in this deliberate host scope; running-host Snapper @ snapshots are available in the Snapshots tab, while the chroot shell and file-copy workflows remain separate target tools.</source>
         <translation>Εκτέλεση υπολογιστή επιλεγμένο για ρητή συντήρηση: %1 (%2). Όλα τα υποστηριζόμενα στάδια επισκευής είναι διαθέσιμα σε αυτό το εσκεμμένο πεδίο host; running-host Snapper @ στιγμιότυπα είναι διαθέσιμα στην καρτέλα Snapshots, ενώ οι ροές εργασίας chroot Shell και αρχείων-αντιγραφή παραμένουν ξεχωριστά εργαλεία προορισμού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15158"/>
+        <location filename="../src/MainWindow.cpp" line="15234"/>
         <source>Make Default refused: %1</source>
         <translation>Προκαθορισμένη απόρριψη: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15188"/>
+        <location filename="../src/MainWindow.cpp" line="15264"/>
         <source>Starting privileged default boot entry operation on %1 (%2).</source>
         <translation>Εκκίνηση προνομιακής προεπιλεγμένης λειτουργίας εισόδου εκκίνησης στο %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15222"/>
-        <location filename="../src/MainWindow.cpp" line="36177"/>
+        <location filename="../src/MainWindow.cpp" line="15298"/>
+        <location filename="../src/MainWindow.cpp" line="36399"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>Ο προνομιούχος βοηθός δεν επέστρεψε καμία διαγνωστική έξοδο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15227"/>
+        <location filename="../src/MainWindow.cpp" line="15303"/>
         <source>Host default output</source>
         <translation>Προκαθορισμένη έξοδος υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15268"/>
-        <location filename="../src/MainWindow.cpp" line="27754"/>
-        <location filename="../src/MainWindow.cpp" line="27765"/>
-        <location filename="../src/MainWindow.cpp" line="27935"/>
-        <location filename="../src/MainWindow.cpp" line="37094"/>
-        <location filename="../src/MainWindow.cpp" line="37407"/>
-        <location filename="../src/MainWindow.cpp" line="37603"/>
+        <location filename="../src/MainWindow.cpp" line="15344"/>
+        <location filename="../src/MainWindow.cpp" line="27952"/>
+        <location filename="../src/MainWindow.cpp" line="27963"/>
+        <location filename="../src/MainWindow.cpp" line="28133"/>
+        <location filename="../src/MainWindow.cpp" line="37298"/>
+        <location filename="../src/MainWindow.cpp" line="37611"/>
+        <location filename="../src/MainWindow.cpp" line="37807"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>Δεν ανιχνεύθηκαν αλλαγές στο σύστημα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15294"/>
+        <location filename="../src/MainWindow.cpp" line="15370"/>
         <source>Host default not verified: %1</source>
         <translation>Η προεπιλογή υπολογιστή δεν επαληθεύτηκε: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15398"/>
+        <location filename="../src/MainWindow.cpp" line="15474"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
         <translation>Δεσμευμένος στόχος επισκευής. Επισκευή, διαγνωστικά, στιγμιότυπα και Αντιγραφή αρχείων στόχο αυτή η κίνηση μέχρι να επιλέξετε στόχο επιλέγει ένα άλλο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15963"/>
-        <location filename="../src/MainWindow.cpp" line="16179"/>
+        <location filename="../src/MainWindow.cpp" line="16039"/>
+        <location filename="../src/MainWindow.cpp" line="16255"/>
         <source>Administrator authorization session established. The GUI remains unprivileged.</source>
         <translation>Καθιερώθηκε συνεδρία εξουσιοδότησης διαχειριστή. Το GUI παραμένει μη προνομιούχο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16025"/>
-        <location filename="../src/MainWindow.cpp" line="16194"/>
-        <location filename="../src/MainWindow.cpp" line="16289"/>
+        <location filename="../src/MainWindow.cpp" line="16101"/>
+        <location filename="../src/MainWindow.cpp" line="16270"/>
+        <location filename="../src/MainWindow.cpp" line="16365"/>
         <source>Authorization session: %1</source>
         <translation>Συνεδρία εξουσιοδότησης: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16081"/>
-        <location filename="../src/MainWindow.cpp" line="16101"/>
+        <location filename="../src/MainWindow.cpp" line="16157"/>
+        <location filename="../src/MainWindow.cpp" line="16177"/>
         <source>The privileged Boot Bitch helper could not be prepared for pkexec: %1</source>
         <translation>Ο προνομιούχος βοηθός του Boot Bitch δεν μπορούσε να προετοιμαστεί για το pkexec: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16090"/>
+        <location filename="../src/MainWindow.cpp" line="16166"/>
         <source>Privileged helper: %1 (%2).</source>
         <translation>Προνομιούχος βοηθός: %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16093"/>
+        <location filename="../src/MainWindow.cpp" line="16169"/>
         <source>resolution detail unavailable</source>
         <translation>λεπτομέρεια ανάλυσης μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16130"/>
+        <location filename="../src/MainWindow.cpp" line="16206"/>
         <source>Administrator authorization session ended (helper exit code %1). The next privileged action will request authorization again.</source>
         <translation>Η συνεδρία εξουσιοδότησης διαχειριστή έληξε (κωδικός εξόδου βοηθού %1). Η επόμενη προνομιακή ενέργεια θα ζητήσει ξανά άδεια.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16574"/>
-        <location filename="../src/MainWindow.cpp" line="16626"/>
+        <location filename="../src/MainWindow.cpp" line="16650"/>
+        <location filename="../src/MainWindow.cpp" line="16702"/>
         <source>Administrator authorization was deferred; the next privileged action will request it again.</source>
         <translation>Η έγκριση του διαχειριστή αναβλήθηκε· η επόμενη προνομιακή ενέργεια θα την ζητήσει ξανά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16580"/>
+        <location filename="../src/MainWindow.cpp" line="16656"/>
         <source>Authorization retry failed: %1</source>
         <translation>Αποτυχία επανεκκίνησης: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16835"/>
-        <location filename="../src/MainWindow.cpp" line="16873"/>
+        <location filename="../src/MainWindow.cpp" line="16911"/>
+        <location filename="../src/MainWindow.cpp" line="16949"/>
         <source>Cancelling diagnostic run…</source>
         <translation>Ακύρωση διαγνωστικού run…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16980"/>
+        <location filename="../src/MainWindow.cpp" line="17056"/>
         <source>Cancel Operation</source>
         <translation>Ακύρωση λειτουργίας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16980"/>
+        <location filename="../src/MainWindow.cpp" line="17056"/>
         <source>Keep Running</source>
         <translation>Συνεχίστε να τρέχετε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18402"/>
-        <location filename="../src/MainWindow.cpp" line="18679"/>
+        <location filename="../src/MainWindow.cpp" line="18478"/>
+        <location filename="../src/MainWindow.cpp" line="18755"/>
         <source>The privileged operation was stopped at your request. Review the output before closing; the affected cached diagnostic sections were invalidated.</source>
         <translation>Η προνομιακή επιχείρηση σταμάτησε κατόπιν αιτήματός σας. Επανεξέταση της εξόδου πριν από το κλείσιμο; οι πληγείσες κρύπτες διαγνωστικές ενότητες ακυρώθηκαν.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18634"/>
+        <location filename="../src/MainWindow.cpp" line="18710"/>
         <source>The read-only diagnostic &apos;%1&apos; was stopped because the application is closing.</source>
         <translation>Το διαγνωστικό &apos;%1&apos; μόνο ανάγνωσης σταμάτησε επειδή η εφαρμογή κλείνει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18643"/>
+        <location filename="../src/MainWindow.cpp" line="18719"/>
         <source>%1: aborted because the application is closing.</source>
         <translation>%1: εγκαταλείφθηκε επειδή η εφαρμογή κλείνει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18661"/>
+        <location filename="../src/MainWindow.cpp" line="18737"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted mid-run: some of its changes may already have been applied. The affected cached diagnostic sections were invalidated; run the diagnostics again before retrying any repair.</source>
         <translation>Η προνομιακή επιχείρηση &apos;%1&apos; σταμάτησε κατόπιν αιτήματός σας. Ακυρώθηκε στο μέσο της διαδρομής: ορισμένες από τις αλλαγές του μπορεί να έχουν ήδη εφαρμοστεί. Τα επηρεαζόμενα λανθάνοντα διαγνωστικά τμήματα ακυρώθηκαν· εκτελέστε τα διαγνωστικά ξανά πριν ξαναδοκιμάσετε οποιαδήποτε επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18675"/>
+        <location filename="../src/MainWindow.cpp" line="18751"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); a stage had reported a change, so the affected diagnostic sections were invalidated.</source>
         <translation>%1: σταμάτησε από το μέσο του χρήστη (κωδικός εξόδου βοηθού %2)· ένα στάδιο είχε αναφέρει μια αλλαγή, έτσι τα επηρεασμένα διαγνωστικά τμήματα ακυρώθηκαν.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18736"/>
-        <location filename="../src/MainWindow.cpp" line="27981"/>
+        <location filename="../src/MainWindow.cpp" line="18812"/>
+        <location filename="../src/MainWindow.cpp" line="28179"/>
         <source>a cancelled repair reported a change before the abort. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>μια ακυρωμένη επισκευή ανέφερε μια αλλαγή πριν την ακύρωση. Σταθερά λανθάνοντα διαγνωστικά τμήματα: %1. Θα αναγεννηθούν αυτόματα πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18744"/>
+        <location filename="../src/MainWindow.cpp" line="18820"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); no stage reported a change before the stop, so cached diagnostics were kept.</source>
         <translation>%1: σταμάτησε από το μέσο του χρήστη (κωδικός εξόδου βοηθού %2)· κανένα στάδιο δεν ανέφερε αλλαγή πριν από τη στάση, έτσι κρατήθηκαν κρυμμένα διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18765"/>
+        <location filename="../src/MainWindow.cpp" line="18841"/>
         <source>%1: the privileged helper did not return a protocol DONE record; treating the request as failed.</source>
         <translation>%1: ο προνομιούχος βοηθός δεν επέστρεψε ένα πρωτόκολλο DONE ρεκόρ; αντιμετώπιση του αιτήματος ως αποτυχημένη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18773"/>
+        <location filename="../src/MainWindow.cpp" line="18849"/>
         <source>%1 finished with exit code %2 (success).</source>
         <translation>%1 ολοκληρώθηκε με κωδικό εξόδου %2 (επιτυχία).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18774"/>
+        <location filename="../src/MainWindow.cpp" line="18850"/>
         <source>%1 finished with exit code %2 (error).</source>
         <translation>%1 ολοκληρώθηκε με κωδικό εξόδου %2 (τρόμος).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18813"/>
+        <location filename="../src/MainWindow.cpp" line="18889"/>
         <source>Retained protocol status lines (the earlier output was truncated for the log):</source>
         <translation>Διατηρημένες γραμμές κατάστασης πρωτοκόλλου (η προηγούμενη έξοδος περιορίσθηκε για το ημερολόγιο):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18856"/>
+        <location filename="../src/MainWindow.cpp" line="18932"/>
         <source>Unlocking the LUKS target — queued behind the running operation</source>
         <translation>Ξεκλείδωμα του στόχου LUKS — σε αναμονή πίσω από την εκτέλεση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19054"/>
+        <location filename="../src/MainWindow.cpp" line="19130"/>
         <source>Starting privileged LUKS unlock for %1 on %2. Passphrase is not logged.</source>
         <translation>Εκκίνηση προνομιακού LUKS ξεκλειδώστε για %1 σε %2. Η φράση πρόσβασης δεν είναι καταχωρημένη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19085"/>
+        <location filename="../src/MainWindow.cpp" line="19161"/>
         <source>LUKS passphrase was not accepted for %1; offering retry without re-authorizing the administrator session.</source>
         <translation>Η φράση πρόσβασης LUKS δεν έγινε αποδεκτή για το %1· προσφέρει επανεκκίνηση χωρίς την εκ νέου έγκριση της συνεδρίας διαχειριστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19090"/>
+        <location filename="../src/MainWindow.cpp" line="19166"/>
         <source>Try Again</source>
         <translation>Προσπάθησε ξανά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19097"/>
+        <location filename="../src/MainWindow.cpp" line="19173"/>
         <source>LUKS unlock did not complete for %1.</source>
         <translation>Το ξεκλείδωμα LUKS δεν ολοκληρώθηκε για το %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19103"/>
+        <location filename="../src/MainWindow.cpp" line="19179"/>
         <source>LUKS volume unlocked for %1; refreshing device topology.</source>
         <translation>LUKS όγκος ξεκλείδωτη για %1; αναζωογονητική τοπολογία συσκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19556"/>
+        <location filename="../src/MainWindow.cpp" line="19632"/>
         <source>The queued Btrfs snapshot load was resolved without a new request: %1</source>
         <translation>Το στιγμιότυπο φορτίο btrfs σε αναμονή λύθηκε χωρίς νέα αίτηση: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19603"/>
+        <location filename="../src/MainWindow.cpp" line="19679"/>
         <source>no repair scope is committed, so there is no snapshot inventory to load.</source>
         <translation>Δεν υπάρχει δυνατότητα επισκευής, οπότε δεν υπάρχει κατάλογος στιγμιότυπου για φόρτωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19618"/>
+        <location filename="../src/MainWindow.cpp" line="19694"/>
         <source>the snapshot inventory for this scope is already loaded.</source>
         <translation>η απογραφή στιγμιότυπο για αυτό το πεδίο έχει ήδη φορτωθεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19626"/>
+        <location filename="../src/MainWindow.cpp" line="19702"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
         <translation>ένα αίτημα απογραφής στιγμιότυπου για αυτό το πεδίο είναι ήδη σε πτήση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19700"/>
+        <location filename="../src/MainWindow.cpp" line="19776"/>
         <source>The deferred Btrfs snapshot load was not dispatched because the scope is not ready: %1.</source>
         <translation>Το αναβαλλόμενο φορτίο απεικόνισης btrfs δεν στάλθηκε επειδή το πεδίο εφαρμογής δεν είναι έτοιμο: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19730"/>
+        <location filename="../src/MainWindow.cpp" line="19806"/>
         <source>Btrfs snapshot inventory is not applicable for the running host: the root filesystem is %1, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>Η απογραφή στιγμιότυπου btrfs δεν ισχύει για τον τρέχοντα υπολογιστή: το σύστημα αρχείων ρίζας είναι %1, όχι btrfs. Δεν φορτώθηκαν φωτογραφίες και τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19731"/>
+        <location filename="../src/MainWindow.cpp" line="19807"/>
         <source>Btrfs snapshot inventory is not applicable for %1: the selected target filesystem is %2, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>Η απογραφή στιγμιότυπου btrfs δεν ισχύει για το %1: το επιλεγμένο σύστημα αρχείων προορισμού είναι το %2, όχι το btrfs. Δεν φορτώθηκαν φωτογραφίες και τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19794"/>
+        <location filename="../src/MainWindow.cpp" line="19870"/>
         <source>Loading Btrfs snapshots — queued behind the running operation</source>
         <translation>Φόρτωση στιγμιότυπων btrfs — σε αναμονή πίσω από την εκτέλεση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19818"/>
+        <location filename="../src/MainWindow.cpp" line="19894"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
         <translation>Φόρτωση στιγμιότυπων btrfs μόνο για %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19820"/>
+        <location filename="../src/MainWindow.cpp" line="19896"/>
         <source>Loading Btrfs snapshots read-only for %1 (%2).</source>
         <translation>Φόρτωση στιγμιότυπων btrfs μόνο για %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19853"/>
+        <location filename="../src/MainWindow.cpp" line="19929"/>
         <source>Discarded the Btrfs snapshot inventory for %1 (%2) because the active scope changed while the request was running.</source>
         <translation>Απορρίφθηκε η απογραφή στιγμιότυπου btrfs για το %1 (%2) επειδή το ενεργό πεδίο εφαρμογής άλλαξε ενώ το αίτημα έτρεχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19875"/>
+        <location filename="../src/MainWindow.cpp" line="19951"/>
         <source>the completed snapshot inventory request for this scope already covers it.</source>
         <translation>η πλήρης αίτηση απογραφής στιγμιότυπου για το πεδίο εφαρμογής το καλύπτει ήδη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19907"/>
+        <location filename="../src/MainWindow.cpp" line="19983"/>
         <source>Btrfs snapshot inventory failed.</source>
         <translation>Αποτυχία απογραφής στιγμιότυπου btrfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19974"/>
+        <location filename="../src/MainWindow.cpp" line="20050"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
         <translation>Φορτωμένο %1 εκτελέσιμο-ξενιστή btrfs στιγμιότυπα μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19975"/>
+        <location filename="../src/MainWindow.cpp" line="20051"/>
         <source>Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.</source>
         <translation>Φορτωμένο %1 btrfs μόνο για τον επιλεγμένο στόχο επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20301"/>
+        <location filename="../src/MainWindow.cpp" line="20377"/>
         <source>Inspecting running-host Btrfs snapshot %1 read-only.</source>
         <translation>Έλεγχος run-host btrfs στιγμιότυπο %1 μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20302"/>
+        <location filename="../src/MainWindow.cpp" line="20378"/>
         <source>Inspecting Btrfs snapshot %1 read-only.</source>
         <translation>Έλεγχος στιγμιότυπου btrfs %1 μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20317"/>
+        <location filename="../src/MainWindow.cpp" line="20393"/>
         <source>Snapshot %1 read-only inspection completed.</source>
         <translation>Επιθεώρηση μόνο για ανάγνωση %1 ολοκληρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20318"/>
+        <location filename="../src/MainWindow.cpp" line="20394"/>
         <source>Snapshot %1 read-only inspection failed.</source>
         <translation>Η επιθεώρηση μόνο ανάγνωσης %1 απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20601"/>
+        <location filename="../src/MainWindow.cpp" line="20677"/>
         <source>Preparing read-only transactional rollback plan for Btrfs snapshot %1.</source>
         <translation>Προετοιμάζοντας μόνο για ανάγνωση σχέδιο επιστροφής συναλλαγών για το στιγμιότυπο btrfs %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20615"/>
+        <location filename="../src/MainWindow.cpp" line="20691"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
         <translation>Το στιγμιότυπο %1 rollback απέτυχε πριν την πτήση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20624"/>
+        <location filename="../src/MainWindow.cpp" line="20700"/>
         <source>Starting transactional Btrfs rollback to snapshot %1 on committed target %2.</source>
         <translation>Έναρξη συναλλαγής btrfs επιστροφή στο στιγμιότυπο %1 για δεσμευμένο στόχο %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20797"/>
+        <location filename="../src/MainWindow.cpp" line="20873"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>Το στιγμιότυπο %1 rollback δεν ολοκληρώθηκε. Αναδημιουργία διαγνωστικών και επανεξέταση της εξόδου λειτουργίας πριν την επόμενη επισκευή ή επανεκκίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20886"/>
-        <location filename="../src/MainWindow.cpp" line="20895"/>
+        <location filename="../src/MainWindow.cpp" line="20962"/>
+        <location filename="../src/MainWindow.cpp" line="20971"/>
         <source>Snapshot rollback is unavailable for the selected target.</source>
         <translation>Η επαναφορά snapshot δεν είναι διαθέσιμη για τον επιλεγμένο στόχο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20889"/>
-        <location filename="../src/MainWindow.cpp" line="20972"/>
+        <location filename="../src/MainWindow.cpp" line="20965"/>
+        <location filename="../src/MainWindow.cpp" line="21048"/>
         <source>Snapshot rollback has unknown capability evidence.</source>
         <translation>Η αναστροφή στιγμιότυπων έχει άγνωστα στοιχεία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20896"/>
-        <location filename="../src/MainWindow.cpp" line="20981"/>
+        <location filename="../src/MainWindow.cpp" line="20972"/>
+        <location filename="../src/MainWindow.cpp" line="21057"/>
         <source>Run read-only diagnostics for the selected target first.</source>
         <translation>Εκτέλεση διαγνωστικών μόνο ανάγνωσης για τον επιλεγμένο στόχο πρώτα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20899"/>
+        <location filename="../src/MainWindow.cpp" line="20975"/>
         <source>Snapshot rollback is available for the selected target.</source>
         <translation>Η επιστροφή snapshot είναι διαθέσιμη για τον επιλεγμένο στόχο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21151"/>
+        <location filename="../src/MainWindow.cpp" line="21227"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
         <translation>Το Running-host rollback ακυρώνεται κατά την προειδοποίηση αντικατάστασης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21177"/>
+        <location filename="../src/MainWindow.cpp" line="21253"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
         <translation>Προετοιμασία μόνο ανάγνωση-host rollback σχέδιο για το στιγμιότυπο %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21191"/>
+        <location filename="../src/MainWindow.cpp" line="21267"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
         <translation>Το στιγμιότυπο Running-host %1 rollback απέτυχε πριν την πτήση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21200"/>
+        <location filename="../src/MainWindow.cpp" line="21276"/>
         <source>Starting running-host Btrfs rollback to snapshot %1 on %2.</source>
         <translation>Έναρξη εκτέλεσης-ξενιστή btrfs rollback σε στιγμιότυπο %1 σε %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21379"/>
+        <location filename="../src/MainWindow.cpp" line="21455"/>
         <source>running-host snapshot %1 rollback did not complete; cached host diagnostics and snapshots were invalidated. Review the operation output before the next repair or reboot.</source>
         <translation>Το στιγμιότυπο %1 rollback running-host δεν ολοκληρώθηκε· τα λανθάνοντα διαγνωστικά υπολογιστών και τα στιγμιότυπα ακυρώθηκαν. Επανεξέτασε την έξοδο λειτουργίας πριν την επόμενη επισκευή ή επανεκκίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22190"/>
-        <location filename="../src/MainWindow.cpp" line="22217"/>
+        <location filename="../src/MainWindow.cpp" line="22347"/>
+        <location filename="../src/MainWindow.cpp" line="22374"/>
         <source>Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.</source>
         <translation>Προηγούμενη rollback running-host τέθηκε σε ισχύ κατά την εκκίνηση %1· η υπενθύμιση επανεκκίνησης εκκαθαρίστηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22439"/>
+        <location filename="../src/MainWindow.cpp" line="22596"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
         <translation>Η επανεκκίνηση του Running-host ακυρώθηκε με τη δεύτερη επιβεβαίωση· η αναδρομή σε στάδιο παραμένει σε ισχύ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22471"/>
+        <location filename="../src/MainWindow.cpp" line="22628"/>
         <source>Running-host reboot scheduled by the privileged helper.</source>
         <translation>Επανεκκίνηση λειτουργίας-ξενιστή προγραμματισμένη από τον προνομιούχο βοηθό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22476"/>
+        <location filename="../src/MainWindow.cpp" line="22633"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
         <translation>Η επανεκκίνηση του Running-host δεν ήταν προγραμματισμένη· η αναδρομή σε στάδιο και η υπενθύμιση του παραμένουν σε ισχύ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22957"/>
-        <location filename="../src/MainWindow.cpp" line="23035"/>
-        <location filename="../src/MainWindow.cpp" line="23483"/>
+        <location filename="../src/MainWindow.cpp" line="23114"/>
+        <location filename="../src/MainWindow.cpp" line="23192"/>
+        <location filename="../src/MainWindow.cpp" line="23640"/>
         <source>Select the repair drive in Systems before choosing a source folder inside it.</source>
         <translation>Επιλέξτε την μονάδα επισκευής συστημάτων πριν επιλέξετε έναν πηγαίο φάκελο μέσα σε αυτό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22999"/>
-        <location filename="../src/MainWindow.cpp" line="23627"/>
+        <location filename="../src/MainWindow.cpp" line="23156"/>
+        <location filename="../src/MainWindow.cpp" line="23784"/>
         <source>A diagnostic run is still in progress for this scope; file copy unlocks automatically when the run completes.</source>
         <translation>Μια διαγνωστική εκτέλεση είναι ακόμα σε εξέλιξη για αυτό το πεδίο εφαρμογής? Αντίγραφο αρχείων ξεκλειδώνει αυτόματα όταν η εκτέλεση ολοκληρωθεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23089"/>
+        <location filename="../src/MainWindow.cpp" line="23246"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
         <translation>Επισκευή σε στάδιο → Προορισμός υποδοχής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23189"/>
+        <location filename="../src/MainWindow.cpp" line="23346"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
         <translation>Σταδιακή υποδοχή → προορισμός επισκευής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23528"/>
+        <location filename="../src/MainWindow.cpp" line="23685"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Προστέθηκε επισκευή-σύστημα διαδρομή αρχείων στην επισκευή → Host λίστα σταδίων: %1. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23544"/>
+        <location filename="../src/MainWindow.cpp" line="23701"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
         <translation>Προστέθηκε αρχείο(α) υπολογιστή %1 στη λίστα εργασίας επισκευής →. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23495"/>
-        <location filename="../src/MainWindow.cpp" line="23578"/>
+        <location filename="../src/MainWindow.cpp" line="23652"/>
+        <location filename="../src/MainWindow.cpp" line="23735"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Προστέθηκε επισκευή-σύστημα διαδρομή φακέλου για την επισκευή → Host λίστα σταθεροποίησης: %1. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23591"/>
+        <location filename="../src/MainWindow.cpp" line="23748"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
         <translation>Προστέθηκε φάκελος υποδοχής στη λίστα εργασίας επισκευής →: %1. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24012"/>
+        <location filename="../src/MainWindow.cpp" line="24169"/>
         <source>[running…]</source>
         <translation>[τρέξιμο …]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24028"/>
+        <location filename="../src/MainWindow.cpp" line="24185"/>
         <source>[exit 0]</source>
         <translation>[Έξοδος 0]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24050"/>
+        <location filename="../src/MainWindow.cpp" line="24207"/>
         <source>[command failed]</source>
         <translation>[Η εντολή απέτυχε]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24054"/>
+        <location filename="../src/MainWindow.cpp" line="24211"/>
         <source>(no command output)</source>
         <translation>(χωρίς έξοδο εντολής)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24059"/>
+        <location filename="../src/MainWindow.cpp" line="24216"/>
         <source>%1 output</source>
         <translation>%1 έξοδος</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24069"/>
+        <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>%1 command completed: %2</source>
         <translation>Η εντολή %1 ολοκληρώθηκε: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24073"/>
+        <location filename="../src/MainWindow.cpp" line="24230"/>
         <source>%1 command failed: %2</source>
         <translation>Η εντολή %1 απέτυχε: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24111"/>
+        <location filename="../src/MainWindow.cpp" line="24268"/>
         <source>%1 repository metadata change accepted for %2; retrying once with Acquire::AllowReleaseInfoChange=true: %3</source>
         <translation>%1 αλλαγή μεταδεδομένων αποθετηρίου αποδεκτή για %2; επανέναρξη με την απόκτηση::AllowReleaseInfoChange=true: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24116"/>
+        <location filename="../src/MainWindow.cpp" line="24273"/>
         <source>%1 repository metadata change for %2 was not accepted; the original failure stands.</source>
         <translation>Η αλλαγή μεταδεδομένων του αποθετηρίου %1 για το %2 δεν έγινε αποδεκτή· τα αρχικά κελιά αποτυχίας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24147"/>
+        <location filename="../src/MainWindow.cpp" line="24304"/>
         <source>Host shell command made no diagnostic-relevant filesystem change; cached host diagnostics remain usable.</source>
         <translation>Η εντολή Host Shell δεν έκανε καμία αλλαγή συστήματος αρχείων που να σχετίζεται με διαγνωστικά· τα διαγνωστικά διαγνωστικών υπολογιστών που είναι αποθηκευμένα παραμένουν χρήσιμα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24148"/>
+        <location filename="../src/MainWindow.cpp" line="24305"/>
         <source>Chroot shell command made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Η εντολή Chroot Shell δεν έκανε καμία αλλαγή συστήματος αρχείων που να σχετίζεται με τη διάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24164"/>
+        <location filename="../src/MainWindow.cpp" line="24321"/>
         <source>Host shell command was cancelled after it reported a filesystem change; the affected cached host diagnostic sections were invalidated by the cancel path.</source>
         <translation>Η εντολή Host Shell ακυρώθηκε αφού ανέφερε μια αλλαγή συστήματος αρχείων.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24165"/>
+        <location filename="../src/MainWindow.cpp" line="24322"/>
         <source>Chroot shell command was cancelled after it reported a filesystem change; the affected cached diagnostic sections were invalidated by the cancel path.</source>
         <translation>Η εντολή Chroot Shell ακυρώθηκε μετά την αναφορά μιας αλλαγής συστήματος αρχείων.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24167"/>
+        <location filename="../src/MainWindow.cpp" line="24324"/>
         <source>Host shell command was cancelled before it reported a filesystem change; cached host diagnostics remain valid.</source>
         <translation>Η εντολή Host Shell ακυρώθηκε πριν αναφερθεί μια αλλαγή συστήματος αρχείων.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24168"/>
+        <location filename="../src/MainWindow.cpp" line="24325"/>
         <source>Chroot shell command was cancelled before it reported a filesystem change; cached diagnostics remain valid.</source>
         <translation>Η εντολή Chroot Shell ακυρώθηκε πριν αναφέρει μια αλλαγή συστήματος αρχείων.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24221"/>
+        <location filename="../src/MainWindow.cpp" line="24378"/>
         <source>Starting File Copy preview (%1).</source>
         <translation>Προεπισκόπηση έναρξης αντιγράφου αρχείου (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24295"/>
+        <location filename="../src/MainWindow.cpp" line="24452"/>
         <source>Starting verified File Copy (%1) to %2.</source>
         <translation>Εκκίνηση επαληθευμένου αρχείου αντιγράφου (%1) σε %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24366"/>
+        <location filename="../src/MainWindow.cpp" line="24523"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
         <translation>Εκτελέστε τρέχοντας-ξενιστής διαγνωστικά στη συντήρηση Host για να γεμίσετε αυτό το τραπέζι.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24370"/>
+        <location filename="../src/MainWindow.cpp" line="24527"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
         <translation>Δεν υπάρχουν αποθηκευμένα διαγνωστικά ανήκουν στον επιλεγμένο στόχο. Εκτέλεση διαγνωστικών στόχων πρώτα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24377"/>
+        <location filename="../src/MainWindow.cpp" line="24534"/>
         <source>Run read-only target diagnostics to populate this table.</source>
         <translation>Εκτέλεση διαγνωστικών στόχων μόνο ανάγνωσης για τον πληθυσμό αυτού του πίνακα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24398"/>
+        <location filename="../src/MainWindow.cpp" line="24555"/>
         <source>No capability evidence cached</source>
         <translation>Δεν υπάρχουν αποθηκευμένα στοιχεία ικανότητας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24505"/>
+        <location filename="../src/MainWindow.cpp" line="24662"/>
         <source>Host capability evidence refreshed from the cached running-host diagnostics.</source>
         <translation>Στοιχεία ικανότητας υποδοχής ανανεωμένα από τα κρυφά διαγνωστικά.</translation>
     </message>
@@ -8524,59 +8524,59 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">Στοιχεία ικανότητας στόχου επισκευής που ανανεώθηκαν από τα κρυφά διαγνωστικά στόχων.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28157"/>
+        <location filename="../src/MainWindow.cpp" line="28355"/>
         <source>Package &apos;%1&apos; was already installed on the running host; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Το πακέτο &apos;%1&apos; είχε ήδη εγκατασταθεί στον τρέχοντα υπολογιστή· δεν έγιναν αλλαγές στο πακέτο. Τα στοιχεία δυνατότητας είναι εκ νέου αποδειχθεί έτσι ώστε η σειρά δυνατοτήτων εκκίνησης αντανακλά την τρέχουσα κατάσταση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28158"/>
+        <location filename="../src/MainWindow.cpp" line="28356"/>
         <source>Package &apos;%1&apos; was already installed in the repair target; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Το πακέτο &apos;%1&apos; είχε ήδη εγκατασταθεί στο στόχο επισκευής· δεν έγιναν αλλαγές στο πακέτο. Τα στοιχεία δυνατότητας είναι εκ νέου αποδειχθεί έτσι ώστε η σειρά δυνατοτήτων εκκίνησης αντανακλά την τρέχουσα κατάσταση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24538"/>
-        <location filename="../src/MainWindow.cpp" line="24613"/>
-        <location filename="../src/MainWindow.cpp" line="24846"/>
+        <location filename="../src/MainWindow.cpp" line="24695"/>
+        <location filename="../src/MainWindow.cpp" line="24770"/>
+        <location filename="../src/MainWindow.cpp" line="25003"/>
         <source>Install</source>
         <translation>Εγκατάσταση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24868"/>
+        <location filename="../src/MainWindow.cpp" line="25025"/>
         <source>Install %1 into the selected repair target.</source>
         <translation>Εγκαταστήστε το %1 στον επιλεγμένο στόχο επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24532"/>
-        <location filename="../src/MainWindow.cpp" line="24732"/>
+        <location filename="../src/MainWindow.cpp" line="24689"/>
+        <location filename="../src/MainWindow.cpp" line="24889"/>
         <source>Repair target required</source>
         <translation>Απαιτούμενος στόχος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24536"/>
+        <location filename="../src/MainWindow.cpp" line="24693"/>
         <source>Install into repair target</source>
         <translation>Εγκατάσταση στο στόχο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24537"/>
+        <location filename="../src/MainWindow.cpp" line="24694"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Εγκαταστήστε το πακέτο &apos;%1&apos; στον επιλεγμένο στόχο επισκευής μέσω του φυλασσόμενου συστήματος υποστήριξης πακέτου; Αυτό τροποποιεί τον στόχο επισκευής και ακυρώνει τα κρυφά διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24542"/>
-        <location filename="../src/MainWindow.cpp" line="24617"/>
+        <location filename="../src/MainWindow.cpp" line="24699"/>
+        <location filename="../src/MainWindow.cpp" line="24774"/>
         <source>Install %1</source>
         <translation>Εγκατάσταση %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24553"/>
+        <location filename="../src/MainWindow.cpp" line="24710"/>
         <source>Install %1 into the repair target</source>
         <translation>Εγκαταστήστε το %1 στο στόχο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24570"/>
-        <location filename="../src/MainWindow.cpp" line="24583"/>
-        <location filename="../src/MainWindow.cpp" line="24645"/>
-        <location filename="../src/MainWindow.cpp" line="24658"/>
+        <location filename="../src/MainWindow.cpp" line="24727"/>
+        <location filename="../src/MainWindow.cpp" line="24740"/>
+        <location filename="../src/MainWindow.cpp" line="24802"/>
+        <location filename="../src/MainWindow.cpp" line="24815"/>
         <source>Install output
 Package: %1
 %2</source>
@@ -8585,246 +8585,246 @@ Package: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24572"/>
-        <location filename="../src/MainWindow.cpp" line="24647"/>
+        <location filename="../src/MainWindow.cpp" line="24729"/>
+        <location filename="../src/MainWindow.cpp" line="24804"/>
         <source>Install failed</source>
         <translation>Αποτυχία εγκατάστασης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24572"/>
-        <location filename="../src/MainWindow.cpp" line="24647"/>
+        <location filename="../src/MainWindow.cpp" line="24729"/>
+        <location filename="../src/MainWindow.cpp" line="24804"/>
         <source>The guarded package install failed. Review the captured helper output in Logs.</source>
         <translation>Το φυλασσόμενο πακέτο εγκατάστασης απέτυχε. Επανεξέταση της συλλεγόμενης εξόδου βοηθού σε Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25398"/>
+        <location filename="../src/MainWindow.cpp" line="25555"/>
         <source>Running Host diagnostics</source>
         <translation>Εκτέλεση διαγνωστικών υπολογιστών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25399"/>
+        <location filename="../src/MainWindow.cpp" line="25556"/>
         <source>Running Host diagnostic</source>
         <translation>Εκτέλεση διαγνωστικού υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25402"/>
+        <location filename="../src/MainWindow.cpp" line="25559"/>
         <source>Running Target diagnostics</source>
         <translation>Εκτέλεση διαγνωστικών στόχων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25403"/>
+        <location filename="../src/MainWindow.cpp" line="25560"/>
         <source>Running Target diagnostic</source>
         <translation>Εκτέλεση διαγνωστικού στόχου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26405"/>
-        <location filename="../src/MainWindow.cpp" line="26428"/>
-        <location filename="../src/MainWindow.cpp" line="26429"/>
-        <location filename="../src/MainWindow.cpp" line="34616"/>
-        <location filename="../src/MainWindow.cpp" line="34618"/>
-        <location filename="../src/MainWindow.cpp" line="34977"/>
-        <location filename="../src/MainWindow.cpp" line="34990"/>
-        <location filename="../src/MainWindow.cpp" line="36792"/>
-        <location filename="../src/MainWindow.cpp" line="36794"/>
-        <location filename="../src/MainWindow.cpp" line="36823"/>
-        <location filename="../src/MainWindow.cpp" line="36825"/>
-        <location filename="../src/MainWindow.cpp" line="36846"/>
-        <location filename="../src/MainWindow.cpp" line="36848"/>
-        <location filename="../src/MainWindow.cpp" line="36873"/>
-        <location filename="../src/MainWindow.cpp" line="36875"/>
+        <location filename="../src/MainWindow.cpp" line="26603"/>
+        <location filename="../src/MainWindow.cpp" line="26626"/>
+        <location filename="../src/MainWindow.cpp" line="26627"/>
+        <location filename="../src/MainWindow.cpp" line="34838"/>
+        <location filename="../src/MainWindow.cpp" line="34840"/>
+        <location filename="../src/MainWindow.cpp" line="35199"/>
+        <location filename="../src/MainWindow.cpp" line="35212"/>
+        <location filename="../src/MainWindow.cpp" line="36996"/>
+        <location filename="../src/MainWindow.cpp" line="36998"/>
+        <location filename="../src/MainWindow.cpp" line="37027"/>
+        <location filename="../src/MainWindow.cpp" line="37029"/>
+        <location filename="../src/MainWindow.cpp" line="37050"/>
+        <location filename="../src/MainWindow.cpp" line="37052"/>
+        <location filename="../src/MainWindow.cpp" line="37077"/>
+        <location filename="../src/MainWindow.cpp" line="37079"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26510"/>
+        <location filename="../src/MainWindow.cpp" line="26708"/>
         <source>Missing module-build system (%1): install the %2 package from the Boot capabilities table.</source>
         <translation>Λείπει σύστημα κατασκευής αρθρωμάτων (%1): εγκαταστήστε το πακέτο %2 από τον πίνακα δυνατοτήτων εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26541"/>
+        <location filename="../src/MainWindow.cpp" line="26739"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
         <translation>Λείπει δέντρο κατασκευής πυρήνα: εγκαταστήστε το αντίστοιχο πακέτο %1 για αυτόν τον πυρήνα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26551"/>
+        <location filename="../src/MainWindow.cpp" line="26749"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
         <translation>Λείπει %1: εγκαταστήστε το πακέτο %2 από τον πίνακα δυνατοτήτων εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30001"/>
+        <location filename="../src/MainWindow.cpp" line="30223"/>
         <source>Clear the action register and cached diagnostics?</source>
         <translation>Καθαρισμός του μητρώου δράσης και των κρυφών διαγνωστικών;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30002"/>
+        <location filename="../src/MainWindow.cpp" line="30224"/>
         <source>Cached diagnostics will also be cleared, and repair tools will be disabled until diagnostics are regenerated.</source>
         <translation>Τα διαγνωστικά θα εκκαθαριστούν επίσης και τα εργαλεία επισκευής θα απενεργοποιηθούν μέχρι να αναγεννηθούν τα διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30027"/>
+        <location filename="../src/MainWindow.cpp" line="30249"/>
         <source>Cached diagnostics cleared; repair tools are disabled until diagnostics are regenerated.</source>
         <translation>Τα εργαλεία επισκευής απενεργοποιούνται μέχρι να αναγεννηθούν τα διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30388"/>
+        <location filename="../src/MainWindow.cpp" line="30610"/>
         <source>Rebuild akmods modules</source>
         <translation>Επανακατασκευή αρθρωμάτων akmods</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30400"/>
+        <location filename="../src/MainWindow.cpp" line="30622"/>
         <source>Rebuild akmods</source>
         <translation>Ανακατασκευή akmods</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30403"/>
+        <location filename="../src/MainWindow.cpp" line="30625"/>
         <source>Rebuild AKMS</source>
         <translation>Ανακατασκευή AKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34225"/>
-        <location filename="../src/MainWindow.cpp" line="34227"/>
-        <location filename="../src/MainWindow.cpp" line="34232"/>
-        <location filename="../src/MainWindow.cpp" line="34234"/>
-        <location filename="../src/MainWindow.cpp" line="34794"/>
-        <location filename="../src/MainWindow.cpp" line="34804"/>
-        <location filename="../src/MainWindow.cpp" line="34816"/>
-        <location filename="../src/MainWindow.cpp" line="34919"/>
+        <location filename="../src/MainWindow.cpp" line="34447"/>
+        <location filename="../src/MainWindow.cpp" line="34449"/>
+        <location filename="../src/MainWindow.cpp" line="34454"/>
+        <location filename="../src/MainWindow.cpp" line="34456"/>
+        <location filename="../src/MainWindow.cpp" line="35016"/>
+        <location filename="../src/MainWindow.cpp" line="35026"/>
+        <location filename="../src/MainWindow.cpp" line="35038"/>
+        <location filename="../src/MainWindow.cpp" line="35141"/>
         <source>Interactive tool — run individually</source>
         <translation>Διαδραστικό εργαλείο — Εκτέλεση μεμονωμένα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34406"/>
+        <location filename="../src/MainWindow.cpp" line="34628"/>
         <source>Running kernel: %1.</source>
         <translation>Πυρήνας λειτουργίας: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34409"/>
+        <location filename="../src/MainWindow.cpp" line="34631"/>
         <source>Newest installed kernel: %1.</source>
         <translation>Νεότερος εγκατεστημένος πυρήνας: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34425"/>
+        <location filename="../src/MainWindow.cpp" line="34647"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
         <translation>Τελευταίος πυρήνας αποθετηρίου: %1 (νεότερος από τον εγκατεστημένο νεότερο).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34429"/>
+        <location filename="../src/MainWindow.cpp" line="34651"/>
         <source>No superseded (older) kernels are installed.</source>
         <translation>Δεν έχουν εγκατασταθεί αντικατασταθέντες (παλαιότεροι) πυρήνες.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34431"/>
+        <location filename="../src/MainWindow.cpp" line="34653"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
         <translation>Supersed πυρήνας (s) διαθέσιμος για αφαίρεση: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34444"/>
+        <location filename="../src/MainWindow.cpp" line="34666"/>
         <source>Approximately %1 MB would be restored.</source>
         <translation>Περίπου %1 MB θα αποκατασταθεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34464"/>
+        <location filename="../src/MainWindow.cpp" line="34686"/>
         <source>Missing headers (latest kernel has no matching headers): %1.</source>
         <translation>Λείπουν κεφαλίδες (ο τελευταίος πυρήνας δεν έχει αντιστοιχισμένες κεφαλίδες): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34472"/>
+        <location filename="../src/MainWindow.cpp" line="34694"/>
         <source>Orphaned kernel components (no owning package): %1.</source>
         <translation>Ορφανά συστατικά του πυρήνα (δεν ανήκει στη συσκευασία): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34476"/>
+        <location filename="../src/MainWindow.cpp" line="34698"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
         <translation>Υποστήριξη κατασκευής ορφανού πυρήνα (το πυρήνα έφυγε): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34480"/>
+        <location filename="../src/MainWindow.cpp" line="34702"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
         <translation>Μη πλήρεις πυρήνες (εγκατεστημένο πακέτο χωρίς τα αρχεία on-disk του): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34565"/>
+        <location filename="../src/MainWindow.cpp" line="34787"/>
         <source>Remove oldest/superseded kernel(s)</source>
         <translation>Αφαίρεση του (των) παλαιότερου(-ων)/υπερεπιλεγμένου(-ων) πυρήνα(-ων)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34569"/>
+        <location filename="../src/MainWindow.cpp" line="34791"/>
         <source>Remove newest kernel</source>
         <translation>Αφαίρεση νέου πυρήνα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34573"/>
+        <location filename="../src/MainWindow.cpp" line="34795"/>
         <source>Remove orphaned headers</source>
         <translation>Αφαίρεση ορφανών κεφαλίδων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34577"/>
+        <location filename="../src/MainWindow.cpp" line="34799"/>
         <source>Remove orphaned kernel components</source>
         <translation>Αφαίρεση ορφανών συστατικών του πυρήνα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34585"/>
+        <location filename="../src/MainWindow.cpp" line="34807"/>
         <source>Install missing headers</source>
         <translation>Εγκατάσταση ελλειπουσών κεφαλίδων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34589"/>
+        <location filename="../src/MainWindow.cpp" line="34811"/>
         <source>Reinstall/complete a kernel</source>
         <translation>Επανεγκατάσταση/ συμπλήρωση ενός πυρήνα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34593"/>
+        <location filename="../src/MainWindow.cpp" line="34815"/>
         <source>Install repository-latest kernel</source>
         <translation>Εγκατάσταση πυρήνα αποθετηρίου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34616"/>
+        <location filename="../src/MainWindow.cpp" line="34838"/>
         <source>Kernel repair refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Η επισκευή πυρήνα αρνήθηκε: εκτελέστε πρώτα τα διαγνωστικά %1 (δεν υπάρχουν λανθάνουσες αποδείξεις πυρήνα).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34618"/>
+        <location filename="../src/MainWindow.cpp" line="34840"/>
         <source>Kernel repair unavailable</source>
         <translation>Μη διαθέσιμη επισκευή πυρήνα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34618"/>
+        <location filename="../src/MainWindow.cpp" line="34840"/>
         <source>Run the %1 diagnostic before starting kernel repair.</source>
         <translation>Εκτελέστε το διαγνωστικό %1 πριν ξεκινήσετε την επισκευή πυρήνα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34752"/>
+        <location filename="../src/MainWindow.cpp" line="34974"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>Αυτό χάρτες απευθείας στις Settings → Αναβάθμιση εγκατεστημένα πακέτα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34758"/>
+        <location filename="../src/MainWindow.cpp" line="34980"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Επανακατασκευή εκτός δέντρου συστοιχιών πυρήνα για πυρήνες εγκατεστημένους στον τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής χρησιμοποιώντας το ανιχνευμένο σύστημα κατασκευής %1. Ο βοηθός αρνείται αυτή την ενέργεια όταν το ανιχνευμένο σύστημα κατασκευής δεν είναι εγκατεστημένο στο επιλεγμένο σύστημα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34960"/>
-        <location filename="../src/MainWindow.cpp" line="34969"/>
-        <location filename="../src/MainWindow.cpp" line="34998"/>
+        <location filename="../src/MainWindow.cpp" line="35182"/>
+        <location filename="../src/MainWindow.cpp" line="35191"/>
+        <location filename="../src/MainWindow.cpp" line="35220"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 Κατάσταση: μη διαθέσιμη — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34992"/>
+        <location filename="../src/MainWindow.cpp" line="35214"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 Κατάσταση: μη διαθέσιμη — λείπει διαγνωστικό: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35025"/>
+        <location filename="../src/MainWindow.cpp" line="35247"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>Επανακατασκευή συστοιχιών πυρήνα %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35045"/>
+        <location filename="../src/MainWindow.cpp" line="35267"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Επιλέξτε μια ενέργεια επισκευής πυρήνα από τα στοιχεία.</translation>
     </message>
@@ -8839,127 +8839,127 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>Φόρτωση μόνο στιγμιότυπων ρίζας Btrfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12029"/>
+        <location filename="../src/MainWindow.cpp" line="12067"/>
         <source>Marked for deletion; Save applies it.</source>
         <translation>Σήμανση για διαγραφή; Αποθήκευση εφαρμόζεται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12539"/>
+        <location filename="../src/MainWindow.cpp" line="12592"/>
         <source>Move the selected boot entry up; not applied until Save.</source>
         <translation>Μετακίνηση της επιλεγμένης καταχώρησης εκκίνησης προς τα πάνω; δεν εφαρμόζεται μέχρι την αποθήκευση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12545"/>
+        <location filename="../src/MainWindow.cpp" line="12598"/>
         <source>Move the selected boot entry down; not applied until Save.</source>
         <translation>Μετακίνηση της επιλεγμένης καταχώρησης εκκίνησης προς τα κάτω; δεν εφαρμόζεται μέχρι την αποθήκευση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12577"/>
+        <location filename="../src/MainWindow.cpp" line="12630"/>
         <source>Read-only; switch to the EFI/UKI view to restore.</source>
         <translation>Μόνο ανάγνωσης; μεταβείτε στην προβολή EFI/UKI για να αποκαταστήσετε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16791"/>
+        <location filename="../src/MainWindow.cpp" line="16867"/>
         <source>Authorization request already running.</source>
         <translation>Αίτηση εξουσιοδότησης ήδη εκτελείται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19200"/>
+        <location filename="../src/MainWindow.cpp" line="19276"/>
         <source>Host maintenance is active; file copy and chroot stay target-only.</source>
         <translation>Η συντήρηση του υπολογιστή είναι ενεργή· αντίγραφο αρχείου και chroot μείνετε μόνο στόχος.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23062"/>
+        <location filename="../src/MainWindow.cpp" line="23219"/>
         <source>Run a guarded rsync dry-run.</source>
         <translation>Τρέξε ένα φρουρούμενο Rsync στεγνό τρέξιμο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30952"/>
+        <location filename="../src/MainWindow.cpp" line="31174"/>
         <source>Entries from this window.</source>
         <translation>Καταχωρήσεις από αυτό το παράθυρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34167"/>
+        <location filename="../src/MainWindow.cpp" line="34389"/>
         <source>Run the selected stages using the cached diagnostics.</source>
         <translation>Εκτέλεση των επιλεγμένων σταδίων χρησιμοποιώντας τα λανθάνοντα διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34792"/>
+        <location filename="../src/MainWindow.cpp" line="35014"/>
         <source>Repair GPU driver</source>
         <translation>Οδηγός επισκευής GPU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35013"/>
+        <location filename="../src/MainWindow.cpp" line="35235"/>
         <source>Run the read-only safety preflight.</source>
         <translation>Εκτελέστε την προ πτήσης μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35015"/>
+        <location filename="../src/MainWindow.cpp" line="35237"/>
         <source>Check and repair the detected file systems.</source>
         <translation>Έλεγχος και επισκευή των ανιχνευθέντων συστημάτων αρχείων.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35017"/>
+        <location filename="../src/MainWindow.cpp" line="35239"/>
         <source>Complete interrupted package configuration.</source>
         <translation>Πλήρης διακοπτόμενη ρύθμιση πακέτου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35019"/>
+        <location filename="../src/MainWindow.cpp" line="35241"/>
         <source>Repair broken package dependencies.</source>
         <translation>Επισκευή χαλασμένων εξαρτήσεων πακέτου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35021"/>
+        <location filename="../src/MainWindow.cpp" line="35243"/>
         <source>Refresh package metadata.</source>
         <translation>Ανανέωση μεταδεδομένων πακέτου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35023"/>
+        <location filename="../src/MainWindow.cpp" line="35245"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>Προσομοίωση και εφαρμογή ασφαλούς αναβάθμισης πακέτου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35027"/>
+        <location filename="../src/MainWindow.cpp" line="35249"/>
         <source>Restore the graphical login manager.</source>
         <translation>Επαναφορά του διαχειριστή γραφικής σύνδεσης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35035"/>
+        <location filename="../src/MainWindow.cpp" line="35257"/>
         <source>Rebuild initramfs images.</source>
         <translation>Ανακατασκευή εικόνων initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35037"/>
+        <location filename="../src/MainWindow.cpp" line="35259"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>Επισκευή της διαδρομής εκκίνησης EFI / UKI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35039"/>
+        <location filename="../src/MainWindow.cpp" line="35261"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>Αναδημιουργία της διαμόρφωσης GRUB2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35039"/>
+        <location filename="../src/MainWindow.cpp" line="35261"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>Επαναδημιουργία της διαμόρφωσης GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35041"/>
+        <location filename="../src/MainWindow.cpp" line="35263"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>Επαναδημιουργία της διαμόρφωσης extlinux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35043"/>
+        <location filename="../src/MainWindow.cpp" line="35265"/>
         <source>Reconcile the boot stack.</source>
         <translation>Συμφιλιώστε τη στοίβα εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35047"/>
+        <location filename="../src/MainWindow.cpp" line="35269"/>
         <source>No repair workflow is registered.</source>
         <translation>Δεν υπάρχει ροή εργασιών επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35055"/>
+        <location filename="../src/MainWindow.cpp" line="35277"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>Επαναχρησιμοποιεί την επισκευή του bootloader αυτής της συνεδρίας.</translation>
     </message>
@@ -9062,8 +9062,8 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9213"/>
         <location filename="../src/MainWindow.cpp" line="9636"/>
         <location filename="../src/MainWindow.cpp" line="9638"/>
-        <location filename="../src/MainWindow.cpp" line="13846"/>
-        <location filename="../src/MainWindow.cpp" line="14024"/>
+        <location filename="../src/MainWindow.cpp" line="13922"/>
+        <location filename="../src/MainWindow.cpp" line="14100"/>
         <source>Diagnostics</source>
         <translation>Διαγνωστικά</translation>
     </message>
@@ -9072,7 +9072,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11154"/>
         <location filename="../src/MainWindow.cpp" line="11156"/>
         <location filename="../src/MainWindow.cpp" line="11549"/>
-        <location filename="../src/MainWindow.cpp" line="21123"/>
+        <location filename="../src/MainWindow.cpp" line="21199"/>
         <source>EFI boot entries</source>
         <translation>Καταχωρήσεις εκκίνησης EFI</translation>
     </message>
@@ -9085,28 +9085,28 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="8763"/>
         <location filename="../src/MainWindow.cpp" line="10287"/>
-        <location filename="../src/MainWindow.cpp" line="21126"/>
+        <location filename="../src/MainWindow.cpp" line="21202"/>
         <source>Snapshots</source>
         <translation>Στιγμιότυποι</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8764"/>
-        <location filename="../src/MainWindow.cpp" line="13291"/>
-        <location filename="../src/MainWindow.cpp" line="23801"/>
-        <location filename="../src/MainWindow.cpp" line="23845"/>
+        <location filename="../src/MainWindow.cpp" line="13367"/>
+        <location filename="../src/MainWindow.cpp" line="23958"/>
+        <location filename="../src/MainWindow.cpp" line="24002"/>
         <source>Chroot Shell</source>
         <translation>Κοχύλι Chroot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8765"/>
-        <location filename="../src/MainWindow.cpp" line="13441"/>
+        <location filename="../src/MainWindow.cpp" line="13517"/>
         <source>File Copy</source>
         <translation>Αντιγραφή αρχείου</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8766"/>
         <location filename="../src/MainWindow.cpp" line="9215"/>
-        <location filename="../src/MainWindow.cpp" line="13757"/>
+        <location filename="../src/MainWindow.cpp" line="13833"/>
         <source>Logs</source>
         <translation>Καταγραφές</translation>
     </message>
@@ -9169,13 +9169,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9230"/>
-        <location filename="../src/MainWindow.cpp" line="32544"/>
+        <location filename="../src/MainWindow.cpp" line="32766"/>
         <source>Using Boot Bitch</source>
         <translation>Χρήση Boot Bitch</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9233"/>
-        <location filename="../src/MainWindow.cpp" line="32567"/>
+        <location filename="../src/MainWindow.cpp" line="32789"/>
         <source>About Boot Bitch</source>
         <translation>Σχετικά με το Boot Bitch</translation>
     </message>
@@ -9221,13 +9221,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9349"/>
-        <location filename="../src/MainWindow.cpp" line="14969"/>
+        <location filename="../src/MainWindow.cpp" line="15045"/>
         <source>Host Maintenance</source>
         <translation>Συντήρηση υπολογιστή</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9356"/>
-        <location filename="../src/MainWindow.cpp" line="15182"/>
+        <location filename="../src/MainWindow.cpp" line="15258"/>
         <source>Make Default</source>
         <translation>Προκαθορισμένο</translation>
     </message>
@@ -9259,8 +9259,8 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9395"/>
         <location filename="../src/MainWindow.cpp" line="10390"/>
-        <location filename="../src/MainWindow.cpp" line="14152"/>
-        <location filename="../src/MainWindow.cpp" line="14220"/>
+        <location filename="../src/MainWindow.cpp" line="14228"/>
+        <location filename="../src/MainWindow.cpp" line="14296"/>
         <source>Status</source>
         <translation>Κατάσταση</translation>
     </message>
@@ -9286,16 +9286,16 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9444"/>
-        <location filename="../src/MainWindow.cpp" line="14892"/>
-        <location filename="../src/MainWindow.cpp" line="15433"/>
-        <location filename="../src/MainWindow.cpp" line="16705"/>
-        <location filename="../src/MainWindow.cpp" line="19025"/>
+        <location filename="../src/MainWindow.cpp" line="14968"/>
+        <location filename="../src/MainWindow.cpp" line="15509"/>
+        <location filename="../src/MainWindow.cpp" line="16781"/>
+        <location filename="../src/MainWindow.cpp" line="19101"/>
         <source>Unlock</source>
         <translation>Ξεκλείδωμα</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9446"/>
-        <location filename="../src/MainWindow.cpp" line="14894"/>
+        <location filename="../src/MainWindow.cpp" line="14970"/>
         <source>Select a drive whose detected target is a locked LUKS volume.</source>
         <translation>Επιλέξτε μια μονάδα της οποίας ο στόχος ανιχνεύεται είναι μια κλειδωμένη LUKS ένταση.</translation>
     </message>
@@ -9306,7 +9306,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9475"/>
-        <location filename="../src/MainWindow.cpp" line="19197"/>
+        <location filename="../src/MainWindow.cpp" line="19273"/>
         <source>Committed target: none</source>
         <translation>Δεσμευμένος στόχος: κανένας</translation>
     </message>
@@ -9317,14 +9317,14 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9495"/>
-        <location filename="../src/MainWindow.cpp" line="14897"/>
+        <location filename="../src/MainWindow.cpp" line="14973"/>
         <source>Select a drive to see unlock status.</source>
         <translation>Επιλέξτε μια κίνηση για να δείτε την κατάσταση ξεκλειδώματος.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9496"/>
-        <location filename="../src/MainWindow.cpp" line="15428"/>
-        <location filename="../src/MainWindow.cpp" line="17024"/>
+        <location filename="../src/MainWindow.cpp" line="15504"/>
+        <location filename="../src/MainWindow.cpp" line="17100"/>
         <source>No unlock operation recorded for this drive in the current session.</source>
         <translation>Δεν καταγράφηκε λειτουργία ξεκλειδώματος για αυτή την κίνηση στην τρέχουσα συνεδρία.</translation>
     </message>
@@ -9402,7 +9402,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9548"/>
         <source>Mounts:</source>
-        <translation>Προσαρτήματα:</translation>
+        <translation>Προσαρτήσεις:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9549"/>
@@ -9419,19 +9419,19 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9929"/>
         <location filename="../src/MainWindow.cpp" line="10290"/>
         <location filename="../src/MainWindow.cpp" line="11180"/>
-        <location filename="../src/MainWindow.cpp" line="13297"/>
-        <location filename="../src/MainWindow.cpp" line="13445"/>
-        <location filename="../src/MainWindow.cpp" line="19139"/>
+        <location filename="../src/MainWindow.cpp" line="13373"/>
+        <location filename="../src/MainWindow.cpp" line="13521"/>
+        <location filename="../src/MainWindow.cpp" line="19215"/>
         <source>Target: none selected</source>
         <translation>Στόχος: δεν επιλέχθηκε</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9653"/>
-        <location filename="../src/MainWindow.cpp" line="28418"/>
-        <location filename="../src/MainWindow.cpp" line="28528"/>
-        <location filename="../src/MainWindow.cpp" line="28613"/>
-        <location filename="../src/MainWindow.cpp" line="29437"/>
-        <location filename="../src/MainWindow.cpp" line="29490"/>
+        <location filename="../src/MainWindow.cpp" line="28621"/>
+        <location filename="../src/MainWindow.cpp" line="28734"/>
+        <location filename="../src/MainWindow.cpp" line="28821"/>
+        <location filename="../src/MainWindow.cpp" line="29650"/>
+        <location filename="../src/MainWindow.cpp" line="29712"/>
         <source>Run All</source>
         <translation>Εκτέλεση όλων</translation>
     </message>
@@ -9457,20 +9457,20 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9738"/>
-        <location filename="../src/MainWindow.cpp" line="25009"/>
+        <location filename="../src/MainWindow.cpp" line="25166"/>
         <source>Select a diagnostic</source>
         <translation>Επιλέξτε ένα διαγνωστικό</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9750"/>
-        <location filename="../src/MainWindow.cpp" line="25010"/>
+        <location filename="../src/MainWindow.cpp" line="25167"/>
         <source>Choose a diagnostic from the list.</source>
         <translation>Επιλέξτε ένα διαγνωστικό από τη λίστα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9754"/>
-        <location filename="../src/MainWindow.cpp" line="23664"/>
-        <location filename="../src/MainWindow.cpp" line="35925"/>
+        <location filename="../src/MainWindow.cpp" line="23821"/>
+        <location filename="../src/MainWindow.cpp" line="36147"/>
         <source>Ready</source>
         <translation>Έτοιμος</translation>
     </message>
@@ -9481,10 +9481,10 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9770"/>
-        <location filename="../src/MainWindow.cpp" line="25012"/>
-        <location filename="../src/MainWindow.cpp" line="25086"/>
-        <location filename="../src/MainWindow.cpp" line="25095"/>
-        <location filename="../src/MainWindow.cpp" line="25134"/>
+        <location filename="../src/MainWindow.cpp" line="25169"/>
+        <location filename="../src/MainWindow.cpp" line="25243"/>
+        <location filename="../src/MainWindow.cpp" line="25252"/>
+        <location filename="../src/MainWindow.cpp" line="25291"/>
         <source>Run Diagnostic</source>
         <translation>Εκτέλεση διαγνωστικού</translation>
     </message>
@@ -9510,13 +9510,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9975"/>
-        <location filename="../src/MainWindow.cpp" line="14046"/>
+        <location filename="../src/MainWindow.cpp" line="14122"/>
         <source>Full Repair plan</source>
         <translation>Πλήρες σχέδιο επισκευής</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9987"/>
-        <location filename="../src/MainWindow.cpp" line="34092"/>
+        <location filename="../src/MainWindow.cpp" line="34314"/>
         <source>No stages selected</source>
         <translation>Δεν επιλέχθηκαν στάδια</translation>
     </message>
@@ -9532,7 +9532,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10018"/>
-        <location filename="../src/MainWindow.cpp" line="36943"/>
+        <location filename="../src/MainWindow.cpp" line="37147"/>
         <source>Run Full Repair</source>
         <translation>Εκτέλεση πλήρους επισκευής</translation>
     </message>
@@ -9548,79 +9548,79 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10086"/>
-        <location filename="../src/MainWindow.cpp" line="36905"/>
-        <location filename="../src/MainWindow.cpp" line="37005"/>
-        <location filename="../src/MainWindow.cpp" line="37019"/>
+        <location filename="../src/MainWindow.cpp" line="37109"/>
+        <location filename="../src/MainWindow.cpp" line="37209"/>
+        <location filename="../src/MainWindow.cpp" line="37223"/>
         <source>Full Repair</source>
         <translation>Πλήρης επισκευή</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10131"/>
-        <location filename="../src/MainWindow.cpp" line="34692"/>
+        <location filename="../src/MainWindow.cpp" line="34914"/>
         <source>Validate environment</source>
         <translation>Επικύρωση περιβάλλοντος</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10132"/>
-        <location filename="../src/MainWindow.cpp" line="34876"/>
-        <location filename="../src/MainWindow.cpp" line="37398"/>
-        <location filename="../src/MainWindow.cpp" line="37429"/>
+        <location filename="../src/MainWindow.cpp" line="35098"/>
+        <location filename="../src/MainWindow.cpp" line="37602"/>
+        <location filename="../src/MainWindow.cpp" line="37633"/>
         <source>File system repair</source>
         <translation>Επισκευή συστήματος αρχείων</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10133"/>
-        <location filename="../src/MainWindow.cpp" line="34700"/>
-        <location filename="../src/MainWindow.cpp" line="36613"/>
+        <location filename="../src/MainWindow.cpp" line="34922"/>
+        <location filename="../src/MainWindow.cpp" line="36817"/>
         <source>Complete package configuration</source>
         <translation>Πλήρης ρύθμιση πακέτου</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10134"/>
-        <location filename="../src/MainWindow.cpp" line="34707"/>
-        <location filename="../src/MainWindow.cpp" line="36617"/>
+        <location filename="../src/MainWindow.cpp" line="34929"/>
+        <location filename="../src/MainWindow.cpp" line="36821"/>
         <source>Repair broken dependencies</source>
         <translation>Επισκευή κατεστραμμένων εξαρτήσεων</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10135"/>
-        <location filename="../src/MainWindow.cpp" line="14057"/>
-        <location filename="../src/MainWindow.cpp" line="33998"/>
-        <location filename="../src/MainWindow.cpp" line="34718"/>
-        <location filename="../src/MainWindow.cpp" line="35768"/>
-        <location filename="../src/MainWindow.cpp" line="36621"/>
+        <location filename="../src/MainWindow.cpp" line="14133"/>
+        <location filename="../src/MainWindow.cpp" line="34220"/>
+        <location filename="../src/MainWindow.cpp" line="34940"/>
+        <location filename="../src/MainWindow.cpp" line="35990"/>
+        <location filename="../src/MainWindow.cpp" line="36825"/>
         <source>Refresh package metadata</source>
         <translation>Ανανέωση μεταδεδομένων πακέτου</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10136"/>
-        <location filename="../src/MainWindow.cpp" line="33999"/>
-        <location filename="../src/MainWindow.cpp" line="34729"/>
-        <location filename="../src/MainWindow.cpp" line="36625"/>
+        <location filename="../src/MainWindow.cpp" line="34221"/>
+        <location filename="../src/MainWindow.cpp" line="34951"/>
+        <location filename="../src/MainWindow.cpp" line="36829"/>
         <source>Upgrade installed packages</source>
         <translation>Αναβάθμιση εγκατεστημένων πακέτων</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10139"/>
-        <location filename="../src/MainWindow.cpp" line="34818"/>
+        <location filename="../src/MainWindow.cpp" line="35040"/>
         <source>Initramfs</source>
         <translation>Ίνιτραμφ</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10145"/>
-        <location filename="../src/MainWindow.cpp" line="34830"/>
+        <location filename="../src/MainWindow.cpp" line="35052"/>
         <source>EFI / UKI bootloader</source>
         <translation>Φορτωτής εκκίνησης EFI / UKI</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10147"/>
-        <location filename="../src/MainWindow.cpp" line="34869"/>
+        <location filename="../src/MainWindow.cpp" line="35091"/>
         <source>extlinux configuration</source>
         <translation>configuration extlinux</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
-        <location filename="../src/MainWindow.cpp" line="34887"/>
+        <location filename="../src/MainWindow.cpp" line="35109"/>
         <source>Boot stack reconciliation</source>
         <translation>Συμφιλίωση στοίβας εκκίνησης</translation>
     </message>
@@ -9631,13 +9631,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10196"/>
-        <location filename="../src/MainWindow.cpp" line="34644"/>
+        <location filename="../src/MainWindow.cpp" line="34866"/>
         <source>Select a repair tool</source>
         <translation>Επιλέξτε ένα εργαλείο επισκευής</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10199"/>
-        <location filename="../src/MainWindow.cpp" line="34647"/>
+        <location filename="../src/MainWindow.cpp" line="34869"/>
         <source>Run Tool</source>
         <translation>Εκτέλεση εργαλείου</translation>
     </message>
@@ -9659,18 +9659,18 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9958"/>
         <location filename="../src/MainWindow.cpp" line="10326"/>
-        <location filename="../src/MainWindow.cpp" line="21277"/>
-        <location filename="../src/MainWindow.cpp" line="22426"/>
-        <location filename="../src/MainWindow.cpp" line="22438"/>
-        <location filename="../src/MainWindow.cpp" line="36537"/>
+        <location filename="../src/MainWindow.cpp" line="21353"/>
+        <location filename="../src/MainWindow.cpp" line="22583"/>
+        <location filename="../src/MainWindow.cpp" line="22595"/>
+        <location filename="../src/MainWindow.cpp" line="36741"/>
         <source>Reboot Now</source>
         <translation>Επανεκκίνηση τώρα</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9960"/>
         <location filename="../src/MainWindow.cpp" line="10328"/>
-        <location filename="../src/MainWindow.cpp" line="21278"/>
-        <location filename="../src/MainWindow.cpp" line="36538"/>
+        <location filename="../src/MainWindow.cpp" line="21354"/>
+        <location filename="../src/MainWindow.cpp" line="36742"/>
         <source>Later</source>
         <translation>Αργότερα.</translation>
     </message>
@@ -9697,7 +9697,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10390"/>
         <source>Description</source>
-        <translation>Περιγραφή εμπορευμάτων</translation>
+        <translation>Περιγραφή</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10443"/>
@@ -9799,7 +9799,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10632"/>
         <source>Firmware</source>
-        <translation>Υφασμάτινα είδη</translation>
+        <translation>Υλικολογισμικό</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10634"/>
@@ -9933,7 +9933,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11283"/>
-        <location filename="../src/MainWindow.cpp" line="13253"/>
+        <location filename="../src/MainWindow.cpp" line="13329"/>
         <source>EFI-/UKI Restore</source>
         <translation>Επαναφορά EFI-/UKI</translation>
     </message>
@@ -9958,638 +9958,638 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>Επιλέξτε Συντήρηση υπολογιστή στον τρέχοντα υπολογιστή, ή έναν στόχο επισκευής στα Συστήματα, για τη διαχείριση καταχωρήσεων εκκίνησης firmware.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11679"/>
+        <location filename="../src/MainWindow.cpp" line="11687"/>
         <source>Loading firmware boot entries</source>
         <translation>Φόρτωση καταχωρήσεων εκκίνησης firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11686"/>
-        <location filename="../src/MainWindow.cpp" line="11703"/>
+        <location filename="../src/MainWindow.cpp" line="11698"/>
+        <location filename="../src/MainWindow.cpp" line="11716"/>
         <source>List firmware boot entries</source>
         <translation>Λίστα καταχωρήσεων εκκίνησης firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11733"/>
+        <location filename="../src/MainWindow.cpp" line="11746"/>
         <source>Firmware boot entries could not be loaded. See Logs for details.</source>
         <translation>Αδυναμία φόρτωσης καταχωρήσεων εκκίνησης firmware. Δείτε τα αρχεία καταγραφής για λεπτομέρειες.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11773"/>
+        <location filename="../src/MainWindow.cpp" line="11786"/>
         <source>Loaded %1 firmware boot entries.</source>
         <translation>Φόρτωση καταχωρήσεων firmware %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12044"/>
+        <location filename="../src/MainWindow.cpp" line="12082"/>
         <source>Double-click to rename this boot entry. Blank labels are refused.</source>
         <translation>Διπλό κλικ για μετονομασία αυτής της καταχώρησης εκκίνησης. Οι άδειες ετικέτες απορρίπτονται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12418"/>
-        <location filename="../src/MainWindow.cpp" line="12429"/>
+        <location filename="../src/MainWindow.cpp" line="12471"/>
+        <location filename="../src/MainWindow.cpp" line="12482"/>
         <source>Running-host</source>
         <translation>Εκτελωνιστής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12418"/>
-        <location filename="../src/MainWindow.cpp" line="12429"/>
+        <location filename="../src/MainWindow.cpp" line="12471"/>
+        <location filename="../src/MainWindow.cpp" line="12482"/>
         <source>Repair-target</source>
         <translation>Στόχος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12428"/>
+        <location filename="../src/MainWindow.cpp" line="12481"/>
         <source>%1 firmware entry management is available. Load Entries to list the UEFI entries read-only.</source>
         <translation>%1 firmware διαχείριση εισόδου είναι διαθέσιμη. Φόρτωση καταχωρήσεων για τη λίστα καταχωρήσεων UEFI μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12452"/>
+        <location filename="../src/MainWindow.cpp" line="12505"/>
         <source>Load the %1 UEFI firmware boot entries read-only.</source>
         <translation>Φόρτωση καταχωρήσεων μόνο για το firmware %1 UEFI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12453"/>
-        <location filename="../src/MainWindow.cpp" line="12460"/>
+        <location filename="../src/MainWindow.cpp" line="12506"/>
+        <location filename="../src/MainWindow.cpp" line="12513"/>
         <source>running host&apos;s</source>
         <translation>λειτουργία του ξενιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12453"/>
-        <location filename="../src/MainWindow.cpp" line="12460"/>
+        <location filename="../src/MainWindow.cpp" line="12506"/>
+        <location filename="../src/MainWindow.cpp" line="12513"/>
         <source>repair target&apos;s</source>
         <translation>Στόχος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12540"/>
-        <location filename="../src/MainWindow.cpp" line="12546"/>
-        <location filename="../src/MainWindow.cpp" line="12560"/>
+        <location filename="../src/MainWindow.cpp" line="12593"/>
+        <location filename="../src/MainWindow.cpp" line="12599"/>
+        <location filename="../src/MainWindow.cpp" line="12613"/>
         <source>Select a boot entry row first.</source>
         <translation>Επιλέξτε πρώτα μια γραμμή εισόδου εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13065"/>
+        <location filename="../src/MainWindow.cpp" line="13141"/>
         <source>Boot entry delete unavailable</source>
         <translation>Διαγραφή καταχώρησης εκκίνησης μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13070"/>
+        <location filename="../src/MainWindow.cpp" line="13146"/>
         <source>Select a boot entry to delete first.</source>
         <translation>Επιλέξτε μια καταχώρηση εκκίνησης για να διαγράψετε πρώτα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13083"/>
+        <location filename="../src/MainWindow.cpp" line="13159"/>
         <source>Boot%1 is the currently active firmware entry (BootCurrent) and cannot be deleted.</source>
         <translation>Το Boot%1 είναι η τρέχουσα ενεργή καταχώρηση firmware (BootCurrent) και δεν μπορεί να διαγραφεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13087"/>
-        <location filename="../src/MainWindow.cpp" line="13103"/>
+        <location filename="../src/MainWindow.cpp" line="13163"/>
+        <location filename="../src/MainWindow.cpp" line="13179"/>
         <source>Cannot delete boot entry</source>
         <translation>Αδυναμία διαγραφής καταχώρησης εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13097"/>
+        <location filename="../src/MainWindow.cpp" line="13173"/>
         <source>Boot%1 belongs to the running host&apos;s own firmware and cannot be deleted while a repair target is selected.</source>
         <translation>Το Boot%1 ανήκει στο δικό του firmware του υπολογιστή που εκτελείται και δεν μπορεί να διαγραφεί ενώ επιλέγεται στόχος επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13100"/>
-        <location filename="../src/MainWindow.cpp" line="13162"/>
+        <location filename="../src/MainWindow.cpp" line="13176"/>
+        <location filename="../src/MainWindow.cpp" line="13238"/>
         <source>To manage the running host&apos;s own entries, switch to Host Maintenance first.</source>
         <translation>Για να διαχειριστείτε τις καταχωρήσεις του ίδιου του υπολογιστή που εκτελείται, μεταβείτε πρώτα στη συντήρηση του υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13285"/>
-        <location filename="../src/MainWindow.cpp" line="23790"/>
-        <location filename="../src/MainWindow.cpp" line="24004"/>
+        <location filename="../src/MainWindow.cpp" line="13361"/>
+        <location filename="../src/MainWindow.cpp" line="23947"/>
+        <location filename="../src/MainWindow.cpp" line="24161"/>
         <source>Chroot shell</source>
         <translation>Κοχύλι Chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13324"/>
-        <location filename="../src/MainWindow.cpp" line="23819"/>
+        <location filename="../src/MainWindow.cpp" line="13400"/>
+        <location filename="../src/MainWindow.cpp" line="23976"/>
         <source>Run Command</source>
         <translation>Εκτέλεση εντολής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13326"/>
-        <location filename="../src/MainWindow.cpp" line="23743"/>
+        <location filename="../src/MainWindow.cpp" line="13402"/>
+        <location filename="../src/MainWindow.cpp" line="23900"/>
         <source>Execute the command inside the selected repair system as root.</source>
         <translation>Εκτέλεση της εντολής μέσα στο επιλεγμένο σύστημα επισκευής ως ρίζα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13377"/>
+        <location filename="../src/MainWindow.cpp" line="13453"/>
         <source>Command output will appear here.</source>
         <translation>Η εντολή εξόδου θα εμφανιστεί εδώ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13294"/>
-        <location filename="../src/MainWindow.cpp" line="23830"/>
+        <location filename="../src/MainWindow.cpp" line="13370"/>
+        <location filename="../src/MainWindow.cpp" line="23987"/>
         <source>Commands can modify the target system. Review each command before running it.</source>
         <translation>Οι εντολές μπορούν να τροποποιήσουν το σύστημα στόχου. Ανασκοπήστε κάθε εντολή πριν την εκτελέσετε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13345"/>
+        <location filename="../src/MainWindow.cpp" line="13421"/>
         <source>Clear Output</source>
         <translation>Καθαρισμός εξόδου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13439"/>
+        <location filename="../src/MainWindow.cpp" line="13515"/>
         <source>File copy</source>
         <translation>Αντιγραφή αρχείου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13442"/>
+        <location filename="../src/MainWindow.cpp" line="13518"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
         <translation>Αντιγραφή και επαλήθευση αρχείων προς οποιαδήποτε κατεύθυνση. Ο υπολογιστής για την επισκευή επανατοποθετεί μόνο το επιλεγμένο σύστημα αρχείων προορισμού ανάγνωσης-γραφής μετά από ελέγχους ασφαλείας. Η επισκευή στον υπολογιστή κρατάει τον στόχο μόνο για ανάγνωση. Περιήγηση Οι φάκελοι στόχων διαβάζουν το επιλεγμένο δέντρο επισκευής μέσω προσωρινών προσαρτημάτων μόνο ανάγνωσης, ενώ οι μεταφορές χρησιμοποιούν rsync χωρίς -- διαγραφή, περιορισμό διαδρομής, επικύρωση ιδιοκτησίας και επαλήθευση μετα-αντιγραφής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13454"/>
+        <location filename="../src/MainWindow.cpp" line="13530"/>
         <source>Preview Changes</source>
         <translation>Προεπισκόπηση αλλαγών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13455"/>
-        <location filename="../src/MainWindow.cpp" line="24278"/>
+        <location filename="../src/MainWindow.cpp" line="13531"/>
+        <location filename="../src/MainWindow.cpp" line="24435"/>
         <source>Copy and Verify</source>
         <translation>Αντιγραφή και επαλήθευση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13458"/>
+        <location filename="../src/MainWindow.cpp" line="13534"/>
         <source>Run an rsync dry-run through the guarded helper. No files are changed.</source>
         <translation>Τρέξε ένα rsync ξηρό-run μέσω του φυλασσόμενου βοηθού. Δεν άλλαξαν τα αρχεία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13473"/>
+        <location filename="../src/MainWindow.cpp" line="13549"/>
         <source>Direction:</source>
         <translation>Κατεύθυνση:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13475"/>
-        <location filename="../src/MainWindow.cpp" line="24222"/>
-        <location filename="../src/MainWindow.cpp" line="24237"/>
+        <location filename="../src/MainWindow.cpp" line="13551"/>
+        <location filename="../src/MainWindow.cpp" line="24379"/>
+        <location filename="../src/MainWindow.cpp" line="24394"/>
         <source>Host → Repair</source>
         <translation>Επισκευή υποδοχής →</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13476"/>
-        <location filename="../src/MainWindow.cpp" line="24222"/>
-        <location filename="../src/MainWindow.cpp" line="24237"/>
+        <location filename="../src/MainWindow.cpp" line="13552"/>
+        <location filename="../src/MainWindow.cpp" line="24379"/>
+        <location filename="../src/MainWindow.cpp" line="24394"/>
         <source>Repair → Host</source>
         <translation>Επισκευή υπολογιστή →</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13477"/>
+        <location filename="../src/MainWindow.cpp" line="13553"/>
         <source>Choose which system supplies the source files and which system receives them.</source>
         <translation>Επιλέξτε ποιο σύστημα παρέχει τα αρχεία πηγής και ποιο σύστημα τα λαμβάνει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13502"/>
-        <location filename="../src/MainWindow.cpp" line="22966"/>
+        <location filename="../src/MainWindow.cpp" line="13578"/>
+        <location filename="../src/MainWindow.cpp" line="23123"/>
         <source>Add Files…</source>
         <translation>Προσθήκη αρχείων…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13503"/>
-        <location filename="../src/MainWindow.cpp" line="22967"/>
+        <location filename="../src/MainWindow.cpp" line="13579"/>
+        <location filename="../src/MainWindow.cpp" line="23124"/>
         <source>Add Folder…</source>
         <translation>Προσθήκη φακέλου…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13516"/>
+        <location filename="../src/MainWindow.cpp" line="13592"/>
         <source>Remove</source>
         <translation>Αφαίρεση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13517"/>
+        <location filename="../src/MainWindow.cpp" line="13593"/>
         <source>Remove the selected staged source entries from this list.</source>
         <translation>Αφαίρεση των επιλεγμένων στημένων καταχωρήσεων πηγής από αυτή τη λίστα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13518"/>
-        <location filename="../src/MainWindow.cpp" line="30005"/>
+        <location filename="../src/MainWindow.cpp" line="13594"/>
+        <location filename="../src/MainWindow.cpp" line="30227"/>
         <source>Clear</source>
         <translation>Καθαρισμός</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13519"/>
+        <location filename="../src/MainWindow.cpp" line="13595"/>
         <source>Clear every staged source entry from this list.</source>
         <translation>Καθαρίστε κάθε σταδιακή καταχώρηση πηγής από αυτή τη λίστα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13554"/>
+        <location filename="../src/MainWindow.cpp" line="13630"/>
         <source>Choose Path…</source>
         <translation>Επιλογή διαδρομής…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13560"/>
+        <location filename="../src/MainWindow.cpp" line="13636"/>
         <source>3. Ownership and copy policy</source>
         <translation>3. Πολιτική ιδιοκτησίας και αντιγραφής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13563"/>
+        <location filename="../src/MainWindow.cpp" line="13639"/>
         <source>Ownership:</source>
         <translation>Ιδιοκτησία:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13565"/>
+        <location filename="../src/MainWindow.cpp" line="13641"/>
         <source>Smart destination ownership (recommended)</source>
         <translation>Έξυπνη ιδιοκτησία προορισμού (προτείνεται)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13566"/>
+        <location filename="../src/MainWindow.cpp" line="13642"/>
         <source>Preserve source numeric UID/GID</source>
         <translation>Διατήρηση αριθμού πηγής UID/GID</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13756"/>
+        <location filename="../src/MainWindow.cpp" line="13832"/>
         <source>Application log</source>
         <translation>Ημερολόγιο εφαρμογής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13758"/>
+        <location filename="../src/MainWindow.cpp" line="13834"/>
         <source>Shows this application&apos;s session activity. Session files are listed on the left; Save a copy when you need to share troubleshooting details.</source>
         <translation>Εμφανίζει τη δραστηριότητα συνεδρίας αυτής της εφαρμογής. Τα αρχεία συνεδρίας παρατίθενται στα αριστερά. Αποθήκευση ενός αντιγράφου όταν χρειάζεται να μοιραστείτε λεπτομέρειες αντιμετώπισης προβλημάτων.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13760"/>
+        <location filename="../src/MainWindow.cpp" line="13836"/>
         <source>Save As…</source>
         <translation>Αποθήκευση ως…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13761"/>
-        <location filename="../src/MainWindow.cpp" line="30000"/>
+        <location filename="../src/MainWindow.cpp" line="13837"/>
+        <location filename="../src/MainWindow.cpp" line="30222"/>
         <source>Clear Register</source>
         <translation>Καθαρισμός μητρώου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13780"/>
+        <location filename="../src/MainWindow.cpp" line="13856"/>
         <source>Session logs</source>
         <translation>Καταγραφές συνεδριών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13794"/>
+        <location filename="../src/MainWindow.cpp" line="13870"/>
         <source>New Session Log</source>
         <translation>Νέα καταγραφή συνεδρίας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13795"/>
-        <location filename="../src/MainWindow.cpp" line="31210"/>
+        <location filename="../src/MainWindow.cpp" line="13871"/>
+        <location filename="../src/MainWindow.cpp" line="31432"/>
         <source>Delete</source>
         <translation>Διαγραφή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12751"/>
+        <location filename="../src/MainWindow.cpp" line="12827"/>
         <source>Delete firmware boot entry</source>
         <translation>Διαγραφή καταχώρησης εκκίνησης firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13148"/>
+        <location filename="../src/MainWindow.cpp" line="13224"/>
         <source>Boot entry rename unavailable</source>
         <translation>Μετονομασία εκκίνησης μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13159"/>
+        <location filename="../src/MainWindow.cpp" line="13235"/>
         <source>Boot%1 belongs to the running host&apos;s own firmware and cannot be renamed while a repair target is selected.</source>
         <translation>Το Boot%1 ανήκει στο δικό firmware του υπολογιστή που εκτελείται και δεν μπορεί να μετονομαστεί ενώ επιλέγεται στόχος επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13171"/>
+        <location filename="../src/MainWindow.cpp" line="13247"/>
         <source>Cannot rename boot entry</source>
         <translation>Αδυναμία μετονομασίας καταχώρησης εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12781"/>
+        <location filename="../src/MainWindow.cpp" line="12857"/>
         <source>Rename firmware boot entry</source>
         <translation>Μετονομασία καταχώρησης εκκίνησης firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13206"/>
+        <location filename="../src/MainWindow.cpp" line="13282"/>
         <source>Boot entry labels cannot be blank; the previous label was kept.</source>
         <translation>Οι ετικέτες εισόδου εκκίνησης δεν μπορούν να είναι κενές· η προηγούμενη ετικέτα διατηρήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13207"/>
+        <location filename="../src/MainWindow.cpp" line="13283"/>
         <source>Boot entry label</source>
         <translation>Ετικέτα εισόδου εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13207"/>
+        <location filename="../src/MainWindow.cpp" line="13283"/>
         <source>A blank boot entry label is not allowed. The previous label was kept.</source>
         <translation>Δεν επιτρέπεται μια κενή ετικέτα εισόδου εκκίνησης. Η προηγούμενη ετικέτα διατηρήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13215"/>
+        <location filename="../src/MainWindow.cpp" line="13291"/>
         <source>Boot%1 rename cancelled.</source>
         <translation>Η μετονομασία του Boot%1 ακυρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13234"/>
+        <location filename="../src/MainWindow.cpp" line="13310"/>
         <source>Restore boot entries unavailable</source>
         <translation>Μη διαθέσιμη επαναφορά καταχωρήσεων εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13254"/>
+        <location filename="../src/MainWindow.cpp" line="13330"/>
         <source>Reinstall the EFI/UKI bootloader and re-create or re-label missing firmware entries</source>
         <translation>Επανεγκατάσταση του φορτωτή εκκίνησης EFI/UKI και επαναδημιουργία ή νέα ετικέτα ελλειπουσών καταχωρήσεων firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13263"/>
+        <location filename="../src/MainWindow.cpp" line="13339"/>
         <source>Restore / regenerate boot entries</source>
         <translation>Επαναφορά / αναγέννηση καταχωρήσεων εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13797"/>
-        <location filename="../src/MainWindow.cpp" line="23270"/>
+        <location filename="../src/MainWindow.cpp" line="13873"/>
+        <location filename="../src/MainWindow.cpp" line="23427"/>
         <source>Refresh</source>
         <translation>Ανανέωση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13801"/>
-        <location filename="../src/MainWindow.cpp" line="31093"/>
-        <location filename="../src/MainWindow.cpp" line="31104"/>
-        <location filename="../src/MainWindow.cpp" line="31134"/>
-        <location filename="../src/MainWindow.cpp" line="31168"/>
+        <location filename="../src/MainWindow.cpp" line="13877"/>
+        <location filename="../src/MainWindow.cpp" line="31315"/>
+        <location filename="../src/MainWindow.cpp" line="31326"/>
+        <location filename="../src/MainWindow.cpp" line="31356"/>
+        <location filename="../src/MainWindow.cpp" line="31390"/>
         <source>Add Note</source>
         <translation>Προσθήκη σημείωσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13802"/>
+        <location filename="../src/MainWindow.cpp" line="13878"/>
         <source>Append a timestamped NOTE entry to the current session log.</source>
         <translation>Προσάρτησε μια χρονοσφραγισμένη καταχώρηση ΣΗΜΕΙΩΣΗ στην τρέχουσα καταγραφή συνεδρίας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13819"/>
+        <location filename="../src/MainWindow.cpp" line="13895"/>
         <source>Search log:</source>
-        <translation>Καταγραφή αναζήτησης:</translation>
+        <translation>Αναζήτηση στο αρχείο καταγραφής:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13828"/>
+        <location filename="../src/MainWindow.cpp" line="13904"/>
         <source>Filter application log (fuzzy match; use @section, e.g. @errors, for whole diagnostic sections)…</source>
         <translation>Ημερολόγιο εφαρμογής φίλτρου (καθαρό ταίριασμα; χρήση @ section, π.χ. @ Terrors, για ολόκληρα διαγνωστικά τμήματα)…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13845"/>
+        <location filename="../src/MainWindow.cpp" line="13921"/>
         <source>All entries</source>
         <translation>Όλες οι καταχωρήσεις</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13847"/>
+        <location filename="../src/MainWindow.cpp" line="13923"/>
         <source>Repairs</source>
         <translation>Επισκευές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14001"/>
+        <location filename="../src/MainWindow.cpp" line="14077"/>
         <source>Device discovery</source>
         <translation>Ανακάλυψη συσκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14003"/>
+        <location filename="../src/MainWindow.cpp" line="14079"/>
         <source>Show devices without an identified Linux installation</source>
         <translation>Εμφάνιση συσκευών χωρίς καθορισμένη εγκατάσταση Linux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14004"/>
+        <location filename="../src/MainWindow.cpp" line="14080"/>
         <source>Show removable and USB storage</source>
         <translation>Εμφάνιση αφαιρούμενης και αποθήκευσης USB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14005"/>
+        <location filename="../src/MainWindow.cpp" line="14081"/>
         <source>Show encrypted devices before unlocking</source>
         <translation>Εμφάνιση κρυπτογραφημένων συσκευών πριν το ξεκλείδωμα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14052"/>
+        <location filename="../src/MainWindow.cpp" line="14128"/>
         <source>Repair file system errors (read-only check first)</source>
         <translation>Σφάλματα συστήματος αρχείων επισκευής (μόνο για ανάγνωση)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4180"/>
-        <location filename="../src/MainWindow.cpp" line="14055"/>
-        <location filename="../src/MainWindow.cpp" line="33996"/>
-        <location filename="../src/MainWindow.cpp" line="36923"/>
+        <location filename="../src/MainWindow.cpp" line="14131"/>
+        <location filename="../src/MainWindow.cpp" line="34218"/>
+        <location filename="../src/MainWindow.cpp" line="37127"/>
         <source>Complete interrupted package configuration</source>
         <translation>Ολοκληρωμένες ρυθμίσεις πακέτων</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4224"/>
-        <location filename="../src/MainWindow.cpp" line="14056"/>
-        <location filename="../src/MainWindow.cpp" line="33997"/>
-        <location filename="../src/MainWindow.cpp" line="35765"/>
+        <location filename="../src/MainWindow.cpp" line="14132"/>
+        <location filename="../src/MainWindow.cpp" line="34219"/>
+        <location filename="../src/MainWindow.cpp" line="35987"/>
         <source>Repair broken package dependencies</source>
         <translation>Επισκευή σπασμένων εξαρτήσεων συσκευασίας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14058"/>
-        <location filename="../src/MainWindow.cpp" line="35771"/>
+        <location filename="../src/MainWindow.cpp" line="14134"/>
+        <location filename="../src/MainWindow.cpp" line="35993"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>Αναβάθμιση εγκατεστημένων πακέτων (προσομοιωτική προσομοίωση APT)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
-        <location filename="../src/MainWindow.cpp" line="30393"/>
+        <location filename="../src/MainWindow.cpp" line="30615"/>
         <source>Rebuild DKMS modules</source>
         <translation>Ανακατασκευή αρθρωμάτων DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14061"/>
-        <location filename="../src/MainWindow.cpp" line="35779"/>
+        <location filename="../src/MainWindow.cpp" line="14137"/>
+        <location filename="../src/MainWindow.cpp" line="36001"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Επαναφορά ανιχνεύθηκε γραφικός διαχειριστής σύνδεσης και γραφικό. στόχος</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14060"/>
-        <location filename="../src/MainWindow.cpp" line="34005"/>
-        <location filename="../src/MainWindow.cpp" line="35782"/>
+        <location filename="../src/MainWindow.cpp" line="14136"/>
+        <location filename="../src/MainWindow.cpp" line="34227"/>
+        <location filename="../src/MainWindow.cpp" line="36004"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>Επανακατασκευή initramfs μετά την επικύρωση χάρτη/κρυπτογράφησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14062"/>
-        <location filename="../src/MainWindow.cpp" line="35759"/>
+        <location filename="../src/MainWindow.cpp" line="14138"/>
+        <location filename="../src/MainWindow.cpp" line="35981"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>Επισκευή διαδρομής εκκίνησης EFI/UKI (επισκευή ακριβείας ESP)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14063"/>
-        <location filename="../src/MainWindow.cpp" line="34008"/>
-        <location filename="../src/MainWindow.cpp" line="35762"/>
+        <location filename="../src/MainWindow.cpp" line="14139"/>
+        <location filename="../src/MainWindow.cpp" line="34230"/>
+        <location filename="../src/MainWindow.cpp" line="35984"/>
         <source>Update GRUB configuration</source>
         <translation>Ενημέρωση ρυθμίσεων GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14064"/>
-        <location filename="../src/MainWindow.cpp" line="34009"/>
-        <location filename="../src/MainWindow.cpp" line="35785"/>
+        <location filename="../src/MainWindow.cpp" line="14140"/>
+        <location filename="../src/MainWindow.cpp" line="34231"/>
+        <location filename="../src/MainWindow.cpp" line="36007"/>
         <source>Update extlinux configuration</source>
         <translation>Ενημέρωση ρυθμίσεων extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14026"/>
+        <location filename="../src/MainWindow.cpp" line="14102"/>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
         <translation>Αυτόματη αναγέννηση διαγνωστικών μόνο ανάγνωσης μετά από επισκευές ή αλλαγές στόχου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14299"/>
+        <location filename="../src/MainWindow.cpp" line="14375"/>
         <source>Mandatory safety controls</source>
         <translation>Υποχρεωτικές διαδικασίες ασφάλειας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14303"/>
+        <location filename="../src/MainWindow.cpp" line="14379"/>
         <source>Protect every physical device backing /, /boot and /boot/efi</source>
         <translation>Προστατέψτε κάθε φυσική υποστήριξη συσκευής /, /boot και /boot/efi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14304"/>
+        <location filename="../src/MainWindow.cpp" line="14380"/>
         <source>Require explicit confirmation before package installation or repair actions</source>
         <translation>Απαίτηση ρητής επιβεβαίωσης πριν από τις ενέργειες εγκατάστασης ή επισκευής πακέτων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14305"/>
+        <location filename="../src/MainWindow.cpp" line="14381"/>
         <source>Require mapper/crypttab consistency before initramfs rebuild</source>
         <translation>Απαίτηση συνέπειας mapper/cryptab πριν την ανακατασκευή initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14306"/>
+        <location filename="../src/MainWindow.cpp" line="14382"/>
         <source>Preserve pre-rollback Btrfs root and auto-restore it on validation failure</source>
         <translation>Διατήρηση της προ-rollback ρίζας Btrfs και αυτόματη επαναφορά της κατά την αποτυχία επικύρωσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14307"/>
+        <location filename="../src/MainWindow.cpp" line="14383"/>
         <source>Never log LUKS passphrases or authentication secrets</source>
         <translation>Ποτέ μην καταγράφετε φράσεις πρόσβασης LUKS ή μυστικά ταυτοποίησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14142"/>
+        <location filename="../src/MainWindow.cpp" line="14218"/>
         <source>Distribution:</source>
         <translation>Κατανομή:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14143"/>
+        <location filename="../src/MainWindow.cpp" line="14219"/>
         <source>Package manager family:</source>
         <translation>Οικογένεια διαχειριστή πακέτων:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14144"/>
+        <location filename="../src/MainWindow.cpp" line="14220"/>
         <source>KAuth build support:</source>
         <translation>Υποστήριξη κατασκευής KAuth:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14151"/>
-        <location filename="../src/MainWindow.cpp" line="14202"/>
+        <location filename="../src/MainWindow.cpp" line="14227"/>
+        <location filename="../src/MainWindow.cpp" line="14278"/>
         <source>Feature</source>
         <translation>Χαρακτηριστικό</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14151"/>
-        <location filename="../src/MainWindow.cpp" line="14208"/>
+        <location filename="../src/MainWindow.cpp" line="14227"/>
+        <location filename="../src/MainWindow.cpp" line="14284"/>
         <source>Command</source>
         <translation>Εντολή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14151"/>
-        <location filename="../src/MainWindow.cpp" line="14217"/>
+        <location filename="../src/MainWindow.cpp" line="14227"/>
+        <location filename="../src/MainWindow.cpp" line="14293"/>
         <source>Scope</source>
         <translation>Πεδίο εφαρμογής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14152"/>
+        <location filename="../src/MainWindow.cpp" line="14228"/>
         <source>Notes</source>
         <translation>Σημειώσεις</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14285"/>
+        <location filename="../src/MainWindow.cpp" line="14361"/>
         <source>Refresh Capabilities</source>
         <translation>Ανανέωση ικανοτήτων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14580"/>
+        <location filename="../src/MainWindow.cpp" line="14656"/>
         <source>Scanning block devices…</source>
         <translation>Σάρωση συσκευών μπλοκ…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14591"/>
-        <location filename="../src/MainWindow.cpp" line="14592"/>
+        <location filename="../src/MainWindow.cpp" line="14667"/>
+        <location filename="../src/MainWindow.cpp" line="14668"/>
         <source>Device scan failed</source>
         <translation>Αποτυχία σάρωσης συσκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14633"/>
+        <location filename="../src/MainWindow.cpp" line="14709"/>
         <source>Device scan complete — discovery did not modify storage</source>
         <translation>Πλήρης σάρωση συσκευής — η ανακάλυψη δεν τροποποίησε την αποθήκευση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14688"/>
+        <location filename="../src/MainWindow.cpp" line="14764"/>
         <source>Showing %1 of %2 repair candidate disk(s); %3 running-system disk(s) protected</source>
         <translation>Εμφάνιση %1 του (των) υποψήφιου(-ων) δίσκου(-ων) επισκευής %2; %3 δίσκος(-ες) λειτουργίας συστήματος που προστατεύεται(-ονται)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14758"/>
+        <location filename="../src/MainWindow.cpp" line="14834"/>
         <source>Running system protection unresolved</source>
         <translation>Ανεπίλυτη προστασία του συστήματος κίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14759"/>
+        <location filename="../src/MainWindow.cpp" line="14835"/>
         <source>No protected physical backing disk was identified</source>
         <translation>Δεν αναγνωρίστηκε προστατευμένος φυσικός δίσκος υποστήριξης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14769"/>
+        <location filename="../src/MainWindow.cpp" line="14845"/>
         <source>Current running Linux system</source>
         <translation>Τρέχον σύστημα Linux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14773"/>
+        <location filename="../src/MainWindow.cpp" line="14849"/>
         <source>Protected running-system storage</source>
         <translation>Προστατευόμενη αποθήκευση τρεχούμενου συστήματος</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14774"/>
+        <location filename="../src/MainWindow.cpp" line="14850"/>
         <source>Critical mounts: %1</source>
         <translation>Κριτικές βάσεις: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14934"/>
+        <location filename="../src/MainWindow.cpp" line="15010"/>
         <source>Showing protected running-host details</source>
         <translation>Εμφάνιση προστατευόμενων λεπτομερειών running-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15043"/>
+        <location filename="../src/MainWindow.cpp" line="15119"/>
         <source>Host maintenance unavailable</source>
         <translation>Μη διαθέσιμη συντήρηση υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15100"/>
+        <location filename="../src/MainWindow.cpp" line="15176"/>
         <source>Exit Host Maintenance</source>
         <translation>Συντήρηση υπολογιστή εξόδου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15162"/>
+        <location filename="../src/MainWindow.cpp" line="15238"/>
         <source>Host default unavailable</source>
         <translation>Προεπιλογή υπολογιστή μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15180"/>
+        <location filename="../src/MainWindow.cpp" line="15256"/>
         <source>Make host the default boot entry</source>
         <translation>Κάντε τον υπολογιστή την προκαθορισμένη καταχώρηση εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15181"/>
+        <location filename="../src/MainWindow.cpp" line="15257"/>
         <source>Restore/ensure and select the running host&apos;s default boot entry?</source>
         <translation>Επαναφορά/ασφάλεια και επιλογή της προκαθορισμένης εισόδου εκκίνησης του υπολογιστή που εκτελείται;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15168"/>
-        <location filename="../src/MainWindow.cpp" line="26345"/>
+        <location filename="../src/MainWindow.cpp" line="15244"/>
+        <location filename="../src/MainWindow.cpp" line="26543"/>
         <source>default boot entry</source>
         <translation>προκαθορισμένη καταχώρηση εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15169"/>
-        <location filename="../src/MainWindow.cpp" line="26346"/>
+        <location filename="../src/MainWindow.cpp" line="15245"/>
+        <location filename="../src/MainWindow.cpp" line="26544"/>
         <source>%1 default boot entry</source>
         <translation>Προεπιλεγμένη καταχώρηση εκκίνησης %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15172"/>
+        <location filename="../src/MainWindow.cpp" line="15248"/>
         <source>Host disk: %1
 Root: %2
 
@@ -10600,7 +10600,7 @@ Boot Bitch will identify the host ESP, restore/ensure the verified %3, and place
 Το Boot Bitch θα αναγνωρίσει τον ξενιστή ESP, θα αποκαταστήσει/ασφαλίσει το επαληθευμένο %3, και θα το τοποθετήσει πρώτο στο BootOrder. Η διαδρομή επιστροφής/ανάκτησης και κάθε άλλη είσοδος firmware παραμένουν εκκινήσιμες και δεν διαγράφονται ποτέ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15176"/>
+        <location filename="../src/MainWindow.cpp" line="15252"/>
         <source>Host disk: %1
 Root: %2
 
@@ -10611,22 +10611,22 @@ Boot Bitch will identify the running host&apos;s boot configuration, restore/ens
 Το Boot Bitch θα αναγνωρίσει τις ρυθμίσεις εκκίνησης του εκτελούμενου υπολογιστή, θα επαναφέρει/εξασφαλίσει την επαληθευμένη %3 και θα την επιλέξει ως προεπιλεγμένη. Κάθε άλλη είσοδος εκκίνησης παραμένει εκκινήσιμη και δεν διαγράφεται ποτέ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15193"/>
+        <location filename="../src/MainWindow.cpp" line="15269"/>
         <source>Make host default boot entry</source>
         <translation>Δημιουργία προκαθορισμένης εισόδου εκκίνησης του υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15288"/>
+        <location filename="../src/MainWindow.cpp" line="15364"/>
         <source>Host default set to %1</source>
         <translation>Προκαθορισμένο σύνολο υπολογιστή στο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15289"/>
+        <location filename="../src/MainWindow.cpp" line="15365"/>
         <source>Host default verified</source>
         <translation>Επιβεβαιώθηκε προεπιλογή υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15289"/>
+        <location filename="../src/MainWindow.cpp" line="15365"/>
         <source>%1
 
 Full helper output is available in Logs.</source>
@@ -10635,27 +10635,27 @@ Full helper output is available in Logs.</source>
 Πλήρης έξοδος βοηθού είναι διαθέσιμη σε Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15296"/>
+        <location filename="../src/MainWindow.cpp" line="15372"/>
         <source>Host default not verified: the helper did not name a verified boot entry.</source>
         <translation>Η προεπιλογή του υπολογιστή δεν επαληθεύτηκε: ο βοηθός δεν κατονομάζει μια εξακριβωμένη καταχώρηση εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15297"/>
+        <location filename="../src/MainWindow.cpp" line="15373"/>
         <source>Host default not verified</source>
         <translation>Η προεπιλογή υπολογιστή δεν επαληθεύτηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15304"/>
+        <location filename="../src/MainWindow.cpp" line="15380"/>
         <source>Host default operation failed: %1</source>
         <translation>Αποτυχία προεπιλεγμένης λειτουργίας υπολογιστή: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15305"/>
+        <location filename="../src/MainWindow.cpp" line="15381"/>
         <source>Host default operation failed</source>
         <translation>Αποτυχία προεπιλεγμένης λειτουργίας υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15305"/>
+        <location filename="../src/MainWindow.cpp" line="15381"/>
         <source>The host default operation failed: %1
 
 Full helper output is available in Logs.</source>
@@ -10664,379 +10664,379 @@ Full helper output is available in Logs.</source>
 Πλήρης έξοδος βοηθού είναι διαθέσιμη σε Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15343"/>
+        <location filename="../src/MainWindow.cpp" line="15419"/>
         <source>Pending inspection</source>
         <translation>Εν αναμονή της επιθεώρησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15366"/>
+        <location filename="../src/MainWindow.cpp" line="15442"/>
         <source>PROTECTED — running system; read-only details only</source>
         <translation>ΠΡΟΣΤΑΤΕΥΟΜΕΝΟ — λειτουργικό σύστημα· μόνο για πληροφορίες ανάγνωσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15368"/>
+        <location filename="../src/MainWindow.cpp" line="15444"/>
         <source>Live / installer media — not selectable</source>
         <translation>Μέσα ζώντος/εγκαταστάτη — μη επιλεγόμενα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15370"/>
+        <location filename="../src/MainWindow.cpp" line="15446"/>
         <source>Unlock required before selection</source>
         <translation>Ξεκλείδωμα που απαιτείται πριν από την επιλογή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15371"/>
+        <location filename="../src/MainWindow.cpp" line="15447"/>
         <source>Eligible repair candidate</source>
         <translation>Επιλέξιμος υποψήφιος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15400"/>
+        <location filename="../src/MainWindow.cpp" line="15476"/>
         <source>Commit this physical drive as the repair target.</source>
         <translation>Δέσε αυτή τη φυσική κίνηση ως στόχο επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15403"/>
+        <location filename="../src/MainWindow.cpp" line="15479"/>
         <source>Live / installer media is read-only boot media and cannot be selected as a repair target.</source>
         <translation>Τα live / installer media είναι μόνο για ανάγνωση και δεν μπορούν να επιλεγούν ως στόχος επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15405"/>
+        <location filename="../src/MainWindow.cpp" line="15481"/>
         <source>Unlock the encrypted volume first; Select Target becomes available after a Linux filesystem is detected.</source>
         <translation>Ξεκλειδώστε πρώτα τον κρυπτογραφημένο τόμο: Το Select Target γίνεται διαθέσιμο μετά την ανίχνευση ενός συστήματος αρχείων Linux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15408"/>
+        <location filename="../src/MainWindow.cpp" line="15484"/>
         <source>No selectable repair target was detected on this drive.</source>
         <translation>Δεν εντοπίστηκε επιλεγμένος στόχος επισκευής σε αυτή την κίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15409"/>
+        <location filename="../src/MainWindow.cpp" line="15485"/>
         <source>The protected running host cannot be selected as a repair target.</source>
         <translation>Ο προστατευόμενος υπολογιστής που εκτελείται δεν μπορεί να επιλεγεί ως στόχος επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15425"/>
+        <location filename="../src/MainWindow.cpp" line="15501"/>
         <source>Already unlocked before this Boot Bitch session. No unlock operation was performed here; the visible mapper will be reused and will not be closed by Boot Bitch.</source>
         <translation>Ήδη ξεκλείδωτη πριν από αυτή τη συνεδρία Boot Bitch. Δεν έγινε καμία λειτουργία ξεκλειδώματος εδώ· ο ορατός χαρτογράφος θα επαναχρησιμοποιηθεί και δεν θα κλείσει από το Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15433"/>
+        <location filename="../src/MainWindow.cpp" line="15509"/>
         <source>Already Unlocked</source>
         <translation>Ήδη ξεκλειδωμένο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15443"/>
+        <location filename="../src/MainWindow.cpp" line="15519"/>
         <source>No locked LUKS component is currently visible on this selected drive.</source>
         <translation>Κανένα κλειδωμένο συστατικό LUKS δεν είναι ορατό σε αυτήν την επιλεγμένη κίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15445"/>
+        <location filename="../src/MainWindow.cpp" line="15521"/>
         <source>The protected running host cannot be unlocked or modified by Boot Bitch.</source>
         <translation>Ο προστατευόμενος υπολογιστής λειτουργίας δεν μπορεί να ξεκλειδωθεί ή να τροποποιηθεί από το Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15468"/>
-        <location filename="../src/MainWindow.cpp" line="15508"/>
+        <location filename="../src/MainWindow.cpp" line="15544"/>
+        <location filename="../src/MainWindow.cpp" line="15584"/>
         <source>Target unavailable</source>
         <translation>Στόχος μη διαθέσιμος</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15468"/>
+        <location filename="../src/MainWindow.cpp" line="15544"/>
         <source>The selected drive is no longer available. Refresh devices and select it again.</source>
         <translation>Η επιλεγμένη μονάδα δεν είναι πλέον διαθέσιμη. Ανανέωση συσκευών και επιλέξτε το ξανά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15481"/>
+        <location filename="../src/MainWindow.cpp" line="15557"/>
         <source>Protected system</source>
         <translation>Σύστημα προστασίας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15481"/>
+        <location filename="../src/MainWindow.cpp" line="15557"/>
         <source>The running system cannot be selected as a repair target.</source>
         <translation>Το σύστημα εκτέλεσης δεν μπορεί να επιλεγεί ως στόχος επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15490"/>
+        <location filename="../src/MainWindow.cpp" line="15566"/>
         <source>Live / installer media cannot be selected</source>
         <translation>Δεν είναι δυνατή η επιλογή μέσων Live / εγκατάστασης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15490"/>
+        <location filename="../src/MainWindow.cpp" line="15566"/>
         <source>This drive carries read-only live/installer media. Insert or select a data drive instead; the boot media itself is never a repair target.</source>
         <translation>Αυτή η κίνηση μεταφέρει μόνο ανάγνωση-μόνο live/installer μέσα. Εισαγάγετε ή επιλέξτε μια μονάδα δεδομένων αντί; τα ίδια τα μέσα εκκίνησης δεν είναι ποτέ ένας στόχος επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15504"/>
+        <location filename="../src/MainWindow.cpp" line="15580"/>
         <source>Unlock or select a Linux system first</source>
         <translation>Ξεκλείδωμα ή επιλογή συστήματος Linux πρώτα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15504"/>
+        <location filename="../src/MainWindow.cpp" line="15580"/>
         <source>This encrypted drive has no visible Linux filesystem yet. Use Unlock, refresh devices, and select the target after its Linux root is detected.</source>
         <translation>Αυτή η κρυπτογραφημένη κίνηση δεν έχει ορατό σύστημα αρχείων Linux ακόμα. Χρησιμοποιήστε Ξεκλειδώστε, ανανεώστε τις συσκευές και επιλέξτε το στόχο μετά την ανίχνευση της ρίζας του Linux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15508"/>
+        <location filename="../src/MainWindow.cpp" line="15584"/>
         <source>This drive has no resolvable target component. Refresh devices and select it again.</source>
         <translation>Αυτή η μονάδα δεν έχει επιλυτή συνιστώσα στόχου. Ανανέωση συσκευών και επιλέξτε το ξανά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15587"/>
+        <location filename="../src/MainWindow.cpp" line="15663"/>
         <source>Repair drive selected: %1</source>
         <translation>Επισκευή δίσκου επιλεγμένου: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15919"/>
+        <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Requesting administrator authorization</source>
         <translation>Αίτηση άδειας διαχειριστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15964"/>
-        <location filename="../src/MainWindow.cpp" line="16180"/>
+        <location filename="../src/MainWindow.cpp" line="16040"/>
+        <location filename="../src/MainWindow.cpp" line="16256"/>
         <source>Administrator authorization active for this Boot Bitch window</source>
         <translation>Ενεργοποίηση εξουσιοδότησης διαχειριστή για αυτό το παράθυρο Boot Bitch</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16790"/>
+        <location filename="../src/MainWindow.cpp" line="16866"/>
         <source>Requesting administrator authorization…</source>
         <translation>Αίτηση άδειας διαχειριστή…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16803"/>
+        <location filename="../src/MainWindow.cpp" line="16879"/>
         <source>Administrator authorization deferred — diagnostics will regenerate after you authorize.</source>
         <translation>Άδεια διαχειριστή αναβάλλεται — τα διαγνωστικά θα αναγεννηθούν μετά την έγκρισή σας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16810"/>
+        <location filename="../src/MainWindow.cpp" line="16886"/>
         <source>Administrator authorization failed — press Authorize to retry.</source>
         <translation>Η εξουσιοδότηση διαχειριστή απέτυχε — πιέστε την εξουσιοδότηση να ξαναδοκιμάσετε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17389"/>
-        <location filename="../src/MainWindow.cpp" line="18845"/>
+        <location filename="../src/MainWindow.cpp" line="17465"/>
+        <location filename="../src/MainWindow.cpp" line="18921"/>
         <source>another privileged operation</source>
         <translation>άλλη μια προνομιακή επιχείρηση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17393"/>
+        <location filename="../src/MainWindow.cpp" line="17469"/>
         <source>superseded by the scope change to %1 and was not queued</source>
         <translation>Αντικαταστάθηκε από την αλλαγή πεδίου εφαρμογής σε %1 και δεν τέθηκε σε αναμονή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17394"/>
+        <location filename="../src/MainWindow.cpp" line="17470"/>
         <source>refused because &apos;%1&apos; is still running and was not queued. Wait for it to finish and retry, or cancel it</source>
         <translation>αρνήθηκε επειδή το &apos;%1&apos; εξακολουθεί να εκτελείται και δεν ήταν σε αναμονή. Περίμενε να τελειώσει και ξαναδοκίμασε ή ακύρωσέ το.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17395"/>
+        <location filename="../src/MainWindow.cpp" line="17471"/>
         <source>Privileged request &apos;%1&apos; was %2.</source>
         <translation>Προνομιακό αίτημα «%1» ήταν το %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17398"/>
+        <location filename="../src/MainWindow.cpp" line="17474"/>
         <source>ERROR: Privileged request &apos;%1&apos; was %2.
 </source>
         <translation>ΣΦΑΛΜΑ: Προνομιακή αίτηση «%1» ήταν %2.
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17563"/>
+        <location filename="../src/MainWindow.cpp" line="17639"/>
         <source>The administrator authorization session could not be established.</source>
         <translation>Η συνεδρία εξουσιοδότησης διαχειριστή δεν μπόρεσε να καθοριστεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16051"/>
-        <location filename="../src/MainWindow.cpp" line="16054"/>
-        <location filename="../src/MainWindow.cpp" line="16057"/>
-        <location filename="../src/MainWindow.cpp" line="16367"/>
-        <location filename="../src/MainWindow.cpp" line="16370"/>
-        <location filename="../src/MainWindow.cpp" line="16373"/>
-        <location filename="../src/MainWindow.cpp" line="17586"/>
+        <location filename="../src/MainWindow.cpp" line="16127"/>
+        <location filename="../src/MainWindow.cpp" line="16130"/>
+        <location filename="../src/MainWindow.cpp" line="16133"/>
+        <location filename="../src/MainWindow.cpp" line="16443"/>
+        <location filename="../src/MainWindow.cpp" line="16446"/>
+        <location filename="../src/MainWindow.cpp" line="16449"/>
+        <location filename="../src/MainWindow.cpp" line="17662"/>
         <source>Authorization unavailable</source>
         <translation>Μη διαθέσιμη εξουσιοδότηση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17597"/>
+        <location filename="../src/MainWindow.cpp" line="17673"/>
         <source>The privileged helper session is not running; the plan stopped before its request started.</source>
         <translation>Το σχέδιο σταμάτησε πριν αρχίσει το αίτημά του.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17610"/>
+        <location filename="../src/MainWindow.cpp" line="17686"/>
         <source>Using the authorized Boot Bitch administrator session. The GUI itself is still running as your normal user.</source>
         <translation>Χρήση της εγκεκριμένης συνεδρίας διαχειριστή Boot Bitch. Το ίδιο το GUI εξακολουθεί να εκτελείται ως ο κανονικός χρήστης σας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17767"/>
+        <location filename="../src/MainWindow.cpp" line="17843"/>
         <source>Privileged request &apos;%1&apos; exceeded the %2 safety limit; aborting the request and closing the unresponsive helper session so the UI cannot stay busy indefinitely.</source>
         <translation>Το προνομιακό αίτημα «%1» υπερέβη το όριο ασφάλειας %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17770"/>
+        <location filename="../src/MainWindow.cpp" line="17846"/>
         <source>The privileged operation exceeded the %1 safety limit and was aborted. Review the output before retrying.</source>
         <translation>Η προνομιακή λειτουργία ξεπέρασε το όριο ασφάλειας %1 και ματαιώθηκε. Επανεξέτασε την έξοδο πριν ξαναδοκιμάσει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18114"/>
+        <location filename="../src/MainWindow.cpp" line="18190"/>
         <source>ERROR: The privileged request exceeded the interactive prompt budget; treating the request as a protocol failure.</source>
         <translation>ΣΦΑΛΜΑ: Το προνομιακό αίτημα ξεπέρασε τον διαδραστικό άμεσο προϋπολογισμό, αντιμετωπίζοντας το αίτημα ως αποτυχία πρωτοκόλλου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13395"/>
+        <location filename="../src/MainWindow.cpp" line="13471"/>
         <source>Answer (for example: y, n, Y, I, N, Z, or a word)</source>
         <translation>Απάντηση (για παράδειγμα: y, n, Y, I, N, Z, ή μια λέξη)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18406"/>
+        <location filename="../src/MainWindow.cpp" line="18482"/>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this Boot Bitch window.</source>
         <translation>Η προνομιακή λειτουργία ολοκληρώθηκε με επιτυχία. Η εξουσιοδότηση διαχειριστή παραμένει ενεργή για αυτό το παράθυρο Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18407"/>
+        <location filename="../src/MainWindow.cpp" line="18483"/>
         <source>Privileged operation stopped with an error. Administrator authorization remains active; review the output before closing.</source>
         <translation>Προνομιακή λειτουργία σταμάτησε με ένα λάθος. Η εξουσιοδότηση διαχειριστή παραμένει ενεργή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18469"/>
+        <location filename="../src/MainWindow.cpp" line="18545"/>
         <source>The privileged helper session ended unexpectedly. The next root action will require authorization again.</source>
         <translation>Η προνομιούχος βοηθός τελείωσε απροσδόκητα. Η επόμενη ριζική ενέργεια θα απαιτήσει ξανά εξουσιοδότηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18621"/>
+        <location filename="../src/MainWindow.cpp" line="18697"/>
         <source>ERROR: Privileged request &apos;%1&apos; exceeded the %2 safety limit; the request was aborted and the unresponsive helper session was closed. The operation may not have completed.</source>
         <translation>ΣΦΑΛΜΑ: Προνομιακή αίτηση «%1» υπερέβη το όριο ασφάλειας %2· η αίτηση ματαιώθηκε και η συνεδρία του μη ανταποκρινόμενου βοηθού έκλεισε. Η επιχείρηση μπορεί να μην έχει ολοκληρωθεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18907"/>
+        <location filename="../src/MainWindow.cpp" line="18983"/>
         <source>Unlock not required</source>
         <translation>Δεν απαιτείται ξεκλείδωμα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18908"/>
+        <location filename="../src/MainWindow.cpp" line="18984"/>
         <source>This drive already has an unlocked Linux filesystem. Boot Bitch will reuse the existing mapper.</source>
         <translation>Αυτή η μονάδα έχει ήδη ένα ξεκλείδωτο σύστημα αρχείων Linux. Το Boot Bitch θα επαναχρησιμοποιήσει τον υπάρχοντα χάρτη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18909"/>
+        <location filename="../src/MainWindow.cpp" line="18985"/>
         <source>The selected drive does not currently contain a locked LUKS component that needs to be opened.</source>
         <translation>Η επιλεγμένη κίνηση δεν περιέχει προς το παρόν ένα κλειδωμένο συστατικό LUKS που πρέπει να ανοιχτεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18916"/>
-        <location filename="../src/MainWindow.cpp" line="18939"/>
+        <location filename="../src/MainWindow.cpp" line="18992"/>
+        <location filename="../src/MainWindow.cpp" line="19015"/>
         <source>Unlock unavailable</source>
         <translation>Ξεκλείδωμα μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16084"/>
-        <location filename="../src/MainWindow.cpp" line="18916"/>
-        <location filename="../src/MainWindow.cpp" line="35914"/>
-        <location filename="../src/MainWindow.cpp" line="35951"/>
+        <location filename="../src/MainWindow.cpp" line="16160"/>
+        <location filename="../src/MainWindow.cpp" line="18992"/>
+        <location filename="../src/MainWindow.cpp" line="36136"/>
+        <location filename="../src/MainWindow.cpp" line="36173"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>Ο προνομιούχος βοηθός του Boot Bitch δεν βρέθηκε. Ξαναχτίστε ή εγκαταστήστε αυτό το δέντρο πηγή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18923"/>
+        <location filename="../src/MainWindow.cpp" line="18999"/>
         <source>Unlocking %1</source>
         <translation>Ξεκλείδωμα %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18949"/>
+        <location filename="../src/MainWindow.cpp" line="19025"/>
         <source>Unlock LUKS repair target</source>
         <translation>Ξεκλείδωμα στόχου επισκευής LUKS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18980"/>
+        <location filename="../src/MainWindow.cpp" line="19056"/>
         <source>LUKS volume:</source>
         <translation>Όγκος LUKS:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19000"/>
+        <location filename="../src/MainWindow.cpp" line="19076"/>
         <source>Enter the passphrase to unlock this volume.</source>
         <translation>Εισάγετε τη φράση πρόσβασης για να ξεκλειδώσετε αυτή την ένταση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19007"/>
+        <location filename="../src/MainWindow.cpp" line="19083"/>
         <source>LUKS passphrase</source>
         <translation>Φράση πρόσβασης LUKS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19012"/>
+        <location filename="../src/MainWindow.cpp" line="19088"/>
         <source>Administrator authorization is already active. The passphrase is sent only to cryptsetup over the privileged helper pipe and is never logged or placed on a command line.</source>
         <translation>Η εξουσιοδότηση διαχειριστή είναι ήδη ενεργή. Η φράση πρόσβασης αποστέλλεται μόνο στην κρυπτογράφηση πάνω από τον προνομιούχο σωλήνα βοηθού και δεν καταγράφεται ούτε τοποθετείται σε γραμμή εντολών.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19046"/>
+        <location filename="../src/MainWindow.cpp" line="19122"/>
         <source>Passphrase required</source>
         <translation>Απαιτείται φράση πρόσβασης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19046"/>
+        <location filename="../src/MainWindow.cpp" line="19122"/>
         <source>An empty passphrase was not submitted. Enter the LUKS passphrase or choose Cancel.</source>
         <translation>Δεν υποβλήθηκε κενή φράση πρόσβασης. Εισάγετε τη φράση πρόσβασης LUKS ή επιλέξτε Ακύρωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19058"/>
+        <location filename="../src/MainWindow.cpp" line="19134"/>
         <source>Unlock LUKS target</source>
         <translation>Ξεκλείδωμα στόχου LUKS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19087"/>
+        <location filename="../src/MainWindow.cpp" line="19163"/>
         <source>Passphrase not accepted</source>
         <translation>Η φράση πρόσβασης δεν έγινε αποδεκτή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19088"/>
+        <location filename="../src/MainWindow.cpp" line="19164"/>
         <source>The LUKS passphrase was not accepted.</source>
         <translation>Η φράση πρόσβασης LUKS δεν έγινε αποδεκτή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19089"/>
+        <location filename="../src/MainWindow.cpp" line="19165"/>
         <source>Try again? Administrator authorization remains active, so only the disk passphrase will be requested again.</source>
         <translation>Προσπάθησε ξανά; Η εξουσιοδότηση διαχειριστή παραμένει ενεργή, οπότε μόνο η φράση πρόσβασης δίσκου θα ζητηθεί ξανά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19128"/>
+        <location filename="../src/MainWindow.cpp" line="19204"/>
         <source>Encrypted target unlocked — select or reselect the repair target</source>
         <translation>Κρυπτογραφημένος στόχος ξεκλείδωτος — επιλέξτε ή επανεκλέγετε τον στόχο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19143"/>
-        <location filename="../src/MainWindow.cpp" line="19195"/>
+        <location filename="../src/MainWindow.cpp" line="19219"/>
+        <location filename="../src/MainWindow.cpp" line="19271"/>
         <source>Host maintenance: %1</source>
         <translation>Συντήρηση υπολογιστή: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19148"/>
+        <location filename="../src/MainWindow.cpp" line="19224"/>
         <source>Target: %1</source>
         <translation>Στόχος: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19149"/>
+        <location filename="../src/MainWindow.cpp" line="19225"/>
         <source>Selected physical repair drive: %1</source>
         <translation>Επιλεγμένη φυσική μονάδα επισκευής: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19198"/>
+        <location filename="../src/MainWindow.cpp" line="19274"/>
         <source>Committed target: %1</source>
         <translation>Δεσμευμένος στόχος: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19287"/>
+        <location filename="../src/MainWindow.cpp" line="19363"/>
         <source>✓ SELECTED TARGET  •  %1</source>
         <translation>✓ ΕΠΙΛΕΓΜΕΝΟΣ ΣΤΟΧΟΣ • %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19375"/>
+        <location filename="../src/MainWindow.cpp" line="19451"/>
         <source>The running host root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>Η ρίζα που τρέχει δεν είναι Btrfs, έτσι Btrfs στιγμιότυπα δεν είναι διαθέσιμα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19376"/>
+        <location filename="../src/MainWindow.cpp" line="19452"/>
         <source>The selected Linux root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>Η επιλεγμένη ρίζα Linux δεν είναι Btrfs, οπότε τα στιγμιότυπα Btrfs δεν είναι διαθέσιμα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10497"/>
-        <location filename="../src/MainWindow.cpp" line="19390"/>
+        <location filename="../src/MainWindow.cpp" line="19466"/>
         <source>Inspect the selected snapshot read-only.</source>
         <translation>Ελέγξτε το επιλεγμένο στιγμιότυπο μόνο για ανάγνωση.</translation>
     </message>
@@ -11057,7 +11057,7 @@ Full helper output is available in Logs.</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11291"/>
-        <location filename="../src/MainWindow.cpp" line="12574"/>
+        <location filename="../src/MainWindow.cpp" line="12627"/>
         <source>Re-create or re-label missing UKI/fallback/WebFAI/iPXE entries.</source>
         <translation>Επαναδημιουργία ή επανασήμανση ελλειπουσών καταχωρήσεων UKI/fallback/WebFAI/iPXE.</translation>
     </message>
@@ -11066,101 +11066,101 @@ Full helper output is available in Logs.</source>
         <translation type="vanished">Δημιουργία μενού εκκίνησης σε σειρά αρχείων· μόνο ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12551"/>
+        <location filename="../src/MainWindow.cpp" line="12604"/>
         <source>Apply pending reorder, delete and rename changes.</source>
         <translation>Εφαρμογή εν αναμονή της μετονομασίας, διαγραφή και μετονομασία αλλαγών.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12559"/>
+        <location filename="../src/MainWindow.cpp" line="12612"/>
         <source>Mark the selected entry for deletion; Save applies it.</source>
         <translation>Σημείωση της επιλεγμένης καταχώρησης για διαγραφή; Αποθήκευση της εφαρμογής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13316"/>
-        <location filename="../src/MainWindow.cpp" line="23812"/>
+        <location filename="../src/MainWindow.cpp" line="13392"/>
+        <location filename="../src/MainWindow.cpp" line="23969"/>
         <source>Command to run, for example: refresh package metadata</source>
         <translation>Εντολή για εκτέλεση, για παράδειγμα: ανανέωση μεταδεδομένων πακέτου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13317"/>
-        <location filename="../src/MainWindow.cpp" line="23813"/>
+        <location filename="../src/MainWindow.cpp" line="13393"/>
+        <location filename="../src/MainWindow.cpp" line="23970"/>
         <source>Command to run, for example: %1</source>
         <translation>Εντολή για εκτέλεση, για παράδειγμα: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16977"/>
+        <location filename="../src/MainWindow.cpp" line="17053"/>
         <source>Cancel operation</source>
         <translation>Ακύρωση λειτουργίας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16978"/>
+        <location filename="../src/MainWindow.cpp" line="17054"/>
         <source>Cancel the running operation? Changes already applied cannot be undone.</source>
         <translation>Να ακυρώσω τη λειτουργία; Οι αλλαγές που έχουν ήδη εφαρμοστεί δεν μπορούν να αναιρεθούν.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16984"/>
+        <location filename="../src/MainWindow.cpp" line="17060"/>
         <source>Stopping the running operation…</source>
         <translation>Σταμάτημα λειτουργίας…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17397"/>
+        <location filename="../src/MainWindow.cpp" line="17473"/>
         <source>ERROR: Privileged request &apos;%1&apos; was %2.</source>
         <translation>ΣΦΑΛΜΑ: Προνομιακή αίτηση «%1» ήταν %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18057"/>
+        <location filename="../src/MainWindow.cpp" line="18133"/>
         <source>Protocol note: a PROMPT record exceeded the 16384-byte payload bound and was dropped; the helper was answered with an empty ANSWER record.</source>
         <translation>Σημείωση πρωτοκόλλου: ένα αρχείο PROMPT ξεπέρασε το ωφέλιμο φορτίο 16384-byte που δεσμεύτηκε και έπεσε· ο βοηθός απαντήθηκε με άδειο αρχείο ANSWER.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18403"/>
-        <location filename="../src/MainWindow.cpp" line="18748"/>
+        <location filename="../src/MainWindow.cpp" line="18479"/>
+        <location filename="../src/MainWindow.cpp" line="18824"/>
         <source>The privileged operation was stopped at your request before any stage reported a change. Review the output before closing; cached diagnostics remain valid.</source>
         <translation>Η προνομιακή επιχείρηση σταμάτησε κατόπιν αιτήματός σας πριν από οποιοδήποτε στάδιο αναφέρει μια αλλαγή. Επανεξέταση της εξόδου πριν το κλείσιμο; λανθάνοντα διαγνωστικά παραμένουν έγκυρα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18663"/>
+        <location filename="../src/MainWindow.cpp" line="18739"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted before any stage reported a change, so cached diagnostics remain valid.</source>
         <translation>Η προνομιακή επιχείρηση &apos;%1&apos; σταμάτησε κατόπιν αιτήματός σας. Ακυρώθηκε πριν από οποιοδήποτε στάδιο αναφερθεί μια αλλαγή, έτσι ώστε τα κρυφά διαγνωστικά παραμένουν έγκυρα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18857"/>
+        <location filename="../src/MainWindow.cpp" line="18933"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; is waiting for the running &apos;%1&apos; to finish and will start as soon as it does.</source>
         <translation>Προνομιακή αίτηση \&quot;Ξεκλείδωμα LUKS στόχος\&quot; περιμένει για το τρέξιμο &apos;%1&apos; να τελειώσει και θα ξεκινήσει μόλις το κάνει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18866"/>
+        <location filename="../src/MainWindow.cpp" line="18942"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; waited for the running &apos;%1&apos; but it did not finish in time; the request was refused.</source>
         <translation>Προνομιακή αίτηση «Ξεκλείδωμα LUKS στόχος» περίμενε για το τρέξιμο &apos;%1&apos;, αλλά δεν τελείωσε εγκαίρως· η αίτηση απορρίφθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18869"/>
+        <location filename="../src/MainWindow.cpp" line="18945"/>
         <source>Unlock refused: another privileged operation is still running.</source>
         <translation>Ξεκλείδωμα αρνήθηκε: μια άλλη προνομιακή επιχείρηση εξακολουθεί να εκτελείται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19391"/>
+        <location filename="../src/MainWindow.cpp" line="19467"/>
         <source>Select a snapshot row first.</source>
         <translation>Επιλέξτε πρώτα μια γραμμή στιγμιότυπου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19400"/>
-        <location filename="../src/MainWindow.cpp" line="19413"/>
+        <location filename="../src/MainWindow.cpp" line="19476"/>
+        <location filename="../src/MainWindow.cpp" line="19489"/>
         <source>Select a valid Linux root snapshot first.</source>
         <translation>Επιλέξτε πρώτα ένα έγκυρο Linux root στιγμιότυπο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19635"/>
+        <location filename="../src/MainWindow.cpp" line="19711"/>
         <source>Btrfs snapshot preload for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>Το στιγμιότυπο Btrfs προφόρτωση για το %1 αναβάλλεται μέχρι να ολοκληρωθεί η εκτέλεση της προνομιακής λειτουργίας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19650"/>
+        <location filename="../src/MainWindow.cpp" line="19726"/>
         <source>Loading Btrfs snapshots in the background…</source>
         <translation>Φόρτωση στιγμιότυπων Btrfs στο φόντο…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19726"/>
+        <location filename="../src/MainWindow.cpp" line="19802"/>
         <source>Btrfs snapshot inventory is not applicable: the running host root filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the running host was not modified.</source>
@@ -11169,7 +11169,7 @@ No snapshot was loaded and the running host was not modified.</source>
 Δεν φορτώθηκε κανένα στιγμιότυπο και ο τρέχοντας υπολογιστής δεν τροποποιήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19727"/>
+        <location filename="../src/MainWindow.cpp" line="19803"/>
         <source>Btrfs snapshot inventory is not applicable: the selected target filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the target was not modified.</source>
@@ -11178,47 +11178,47 @@ No snapshot was loaded and the target was not modified.</source>
 Δεν φορτώθηκε κανένα στιγμιότυπο και ο στόχος δεν τροποποιήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19751"/>
+        <location filename="../src/MainWindow.cpp" line="19827"/>
         <source>Snapshot inventory unavailable</source>
         <translation>Απογραφή στιγμιότυπου μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19780"/>
+        <location filename="../src/MainWindow.cpp" line="19856"/>
         <source>Btrfs snapshot inventory for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>Btrfs κατάλογος στιγμιότυπο για %1 αναβάλλεται μέχρι την εκτέλεση προνομιακή λειτουργία τελειώνει? το αίτημα δεν ήταν σε αναμονή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19786"/>
+        <location filename="../src/MainWindow.cpp" line="19862"/>
         <source>Loading Btrfs snapshots after the running operation finishes…</source>
         <translation>Φόρτωση στιγμιότυπων Btrfs μετά την ολοκλήρωση της λειτουργίας…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19804"/>
+        <location filename="../src/MainWindow.cpp" line="19880"/>
         <source>Loading running-host Btrfs snapshots</source>
         <translation>Φόρτωση στιγμιότυπων Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19805"/>
+        <location filename="../src/MainWindow.cpp" line="19881"/>
         <source>Loading Btrfs snapshots</source>
         <translation>Φόρτωση στιγμιότυπων Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19824"/>
+        <location filename="../src/MainWindow.cpp" line="19900"/>
         <source>Load running-host Btrfs snapshots</source>
         <translation>Φόρτωση στιγμιότυπων Btrfs σε λειτουργία</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19825"/>
+        <location filename="../src/MainWindow.cpp" line="19901"/>
         <source>Load Btrfs snapshots</source>
         <translation>Φόρτωση στιγμιότυπων Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19897"/>
+        <location filename="../src/MainWindow.cpp" line="19973"/>
         <source>Snapshot inventory failed. See Logs for details.</source>
         <translation>Αποτυχία απογραφής στιγμιότυπων. Δείτε τα αρχεία καταγραφής για λεπτομέρειες.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19963"/>
+        <location filename="../src/MainWindow.cpp" line="20039"/>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -11227,7 +11227,7 @@ No snapshot or host file was modified.</source>
 Δεν τροποποιήθηκε κανένα στιγμιότυπο ή αρχείο υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19965"/>
+        <location filename="../src/MainWindow.cpp" line="20041"/>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -11236,37 +11236,37 @@ No snapshot or target file was modified.</source>
 Δεν τροποποιήθηκε κανένα στιγμιότυπο ή αρχείο προορισμού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19969"/>
+        <location filename="../src/MainWindow.cpp" line="20045"/>
         <source>No Snapper-style Btrfs root snapshots or Boot Bitch rollback backups were found on the running host. The scan was read-only.</source>
         <translation>Δεν βρέθηκαν στιγμιότυπα root στιγμιότυπα Snapper τύπου Btrfs ή αντίγραφα ασφαλείας rollback Boot Bitch στον τρέχοντα υπολογιστή. Η σάρωση ήταν μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19970"/>
+        <location filename="../src/MainWindow.cpp" line="20046"/>
         <source>No Snapper-style Btrfs root snapshots were found on the selected target. The scan was read-only.</source>
         <translation>Δεν βρέθηκαν στιγμιότυπα ρίζας Btrfs στον επιλεγμένο στόχο. Η σάρωση ήταν μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20296"/>
+        <location filename="../src/MainWindow.cpp" line="20372"/>
         <source>Inspecting running-host snapshot %1</source>
         <translation>Επιθεώρηση στιγμιότυπου %1 run-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20297"/>
+        <location filename="../src/MainWindow.cpp" line="20373"/>
         <source>Inspecting snapshot %1</source>
         <translation>Επιθεώρηση στιγμιότυπου %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20305"/>
+        <location filename="../src/MainWindow.cpp" line="20381"/>
         <source>Inspect running-host Btrfs snapshot %1</source>
         <translation>Επιθεώρηση run-host Btrfs στιγμιότυπο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20306"/>
+        <location filename="../src/MainWindow.cpp" line="20382"/>
         <source>Inspect Btrfs snapshot %1</source>
         <translation>Επιθεώρηση φωτογραφίας Btrfs %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20284"/>
+        <location filename="../src/MainWindow.cpp" line="20360"/>
         <source>Captured: %1
 
 %2</source>
@@ -11275,85 +11275,86 @@ No snapshot or target file was modified.</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20580"/>
+        <location filename="../src/MainWindow.cpp" line="20656"/>
         <source>Rolling back snapshot %1</source>
         <translation>Γυρνώντας πίσω στιγμιότυπο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20604"/>
+        <location filename="../src/MainWindow.cpp" line="20680"/>
         <source>Preflight snapshot rollback %1</source>
         <translation>Αναστροφή %1 στιγμιότυπου προ πτήσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20619"/>
+        <location filename="../src/MainWindow.cpp" line="20695"/>
         <source>Rollback preflight failed</source>
         <translation>Αποτυχία επιστροφής προ πτήσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20636"/>
+        <location filename="../src/MainWindow.cpp" line="20712"/>
         <source>Roll back to Btrfs snapshot %1</source>
         <translation>Επιστροφή στο %1 στιγμιότυπο Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20801"/>
+        <location filename="../src/MainWindow.cpp" line="20877"/>
         <source>Snapshot rollback failed</source>
         <translation>Αποτυχία επαναφοράς στιγμιότυπου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20801"/>
+        <location filename="../src/MainWindow.cpp" line="20877"/>
         <source>The rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved @ automatically when post-switch validation fails.</source>
         <translation>Η επιστροφή δεν ολοκληρώθηκε με επιτυχία. Μην επανεκκινήσετε μέχρι να επανεξετάσετε την έξοδο και τα αρχεία καταγραφής Snapshots. Ο βοηθός προσπαθεί να επαναφέρει το διατηρημένο @ αυτόματα όταν αποτύχει η επικύρωση μετά την αλλαγή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20816"/>
+        <location filename="../src/MainWindow.cpp" line="20892"/>
         <source>Running-host snapshot rollback is only available in Host Maintenance.</source>
         <translation>Το Running-host στιγμιότυπο rollback είναι διαθέσιμο μόνο στη συντήρηση Host.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20833"/>
-        <location filename="../src/MainWindow.cpp" line="20842"/>
+        <location filename="../src/MainWindow.cpp" line="20909"/>
+        <location filename="../src/MainWindow.cpp" line="20918"/>
         <source>Running-host snapshot rollback is unavailable.</source>
         <translation>Η επιστροφή στιγμιότυπου σε λειτουργία δεν είναι διαθέσιμη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20836"/>
+        <location filename="../src/MainWindow.cpp" line="20912"/>
         <source>Running-host snapshot rollback has unknown capability evidence.</source>
         <translation>Το στιγμιότυπο του Running-host έχει άγνωστα στοιχεία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20843"/>
-        <location filename="../src/MainWindow.cpp" line="20980"/>
+        <location filename="../src/MainWindow.cpp" line="20919"/>
+        <location filename="../src/MainWindow.cpp" line="21056"/>
         <source>Run running-host diagnostics in Host Maintenance first.</source>
         <translation>Εκτέλεση διαγνωστικών σε λειτουργία-ξενιστή στη συντήρηση του υπολογιστή πρώτα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20846"/>
+        <location filename="../src/MainWindow.cpp" line="20922"/>
         <source>Running-host snapshot rollback is available.</source>
         <translation>Το Running-host στιγμιότυπο rollback είναι διαθέσιμο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20573"/>
-        <location filename="../src/MainWindow.cpp" line="21142"/>
+        <location filename="../src/MainWindow.cpp" line="20649"/>
+        <location filename="../src/MainWindow.cpp" line="21218"/>
         <source>Rollback already staged</source>
         <translation>Επαναφορά ήδη σκηνοθετημένη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21143"/>
+        <location filename="../src/MainWindow.cpp" line="21219"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
         <translation>Μια επιστροφή σε %1 σε λειτουργία είναι ήδη σκηνοθετημένη και αρχίζει να ισχύει στην επόμενη επανεκκίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21145"/>
+        <location filename="../src/MainWindow.cpp" line="21221"/>
         <source>an earlier snapshot</source>
         <translation>μια προγενέστερη φωτογραφία</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21146"/>
+        <location filename="../src/MainWindow.cpp" line="21222"/>
+        <location filename="../src/MainWindow.cpp" line="22427"/>
         <source>snapshot %1</source>
         <translation>στιγμιότυπο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21147"/>
+        <location filename="../src/MainWindow.cpp" line="21223"/>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
@@ -11362,42 +11363,42 @@ Continue only if you intend to replace the staged rollback.</source>
 Συνεχίστε μόνο αν σκοπεύετε να αντικαταστήσετε τη σταδιακή επιστροφή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21150"/>
+        <location filename="../src/MainWindow.cpp" line="21226"/>
         <source>Replace Staged Rollback</source>
         <translation>Αντικατάσταση ορθογώνιας περιστροφής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21157"/>
+        <location filename="../src/MainWindow.cpp" line="21233"/>
         <source>Rolling back running-host snapshot %1</source>
         <translation>Τροχαίο στιγμιότυπο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21180"/>
+        <location filename="../src/MainWindow.cpp" line="21256"/>
         <source>Preflight running-host rollback %1</source>
         <translation>Επαναφορά %1 προ πτήσης σε κατάσταση λειτουργίας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21195"/>
+        <location filename="../src/MainWindow.cpp" line="21271"/>
         <source>Host rollback preflight failed</source>
         <translation>Αποτυχία προ πτήσης επαναφοράς υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21212"/>
+        <location filename="../src/MainWindow.cpp" line="21288"/>
         <source>Roll back the running host to snapshot %1</source>
         <translation>Γυρίστε πίσω τον τρέχοντα υπολογιστή στο στιγμιότυπο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21272"/>
+        <location filename="../src/MainWindow.cpp" line="21348"/>
         <source>Running-host rollback staged</source>
         <translation>Running-host rollback σε στάδιο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21273"/>
+        <location filename="../src/MainWindow.cpp" line="21349"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
         <translation>Το στιγμιότυπο %1 είναι σκηνοθετημένο ως η επόμενη ρίζα του τρέχοντα ξενιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21274"/>
+        <location filename="../src/MainWindow.cpp" line="21350"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
@@ -11406,13 +11407,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Χρήση επανεκκίνησης Τώρα για επανεκκίνηση αμέσως, ή αργότερα για να συνεχίσετε να εργάζεστε και επανεκκίνηση χειροκίνητα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21384"/>
-        <location filename="../src/MainWindow.cpp" line="21386"/>
+        <location filename="../src/MainWindow.cpp" line="21460"/>
+        <location filename="../src/MainWindow.cpp" line="21462"/>
         <source>Host rollback failed</source>
         <translation>Αποτυχία επαναφοράς υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21384"/>
+        <location filename="../src/MainWindow.cpp" line="21460"/>
         <source>The running-host rollback did not complete and automatic recovery could not be proven. DO NOT REBOOT. Review the Snapshots output and Logs, and repair the boot stack from another system before rebooting.
 
 The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -11421,20 +11422,20 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
 Η έξοδος βοηθού φέρει HOST ROLBACK RECOVERY και οποιεσδήποτε ΚΡΙΤΙΚΕΣ γραμμές κατά λέξη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21386"/>
+        <location filename="../src/MainWindow.cpp" line="21462"/>
         <source>The running-host rollback did not complete. The helper reports the preserved @ was restored automatically; do not reboot until you review the Snapshots output and Logs.</source>
         <translation>Η επιστροφή δεν ολοκληρώθηκε. Ο βοηθός αναφέρει ότι το διατηρημένο @ αποκαταστάθηκε αυτόματα. Μην επανεκκινήσετε μέχρι να επανεξετάσετε την έξοδο Snapshots και τα Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22419"/>
-        <location filename="../src/MainWindow.cpp" line="22420"/>
-        <location filename="../src/MainWindow.cpp" line="22433"/>
-        <location filename="../src/MainWindow.cpp" line="22434"/>
+        <location filename="../src/MainWindow.cpp" line="22576"/>
+        <location filename="../src/MainWindow.cpp" line="22577"/>
+        <location filename="../src/MainWindow.cpp" line="22590"/>
+        <location filename="../src/MainWindow.cpp" line="22591"/>
         <source>Reboot the running host now?</source>
         <translation>Να επανεκκινήσουμε τον παρουσιαστή τώρα;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22435"/>
+        <location filename="../src/MainWindow.cpp" line="22592"/>
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
@@ -11443,138 +11444,138 @@ The host reboots only after this separate confirmation.</source>
 Ο υπολογιστής επανεκκινεί μόνο μετά από αυτήν την ξεχωριστή επιβεβαίωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22457"/>
+        <location filename="../src/MainWindow.cpp" line="22614"/>
         <source>Rebooting running host</source>
         <translation>Επανεκκίνηση τρέχοντος υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22462"/>
+        <location filename="../src/MainWindow.cpp" line="22619"/>
         <source>Reboot the running host</source>
         <translation>Επανεκκίνηση του τρέχοντος υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22470"/>
+        <location filename="../src/MainWindow.cpp" line="22627"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
         <translation>Προγραμματισμένη επανεκκίνηση του Running-host· ο υπολογιστής επανεκκινεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22478"/>
-        <location filename="../src/MainWindow.cpp" line="22487"/>
+        <location filename="../src/MainWindow.cpp" line="22635"/>
+        <location filename="../src/MainWindow.cpp" line="22644"/>
         <source>Host reboot not scheduled</source>
         <translation>Η επανεκκίνηση υπολογιστή δεν έχει προγραμματιστεί</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22479"/>
+        <location filename="../src/MainWindow.cpp" line="22636"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
         <translation>Ο παρουσιαστής δεν προγραμμάτισε επανεκκίνηση. Η σταδιακή αναστροφή και η υπενθύμιση της παραμένουν σε ισχύ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22939"/>
+        <location filename="../src/MainWindow.cpp" line="23096"/>
         <source>Repair → Host file copy</source>
         <translation>Επισκευή → Αντίγραφο αρχείου υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22940"/>
+        <location filename="../src/MainWindow.cpp" line="23097"/>
         <source>Host → Repair file copy</source>
         <translation>Αντιγραφή αρχείου επισκευής → υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22944"/>
+        <location filename="../src/MainWindow.cpp" line="23101"/>
         <source>1. Select source paths from repaired system</source>
         <translation>1. Επιλέξτε πηγαίους δρόμους από επισκευασμένο σύστημα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22945"/>
+        <location filename="../src/MainWindow.cpp" line="23102"/>
         <source>2. Choose destination on this host</source>
         <translation>2. Επιλέξτε προορισμό σε αυτόν τον υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22946"/>
+        <location filename="../src/MainWindow.cpp" line="23103"/>
         <source>Add File Path…</source>
         <translation>Προσθήκη διαδρομής αρχείου…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22947"/>
+        <location filename="../src/MainWindow.cpp" line="23104"/>
         <source>Add Folder Path…</source>
         <translation>Προσθήκη διαδρομής φακέλου…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22949"/>
-        <location filename="../src/MainWindow.cpp" line="23028"/>
+        <location filename="../src/MainWindow.cpp" line="23106"/>
+        <location filename="../src/MainWindow.cpp" line="23185"/>
         <source>Enter an absolute folder path as it appears inside the repaired system.</source>
         <translation>Εισάγετε μια απόλυτη διαδρομή φακέλου όπως εμφανίζεται μέσα στο επισκευασμένο σύστημα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22960"/>
+        <location filename="../src/MainWindow.cpp" line="23117"/>
         <source>Choose a host destination folder</source>
         <translation>Επιλέξτε ένα φάκελο προορισμού host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13508"/>
-        <location filename="../src/MainWindow.cpp" line="22961"/>
+        <location filename="../src/MainWindow.cpp" line="13584"/>
+        <location filename="../src/MainWindow.cpp" line="23118"/>
         <source>Browse…</source>
         <translation>Περιήγηση …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22964"/>
+        <location filename="../src/MainWindow.cpp" line="23121"/>
         <source>1. Select source files or folders from this host</source>
         <translation>1. Επιλέξτε πηγαία αρχεία ή φακέλους από αυτόν τον υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22965"/>
+        <location filename="../src/MainWindow.cpp" line="23122"/>
         <source>2. Choose destination in repaired system</source>
         <translation>2. Επιλέξτε προορισμό σε επισκευασμένο σύστημα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22968"/>
-        <location filename="../src/MainWindow.cpp" line="23025"/>
+        <location filename="../src/MainWindow.cpp" line="23125"/>
+        <location filename="../src/MainWindow.cpp" line="23182"/>
         <source>Choose one or more source files from the running host.</source>
         <translation>Επιλέξτε ένα ή περισσότερα αρχεία πηγής από τον τρέχοντα υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22969"/>
-        <location filename="../src/MainWindow.cpp" line="23029"/>
+        <location filename="../src/MainWindow.cpp" line="23126"/>
+        <location filename="../src/MainWindow.cpp" line="23186"/>
         <source>Choose a source folder from the running host.</source>
         <translation>Επιλέξτε έναν πηγαίο φάκελο από τον τρέχοντα υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22974"/>
+        <location filename="../src/MainWindow.cpp" line="23131"/>
         <source>Select a repair target first</source>
         <translation>Επιλέξτε πρώτα έναν στόχο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22975"/>
+        <location filename="../src/MainWindow.cpp" line="23132"/>
         <source>Choose an absolute destination path inside the repaired system</source>
         <translation>Επιλέξτε μια διαδρομή απόλυτου προορισμού μέσα στο επισκευασμένο σύστημα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22976"/>
+        <location filename="../src/MainWindow.cpp" line="23133"/>
         <source>Browse Target Folders…</source>
         <translation>Περιήγηση φακέλων στόχου…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23083"/>
+        <location filename="../src/MainWindow.cpp" line="23240"/>
         <source>Choose host destination folder</source>
         <translation>Επιλογή φακέλου προορισμού υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23097"/>
-        <location filename="../src/MainWindow.cpp" line="23483"/>
+        <location filename="../src/MainWindow.cpp" line="23254"/>
+        <location filename="../src/MainWindow.cpp" line="23640"/>
         <source>Select a repair target</source>
         <translation>Επιλέξτε έναν στόχο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23097"/>
+        <location filename="../src/MainWindow.cpp" line="23254"/>
         <source>Select the repair drive in Systems before choosing a destination inside it.</source>
         <translation>Επιλέξτε την μονάδα επισκευής σε Συστήματα πριν επιλέξετε έναν προορισμό μέσα σε αυτό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23107"/>
+        <location filename="../src/MainWindow.cpp" line="23264"/>
         <source>Select repair-system destination</source>
         <translation>Επιλογή προορισμού συστήματος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23121"/>
+        <location filename="../src/MainWindow.cpp" line="23278"/>
         <source>Choose a destination folder inside the repaired system</source>
         <translation>Επιλέξτε ένα φάκελο προορισμού μέσα στο επισκευασμένο σύστημα</translation>
     </message>
@@ -11583,23 +11584,23 @@ The host reboots only after this separate confirmation.</source>
         <translation type="vanished">Περιήγηση φακέλων από το επιλεγμένο επισκευασμένο σύστημα μέσω προσωρινών προσαρτήσεων μόνο για ανάγνωση. Τίποτα δεν είναι γραμμένο κατά την περιήγηση, και το φυλασσόμενο αντίγραφο επικυρώνει την επιλεγμένη διαδρομή και πάλι πριν από οποιαδήποτε εγγραφή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23144"/>
+        <location filename="../src/MainWindow.cpp" line="23301"/>
         <source>Absolute path inside repaired system (for example /home/user/Recovered)</source>
         <translation>Απόλυτη διαδρομή μέσα στο επισκευασμένο σύστημα (για παράδειγμα /σπίτι/χρήστης/Ανακτημένο)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23146"/>
+        <location filename="../src/MainWindow.cpp" line="23303"/>
         <source>Browse repair folders…</source>
         <translation>Περιήγηση φακέλων επισκευής…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23218"/>
-        <location filename="../src/MainWindow.cpp" line="23408"/>
+        <location filename="../src/MainWindow.cpp" line="23375"/>
+        <location filename="../src/MainWindow.cpp" line="23565"/>
         <source>Browse repaired-system folders</source>
         <translation>Περιήγηση επιδιορθωμένων φακέλων συστήματος</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23233"/>
+        <location filename="../src/MainWindow.cpp" line="23390"/>
         <source>Choose a folder from the repaired system</source>
         <translation>Επιλέξτε ένα φάκελο από το επισκευασμένο σύστημα</translation>
     </message>
@@ -11608,37 +11609,37 @@ The host reboots only after this separate confirmation.</source>
         <translation type="vanished">Το επιλεγμένο σύστημα αρχείων επισκευής είναι τοποθετημένο μόνο για ανάγνωση μόνο για την τρέχουσα λίστα καταλόγου. Η προσάρτηση αφαιρείται μετά την αίτηση. Το σύστημα αρχείων host δεν χρησιμοποιείται ποτέ ως δέντρο φακέλου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23268"/>
+        <location filename="../src/MainWindow.cpp" line="23425"/>
         <source>Up</source>
         <translation>Πάνω</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23269"/>
+        <location filename="../src/MainWindow.cpp" line="23426"/>
         <source>Open Selected</source>
         <translation>Άνοιγμα επιλεγμένου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23271"/>
+        <location filename="../src/MainWindow.cpp" line="23428"/>
         <source>Show the parent folder in the repaired system.</source>
         <translation>Εμφάνιση του γονικού φακέλου στο επισκευασμένο σύστημα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23272"/>
+        <location filename="../src/MainWindow.cpp" line="23429"/>
         <source>Open the selected repaired-system folder.</source>
         <translation>Άνοιγμα του επιλεγμένου φακέλου επισκευασμένου συστήματος.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23273"/>
+        <location filename="../src/MainWindow.cpp" line="23430"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
         <translation>Επαναφόρτωση αυτού του φακέλου επισκευασμένου συστήματος μέσω μιας νέας σύνδεσης μόνο ανάγνωσης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23280"/>
+        <location filename="../src/MainWindow.cpp" line="23437"/>
         <source>Read-only target view; no files are modified.</source>
         <translation>Προβολή στόχου μόνο ανάγνωσης· δεν τροποποιούνται αρχεία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23287"/>
+        <location filename="../src/MainWindow.cpp" line="23444"/>
         <source>Choose This Folder</source>
         <translation>Επιλογή αυτού του φακέλου</translation>
     </message>
@@ -11647,195 +11648,195 @@ The host reboots only after this separate confirmation.</source>
         <translation type="vanished">Μη έγκυρη διαδρομή συστήματος επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23340"/>
-        <location filename="../src/MainWindow.cpp" line="23450"/>
+        <location filename="../src/MainWindow.cpp" line="23497"/>
+        <location filename="../src/MainWindow.cpp" line="23607"/>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
-        <translation>Αδυναμία ανάγνωσης αυτού του διορθωμένου φακέλου συστήματος. Ανασκόπηση καταγραφών για το σφάλμα βοηθού.</translation>
+        <translation>Αδυναμία ανάγνωσης αυτού του φακέλου του επισκευασμένου συστήματος. Ελέγξτε τα αρχεία καταγραφής για το σφάλμα του βοηθού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23326"/>
-        <location filename="../src/MainWindow.cpp" line="23349"/>
+        <location filename="../src/MainWindow.cpp" line="23483"/>
+        <location filename="../src/MainWindow.cpp" line="23506"/>
         <source>Current repaired-system folder: %1</source>
         <translation>Τρέχων φάκελος επισκευασμένου συστήματος: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23341"/>
+        <location filename="../src/MainWindow.cpp" line="23498"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
         <translation>Προβολή στόχου μόνο ανάγνωσης, βρέθηκε υποφάκελος(οι) %1. Τίποτα δεν τροποποιήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23181"/>
-        <location filename="../src/MainWindow.cpp" line="23521"/>
-        <location filename="../src/MainWindow.cpp" line="23571"/>
+        <location filename="../src/MainWindow.cpp" line="23338"/>
+        <location filename="../src/MainWindow.cpp" line="23678"/>
+        <location filename="../src/MainWindow.cpp" line="23728"/>
         <source>Invalid repair path</source>
         <translation>Μη έγκυρη διαδρομή επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23181"/>
-        <location filename="../src/MainWindow.cpp" line="23521"/>
-        <location filename="../src/MainWindow.cpp" line="23571"/>
+        <location filename="../src/MainWindow.cpp" line="23338"/>
+        <location filename="../src/MainWindow.cpp" line="23678"/>
+        <location filename="../src/MainWindow.cpp" line="23728"/>
         <source>Use an absolute path inside the repaired system. Parent-directory escape paths are not accepted.</source>
         <translation>Χρησιμοποιήστε μια απόλυτη διαδρομή μέσα στο επισκευασμένο σύστημα. Οι δρόμοι διαφυγής γονέων-καταλόγου δεν γίνονται δεκτοί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23511"/>
+        <location filename="../src/MainWindow.cpp" line="23668"/>
         <source>Repair-system source file</source>
         <translation>Αρχείο πηγής συστήματος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23512"/>
+        <location filename="../src/MainWindow.cpp" line="23669"/>
         <source>Enter an absolute file path inside the repaired system:</source>
         <translation>Εισάγετε μια απόλυτη διαδρομή αρχείου μέσα στο επισκευασμένο σύστημα:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23535"/>
+        <location filename="../src/MainWindow.cpp" line="23692"/>
         <source>Select host files</source>
         <translation>Επιλογή αρχείων υποδοχής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23561"/>
+        <location filename="../src/MainWindow.cpp" line="23718"/>
         <source>Repair-system source folder</source>
         <translation>Φάκελος πηγής συστήματος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23562"/>
+        <location filename="../src/MainWindow.cpp" line="23719"/>
         <source>Enter an absolute folder path inside the repaired system:</source>
         <translation>Εισάγετε μια απόλυτη διαδρομή φακέλου μέσα στο επισκευασμένο σύστημα:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23585"/>
+        <location filename="../src/MainWindow.cpp" line="23742"/>
         <source>Select host folder</source>
         <translation>Επιλογή φακέλου υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23637"/>
+        <location filename="../src/MainWindow.cpp" line="23794"/>
         <source>Add at least one source file or folder.</source>
         <translation>Προσθήκη τουλάχιστον ενός πηγαίου αρχείου ή φακέλου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23641"/>
+        <location filename="../src/MainWindow.cpp" line="23798"/>
         <source>Choose a destination folder.</source>
         <translation>Επιλέξτε ένα φάκελο προορισμού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23645"/>
+        <location filename="../src/MainWindow.cpp" line="23802"/>
         <source>rsync is required for verified File Copy.</source>
         <translation>Το rsync απαιτείται για επαληθευμένο αντίγραφο αρχείου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23654"/>
+        <location filename="../src/MainWindow.cpp" line="23811"/>
         <source>Repair → Host requires an existing, non-symlink host destination folder.</source>
         <translation>Επισκευή → Ο υπολογιστής απαιτεί έναν υπάρχοντα, μη-σύνδεσμο φάκελο προορισμού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23659"/>
+        <location filename="../src/MainWindow.cpp" line="23816"/>
         <source>Host → Repair requires a specific absolute path inside the repaired system.</source>
         <translation>Host → Επισκευή απαιτεί μια συγκεκριμένη απόλυτη διαδρομή μέσα στο επισκευασμένο σύστημα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23742"/>
-        <location filename="../src/MainWindow.cpp" line="23848"/>
+        <location filename="../src/MainWindow.cpp" line="23899"/>
+        <location filename="../src/MainWindow.cpp" line="24005"/>
         <source>Execute a command on the running host as root.</source>
         <translation>Εκτελέστε μια εντολή στον τρέχοντα υπολογιστή ως ρίζα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23790"/>
-        <location filename="../src/MainWindow.cpp" line="24004"/>
+        <location filename="../src/MainWindow.cpp" line="23947"/>
+        <location filename="../src/MainWindow.cpp" line="24161"/>
         <source>Host shell</source>
         <translation>κέλυφος υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23819"/>
+        <location filename="../src/MainWindow.cpp" line="23976"/>
         <source>Run on Host</source>
         <translation>Εκτέλεση σε υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23829"/>
+        <location filename="../src/MainWindow.cpp" line="23986"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
         <translation>Οι εντολές μπορούν να τροποποιήσουν τον τρέχοντα υπολογιστή. Ανασκοπήστε κάθε εντολή πριν την εκτελέσετε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23844"/>
+        <location filename="../src/MainWindow.cpp" line="24001"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23845"/>
+        <location filename="../src/MainWindow.cpp" line="24002"/>
         <source>Host Shell</source>
         <translation>Κοχύλι υποδοχής</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8776"/>
-        <location filename="../src/MainWindow.cpp" line="23849"/>
+        <location filename="../src/MainWindow.cpp" line="24006"/>
         <source>Execute a command inside the selected repair system as root.</source>
         <translation>Εκτέλεση μιας εντολής μέσα στο επιλεγμένο σύστημα επισκευής ως ρίζα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10137"/>
-        <location filename="../src/MainWindow.cpp" line="34632"/>
-        <location filename="../src/MainWindow.cpp" line="34912"/>
+        <location filename="../src/MainWindow.cpp" line="34854"/>
+        <location filename="../src/MainWindow.cpp" line="35134"/>
         <source>Kernel repair</source>
         <translation>Επισκευή πυρήνα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23889"/>
+        <location filename="../src/MainWindow.cpp" line="24046"/>
         <source>• %1: %2 changed from &apos;%3&apos; to &apos;%4&apos;</source>
         <translation>• %1: %2 άλλαξε από &apos;%3&apos; σε &apos;%4&apos;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23954"/>
+        <location filename="../src/MainWindow.cpp" line="24111"/>
         <source>A diagnostic or repair is still running; wait a moment and retry the command.</source>
         <translation>Μια διαγνωστική ή επισκευή εξακολουθεί να εκτελείται; περιμένετε μια στιγμή και να δοκιμάσετε ξανά την εντολή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23960"/>
+        <location filename="../src/MainWindow.cpp" line="24117"/>
         <source>Host shell unavailable</source>
         <translation>Μη διαθέσιμο κέλυφος υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23961"/>
+        <location filename="../src/MainWindow.cpp" line="24118"/>
         <source>Chroot shell unavailable</source>
         <translation>Μη διαθέσιμο κέλυφος Chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23976"/>
+        <location filename="../src/MainWindow.cpp" line="24133"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
         <translation>Η ταυτότητα του run-host είναι ανεπίλυτη, δεν στάλθηκε καμία εντολή host shell.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23977"/>
+        <location filename="../src/MainWindow.cpp" line="24134"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
         <translation>Η ταυτότητα του στόχου επισκευής είναι ελλιπής. Δεν στάλθηκε εντολή chroot shell.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24000"/>
+        <location filename="../src/MainWindow.cpp" line="24157"/>
         <source>Running host shell command</source>
         <translation>Εκτέλεση εντολής κελύφους υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24001"/>
+        <location filename="../src/MainWindow.cpp" line="24158"/>
         <source>Running chroot shell command</source>
         <translation>Εκτέλεση εντολής κελύφους chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24094"/>
+        <location filename="../src/MainWindow.cpp" line="24251"/>
         <source>the affected repository</source>
         <translation>το επηρεαζόμενο αποθετήριο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24107"/>
+        <location filename="../src/MainWindow.cpp" line="24264"/>
         <source>Repository metadata changed</source>
         <translation>Τα μεταδεδομένα του χώρου αποθήκευσης άλλαξαν</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24108"/>
+        <location filename="../src/MainWindow.cpp" line="24265"/>
         <source>The repository changed its release metadata:
 %1</source>
         <translation>Το αποθετήριο άλλαξε τα μεταδεδομένα απελευθέρωσης του:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24102"/>
+        <location filename="../src/MainWindow.cpp" line="24259"/>
         <source>The package manager refused the change. Allowing it re-runs the command once with Acquire::AllowReleaseInfoChange=true; the change is accepted for this retry only. Signature, key and package verification remain enforced.
 
 Retry command:
@@ -11846,63 +11847,63 @@ Retry command:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24110"/>
+        <location filename="../src/MainWindow.cpp" line="24267"/>
         <source>Allow and Retry</source>
         <translation>Επίτρεψε και Ξαναδοκίμασε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24126"/>
+        <location filename="../src/MainWindow.cpp" line="24283"/>
         <source>Host shell response incomplete</source>
         <translation>Ατελής απάντηση κελύφους υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24126"/>
+        <location filename="../src/MainWindow.cpp" line="24283"/>
         <source>Chroot shell response incomplete</source>
         <translation>Ατελής απάντηση κελύφους Chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24126"/>
+        <location filename="../src/MainWindow.cpp" line="24283"/>
         <source>The privileged helper did not return a complete response for this command. The request was treated as failed; review the output and Logs before retrying.</source>
         <translation>Ο προνομιούχος βοηθός δεν ανταπέδωσε πλήρη απάντηση για αυτή την εντολή. Το αίτημα αντιμετωπίστηκε ως αποτυχημένο· εξετάστε την έξοδο και τα αρχεία καταγραφής πριν ξαναδοκιμάσετε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24204"/>
-        <location filename="../src/MainWindow.cpp" line="24231"/>
+        <location filename="../src/MainWindow.cpp" line="24361"/>
+        <location filename="../src/MainWindow.cpp" line="24388"/>
         <source>File Copy unavailable</source>
         <translation>Αντιγραφή αρχείου μη διαθέσιμου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24213"/>
+        <location filename="../src/MainWindow.cpp" line="24370"/>
         <source>Previewing file copy</source>
         <translation>Προεπισκόπηση αντιγράφου αρχείου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24224"/>
+        <location filename="../src/MainWindow.cpp" line="24381"/>
         <source>Preview File Copy</source>
         <translation>Αντιγραφή αρχείου προεπισκόπησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <location filename="../src/MainWindow.cpp" line="24395"/>
         <source>Smart destination ownership</source>
         <translation>Έξυπνη ιδιοκτησία προορισμού</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24261"/>
+        <location filename="../src/MainWindow.cpp" line="24418"/>
         <source>… %1 more item(s)</source>
         <translation>… %1 περισσότερα στοιχεία</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24275"/>
+        <location filename="../src/MainWindow.cpp" line="24432"/>
         <source>Confirm File Copy</source>
         <translation>Επιβεβαίωση αντιγράφου αρχείου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24276"/>
+        <location filename="../src/MainWindow.cpp" line="24433"/>
         <source>%1 — copy and verify %2 source item(s)?</source>
         <translation>%1 — αντίγραφο και επαλήθευση του (των) πηγαίου(-ών) στοιχείου(-ων) %2;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24264"/>
+        <location filename="../src/MainWindow.cpp" line="24421"/>
         <source>Destination: %1
 Ownership: %2
 
@@ -11919,7 +11920,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24267"/>
+        <location filename="../src/MainWindow.cpp" line="24424"/>
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
@@ -11928,7 +11929,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24269"/>
+        <location filename="../src/MainWindow.cpp" line="24426"/>
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
@@ -11937,7 +11938,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24271"/>
+        <location filename="../src/MainWindow.cpp" line="24428"/>
         <source>SENSITIVE TARGET PATH: this destination can change boot or operating-system files.
 
 </source>
@@ -11946,245 +11947,245 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24274"/>
+        <location filename="../src/MainWindow.cpp" line="24431"/>
         <source>rsync does not use --delete, so unrelated destination files remain. A second checksum/metadata pass and SHA-256 verification of regular files run after the copy.</source>
         <translation>Το rsync δεν χρησιμοποιεί --delete, οπότε παραμένουν μη συνδεδεμένα αρχεία προορισμού. Ένα δεύτερο checksum/metadata περάσει και SHA-256 επαλήθευση των τακτικών αρχείων που εκτελούνται μετά το αντίγραφο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24282"/>
+        <location filename="../src/MainWindow.cpp" line="24439"/>
         <source>Copying files</source>
         <translation>Αντιγραφή αρχείων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24297"/>
+        <location filename="../src/MainWindow.cpp" line="24454"/>
         <source>File Copy — %1</source>
         <translation>Αντιγραφή αρχείου — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24343"/>
+        <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Available — KF6 KAuth linked</source>
         <translation>Διαθέσιμο — KF6 KAuth linked</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24345"/>
+        <location filename="../src/MainWindow.cpp" line="24502"/>
         <source>Not compiled — optional integration unavailable</source>
         <translation>Μη μεταγλωττισμένη — μη διαθέσιμη προαιρετική ενσωμάτωση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24327"/>
+        <location filename="../src/MainWindow.cpp" line="24484"/>
         <source>Available</source>
         <translation>Διαθέσιμο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24332"/>
+        <location filename="../src/MainWindow.cpp" line="24489"/>
         <source>Missing</source>
         <translation>Λείπει</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24967"/>
+        <location filename="../src/MainWindow.cpp" line="25124"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Η εκτέλεση διαγνωστικών Host απαιτεί συντήρηση Host. Επιλέξτε Enter Host Συντήρηση στην προστατευόμενη κάρτα run-host στα Συστήματα πρώτα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25064"/>
+        <location filename="../src/MainWindow.cpp" line="25221"/>
         <source>Individual diagnostics have changed. Please re-run all diagnostics.</source>
         <translation>Τα επιμέρους διαγνωστικά έχουν αλλάξει. Παρακαλώ ξανατρέξτε όλα τα διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25085"/>
+        <location filename="../src/MainWindow.cpp" line="25242"/>
         <source>Select a repair target in Systems.</source>
         <translation>Επιλέξτε έναν στόχο επισκευής στα Συστήματα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25113"/>
+        <location filename="../src/MainWindow.cpp" line="25270"/>
         <source>Cached: %1 result</source>
         <translation>Cached: αποτέλεσμα %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25117"/>
+        <location filename="../src/MainWindow.cpp" line="25274"/>
         <source>Cached: %1 — protected running-host result.</source>
         <translation>Cached: %1 — προστατευμένο αποτέλεσμα run-host.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25133"/>
+        <location filename="../src/MainWindow.cpp" line="25290"/>
         <source>Re-run Diagnostic</source>
         <translation>Επαναφορά διαγνωστικού</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25107"/>
+        <location filename="../src/MainWindow.cpp" line="25264"/>
         <source>Please re-run this diagnostic after the last repair or target configuration change.</source>
         <translation>Παρακαλώ εκτελέστε εκ νέου αυτό το διαγνωστικό μετά την τελευταία αλλαγή ρύθμισης επισκευής ή στόχου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25121"/>
+        <location filename="../src/MainWindow.cpp" line="25278"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
         <translation>Διατίθεται — έλεγχος μόνο για ανάγνωση-επισκευή-σύστημα; εξουσιοδότηση διαχειριστή είναι ήδη ενεργό για αυτό το παράθυρο Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25122"/>
+        <location filename="../src/MainWindow.cpp" line="25279"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
         <translation>Η πρώτη βασική ενέργεια θα ζητήσει άδεια διαχειριστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25108"/>
+        <location filename="../src/MainWindow.cpp" line="25265"/>
         <source>Please re-run this diagnostic after the last repair action.</source>
         <translation>Παρακαλώ εκτελέστε ξανά αυτό το διαγνωστικό μετά την τελευταία ενέργεια επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25124"/>
+        <location filename="../src/MainWindow.cpp" line="25281"/>
         <source>Available — protected running host</source>
         <translation>Διαθέσιμος — προστατευόμενος υπολογιστής εκτέλεσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25459"/>
+        <location filename="../src/MainWindow.cpp" line="25616"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
         <translation>Έναρξη μόνο ανάγνωσης %1 διαγνωστικό &apos;%2&apos; στο %3 (%4).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25470"/>
+        <location filename="../src/MainWindow.cpp" line="25627"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
         <translation>Μόνο ανάγνωσης %1 διαγνωστικό &apos;%2&apos; %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4677"/>
-        <location filename="../src/MainWindow.cpp" line="25472"/>
+        <location filename="../src/MainWindow.cpp" line="25629"/>
         <source>completed</source>
         <translation>ολοκληρώθηκε</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4679"/>
-        <location filename="../src/MainWindow.cpp" line="25472"/>
+        <location filename="../src/MainWindow.cpp" line="25629"/>
         <source>failed</source>
         <translation>αποτυχία</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25510"/>
-        <location filename="../src/MainWindow.cpp" line="25596"/>
+        <location filename="../src/MainWindow.cpp" line="25667"/>
+        <location filename="../src/MainWindow.cpp" line="25753"/>
         <source>%1 finished with exit code 0 (success).</source>
         <translation>%1 ολοκληρώθηκε με κωδικό εξόδου 0 (επιτυχία).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25525"/>
-        <location filename="../src/MainWindow.cpp" line="25648"/>
+        <location filename="../src/MainWindow.cpp" line="25682"/>
+        <location filename="../src/MainWindow.cpp" line="25805"/>
         <source>Target diagnostic unavailable</source>
         <translation>Διαγνωστικός στόχος μη διαθέσιμος</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25550"/>
+        <location filename="../src/MainWindow.cpp" line="25707"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
         <translation>Απορρίφθηκε ο διαγνωστικός στόχος &apos;%1&apos; μόνο ανάγνωσης, επειδή ο ενεργός στόχος επισκευής άλλαξε κατά την εκτέλεση του αιτήματος.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25612"/>
-        <location filename="../src/MainWindow.cpp" line="25647"/>
+        <location filename="../src/MainWindow.cpp" line="25769"/>
+        <location filename="../src/MainWindow.cpp" line="25804"/>
         <source>Host diagnostic unavailable</source>
         <translation>Διαγνωστικό υπολογιστή μη διαθέσιμο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26087"/>
+        <location filename="../src/MainWindow.cpp" line="26244"/>
         <source>No repair target is ready for diagnostics.</source>
         <translation>Κανένας στόχος επισκευής δεν είναι έτοιμος για διάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26090"/>
+        <location filename="../src/MainWindow.cpp" line="26247"/>
         <source>The selected repair target is ready for diagnostics.</source>
         <translation>Ο επιλεγμένος στόχος επισκευής είναι έτοιμος για διάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26095"/>
+        <location filename="../src/MainWindow.cpp" line="26252"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Η εκτέλεση διαγνωστικών Host απαιτεί συντήρηση Host. Επιλέξτε Συντήρηση υπολογιστή στην προστατευμένη κάρτα run-host στα Συστήματα πρώτα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26101"/>
+        <location filename="../src/MainWindow.cpp" line="26258"/>
         <source>The running host is not resolved for diagnostics.</source>
         <translation>Ο τρέχοντας ξενιστής δεν λύνεται για τα διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26104"/>
+        <location filename="../src/MainWindow.cpp" line="26261"/>
         <source>The running host is ready for diagnostics.</source>
         <translation>Ο τρέχοντας υπολογιστής είναι έτοιμος για διάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26119"/>
+        <location filename="../src/MainWindow.cpp" line="26276"/>
         <source>Target diagnostics were invalidated by a repair or target change.</source>
         <translation>Τα διαγνωστικά στόχων ακυρώθηκαν με επισκευή ή αλλαγή στόχου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26123"/>
+        <location filename="../src/MainWindow.cpp" line="26280"/>
         <source>Target diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Τα διαγνωστικά τμήματα του στόχου ακυρώθηκαν από μια ενέργεια επισκευής και περιμένουν αναγέννηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26127"/>
+        <location filename="../src/MainWindow.cpp" line="26284"/>
         <source>No cached diagnostics belong to the selected target.</source>
         <translation>Δεν υπάρχουν αποθηκευμένα διαγνωστικά ανήκουν στον επιλεγμένο στόχο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26131"/>
+        <location filename="../src/MainWindow.cpp" line="26288"/>
         <source>No cached diagnostics exist for the selected target.</source>
         <translation>Δεν υπάρχουν αποθηκευμένα διαγνωστικά για τον επιλεγμένο στόχο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26138"/>
+        <location filename="../src/MainWindow.cpp" line="26295"/>
         <source>Running-host diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Τα διαγνωστικά τμήματα Running-host ακυρώθηκαν από μια ενέργεια επισκευής και περιμένουν αναγέννηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26142"/>
+        <location filename="../src/MainWindow.cpp" line="26299"/>
         <source>No cached running-host diagnostics exist.</source>
         <translation>Δεν υπάρχουν αποθηκευμένα διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26158"/>
+        <location filename="../src/MainWindow.cpp" line="26356"/>
         <source>Automatic diagnostics regeneration is disabled in Settings.</source>
         <translation>Η αυτόματη αναγέννηση διαγνωστικών απενεργοποιείται στις Settings.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26161"/>
+        <location filename="../src/MainWindow.cpp" line="26359"/>
         <source>A diagnostic or repair operation is already in progress.</source>
         <translation>Μια διαγνωστική ή επισκευή λειτουργίας είναι ήδη σε εξέλιξη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26178"/>
-        <location filename="../src/MainWindow.cpp" line="29600"/>
-        <location filename="../src/MainWindow.cpp" line="29602"/>
-        <location filename="../src/MainWindow.cpp" line="29754"/>
+        <location filename="../src/MainWindow.cpp" line="26376"/>
+        <location filename="../src/MainWindow.cpp" line="29822"/>
+        <location filename="../src/MainWindow.cpp" line="29824"/>
+        <location filename="../src/MainWindow.cpp" line="29976"/>
         <source>Current-scope diagnostic evidence is fresh.</source>
         <translation>Τα διαγνωστικά στοιχεία είναι φρέσκα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26203"/>
+        <location filename="../src/MainWindow.cpp" line="26401"/>
         <source>Unknown repair tool: %1.</source>
         <translation>Άγνωστο εργαλείο επισκευής: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26207"/>
-        <location filename="../src/MainWindow.cpp" line="26413"/>
-        <location filename="../src/MainWindow.cpp" line="35894"/>
+        <location filename="../src/MainWindow.cpp" line="26405"/>
+        <location filename="../src/MainWindow.cpp" line="26611"/>
+        <location filename="../src/MainWindow.cpp" line="36116"/>
         <source>Select a repair target in Systems first.</source>
         <translation>Επιλέξτε πρώτα έναν στόχο επισκευής στα Συστήματα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20869"/>
-        <location filename="../src/MainWindow.cpp" line="20947"/>
-        <location filename="../src/MainWindow.cpp" line="26210"/>
-        <location filename="../src/MainWindow.cpp" line="26242"/>
+        <location filename="../src/MainWindow.cpp" line="20945"/>
+        <location filename="../src/MainWindow.cpp" line="21023"/>
+        <location filename="../src/MainWindow.cpp" line="26408"/>
+        <location filename="../src/MainWindow.cpp" line="26440"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
         <translation>Τα διαγνωστικά στοιχεία ανήκουν σε διαφορετικό στόχο. Εκτέλεση διαγνωστικών για τον επιλεγμένο στόχο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23798"/>
+        <location filename="../src/MainWindow.cpp" line="23955"/>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Εκτελέστε μια εντολή στον τρέχοντα υπολογιστή ως ρίζα (δεν χρειάζεται sudo). Οι εντολές εκτελούνται απευθείας στο ενεργό σύστημα. Όταν μια εντολή κάνει μια ερώτηση, εμφανίζεται στο παράθυρο εξόδου και την απαντάτε στη γραμμή απάντησης κάτω από την έξοδο; ακύρωση (ή αφήνοντας την απάντηση κενή) σταματά την εντολή. Μη-διαδραστικές σημαίες, όπως apt-get-y αναβάθμιση εξακολουθούν να συνιστώνται για αφύλακτες διαδρομές. Η έξοδος διατηρείται σε αυτό το παράθυρο και στο αρχείο καταγραφής εφαρμογών.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24869"/>
+        <location filename="../src/MainWindow.cpp" line="25026"/>
         <source>Install %1 on the running host.</source>
         <translation>Εγκαταστήστε το %1 στον τρέχοντα υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24611"/>
+        <location filename="../src/MainWindow.cpp" line="24768"/>
         <source>Install on the running host</source>
         <translation>Εγκατάσταση στον τρέχοντα υπολογιστή</translation>
     </message>
@@ -12230,66 +12231,66 @@ Sources:
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10142"/>
-        <location filename="../src/MainWindow.cpp" line="34796"/>
-        <location filename="../src/MainWindow.cpp" line="36836"/>
+        <location filename="../src/MainWindow.cpp" line="35018"/>
+        <location filename="../src/MainWindow.cpp" line="37040"/>
         <source>Input device repair</source>
         <translation>Επισκευή συσκευής εισόδου</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10144"/>
-        <location filename="../src/MainWindow.cpp" line="34806"/>
-        <location filename="../src/MainWindow.cpp" line="36859"/>
+        <location filename="../src/MainWindow.cpp" line="35028"/>
+        <location filename="../src/MainWindow.cpp" line="37063"/>
         <source>Network / connectivity repair</source>
         <translation>Επισκευή δικτύου / συνδεσιμότητας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14011"/>
+        <location filename="../src/MainWindow.cpp" line="14087"/>
         <source>Show squashfs loop devices</source>
         <translation>Εμφάνιση συσκευών βρόχου squashfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14012"/>
+        <location filename="../src/MainWindow.cpp" line="14088"/>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
         <translation>Όταν απενεργοποιηθεί, κρύβει μόνο ανάγνωση squashfs όγκους εμπορευματοκιβωτίων (snap-style) που δεν μπορούν να είναι στόχοι εγκατάστασης Linux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15301"/>
+        <location filename="../src/MainWindow.cpp" line="15377"/>
         <source>Host default operation stopped at your request.</source>
         <translation>Η προεπιλεγμένη λειτουργία υποδοχής σταμάτησε κατόπιν αιτήματός σας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15302"/>
+        <location filename="../src/MainWindow.cpp" line="15378"/>
         <source>Host default operation stopped</source>
         <translation>Η προκαθορισμένη λειτουργία υπολογιστή σταμάτησε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15302"/>
+        <location filename="../src/MainWindow.cpp" line="15378"/>
         <source>The host default operation was stopped at your request. Review Logs for the complete helper output.</source>
         <translation>Η προεπιλεγμένη λειτουργία του υπολογιστή σταμάτησε κατόπιν αιτήματός σας. Καταγραφές κριτικής για την πλήρη έξοδο βοηθού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15407"/>
+        <location filename="../src/MainWindow.cpp" line="15483"/>
         <source>Read-only squashfs container volumes (snap-style) are not Linux install targets; enable Show squashfs loop devices in Settings to inspect this volume.</source>
         <translation>Οι όγκοι εμπορευματοκιβωτίων squashfs μόνο ανάγνωσης (snap-style) δεν είναι στόχοι εγκατάστασης Linux, ενεργοποιήστε την εμφάνιση συσκευών βρόχου squashfs στις Settings για να επιθεωρήσετε αυτόν τον όγκο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15498"/>
+        <location filename="../src/MainWindow.cpp" line="15574"/>
         <source>Squashfs container cannot be selected</source>
         <translation>Ο περιέκτης squashfs δεν μπορεί να επιλεγεί</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15498"/>
+        <location filename="../src/MainWindow.cpp" line="15574"/>
         <source>This loop device carries a read-only squashfs container volume (snap-style) and is not a Linux install target. Enable “Show squashfs loop devices” in Settings to inspect it.</source>
         <translation>Αυτή η συσκευή βρόχου φέρει έναν όγκο δοχείου squashfs μόνο ανάγνωσης (στυλ snap) και δεν είναι στόχος εγκατάστασης Linux. Ενεργοποίηση “Εμφάνιση συσκευών βρόχου squashfs” στις Settings για επιθεώρηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20696"/>
+        <location filename="../src/MainWindow.cpp" line="20772"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
         <translation>Στιγμιότυπο rollback στημένο. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10378"/>
-        <location filename="../src/MainWindow.cpp" line="20706"/>
+        <location filename="../src/MainWindow.cpp" line="20782"/>
         <source>Snapshot rollback staged</source>
         <translation>Στιγμιότυπο αναδρομής σε στάδιο</translation>
     </message>
@@ -12371,49 +12372,49 @@ Sources:
         <translation>Το ✓ σηματοδοτεί την τρέχουσα προεπιλογή GRUB: το grubenv save entry under GRUB DEFAULT=saved, την καταχώρηση GRUB DEFAULT ονόματα, ή την πρώτη καταχώρηση μενού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12507"/>
-        <location filename="../src/MainWindow.cpp" line="12521"/>
+        <location filename="../src/MainWindow.cpp" line="12560"/>
+        <location filename="../src/MainWindow.cpp" line="12574"/>
         <source>This entry is generated inside a conditional block and cannot be reordered.</source>
         <translation>Αυτή η καταχώρηση δημιουργείται μέσα σε ένα υπό όρους μπλοκ και δεν μπορεί να αναδιαταχθεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21482"/>
-        <location filename="../src/MainWindow.cpp" line="21495"/>
+        <location filename="../src/MainWindow.cpp" line="21558"/>
+        <location filename="../src/MainWindow.cpp" line="21571"/>
         <source>Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Χειροκίνητο στιγμιότυπο που δημιουργήθηκε: %1 — η απογραφή στιγμιότυπο είναι επαναφορτώνεται στο παρασκήνιο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21484"/>
+        <location filename="../src/MainWindow.cpp" line="21560"/>
         <source>The manual snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>Το χειροκίνητο στιγμιότυπο δημιουργήθηκε· το στιγμιότυπο απογραφής επαναφορτώνεται στο παρασκήνιο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21508"/>
+        <location filename="../src/MainWindow.cpp" line="21584"/>
         <source>Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Παρέλειψε η δημιουργία snapshot: %1 — η επιβεβαίωση απορρίφθηκε ή έληξε· τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21541"/>
+        <location filename="../src/MainWindow.cpp" line="21617"/>
         <source>Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Η δημιουργία snapshot ακυρώθηκε: %1 — η δημιουργία σταμάτησε κατόπιν αιτήματός σας μετά την έναρξη της μετάλλαξης? τα επηρεασμένα λανθάνοντα διαγνωστικά ακυρώθηκαν και η απογραφή στιγμιότυπων επαναφορτώνεται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21547"/>
+        <location filename="../src/MainWindow.cpp" line="21623"/>
         <source>Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Η δημιουργία snapshot ακυρώθηκε: %1 — η δημιουργία ακυρώθηκε πριν από οποιαδήποτε αλλαγή· τίποτα δεν τροποποιήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21558"/>
+        <location filename="../src/MainWindow.cpp" line="21634"/>
         <source>Manual snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Η χειροκίνητη δημιουργία στιγμιότυπου απέτυχε: %1 — η δημιουργία δεν ολοκληρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21563"/>
+        <location filename="../src/MainWindow.cpp" line="21639"/>
         <source>The manual snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>Η χειροκίνητη δημιουργία στιγμιότυπου δεν ολοκληρώθηκε. Επανεξέτασε τα αρχεία καταγραφής για το αποτέλεσμα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21712"/>
+        <location filename="../src/MainWindow.cpp" line="21788"/>
         <source>Snapshot deletion complete: %1
 
 %2</source>
@@ -12422,30 +12423,30 @@ Sources:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21723"/>
-        <location filename="../src/MainWindow.cpp" line="21771"/>
+        <location filename="../src/MainWindow.cpp" line="21799"/>
+        <location filename="../src/MainWindow.cpp" line="21847"/>
         <source>The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Το υπόλοιπο στιγμιότυπο δεν μπόρεσε να εντοπιστεί στην επαναφορτωμένη απογραφή· επιλέξτε ένα στη λίστα στιγμιότυπου και επιλέξτε Επιθεώρηση Επιλεγμένη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21724"/>
-        <location filename="../src/MainWindow.cpp" line="21772"/>
+        <location filename="../src/MainWindow.cpp" line="21800"/>
+        <location filename="../src/MainWindow.cpp" line="21848"/>
         <source>The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Η αυτόματη επιθεώρηση του υπόλοιπου στιγμιότυπου δεν ολοκληρώθηκε· επιλέξτε ένα στη λίστα στιγμιότυπου και επιλέξτε Επιθεώρηση Επιλεγμένη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21725"/>
-        <location filename="../src/MainWindow.cpp" line="21773"/>
+        <location filename="../src/MainWindow.cpp" line="21801"/>
+        <location filename="../src/MainWindow.cpp" line="21849"/>
         <source>No snapshots remain in the store; there is no snapshot to inspect.</source>
         <translation>Δεν υπάρχουν στιγμιότυπα στο κατάστημα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21736"/>
+        <location filename="../src/MainWindow.cpp" line="21812"/>
         <source>Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Παρέλειψε η διαγραφή snapshot: %1 — η επιβεβαίωση απορρίφθηκε ή έληξε· τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21757"/>
+        <location filename="../src/MainWindow.cpp" line="21833"/>
         <source>Snapshot deletion partially completed: %1
 
 %2</source>
@@ -12454,79 +12455,104 @@ Sources:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21791"/>
+        <location filename="../src/MainWindow.cpp" line="21867"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was stopped at your request after the first deletion; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Η διαγραφή snapshot ακυρώθηκε: %1 — η διαγραφή σταμάτησε κατόπιν αιτήματός σας μετά την πρώτη διαγραφή· τα επηρεαζόμενα λανθάνοντα διαγνωστικά ακυρώθηκαν και η απογραφή στιγμιότυπου επαναφορτώνεται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21797"/>
+        <location filename="../src/MainWindow.cpp" line="21873"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was cancelled before any change; nothing was modified.</source>
         <translation>Η διαγραφή snapshot ακυρώθηκε: %1 — η διαγραφή ακυρώθηκε πριν από οποιαδήποτε αλλαγή· τίποτα δεν τροποποιήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21812"/>
+        <location filename="../src/MainWindow.cpp" line="21888"/>
         <source>Snapshot deletion failed: %1 — the deletion did not complete.</source>
         <translation>Η διαγραφή snapshot απέτυχε: %1 — η διαγραφή δεν ολοκληρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21827"/>
+        <location filename="../src/MainWindow.cpp" line="21903"/>
         <source>The snapshot deletion did not complete. Review the Logs for the outcome.</source>
         <translation>Η διαγραφή στιγμιότυπων δεν ολοκληρώθηκε. Επανεξέτασε τα αρχεία καταγραφής για το αποτέλεσμα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21839"/>
+        <location filename="../src/MainWindow.cpp" line="21915"/>
         <source>the Num Lock early-boot repair</source>
         <translation>η επισκευή Num Lock νωρίς-boot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21842"/>
+        <location filename="../src/MainWindow.cpp" line="21918"/>
         <source>the display manager switch</source>
         <translation>ο διακόπτης του διαχειριστή οθόνης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21845"/>
+        <location filename="../src/MainWindow.cpp" line="21921"/>
         <source>the input-device repair</source>
         <translation>την επισκευή εισόδου-συσκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21848"/>
+        <location filename="../src/MainWindow.cpp" line="21924"/>
         <source>the network repair</source>
         <translation>την επισκευή δικτύου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21851"/>
+        <location filename="../src/MainWindow.cpp" line="21927"/>
         <source>the kernel repair</source>
         <translation>την επισκευή του πυρήνα</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21854"/>
+        <location filename="../src/MainWindow.cpp" line="21930"/>
         <source>the firmware boot-entry change</source>
         <translation>η αλλαγή εισόδου εκκίνησης του firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21857"/>
+        <location filename="../src/MainWindow.cpp" line="21933"/>
         <source>the running-host rollback</source>
         <translation>η επιστροφή σε λειτουργία-ξενιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22220"/>
+        <location filename="../src/MainWindow.cpp" line="22377"/>
         <source>The %1 repair took effect at boot %2; the reboot reminder was cleared.</source>
         <translation>Η επισκευή %1 τέθηκε σε ισχύ κατά την εκκίνηση %2· η υπενθύμιση επανεκκίνησης εκκαθαρίστηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22274"/>
-        <location filename="../src/MainWindow.cpp" line="22416"/>
-        <location filename="../src/MainWindow.cpp" line="36522"/>
+        <location filename="../src/MainWindow.cpp" line="22247"/>
+        <location filename="../src/MainWindow.cpp" line="22431"/>
+        <location filename="../src/MainWindow.cpp" line="22573"/>
         <source>Reboot required for %1: %2</source>
         <translation>Επανεκκίνηση που απαιτείται για %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22378"/>
+        <location filename="../src/MainWindow.cpp" line="22426"/>
+        <source>the rolled-back snapshot</source>
+        <translation>το επαναφερθέν στιγμιότυπο</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22428"/>
+        <source>Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.</source>
+        <translation>Απαιτείται επανεκκίνηση — ο τρέχων υπολογιστής θα ξεκινήσει %1 μετά την επόμενη επανεκκίνηση. Η τρέχουσα ρίζα διατηρείται ως σημείο αναίρεσης @rollback-before-*.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22462"/>
+        <source>Reboots the running host after a separate confirmation; all users are signed out.</source>
+        <translation>Επανεκκινεί τον τρέχοντα υπολογιστή μετά από ξεχωριστή επιβεβαίωση· όλοι οι χρήστες αποσυνδέονται.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22463"/>
+        <source>Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.</source>
+        <translation>Αποκρύπτει την υπενθύμιση επανεκκίνησης έως ότου ξαναμπείτε στη συντήρηση υπολογιστή· οι προετοιμασμένες επισκευές παραμένουν σε ισχύ.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22464"/>
+        <source>Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.</source>
+        <translation>Ακυρώνει την εκκρεμή επαναφορά του τρέχοντος υπολογιστή μετά από επιβεβαίωση εντός του παραθύρου· η διατηρημένη ρίζα πριν από την επαναφορά αποκαθίσταται ως προεπιλεγμένη ρίζα.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22535"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
         <translation>Snapshot rollback stated — ο στόχος επισκευής θα ξεκινήσει στιγμιότυπο %1 όταν το επόμενο μπότες. Η προηγούμενη ρίζα διατηρείται ως χρονοσφραγισμένο σημείο αναιρέσεως· επανεκκινήστε τον στόχο κανονικά όταν είναι έτοιμος (ο υπολογιστής ανάκτησης δεν τον επανεκκινεί ποτέ).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22421"/>
+        <location filename="../src/MainWindow.cpp" line="22578"/>
         <source>The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.
 
 The following repairs are pending:
@@ -12541,48 +12567,48 @@ The host reboots only after this separate confirmation.</source>
 Ο υπολογιστής επανεκκινεί μόνο μετά από αυτήν την ξεχωριστή επιβεβαίωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22482"/>
+        <location filename="../src/MainWindow.cpp" line="22639"/>
         <source>Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.</source>
         <translation>Η επανεκκίνηση του Running-host δεν ήταν προγραμματισμένη· οι εκκρεμείς επισκευές και η υπενθύμιση τους παραμένουν σε ισχύ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22488"/>
+        <location filename="../src/MainWindow.cpp" line="22645"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
         <translation>Ο παρουσιαστής δεν προγραμμάτισε επανεκκίνηση. Οι εκκρεμείς επισκευές και η υπενθύμιση τους παραμένουν σε ισχύ. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22508"/>
+        <location filename="../src/MainWindow.cpp" line="22665"/>
         <source>Cancelling the staged running-host rollback</source>
         <translation>Ακύρωση της σκηνοθετημένης rollback run-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22510"/>
+        <location filename="../src/MainWindow.cpp" line="22667"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Αιτώντας το στημένο rollback run-host να είναι μη-σταδιακή: η διατηρημένη ρίζα προ-rollback αποκαθίσταται ως προεπιλεγμένη ρίζα και η στοίβα εκκίνησης επανασυνδέεται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22529"/>
+        <location filename="../src/MainWindow.cpp" line="22686"/>
         <source>Cancel the staged running-host rollback</source>
         <translation>Ακύρωση της σκηνοθετημένης rollback running-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22600"/>
+        <location filename="../src/MainWindow.cpp" line="22757"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
         <translation>Η σκηνοθετημένη rollback running-host ήταν μη-σταδιακή: η διατηρημένη ρίζα προ-rollback είναι η προεπιλεγμένη ρίζα και πάλι, η υπενθύμιση επανεκκίνησης εκκαθαρίστηκε και η απογραφή στιγμιότυπου φορτώθηκε εκ νέου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22602"/>
+        <location filename="../src/MainWindow.cpp" line="22759"/>
         <source>Staged running-host rollback cancelled; the next reboot starts the original root.</source>
         <translation>Η επανεκκίνηση της αρχικής ρίζας ξεκινά από την επόμενη επανεκκίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22603"/>
-        <location filename="../src/MainWindow.cpp" line="22799"/>
+        <location filename="../src/MainWindow.cpp" line="22760"/>
+        <location filename="../src/MainWindow.cpp" line="22956"/>
         <source>Staged rollback cancelled</source>
         <translation>Ακυρώθηκε η σταδιακή επιστροφή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22604"/>
+        <location filename="../src/MainWindow.cpp" line="22761"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -12591,44 +12617,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Η διατηρημένη ρίζα προ-rollback αποκαταστάθηκε καθώς η προεπιλεγμένη ρίζα και η στοίβα εκκίνησης της πέρασαν τη συμφιλίωση· η επόμενη επανεκκίνηση ξεκινά την αρχική ρίζα. Η στημένη ρίζα στιγμιότυπου παραμένει στο δίσκο με ένα χρονοσφραγισμένο όνομα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22634"/>
+        <location filename="../src/MainWindow.cpp" line="22791"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Το rollback running-host ακυρώθηκε με την ειδοποίηση επιβεβαίωσης· η σταδιακή rollback παραμένει σε ισχύ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22651"/>
-        <location filename="../src/MainWindow.cpp" line="22844"/>
+        <location filename="../src/MainWindow.cpp" line="22808"/>
+        <location filename="../src/MainWindow.cpp" line="23001"/>
         <source>No staged rollback detected</source>
         <translation>Δεν ανιχνεύθηκε σταθερή αναστροφή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22670"/>
+        <location filename="../src/MainWindow.cpp" line="22827"/>
         <source>The running-host rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Η ακύρωση rollback running-host σταμάτησε κατόπιν αιτήματός σας μετά την έναρξη της μετάλλαξης, η απογραφή στιγμιότυπου φορτώθηκε εκ νέου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22673"/>
+        <location filename="../src/MainWindow.cpp" line="22830"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Η rollback running-host ακυρώθηκε κατόπιν αιτήματός σας πριν από οποιαδήποτε αλλαγή.Η rollback σε στάδιο παραμένει σε ισχύ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22676"/>
+        <location filename="../src/MainWindow.cpp" line="22833"/>
         <source>Running-host rollback cancel stopped at your request.</source>
         <translation>Το Running-host rollback σταμάτησε κατόπιν αιτήματός σας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22692"/>
+        <location filename="../src/MainWindow.cpp" line="22849"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
         <translation>Η σκηνοθετημένη rollback running-host δεν μπορούσε να ακυρωθεί· η απογραφή στιγμιότυπου φορτώθηκε εκ νέου. Επανεξέτασε την έξοδο λειτουργίας πριν την επόμενη επισκευή ή επανεκκίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22694"/>
-        <location filename="../src/MainWindow.cpp" line="22887"/>
+        <location filename="../src/MainWindow.cpp" line="22851"/>
+        <location filename="../src/MainWindow.cpp" line="23044"/>
         <source>Rollback cancel failed</source>
         <translation>Η ακύρωση της περιστροφής απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22696"/>
+        <location filename="../src/MainWindow.cpp" line="22853"/>
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12637,37 +12663,37 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Η έξοδος βοηθού φέρει HOST ROLLBACK CANCEL RECOVERY και οποιεσδήποτε ΚΡΙΤΙΚΕΣ γραμμές κατά λέξη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22697"/>
+        <location filename="../src/MainWindow.cpp" line="22854"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Η σκηνοθετημένη επιστροφή σε λειτουργία-ξενιστή δεν μπορούσε να ακυρωθεί. Ο βοηθός αναφέρει ότι η στημένη ρίζα προωθήθηκε εκ νέου αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22717"/>
+        <location filename="../src/MainWindow.cpp" line="22874"/>
         <source>Cancelling the staged target rollback</source>
         <translation>Ακύρωση της αναδρομής του καθορισμένου στόχου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22719"/>
+        <location filename="../src/MainWindow.cpp" line="22876"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Ζητώντας η σταθερή επισκευή-στόχος rollback να είναι μη-σταδιακή: η διατηρημένη προ-rollback ρίζα αποκαθίσταται ως προεπιλεγμένη ρίζα και η στοίβα εκκίνησης επανασυνδέεται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22738"/>
+        <location filename="../src/MainWindow.cpp" line="22895"/>
         <source>Cancel the staged target rollback</source>
         <translation>Ακύρωση της αναδρομής του καθορισμένου στόχου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22796"/>
+        <location filename="../src/MainWindow.cpp" line="22953"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
         <translation>Η σταθερή επισκευή-στόχος rollback ήταν μη-σταδιακή: η διατηρημένη προ-rollback ρίζα είναι η προεπιλεγμένη ρίζα και πάλι και το στιγμιότυπο απογραφής φορτώθηκε εκ νέου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22798"/>
+        <location filename="../src/MainWindow.cpp" line="22955"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
         <translation>Ο στόχος ξεκινά την αρχική ρίζα την επόμενη φορά που θα κάνει μπότες.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22800"/>
+        <location filename="../src/MainWindow.cpp" line="22957"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -12676,17 +12702,17 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Η συντηρημένη ρίζα προ-rollback αποκαταστάθηκε καθώς η προεπιλεγμένη ρίζα και η στοίβα εκκίνησης της πέρασαν τη συμφιλίωση· ο στόχος επισκευής ξεκινά την αρχική ρίζα την επόμενη φορά που θα μπότες. Η στημένη ρίζα στιγμιότυπου παραμένει στο δίσκο με ένα χρονοσφραγισμένο όνομα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22817"/>
+        <location filename="../src/MainWindow.cpp" line="22974"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
         <translation>Η σταθερή επισκευή-στόχος rollback ήταν ήδη un-staged: η αποκατασταθεί αρχική ρίζα είναι η προεπιλεγμένη ρίζα btrfs και πάλι. Τίποτα δεν άλλαξε και το μπαγιάτικο λάβαρο καθαρίστηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22819"/>
+        <location filename="../src/MainWindow.cpp" line="22976"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
         <translation>Η αναδρομή του στόχου ήταν ήδη ανεπηρέαστη, το μπαγιάτικο banner ήταν καθαρό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22821"/>
+        <location filename="../src/MainWindow.cpp" line="22978"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
@@ -12695,17 +12721,17 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
 Τίποτα δεν εκκρεμούσε και τίποτα δεν άλλαξε. Το μπαγιάτικο λάβαρο ήταν καθαρό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22830"/>
+        <location filename="../src/MainWindow.cpp" line="22987"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Η ακύρωση επιστροφής επιδιόρθωσης-στόχου μειώθηκε με την εντολή επιβεβαίωσης· η σταδιακή επιστροφή παραμένει σε ισχύ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22842"/>
+        <location filename="../src/MainWindow.cpp" line="22999"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
         <translation>Ο βοηθός δεν βρήκε λύση στη φάση επισκευής-στόχος rollback? το μπαγιάτικο banner στάδιο εκκαθαρίστηκε. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22845"/>
+        <location filename="../src/MainWindow.cpp" line="23002"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
@@ -12714,27 +12740,27 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 Τίποτα δεν άλλαξε, και η μπαγιάτικη σημαία καθαρίστηκε. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22863"/>
+        <location filename="../src/MainWindow.cpp" line="23020"/>
         <source>The repair-target rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Η ακύρωση επαναφοράς επιδιόρθωσης-στόχου σταμάτησε κατόπιν αιτήματός σας μετά την έναρξη της μετάλλαξης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22866"/>
+        <location filename="../src/MainWindow.cpp" line="23023"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Η ακύρωση επιστροφής επισκευής-στόχος σταμάτησε κατόπιν αιτήματός σας πριν από οποιαδήποτε αλλαγή?Η σταδιακή επιστροφή παραμένει σε ισχύ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22869"/>
+        <location filename="../src/MainWindow.cpp" line="23026"/>
         <source>Target rollback cancel stopped at your request.</source>
         <translation>Η ακύρωση επιστροφής του στόχου σταμάτησε κατόπιν αιτήματός σας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22885"/>
+        <location filename="../src/MainWindow.cpp" line="23042"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
         <translation>Η σταδιακή αποκατάσταση-στόχος επισκευής δεν μπορούσε να ακυρωθεί· η απογραφή στιγμιότυπων φορτώθηκε εκ νέου. Επανεξέταση της εξόδου λειτουργίας πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22889"/>
+        <location filename="../src/MainWindow.cpp" line="23046"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12743,847 +12769,847 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
 Η έξοδος βοηθού φέρει ROLLBACK CANCEL RECOVERY και οποιεσδήποτε ΚΡΙΤΙΚΕΣ γραμμές κατά λέξη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22890"/>
+        <location filename="../src/MainWindow.cpp" line="23047"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Η σταδιακή αποκατάσταση-στόχος επισκευής δεν μπορούσε να ακυρωθεί. Ο βοηθός αναφέρει ότι η στημένη ρίζα προωθήθηκε εκ νέου αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23131"/>
+        <location filename="../src/MainWindow.cpp" line="23288"/>
         <source>Browse the repaired system&apos;s folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.</source>
         <translation>Περιήγηση στους φακέλους του επισκευασμένου συστήματος μέσω προσωρινών προσαρτήσεων μόνο για ανάγνωση. Η περιήγηση δεν γράφει τίποτα, και κάθε αντίγραφο επανεπικυρώνει την επιλεγμένη διαδρομή πριν γράψει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23147"/>
+        <location filename="../src/MainWindow.cpp" line="23304"/>
         <source>Open a read-only folder view; the mount is released when the browser closes.</source>
         <translation>Άνοιγμα προβολής φακέλου μόνο για ανάγνωση: η προσάρτηση απελευθερώνεται όταν ο περιηγητής κλείνει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23243"/>
+        <location filename="../src/MainWindow.cpp" line="23400"/>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
         <translation>Το επιλεγμένο σύστημα αρχείων επισκευής είναι τοποθετημένο μόνο για ανάγνωση για όλη τη συνεδρία περιήγησης. Η προσάρτηση απελευθερώνεται όταν κλείνει ο περιηγητής· το σύστημα αρχείων host δεν χρησιμοποιείται ποτέ ως δέντρο φακέλου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24044"/>
+        <location filename="../src/MainWindow.cpp" line="24201"/>
         <source>[exit %1 — declined; nothing was changed]</source>
         <translation>[Έξοδος %1 — απορρίφθηκε; τίποτα δεν άλλαξε]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24045"/>
+        <location filename="../src/MainWindow.cpp" line="24202"/>
         <source>[exit %1 — failed; nothing was changed]</source>
         <translation>[Έξοδος %1 — απέτυχε· τίποτα δεν άλλαξε]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24047"/>
+        <location filename="../src/MainWindow.cpp" line="24204"/>
         <source>[declined; nothing was changed]</source>
         <translation>[απορρίφθηκε; τίποτα δεν άλλαξε]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24048"/>
+        <location filename="../src/MainWindow.cpp" line="24205"/>
         <source>[failed; nothing was changed]</source>
         <translation>[αποτυχία; τίποτα δεν άλλαξε]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24071"/>
+        <location filename="../src/MainWindow.cpp" line="24228"/>
         <source>%1 command was declined at an interactive prompt; nothing was changed: %2</source>
         <translation>Η εντολή %1 απορρίφθηκε σε μια διαδραστική προτροπή. Τίποτα δεν άλλαξε: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24506"/>
+        <location filename="../src/MainWindow.cpp" line="24663"/>
         <source>Target capability evidence refreshed from the cached target diagnostics.</source>
         <translation>Τα αποδεικτικά δυνατοτήτων του στόχου ανανεώθηκαν από τα αποθηκευμένα διαγνωστικά του στόχου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24612"/>
+        <location filename="../src/MainWindow.cpp" line="24769"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
         <translation>Εγκαταστήστε το πακέτο &apos;%1&apos; στον τρέχοντα υπολογιστή μέσω του φυλασσόμενου συστήματος υποστήριξης πακέτου; Αυτό τροποποιεί τον τρέχοντα υπολογιστή και ακυρώνει τα αποθηκευμένα διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24628"/>
+        <location filename="../src/MainWindow.cpp" line="24785"/>
         <source>Install %1 on the running host</source>
         <translation>Εγκατάσταση %1 στον τρέχοντα υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24849"/>
+        <location filename="../src/MainWindow.cpp" line="25006"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.</source>
         <translation>Δημιουργήστε τις αρχικές ρυθμίσεις στιγμιότυπων Snapper και το πρώτο στιγμιότυπο για τον επιλεγμένο στόχο επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24850"/>
+        <location filename="../src/MainWindow.cpp" line="25007"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot on the running host.</source>
         <translation>Δημιουργήστε τις αρχικές ρυθμίσεις στιγμιότυπου Snapper και το πρώτο στιγμιότυπο στον τρέχοντα υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24856"/>
+        <location filename="../src/MainWindow.cpp" line="25013"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Εγκαταστήστε τις ελλείπουσες προϋποθέσεις Snapper στον στόχο επισκευής, στη συνέχεια, δημιουργήστε τις αρχικές ρυθμίσεις στιγμιότυπο και το πρώτο στιγμιότυπο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24857"/>
+        <location filename="../src/MainWindow.cpp" line="25014"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Εγκαταστήστε τις ελλείπουσες προϋποθέσεις Snapper στον τρέχοντα υπολογιστή, στη συνέχεια δημιουργήστε τις αρχικές ρυθμίσεις στιγμιότυπο και το πρώτο στιγμιότυπο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24862"/>
+        <location filename="../src/MainWindow.cpp" line="25019"/>
         <source>Install %1 on the running host (the recovery environment that runs the filesystem check tools).</source>
         <translation>Εγκαταστήστε το %1 στον τρέχοντα υπολογιστή (το περιβάλλον αποκατάστασης που τρέχει τα εργαλεία ελέγχου συστήματος αρχείων).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25140"/>
+        <location filename="../src/MainWindow.cpp" line="25297"/>
         <source>Run diagnostic — %1</source>
         <translation>Διαγνωστική εκτέλεση — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25456"/>
-        <location filename="../src/MainWindow.cpp" line="25468"/>
+        <location filename="../src/MainWindow.cpp" line="25613"/>
+        <location filename="../src/MainWindow.cpp" line="25625"/>
         <source>target</source>
         <translation>στόχος</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26035"/>
-        <location filename="../src/MainWindow.cpp" line="27673"/>
-        <location filename="../src/MainWindow.cpp" line="27961"/>
+        <location filename="../src/MainWindow.cpp" line="26192"/>
+        <location filename="../src/MainWindow.cpp" line="27871"/>
+        <location filename="../src/MainWindow.cpp" line="28159"/>
         <source>Display walk-through: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Εμφάνιση διάβασης: τα επηρεασμένα διαγνωστικά τμήματα αναγεννήθηκαν στη θέση τους (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26039"/>
-        <location filename="../src/MainWindow.cpp" line="27675"/>
-        <location filename="../src/MainWindow.cpp" line="27963"/>
+        <location filename="../src/MainWindow.cpp" line="26196"/>
+        <location filename="../src/MainWindow.cpp" line="27873"/>
+        <location filename="../src/MainWindow.cpp" line="28161"/>
         <source>Interactive repair session: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Διαδραστική συνεδρία επισκευής: τα επηρεασμένα διαγνωστικά τμήματα αναγεννήθηκαν στη θέση τους (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26218"/>
+        <location filename="../src/MainWindow.cpp" line="26416"/>
         <source>Target state changed after the last diagnostic or repair action. Please regenerate diagnostics before starting another repair.</source>
         <translation>Η κατάσταση στόχου άλλαξε μετά την τελευταία ενέργεια διάγνωσης ή επισκευής. Παρακαλώ αναγεννήστε τα διαγνωστικά πριν ξεκινήσετε άλλη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26222"/>
-        <location filename="../src/MainWindow.cpp" line="26261"/>
+        <location filename="../src/MainWindow.cpp" line="26420"/>
+        <location filename="../src/MainWindow.cpp" line="26459"/>
         <source>Repair tool %1 is available in the selected scope&apos;s cached diagnostics.</source>
         <translation>Το εργαλείο επισκευής %1 είναι διαθέσιμο στα κρυφά διαγνωστικά του επιλεγμένου πεδίου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26313"/>
+        <location filename="../src/MainWindow.cpp" line="26511"/>
         <source>Unrecognised running-host default-entry capability evidence: %1. Run running-host diagnostics again, and update Boot Bitch if the helper format changed.</source>
         <translation>Μη αναγνωρισμένα στοιχεία ικανότητας προεπιλογής λειτουργίας-ξενιστή: %1. Εκτελέστε τα τρέχοντα-ξενοδοχεία διαγνωστικά και ενημερώστε Boot Bitch αν η μορφή βοηθού αλλάξει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26319"/>
+        <location filename="../src/MainWindow.cpp" line="26517"/>
         <source>The running host&apos;s verified default boot entry can be restored or promoted.</source>
         <translation>Η εξακριβωμένη προεπιλεγμένη καταχώρηση εκκίνησης του υπολογιστή μπορεί να αποκατασταθεί ή να προωθηθεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26325"/>
+        <location filename="../src/MainWindow.cpp" line="26523"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
         <translation>Τα λανθάνοντα διαγνωστικά running-host δεν αποφασίζουν αν η προκαθορισμένη καταχώρηση host μπορεί να αποκατασταθεί. Αναγεννήστε τα διαγνωστικά λειτουργίας-ξενιστή στη συντήρηση υποδοχής, και να ενημερώσετε Boot Bitch αν η μορφή βοηθού αλλάξει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26326"/>
+        <location filename="../src/MainWindow.cpp" line="26524"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
         <translation>Δεν υπάρχουν στοιχεία προεπιλεγμένης εισόδου σε λειτουργία. Εκτελέστε τα διαγνωστικά read-only running-host στη συντήρηση host πριν χρησιμοποιήσετε το Make Default.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26371"/>
+        <location filename="../src/MainWindow.cpp" line="26569"/>
         <source>A background refresh that follows the completed diagnostics is still finishing; this repair unlocks automatically in a moment.</source>
         <translation>Μια ανανέωση φόντου που ακολουθεί τα ολοκληρωμένα διαγνωστικά εξακολουθεί να τελειώνει?Αυτή η επισκευή ξεκλειδώνει αυτόματα σε μια στιγμή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26385"/>
-        <location filename="../src/MainWindow.cpp" line="34970"/>
+        <location filename="../src/MainWindow.cpp" line="26583"/>
+        <location filename="../src/MainWindow.cpp" line="35192"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>Μια διαγνωστική εκτέλεση είναι ακόμα σε εξέλιξη για αυτό το πεδίο εφαρμογής; αυτή η επισκευή ξεκλειδώνει αυτόματα όταν ολοκληρωθεί η εκτέλεση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26405"/>
+        <location filename="../src/MainWindow.cpp" line="26603"/>
         <source>Run the %1 diagnostic for the protected running host before starting this maintenance action.</source>
         <translation>Εκτελέστε το διαγνωστικό %1 για τον προστατευμένο τρέχοντα υπολογιστή πριν ξεκινήσετε αυτή την ενέργεια συντήρησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26408"/>
+        <location filename="../src/MainWindow.cpp" line="26606"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
         <translation>Απαιτούνται μόνο ανάγνωση-διαγνωστικά λειτουργίας-ξενιστή είναι κρυμμένη για αυτή την ενέργεια συντήρησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26417"/>
+        <location filename="../src/MainWindow.cpp" line="26615"/>
         <source>Run the selected target diagnostic before starting this repair.</source>
         <translation>Εκτέλεση του επιλεγμένου διαγνωστικού στόχου πριν από την έναρξη αυτής της επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26428"/>
+        <location filename="../src/MainWindow.cpp" line="26626"/>
         <source>Target state changed after the last diagnostic or repair action. Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Η κατάσταση στόχου άλλαξε μετά την τελευταία ενέργεια διάγνωσης ή επισκευής. Εκτελέστε το διαγνωστικό %1 για αυτό το στόχο πριν ξεκινήσετε αυτή την επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26429"/>
+        <location filename="../src/MainWindow.cpp" line="26627"/>
         <source>Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Εκτελέστε το διαγνωστικό %1 για αυτό το στόχο πριν ξεκινήσετε αυτή την επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26432"/>
+        <location filename="../src/MainWindow.cpp" line="26630"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
         <translation>Απαιτούμενα διαγνωστικά στοιχεία μόνο ανάγνωσης είναι κρυμμένη για αυτό το εργαλείο επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27154"/>
+        <location filename="../src/MainWindow.cpp" line="27352"/>
         <source>package metadata refreshed — changes were applied</source>
         <translation>ανανεωμένα μεταδεδομένα συσκευασίας — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27155"/>
+        <location filename="../src/MainWindow.cpp" line="27353"/>
         <source>package metadata already current — no changes</source>
         <translation>μεταδεδομένα πακέτου ήδη τρέχοντα — καμία τροποποίηση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27156"/>
+        <location filename="../src/MainWindow.cpp" line="27354"/>
         <source>package metadata refresh failed</source>
         <translation>Η ανανέωση μεταδεδομένων πακέτου απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27157"/>
+        <location filename="../src/MainWindow.cpp" line="27355"/>
         <source>package metadata refresh not checked</source>
         <translation>η ανανέωση μεταδεδομένων πακέτου δεν έχει ελεγχθεί</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27158"/>
+        <location filename="../src/MainWindow.cpp" line="27356"/>
         <source>package metadata refresh did not run</source>
         <translation>η ανανέωση μεταδεδομένων πακέτου δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27160"/>
+        <location filename="../src/MainWindow.cpp" line="27358"/>
         <source>package configuration completed — changes were applied</source>
         <translation>η διαμόρφωση του πακέτου ολοκληρώθηκε — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27161"/>
+        <location filename="../src/MainWindow.cpp" line="27359"/>
         <source>nothing to configure</source>
         <translation>τίποτα για ρύθμιση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27162"/>
+        <location filename="../src/MainWindow.cpp" line="27360"/>
         <source>package configuration failed</source>
         <translation>Αποτυχία ρύθμισης πακέτου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27163"/>
+        <location filename="../src/MainWindow.cpp" line="27361"/>
         <source>package configuration not checked</source>
         <translation>η ρύθμιση του πακέτου δεν έχει ελεγχθεί</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27164"/>
+        <location filename="../src/MainWindow.cpp" line="27362"/>
         <source>package configuration did not run</source>
         <translation>οι ρυθμίσεις πακέτου δεν εκτελέστηκαν</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27166"/>
+        <location filename="../src/MainWindow.cpp" line="27364"/>
         <source>broken dependencies repaired — changes were applied</source>
         <translation>Επιδιόρθωση θραυσμένων εξαρτήσεων — έγιναν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27167"/>
+        <location filename="../src/MainWindow.cpp" line="27365"/>
         <source>no broken dependencies</source>
         <translation>χωρίς διασπασμένες εξαρτήσεις</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27168"/>
+        <location filename="../src/MainWindow.cpp" line="27366"/>
         <source>broken dependency repair failed</source>
         <translation>Η βλάβη στην επισκευή εξάρτησης απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27169"/>
+        <location filename="../src/MainWindow.cpp" line="27367"/>
         <source>broken dependency repair not checked</source>
         <translation>Η βλάβη της επισκευής εξάρτησης δεν ελέγχθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27170"/>
+        <location filename="../src/MainWindow.cpp" line="27368"/>
         <source>broken dependency repair did not run</source>
         <translation>Η βλάβη της επισκευής εξάρτησης δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27172"/>
+        <location filename="../src/MainWindow.cpp" line="27370"/>
         <source>packages upgraded — changes were applied</source>
         <translation>αναβαθμισμένα πακέτα — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27173"/>
+        <location filename="../src/MainWindow.cpp" line="27371"/>
         <source>no packages to upgrade</source>
         <translation>δεν υπάρχουν πακέτα για αναβάθμιση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27174"/>
+        <location filename="../src/MainWindow.cpp" line="27372"/>
         <source>package upgrade failed</source>
         <translation>Η αναβάθμιση πακέτου απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27175"/>
+        <location filename="../src/MainWindow.cpp" line="27373"/>
         <source>package upgrade not checked</source>
         <translation>η αναβάθμιση πακέτου δεν ελέγχθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27176"/>
+        <location filename="../src/MainWindow.cpp" line="27374"/>
         <source>package upgrade did not run</source>
         <translation>αναβάθμιση πακέτου δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27178"/>
+        <location filename="../src/MainWindow.cpp" line="27376"/>
         <source>DKMS modules rebuilt — changes were applied</source>
         <translation>Ανακατασκευή ενοτήτων DKMS — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27179"/>
+        <location filename="../src/MainWindow.cpp" line="27377"/>
         <source>DKMS modules already current — no changes</source>
         <translation>Οι μονάδες DKMS είναι ήδη τρέχουσες — δεν υπάρχουν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27180"/>
+        <location filename="../src/MainWindow.cpp" line="27378"/>
         <source>DKMS rebuild failed</source>
         <translation>Αποτυχία ανακατασκευής DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27181"/>
+        <location filename="../src/MainWindow.cpp" line="27379"/>
         <source>DKMS rebuild not checked</source>
         <translation>Η ανακατασκευή DKMS δεν ελέγχθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27182"/>
+        <location filename="../src/MainWindow.cpp" line="27380"/>
         <source>DKMS rebuild did not run</source>
         <translation>Η ανακατασκευή του DKMS δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27184"/>
+        <location filename="../src/MainWindow.cpp" line="27382"/>
         <source>display manager repaired — changes were applied</source>
         <translation>επιδιορθώθηκε ο διαχειριστής οθόνης — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27185"/>
+        <location filename="../src/MainWindow.cpp" line="27383"/>
         <source>display manager already correct — no changes</source>
         <translation>ο διαχειριστής οθόνης είναι ήδη σωστός — δεν υπάρχουν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27186"/>
+        <location filename="../src/MainWindow.cpp" line="27384"/>
         <source>display manager repair failed</source>
         <translation>Αποτυχία επισκευής διαχειριστή οθόνης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27187"/>
+        <location filename="../src/MainWindow.cpp" line="27385"/>
         <source>display manager repair not checked</source>
         <translation>η επισκευή του διαχειριστή οθόνης δεν ελέγχθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27188"/>
+        <location filename="../src/MainWindow.cpp" line="27386"/>
         <source>display manager repair did not run</source>
         <translation>Η επισκευή του διαχειριστή οθόνης δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27190"/>
+        <location filename="../src/MainWindow.cpp" line="27388"/>
         <source>initramfs rebuilt — images regenerated</source>
         <translation>initramfs ανακατασκευασμένο — εικόνες αναγεννημένες</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27191"/>
+        <location filename="../src/MainWindow.cpp" line="27389"/>
         <source>initramfs already current — no changes</source>
         <translation>initramfs ήδη τρέχουσα — καμία μεταβολή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27192"/>
+        <location filename="../src/MainWindow.cpp" line="27390"/>
         <source>initramfs rebuild failed</source>
         <translation>Αποτυχία ανακατασκευής initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27193"/>
+        <location filename="../src/MainWindow.cpp" line="27391"/>
         <source>initramfs rebuild not checked</source>
         <translation>Η ανακατασκευή του initramfs δεν ελέγχθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27194"/>
+        <location filename="../src/MainWindow.cpp" line="27392"/>
         <source>initramfs rebuild did not run</source>
         <translation>Η ανακατασκευή του initramfs δεν λειτούργησε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27196"/>
+        <location filename="../src/MainWindow.cpp" line="27394"/>
         <source>EFI boot path repaired — changes were applied</source>
         <translation>Επισκευάστηκε η διαδρομή εκκίνησης EFI — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27197"/>
+        <location filename="../src/MainWindow.cpp" line="27395"/>
         <source>EFI boot path already correct — no changes</source>
         <translation>Η διαδρομή εκκίνησης EFI είναι ήδη σωστή — δεν υπάρχουν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27198"/>
+        <location filename="../src/MainWindow.cpp" line="27396"/>
         <source>EFI boot path repair failed</source>
         <translation>Η επισκευή διαδρομής εκκίνησης EFI απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27199"/>
+        <location filename="../src/MainWindow.cpp" line="27397"/>
         <source>EFI boot path repair not checked</source>
         <translation>Η επισκευή διαδρομής εκκίνησης EFI δεν έχει ελεγχθεί</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27200"/>
+        <location filename="../src/MainWindow.cpp" line="27398"/>
         <source>EFI boot path repair did not run</source>
         <translation>Η επισκευή διαδρομής εκκίνησης EFI δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27202"/>
+        <location filename="../src/MainWindow.cpp" line="27400"/>
         <source>GRUB configuration regenerated — changes were applied</source>
         <translation>Αναγεννημένη διαμόρφωση GRUB — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27203"/>
+        <location filename="../src/MainWindow.cpp" line="27401"/>
         <source>GRUB configuration already current — no changes</source>
         <translation>Διαμόρφωση του GRUB ήδη τρέχουσα — καμία μεταβολή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27204"/>
+        <location filename="../src/MainWindow.cpp" line="27402"/>
         <source>GRUB regeneration failed</source>
         <translation>Αποτυχία αναγέννησης GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27205"/>
+        <location filename="../src/MainWindow.cpp" line="27403"/>
         <source>GRUB regeneration not checked</source>
         <translation>Η αναγέννηση GRUB δεν ελέγχεται</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27206"/>
+        <location filename="../src/MainWindow.cpp" line="27404"/>
         <source>GRUB regeneration did not run</source>
         <translation>Η αναγέννηση GRUB δεν πραγματοποιήθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27208"/>
+        <location filename="../src/MainWindow.cpp" line="27406"/>
         <source>extlinux configuration regenerated — changes were applied</source>
         <translation>Αναγεννημένη διαμόρφωση extlinux — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27209"/>
+        <location filename="../src/MainWindow.cpp" line="27407"/>
         <source>extlinux configuration already current — no changes</source>
         <translation>Διαμόρφωση του extlinux ήδη τρέχουσα — καμία μεταβολή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27210"/>
+        <location filename="../src/MainWindow.cpp" line="27408"/>
         <source>extlinux regeneration failed</source>
         <translation>Αποτυχία αναγέννησης extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27211"/>
+        <location filename="../src/MainWindow.cpp" line="27409"/>
         <source>extlinux regeneration not checked</source>
         <translation>Η αναγέννηση του extlinux δεν ελέγχεται</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27212"/>
+        <location filename="../src/MainWindow.cpp" line="27410"/>
         <source>extlinux regeneration did not run</source>
         <translation>Η αναγέννηση του extlinux δεν πραγματοποιήθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27214"/>
+        <location filename="../src/MainWindow.cpp" line="27412"/>
         <source>file system repaired — changes were applied</source>
         <translation>Επισκευάστηκε το σύστημα αρχείων — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27215"/>
+        <location filename="../src/MainWindow.cpp" line="27413"/>
         <source>no file system errors found — no changes</source>
         <translation>δεν βρέθηκαν σφάλματα συστήματος αρχείων — δεν έγιναν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27216"/>
+        <location filename="../src/MainWindow.cpp" line="27414"/>
         <source>file system repair failed</source>
         <translation>Η επισκευή του συστήματος αρχείων απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27217"/>
+        <location filename="../src/MainWindow.cpp" line="27415"/>
         <source>not all filesystems were checked</source>
         <translation>δεν ελέγχθηκαν όλα τα συστήματα αρχείων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27218"/>
+        <location filename="../src/MainWindow.cpp" line="27416"/>
         <source>file system repair did not run</source>
         <translation>Η επισκευή του συστήματος αρχείων δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27220"/>
+        <location filename="../src/MainWindow.cpp" line="27418"/>
         <source>boot stack reconciled — changes were applied</source>
         <translation>Συμφιλίωση στοίβας εκκίνησης — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27221"/>
+        <location filename="../src/MainWindow.cpp" line="27419"/>
         <source>boot stack already current — no changes</source>
         <translation>στοίβα εκκίνησης ήδη τρέχουσα — καμία αλλαγή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27222"/>
+        <location filename="../src/MainWindow.cpp" line="27420"/>
         <source>boot stack repair failed</source>
         <translation>Η επισκευή στοίβας εκκίνησης απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27223"/>
+        <location filename="../src/MainWindow.cpp" line="27421"/>
         <source>boot stack not checked</source>
         <translation>Η στοίβα εκκίνησης δεν είναι ενεργοποιημένη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27224"/>
+        <location filename="../src/MainWindow.cpp" line="27422"/>
         <source>boot stack repair did not run</source>
         <translation>Η επισκευή στοίβας εκκίνησης δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27226"/>
+        <location filename="../src/MainWindow.cpp" line="27424"/>
         <source>validation completed — changes were applied</source>
         <translation>Ολοκληρώθηκε η επικύρωση — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27227"/>
+        <location filename="../src/MainWindow.cpp" line="27425"/>
         <source>validation is read-only — no changes</source>
         <translation>Η επικύρωση είναι μόνο για ανάγνωση — καμία αλλαγή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27228"/>
+        <location filename="../src/MainWindow.cpp" line="27426"/>
         <source>validation failed</source>
         <translation>Αποτυχία επικύρωσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27229"/>
+        <location filename="../src/MainWindow.cpp" line="27427"/>
         <source>validation not checked</source>
         <translation>η επικύρωση δεν έχει ελεγχθεί</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27230"/>
+        <location filename="../src/MainWindow.cpp" line="27428"/>
         <source>validation did not run</source>
         <translation>Η επικύρωση δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27232"/>
+        <location filename="../src/MainWindow.cpp" line="27430"/>
         <source>host boot default updated — changes were applied</source>
         <translation>Η προκαθορισμένη εκκίνηση υπολογιστή ενημερώθηκε — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27233"/>
+        <location filename="../src/MainWindow.cpp" line="27431"/>
         <source>host boot default already correct — no changes</source>
         <translation>προεπιλεγμένη εκκίνηση υπολογιστή ήδη σωστή — καμία αλλαγή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27234"/>
+        <location filename="../src/MainWindow.cpp" line="27432"/>
         <source>host boot default update failed</source>
         <translation>Η προκαθορισμένη ενημέρωση εκκίνησης υπολογιστή απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27235"/>
+        <location filename="../src/MainWindow.cpp" line="27433"/>
         <source>host boot default not checked</source>
         <translation>Η προκαθορισμένη εκκίνηση υπολογιστή δεν είναι ενεργοποιημένη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27236"/>
+        <location filename="../src/MainWindow.cpp" line="27434"/>
         <source>host boot default update did not run</source>
         <translation>Η προκαθορισμένη ενημέρωση εκκίνησης υπολογιστή δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27238"/>
+        <location filename="../src/MainWindow.cpp" line="27436"/>
         <source>firmware boot order updated — changes were applied</source>
         <translation>ενημερωμένη εντολή εκκίνησης firmware — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27239"/>
+        <location filename="../src/MainWindow.cpp" line="27437"/>
         <source>firmware boot order already current — no changes</source>
         <translation>εντολή εκκίνησης firmware ήδη τρέχουσα — καμία τροποποίηση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27240"/>
+        <location filename="../src/MainWindow.cpp" line="27438"/>
         <source>firmware boot order update failed</source>
         <translation>Αποτυχία ενημέρωσης εντολών εκκίνησης firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27241"/>
+        <location filename="../src/MainWindow.cpp" line="27439"/>
         <source>firmware boot order not checked</source>
         <translation>Η εντολή εκκίνησης του firmware δεν είναι ενεργοποιημένη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27242"/>
+        <location filename="../src/MainWindow.cpp" line="27440"/>
         <source>firmware boot order update did not run</source>
         <translation>Η ενημέρωση εντολής εκκίνησης του firmware δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27244"/>
+        <location filename="../src/MainWindow.cpp" line="27442"/>
         <source>firmware boot entry deleted — changes were applied</source>
         <translation>διαγραφή εισόδου εκκίνησης firmware — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27245"/>
+        <location filename="../src/MainWindow.cpp" line="27443"/>
         <source>firmware boot entry was already absent — no changes</source>
         <translation>Η είσοδος εκκίνησης firmware ήταν ήδη απούσα — καμία αλλαγή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27246"/>
+        <location filename="../src/MainWindow.cpp" line="27444"/>
         <source>firmware boot entry delete failed</source>
         <translation>Αποτυχία διαγραφής καταχώρησης εκκίνησης firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27247"/>
-        <location filename="../src/MainWindow.cpp" line="27253"/>
+        <location filename="../src/MainWindow.cpp" line="27445"/>
+        <location filename="../src/MainWindow.cpp" line="27451"/>
         <source>firmware boot entry not checked</source>
         <translation>Η εγγραφή εκκίνησης του firmware δεν είναι ενεργοποιημένη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27248"/>
+        <location filename="../src/MainWindow.cpp" line="27446"/>
         <source>firmware boot entry delete did not run</source>
         <translation>Η διαγραφή καταχώρησης εκκίνησης firmware δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27250"/>
+        <location filename="../src/MainWindow.cpp" line="27448"/>
         <source>firmware boot entry renamed — changes were applied</source>
         <translation>μετονομασία εκκίνησης firmware — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27251"/>
+        <location filename="../src/MainWindow.cpp" line="27449"/>
         <source>firmware boot entry label already correct — no changes</source>
         <translation>ετικέτα εισόδου εκκίνησης firmware ήδη σωστή — καμία αλλαγή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27252"/>
+        <location filename="../src/MainWindow.cpp" line="27450"/>
         <source>firmware boot entry rename failed</source>
         <translation>Αποτυχία μετονομασίας εκκίνησης firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27254"/>
+        <location filename="../src/MainWindow.cpp" line="27452"/>
         <source>firmware boot entry rename did not run</source>
         <translation>Η μετονομασία εκκίνησης του firmware δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27256"/>
+        <location filename="../src/MainWindow.cpp" line="27454"/>
         <source>repair successful — changes were applied</source>
         <translation>Επιτυχής επισκευή — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27257"/>
+        <location filename="../src/MainWindow.cpp" line="27455"/>
         <source>no repair needed — no changes were detected</source>
         <translation>δεν απαιτείται επισκευή — δεν εντοπίστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27258"/>
+        <location filename="../src/MainWindow.cpp" line="27456"/>
         <source>repair failed</source>
         <translation>η επισκευή απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27259"/>
+        <location filename="../src/MainWindow.cpp" line="27457"/>
         <source>not checked — no repair was attempted</source>
         <translation>δεν ελέγχθηκε — δεν επιχειρήθηκε επισκευή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27260"/>
+        <location filename="../src/MainWindow.cpp" line="27458"/>
         <source>repair did not run</source>
         <translation>η επισκευή δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27272"/>
+        <location filename="../src/MainWindow.cpp" line="27470"/>
         <source>%1 modules rebuilt — changes were applied</source>
         <translation>%1 μονάδες ανακατασκευάστηκαν — εφαρμόστηκαν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27273"/>
+        <location filename="../src/MainWindow.cpp" line="27471"/>
         <source>%1 modules already current — no changes</source>
         <translation>%1 ενότητες ήδη τρέχουσες — καμία αλλαγή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27274"/>
+        <location filename="../src/MainWindow.cpp" line="27472"/>
         <source>%1 rebuild failed</source>
         <translation>Η ανακατασκευή %1 απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27275"/>
+        <location filename="../src/MainWindow.cpp" line="27473"/>
         <source>%1 rebuild not checked</source>
         <translation>Η ανακατασκευή %1 δεν ελέγχθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27276"/>
+        <location filename="../src/MainWindow.cpp" line="27474"/>
         <source>%1 rebuild did not run</source>
         <translation>Η ανακατασκευή %1 δεν εκτελέστηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27332"/>
-        <location filename="../src/MainWindow.cpp" line="27386"/>
+        <location filename="../src/MainWindow.cpp" line="27530"/>
+        <location filename="../src/MainWindow.cpp" line="27584"/>
         <source>aborted — stopped at your request</source>
         <translation>ματαιώθηκε — σταμάτησε κατόπιν αιτήματός σας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27348"/>
+        <location filename="../src/MainWindow.cpp" line="27546"/>
         <source>the privileged helper reported a failure</source>
         <translation>ο προνομιούχος βοηθός ανέφερε αποτυχία</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27371"/>
-        <location filename="../src/MainWindow.cpp" line="27456"/>
-        <location filename="../src/MainWindow.cpp" line="27471"/>
-        <location filename="../src/MainWindow.cpp" line="27485"/>
+        <location filename="../src/MainWindow.cpp" line="27569"/>
+        <location filename="../src/MainWindow.cpp" line="27654"/>
+        <location filename="../src/MainWindow.cpp" line="27669"/>
+        <location filename="../src/MainWindow.cpp" line="27683"/>
         <source>unknown</source>
         <translation>άγνωστο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27444"/>
+        <location filename="../src/MainWindow.cpp" line="27642"/>
         <source>✓ %1 successful · ✗ %2 failed · ▪ %3 no repair needed</source>
         <translation>✓ %1 επιτυχής · ✗ %2 απέτυχε · ▪ %3 δεν χρειάζεται επισκευή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27460"/>
-        <location filename="../src/MainWindow.cpp" line="27475"/>
-        <location filename="../src/MainWindow.cpp" line="27489"/>
+        <location filename="../src/MainWindow.cpp" line="27658"/>
+        <location filename="../src/MainWindow.cpp" line="27673"/>
+        <location filename="../src/MainWindow.cpp" line="27687"/>
         <source>see the %1 stage line</source>
         <translation>δείτε τη γραμμή σταδίου %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27461"/>
-        <location filename="../src/MainWindow.cpp" line="27476"/>
-        <location filename="../src/MainWindow.cpp" line="27490"/>
+        <location filename="../src/MainWindow.cpp" line="27659"/>
+        <location filename="../src/MainWindow.cpp" line="27674"/>
+        <location filename="../src/MainWindow.cpp" line="27688"/>
         <source>see the stage lines for %1</source>
         <translation>δείτε τις γραμμές σταδίου για %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27462"/>
+        <location filename="../src/MainWindow.cpp" line="27660"/>
         <source> · ▪ %1 not checked — %2</source>
         <translation>· Δεν ελέγχθηκε το ▪ %1 — %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27477"/>
+        <location filename="../src/MainWindow.cpp" line="27675"/>
         <source> · ▪ %1 not run — %2</source>
         <translation>· Δεν εκτελείται το ▪ %1 — %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27495"/>
+        <location filename="../src/MainWindow.cpp" line="27693"/>
         <source> — review the failed stages in Logs.</source>
         <translation>— να επανεξετάσει τα αποτυχημένα στάδια στο Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27501"/>
+        <location filename="../src/MainWindow.cpp" line="27699"/>
         <source> — the plan was stopped at your request.</source>
         <translation>— το σχέδιο σταμάτησε κατόπιν αιτήματός σας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27503"/>
+        <location filename="../src/MainWindow.cpp" line="27701"/>
         <source> — the plan stopped before any stage completed.</source>
         <translation>— το σχέδιο σταμάτησε πριν από την ολοκλήρωση οποιουδήποτε σταδίου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27505"/>
+        <location filename="../src/MainWindow.cpp" line="27703"/>
         <source> — no changes were applied; some checks were skipped.</source>
         <translation>— δεν εφαρμόστηκαν αλλαγές· παραλείφθηκαν ορισμένοι έλεγχοι.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27507"/>
+        <location filename="../src/MainWindow.cpp" line="27705"/>
         <source> — no repair was needed; cached diagnostics remain valid.</source>
         <translation>— δεν χρειάσθηκε επισκευή· τα κρυφά διαγνωστικά παραμένουν έγκυρα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27509"/>
+        <location filename="../src/MainWindow.cpp" line="27707"/>
         <source> — changes were applied.</source>
         <translation>— εφαρμόστηκαν αλλαγές.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27701"/>
+        <location filename="../src/MainWindow.cpp" line="27899"/>
         <source>repair failed after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>η επισκευή απέτυχε μετά από μια ενέργεια τροποποίησης. Αναγεννήστε τα διαγνωστικά πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27703"/>
-        <location filename="../src/MainWindow.cpp" line="37126"/>
+        <location filename="../src/MainWindow.cpp" line="27901"/>
+        <location filename="../src/MainWindow.cpp" line="37330"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>το επιλεγμένο σύστημα τροποποιήθηκε με ενέργεια επισκευής. Αναγεννήστε τα διαγνωστικά πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27705"/>
-        <location filename="../src/MainWindow.cpp" line="28070"/>
-        <location filename="../src/MainWindow.cpp" line="28134"/>
-        <location filename="../src/MainWindow.cpp" line="37127"/>
+        <location filename="../src/MainWindow.cpp" line="27903"/>
+        <location filename="../src/MainWindow.cpp" line="28268"/>
+        <location filename="../src/MainWindow.cpp" line="28332"/>
+        <location filename="../src/MainWindow.cpp" line="37331"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>το επιλεγμένο σύστημα τροποποιήθηκε με ενέργεια επισκευής. Σταθερά λανθάνοντα διαγνωστικά τμήματα: %1. Θα αναγεννηθούν αυτόματα πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27707"/>
+        <location filename="../src/MainWindow.cpp" line="27905"/>
         <source>capability evidence re-probed after a package install that made no package changes. Stale cached diagnostic sections: %1. They will be regenerated automatically.</source>
         <translation>Αποδεικτικά στοιχεία ικανότητας που αποδείχθηκαν ξανά μετά την εγκατάσταση ενός πακέτου που δεν έκανε αλλαγές στο πακέτο. Σταθερά λανθάνοντα διαγνωστικά τμήματα: %1. Θα αναγεννηθούν αυτόματα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28199"/>
+        <location filename="../src/MainWindow.cpp" line="28397"/>
         <source>selected system was modified by a shell command. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>Το επιλεγμένο σύστημα τροποποιήθηκε με εντολή Shell. Σταθερά λανθάνοντα διαγνωστικά τμήματα: %1. Θα αναγεννηθούν αυτόματα πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28277"/>
+        <location filename="../src/MainWindow.cpp" line="28480"/>
         <source>Automatic running-host diagnostics regeneration skipped: Host Maintenance is not active.</source>
         <translation>Αυτόματη αναγέννηση διαγνωστικών running-host παραλείψει: Συντήρηση υποδοχής δεν είναι ενεργή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28306"/>
+        <location filename="../src/MainWindow.cpp" line="28509"/>
         <source>Regenerating target diagnostics</source>
         <translation>Επαναδημιουργία διαγνωστικών στόχων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28307"/>
+        <location filename="../src/MainWindow.cpp" line="28510"/>
         <source>Regenerating running-host diagnostics</source>
         <translation>Επαναδημιουργία διαγνωστικών δρομέων-ξενιστών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28321"/>
-        <location filename="../src/MainWindow.cpp" line="29248"/>
+        <location filename="../src/MainWindow.cpp" line="28524"/>
+        <location filename="../src/MainWindow.cpp" line="29461"/>
         <source>Running…</source>
         <translation>Εκτέλεση…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17996"/>
-        <location filename="../src/MainWindow.cpp" line="28323"/>
-        <location filename="../src/MainWindow.cpp" line="29330"/>
+        <location filename="../src/MainWindow.cpp" line="18072"/>
+        <location filename="../src/MainWindow.cpp" line="28526"/>
+        <location filename="../src/MainWindow.cpp" line="29543"/>
         <source>Running Target diagnostics…</source>
         <translation>Εκτέλεση διαγνωστικών στόχων…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17995"/>
-        <location filename="../src/MainWindow.cpp" line="28323"/>
-        <location filename="../src/MainWindow.cpp" line="29330"/>
+        <location filename="../src/MainWindow.cpp" line="18071"/>
+        <location filename="../src/MainWindow.cpp" line="28526"/>
+        <location filename="../src/MainWindow.cpp" line="29543"/>
         <source>Running Host diagnostics…</source>
         <translation>Εκτέλεση διαγνωστικών υπολογιστών…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28406"/>
-        <location filename="../src/MainWindow.cpp" line="28520"/>
-        <location filename="../src/MainWindow.cpp" line="28748"/>
-        <location filename="../src/MainWindow.cpp" line="29424"/>
+        <location filename="../src/MainWindow.cpp" line="28609"/>
+        <location filename="../src/MainWindow.cpp" line="28726"/>
+        <location filename="../src/MainWindow.cpp" line="28960"/>
+        <location filename="../src/MainWindow.cpp" line="29637"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
         <translation>Απορρίφθηκε %1 διαγνωστικά επειδή το ενεργό πεδίο εφαρμογής άλλαξε ενώ το αίτημα έτρεχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28415"/>
-        <location filename="../src/MainWindow.cpp" line="28525"/>
-        <location filename="../src/MainWindow.cpp" line="28753"/>
-        <location filename="../src/MainWindow.cpp" line="29434"/>
+        <location filename="../src/MainWindow.cpp" line="28618"/>
+        <location filename="../src/MainWindow.cpp" line="28731"/>
+        <location filename="../src/MainWindow.cpp" line="28965"/>
+        <location filename="../src/MainWindow.cpp" line="29647"/>
         <source>scope changed during diagnostics</source>
         <translation>το πεδίο εφαρμογής άλλαξε κατά τη διάρκεια των διαγνωστικών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28435"/>
-        <location filename="../src/MainWindow.cpp" line="28546"/>
+        <location filename="../src/MainWindow.cpp" line="28639"/>
+        <location filename="../src/MainWindow.cpp" line="28753"/>
         <source>Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Τα διαγνωστικά που εκτελέστηκαν ακυρώθηκαν από το χρήστη. Εκτελέστε τα διαγνωστικά και πάλι πριν από οποιαδήποτε επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28445"/>
+        <location filename="../src/MainWindow.cpp" line="28650"/>
         <source>The multi-section diagnostics regeneration failed; the requested sections stay stale.</source>
         <translation>Η αναγέννηση διαγνωστικών πολλαπλών τμημάτων απέτυχε, τα τμήματα που ζητήθηκαν παραμένουν μπαγιάτικα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28476"/>
-        <location filename="../src/MainWindow.cpp" line="28605"/>
-        <location filename="../src/MainWindow.cpp" line="28939"/>
+        <location filename="../src/MainWindow.cpp" line="28682"/>
+        <location filename="../src/MainWindow.cpp" line="28813"/>
+        <location filename="../src/MainWindow.cpp" line="29151"/>
         <source>%1 diagnostic run: %2</source>
         <translation>%1 διαγνωστικό τρέξιμο: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12696"/>
-        <location filename="../src/MainWindow.cpp" line="12999"/>
-        <location filename="../src/MainWindow.cpp" line="28407"/>
-        <location filename="../src/MainWindow.cpp" line="28477"/>
-        <location filename="../src/MainWindow.cpp" line="28521"/>
-        <location filename="../src/MainWindow.cpp" line="28606"/>
-        <location filename="../src/MainWindow.cpp" line="28707"/>
-        <location filename="../src/MainWindow.cpp" line="28749"/>
-        <location filename="../src/MainWindow.cpp" line="28939"/>
-        <location filename="../src/MainWindow.cpp" line="29425"/>
-        <location filename="../src/MainWindow.cpp" line="29463"/>
-        <location filename="../src/MainWindow.cpp" line="29675"/>
+        <location filename="../src/MainWindow.cpp" line="12772"/>
+        <location filename="../src/MainWindow.cpp" line="13075"/>
+        <location filename="../src/MainWindow.cpp" line="28610"/>
+        <location filename="../src/MainWindow.cpp" line="28683"/>
+        <location filename="../src/MainWindow.cpp" line="28727"/>
+        <location filename="../src/MainWindow.cpp" line="28814"/>
+        <location filename="../src/MainWindow.cpp" line="28919"/>
+        <location filename="../src/MainWindow.cpp" line="28961"/>
+        <location filename="../src/MainWindow.cpp" line="29151"/>
+        <location filename="../src/MainWindow.cpp" line="29638"/>
+        <location filename="../src/MainWindow.cpp" line="29685"/>
+        <location filename="../src/MainWindow.cpp" line="29897"/>
         <source>Target</source>
         <translation>Στόχος</translation>
     </message>
@@ -13609,7 +13635,7 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9550"/>
-        <location filename="../src/MainWindow.cpp" line="15355"/>
+        <location filename="../src/MainWindow.cpp" line="15431"/>
         <source>Best component visible before privileged probing.</source>
         <translation>Το καλύτερο στοιχείο ορατό πριν από την προνομιακή εξέταση.</translation>
     </message>
@@ -13676,8 +13702,8 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="11281"/>
         <location filename="../src/MainWindow.cpp" line="11433"/>
-        <location filename="../src/MainWindow.cpp" line="12698"/>
-        <location filename="../src/MainWindow.cpp" line="13001"/>
+        <location filename="../src/MainWindow.cpp" line="12774"/>
+        <location filename="../src/MainWindow.cpp" line="13077"/>
         <source>Save</source>
         <translation>Αποθήκευση</translation>
     </message>
@@ -13687,116 +13713,117 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
         <translation>Εναλλαγή του επιλογέα προβολής στο μενού Εκκίνηση για να απαριθμήσετε μόνο το μενού εκκίνησης του τρέχοντος πεδίου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11764"/>
+        <location filename="../src/MainWindow.cpp" line="11777"/>
         <source>No UEFI firmware boot entries were found — this system is BIOS/legacy or lacks efibootmgr, so there is no firmware boot order to manage.</source>
         <translation>Δεν βρέθηκαν καταχωρήσεις εκκίνησης firmware UEFI — αυτό το σύστημα είναι BIOS/legacy ή στερείται efibootmgr, έτσι δεν υπάρχει εντολή εκκίνησης firmware για τη διαχείριση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11807"/>
+        <location filename="../src/MainWindow.cpp" line="11820"/>
         <source>Loading boot menu</source>
         <translation>Φόρτωση μενού εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11831"/>
-        <location filename="../src/MainWindow.cpp" line="11883"/>
-        <location filename="../src/MainWindow.cpp" line="11915"/>
+        <location filename="../src/MainWindow.cpp" line="11838"/>
+        <location filename="../src/MainWindow.cpp" line="11858"/>
+        <location filename="../src/MainWindow.cpp" line="11919"/>
+        <location filename="../src/MainWindow.cpp" line="11953"/>
         <source>List boot menu</source>
         <translation>Λίστα μενού εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11853"/>
+        <location filename="../src/MainWindow.cpp" line="11880"/>
         <source>The boot menu could not be loaded. See Logs for details.</source>
         <translation>Το μενού εκκίνησης δεν ήταν δυνατό να φορτωθεί. Δείτε τα αρχεία καταγραφής για λεπτομέρειες.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11955"/>
+        <location filename="../src/MainWindow.cpp" line="11993"/>
         <source>No boot menu entries were found.</source>
         <translation>Δε βρέθηκαν καταχωρήσεις μενού εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11905"/>
-        <location filename="../src/MainWindow.cpp" line="11937"/>
+        <location filename="../src/MainWindow.cpp" line="11943"/>
         <location filename="../src/MainWindow.cpp" line="11975"/>
+        <location filename="../src/MainWindow.cpp" line="12013"/>
         <source>Loaded %1 boot menu entries.</source>
         <translation>Φόρτωση καταχωρήσεων μενού εκκίνησης %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12039"/>
+        <location filename="../src/MainWindow.cpp" line="12077"/>
         <source>Renamed to &quot;%1&quot; — Save applies it.</source>
         <translation>Μετονομασία σε &quot;%1&quot; — Αποθήκευση εφαρμόζεται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12391"/>
+        <location filename="../src/MainWindow.cpp" line="12444"/>
         <source>Boot menu on %1</source>
         <translation>Μενού εκκίνησης στο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12413"/>
+        <location filename="../src/MainWindow.cpp" line="12466"/>
         <source>%1 boot menu entries loaded read-only.</source>
         <translation>Οι καταχωρήσεις μενού εκκίνησης %1 φορτώθηκαν μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12416"/>
+        <location filename="../src/MainWindow.cpp" line="12469"/>
         <source>%1 boot menu viewing is available. Load Menu to list the boot menu read-only.</source>
         <translation>Η προβολή μενού εκκίνησης %1 είναι διαθέσιμη. Φόρτωση μενού για τη λίστα μόνο για το μενού εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12426"/>
+        <location filename="../src/MainWindow.cpp" line="12479"/>
         <source>%1 firmware boot entries loaded. Reorder rows, edit labels or mark an entry for deletion, then Save to apply all changes.</source>
         <translation>Οι καταχωρήσεις εκκίνησης %1 φορτώθηκαν. Αναπαραγγείλτε σειρές, επεξεργαστείτε ετικέτες ή σημειώστε μια καταχώρηση για διαγραφή, στη συνέχεια αποθηκεύστε για να εφαρμόσετε όλες τις αλλαγές.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12459"/>
+        <location filename="../src/MainWindow.cpp" line="12512"/>
         <source>Load the %1 boot menu read-only.</source>
         <translation>Φόρτωση μόνο του μενού εκκίνησης %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12553"/>
+        <location filename="../src/MainWindow.cpp" line="12606"/>
         <source>No pending firmware boot entry changes. Reorder rows, edit labels or mark an entry for deletion first.</source>
         <translation>Δεν εκκρεμούν αλλαγές εισόδου εκκίνησης firmware. Επαναπαραγγείλτε σειρές, επεξεργαστείτε ετικέτες ή σημειώστε μια καταχώρηση για διαγραφή πρώτα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12619"/>
+        <location filename="../src/MainWindow.cpp" line="12695"/>
         <source>Save firmware boot entry changes unavailable</source>
         <translation>Αποθήκευση αλλαγών εισόδου εκκίνησης firmware μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12623"/>
+        <location filename="../src/MainWindow.cpp" line="12699"/>
         <source>Load boot entries before saving changes.</source>
         <translation>Φόρτωση καταχωρήσεων εκκίνησης πριν την αποθήκευση αλλαγών.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12637"/>
+        <location filename="../src/MainWindow.cpp" line="12713"/>
         <source>No pending firmware boot entry changes to save.</source>
         <translation>Δεν υπάρχουν εν αναμονή αλλαγές εισόδου εκκίνησης firmware για αποθήκευση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12679"/>
+        <location filename="../src/MainWindow.cpp" line="12755"/>
         <source>Reorder firmware boot order to: %1</source>
         <translation>Παραγγελία εκκίνησης firmware σε: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12683"/>
+        <location filename="../src/MainWindow.cpp" line="12759"/>
         <source>Delete Boot%1 (%2)</source>
         <translation>Διαγραφή μποτών%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12689"/>
+        <location filename="../src/MainWindow.cpp" line="12765"/>
         <source>Rename Boot%1 (%2) to &quot;%3&quot;</source>
         <translation>Μετονομασία του Boot%1 (%2) σε &quot;%3&quot;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12694"/>
+        <location filename="../src/MainWindow.cpp" line="12770"/>
         <source>Save firmware boot entry changes</source>
         <translation>Αποθήκευση αλλαγών εισόδου εκκίνησης firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12693"/>
+        <location filename="../src/MainWindow.cpp" line="12769"/>
         <source>Apply all pending firmware boot entry changes?</source>
         <translation>Εφαρμογή όλων των εν αναμονή αλλαγών εκκίνησης του firmware;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12695"/>
+        <location filename="../src/MainWindow.cpp" line="12771"/>
         <source>%1 disk: %2
 Root: %3
 
@@ -13811,59 +13838,59 @@ Each change runs through the verified helper, which re-checks the entry, writes 
 Κάθε αλλαγή περνά από τον επαληθευμένο βοηθό, ο οποίος ελέγχει εκ νέου την καταχώρηση, την γράφει, την διαβάζει πίσω και αποκαθιστά την προηγούμενη κατάσταση σε κάθε αναντιστοιχία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12696"/>
-        <location filename="../src/MainWindow.cpp" line="12999"/>
-        <location filename="../src/MainWindow.cpp" line="14128"/>
-        <location filename="../src/MainWindow.cpp" line="28407"/>
-        <location filename="../src/MainWindow.cpp" line="28477"/>
-        <location filename="../src/MainWindow.cpp" line="28521"/>
-        <location filename="../src/MainWindow.cpp" line="28606"/>
-        <location filename="../src/MainWindow.cpp" line="28707"/>
-        <location filename="../src/MainWindow.cpp" line="28749"/>
-        <location filename="../src/MainWindow.cpp" line="28939"/>
-        <location filename="../src/MainWindow.cpp" line="29425"/>
-        <location filename="../src/MainWindow.cpp" line="29463"/>
-        <location filename="../src/MainWindow.cpp" line="29675"/>
+        <location filename="../src/MainWindow.cpp" line="12772"/>
+        <location filename="../src/MainWindow.cpp" line="13075"/>
+        <location filename="../src/MainWindow.cpp" line="14204"/>
+        <location filename="../src/MainWindow.cpp" line="28610"/>
+        <location filename="../src/MainWindow.cpp" line="28683"/>
+        <location filename="../src/MainWindow.cpp" line="28727"/>
+        <location filename="../src/MainWindow.cpp" line="28814"/>
+        <location filename="../src/MainWindow.cpp" line="28919"/>
+        <location filename="../src/MainWindow.cpp" line="28961"/>
+        <location filename="../src/MainWindow.cpp" line="29151"/>
+        <location filename="../src/MainWindow.cpp" line="29638"/>
+        <location filename="../src/MainWindow.cpp" line="29685"/>
+        <location filename="../src/MainWindow.cpp" line="29897"/>
         <source>Host</source>
         <translation>Υπολογιστής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12717"/>
+        <location filename="../src/MainWindow.cpp" line="12793"/>
         <source>Save firmware boot order</source>
         <translation>Αποθήκευση εντολής εκκίνησης firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12739"/>
+        <location filename="../src/MainWindow.cpp" line="12815"/>
         <source>reorder: %1</source>
         <translation>αναδιάταξη: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12768"/>
+        <location filename="../src/MainWindow.cpp" line="12844"/>
         <source>delete Boot%1: %2</source>
         <translation>διαγραφή μποτών%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12798"/>
+        <location filename="../src/MainWindow.cpp" line="12874"/>
         <source>rename Boot%1: %2</source>
         <translation>μετονομασία του Boot%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12828"/>
+        <location filename="../src/MainWindow.cpp" line="12904"/>
         <source>Firmware boot entry changes saved.</source>
         <translation>Οι αλλαγές εισόδου εκκίνησης firmware αποθηκεύονται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12853"/>
+        <location filename="../src/MainWindow.cpp" line="12929"/>
         <source>Firmware boot entry changes failed: %1</source>
         <translation>Αποτυχία αλλαγών εισόδου εκκίνησης firmware: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12855"/>
+        <location filename="../src/MainWindow.cpp" line="12931"/>
         <source>Firmware boot entry changes failed</source>
         <translation>Αποτυχία αλλαγών εισόδου εκκίνησης Firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12855"/>
+        <location filename="../src/MainWindow.cpp" line="12931"/>
         <source>One or more firmware boot entry changes failed:
 %1
 
@@ -13874,83 +13901,83 @@ Pending changes were kept so you can retry. Full helper output is available in L
 Οι εν αναμονή αλλαγές κρατήθηκαν ώστε να μπορέσεις να ξαναπροσπαθήσεις. Πλήρης έξοδος βοηθού είναι διαθέσιμη σε Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13114"/>
+        <location filename="../src/MainWindow.cpp" line="13190"/>
         <source>Deletion of Boot%1 cancelled.</source>
         <translation>Η διαγραφή του Boot%1 ακυρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13121"/>
+        <location filename="../src/MainWindow.cpp" line="13197"/>
         <source>Boot%1 marked for deletion — press Save to apply.</source>
         <translation>Boot%1 σημειώνονται για διαγραφή — πιέστε Αποθήκευση για εφαρμογή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13182"/>
+        <location filename="../src/MainWindow.cpp" line="13258"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
         <translation>Boot%1 μετονομασία σε στάδιο — πατήστε Αποθήκευση για εφαρμογή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13347"/>
+        <location filename="../src/MainWindow.cpp" line="13423"/>
         <source>Clear the command output window.</source>
         <translation>Καθαρίστε το παράθυρο εξόδου εντολών.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13459"/>
-        <location filename="../src/MainWindow.cpp" line="23063"/>
+        <location filename="../src/MainWindow.cpp" line="13535"/>
+        <location filename="../src/MainWindow.cpp" line="23220"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
         <translation>Αντιγραφή σταδίων και επαλήθευση τους.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13568"/>
+        <location filename="../src/MainWindow.cpp" line="13644"/>
         <source>Smart mode validates UID/GID mapping and falls back to the destination owner.</source>
         <translation>Η έξυπνη λειτουργία επικυρώνει τη χαρτογράφηση UID/GID και επιστρέφει στον ιδιοκτήτη προορισμού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13762"/>
+        <location filename="../src/MainWindow.cpp" line="13838"/>
         <source>Save the application log to a file.</source>
         <translation>Αποθήκευση της καταγραφής εφαρμογής σε ένα αρχείο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13763"/>
+        <location filename="../src/MainWindow.cpp" line="13839"/>
         <source>Clear the on-screen action register.</source>
         <translation>Καθαρίστε το μητρώο ενεργειών στην οθόνη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13798"/>
+        <location filename="../src/MainWindow.cpp" line="13874"/>
         <source>Start a new session log file.</source>
         <translation>Έναρξη νέου αρχείου καταγραφής συνεδρίας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13799"/>
+        <location filename="../src/MainWindow.cpp" line="13875"/>
         <source>Delete the selected session log.</source>
         <translation>Διαγραφή της επιλεγμένης καταγραφής συνεδρίας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13800"/>
+        <location filename="../src/MainWindow.cpp" line="13876"/>
         <source>Refresh the session log list.</source>
         <translation>Ανανέωση της λίστας καταγραφής συνεδρίας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13830"/>
+        <location filename="../src/MainWindow.cpp" line="13906"/>
         <source>Fuzzy filter; a term starting with @ selects a whole diagnostic section.</source>
         <translation>Ασαφές φίλτρο; ένας όρος που ξεκινά με @ επιλέγει ένα ολόκληρο διαγνωστικό τμήμα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13856"/>
+        <location filename="../src/MainWindow.cpp" line="13932"/>
         <source>Filter the log by entry kind.</source>
         <translation>Φιλτράρετε το αρχείο καταγραφής κατά είδος εισόδου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14053"/>
+        <location filename="../src/MainWindow.cpp" line="14129"/>
         <source>Read-only check of root, /boot, ESP and /home, then per-device repair.</source>
         <translation>Έλεγχος μόνο ανάγνωσης της ρίζας, /boot, ESP και /home, στη συνέχεια ανά συσκευή επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14027"/>
+        <location filename="../src/MainWindow.cpp" line="14103"/>
         <source>Regenerate cached diagnostics after repairs or target changes.</source>
         <translation>Επαναδημιουργία κρυφών διαγνωστικών μετά από επισκευές ή αλλαγές στόχου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14287"/>
+        <location filename="../src/MainWindow.cpp" line="14363"/>
         <source>Re-probe the available repair capabilities.</source>
         <translation>Ανακαλύψτε τις διαθέσιμες δυνατότητες επισκευής.</translation>
     </message>
@@ -13960,871 +13987,871 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>Αριθμός της ενέργειας (0 = Εγκατάλειψη)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19298"/>
+        <location filename="../src/MainWindow.cpp" line="19374"/>
         <source>Committed repair target: %1</source>
         <translation>Δεσμευμένος στόχος επισκευής: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19383"/>
+        <location filename="../src/MainWindow.cpp" line="19459"/>
         <source>List host root snapshots read-only.</source>
         <translation>Λίστα root στιγμιότυπα για ανάγνωση μόνο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19384"/>
+        <location filename="../src/MainWindow.cpp" line="19460"/>
         <source>List root snapshots read-only.</source>
         <translation>Λίστα στιγμιότυπα ρίζας μόνο για ανάγνωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19418"/>
+        <location filename="../src/MainWindow.cpp" line="19494"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the boot stack.</source>
         <translation>Επικυρώστε ένα σχέδιο επαναφοράς, προωθήστε ένα έγγραφο αντίγραφο στο @, και συμφιλιώστε τη στοίβα εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19419"/>
+        <location filename="../src/MainWindow.cpp" line="19495"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the bootloader.</source>
         <translation>Επικυρώστε ένα σχέδιο επαναφοράς, προωθήστε ένα έγγραφο αντίγραφο στο @, και συμφιλιώστε τον φορτωτή εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20141"/>
+        <location filename="../src/MainWindow.cpp" line="20217"/>
         <source>Snapshot #%1 · %2</source>
         <translation>Στιγμιότυπο #%1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22948"/>
-        <location filename="../src/MainWindow.cpp" line="23024"/>
+        <location filename="../src/MainWindow.cpp" line="23105"/>
+        <location filename="../src/MainWindow.cpp" line="23181"/>
         <source>Absolute path inside the repaired system, e.g. /home/user/document.txt.</source>
         <translation>Απόλυτη διαδρομή μέσα στο επισκευασμένο σύστημα, π.χ. /home/user/document.txt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22977"/>
-        <location filename="../src/MainWindow.cpp" line="23043"/>
+        <location filename="../src/MainWindow.cpp" line="23134"/>
+        <location filename="../src/MainWindow.cpp" line="23200"/>
         <source>Browse read-only and choose an absolute destination path.</source>
         <translation>Περιήγηση μόνο για ανάγνωση και επιλέξτε μια απόλυτη διαδρομή προορισμού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23738"/>
+        <location filename="../src/MainWindow.cpp" line="23895"/>
         <source>Commands stay disabled until diagnostics generation completes.</source>
         <translation>Οι εντολές παραμένουν απενεργοποιημένες μέχρι να ολοκληρωθεί η παραγωγή διαγνωστικών.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26348"/>
+        <location filename="../src/MainWindow.cpp" line="26546"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
         <translation>Επαναφορά του %1 του ξενιστή και τοποθετήστε το πρώτα στο BootOrder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26349"/>
+        <location filename="../src/MainWindow.cpp" line="26547"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
         <translation>Επαναφορά του %1 του υπολογιστή και να το κάνει το προκαθορισμένο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28656"/>
+        <location filename="../src/MainWindow.cpp" line="28868"/>
         <source>A privileged operation is already running; the diagnostic was not started. Try again when it finishes.</source>
         <translation>Μια προνομιακή λειτουργία εκτελείται ήδη· το διαγνωστικό δεν ξεκίνησε. Ξαναπροσπάθησε όταν τελειώσει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28672"/>
-        <location filename="../src/MainWindow.cpp" line="29199"/>
+        <location filename="../src/MainWindow.cpp" line="28884"/>
+        <location filename="../src/MainWindow.cpp" line="29411"/>
         <source>Host diagnostic refused: %1</source>
         <translation>Host διαγνωστικό αρνήθηκε: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24607"/>
-        <location filename="../src/MainWindow.cpp" line="24690"/>
-        <location filename="../src/MainWindow.cpp" line="28676"/>
-        <location filename="../src/MainWindow.cpp" line="29203"/>
+        <location filename="../src/MainWindow.cpp" line="24764"/>
+        <location filename="../src/MainWindow.cpp" line="24847"/>
+        <location filename="../src/MainWindow.cpp" line="28888"/>
+        <location filename="../src/MainWindow.cpp" line="29415"/>
         <source>Host Maintenance required</source>
         <translation>Απαιτείται συντήρηση υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28956"/>
-        <location filename="../src/MainWindow.cpp" line="29213"/>
+        <location filename="../src/MainWindow.cpp" line="29168"/>
+        <location filename="../src/MainWindow.cpp" line="29425"/>
         <source>No repair target selected</source>
         <translation>Δεν επιλέχθηκε στόχος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28963"/>
+        <location filename="../src/MainWindow.cpp" line="29175"/>
         <source>Read target configuration</source>
         <translation>Ανάγνωση ρυθμίσεων προορισμού</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28967"/>
+        <location filename="../src/MainWindow.cpp" line="29179"/>
         <source>Configuration unavailable</source>
         <translation>unavailable μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28978"/>
+        <location filename="../src/MainWindow.cpp" line="29190"/>
         <source>Edit target %1</source>
         <translation>Επεξεργασία στόχου %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28981"/>
+        <location filename="../src/MainWindow.cpp" line="29193"/>
         <source>Edit this target file through the guarded administrator helper. A successful save invalidates cached diagnostics; rerun diagnostics before repair. Generated files such as /boot/grub/grub.cfg may be replaced by the next bootloader update.</source>
         <translation>Επεξεργασία αυτού του αρχείου στόχου μέσω του φυλασσόμενου βοηθού διαχειριστή. Μια επιτυχής αποθήκευση ακυρώνει cached διαγνωστικά? επανεκκίνηση διαγνωστικά πριν την επισκευή. Δημιουργημένα αρχεία όπως το /boot/grub/grub.cfg μπορεί να αντικατασταθεί από την επόμενη ενημέρωση bootloader.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28997"/>
+        <location filename="../src/MainWindow.cpp" line="29209"/>
         <source>Save Target File</source>
         <translation>Αποθήκευση αρχείου προορισμού</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29001"/>
-        <location filename="../src/MainWindow.cpp" line="29040"/>
+        <location filename="../src/MainWindow.cpp" line="29213"/>
+        <location filename="../src/MainWindow.cpp" line="29252"/>
         <source>Write target configuration</source>
         <translation>Εγγραφή ρυθμίσεων προορισμού</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29002"/>
+        <location filename="../src/MainWindow.cpp" line="29214"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Γράψτε τα επεξεργασμένα περιεχόμενα σε %1; Αυτό τροποποιεί τον στόχο επισκευής και ακυρώνει τα κρυφά διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29013"/>
+        <location filename="../src/MainWindow.cpp" line="29225"/>
         <source>Configuration write refused</source>
         <translation>Άρνηση εγγραφής ρυθμίσεων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29013"/>
+        <location filename="../src/MainWindow.cpp" line="29225"/>
         <source>The edited content contains NUL bytes; the guarded write refuses it.</source>
         <translation>Το επεξεργασμένο περιεχόμενο περιέχει ψηφιολέξεις NUL· το φυλασσόμενο κείμενο το αρνείται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29018"/>
+        <location filename="../src/MainWindow.cpp" line="29230"/>
         <source>File too large</source>
         <translation>Αρχείο πολύ μεγάλο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29018"/>
+        <location filename="../src/MainWindow.cpp" line="29230"/>
         <source>The edited file is larger than 1 MiB; the guarded write refuses it. Edit the file from a console instead.</source>
         <translation>Το επεξεργασμένο αρχείο είναι μεγαλύτερο από 1 MiB; η φυλασσόμενη γραφή αρνείται. Επεξεργαστείτε το αρχείο από μια κονσόλα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29023"/>
+        <location filename="../src/MainWindow.cpp" line="29235"/>
         <source>Configuration write unavailable</source>
         <translation>Configuration εγγραφής μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29023"/>
+        <location filename="../src/MainWindow.cpp" line="29235"/>
         <source>The edited content could not be written to a private temporary file in the application log directory; the write was not started.</source>
         <translation>Το επεξεργασμένο περιεχόμενο δεν μπορεί να γραφτεί σε ένα ιδιωτικό προσωρινό αρχείο στον κατάλογο καταγραφής εφαρμογών. Η εγγραφή δεν εκκινήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29051"/>
+        <location filename="../src/MainWindow.cpp" line="29263"/>
         <source>Configuration write failed</source>
         <translation>Αποτυχία εγγραφής ρυθμίσεων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29059"/>
+        <location filename="../src/MainWindow.cpp" line="29271"/>
         <source>target configuration edited: %1. Regenerate diagnostics before the next repair.</source>
         <translation>Επεξεργασία ρυθμίσεων στόχου: %1. Αναγεννήστε τα διαγνωστικά πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29072"/>
+        <location filename="../src/MainWindow.cpp" line="29284"/>
         <source>Configuration saved</source>
         <translation>Αποθήκευση ρύθμισης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29180"/>
+        <location filename="../src/MainWindow.cpp" line="29392"/>
         <source>The full diagnostic report is already running; results appear when it completes.</source>
         <translation>Η πλήρης διαγνωστική έκθεση ήδη εκτελείται? αποτελέσματα εμφανίζονται όταν ολοκληρωθεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29184"/>
+        <location filename="../src/MainWindow.cpp" line="29396"/>
         <source>Full diagnostics will run after the current diagnostic finishes.</source>
         <translation>Πλήρη διαγνωστικά θα τρέξει μετά τα τρέχοντα διαγνωστικά τελειώματα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29213"/>
+        <location filename="../src/MainWindow.cpp" line="29425"/>
         <source>Select a repair target in Systems, or enter Host Maintenance for running-host diagnostics.</source>
         <translation>Επιλέξτε ένα στόχο επισκευής στα συστήματα, ή εισάγετε τη συντήρηση του υπολογιστή για τα διαγνωστικά λειτουργίας-ξενιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29465"/>
+        <location filename="../src/MainWindow.cpp" line="29687"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
         <translation>Εκκίνηση όλων των διαθέσιμων διαγνωστικών μόνο ανάγνωσης (εμβέλεια %1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29486"/>
+        <location filename="../src/MainWindow.cpp" line="29708"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
         <translation>Όλες οι διαθέσιμες διαγνωστικές περιλήψεις που παράγονται και αποθηκεύονται από το διαγνωστικό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29487"/>
+        <location filename="../src/MainWindow.cpp" line="29709"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
         <translation>Εκτέλεση όλων των διαγνωστικών απέτυχε; απέτυχε η έξοδος δεν αποθηκεύτηκε ως επιτυχής διαγνωστικά στοιχεία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29636"/>
+        <location filename="../src/MainWindow.cpp" line="29858"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
         <translation>Η αυτόματη αναγέννηση διαγνωστικών μόνο ανάγνωσης αναβάλλεται έως ότου ολοκληρωθεί η λειτουργία (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29666"/>
+        <location filename="../src/MainWindow.cpp" line="29888"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
         <translation>Η αυτόματη αναγέννηση διαγνωστικών μόνο ανάγνωσης εκκρεμεί μέχρι να ενεργοποιηθεί η εξουσιοδότηση διαχειριστή (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29674"/>
+        <location filename="../src/MainWindow.cpp" line="29896"/>
         <source>%1 diagnostics queued — waiting for administrator authorization…</source>
         <translation>%1 διαγνωστικά σε αναμονή - αναμονή για την εξουσιοδότηση διαχειριστή…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29691"/>
+        <location filename="../src/MainWindow.cpp" line="29913"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
         <translation>Αυτόματη αναγέννηση διαγνωστικών μόνο ανάγνωσης προγραμματισμένη μετά το %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29771"/>
+        <location filename="../src/MainWindow.cpp" line="29993"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
         <translation>Αυτόματη αναγέννηση διαγνωστικών μόνο ανάγνωσης (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29772"/>
+        <location filename="../src/MainWindow.cpp" line="29994"/>
         <source>stale evidence</source>
         <translation>μπαγιάτικα αποδεικτικά στοιχεία</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29775"/>
+        <location filename="../src/MainWindow.cpp" line="29997"/>
         <source>Regenerating read-only diagnostics…</source>
         <translation>Επαναδημιουργία διαγνωστικών μόνο ανάγνωσης…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29813"/>
+        <location filename="../src/MainWindow.cpp" line="30035"/>
         <source>Read-only diagnostics regenerated automatically.</source>
         <translation>Διαγνωστικά μόνο ανάγνωσης αναγεννήθηκαν αυτόματα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29814"/>
+        <location filename="../src/MainWindow.cpp" line="30036"/>
         <source>Automatic diagnostics regeneration did not complete; repair actions remain disabled until diagnostics are regenerated.</source>
         <translation>Η αυτόματη αναγέννηση διαγνωστικών δεν ολοκληρώθηκε· οι ενέργειες επισκευής παραμένουν απενεργοποιημένες μέχρι να αναγεννηθούν τα διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29818"/>
+        <location filename="../src/MainWindow.cpp" line="30040"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
         <translation>Αυτόματη αναγέννηση διαγνωστικών μόνο ανάγνωσης ολοκληρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29819"/>
+        <location filename="../src/MainWindow.cpp" line="30041"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
         <translation>Η αυτόματη αναγέννηση διαγνωστικών μόνο ανάγνωσης απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29930"/>
+        <location filename="../src/MainWindow.cpp" line="30152"/>
         <source>Diagnostic results copied</source>
         <translation>Αντιγραφή διαγνωστικών αποτελεσμάτων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29931"/>
+        <location filename="../src/MainWindow.cpp" line="30153"/>
         <source>Diagnostic results copied to the clipboard.</source>
         <translation>Τα διαγνωστικά αποτελέσματα αντιγράφηκαν στο πρόχειρο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29955"/>
+        <location filename="../src/MainWindow.cpp" line="30177"/>
         <source>Unable to save diagnostics</source>
         <translation>Αδυναμία αποθήκευσης διαγνωστικών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29961"/>
+        <location filename="../src/MainWindow.cpp" line="30183"/>
         <source>Diagnostics saved to %1</source>
         <translation>Διαγνωστικά αποθηκευμένα στο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29970"/>
+        <location filename="../src/MainWindow.cpp" line="30192"/>
         <source>Save application log</source>
         <translation>Αποθήκευση καταγραφής εφαρμογής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29979"/>
+        <location filename="../src/MainWindow.cpp" line="30201"/>
         <source>Unable to save log</source>
         <translation>Αδυναμία αποθήκευσης καταγραφής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29987"/>
+        <location filename="../src/MainWindow.cpp" line="30209"/>
         <source>Log saved to %1</source>
         <translation>Αποθήκευση καταγραφής στο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30026"/>
+        <location filename="../src/MainWindow.cpp" line="30248"/>
         <source>Action register cleared. No persistent target logs were modified.</source>
         <translation>Το μητρώο δράσης είναι ελεύθερο. Δεν τροποποιήθηκαν επίμονα αρχεία καταγραφής στόχου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30092"/>
-        <location filename="../src/MainWindow.cpp" line="30947"/>
+        <location filename="../src/MainWindow.cpp" line="30314"/>
+        <location filename="../src/MainWindow.cpp" line="31169"/>
         <source> · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30120"/>
+        <location filename="../src/MainWindow.cpp" line="30342"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30873"/>
+        <location filename="../src/MainWindow.cpp" line="31095"/>
         <source>Session log %1 generated %2</source>
         <translation>Καταγραφή συνεδρίας %1 που δημιουργήθηκε %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30939"/>
+        <location filename="../src/MainWindow.cpp" line="31161"/>
         <source>Current session</source>
         <translation>Τρέχουσα συνεδρία</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30943"/>
+        <location filename="../src/MainWindow.cpp" line="31165"/>
         <source>Current session — not started</source>
         <translation>Η τρέχουσα συνεδρίαση δεν ξεκίνησε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27347"/>
-        <location filename="../src/MainWindow.cpp" line="27356"/>
-        <location filename="../src/MainWindow.cpp" line="27361"/>
-        <location filename="../src/MainWindow.cpp" line="30945"/>
+        <location filename="../src/MainWindow.cpp" line="27545"/>
+        <location filename="../src/MainWindow.cpp" line="27554"/>
+        <location filename="../src/MainWindow.cpp" line="27559"/>
+        <location filename="../src/MainWindow.cpp" line="31167"/>
         <source> — %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22459"/>
+        <location filename="../src/MainWindow.cpp" line="22616"/>
         <source>Requesting an explicit running-host reboot.</source>
         <translation>Ζητώ μια ρητή επανεκκίνηση του run-host.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27492"/>
+        <location filename="../src/MainWindow.cpp" line="27690"/>
         <source>%1 aborted — %2</source>
         <translation>%1 ματαιώθηκε — %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31012"/>
+        <location filename="../src/MainWindow.cpp" line="31234"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
         <translation>Εμφάνιση καταγραφής προηγούμενης συνεδρίας %1 — παραγόμενο %2 — μόνο ανάγνωση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31037"/>
+        <location filename="../src/MainWindow.cpp" line="31259"/>
         <source>Started a new session log; earlier files remain available in the session list.</source>
         <translation>Ξεκίνησε μια νέα καταγραφή συνεδρίας; νωρίτερα αρχεία παραμένουν διαθέσιμα στη λίστα συνεδρίας.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31113"/>
+        <location filename="../src/MainWindow.cpp" line="31335"/>
         <source>Note:</source>
         <translation>Σημείωση:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31152"/>
-        <location filename="../src/MainWindow.cpp" line="31165"/>
+        <location filename="../src/MainWindow.cpp" line="31374"/>
+        <location filename="../src/MainWindow.cpp" line="31387"/>
         <source>NOTE: %1</source>
         <translation>ΣΗΜΕΙΩΣΗ: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31208"/>
-        <location filename="../src/MainWindow.cpp" line="31245"/>
-        <location filename="../src/MainWindow.cpp" line="31269"/>
+        <location filename="../src/MainWindow.cpp" line="31430"/>
+        <location filename="../src/MainWindow.cpp" line="31467"/>
+        <location filename="../src/MainWindow.cpp" line="31491"/>
         <source>Delete session log</source>
         <translation>Διαγραφή καταγραφής συνεδρίας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31209"/>
+        <location filename="../src/MainWindow.cpp" line="31431"/>
         <source>Delete %1 permanently? This cannot be undone.</source>
         <translation>Διαγραφή %1 μόνιμα; Αυτό δεν μπορεί να αναιρεθεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31271"/>
+        <location filename="../src/MainWindow.cpp" line="31493"/>
         <source>Unable to delete %1.</source>
         <translation>Αδυναμία διαγραφής του %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31275"/>
+        <location filename="../src/MainWindow.cpp" line="31497"/>
         <source>Deleted prior session log %1.</source>
         <translation>Διαγράφεται αρχείο καταγραφής προηγούμενης συνεδρίας %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31328"/>
-        <location filename="../src/MainWindow.cpp" line="31389"/>
+        <location filename="../src/MainWindow.cpp" line="31550"/>
+        <location filename="../src/MainWindow.cpp" line="31611"/>
         <source>Session log retention removed %1 older file(s); at most 20 files / 10 MB are kept.</source>
         <translation>Κατακράτηση καταγραφής συνεδρίας αφαιρέθηκε %1 παλιότερα αρχεία; το πολύ 20 αρχεία / 10 MB διατηρούνται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32179"/>
+        <location filename="../src/MainWindow.cpp" line="32401"/>
         <source>(no matching entries for this filter)</source>
         <translation>(δεν ταιριάζουν καταχωρήσεις για αυτό το φίλτρο)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32276"/>
+        <location filename="../src/MainWindow.cpp" line="32498"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
         <translation>Το ριζικό συστατικό fallback αρνήθηκε: το διαλυμένο συστατικό %1 στηρίζει το προστατευμένο σύστημα λειτουργίας, διατηρώντας το %2 ως το δεσμευμένο συστατικό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32286"/>
+        <location filename="../src/MainWindow.cpp" line="32508"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
         <translation>Το συστατικό Root refallback αρνήθηκε: το διαλυμένο συστατικό %1 δεν βρίσκεται στην ίδια κορυφαία συσκευή με το %2, διατηρώντας το %2 ως το δεσμευμένο συστατικό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32295"/>
+        <location filename="../src/MainWindow.cpp" line="32517"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
         <translation>%1 (ήταν %2). Ο αφοσιωμένος στόχος χρησιμοποιεί τώρα το στοιχείο που λύθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32545"/>
+        <location filename="../src/MainWindow.cpp" line="32767"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
         <translation>Boot Bitch πρέπει να τρέξει από ένα διαφορετικό περιβάλλον Linux εκκίνησης από το σύστημα που επισκευάζεται. Χρησιμοποιήστε ένα Linux live USB ή άλλη εγκατάσταση Linux σε διαφορετική φυσική κίνηση. Ο τρέχοντας ξενιστής προστατεύεται από τη συνηθισμένη επιλογή επισκευής-στόχου, αλλά μπορεί να επιλεγεί ρητά μέσω της συντήρησης υποδοχής για φυλασσόμενα τοπικά διαγνωστικά και υποστηριζόμενα στάδια συντήρησης. Τα διαγνωστικά ακολουθούν τη σελίδα Systems: η επιλεγμένη μονάδα επισκευής ενώ η συντήρηση Host είναι κλειστή, ή ο προστατευόμενος τρέχοντας υπολογιστής ενώ είναι ενεργός. Η πρώτη βασική ενέργεια ζητά εξουσιοδότηση διαχειριστή μία φορά για αυτό το παράθυρο Boot Bitch; Η συνεδρία διαχειριστή κλειδώματος → τερματίζει αυτή τη συνεδρία βοήθειας αμέσως.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32560"/>
+        <location filename="../src/MainWindow.cpp" line="32782"/>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Boot Bitch %1 &lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32561"/>
+        <location filename="../src/MainWindow.cpp" line="32783"/>
         <source>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Ανάκτηση:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;Μια εγγενής χρησιμότητα ανάκτησης Qt 6 Linux και επισκευής εκκίνησης.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32563"/>
+        <location filename="../src/MainWindow.cpp" line="32785"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Εγγυημένη λειτουργία επισκευής: &lt;/b&gt; μόνο για ανάγνωση τα διαγνωστικά μπορούν να επιθεωρήσουν είτε τον προστατευόμενο υπολογιστή που τρέχει είτε μια ρητά επιλεγμένη μονάδα επισκευής. Οι επισκευές Debian/Ubuntu-family μπορούν να τρέξουν μέσω ενός προνομιούχου βοηθού μετά την επιβεβαίωση.Η συντήρηση του υπολογιστή επιτρέπει τα ίδια υποστηριζόμενα στάδια εγγενώς στο ενεργό σύστημα μετά την επανάληψη των ελέγχων ταυτότητας και εκκίνησης.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32564"/>
+        <location filename="../src/MainWindow.cpp" line="32786"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
         <translation>Τα συστήματα Arch-family εκθέτουν το σύστημα υποστήριξης προφίλ και το φυλασσόμενο πακέτο, το initramfs, το GRUB και τις συμβατικές επισκευές EFI όταν οι συγκεκριμένες συναλλαγές τους περνούν. Τα συστήματα Fedora/RPM-οικογενειακά εκθέτουν τις φυλασσόμενες συναλλαγές πακέτου dnf, τις ανακατασκευές dracut initramfs, τις ρυθμίσεις GRUB2 και την επισκευή κώδικα εκκίνησης, και τη διαδρομή εμφάνισης των συστηματοποιημένων GDM από τα ίδια αποδεικτικά στοιχεία καθετήρα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32565"/>
+        <location filename="../src/MainWindow.cpp" line="32787"/>
         <source>&lt;p&gt;The first privileged action authorizes one narrow helper session for the current Boot Bitch window while the Qt GUI remains unprivileged. It can be ended at any time from File → Lock Administrator Session.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Η πρώτη προνομιακή ενέργεια επιτρέπει μια στενή συνεδρία βοηθού για το τρέχον παράθυρο Boot Bitch, ενώ το GUI Qt παραμένει μη προνομιούχο. Μπορεί να τερματιστεί ανά πάσα στιγμή από τη συνεδρία διαχειριστή αρχείων → Lock.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32566"/>
+        <location filename="../src/MainWindow.cpp" line="32788"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
         <translation>&lt;p&gt;LUKS στόχος ξεκλειδώνει, επαληθευμένη αμφίδρομη αντιγραφή αρχείων, μόνο ανάγνωσης-ξενιστής/επισκευή διαγνωστικά, συναλλακτική Btrfs στιγμιότυπο rollback, offline γραφική αποκατάσταση σύνδεσης, διανομή-ενημέρωση EFI/UKI επισκευής και τη συμφιλίωση εκκίνησης-stack είναι ενεργοποιημένα μέσω του φυλασσόμενου βοηθού. Η επιστροφή στιγμιότυπου διατηρεί το προηγούμενο @ και αυτόματα το αποκαθιστά αν αποτύχει η κρίσιμη μετά-διακόπτη συμφιλίωση.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34006"/>
-        <location filename="../src/MainWindow.cpp" line="36890"/>
+        <location filename="../src/MainWindow.cpp" line="34228"/>
+        <location filename="../src/MainWindow.cpp" line="37094"/>
         <source>Restore detected graphical login manager</source>
         <translation>Αποκατάσταση του επιλεγμένου διαχειριστή γραφικής σύνδεσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34007"/>
+        <location filename="../src/MainWindow.cpp" line="34229"/>
         <source>Reinstall EFI bootloader</source>
         <translation>Επανεγκατάσταση φορτωτή εκκίνησης EFI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34021"/>
-        <location filename="../src/MainWindow.cpp" line="35820"/>
+        <location filename="../src/MainWindow.cpp" line="34243"/>
+        <location filename="../src/MainWindow.cpp" line="36042"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>Επανεγκατάσταση φορτωτή Alpine GRUB EFI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34023"/>
-        <location filename="../src/MainWindow.cpp" line="35823"/>
+        <location filename="../src/MainWindow.cpp" line="34245"/>
+        <location filename="../src/MainWindow.cpp" line="36045"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Αναδημιουργία διαμόρφωσης Alpine GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34033"/>
-        <location filename="../src/MainWindow.cpp" line="35793"/>
+        <location filename="../src/MainWindow.cpp" line="34255"/>
+        <location filename="../src/MainWindow.cpp" line="36015"/>
         <source>Update GRUB2 configuration</source>
         <translation>Ενημέρωση ρυθμίσεων GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34035"/>
-        <location filename="../src/MainWindow.cpp" line="35796"/>
+        <location filename="../src/MainWindow.cpp" line="34257"/>
+        <location filename="../src/MainWindow.cpp" line="36018"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>Επανεγκατάσταση φορτωτή εκκίνησης GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34042"/>
-        <location filename="../src/MainWindow.cpp" line="35867"/>
+        <location filename="../src/MainWindow.cpp" line="34264"/>
+        <location filename="../src/MainWindow.cpp" line="36089"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>Επανακατασκευή initramfs (dracut)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34085"/>
+        <location filename="../src/MainWindow.cpp" line="34307"/>
         <source>%1. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34087"/>
+        <location filename="../src/MainWindow.cpp" line="34309"/>
         <source>Execution order %1: %2</source>
         <translation>Σειρά εκτέλεσης %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34100"/>
+        <location filename="../src/MainWindow.cpp" line="34322"/>
         <source>1 stage selected</source>
         <translation>Επιλέχθηκε 1 στάδιο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34101"/>
+        <location filename="../src/MainWindow.cpp" line="34323"/>
         <source>%1 stages selected</source>
         <translation>Επιλεγμένα στάδια %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34145"/>
+        <location filename="../src/MainWindow.cpp" line="34367"/>
         <source>No selected stages are available. %1</source>
         <translation>Δεν υπάρχουν επιλεγμένα στάδια. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34152"/>
+        <location filename="../src/MainWindow.cpp" line="34374"/>
         <source> Please regenerate diagnostics before starting another repair.</source>
         <translation>Παρακαλώ αναγεννήστε τα διαγνωστικά πριν ξεκινήσετε άλλη επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34155"/>
+        <location filename="../src/MainWindow.cpp" line="34377"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
         <translation>Έτοιμο: απαιτούνται διαγνωστικά μόνο ανάγνωσης για τα επιλεγμένα στάδια. Επανεξέτασέ τα σε διαγνωστικά ή αρχεία καταγραφής πριν το επιβεβαιώσεις.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34161"/>
-        <location filename="../src/MainWindow.cpp" line="36905"/>
+        <location filename="../src/MainWindow.cpp" line="34383"/>
+        <location filename="../src/MainWindow.cpp" line="37109"/>
         <source>No Full Repair stages are selected.</source>
         <translation>Δεν επιλέγονται στάδια πλήρους επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34190"/>
+        <location filename="../src/MainWindow.cpp" line="34412"/>
         <source>Disabled in Settings</source>
         <translation>Απενεργοποίηση στις ρυθμίσεις</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34197"/>
+        <location filename="../src/MainWindow.cpp" line="34419"/>
         <source>Enabled in Settings</source>
         <translation>Ενεργοποίηση στις ρυθμίσεις</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34198"/>
+        <location filename="../src/MainWindow.cpp" line="34420"/>
         <source>Disabled in Settings — enable it to include this stage</source>
         <translation>Απενεργοποίηση στις Settings — — - δυνατότητα να συμπεριλάβει αυτό το στάδιο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34202"/>
+        <location filename="../src/MainWindow.cpp" line="34424"/>
         <source>Always preflight</source>
         <translation>Πάντα προ πτήσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34244"/>
-        <location filename="../src/MainWindow.cpp" line="34246"/>
+        <location filename="../src/MainWindow.cpp" line="34466"/>
+        <location filename="../src/MainWindow.cpp" line="34468"/>
         <source>Manual recovery tool</source>
         <translation>Χειροκίνητο εργαλείο ανάκτησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34251"/>
+        <location filename="../src/MainWindow.cpp" line="34473"/>
         <source>Unavailable: %1</source>
         <translation>Μη διαθέσιμο: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34468"/>
+        <location filename="../src/MainWindow.cpp" line="34690"/>
         <source>Orphaned headers (no matching kernel): %1.</source>
         <translation>Ορφανές κεφαλίδες (χωρίς αντίστοιχο πυρήνα): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34645"/>
+        <location filename="../src/MainWindow.cpp" line="34867"/>
         <source>Select a tool to review its workflow.</source>
         <translation>Επιλέξτε ένα εργαλείο για την αναθεώρηση της ροής εργασίας του.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34693"/>
+        <location filename="../src/MainWindow.cpp" line="34915"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>Ελέγξτε τις βάσεις του υπολογιστή ή του επιλεγμένου συστήματος επισκευής, μεταδεδομένα συστήματος αρχείων, αρχεία εκκίνησης, συνέπεια χαρτογράφησης και ετοιμότητα εξάρτησης πριν από οποιαδήποτε ενέργεια επισκευής. Πρόκειται για ανεξάρτητη προ πτήσης ασφάλεια και όχι για προαιρετικό στάδιο πλήρους επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34696"/>
+        <location filename="../src/MainWindow.cpp" line="34918"/>
         <source>Validate</source>
         <translation>Επικύρωση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34698"/>
+        <location filename="../src/MainWindow.cpp" line="34920"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>Πλήρης επισκευή: αυτόματη προ πτήσης ασφάλειας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34701"/>
+        <location filename="../src/MainWindow.cpp" line="34923"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>Ολοκληρώστε τις διακοπτόμενες ρυθμίσεις πακέτων dpkg στο τρέχον σύστημα host ή στο επιλεγμένο σύστημα επισκευής. Αυτό είναι το ίδιο στάδιο που ελέγχεται από τις Settings → Full Repair plan → Ολοκληρωμένες διακοπτόμενες ρυθμίσεις πακέτων, αλλά μπορεί επίσης να εκτελεστεί ανεξάρτητα εδώ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34703"/>
+        <location filename="../src/MainWindow.cpp" line="34925"/>
         <source>Complete Configuration</source>
         <translation>Πλήρης ρύθμιση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34705"/>
-        <location filename="../src/MainWindow.cpp" line="34716"/>
-        <location filename="../src/MainWindow.cpp" line="34727"/>
-        <location filename="../src/MainWindow.cpp" line="34755"/>
-        <location filename="../src/MainWindow.cpp" line="34762"/>
-        <location filename="../src/MainWindow.cpp" line="34784"/>
-        <location filename="../src/MainWindow.cpp" line="34827"/>
-        <location filename="../src/MainWindow.cpp" line="34852"/>
-        <location filename="../src/MainWindow.cpp" line="34867"/>
-        <location filename="../src/MainWindow.cpp" line="34874"/>
-        <location filename="../src/MainWindow.cpp" line="34885"/>
+        <location filename="../src/MainWindow.cpp" line="34927"/>
+        <location filename="../src/MainWindow.cpp" line="34938"/>
+        <location filename="../src/MainWindow.cpp" line="34949"/>
+        <location filename="../src/MainWindow.cpp" line="34977"/>
+        <location filename="../src/MainWindow.cpp" line="34984"/>
+        <location filename="../src/MainWindow.cpp" line="35006"/>
+        <location filename="../src/MainWindow.cpp" line="35049"/>
+        <location filename="../src/MainWindow.cpp" line="35074"/>
+        <location filename="../src/MainWindow.cpp" line="35089"/>
+        <location filename="../src/MainWindow.cpp" line="35096"/>
+        <location filename="../src/MainWindow.cpp" line="35107"/>
         <source>Full Repair plan: %1</source>
         <translation>Πλήρες σχέδιο επισκευής: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34708"/>
+        <location filename="../src/MainWindow.cpp" line="34930"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>Επισκευή εξαρτήσεων πακέτου στο τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής μετά την υποχρεωτική προ πτήσης ασφάλειας. Το Debian/Ubuntu χρησιμοποιεί το APT· το Arch χρησιμοποιεί μια πλήρη συναλλαγή pacman με προ-πέτασμα με αμμόλοφο. Αυτό χάρτες απευθείας στις ρυθμίσεις → επισκευή σπασμένα εξαρτήσεις πακέτο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34711"/>
+        <location filename="../src/MainWindow.cpp" line="34933"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Η Fedora/RPM αποκαθιστά τα ελλείποντα ή διεφθαρμένα αρχεία πακέτων μέσω μιας προσομοίωσης dnf επαναεγκατάσταση συναλλαγής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34714"/>
+        <location filename="../src/MainWindow.cpp" line="34936"/>
         <source>Repair Dependencies</source>
         <translation>Εξαρτήσεις επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34719"/>
+        <location filename="../src/MainWindow.cpp" line="34941"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Ανανέωση μεταδεδομένων Debian/Ubuntu APT στον τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής χωρίς αναβάθμιση εγκατεστημένων πακέτων. Arch και Alpine σκόπιμα αρνούνται μια μερική συναλλαγή μεταδεδομένων-μόνο? φυλασσόμενη αναβάθμιση τους ανανεώνει το ίδιο το δείκτη πακέτο. Αυτό χάρτες απευθείας στις Settings → Ανανέωση μεταδεδομένων πακέτων.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34722"/>
+        <location filename="../src/MainWindow.cpp" line="34944"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora χρησιμοποιεί dnf makecache ως αυτόνομο στάδιο μεταδεδομένων.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34725"/>
+        <location filename="../src/MainWindow.cpp" line="34947"/>
         <source>Refresh Metadata</source>
         <translation>Ανανέωση μεταδεδομένων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34753"/>
+        <location filename="../src/MainWindow.cpp" line="34975"/>
         <source>Simulate and Upgrade</source>
         <translation>Εξομοίωση και αναβάθμιση</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30405"/>
+        <location filename="../src/MainWindow.cpp" line="30627"/>
         <source>Rebuild DKMS</source>
         <translation>Ανακατασκευή DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34782"/>
+        <location filename="../src/MainWindow.cpp" line="35004"/>
         <source>Restore Graphical Login</source>
         <translation>Επαναφορά γραφικής σύνδεσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34819"/>
+        <location filename="../src/MainWindow.cpp" line="35041"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>Ξαναχτίστε τις εικόνες initramfs για τον τρέχοντα υπολογιστή ή το επιλεγμένο σύστημα επισκευής μόνο μετά τους ελέγχους συνέπειας mapper και crypttab περάσει. Ο βοηθός χρησιμοποιεί update-initramfs σε δοκιμές Debian/Ubuntu, ειδικά για συναλλαγές mkinitcpio σε δοκιμές Arch και mkinitfs σε Alpine.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34825"/>
+        <location filename="../src/MainWindow.cpp" line="35047"/>
         <source>Rebuild Initramfs</source>
         <translation>Ανακατασκευή Initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34850"/>
+        <location filename="../src/MainWindow.cpp" line="35072"/>
         <source>Repair EFI / UKI</source>
         <translation>Επισκευή EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34855"/>
+        <location filename="../src/MainWindow.cpp" line="35077"/>
         <source>GRUB2 configuration</source>
         <translation>configuration GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34859"/>
+        <location filename="../src/MainWindow.cpp" line="35081"/>
         <source>Regenerate GRUB2</source>
         <translation>Αναδημιουργία GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34862"/>
+        <location filename="../src/MainWindow.cpp" line="35084"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Αναδημιουργήστε το μενού/ρυθμίσεις GRUB του υπολογιστή ή του επιλεγμένου συστήματος επισκευής μετά την υποχρεωτική προ πτήσης ασφάλειας. Το Debian/Ubuntu χρησιμοποιεί το update-grub· το Arch και το Alpine χρησιμοποιούν το grub-mkconfig με μια απομονωμένη δοκιμαστική έξοδο, έναν φύλακα εισόδου και μια αναστροφή όταν θα χαθεί μια προηγούμενη καταχώρηση στο μενού. Αυτό δεν επανεγκαθιστά τα αρχεία φορτωτή EFI; χρησιμοποιήστε EFI / UKI bootloader όταν ο ίδιος ο φορτωτής firmware χρειάζεται επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34864"/>
+        <location filename="../src/MainWindow.cpp" line="35086"/>
         <source>Regenerate GRUB</source>
         <translation>Αναγεννημένη GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34870"/>
+        <location filename="../src/MainWindow.cpp" line="35092"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>Επαναδημιουργήστε τη διαμόρφωση του φορτωτή εκκίνησης extlinux του εκτελούμενου υπολογιστή ή του επιλεγμένου συστήματος επισκευής μετά την υποχρεωτική προ πτήσης ασφάλειας. Το σύστημα υποστήριξης syslinux/extlinux που ανιχνεύεται χρησιμοποιεί update-extlinux με έναν φύλακα εισόδου και ένα boot-artifact backup. Αυτό αναγεννά μόνο τις ρυθμίσεις και δεν επαναεγκαθιστά αρχεία bootloader.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34872"/>
+        <location filename="../src/MainWindow.cpp" line="35094"/>
         <source>Regenerate extlinux</source>
         <translation>Αναγεννημένη extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34883"/>
+        <location filename="../src/MainWindow.cpp" line="35105"/>
         <source>Check File Systems</source>
         <translation>Έλεγχος συστημάτων αρχείων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34900"/>
+        <location filename="../src/MainWindow.cpp" line="35122"/>
         <source>Reconcile Boot Stack</source>
         <translation>Στοίβα εκκίνησης Reconcile</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34902"/>
-        <location filename="../src/MainWindow.cpp" line="34910"/>
+        <location filename="../src/MainWindow.cpp" line="35124"/>
+        <location filename="../src/MainWindow.cpp" line="35132"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>Πλήρες σχέδιο επισκευής: Χειροκίνητο εργαλείο αποκατάστασης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34917"/>
+        <location filename="../src/MainWindow.cpp" line="35139"/>
         <source>Repair kernels</source>
         <translation>Πυρήνες επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34921"/>
+        <location filename="../src/MainWindow.cpp" line="35143"/>
         <source>Unknown repair tool</source>
         <translation>Άγνωστο εργαλείο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34922"/>
+        <location filename="../src/MainWindow.cpp" line="35144"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>Καμία ροή εργασιών επισκευής δεν είναι καταχωρημένη για αυτό το στοιχείο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24330"/>
-        <location filename="../src/MainWindow.cpp" line="34923"/>
+        <location filename="../src/MainWindow.cpp" line="24487"/>
+        <location filename="../src/MainWindow.cpp" line="35145"/>
         <source>Unavailable</source>
         <translation>Μη διαθέσιμο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34925"/>
+        <location filename="../src/MainWindow.cpp" line="35147"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Πλήρες σχέδιο επισκευής: μη διαθέσιμο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34949"/>
+        <location filename="../src/MainWindow.cpp" line="35171"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Επαναχρησιμοποίηση: η επισκευή του φορτωτή εκκίνησης από αυτή τη συνεδρία θα επαναχρησιμοποιηθεί (η ανακατασκευή του διπλού φορτωτή εκκίνησης και η αναγέννηση GRUB παραλείπονται).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35726"/>
+        <location filename="../src/MainWindow.cpp" line="35948"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>Αυτό το στάδιο είναι εκτός προεπιλογής: επιλέξτε εδώ για να το συμπεριλάβετε σε Πλήρη Επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35803"/>
+        <location filename="../src/MainWindow.cpp" line="36025"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>Επισκευή σπασμένων εξαρτήσεων συσκευασίας (όλοι οι εντοπιζόμενοι διαχειριστές πακέτων)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35806"/>
+        <location filename="../src/MainWindow.cpp" line="36028"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>Αναβάθμιση εγκατεστημένων πακέτων (όλοι οι εντοπιζόμενοι διαχειριστές πακέτων)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35813"/>
+        <location filename="../src/MainWindow.cpp" line="36035"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>Επισκευή αλπικών πακέτων (διόρθωση apk)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35816"/>
+        <location filename="../src/MainWindow.cpp" line="36038"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>Αναβάθμιση αλπικών πακέτων (αναβάθμιση apk)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35832"/>
+        <location filename="../src/MainWindow.cpp" line="36054"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>Επισκευή εξαρτήσεις πακέτο Arch (πλήρης συναλλαγή pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35835"/>
+        <location filename="../src/MainWindow.cpp" line="36057"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>Αναβάθμιση Πακέτα Arch (πλήρης συναλλαγή pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35843"/>
+        <location filename="../src/MainWindow.cpp" line="36065"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>Πακέτα επισκευής Fedora (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35846"/>
+        <location filename="../src/MainWindow.cpp" line="36068"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>Ανανέωση μεταδεδομένων συσκευασίας (Makecache dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35849"/>
+        <location filename="../src/MainWindow.cpp" line="36071"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Αναβάθμιση πακέτων Fedora (αναβάθμιση dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35854"/>
+        <location filename="../src/MainWindow.cpp" line="36076"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Επαναφορά ανιχνευμένων γραφικών login manager (OpenRC runlevel)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35862"/>
+        <location filename="../src/MainWindow.cpp" line="36084"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>Αποκατάσταση ανιχνευμένου διαχειριστή γραφικής σύνδεσης (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35871"/>
+        <location filename="../src/MainWindow.cpp" line="36093"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>Ανακατασκευή initramfs (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35875"/>
+        <location filename="../src/MainWindow.cpp" line="36097"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>Ανακατασκευή initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35880"/>
-        <location filename="../src/MainWindow.cpp" line="36658"/>
+        <location filename="../src/MainWindow.cpp" line="36102"/>
+        <location filename="../src/MainWindow.cpp" line="36862"/>
         <source>Regenerate extlinux configuration</source>
         <translation>Αναδημιουργία ρυθμίσεων extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35901"/>
+        <location filename="../src/MainWindow.cpp" line="36123"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>Ο εν ενεργεία ξενιστής προστατεύεται και δεν μπορεί να επισκευαστεί από τον εαυτό του.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35905"/>
+        <location filename="../src/MainWindow.cpp" line="36127"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>Η επιλεγμένη ρίζα Linux είναι ακόμα κρυπτογραφημένη. Ξεκλειδώστε πρώτα, ανανεώστε τις συσκευές, στη συνέχεια επιλέξτε το σύστημα αρχείων με χάρτη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35909"/>
+        <location filename="../src/MainWindow.cpp" line="36131"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>Δεν έχει αναγνωριστεί σύστημα Linux root προσάρτησης στον επιλεγμένο στόχο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35920"/>
+        <location filename="../src/MainWindow.cpp" line="36142"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>Η pkexec/Polkit πρέπει να επιτρέπει τις εργασίες επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35940"/>
+        <location filename="../src/MainWindow.cpp" line="36162"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>Το εκτελέσιμο δίσκο ξενιστή και το συστατικό ρίζας δεν μπορούσε να επιλυθεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35947"/>
+        <location filename="../src/MainWindow.cpp" line="36169"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>Η επιλεγμένη ταυτότητα του υπολογιστή δεν χαρακτηρίζεται πλέον ως προστατευμένο σύστημα εκτέλεσης. Ανανέωση συσκευών πριν από την επανεκκίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35957"/>
+        <location filename="../src/MainWindow.cpp" line="36179"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec/Polkit απαιτείται για την έγκριση της συντήρησης υποδοχής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35962"/>
+        <location filename="../src/MainWindow.cpp" line="36184"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>Ο ξενιστής είναι έτοιμος για ρητή φύλαξη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35970"/>
+        <location filename="../src/MainWindow.cpp" line="36192"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>Επιλέξτε πρώτα τη συντήρηση του υπολογιστή στην προστατευμένη κάρτα run-host.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35980"/>
+        <location filename="../src/MainWindow.cpp" line="36202"/>
         <source>Confirm changes to the running host</source>
         <translation>Επιβεβαίωση αλλαγών στον τρέχοντα υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35981"/>
+        <location filename="../src/MainWindow.cpp" line="36203"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -14841,12 +14868,12 @@ The helper independently re-checks that the selected disk backs /, /boot and /bo
 Ο βοηθός ελέγχει εκ νέου ανεξάρτητα ότι ο επιλεγμένος δίσκος πίσω /, /boot και /boot/efi, και εφαρμόζει το ίδιο πακέτο, χαρτογράφηση, EFI/NVRAM και GRUB προστασία προστασίας που χρησιμοποιείται για τους στόχους επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35989"/>
+        <location filename="../src/MainWindow.cpp" line="36211"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>Επιβεβαίωση αλλαγών στο επιλεγμένο σύστημα επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35990"/>
+        <location filename="../src/MainWindow.cpp" line="36212"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -14863,46 +14890,46 @@ The running host is independently re-checked and refused by the privileged helpe
 Ο τρέχοντας οικοδεσπότης ελέγχεται εκ νέου και απορρίπτεται από τον προνομιούχο βοηθό.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35987"/>
-        <location filename="../src/MainWindow.cpp" line="35996"/>
+        <location filename="../src/MainWindow.cpp" line="36209"/>
+        <location filename="../src/MainWindow.cpp" line="36218"/>
         <source>Run Repair</source>
         <translation>Εκτέλεση επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36014"/>
+        <location filename="../src/MainWindow.cpp" line="36236"/>
         <source>Repair unavailable</source>
         <translation>Μη διαθέσιμη επισκευή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36422"/>
+        <location filename="../src/MainWindow.cpp" line="36644"/>
         <source>%1 failed</source>
         <translation>Αποτυχία %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36422"/>
+        <location filename="../src/MainWindow.cpp" line="36644"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>Η επισκευή απέτυχε. Επανεξέταση της συλλεγόμενης εξόδου βοηθού σε Logs για το στάδιο αποτυχίας και το λόγο της.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36560"/>
+        <location filename="../src/MainWindow.cpp" line="36764"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>Ήδη εκτελείται έλεγχος και επισκευή συστήματος αρχείων. Περιμένετε να τελειώσει πριν ξεκινήσετε μια άλλη επισκευή?Αυτή η αίτηση δεν ήταν σε αναμονή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36564"/>
+        <location filename="../src/MainWindow.cpp" line="36768"/>
         <source>File system repair in progress</source>
         <translation>Επισκευή συστήματος αρχείων σε εξέλιξη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36582"/>
-        <location filename="../src/MainWindow.cpp" line="36912"/>
+        <location filename="../src/MainWindow.cpp" line="36786"/>
+        <location filename="../src/MainWindow.cpp" line="37116"/>
         <source>Repair diagnostics required</source>
         <translation>Απαιτούνται διαγνωστικά επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13245"/>
-        <location filename="../src/MainWindow.cpp" line="36586"/>
-        <location filename="../src/MainWindow.cpp" line="36731"/>
+        <location filename="../src/MainWindow.cpp" line="13321"/>
+        <location filename="../src/MainWindow.cpp" line="36790"/>
+        <location filename="../src/MainWindow.cpp" line="36935"/>
         <source>Repair tool unavailable</source>
         <translation>Εργαλείο επισκευής μη διαθέσιμο</translation>
     </message>
@@ -14913,7 +14940,7 @@ The running host is independently re-checked and refused by the privileged helpe
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9351"/>
-        <location filename="../src/MainWindow.cpp" line="14970"/>
+        <location filename="../src/MainWindow.cpp" line="15046"/>
         <source>Host Maintenance — run guarded repair stages against the running system.</source>
         <translation>Συντήρηση υπολογιστή — τρέξτε τα φυλασσόμενα στάδια επισκευής κατά του συστήματος λειτουργίας.</translation>
     </message>
@@ -14929,7 +14956,7 @@ The running host is independently re-checked and refused by the privileged helpe
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9771"/>
-        <location filename="../src/MainWindow.cpp" line="24995"/>
+        <location filename="../src/MainWindow.cpp" line="25152"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
         <translation>Εκτέλεση του επιλεγμένου διαγνωστικού μόνο ανάγνωσης για το τρέχον πεδίο εφαρμογής.</translation>
     </message>
@@ -14985,57 +15012,57 @@ Use the view selector above to switch between the UEFI/UKI firmware entries and 
 Χρησιμοποιήστε τον παραπάνω επιλογέα προβολής για να εναλλάξετε μεταξύ των καταχωρήσεων firmware UEFI/UKI και του μενού εκκίνησης. Το μενού εκκίνησης απαριθμεί τις καταχωρήσεις πυρήνα/OS του φορτωτή εκκίνησης του συστήματος ακριβώς όπως εμφανίζονται στις ρυθμίσεις του, σε σειρά αρχείων, με την τρέχουσα προκαθορισμένη καταχώρηση να σημειώνεται με ✓. Στα συστήματα GRUB αυτό είναι το μενού GRUB (grub.cfg)· στα συστήματα BIOS/extlinux είναι το μενού extlinux/syslinux (/boot/extlinux.conf ή ένα syslinux.cfg)· στο Debian Etch (GRUB κληροδότημα 0.97) είναι το μενού menu.lst (/boot/grub/menu.lst). Αυτή η προβολή είναι αυστηρά αναγνωσμένη — ποτέ δεν αναγεννά ή επεξεργάζεται τις ρυθμίσεις του φορτωτή εκκίνησης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11950"/>
+        <location filename="../src/MainWindow.cpp" line="11988"/>
         <source>No boot menu configuration was found on this drive. The system may have no GRUB, extlinux/syslinux or GRUB legacy boot menu, or its configuration lives elsewhere.</source>
         <translation>Δεν βρέθηκαν ρυθμίσεις μενού εκκίνησης σε αυτόν τον δίσκο. Το σύστημα μπορεί να μην έχει GRUB, extlinux/syslinux ή GRUB κληροδοτημένο μενού εκκίνησης, ή η διαμόρφωση του ζει αλλού.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14856"/>
+        <location filename="../src/MainWindow.cpp" line="14932"/>
         <source>Inspect this partition/volume. %1</source>
         <translation>Ελέγξτε αυτή την κατάτμηση/όγκο. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14861"/>
+        <location filename="../src/MainWindow.cpp" line="14937"/>
         <source>Select this physical drive as the repair target. %1</source>
         <translation>Επιλέξτε αυτή τη φυσική κίνηση ως στόχο επισκευής. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15101"/>
+        <location filename="../src/MainWindow.cpp" line="15177"/>
         <source>Exit Host Maintenance — return to ordinary repair-target mode.</source>
         <translation>Συντήρηση υποδοχής εξόδου — επιστροφή στη συνήθη λειτουργία επιδιόρθωσης-στόχου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15437"/>
+        <location filename="../src/MainWindow.cpp" line="15513"/>
         <source>Unlock %1 via cryptsetup through the privileged helper; the passphrase is never logged.</source>
         <translation>Ξεκλειδώστε το %1 μέσω cryptsetup μέσω του προνομιούχου βοηθού.Η φράση πρόσβασης δεν καταγράφεται ποτέ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15440"/>
+        <location filename="../src/MainWindow.cpp" line="15516"/>
         <source>An unlocked Linux filesystem is already visible; Boot Bitch reuses the existing mapper.</source>
         <translation>Ένα ξεκλείδωτο σύστημα αρχείων Linux είναι ήδη ορατό· το Boot Bitch επαναχρησιμοποιεί τον υπάρχοντα χάρτη.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19145"/>
+        <location filename="../src/MainWindow.cpp" line="19221"/>
         <source>Running host selected for guarded maintenance: %1 · Root component: %2</source>
         <translation>Εκτέλεση υπολογιστή επιλεγμένο για φύλαξη συντήρησης: %1 · Root συστατικό: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19152"/>
+        <location filename="../src/MainWindow.cpp" line="19228"/>
         <source> · Automatically detected system component: %1</source>
         <translation>· Αυτόματη ανίχνευση συστατικού συστήματος: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19174"/>
+        <location filename="../src/MainWindow.cpp" line="19250"/>
         <source>Running host selected for the Host Shell: %1 · Root component: %2</source>
         <translation>Εκτέλεση του υπολογιστή που επιλέχθηκε για τον υπολογιστή Shell: %1 · Ρίζα συστατικό: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19202"/>
+        <location filename="../src/MainWindow.cpp" line="19278"/>
         <source>Row selection is inspection only; press Select Target to commit a repair drive.</source>
         <translation>Η επιλογή σειράς είναι μόνο επιθεώρηση; πιέστε Select Target για να δεσμευθεί μια μονάδα επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19203"/>
+        <location filename="../src/MainWindow.cpp" line="19279"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
         <translation>Δεσμευμένος στόχος επισκευής: Επισκευή, Διαγνωστικά, Στιγμιότυπα και Αντιγραφή αρχείου στόχο αυτή η κίνηση μέχρι να επιλέξετε στόχο επιλέγει ένα άλλο. %1</translation>
     </message>
@@ -15044,332 +15071,332 @@ Use the view selector above to switch between the UEFI/UKI firmware entries and 
         <translation type="vanished">Άνοιγμα προβολής φακέλου μόνο για ανάγνωση· ο στόχος αποπροσαρτάται μετά από κάθε καταχώρηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25116"/>
+        <location filename="../src/MainWindow.cpp" line="25273"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
         <translation>Cached %1 αποτέλεσμα; χρήση Re-run για φρέσκα δεδομένα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28771"/>
+        <location filename="../src/MainWindow.cpp" line="28983"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Διαγνωστικά ακυρώθηκε από το χρήστη; το μερικό αποτέλεσμα απορρίφθηκε και κρύφτηκε στοιχεία για το πεδίο αυτό ακυρώθηκε. Εκτελέστε τα διαγνωστικά και πάλι πριν από οποιαδήποτε επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28775"/>
+        <location filename="../src/MainWindow.cpp" line="28987"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and this diagnostic&apos;s cached section was invalidated. Run it again before any repair.</source>
         <translation>Το διαγνωστικό ακυρώθηκε από το χρήστη· το μερικό αποτέλεσμα απορρίφθηκε και το κρυφό τμήμα αυτού του διαγνωστικού ακυρώθηκε. Ξανατρέξε πριν την επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34733"/>
+        <location filename="../src/MainWindow.cpp" line="34955"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>Προσομοίωση της συναλλαγής πακέτου πρώτα, επιθεώρηση προτεινόμενες αφαιρέσεις, στη συνέχεια, εφαρμόστε μια ασφαλή αναβάθμιση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34736"/>
+        <location filename="../src/MainWindow.cpp" line="34958"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Το Debian/Ubuntu επιλέγει μια λειτουργία apt (αναβάθμιση ή πλήρη αναβάθμιση) από την ανάδραση προσομοίωσης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34739"/>
+        <location filename="../src/MainWindow.cpp" line="34961"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>Το ανιχνευμένο σύστημα υποστήριξης apk εκτελεί επίσης τη δική του φρουρούμενη συναλλαγή αναβάθμισης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34743"/>
+        <location filename="../src/MainWindow.cpp" line="34965"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Η Arch εκτελεί μια πλήρη συναλλαγή pacman μετά την προ-πτήση του download.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34746"/>
+        <location filename="../src/MainWindow.cpp" line="34968"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Ο Alpine εκτελεί μία φυλασσόμενη συναλλαγή αναβάθμισης apk μετά την προσομοίωση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34749"/>
+        <location filename="../src/MainWindow.cpp" line="34971"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Η Fedora εκτελεί μια φυλασσόμενη συναλλαγή αναβάθμισης dnf μετά από μια προσομοίωση χωρίς αφαίρεση και υποβάθμιση, με έλεγχο υπογραφής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34772"/>
+        <location filename="../src/MainWindow.cpp" line="34994"/>
         <source>The detected backend is GDM (Fedora naming); its configuration lives in /etc/gdm/custom.conf.</source>
         <translation>Το ανιχνευμένο σύστημα υποστήριξης είναι GDM (όνομα Fedora)· η διαμόρφωση του ζει στο /etc/gdm/custom.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34775"/>
+        <location filename="../src/MainWindow.cpp" line="34997"/>
         <source>The detected backend is GDM3; its configuration lives in /etc/gdm3/daemon.conf.</source>
         <translation>Το ανιχνευμένο σύστημα υποστήριξης είναι GDM3, η διαμόρφωση του ζει στο /etc/gdm3/daemon.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34778"/>
-        <location filename="../src/MainWindow.cpp" line="34846"/>
+        <location filename="../src/MainWindow.cpp" line="35000"/>
+        <location filename="../src/MainWindow.cpp" line="35068"/>
         <source>The detected backend is %1.</source>
         <translation>Το ανιχνευμένο σύστημα υποστήριξης είναι %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34822"/>
+        <location filename="../src/MainWindow.cpp" line="35044"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>Το ανιχνευμένο σύστημα υποστήριξης dracut ζευγαρώνει το καθένα εγκατεστημένο kernel με την εικόνα /boot vmlinuz και initramfs, επαληθεύει μια δοκιμή κατασκευής με lsinitrd, και υποστηρίζει κάθε εικόνα έτσι ώστε μια αποτυχημένη επαλήθευση να την επαναφέρει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34831"/>
+        <location filename="../src/MainWindow.cpp" line="35053"/>
         <source>Repair the running host or selected repair system&apos;s boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving every other ESP&apos;s firmware entries and BootOrder.</source>
         <translation>Επισκευή της διαδρομής εκκίνησης του υπολογιστή ή του επιλεγμένου συστήματος επισκευής με τον φυλασσόμενο εγκαταστάτη ή κατασκευαστή του συστήματος υποστήριξης που ανιχνεύθηκε, αποκαθιστώντας μία εξακριβώνη είσοδο προεπιλεγμένου φορτωτή και διατηρώντας όλες τις καταχωρήσεις firmware του ESP και BootOrder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34834"/>
+        <location filename="../src/MainWindow.cpp" line="35056"/>
         <source>The detected vendor UKI layout (for example the TUXEDO TUX.EFI builder) is rebuilt or re-registered through its official builder.</source>
         <translation>Η ανιχνευμένη διάταξη UKI του πωλητή (για παράδειγμα ο κατασκευαστής TUXEDO TUX.EFI) ξαναχτίζεται ή επανεγγράφεται μέσω του επίσημου κατασκευαστή του.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34837"/>
+        <location filename="../src/MainWindow.cpp" line="35059"/>
         <source>The detected Fedora GRUB2/BLS backend repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Το ανιχνευμένο σύστημα υποστήριξης Fedora GRUB2/BLS επισκευάζει τον κωδικό εκκίνησης σε διάταξη BIOS, αφήνοντας /boot/grub2/GRUB.cfg και τις καταχωρήσεις BLS άθικτες.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34840"/>
+        <location filename="../src/MainWindow.cpp" line="35062"/>
         <source>The detected syslinux/extlinux layout is repaired through its configuration and boot code, never through EFI.</source>
         <translation>Η ανιχνευμένη διάταξη syslinux/extlinux επισκευάζεται μέσω της διαμόρφωσης και του κώδικα εκκίνησης, ποτέ μέσω EFI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34843"/>
+        <location filename="../src/MainWindow.cpp" line="35065"/>
         <source>The detected GRUB EFI layout uses a guarded grub-install on the validated ESP and restores one verified vendor-loader firmware entry if the installer only writes files.</source>
         <translation>Η ανιχνευμένη διάταξη GRUB EFI χρησιμοποιεί ένα φυλασσόμενο grub-install στο επικυρωμένο ESP και αποκαθιστά μια επαληθευμένη καταχώρηση firmware προμηθευτή-φορτωτή αν ο εγκαταστάτης γράφει μόνο αρχεία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34895"/>
+        <location filename="../src/MainWindow.cpp" line="35117"/>
         <source>On a Fedora BIOS target this validates mapper/crypttab, rebuilds the dracut initramfs images and regenerates the GRUB2 configuration (config-only; the guarded bootloader reinstall stays in the GRUB stage).</source>
         <translation>Σε ένα στόχο Fedora BIOS αυτό επικυρώνει mapper / crypttab, ξαναχτίζει τις εικόνες dracut initramfs και αναγεννά τη διαμόρφωση GRUB2 (μόνο για τη ρύθμιση, ο φυλασσόμενος εκ νέου φορτωτής εκκίνησης παραμένει στο στάδιο GRUB).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35721"/>
+        <location filename="../src/MainWindow.cpp" line="35943"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>Δεν υπάρχουν ακόμα αποδεικτικά στοιχεία για την ικανότητα cached? Η αποθηκευμένη επιλογή σας διατηρείται και ελέγχεται εκ νέου μετά από διαγνωστικά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36591"/>
+        <location filename="../src/MainWindow.cpp" line="36795"/>
         <source>Validate running host</source>
         <translation>Επικύρωση εκτέλεσης υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36596"/>
+        <location filename="../src/MainWindow.cpp" line="36800"/>
         <source>Validate repair target</source>
         <translation>Επικύρωση στόχου επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36610"/>
-        <location filename="../src/MainWindow.cpp" line="36919"/>
-        <location filename="../src/MainWindow.cpp" line="37333"/>
+        <location filename="../src/MainWindow.cpp" line="36814"/>
+        <location filename="../src/MainWindow.cpp" line="37123"/>
+        <location filename="../src/MainWindow.cpp" line="37537"/>
         <source>running host</source>
         <translation>εκτέλεση υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36611"/>
-        <location filename="../src/MainWindow.cpp" line="36920"/>
-        <location filename="../src/MainWindow.cpp" line="37334"/>
+        <location filename="../src/MainWindow.cpp" line="36815"/>
+        <location filename="../src/MainWindow.cpp" line="37124"/>
+        <location filename="../src/MainWindow.cpp" line="37538"/>
         <source>selected repair system</source>
         <translation>επιλεγμένο σύστημα επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36615"/>
+        <location filename="../src/MainWindow.cpp" line="36819"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>Πλήρης διακοπτόμενη ρύθμιση πακέτου στο %1 με dpkg -- configure -a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36619"/>
+        <location filename="../src/MainWindow.cpp" line="36823"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>Επισκευή κατεστραμμένων εξαρτήσεων πακέτου APT στο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36623"/>
+        <location filename="../src/MainWindow.cpp" line="36827"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>Ανανέωση μεταδεδομένων πακέτου APT στο %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36627"/>
+        <location filename="../src/MainWindow.cpp" line="36831"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>Εκτελέστε την προ πτήσης συναλλαγής ειδικής διανομής, στη συνέχεια επιλέξτε μια ασφαλή αναβάθμιση για το %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36641"/>
+        <location filename="../src/MainWindow.cpp" line="36845"/>
         <source>Rebuild initramfs</source>
         <translation>Ανακατασκευή initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36643"/>
+        <location filename="../src/MainWindow.cpp" line="36847"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Δοκιμαστική κατασκευή και στη συνέχεια ανακατασκευή όλων των εικόνων initramfs για το %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36645"/>
+        <location filename="../src/MainWindow.cpp" line="36849"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>Επισκευή φορτωτή εκκίνησης EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36649"/>
-        <location filename="../src/MainWindow.cpp" line="36673"/>
+        <location filename="../src/MainWindow.cpp" line="36853"/>
+        <location filename="../src/MainWindow.cpp" line="36877"/>
         <source>detected bootloader</source>
         <translation>ανιχνευμένος φορτωτής εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36651"/>
+        <location filename="../src/MainWindow.cpp" line="36855"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>Επισκευή της διαδρομής εκκίνησης %1 %2 μέσω του φυλασσόμενου εγκαταστάτη ή κατασκευαστή του, διατηρώντας κάθε άλλη είσοδο εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36652"/>
+        <location filename="../src/MainWindow.cpp" line="36856"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Επαναφορά μιας εξακριβωμένης καταχώρησης προεπιλεγμένου φορτωτή όταν ο φυλασσόμενος εγκαταστάτης έγραψε μόνο αρχεία</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4211"/>
-        <location filename="../src/MainWindow.cpp" line="36654"/>
+        <location filename="../src/MainWindow.cpp" line="36858"/>
         <source>Regenerate GRUB configuration</source>
         <translation>Αναδημιουργία ρύθμισης GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28708"/>
-        <location filename="../src/MainWindow.cpp" line="28716"/>
+        <location filename="../src/MainWindow.cpp" line="28920"/>
+        <location filename="../src/MainWindow.cpp" line="28928"/>
         <source>Running %1 diagnostic: %2</source>
         <translation>Εκτέλεση διαγνωστικού %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29224"/>
+        <location filename="../src/MainWindow.cpp" line="29436"/>
         <source>Regenerating Host diagnostics automatically</source>
         <translation>Αυτόματη αναγέννηση διαγνωστικών υπολογιστών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29225"/>
+        <location filename="../src/MainWindow.cpp" line="29437"/>
         <source>Regenerating Target diagnostics automatically</source>
         <translation>Αυτόματη αναγέννηση διαγνωστικών στόχων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29227"/>
+        <location filename="../src/MainWindow.cpp" line="29439"/>
         <source>Running all Host diagnostics</source>
         <translation>Εκτέλεση όλων των διαγνωστικών υπολογιστών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29228"/>
+        <location filename="../src/MainWindow.cpp" line="29440"/>
         <source>Running all Target diagnostics</source>
         <translation>Εκτέλεση όλων των διαγνωστικών στόχων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28390"/>
-        <location filename="../src/MainWindow.cpp" line="29763"/>
+        <location filename="../src/MainWindow.cpp" line="28593"/>
+        <location filename="../src/MainWindow.cpp" line="29985"/>
         <source>Regenerating Host diagnostics</source>
         <translation>Επαναδημιουργία διαγνωστικών υπολογιστών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24110"/>
+        <location filename="../src/MainWindow.cpp" line="24267"/>
         <source>No</source>
-        <translation>Όχι.</translation>
+        <translation>Όχι</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28389"/>
-        <location filename="../src/MainWindow.cpp" line="29764"/>
+        <location filename="../src/MainWindow.cpp" line="28592"/>
+        <location filename="../src/MainWindow.cpp" line="29986"/>
         <source>Regenerating Target diagnostics</source>
         <translation>Αναπαραγωγικά διαγνωστικά στόχων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29003"/>
+        <location filename="../src/MainWindow.cpp" line="29215"/>
         <source>Write</source>
         <translation>Εγγραφή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29514"/>
+        <location filename="../src/MainWindow.cpp" line="29736"/>
         <source>automatic diagnostics regeneration enabled</source>
         <translation>ενεργοποιημένη αυτόματη αναγέννηση διαγνωστικών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29517"/>
+        <location filename="../src/MainWindow.cpp" line="29739"/>
         <source>running-host maintenance deselected</source>
         <translation>αποεπιλογή συντήρησης run-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29520"/>
+        <location filename="../src/MainWindow.cpp" line="29742"/>
         <source>running-host maintenance selected</source>
         <translation>Επιλογή συντήρησης run-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29523"/>
+        <location filename="../src/MainWindow.cpp" line="29745"/>
         <source>running-host default boot entry changed</source>
         <translation>η προεπιλεγμένη καταχώρηση εκκίνησης run-host άλλαξε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29526"/>
+        <location filename="../src/MainWindow.cpp" line="29748"/>
         <source>repair target selection changed</source>
         <translation>η επιλογή στόχου επισκευής άλλαξε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29529"/>
+        <location filename="../src/MainWindow.cpp" line="29751"/>
         <source>diagnostic cancelled by the user</source>
         <translation>διαγνωστικό ακυρώνεται από το χρήστη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29532"/>
+        <location filename="../src/MainWindow.cpp" line="29754"/>
         <source>snapshot rollback completed</source>
         <translation>στιγμιότυπο rollback ολοκληρώθηκε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29535"/>
+        <location filename="../src/MainWindow.cpp" line="29757"/>
         <source>snapshot rollback failed</source>
         <translation>Αποτυχία επαναφοράς στιγμιότυπου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29538"/>
+        <location filename="../src/MainWindow.cpp" line="29760"/>
         <source>target diagnostic identity changed</source>
         <translation>Η διαγνωστική ταυτότητα του στόχου άλλαξε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29541"/>
+        <location filename="../src/MainWindow.cpp" line="29763"/>
         <source>target configuration edited</source>
         <translation>Επεξεργασία ρυθμίσεων προορισμού</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29544"/>
+        <location filename="../src/MainWindow.cpp" line="29766"/>
         <source>administrator authorization became active</source>
         <translation>Η άδεια διαχειριστή ενεργοποιήθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29547"/>
+        <location filename="../src/MainWindow.cpp" line="29769"/>
         <source>Full Repair plan completed</source>
         <translation>Ολοκληρωμένο πλήρες σχέδιο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29550"/>
+        <location filename="../src/MainWindow.cpp" line="29772"/>
         <source>a package install that made no package changes (capability evidence re-probe)</source>
         <translation>ένα πακέτο εγκατάστασης που δεν έκανε αλλαγές στο πακέτο (αποδεικτικό δυνατότητας εκ νέου εντοπισμού)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30994"/>
+        <location filename="../src/MainWindow.cpp" line="31216"/>
         <source>ERROR: cannot read the session log %1</source>
         <translation>ΣΦΑΛΜΑ: δεν μπορεί να διαβάσει το αρχείο καταγραφής συνεδρίας %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31094"/>
+        <location filename="../src/MainWindow.cpp" line="31316"/>
         <source>The selected log entry is not a valid session log; the note was not written.</source>
         <translation>Η επιλεγμένη καταχώρηση καταγραφής δεν είναι έγκυρη καταγραφή συνεδρίας. Η σημείωση δεν γράφτηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31119"/>
+        <location filename="../src/MainWindow.cpp" line="31341"/>
         <source>This note will be appended to the selected session log %1.</source>
         <translation>Αυτή η σημείωση θα προσαρτηθεί στην επιλεγμένη καταγραφή συνεδρίας %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31128"/>
+        <location filename="../src/MainWindow.cpp" line="31350"/>
         <source>Enter the note text</source>
         <translation>Εισάγετε το κείμενο σημείωσης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31169"/>
+        <location filename="../src/MainWindow.cpp" line="31391"/>
         <source>The selected session log %1 is not writable; the note was not added.</source>
         <translation>Το επιλεγμένο αρχείο καταγραφής συνεδρίας %1 δεν είναι εγγράψιμο· η σημείωση δεν προστέθηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31179"/>
+        <location filename="../src/MainWindow.cpp" line="31401"/>
         <source>NOTE appended to prior session log %1: %2</source>
         <translation>ΣΗΜΕΙΩΣΗ προσαρτημένη στο αρχείο καταγραφής προηγούμενης συνεδρίας %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31272"/>
+        <location filename="../src/MainWindow.cpp" line="31494"/>
         <source>Unable to delete %1.
 
 %2</source>
@@ -15378,93 +15405,93 @@ Use the view selector above to switch between the UEFI/UKI firmware entries and 
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31362"/>
+        <location filename="../src/MainWindow.cpp" line="31584"/>
         <source>Session log retention</source>
         <translation>Κατακράτηση καταγραφής συνεδρίας</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34094"/>
+        <location filename="../src/MainWindow.cpp" line="34316"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
         <translation>Δεν επιλέχθηκαν στάδια πλήρους επισκευής — χρήση Configure Σχεδίου ή Settingsς.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34144"/>
+        <location filename="../src/MainWindow.cpp" line="34366"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
         <translation>Δεν επιλέχθηκαν στάδια επισκευής. Χρησιμοποιήστε Configure Σχεδίου για να επιλέξετε τα στάδια Πλήρης επισκευή θα τρέξει.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34421"/>
+        <location filename="../src/MainWindow.cpp" line="34643"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
         <translation>Τελευταίος πυρήνας αποθετηρίου: %1 (νεότερος από τον εγκατεστημένο νεότερο; %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34802"/>
+        <location filename="../src/MainWindow.cpp" line="35024"/>
         <source>Repair input devices</source>
         <translation>Συσκευές εισόδου για την επισκευή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34814"/>
+        <location filename="../src/MainWindow.cpp" line="35036"/>
         <source>Repair network</source>
         <translation>Δίκτυο επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34848"/>
+        <location filename="../src/MainWindow.cpp" line="35070"/>
         <source>A failed install restores the ESP backup; decoded entries keep their distribution/vendor label and drive model, and unrelated entries on other disks are never removed.</source>
         <translation>Μια αποτυχημένη εγκατάσταση αποκαθιστά το αντίγραφο ασφαλείας ESP; αποκωδικοποιημένες καταχωρήσεις διατηρούν την ετικέτα διανομής / vendor τους και το μοντέλο κίνησης, και οι άσχετες καταχωρήσεις σε άλλους δίσκους δεν αφαιρούνται ποτέ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34856"/>
+        <location filename="../src/MainWindow.cpp" line="35078"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Αναδημιουργήστε την τρέχουσα διαμόρφωση του υπολογιστή ή του επιλεγμένου συστήματος επισκευής GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg με τις καταχωρήσεις BLS διατηρούνται) μετά την υποχρεωτική προ πτήσης ασφάλειας, χρησιμοποιώντας ένα προστατευτικό εισόδου-διατήρησης και μια αναστροφή έτσι ώστε να μην χάνεται το μενού ή BLS εισόδου. Όταν ο ανιχνευτής boot-code μόνο ανάγνωσης βρίσκει την κατάτμηση εκκίνησης MBR ή BIOS σπασμένη, το ίδιο στάδιο εκτελεί ένα φυλασσόμενο grub2-εγκατάσταση --στόχος=i386-pc boot-code επανεγκαταστήστε με αντίγραφο ασφαλείας και rollback?Δεν γράφει ποτέ firmware NVRAM ή εγκαθιστά τα αρχεία φορτωτή EFI - χρησιμοποιήστε EFI / UKI bootloader όταν ο φορτωτής firmware χρειάζεται επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34913"/>
+        <location filename="../src/MainWindow.cpp" line="35135"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>Επανεξετάστε την εγκατεστημένη απογραφή του πυρήνα και επιλέξτε μία ενέργεια επισκευής του πυρήνα σκυροδέματος: αφαιρέστε τον παλαιότερο/υπερκατασκευασμένο ή νεότερο πυρήνα, αφαιρέστε ορφανές κεφαλίδες/συστατικά/υποστήριξη κατασκευής, εγκαταστήστε τις ελλείπουσες κεφαλίδες, επανεγκαταστήστε έναν ημιτελή πυρήνα, ή εγκαταστήστε τον πυρήνα αποθετηρίου-τελευταία. Τίποτα δεν αφαιρείται ή τροποποιείται μέχρι να επιλέξετε μια ενέργεια και να το επιβεβαιώσετε. Ο τρέχοντας πυρήνας προστατεύεται πάντα, και οι υπόλοιπες εικόνες initramfs των πυρήνων και η διαμόρφωση του φορτωτή εκκίνησης αναγεννώνται μετά από μια αφαίρεση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35029"/>
+        <location filename="../src/MainWindow.cpp" line="35251"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>Επιλέξτε μια ενέργεια επισκευής οδηγού GPU από τα στοιχεία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35031"/>
+        <location filename="../src/MainWindow.cpp" line="35253"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>Επιλέξτε μια ενέργεια επισκευής συσκευής εισόδου από τα στοιχεία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35033"/>
+        <location filename="../src/MainWindow.cpp" line="35255"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>Επιλέξτε μια ενέργεια επισκευής δικτύου από τα στοιχεία.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36082"/>
+        <location filename="../src/MainWindow.cpp" line="36304"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>Εκκίνηση προνομιακής δράσης: %1 στο %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36112"/>
+        <location filename="../src/MainWindow.cpp" line="36334"/>
         <source>Running Host repair: %1…</source>
         <translation>Εκτέλεση επισκευής υπολογιστή: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36113"/>
+        <location filename="../src/MainWindow.cpp" line="36335"/>
         <source>Running Target repair: %1…</source>
         <translation>Εκτέλεση επισκευής στόχου: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17256"/>
+        <location filename="../src/MainWindow.cpp" line="17332"/>
         <source>a stage reported a change before the stop; its changes may already be applied</source>
         <translation>ένα στάδιο που αναφέρεται αλλαγή πριν από τη διακοπή· οι αλλαγές του μπορούν ήδη να εφαρμοστούν</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17257"/>
-        <location filename="../src/MainWindow.cpp" line="17264"/>
+        <location filename="../src/MainWindow.cpp" line="17333"/>
+        <location filename="../src/MainWindow.cpp" line="17340"/>
         <source>no changes were made</source>
         <translation>δεν έγιναν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20706"/>
+        <location filename="../src/MainWindow.cpp" line="20782"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
@@ -15473,115 +15500,115 @@ The previous root was retained as a timestamped rollback undo point and the boot
 Η προηγούμενη ρίζα διατηρήθηκε ως ένα χρονικό σημείο επαναφοράς και η στοίβα εκκίνησης πέρασε τη συμφιλίωση. Η προωθούμενη ρίζα παράγει αποτελέσματα όταν ο στόχος επισκευής επόμενη μπότες — επανεκκινήσει τον στόχο κανονικά όταν είναι έτοιμος (ο οικοδεσπότης ανάκτησης δεν τον επανεκκινεί ποτέ).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21585"/>
-        <location filename="../src/MainWindow.cpp" line="21589"/>
-        <location filename="../src/MainWindow.cpp" line="21622"/>
+        <location filename="../src/MainWindow.cpp" line="21661"/>
+        <location filename="../src/MainWindow.cpp" line="21665"/>
+        <location filename="../src/MainWindow.cpp" line="21698"/>
         <source>Snapshot deletion unavailable</source>
         <translation>Δεν είναι διαθέσιμη διαγραφή στιγμιότυπου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21623"/>
+        <location filename="../src/MainWindow.cpp" line="21699"/>
         <source>Select one or more snapshots first; rollback undo points cannot be deleted.</source>
         <translation>Επιλέξτε πρώτα ένα ή περισσότερα στιγμιότυπα: τα σημεία επαναφοράς δεν μπορούν να διαγραφούν.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21629"/>
+        <location filename="../src/MainWindow.cpp" line="21705"/>
         <source>Deleting running-host snapshots</source>
         <translation>Διαγραφή στιγμιότυπων run-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21630"/>
+        <location filename="../src/MainWindow.cpp" line="21706"/>
         <source>Deleting snapshots</source>
         <translation>Διαγραφή φωτογραφιών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21637"/>
+        <location filename="../src/MainWindow.cpp" line="21713"/>
         <source>Deleting %1 running-host Btrfs snapshot(s): %2.</source>
         <translation>Διαγραφή %1 running-host btrfs στιγμιότυπα: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21639"/>
+        <location filename="../src/MainWindow.cpp" line="21715"/>
         <source>Deleting %1 Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>Διαγραφή %1 btrfs στιγμιότυπων για τον στόχο επισκευής: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21643"/>
+        <location filename="../src/MainWindow.cpp" line="21719"/>
         <source>Delete running-host Btrfs snapshots</source>
         <translation>Διαγραφή στιγμιότυπων τρεξίματος btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21644"/>
+        <location filename="../src/MainWindow.cpp" line="21720"/>
         <source>Delete Btrfs snapshots</source>
         <translation>Διαγραφή στιγμιότυπων btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21693"/>
+        <location filename="../src/MainWindow.cpp" line="21769"/>
         <source>%1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21697"/>
+        <location filename="../src/MainWindow.cpp" line="21773"/>
         <source>Deleted: %1 · Already gone: %2 · Failed: %3</source>
         <translation>Διαγράφηκε: %1 · έχει ήδη φύγει: %2 · απέτυχε: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21715"/>
+        <location filename="../src/MainWindow.cpp" line="21791"/>
         <source>The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>Η διαγραφή στιγμιότυπου ολοκληρώθηκε (%1)· η απογραφή στιγμιότυπου επαναφορτώνεται στο παρασκήνιο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21738"/>
+        <location filename="../src/MainWindow.cpp" line="21814"/>
         <source>The snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Η διαγραφή στιγμιότυπων απορρίφθηκε κατά την ειδοποίηση επιβεβαίωσης· τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21748"/>
+        <location filename="../src/MainWindow.cpp" line="21824"/>
         <source>Failed: %1</source>
         <translation>Αποτυχία: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21762"/>
+        <location filename="../src/MainWindow.cpp" line="21838"/>
         <source>The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>Η διαγραφή στιγμιότυπου ολοκληρώθηκε μερικώς: %1. Επανεξέταση των αποτελεσμάτων per-id στο πλαίσιο λεπτομέρειες Snapshots και Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21764"/>
+        <location filename="../src/MainWindow.cpp" line="21840"/>
         <source>Snapshot deletion partially completed: %1</source>
         <translation>Η διαγραφή στιγμιότυπου ολοκληρώθηκε μερικώς: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21824"/>
+        <location filename="../src/MainWindow.cpp" line="21900"/>
         <source>The snapshot deletion failed.</source>
         <translation>Η διαγραφή στιγμιότυπου απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21826"/>
+        <location filename="../src/MainWindow.cpp" line="21902"/>
         <source>Snapshot deletion failed</source>
         <translation>Η διαγραφή στιγμιότυπου απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22266"/>
+        <location filename="../src/MainWindow.cpp" line="22423"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Σταδιακή επιστροφή ήδη αντιστραφεί — το τρέξιμο ρίζα είναι η προεπιλεγμένη ρίζα btrfs και πάλι, έτσι τίποτα δεν εκκρεμεί. Ακύρωσε αυτή την μπαγιάτικη υπενθύμιση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22621"/>
+        <location filename="../src/MainWindow.cpp" line="22778"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>Η rollback running-host ήταν ήδη μη-σταδιακή: η ρίζα running είναι η προεπιλεγμένη ρίζα btrfs και πάλι. Τίποτα δεν άλλαξε και η μπαγιάτικη υπενθύμιση επανεκκίνησης εκκαθαρίστηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22623"/>
+        <location filename="../src/MainWindow.cpp" line="22780"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
         <translation>Η αναδρομή σε running-host ήταν ήδη μη-σταδιακή· η μπαγιάτικη υπενθύμιση επανεκκίνησης εκκαθαρίστηκε.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22624"/>
-        <location filename="../src/MainWindow.cpp" line="22820"/>
+        <location filename="../src/MainWindow.cpp" line="22781"/>
+        <location filename="../src/MainWindow.cpp" line="22977"/>
         <source>Staged rollback already un-staged</source>
         <translation>Σταδιακή επιστροφή ήδη μη-σταδιακή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22625"/>
+        <location filename="../src/MainWindow.cpp" line="22782"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
@@ -15590,12 +15617,12 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
 Τίποτα δεν εκκρεμούσε και τίποτα δεν άλλαξε. Η μπαγιάτικη υπενθύμιση επανεκκίνησης και το λάβαρό της καθαρίστηκαν.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22649"/>
+        <location filename="../src/MainWindow.cpp" line="22806"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
         <translation>Ο βοηθός δεν βρήκε καμία λύση σταθερή rollback run-host? η μπαγιάτικη υπενθύμιση επανεκκίνησης και το banner του εκκαθαριστεί. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22652"/>
+        <location filename="../src/MainWindow.cpp" line="22809"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
@@ -15604,42 +15631,42 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 Τίποτα δεν άλλαξε, και η μπαγιάτικη υπενθύμιση επανεκκίνησης και το λάβαρό του καθαρίστηκαν. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34416"/>
+        <location filename="../src/MainWindow.cpp" line="34638"/>
         <source>Kernel build compiler: %1.</source>
         <translation>Μεταγλωττιστής κατασκευής πυρήνα: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34458"/>
+        <location filename="../src/MainWindow.cpp" line="34680"/>
         <source>%1 (headers not installable: %2)</source>
         <translation>%1 (δεν μπορούν να εγκατασταθούν κεφαλές: %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34768"/>
+        <location filename="../src/MainWindow.cpp" line="34990"/>
         <source>Walk an evidence-driven interactive session to repair the graphical login: restore the default graphical login manager (derived from the installed desktop packages&apos; own dependency evidence, never a hardcoded map) or switch to another installed or installable manager behind a confirmation that names the switch, each step re-verified in this window. When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.</source>
         <translation>Περπατήστε μια διαδραστική συνεδρία με γνώμονα τα στοιχεία για την επισκευή της γραφικής σύνδεσης: επαναφέρετε τον προκαθορισμένο διαχειριστή γραφικής σύνδεσης (προερχόμενο από τα στοιχεία εξάρτησης των εγκατεστημένων πακέτων επιφάνειας εργασίας, ποτέ έναν σκληρό-κωδικοποιημένο χάρτη) ή μεταβείτε σε άλλον εγκατεστημένο ή εγκαταστήσιμο διαχειριστή πίσω από μια επιβεβαίωση ότι το όνομα του διακόπτη, κάθε βήμα επαναεπιβεβαιώθηκε σε αυτό το παράθυρο. Όταν η εκκίνηση περιμένει μια προτροπή δίσκου-ξεκλειδώματος η δρομολόγηση κονσόλας επισκευάζεται επίσης (console=tty0 adjected last, η σειριακή κονσόλα παραμένει) έτσι η προτροπή παραμένει στην ορατή οθόνη· ο βοηθός δεν ξεκινά ποτέ μια γραφική συνεδρία η ίδια.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34780"/>
+        <location filename="../src/MainWindow.cpp" line="35002"/>
         <source>With OpenRC the walk-through restores the manager&apos;s default runlevel symlink without starting it.</source>
         <translation>Με το openrc το walk-through αποκαθιστά το προκαθορισμένο runlevel symlink του διαχειριστή χωρίς να το ξεκινά.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34905"/>
+        <location filename="../src/MainWindow.cpp" line="35127"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>Προσθέστε το boot-bitch Num Lock άρθρωμα στο ανιχνευμένο initramfs και ανακατασκευάστε την(τις) εικόνα(ες) initrd, έτσι ώστε το Num Lock να είναι ανοιχτό από το πρώτο σημείο εκκίνησης: η εντολή οδήγησης-αποκρυπτογράφησης (όπου υπάρχει), τότε η γραφική σύνδεση και η σύνδεση κονσόλας κληρονομούν την κατάσταση. Η αλλαγή αρχίζει να ισχύει στην επόμενη εκκίνηση.Η ρύθμιση Num Lock της επιφάνειας εργασίας δεν αλλάζει ποτέ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34908"/>
+        <location filename="../src/MainWindow.cpp" line="35130"/>
         <source>Enable Num Lock</source>
         <translation>Ενεργοποίηση κλειδώματος Num</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36182"/>
+        <location filename="../src/MainWindow.cpp" line="36404"/>
         <source>Repair output</source>
         <translation>Έξοδος επισκευής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36439"/>
+        <location filename="../src/MainWindow.cpp" line="36661"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Αντιγραφή αρχείων δεν έγινε καμία αλλαγή διαγνωστικού-σχετικού συστήματος αρχείων; κρυμμένη διαγνωστικά παραμένουν χρήσιμα.</translation>
     </message>
@@ -15660,300 +15687,300 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Χρήση επανεκκίνησης Τώρα για επανεκκίνηση αμέσως, ή αργότερα για να συνεχίσετε να εργάζεστε και επανεκκίνηση χειροκίνητα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36562"/>
+        <location filename="../src/MainWindow.cpp" line="36766"/>
         <source>%1 refused: %2</source>
         <translation>Το %1 αρνήθηκε: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36631"/>
+        <location filename="../src/MainWindow.cpp" line="36835"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>Επανακατασκευή εκτός δέντρου συστοιχιών πυρήνα στο %1 χρησιμοποιώντας το ανιχνευμένο σύστημα κατασκευής %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36656"/>
+        <location filename="../src/MainWindow.cpp" line="36860"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>Δίκη-δημιουργία και στη συνέχεια αναγέννηση της διαμόρφωσης %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36660"/>
+        <location filename="../src/MainWindow.cpp" line="36864"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>Επαναδημιουργία της διάταξης φορτωτή εκκίνησης %1 extlinux με ένα προστατευτικό που διατηρεί την είσοδο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36662"/>
+        <location filename="../src/MainWindow.cpp" line="36866"/>
         <source>Reconcile boot stack</source>
         <translation>Στοίβα εκκίνησης Reconcile</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36675"/>
+        <location filename="../src/MainWindow.cpp" line="36879"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>Επικύρωση χαρτογράφησης/κρυπτογράφησης κατά του %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36676"/>
+        <location filename="../src/MainWindow.cpp" line="36880"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>Δοκιμαστική κατασκευή και ανακατασκευή initramfs για εγκατεστημένους πυρήνες</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36677"/>
+        <location filename="../src/MainWindow.cpp" line="36881"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>Επισκευή της διαδρομής εκκίνησης %1 που ανιχνεύθηκε, αφαίρεση μόνο διπλών προκαθορισμένων προορισμών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36678"/>
+        <location filename="../src/MainWindow.cpp" line="36882"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Αναδημιουργία των ρυθμίσεων του ανιχνευμένου φορτωτή εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36680"/>
+        <location filename="../src/MainWindow.cpp" line="36884"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Επαναχρησιμοποιήστε την επισκευή του φορτωτή εκκίνησης που έχει ήδη ολοκληρωθεί για αυτό το %1: παραλείψτε την ανακατασκευή του διπλού φορτωτή εκκίνησης και την αναγέννηση GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36727"/>
+        <location filename="../src/MainWindow.cpp" line="36931"/>
         <source>Enable Num Lock early boot</source>
         <translation>Ενεργοποίηση κλειδώματος Num πρόωρης εκκίνησης</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36731"/>
+        <location filename="../src/MainWindow.cpp" line="36935"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>Καμία ροή εργασιών επισκευής δεν καταχωρείται για το επιλεγμένο εργαλείο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36738"/>
+        <location filename="../src/MainWindow.cpp" line="36942"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>Χρήση κρυφών διαγνωστικών στοιχείων μόνο ανάγνωσης για %1 (%2 bytes).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36742"/>
-        <location filename="../src/MainWindow.cpp" line="36941"/>
+        <location filename="../src/MainWindow.cpp" line="36946"/>
+        <location filename="../src/MainWindow.cpp" line="37145"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>Τα διαγνωστικά μόνο ανάγνωσης ολοκληρώθηκαν.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36792"/>
+        <location filename="../src/MainWindow.cpp" line="36996"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>Η επισκευή οδηγών GPU αρνήθηκε: εκτελέστε πρώτα τα διαγνωστικά %1 (δεν υπάρχουν κρυμμένα στοιχεία GPU).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36794"/>
+        <location filename="../src/MainWindow.cpp" line="36998"/>
         <source>GPU driver repair unavailable</source>
         <translation>Μη διαθέσιμη επισκευή οδηγού GPU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36794"/>
+        <location filename="../src/MainWindow.cpp" line="36998"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>Εκτελέστε το διαγνωστικό %1 πριν ξεκινήσετε την επισκευή οδηγών GPU.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36823"/>
+        <location filename="../src/MainWindow.cpp" line="37027"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>Η επισκευή συσκευών εισόδου αρνήθηκε: εκτελέστε πρώτα το διαγνωστικό %1 (δεν υπάρχουν στοιχεία εισαγωγής).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36825"/>
+        <location filename="../src/MainWindow.cpp" line="37029"/>
         <source>Input device repair unavailable</source>
         <translation>Μη διαθέσιμη επισκευή συσκευής εισόδου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36825"/>
+        <location filename="../src/MainWindow.cpp" line="37029"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>Εκτελέστε το διαγνωστικό %1 πριν ξεκινήσετε την επισκευή συσκευών εισόδου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36846"/>
+        <location filename="../src/MainWindow.cpp" line="37050"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>Η επισκευή δικτύου αρνήθηκε: εκτελέστε πρώτα τα διαγνωστικά %1 (όχι κρυμμένα στοιχεία δικτύου).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36848"/>
+        <location filename="../src/MainWindow.cpp" line="37052"/>
         <source>Network repair unavailable</source>
         <translation>Επισκευή δικτύου μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36848"/>
+        <location filename="../src/MainWindow.cpp" line="37052"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>Εκτελέστε το διαγνωστικό %1 πριν ξεκινήσετε την επισκευή δικτύου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36873"/>
+        <location filename="../src/MainWindow.cpp" line="37077"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>Η επισκευή γραφικής σύνδεσης αρνήθηκε: εκτελέστε πρώτα τα διαγνωστικά %1 (δεν υπάρχουν κρυμμένα στοιχεία επίδειξης).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36875"/>
+        <location filename="../src/MainWindow.cpp" line="37079"/>
         <source>Graphical login repair unavailable</source>
         <translation>Επισκευή γραφικής σύνδεσης μη διαθέσιμη</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36875"/>
+        <location filename="../src/MainWindow.cpp" line="37079"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>Εκτελέστε το διαγνωστικό %1 πριν ξεκινήσετε την γραφική επισκευή σύνδεσης.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36922"/>
+        <location filename="../src/MainWindow.cpp" line="37126"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>Εκτέλεση του ελέγχου του συστήματος αρχείων μόνο ανάγνωσης, κατόπιν επισκευή των επιλεγμένων συσκευών</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36924"/>
+        <location filename="../src/MainWindow.cpp" line="37128"/>
         <source>Repair broken APT dependencies</source>
         <translation>Επισκευή σπασμένων εξαρτήσεων APT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36925"/>
+        <location filename="../src/MainWindow.cpp" line="37129"/>
         <source>Refresh APT package metadata</source>
         <translation>Ανανέωση μεταδεδομένων πακέτων APT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36926"/>
+        <location filename="../src/MainWindow.cpp" line="37130"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>Προσομοίωση APT πρώτα, στη συνέχεια, επιλέξτε μια ασφαλή αναβάθμιση / πλήρη αναβάθμιση / dist-upgrade συναλλαγή</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36928"/>
+        <location filename="../src/MainWindow.cpp" line="37132"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>Επαναφορά του επιλεγμένου διαχειριστή οθόνης και γραφικό. Στόχος χωρίς εκκίνηση του GUI inside chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36929"/>
+        <location filename="../src/MainWindow.cpp" line="37133"/>
         <source>Rebuild all initramfs images</source>
         <translation>Επανακατασκευή όλων των εικόνων initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36930"/>
+        <location filename="../src/MainWindow.cpp" line="37134"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>Επισκευή της διαδρομής εκκίνησης %1 EFI / UKI χρησιμοποιώντας το επικυρωμένο ESP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36931"/>
+        <location filename="../src/MainWindow.cpp" line="37135"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>Αναδημιουργία της ρύθμισης %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36932"/>
+        <location filename="../src/MainWindow.cpp" line="37136"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>Αναδημιουργία των ρυθμίσεων %1 extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36938"/>
+        <location filename="../src/MainWindow.cpp" line="37142"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Χρήση λανθάνοντος διαγνωστικού στοιχείου μόνο ανάγνωσης για την πλήρη επισκευή (%1 bytes).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37027"/>
+        <location filename="../src/MainWindow.cpp" line="37231"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>Το σχέδιο πλήρους επισκευής λειτουργεί. Το σύστημα αρχείων μόνο ανάγνωσης ελέγχει προ-στάδιο τρέχει πρώτα, στη συνέχεια, τα επιλεγμένα στάδια επισκευής?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37259"/>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>File system check unavailable</source>
         <translation>Έλεγχος συστήματος αρχείων μη διαθέσιμος</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37274"/>
+        <location filename="../src/MainWindow.cpp" line="37478"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>Έναρξη ελέγχου συστήματος αρχείων μόνο ανάγνωσης (Full Repair pre-stage) στο %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37276"/>
+        <location filename="../src/MainWindow.cpp" line="37480"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>Έναρξη χειροκίνητου ελέγχου συστήματος αρχείων μόνο ανάγνωσης (αυτόνομος, όχι μέρος ενός σχεδίου πλήρους επισκευής) σε %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37285"/>
+        <location filename="../src/MainWindow.cpp" line="37489"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>Έλεγχος συστημάτων αρχείων (πλήρης επισκευή προ-στάδιο)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37286"/>
+        <location filename="../src/MainWindow.cpp" line="37490"/>
         <source>Check File Systems (manual)</source>
         <translation>Έλεγχος συστημάτων αρχείων (εγχειρίδιο)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37293"/>
+        <location filename="../src/MainWindow.cpp" line="37497"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>Ο προνομιούχος βοηθός δεν επέστρεψε κανένα σύστημα αρχείων ελέγχου εξόδου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37295"/>
+        <location filename="../src/MainWindow.cpp" line="37499"/>
         <source>File system check output
 %1</source>
         <translation>Έλεγχος εξόδου συστήματος αρχείων
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37300"/>
+        <location filename="../src/MainWindow.cpp" line="37504"/>
         <source>File system check failed</source>
         <translation>Αποτυχία ελέγχου συστήματος αρχείων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37300"/>
+        <location filename="../src/MainWindow.cpp" line="37504"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>Ο έλεγχος του συστήματος αρχείων μόνο ανάγνωσης απέτυχε. Επανεξέταση της συλλεγόμενης εξόδου βοηθού σε Logs για το λόγο.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37316"/>
+        <location filename="../src/MainWindow.cpp" line="37520"/>
         <source>File system repair unavailable</source>
         <translation>Μη διαθέσιμη επισκευή συστήματος αρχείων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37329"/>
+        <location filename="../src/MainWindow.cpp" line="37533"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>Έλεγχος και επισκευή συστημάτων αρχείων (πλήρης επισκευή)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37330"/>
+        <location filename="../src/MainWindow.cpp" line="37534"/>
         <source>Checking and repairing file systems</source>
         <translation>Έλεγχος και επισκευή συστημάτων αρχείων</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37380"/>
+        <location filename="../src/MainWindow.cpp" line="37584"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>Το (τα) προσαρμοσμένο(-α) σύστημα(-τα) αρχείων %1 παραλείφθηκαν επειδή τα εργαλεία ελέγχου τους είναι εκτός σύνδεσης μόνο</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37384"/>
+        <location filename="../src/MainWindow.cpp" line="37588"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>Το σύστημα αρχείων %1 δεν υποστηρίζεται ή δεν έχει εγκατεστημένο εργαλείο ελέγχου</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37388"/>
+        <location filename="../src/MainWindow.cpp" line="37592"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>Δεν εντοπίστηκαν σφάλματα συστήματος αρχείων στη ρίζα %1, /boot, ESP ή /home συστήματα αρχείων. Δεν έγινε επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37390"/>
+        <location filename="../src/MainWindow.cpp" line="37594"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>Δεν εντοπίστηκαν διορθώσιμα σφάλματα συστήματος αρχείων στη ρίζα %1, /boot, ESP ή /home filesystems, αλλά %2. Δεν έγινε επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37422"/>
+        <location filename="../src/MainWindow.cpp" line="37626"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>Ο έλεγχος μόνο ανάγνωσης βρήκε θέματα σε %1 προσαρμοσμένο σύστημα αρχείων που δεν έχουν ασφαλή λειτουργία επισκευής από αυτό το περιβάλλον. Αποπροσαρτήστε το σύστημα αρχείων και ελέγξτε ξανά, ή επισκευάστε το από ένα ζωντανό σύστημα που δεν το χρησιμοποιεί.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37443"/>
+        <location filename="../src/MainWindow.cpp" line="37647"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>Η επισκευή του συστήματος αρχείων ακυρώθηκε πριν από κάθε επισκευή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37455"/>
+        <location filename="../src/MainWindow.cpp" line="37659"/>
         <source>Run %1 repair on %2</source>
         <translation>Εκτέλεση επισκευής %1 σε %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37476"/>
+        <location filename="../src/MainWindow.cpp" line="37680"/>
         <source>Dangerous Btrfs repair</source>
         <translation>Επισκευή επικίνδυνων Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37477"/>
+        <location filename="../src/MainWindow.cpp" line="37681"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>Έλεγχος btrfs -- η επισκευή είναι ένα εργαλείο τελευταίας διαλογής</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37478"/>
+        <location filename="../src/MainWindow.cpp" line="37682"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -15964,49 +15991,49 @@ Run btrfs check --repair on:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37482"/>
+        <location filename="../src/MainWindow.cpp" line="37686"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>Εκτέλεση επικίνδυνης επισκευής Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37484"/>
+        <location filename="../src/MainWindow.cpp" line="37688"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>Έλεγχος btrfs -- η επισκευή ακυρώθηκε με την επιπλέον επιβεβαίωση κινδύνου.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37519"/>
+        <location filename="../src/MainWindow.cpp" line="37723"/>
         <source>File system repair (%1)</source>
         <translation>Επισκευή συστήματος αρχείων (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37520"/>
+        <location filename="../src/MainWindow.cpp" line="37724"/>
         <source>File system repair (%1, manual)</source>
         <translation>Επισκευή συστήματος αρχείων (%1, εγχειρίδιο)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37524"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>Ο προνομιούχος βοηθός δεν επέστρεψε καμία έξοδο επισκευής.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37526"/>
+        <location filename="../src/MainWindow.cpp" line="37730"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>Έξοδος επισκευής συστήματος αρχείων για %1 (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37561"/>
+        <location filename="../src/MainWindow.cpp" line="37765"/>
         <source>File system repair failed</source>
         <translation>Η επισκευή του συστήματος αρχείων απέτυχε</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37561"/>
+        <location filename="../src/MainWindow.cpp" line="37765"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>Μία ή περισσότερες επισκευές του συστήματος αρχείων απέτυχαν. Επανεξέταση της αιχμαλωτισμένης εξόδου βοηθού σε Logs για τη συσκευή βλάβης και το λόγο της.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37788"/>
+        <location filename="../src/MainWindow.cpp" line="37992"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>Στήλες συσκευής αυτόματης μεγέθους. Σύρετε κεφαλές σε λεπτά πλάτη.</translation>
     </message>

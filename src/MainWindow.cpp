@@ -22423,9 +22423,9 @@ void MainWindow::updateHostRebootBanner()
                 rollbackLines << tr("Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.");
             } else {
                 const QString snapshot = m_hostRebootSnapshotId.isEmpty()
-                    ? QStringLiteral("the rolled-back snapshot")
-                    : QStringLiteral("snapshot %1").arg(m_hostRebootSnapshotId);
-                rollbackLines << QStringLiteral("Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.").arg(snapshot);
+                    ? tr("the rolled-back snapshot")
+                    : tr("snapshot %1").arg(m_hostRebootSnapshotId);
+                rollbackLines << tr("Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.").arg(snapshot);
             }
         } else {
             repairLines << tr("Reboot required for %1: %2")
@@ -22459,9 +22459,9 @@ void MainWindow::updateHostRebootBanner()
         }
     }
 
-    m_hostRebootNowButton->setAccessibleDescription(QStringLiteral("Reboots the running host after a separate confirmation; all users are signed out."));
-    m_hostRebootLaterButton->setAccessibleDescription(QStringLiteral("Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect."));
-    m_hostRebootCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root."));
+    m_hostRebootNowButton->setAccessibleDescription(tr("Reboots the running host after a separate confirmation; all users are signed out."));
+    m_hostRebootLaterButton->setAccessibleDescription(tr("Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect."));
+    m_hostRebootCancelButton->setAccessibleDescription(tr("Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root."));
 }
 
 // Round 189 (the robust cancel): the record-vs-helper cross-check.  The
