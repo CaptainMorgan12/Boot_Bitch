@@ -13956,16 +13956,25 @@ apt_kernel_repo_latest()
         metas_joined="${metas_joined:+$metas_joined }$meta"
     done
 
-    # Round 80 (the Ubuntu mapping quirk): when the selected meta IS a
     # Round 80 (the Ubuntu mapping quirk): a versioned meta's own Depends
     # never names another versioned image (Ubuntu's signed image depends on
     # linux-modules-<v>-generic plus the unsigned image; the TUXEDO/Debian
     # versioned images depend on modules only), so its canonical version comes
     # from its name's remainder — collected into `direct` above, never the
-    # bare package Version.  The optional unsigned- prefix is stripped exactly
-    # like apt_managed_kernel_versions.
+    # bare package Version (7.0.0-38.38 maps to the nonexistent
+    # linux-image-7.0.0-38.38).  The optional unsigned- prefix is stripped
+    # exactly like apt_managed_kernel_versions.
+    #
+    # Round 30 (0.2.33 H1): the `direct` resolution must NOT depend on the
+    # package-index cache — the versioned-metapackage shape (Ubuntu without an
+    # installed unversioned image meta) resolves from the name remainder
+    # alone, so an offline target (no /var/lib/apt/lists) keeps the real bare
+    # image name instead of degrading to `unavailable`.  The cache read is
+    # therefore best-effort here; the fail-closed return stays for a shape
+    # where neither the name remainder nor an index stanza resolves a
+    # candidate — never a fabricated or nonexistent name.
 
-    cache="$(apt_kernel_candidate_cache)" || return 1
+    cache="$(apt_kernel_candidate_cache || true)"
 
     # The highest-versioned stanza for ANY of the installed metas names the
     # candidate; the one-time index parser retained its first versioned
@@ -13973,19 +13982,21 @@ apt_kernel_repo_latest()
     # nothing (round 80: never fall back to the bare package Version).
     best_version=""
     best_img=""
-    while IFS=$'\t' read -r version img; do
-        best_version="$version"
-        best_img="$img"
-    done < <(
-        awk -F '\t' -v metas="$metas_joined" '
-            BEGIN { nset = split(metas, mset, / /) }
-            {
-                matched = 0
-                for (m = 1; m <= nset; m++) if ($1 == mset[m]) { matched = 1; break }
-                if (matched == 1 && $2 != "" && $4 != "") printf "%s\t%s\n", $2, $4
-            }
-        ' "$cache" | LC_ALL=C legacy_sort_versions -k1,1 | tail -n 1
-    )
+    if [[ -n "$cache" ]]; then
+        while IFS=$'\t' read -r version img; do
+            best_version="$version"
+            best_img="$img"
+        done < <(
+            awk -F '\t' -v metas="$metas_joined" '
+                BEGIN { nset = split(metas, mset, / /) }
+                {
+                    matched = 0
+                    for (m = 1; m <= nset; m++) if ($1 == mset[m]) { matched = 1; break }
+                    if (matched == 1 && $2 != "" && $4 != "") printf "%s\t%s\n", $2, $4
+                }
+            ' "$cache" | LC_ALL=C legacy_sort_versions -k1,1 | tail -n 1
+        )
+    fi
 
     # The final pick: the newest token across the versioned metas' own names
     # AND the unversioned metas' stanza-derived images.

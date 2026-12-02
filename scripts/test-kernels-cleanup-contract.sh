@@ -36,6 +36,7 @@ for fn in apt_installed_kernel_packages apt_installed_kernel_support_packages ap
     kernel_is_removable kernel_package_is_removable kernel_is_removal_candidate \
     kernel_package_is_removal_candidate kernel_newest_is_removable apt_kernel_repo_latest \
     apt_image_installability apt_image_installable diagnostic_kernel \
+    apt_kernel_available_image_versions dkms_incompat_prior_kernel_candidate \
     diagnostic_kernel_inventory \
     kernels_unavailable_reason apt_kernel_removal_is_safe apt_kernel_protected_set_present \
     apt_kernel_cleanup_stage apt_kernel_zombie_cleanup apt_install_missing_latest_headers \
@@ -112,6 +113,10 @@ grep -q 'Kernel protected: ' "$HELPER" || fail 'kernel protected evidence line m
 grep -q 'Kernel missing headers: ' "$HELPER" || fail 'kernel missing-headers evidence line missing'
 grep -q 'Kernel orphaned headers: ' "$HELPER" || fail 'kernel orphaned-headers evidence line missing'
 grep -q 'Kernel repository latest: ' "$HELPER" || fail 'kernel repo-latest evidence line missing'
+# The honest no-candidate annotation stays the truthful outcome of the
+# prior-kernel candidate derivation (0.2.33 H2 — never a fabricated candidate).
+grep -q 'no prior compatible kernel in the repositories' "$HELPER" \
+    || fail 'the honest no-prior-candidate menu annotation is missing'
 grep -q 'Kernel state: running=' "$HELPER" || fail 'kernel state relationship line missing'
 grep -q 'Kernel installed: ' "$HELPER" || fail 'kernel per-kernel installed evidence line missing'
 # The missing-headers install mode hint is accepted by the repair arg parser.
@@ -491,6 +496,44 @@ STATUS
     write_list "linux-modules-$new" "/usr/lib/modules/$new" "/usr/lib/modules/$new/kernel/drv.ko"
     write_list "linux-headers-$new" "/usr/src/linux-headers-$new" "/usr/src/linux-headers-$new/include/x.h"
     write_list "linux-headers-6.5.0-10038" "/usr/src/linux-headers-6.5.0-10038" "/usr/src/linux-headers-6.5.0-10038/include/y.h"
+}
+
+# Ubuntu signed/unsigned fixture (0.2.33 H1/H2): kernel 7.0.0-38-generic with
+# the versioned SIGNED image metapackage, the UNsigned image (owns the
+# vmlinuz), linux-modules and linux-main-modules-zfs — and NO installed
+# unversioned image metapackage (the Ubuntu rig shape: linux-image-generic is
+# absent from the installed set).  The signed meta's Version field
+# (7.0.0-38.38) is deliberately NOT a resolvable image name: the versioned
+# metapackage's Depends names only modules + the unsigned image, so the real
+# linux-image-<v> name must come from the name remainder (7.0.0-38-generic),
+# never the bare Version.
+write_ubuntu_signed_fixture() {
+    reset_fixture
+    cat > "$fake_root/var/lib/dpkg/status" <<'STATUS'
+Package: linux-image-7.0.0-38-generic
+Version: 7.0.0-38.38
+Depends: linux-modules-7.0.0-38-generic (= 7.0.0-38.38), linux-image-unsigned-7.0.0-38-generic (= 7.0.0-38.38)
+Status: install ok installed
+
+Package: linux-image-unsigned-7.0.0-38-generic
+Version: 7.0.0-38.38
+Status: install ok installed
+
+Package: linux-modules-7.0.0-38-generic
+Version: 7.0.0-38.38
+Depends: linux-image-7.0.0-38-generic | linux-image-unsigned-7.0.0-38-generic
+Status: install ok installed
+
+Package: linux-main-modules-zfs-7.0.0-38-generic
+Version: 7.0.0-38.38
+Depends: linux-image-7.0.0-38-generic | linux-image-unsigned-7.0.0-38-generic
+Status: install ok installed
+
+STATUS
+    mkdir -p "$fake_root/usr/lib/modules/7.0.0-38-generic"
+    touch "$fake_root/boot/vmlinuz-7.0.0-38-generic" "$fake_root/boot/initrd.img-7.0.0-38-generic"
+    write_list "linux-image-unsigned-7.0.0-38-generic" "/boot/vmlinuz-7.0.0-38-generic"
+    write_list "linux-modules-7.0.0-38-generic" "/usr/lib/modules/7.0.0-38-generic" "/usr/lib/modules/7.0.0-38-generic/kernel/drv.ko"
 }
 
 # Legacy 2.6.x/3.x naming: three kernels whose module-tree enumeration must be
@@ -1962,6 +2005,102 @@ recollect_kernel_inventory
 output="$(diagnostic_kernel || true)"
 grep -q '^Kernel repository latest: unavailable$' <<<"$output" \
     || fail 'offline repo-latest must be unavailable'
+
+# ---- Ubuntu signed/unsigned versioned-metapackage shape (0.2.33 H1) --------
+# The installed set carries NO unversioned image meta (linux-image-generic is
+# not installed): the fallback picks the vmlinuz-owning UNsigned image and the
+# canonical version must resolve to the REAL bare image name remainder
+# (7.0.0-38-generic) — never the signed meta's bare package Version
+# (7.0.0-38.38, which maps to the nonexistent linux-image-7.0.0-38.38).
+write_ubuntu_signed_fixture
+mkdir -p "$fake_root/var/lib/apt/lists"
+cat > "$fake_root/var/lib/apt/lists/ubuntu_main_Packages" <<'PACKAGES'
+Package: linux-image-7.0.0-38-generic
+Version: 7.0.0-38.38
+Depends: linux-modules-7.0.0-38-generic (= 7.0.0-38.38), linux-image-unsigned-7.0.0-38-generic (= 7.0.0-38.38)
+
+Package: linux-image-unsigned-7.0.0-38-generic
+Version: 7.0.0-38.38
+
+Package: linux-modules-7.0.0-38-generic
+Version: 7.0.0-38.38
+Depends: linux-image-7.0.0-38-generic | linux-image-unsigned-7.0.0-38-generic
+
+Package: linux-image-generic
+Version: 7.0.0.38.1
+Depends: linux-image-generic-hwe-26.04
+
+Package: linux-image-generic-hwe-26.04
+Version: 7.0.0.38.1
+Depends: linux-image-7.0.0-38-generic, linux-modules-extra-7.0.0-38-generic
+
+PACKAGES
+evidence_cache_invalidate
+dpkg_path_owner_map_clear
+recollect_kernel_inventory
+repo_latest="$(apt_kernel_repo_latest)"
+[[ "$repo_latest" == 7.0.0-38-generic ]] || fail "Ubuntu signed/unsigned repo latest kernel: $repo_latest"
+[[ "$repo_latest" != *'7.0.0-38.38'* ]] \
+    || fail "the bare package Version must never resolve as a repo-latest name: $repo_latest"
+output="$(diagnostic_kernel || true)"
+grep -q '^Kernel repository latest: 7.0.0-38-generic$' <<<"$output" \
+    || fail 'Ubuntu repo-latest evidence line missing'
+# The same shape OFFLINE (no package indexes): the name-remainder resolution
+# is index-independent and must still name the real image (0.2.33 H1 — the
+# round-30 fix; pre-fix the missing-index read degraded this to unavailable).
+rm -rf "$fake_root/var/lib/apt/lists"
+evidence_cache_invalidate
+dpkg_path_owner_map_clear
+recollect_kernel_inventory
+repo_latest="$(apt_kernel_repo_latest)"
+[[ "$repo_latest" == 7.0.0-38-generic ]] || fail "Ubuntu offline repo latest kernel: $repo_latest"
+
+# ---- Ubuntu prior-kernel candidate derivation (0.2.33 H2) ------------------
+# The derivation scans every concrete versioned linux-image stanza in the
+# target's own indexes (the round-72 rule): Ubuntu's signed stanzas resolve the
+# candidate from honest evidence even though its installed metas contribute no
+# versioned image dependency (the dummy linux-image-generic names only the hwe
+# meta — the "no meta" shape).  An in-bound older stanza resolves; a missing or
+# out-of-ceiling stanza resolves NOTHING — the menu's honest
+# "no prior compatible kernel in the repositories" annotation, never a
+# fabricated candidate.
+write_ubuntu_signed_fixture
+mkdir -p "$fake_root/var/lib/apt/lists"
+cat > "$fake_root/var/lib/apt/lists/ubuntu_main_Packages" <<'PACKAGES'
+Package: linux-image-6.14.0-12-generic
+Version: 6.14.0-12.12
+Depends: linux-modules-6.14.0-12-generic (= 6.14.0-12.12), linux-image-unsigned-6.14.0-12-generic (= 6.14.0-12.12)
+
+Package: linux-image-unsigned-6.14.0-12-generic
+Version: 6.14.0-12.12
+
+Package: linux-image-7.0.0-38-generic
+Version: 7.0.0-38.38
+Depends: linux-modules-7.0.0-38-generic (= 7.0.0-38.38), linux-image-unsigned-7.0.0-38-generic (= 7.0.0-38.38)
+
+Package: linux-image-unsigned-7.0.0-38-generic
+Version: 7.0.0-38.38
+
+PACKAGES
+evidence_cache_invalidate
+candidates="$(apt_kernel_available_image_versions 2>/dev/null | tr '\n' ' ')"
+[[ "$candidates" == *'6.14.0-12-generic'* && "$candidates" == *'7.0.0-38-generic'* ]] \
+    || fail "Ubuntu versioned stanzas must feed the candidate set: $candidates"
+cand="$(dkms_incompat_prior_kernel_candidate '7.0.0-38-generic' '6.14' 2>/dev/null || true)"
+[[ "$cand" == 6.14.0-12-generic ]] \
+    || fail "the prior candidate must resolve from the Ubuntu versioned stanza, got: $cand"
+cand="$(dkms_incompat_prior_kernel_candidate '7.0.0-38-generic' '6.11' 2>/dev/null || true)"
+[[ -z "$cand" ]] || fail "an out-of-ceiling stanza must resolve no candidate, got: $cand"
+# Only the current stanza available -> nothing older -> the honest absence.
+cat > "$fake_root/var/lib/apt/lists/ubuntu_main_Packages" <<'PACKAGES'
+Package: linux-image-7.0.0-38-generic
+Version: 7.0.0-38.38
+Depends: linux-modules-7.0.0-38-generic (= 7.0.0-38.38), linux-image-unsigned-7.0.0-38-generic (= 7.0.0-38.38)
+
+PACKAGES
+evidence_cache_invalidate
+cand="$(dkms_incompat_prior_kernel_candidate '7.0.0-38-generic' '7.0' 2>/dev/null || true)"
+[[ -z "$cand" ]] || fail "no older stanza must resolve no candidate (honest absence), got: $cand"
 
 # ---- orphaned headers detection --------------------------------------------
 write_tuxedo_fixture
