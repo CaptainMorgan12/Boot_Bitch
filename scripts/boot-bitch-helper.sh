@@ -55378,6 +55378,39 @@ kernel_incompat_prior_kernel_note()
     return 0
 }
 
+# F3 (the post-fallback apt-upgrade hazard annotation — the
+# plan-0.2.33-cycle §2 item): the prior-kernel fallback (the round-72
+# remedy) is a TEMPORARY fix — the TUXEDO repo policy keeps the kernel
+# meta chain pinned to the newest kernel, so a later target-side
+# `apt upgrade` re-resolves the chain and re-introduces the
+# incompatibility.  The kernel menu's per-kernel remedy surface annotates
+# that hazard honestly (a pure annotation — no new action, no auto-pin,
+# no hold offer; the round-72 non-destructive remedy set stays
+# byte-unchanged, the F2 binding-constraints discipline applies
+# verbatim).  Fires ONLY in the prior-kernel-installed +
+# meta-beyond-ceiling shape: the prior compatible kernel is installed
+# (the round-76 positive evidence) AND the meta chain resolution
+# (KERNEL_REPO_LATEST, the round-68 derivation) fails the module's
+# declared ceiling — the F2 lookup (dkms_incompat_repo_latest_warning)
+# REUSED, never re-derived.  Silent otherwise: a within-bound
+# repo-latest, the honest absence (no declared ceiling) and the
+# no-prior-kernel state stay unannotated.  Prints the note line or
+# nothing.  Read-only.
+kernel_incompat_prior_kernel_upgrade_hazard_note()
+{
+    local v="$1" mod_ver="" warning_lines=""
+    [[ "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]] || return 0
+    dkms_incompat_for_kernel "$v" >/dev/null 2>&1 || return 0
+    dkms_incompat_prior_kernel_installed "$v" 2>/dev/null || return 0
+    [[ -n "${KERNEL_REPO_LATEST:-}" ]] || return 0
+    warning_lines="$(dkms_incompat_repo_latest_warning "$KERNEL_REPO_LATEST" 2>/dev/null || true)"
+    [[ -n "$warning_lines" ]] || return 0
+    mod_ver="$(dkms_incompat_module_for_kernel "$v" 2>/dev/null || true)"
+    printf '(hazard: a future apt upgrade may re-install kernel %s and re-break the module %s build — the prior-kernel install is temporary unless the kernel meta chain is pinned)\n' \
+        "$KERNEL_REPO_LATEST" "${mod_ver:-unknown}"
+    return 0
+}
+
 # Round 80 (the stuck re-prompt): predict the managed-metapackage-cascade
 # refusal for the newest kernel's removal BEFORE the menu offers the action —
 # the mixed-pins-without-repoint shape (a managed meta pinning BOTH the
@@ -58241,7 +58274,7 @@ kernel_interactive_menu()
             && grep -q '^changed' "$SESSION_DIR/repair-status-history" 2>/dev/null
     }
 
-    local idx answer choice repo_latest repo_latest_not_installable="" menu="" ki kv prev_menu="" dispatched=0 no_progress_streak=0 local_note=""
+    local idx answer choice repo_latest repo_latest_not_installable="" menu="" ki kv prev_menu="" dispatched=0 no_progress_streak=0 local_note="" upgrade_hazard_note=""
     local repo_latest_not_installable_reason="" repo_latest_state="" repo_latest_label=""
     local warning_lines="" incompat_i incompat_bound
     local -a global_labels=() global_stages=()
@@ -58585,6 +58618,15 @@ kernel_interactive_menu()
                 # annotation instead of the silently absent rows.
                 if local_note="$(kernel_incompat_prior_kernel_note "$kv" 2>/dev/null || true)" && [[ -n "$local_note" ]]; then
                     k_menu+="$local_note"$'\n'
+                fi
+                # F3 (the post-fallback apt-upgrade hazard): the honest
+                # temporary-fix annotation on the prior-kernel remedy state —
+                # fires only when the prior compatible kernel is installed AND
+                # the meta chain resolves beyond the module's declared ceiling
+                # (the F2 lookup), so an apt upgrade would re-break the build.
+                if upgrade_hazard_note="$(kernel_incompat_prior_kernel_upgrade_hazard_note "$kv" 2>/dev/null || true)" \
+                    && [[ -n "$upgrade_hazard_note" ]]; then
+                    k_menu+="$upgrade_hazard_note"$'\n'
                 fi
                 # Round 80: the predicted cascade refusal note rides the
                 # level-2 menu too (the remove-newest offer is suppressed;

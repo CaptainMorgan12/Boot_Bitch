@@ -38,6 +38,7 @@ for fn in apt_installed_kernel_packages apt_installed_kernel_support_packages ap
     apt_image_installability apt_image_installable diagnostic_kernel \
     apt_kernel_available_image_versions dkms_incompat_prior_kernel_candidate \
     dkms_incompat_repo_latest_warning dkms_incompat_repo_latest_warning_text \
+    kernel_incompat_prior_kernel_upgrade_hazard_note \
     diagnostic_kernel_inventory \
     kernels_unavailable_reason apt_kernel_removal_is_safe apt_kernel_protected_set_present \
     apt_kernel_cleanup_stage apt_kernel_zombie_cleanup apt_install_missing_latest_headers \
@@ -5471,6 +5472,310 @@ grep -q 'msg:kernel-install-repo-latest-declined-incompat|param:zfs 2.4.4' <<<"$
     || fail 'the direct-CLI decline must emit the D7 outcome msg key'
 [[ ! -s "$sandbox/f2-direct-install-marker" ]] \
     || fail 'a declined hazard CONFIRM must never reach the package install'
+BOOT_BITCH_SESSION_PROTOCOL=0
+KERNEL_BASELINE_B64=""
+
+# ============================================================================
+# F3 — the post-fallback apt-upgrade hazard annotation (the round-72
+# remedy's temporary-fix truth).  After the fallback to the prior
+# compatible kernel the TUXEDO repo policy keeps the meta chain pinned to
+# the newest kernel, so a later target-side `apt upgrade` re-resolves the
+# chain and re-introduces the incompatibility.  The kernel menu's
+# per-kernel remedy surface annotates that hazard honestly — a pure
+# annotation, no new action, no auto-pin, no hold offer (the round-72
+# non-destructive remedy set stays untouched).  The annotation REUSES the
+# F2 lookup (dkms_incompat_repo_latest_warning over KERNEL_REPO_LATEST)
+# and fires ONLY in the prior-kernel-installed + meta-beyond-ceiling
+# shape; it stays silent within-bound / on the honest absence (no
+# declared ceiling) / without the prior-kernel state.
+# ============================================================================
+
+# The fallback fixture: the failing newest kernel 7.3.4+tux.1.1-txos-amd64
+# stays installed AND the prior compatible 7.2.12+deb14-amd64 is already
+# installed (the round-72 remedy completed); the managed meta chain pins
+# 7.3.4.
+write_f3_fallback_fixture() {
+    reset_fixture
+    cat > "$fake_root/var/lib/dpkg/status" <<'STATUS'
+Package: linux-image-7.2.12+deb14-amd64
+Version: 7.2.12+deb14
+Status: install ok installed
+
+Package: linux-modules-7.2.12+deb14-amd64
+Version: 7.2.12+deb14
+Status: install ok installed
+
+Package: linux-headers-7.2.12+deb14-amd64
+Version: 7.2.12+deb14
+Depends: linux-headers-7.2.12+deb14-common (= 7.2.12+deb14-1)
+Status: install ok installed
+
+Package: linux-headers-7.2.12+deb14-common
+Version: 7.2.12+deb14
+Status: install ok installed
+
+Package: linux-image-7.3.4+tux.1.1-txos-amd64
+Version: 7.3.4+tux.1.1
+Status: install ok installed
+
+Package: linux-modules-7.3.4+tux.1.1-txos-amd64
+Version: 7.3.4+tux.1.1
+Status: install ok installed
+
+Package: linux-headers-7.3.4+tux.1.1-txos-amd64
+Version: 7.3.4+tux.1.1
+Depends: linux-headers-7.3.4+tux.1.1-common-txos (= 7.3.4+tux.1.1-1)
+Status: install ok installed
+
+Package: linux-headers-7.3.4+tux.1.1-common-txos
+Version: 7.3.4+tux.1.1
+Status: install ok installed
+
+Package: linux-image-tuxedo
+Version: 7.3.4.2
+Depends: linux-image-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+Status: install ok installed
+
+Package: linux-headers-tuxedo-amd64
+Version: 7.3.4.2
+Depends: linux-headers-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+Status: install ok installed
+
+STATUS
+    local prior=7.2.12+deb14-amd64 new=7.3.4+tux.1.1-txos-amd64
+    mkdir -p "$fake_root/usr/lib/modules/$prior" "$fake_root/usr/lib/modules/$new" \
+        "$fake_root/usr/src/linux-headers-$prior" "$fake_root/usr/src/linux-headers-$new" \
+        "$fake_root/usr/src/linux-headers-7.2.12+deb14-common" "$fake_root/usr/src/linux-headers-7.3.4+tux.1.1-common-txos"
+    touch "$fake_root/boot/vmlinuz-$prior" "$fake_root/boot/vmlinuz-$new" \
+        "$fake_root/boot/initrd.img-$prior" "$fake_root/boot/initrd.img-$new"
+    write_list "linux-image-$prior" "/boot/vmlinuz-$prior"
+    write_list "linux-modules-$prior" "/usr/lib/modules/$prior" "/usr/lib/modules/$prior/kernel/drv.ko"
+    write_list "linux-headers-$prior" "/usr/src/linux-headers-$prior" "/usr/src/linux-headers-$prior/include/x.h"
+    write_list "linux-headers-7.2.12+deb14-common" "/usr/src/linux-headers-7.2.12+deb14-common" "/usr/src/linux-headers-7.2.12+deb14-common/include/y.h"
+    write_list "linux-image-$new" "/boot/vmlinuz-$new"
+    write_list "linux-modules-$new" "/usr/lib/modules/$new" "/usr/lib/modules/$new/kernel/drv.ko"
+    write_list "linux-headers-$new" "/usr/src/linux-headers-$new" "/usr/src/linux-headers-$new/include/x.h"
+    write_list "linux-headers-7.3.4+tux.1.1-common-txos" "/usr/src/linux-headers-7.3.4+tux.1.1-common-txos" "/usr/src/linux-headers-7.3.4+tux.1.1-common-txos/include/y.h"
+}
+
+# The no-fallback fixture: only the failing newest kernel remains installed
+# (no prior compatible kernel — the fallback never happened).
+write_f3_single_fixture() {
+    reset_fixture
+    cat > "$fake_root/var/lib/dpkg/status" <<'STATUS'
+Package: linux-image-7.3.4+tux.1.1-txos-amd64
+Version: 7.3.4+tux.1.1
+Status: install ok installed
+
+Package: linux-modules-7.3.4+tux.1.1-txos-amd64
+Version: 7.3.4+tux.1.1
+Status: install ok installed
+
+Package: linux-headers-7.3.4+tux.1.1-txos-amd64
+Version: 7.3.4+tux.1.1
+Depends: linux-headers-7.3.4+tux.1.1-common-txos (= 7.3.4+tux.1.1-1)
+Status: install ok installed
+
+Package: linux-headers-7.3.4+tux.1.1-common-txos
+Version: 7.3.4+tux.1.1
+Status: install ok installed
+
+Package: linux-image-tuxedo
+Version: 7.3.4.2
+Depends: linux-image-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+Status: install ok installed
+
+Package: linux-headers-tuxedo-amd64
+Version: 7.3.4.2
+Depends: linux-headers-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+Status: install ok installed
+
+STATUS
+    local new=7.3.4+tux.1.1-txos-amd64
+    mkdir -p "$fake_root/usr/lib/modules/$new" \
+        "$fake_root/usr/src/linux-headers-$new" \
+        "$fake_root/usr/src/linux-headers-7.3.4+tux.1.1-common-txos"
+    touch "$fake_root/boot/vmlinuz-$new" "$fake_root/boot/initrd.img-$new"
+    write_list "linux-image-$new" "/boot/vmlinuz-$new"
+    write_list "linux-modules-$new" "/usr/lib/modules/$new" "/usr/lib/modules/$new/kernel/drv.ko"
+    write_list "linux-headers-$new" "/usr/src/linux-headers-$new" "/usr/src/linux-headers-$new/include/x.h"
+    write_list "linux-headers-7.3.4+tux.1.1-common-txos" "/usr/src/linux-headers-7.3.4+tux.1.1-common-txos" "/usr/src/linux-headers-7.3.4+tux.1.1-common-txos/include/y.h"
+}
+
+# ---- F3-1: the hazard fires on the per-kernel remedy menu ------------------
+# The prior compatible kernel is installed AND the meta chain resolves to
+# 7.3.4 (beyond the 7.2 ceiling): the level-2 menu for the failing kernel
+# annotates the hazard.  The record sequence — level-1 MENU (select the
+# failing kernel), level-2 MENU (Back), level-1 MENU (Abort) — exercises
+# the render; no action is dispatched (the round-72 set is read-only here).
+write_f3_fallback_fixture
+write_f2_makelog zfs 2.4.4 7.2
+mkdir -p "$fake_root/var/lib/apt/lists"
+cat > "$fake_root/var/lib/apt/lists/tuxedo_Packages" <<'PACKAGES'
+Package: linux-image-tuxedo
+Version: 7.3.4.2
+Depends: linux-image-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+
+PACKAGES
+evidence_cache_invalidate
+dpkg_path_owner_map_clear
+recollect_kernel_inventory
+[[ "$(apt_kernel_repo_latest || true)" == '7.3.4+tux.1.1-txos-amd64' ]] \
+    || fail "the F3 fixture repo-latest must resolve 7.3.4+tux.1.1-txos-amd64, got: $(apt_kernel_repo_latest || true)"
+baseline_text="$(diagnostic_kernel_inventory || true)"
+baseline_text+=$'\n'"Kernel module build incompatibility: zfs 2.4.4 kernel=7.3.4+tux.1.1-txos-amd64 packages=zfs-dkms"
+KERNEL_BASELINE_B64="$(printf '%s' "$baseline_text" | base64 | tr -d '\n')"
+BOOT_BITCH_SESSION_PROTOCOL=1
+BOOT_BITCH_SESSION_REQUEST=7
+F3_MENU_FILE="$sandbox/f3-menu.txt"
+F3_PROMPT_COUNT_FILE="$sandbox/f3-prompt-count.txt"
+: > "$F3_MENU_FILE"
+printf '0' > "$F3_PROMPT_COUNT_FILE"
+helper_menu_prompt() {
+    local n=0
+    n="$(cat "$F3_PROMPT_COUNT_FILE" 2>/dev/null || true)"
+    n=$((n + 1))
+    printf '%s' "$n" > "$F3_PROMPT_COUNT_FILE"
+    printf 'PROMPT#%s args=%s\n%s\n' "$n" "$#" "$1" >> "$F3_MENU_FILE"
+    case "$n" in
+        1) HELPER_MENU_ANSWER="2" ;;   # select the failing newest kernel
+        *) HELPER_MENU_ANSWER="0" ;;   # Back (level-2), then Abort (level-1)
+    esac
+    return 0
+}
+kernel_repo_latest_installability() { printf 'installable\n'; return 0; }
+kernel_interactive_menu >"$sandbox/f3-status.txt" 2>&1 || true
+grep -q 'hazard: a future apt upgrade may re-install kernel 7.3.4+tux.1.1-txos-amd64 and re-break the module zfs 2.4.4 build — the prior-kernel install is temporary unless the kernel meta chain is pinned' "$F3_MENU_FILE" \
+    || fail 'the prior-kernel-installed + beyond-ceiling state must annotate the apt-upgrade hazard on the per-kernel remedy menu'
+[[ "$(cat "$F3_PROMPT_COUNT_FILE")" -eq 3 ]] \
+    || fail "the F3 menu drill must render level-1, level-2, level-1 (3 records), got: $(cat "$F3_PROMPT_COUNT_FILE")"
+BOOT_BITCH_SESSION_PROTOCOL=0
+KERNEL_BASELINE_B64=""
+
+# ---- F3-2: the silent shapes (within-bound / honest absence / no fallback) --
+# (a) The meta chain resolves WITHIN the declared ceiling (the 7.3 ceiling
+# admits 7.3.4): the prior kernel is installed but an apt upgrade would NOT
+# re-break the module — the menu must stay silent.
+write_f3_fallback_fixture
+write_f2_makelog zfs 2.4.4 7.3
+mkdir -p "$fake_root/var/lib/apt/lists"
+cat > "$fake_root/var/lib/apt/lists/tuxedo_Packages" <<'PACKAGES'
+Package: linux-image-tuxedo
+Version: 7.3.4.2
+Depends: linux-image-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+
+PACKAGES
+evidence_cache_invalidate
+dpkg_path_owner_map_clear
+recollect_kernel_inventory
+baseline_text="$(diagnostic_kernel_inventory || true)"
+baseline_text+=$'\n'"Kernel module build incompatibility: zfs 2.4.4 kernel=7.3.4+tux.1.1-txos-amd64 packages=zfs-dkms"
+KERNEL_BASELINE_B64="$(printf '%s' "$baseline_text" | base64 | tr -d '\n')"
+BOOT_BITCH_SESSION_PROTOCOL=1
+BOOT_BITCH_SESSION_REQUEST=7
+F3_WB_FILE="$sandbox/f3-within-bound-menu.txt"
+: > "$F3_WB_FILE"
+printf '0' > "$sandbox/f3-within-bound-count.txt"
+helper_menu_prompt() {
+    local n=0
+    n="$(cat "$sandbox/f3-within-bound-count.txt" 2>/dev/null || true)"
+    n=$((n + 1))
+    printf '%s' "$n" > "$sandbox/f3-within-bound-count.txt"
+    printf 'PROMPT#%s args=%s\n%s\n' "$n" "$#" "$1" >> "$F3_WB_FILE"
+    case "$n" in
+        1) HELPER_MENU_ANSWER="2" ;;
+        *) HELPER_MENU_ANSWER="0" ;;
+    esac
+    return 0
+}
+kernel_repo_latest_installability() { printf 'installable\n'; return 0; }
+kernel_interactive_menu >"$sandbox/f3-within-bound-status.txt" 2>&1 || true
+grep -q 'hazard: a future apt upgrade' "$F3_WB_FILE" \
+    && fail 'a within-ceiling meta resolution must stay silent (no hazard annotation)'
+BOOT_BITCH_SESSION_PROTOCOL=0
+KERNEL_BASELINE_B64=""
+
+# (b) The honest absence: the make.log declares NO ceiling, so no bound
+# exists and no prior-kernel-installed proof derives — never a guess.
+write_f3_fallback_fixture
+write_f2_makelog zfs 2.4.4 ''
+mkdir -p "$fake_root/var/lib/apt/lists"
+cat > "$fake_root/var/lib/apt/lists/tuxedo_Packages" <<'PACKAGES'
+Package: linux-image-tuxedo
+Version: 7.3.4.2
+Depends: linux-image-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+
+PACKAGES
+evidence_cache_invalidate
+dpkg_path_owner_map_clear
+recollect_kernel_inventory
+baseline_text="$(diagnostic_kernel_inventory || true)"
+baseline_text+=$'\n'"Kernel module build incompatibility: zfs 2.4.4 kernel=7.3.4+tux.1.1-txos-amd64 packages=zfs-dkms"
+KERNEL_BASELINE_B64="$(printf '%s' "$baseline_text" | base64 | tr -d '\n')"
+BOOT_BITCH_SESSION_PROTOCOL=1
+BOOT_BITCH_SESSION_REQUEST=7
+F3_HA_FILE="$sandbox/f3-honest-absence-menu.txt"
+: > "$F3_HA_FILE"
+printf '0' > "$sandbox/f3-honest-absence-count.txt"
+helper_menu_prompt() {
+    local n=0
+    n="$(cat "$sandbox/f3-honest-absence-count.txt" 2>/dev/null || true)"
+    n=$((n + 1))
+    printf '%s' "$n" > "$sandbox/f3-honest-absence-count.txt"
+    printf 'PROMPT#%s args=%s\n%s\n' "$n" "$#" "$1" >> "$F3_HA_FILE"
+    case "$n" in
+        1) HELPER_MENU_ANSWER="2" ;;
+        *) HELPER_MENU_ANSWER="0" ;;
+    esac
+    return 0
+}
+kernel_repo_latest_installability() { printf 'installable\n'; return 0; }
+kernel_interactive_menu >"$sandbox/f3-honest-absence-status.txt" 2>&1 || true
+grep -q 'hazard: a future apt upgrade' "$F3_HA_FILE" \
+    && fail 'an entry with no declared ceiling must never annotate the hazard (honest absence)'
+BOOT_BITCH_SESSION_PROTOCOL=0
+KERNEL_BASELINE_B64=""
+
+# (c) No prior-kernel state: the beyond-ceiling meta resolves, but no prior
+# compatible kernel is installed (the fallback never happened) — the
+# pre-fallback hazard is the F2 install-row annotation's surface, so the
+# per-kernel remedy menu stays silent here.
+write_f3_single_fixture
+write_f2_makelog zfs 2.4.4 7.2
+mkdir -p "$fake_root/var/lib/apt/lists"
+cat > "$fake_root/var/lib/apt/lists/tuxedo_Packages" <<'PACKAGES'
+Package: linux-image-tuxedo
+Version: 7.3.4.2
+Depends: linux-image-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+
+PACKAGES
+evidence_cache_invalidate
+dpkg_path_owner_map_clear
+recollect_kernel_inventory
+baseline_text="$(diagnostic_kernel_inventory || true)"
+baseline_text+=$'\n'"Kernel module build incompatibility: zfs 2.4.4 kernel=7.3.4+tux.1.1-txos-amd64 packages=zfs-dkms"
+KERNEL_BASELINE_B64="$(printf '%s' "$baseline_text" | base64 | tr -d '\n')"
+BOOT_BITCH_SESSION_PROTOCOL=1
+BOOT_BITCH_SESSION_REQUEST=7
+F3_NF_FILE="$sandbox/f3-no-fallback-menu.txt"
+: > "$F3_NF_FILE"
+printf '0' > "$sandbox/f3-no-fallback-count.txt"
+helper_menu_prompt() {
+    local n=0
+    n="$(cat "$sandbox/f3-no-fallback-count.txt" 2>/dev/null || true)"
+    n=$((n + 1))
+    printf '%s' "$n" > "$sandbox/f3-no-fallback-count.txt"
+    printf 'PROMPT#%s args=%s\n%s\n' "$n" "$#" "$1" >> "$F3_NF_FILE"
+    case "$n" in
+        1) HELPER_MENU_ANSWER="1" ;;   # the single (failing) kernel
+        *) HELPER_MENU_ANSWER="0" ;;
+    esac
+    return 0
+}
+kernel_repo_latest_installability() { printf 'installable\n'; return 0; }
+kernel_interactive_menu >"$sandbox/f3-no-fallback-status.txt" 2>&1 || true
+grep -q 'hazard: a future apt upgrade' "$F3_NF_FILE" \
+    && fail 'a state without the installed prior kernel must stay silent (the F2 install-row annotation owns the pre-fallback hazard)'
 BOOT_BITCH_SESSION_PROTOCOL=0
 KERNEL_BASELINE_B64=""
 
