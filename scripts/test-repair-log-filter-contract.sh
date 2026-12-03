@@ -39,12 +39,14 @@ fail_test() { echo "FAIL: $*" >&2; exit 1; }
 # the count moved 15 -> 16; round 220: the snapshot-deletion batch's two
 # snapper delete pipelines (the chroot branch and the native host branch of
 # snapshot_delete_batch) run through the filter, so the count moved
-# 16 -> 18).
+# 16 -> 18; F5 B1: the two HOME manual snapshot-creation verbs (the target
+# chroot snapper -c home create and the native host snapper -c home create)
+# run through the filter, so the count moved 18 -> 20).
 # ---------------------------------------------------------------------------
 grep -q '^repair_log_filter()' "$HELPER" || fail_test 'missing repair_log_filter helper'
 filtered_pipelines="$(grep -c 'repair_log_filter | tee -a "\$SESSION_LOG"' "$HELPER" || true)"
-[[ "$filtered_pipelines" -eq 18 ]] \
-    || fail_test "expected 18 filtered transcript pipelines, found $filtered_pipelines"
+[[ "$filtered_pipelines" -eq 20 ]] \
+    || fail_test "expected 20 filtered transcript pipelines, found $filtered_pipelines"
 
 # ---------------------------------------------------------------------------
 # Fixture: the exact verbose block shape observed in the TUXEDO repair log,

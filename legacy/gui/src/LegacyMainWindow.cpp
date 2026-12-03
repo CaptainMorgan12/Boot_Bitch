@@ -3051,9 +3051,10 @@ void splitDiagnosticCapabilityPreamble(const QString &captured,
     }
 
     // The preamble is the contiguous run of `Repair ` / `Host ` /
-    // `Snapshot rollback` / `Storage ...` lines plus the legacy
-    // `Legacy feature ...` and `Legacy config ...` blocks, ending at the first
-    // blank or unrelated line (the section's own body).
+    // `Snapshot rollback` / `Home snapshot rollback` (F5 B1, D9 — the
+    // second snapshot capability row's line) / `Storage ...` lines plus the
+    // legacy `Legacy feature ...` and `Legacy config ...` blocks, ending at
+    // the first blank or unrelated line (the section's own body).
     int end = start;
     while (end < lineCount) {
         const QString line = lines[end].stripWhiteSpace();
@@ -3061,6 +3062,7 @@ void splitDiagnosticCapabilityPreamble(const QString &captured,
             || (!line.startsWith(QString::fromLatin1("Repair "))
                 && !line.startsWith(QString::fromLatin1("Host "))
                 && !line.startsWith(QString::fromLatin1("Snapshot rollback"))
+                && !line.startsWith(QString::fromLatin1("Home snapshot rollback"))
                 && !line.startsWith(QString::fromLatin1("Storage lvm inspection"))
                 && !line.startsWith(QString::fromLatin1("Storage software raid"))
                 && !line.startsWith(QString::fromLatin1("Legacy feature "))

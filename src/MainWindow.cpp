@@ -3249,6 +3249,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "no-service-manager", QT_TRANSLATE_NOOP("MainWindow", "No supported service manager (systemd or OpenRC) was detected in the target.") },
     { "no-snapper-root-config", QT_TRANSLATE_NOOP("MainWindow", "No Snapper root configuration manages / with FSTYPE=btrfs.") },
     { "no-snapper-home-config", QT_TRANSLATE_NOOP("MainWindow", "no Snapper home configuration manages /home with FSTYPE=btrfs in this scope") },
+    { "no-home-snapshot-store", QT_TRANSLATE_NOOP("MainWindow", "The /home snapshot store does not exist; the home Snapper configuration has no snapshot store.") },
     { "no-snapshot-store", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no resolvable snapshot store (@.snapshots/.snapshots).") },
     { "no-supported-filesystem-type", QT_TRANSLATE_NOOP("MainWindow", "The selected scope has no supported file system type for a read-only check.") },
     { "no-top-level-root", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.") },
@@ -19507,21 +19508,112 @@ void MainWindow::updateSnapshotControls()
             : tr("List root snapshots read-only."))
         : reason);
 
-    // F5 P1: the Home scope renders READ-ONLY this version — the chunk-B
-    // actions (inspect/create/delete/rollback) refuse with the honest hint
-    // whenever the Home view is active.  Load Snapshots stays enabled (one
-    // load carries both stores; the scope filter is row visibility only).
+    // F5 B1 (P3+P4, D9): the Home scope carries the chunk-B action set —
+    // inspect, create and delete are gated per action on the home capability
+    // evidence (the chunk-A read-only placeholder is replaced).  Rollback
+    // keeps the honest not-in-this-version hint until the home-rollback
+    // chunk (B2).  The D9 fail-closed shape mirrors the root gating: the
+    // create/delete buttons consume the home capability lines (never the
+    // root lines — the two stores carry independent states), and the inspect
+    // button gates on a selected HOME row.
     if (m_snapshotScopeCombo->currentData().toString() == QStringLiteral("home")) {
-        const QString homeReadOnly =
-            tr("Home snapshot actions are not available in this version; the Home view is read-only.");
-        m_snapshotInspectButton->setEnabled(false);
-        m_snapshotInspectButton->setToolTip(homeReadOnly);
         m_snapshotRollbackButton->setEnabled(false);
-        m_snapshotRollbackButton->setToolTip(homeReadOnly);
-        m_snapshotCreateButton->setEnabled(false);
-        m_snapshotCreateButton->setToolTip(homeReadOnly);
-        m_snapshotDeleteButton->setEnabled(false);
-        m_snapshotDeleteButton->setToolTip(homeReadOnly);
+        m_snapshotRollbackButton->setToolTip(tr("Home snapshot rollback is not available in this version; the Home view supports inspect, create and delete."));
+
+        // Inspect: a selected HOME row only.  The row's scope tag gates the
+        // dispatch — a home row is inspected through `--scope home`, never
+        // through the root verb (the same numeric id exists in BOTH stores).
+        bool homeRowSelected = false;
+        if (ready && !m_snapshotTable->selectedItems().isEmpty()) {
+            const int row = m_snapshotTable->currentRow();
+            const QTableWidgetItem *idItem = row >= 0 ? m_snapshotTable->item(row, 0) : nullptr;
+            homeRowSelected = idItem
+                && idItem->data(Qt::UserRole + 2).toString() == QStringLiteral("home")
+                && !m_snapshotTable->isRowHidden(row);
+        }
+        m_snapshotInspectButton->setEnabled(homeRowSelected);
+        m_snapshotInspectButton->setToolTip(homeRowSelected
+            ? tr("Inspect the selected home snapshot read-only.")
+            : (!ready ? reason
+                       : homeScopeDisabledReason(tr("Select a home snapshot row first."))));
+
+        // Create: the D9 home create-gate (the manualSnapshotCreateAvailable
+        // twin on the home capability lines).
+        bool createCandidate = ready;
+        QString createReason;
+        if (createCandidate) {
+            QString capabilityReason;
+            if (!manualHomeSnapshotCreateAvailable(&capabilityReason)) {
+                createCandidate = false;
+                createReason = capabilityReason;
+            }
+        } else {
+            createReason = reason;
+        }
+        m_snapshotCreateButton->setEnabled(createCandidate);
+        m_snapshotCreateButton->setToolTip(createCandidate
+            ? (hostScope
+                ? tr("Create one single-type 'Boot Bitch manual home snapshot' on the running host /home after the confirmation prompt.")
+                : tr("Create one single-type 'Boot Bitch manual home snapshot' on the repair target /home after the confirmation prompt."))
+            : createReason);
+
+        // Delete: the same home gate + the selected VISIBLE home rows whose
+        // id is numeric (the round-220 rule mirrored — home undo rows are
+        // recovery artifacts, never deletable).
+        bool deleteCandidate = ready;
+        QString deleteReason;
+        int deletableSelected = 0;
+        int undoSelected = 0;
+        if (deleteCandidate) {
+            QString capabilityReason;
+            if (!manualHomeSnapshotCreateAvailable(&capabilityReason)) {
+                deleteCandidate = false;
+                deleteReason = capabilityReason;
+            } else {
+                const QList<QTableWidgetItem *> selected = m_snapshotTable->selectedItems();
+                for (const QTableWidgetItem *selectedItem : selected) {
+                    if (selectedItem->column() != 0) {
+                        continue;
+                    }
+                    const int row = selectedItem->row();
+                    if (m_snapshotTable->isRowHidden(row)) {
+                        continue;
+                    }
+                    const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
+                    if (!idItem
+                        || idItem->data(Qt::UserRole + 2).toString() != QStringLiteral("home")) {
+                        continue;
+                    }
+                    const QString id = idItem->data(Qt::UserRole).toString();
+                    bool numeric = false;
+                    id.toULongLong(&numeric);
+                    if (numeric) {
+                        const QTableWidgetItem *typeItem = m_snapshotTable->item(row, 2);
+                        const QString type = typeItem
+                            ? typeItem->data(Qt::UserRole).toString() : QString();
+                        if (type != QStringLiteral("rollback-backup")) {
+                            ++deletableSelected;
+                        }
+                    } else {
+                        ++undoSelected;
+                    }
+                }
+                deleteCandidate = deletableSelected >= 1;
+                if (!deleteCandidate) {
+                    deleteReason = undoSelected > 0
+                        ? tr("Rollback undo points are recovery artifacts and cannot be deleted.")
+                        : (ready
+                            ? homeScopeDisabledReason(tr("Select one or more home snapshots first."))
+                            : reason);
+                }
+            }
+        } else {
+            deleteReason = reason;
+        }
+        m_snapshotDeleteButton->setEnabled(deleteCandidate);
+        m_snapshotDeleteButton->setToolTip(deleteCandidate
+            ? tr("Delete %1 home snapshot(s)…").arg(deletableSelected)
+            : deleteReason);
         return;
     }
 
@@ -20505,6 +20597,20 @@ void MainWindow::updateSnapshotScopeDetails()
         : tr("No home snapshots were found on the selected target. The scan was read-only."));
 }
 
+// F5 B1 (P3/P4): the honest disabled-hint reason for the Home-scope action
+// buttons — the fail-closed home state the inventory reported
+// (no-snapper-home-config / home-config-name-unknown), localized through the
+// shared reason registry; the fallback text when no honest reason is
+// available (an empty store keeps the neutral wording).
+QString MainWindow::homeScopeDisabledReason(const QString &fallback) const
+{
+    if (m_snapshotHomeState == QStringLiteral("reason:no-snapper-home-config")
+        || m_snapshotHomeState == QStringLiteral("reason:home-config-name-unknown")) {
+        return localizedReason(m_snapshotHomeState);
+    }
+    return fallback;
+}
+
 void MainWindow::resizeSnapshotRows()
 {
     if (!m_snapshotTable) {
@@ -20552,24 +20658,20 @@ void MainWindow::inspectSelectedSnapshot()
         return;
     }
 
-    // F5 P1: the Home view renders read-only this version — the double-click
-    // inspect never dispatches a root-scope inspect request for a home row
-    // (the same numeric id exists in BOTH stores; routing it through the
-    // root verb would inspect the wrong store).
+    // F5 B1 (P3): the HOME row dispatches the scope-qualified inspect — the
+    // home row resolution is scope-qualified, never the root verb resolving
+    // a home row (the same numeric id exists in BOTH stores; routing it
+    // through the root verb would inspect the wrong store).
     const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
-    if (idItem && idItem->data(Qt::UserRole + 2).toString() == QStringLiteral("home")) {
-        if (m_snapshotDetails) {
-            m_snapshotDetails->setPlainText(tr("Home snapshot actions are not available in this version; the Home view is read-only."));
-        }
-        return;
-    }
+    const QString rowScope = idItem
+        ? idItem->data(Qt::UserRole + 2).toString() : QStringLiteral("root");
 
     // Round 12b: the request + the completion/failure log line moved into
     // runSnapshotInspectRequest() (shared with the create-success
     // auto-inspect); this manual flow renders the outcome exactly as
     // before.
     bool succeeded = false;
-    const QString output = runSnapshotInspectRequest(snapshotId, &succeeded);
+    const QString output = runSnapshotInspectRequest(snapshotId, &succeeded, rowScope);
 
     // Round 226 (ITEM 2) REPLACED the pane content with the curated table
     // short form — REVERTED round 228 (ITEM 3, the user's ruling): the pane
@@ -20598,24 +20700,46 @@ void MainWindow::inspectSelectedSnapshot()
 // Round 12b: the shared read-only inspect request — the BusyOperationScope
 // discipline, the inspecting log line, the inspect verb and the
 // completion/failure log line (the exact log sequence the manual inspect
-// always produced).  The caller renders the outcome.
-QString MainWindow::runSnapshotInspectRequest(const QString &snapshotId, bool *succeeded)
+// always produced).  The caller renders the outcome.  F5 B1 (P3): a HOME
+// scope dispatch adds the `--scope home` argument — the scope-qualified
+// home resolution, never the root verb resolving a home row.
+QString MainWindow::runSnapshotInspectRequest(const QString &snapshotId, bool *succeeded,
+                                              const QString &scope)
 {
     const bool hostScope = m_hostMaintenanceMode;
+    const bool homeScope = scope == QStringLiteral("home");
     BusyOperationScope busy(this, hostScope
-        ? tr("Inspecting running-host snapshot %1").arg(snapshotId)
-        : tr("Inspecting snapshot %1").arg(snapshotId));
+        ? (homeScope
+            ? tr("Inspecting running-host /home snapshot %1").arg(snapshotId)
+            : tr("Inspecting running-host snapshot %1").arg(snapshotId))
+        : (homeScope
+            ? tr("Inspecting /home snapshot %1").arg(snapshotId)
+            : tr("Inspecting snapshot %1").arg(snapshotId)));
 
     bool ok = false;
     appendLog(hostScope
-                  ? tr("Inspecting running-host Btrfs snapshot %1 read-only.").arg(snapshotId)
-                  : tr("Inspecting Btrfs snapshot %1 read-only.").arg(snapshotId),
+                  ? (homeScope
+                      ? tr("Inspecting running-host /home Btrfs snapshot %1 read-only.").arg(snapshotId)
+                      : tr("Inspecting running-host Btrfs snapshot %1 read-only.").arg(snapshotId))
+                  : (homeScope
+                      ? tr("Inspecting /home Btrfs snapshot %1 read-only.").arg(snapshotId)
+                      : tr("Inspecting Btrfs snapshot %1 read-only.").arg(snapshotId)),
               QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    QStringList arguments{snapshotHelperCommand(), snapshotDiskPath(), snapshotComponentPath(),
+                          QStringLiteral("inspect")};
+    if (homeScope) {
+        arguments.append(QStringLiteral("--scope"));
+        arguments.append(QStringLiteral("home"));
+    }
+    arguments.append(snapshotId);
     const QString output = runPrivilegedRequest(
-        hostScope ? tr("Inspect running-host Btrfs snapshot %1").arg(snapshotId)
-                  : tr("Inspect Btrfs snapshot %1").arg(snapshotId),
-        {snapshotHelperCommand(), snapshotDiskPath(), snapshotComponentPath(),
-         QStringLiteral("inspect"), snapshotId},
+        hostScope ? (homeScope
+            ? tr("Inspect running-host /home Btrfs snapshot %1").arg(snapshotId)
+            : tr("Inspect running-host Btrfs snapshot %1").arg(snapshotId))
+                  : (homeScope
+            ? tr("Inspect /home Btrfs snapshot %1").arg(snapshotId)
+            : tr("Inspect Btrfs snapshot %1").arg(snapshotId)),
+        arguments,
         QByteArray(),
         &ok,
         false,
@@ -20632,16 +20756,21 @@ QString MainWindow::runSnapshotInspectRequest(const QString &snapshotId, bool *s
 
 // Round 12b (the round-229 pure-details render, shared by the manual
 // inspect and the create-success auto-inspect): the inspect output from its
-// first "Snapshot: <id>" line onward.  Returns false when the output
-// carries no such line — the caller chooses the honest fallback (the
-// manual inspect keeps the "Captured:" stamp + the raw output; the
-// auto-inspect keeps the concise create outcome + a one-line note).
+// first "Snapshot: <id>" line onward.  F5 B1 (P3): the home inspect's
+// "Home snapshot: <id>" anchor is the scope-aware twin — a home inspect
+// carries no "Snapshot:" line by construction, and its anchor is accepted
+// on equal terms.  Returns false when the output carries no such line — the
+// caller chooses the honest fallback (the manual inspect keeps the
+// "Captured:" stamp + the raw output; the auto-inspect keeps the concise
+// create outcome + a one-line note).
 bool MainWindow::renderSnapshotInspectDetails(const QString &output)
 {
     const QStringList outputLines = output.split(QLatin1Char('\n'));
     int detailsStart = -1;
     for (int index = 0; index < outputLines.size(); ++index) {
-        if (outputLines.at(index).startsWith(QStringLiteral("Snapshot: "))) {
+        const QString &line = outputLines.at(index);
+        if (line.startsWith(QStringLiteral("Snapshot: "))
+            || line.startsWith(QStringLiteral("Home snapshot: "))) {
             detailsStart = index;
             break;
         }
@@ -20680,14 +20809,10 @@ void MainWindow::selectLatestVisibleSnapshotAndInspect()
     if (!idItem) {
         return;
     }
-    // F5 P1: the Home view renders read-only — the automatic inspect never
-    // dispatches a root-scope inspect request for a home row (the same
-    // numeric id exists in BOTH stores; routing it through the root verb
-    // would inspect the wrong store).  The Home-scope details stay as the
-    // load left them.
-    if (idItem->data(Qt::UserRole + 2).toString() == QStringLiteral("home")) {
-        return;
-    }
+    // F5 B1 (P3): a HOME row dispatches the scope-qualified inspect — the
+    // automatic inspect never routes a home row through the root verb (the
+    // same numeric id exists in BOTH stores).
+    const QString rowScope = idItem->data(Qt::UserRole + 2).toString();
     const QString snapshotId = idItem->data(Qt::UserRole).toString();
     if (snapshotId.isEmpty()) {
         return;
@@ -20696,7 +20821,7 @@ void MainWindow::selectLatestVisibleSnapshotAndInspect()
     m_snapshotTable->setCurrentCell(firstVisible, 0);
     m_snapshotTable->scrollToItem(idItem);
     bool succeeded = false;
-    const QString output = runSnapshotInspectRequest(snapshotId, &succeeded);
+    const QString output = runSnapshotInspectRequest(snapshotId, &succeeded, rowScope);
     if (succeeded && renderSnapshotInspectDetails(output)) {
         return;
     }
@@ -20721,7 +20846,8 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
                                              bool resolveLatestRemaining,
                                              const QString &unresolvedNote,
                                              const QString &inspectFailedNote,
-                                             const QString &emptyNote)
+                                             const QString &emptyNote,
+                                             const QString &expectedDescription)
 {
     cancelSnapshotAutoInspect();
     if (!m_snapshotTable || !m_snapshotDetails) {
@@ -20733,7 +20859,7 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
     m_snapshotAutoInspectTimer->setInterval(50);
     connect(m_snapshotAutoInspectTimer, &QTimer::timeout, this,
             [this, outcomeText, resolveLatestRemaining, unresolvedNote,
-             inspectFailedNote, emptyNote] {
+             inspectFailedNote, emptyNote, expectedDescription] {
         ++m_snapshotAutoInspectTicks;
         // A scope change while the reload was in flight belongs to the NEW
         // scope's pane state — drop the pending auto-inspect silently (the
@@ -20781,8 +20907,13 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
         // remaining row of any type (delete).  Round 14 (item 1, the
         // Sparky 300-vs-299 finding): ONLY the VISIBLE rows count —
         // filter-hidden rows (setRowHidden hides without removing) must
-        // never win over the snapshot the user actually sees.
+        // never win over the snapshot the user actually sees.  F5 B1 (P4):
+        // the expected description parameterizes the create match (the home
+        // create writes 'Boot Bitch manual home snapshot'), and the resolved
+        // row's scope tag routes the inspect — a home row is inspected
+        // through `--scope home`, never the root verb.
         QString resolvedId;
+        QString resolvedScope;
         quint64 newest = 0;
         for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
             if (m_snapshotTable->isRowHidden(row)) {
@@ -20794,7 +20925,7 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
                 continue;
             }
             if (!resolveLatestRemaining
-                && descItem->text() != QStringLiteral("Boot Bitch manual snapshot")) {
+                && descItem->text() != expectedDescription) {
                 continue;
             }
             bool numeric = false;
@@ -20805,6 +20936,7 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
             if (number >= newest) {
                 newest = number;
                 resolvedId = idItem->data(Qt::UserRole).toString();
+                resolvedScope = idItem->data(Qt::UserRole + 2).toString();
             }
         }
         if (resolvedId.isEmpty()) {
@@ -20816,7 +20948,8 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
         // the PURE details on success.  A failed or line-less inspect keeps
         // the concise outcome + the one-line honest note.
         bool inspectSucceeded = false;
-        const QString inspectOutput = runSnapshotInspectRequest(resolvedId, &inspectSucceeded);
+        const QString inspectOutput = runSnapshotInspectRequest(resolvedId, &inspectSucceeded,
+                                                                resolvedScope);
         if (inspectSucceeded && renderSnapshotInspectDetails(inspectOutput)) {
             return;
         }
@@ -21299,6 +21432,156 @@ bool MainWindow::manualSnapshotCreateAvailable(QString *reason) const
             : tr("Run read-only diagnostics for the selected target first.")));
 }
 
+// F5 B1 (D9): the HOME-scope capability gates.  The cached home capability
+// lines (`Home snapshot rollback:` target / `Host home snapshot rollback:`
+// host) are the second snapshot capability row's single source of truth —
+// the home actions consume THESE lines, never the root lines (the two stores
+// carry independent states).  The home create-gate is the
+// manualSnapshotCreateAvailable twin: only the prerequisites the home
+// create/delete need block it, so a rollback-only refusal (snapper-running,
+// package-lock-active, a future home-subvolid pin) never blocks the home
+// create/delete verbs — the helper's runtime preflights stay authoritative.
+// Both gates fail closed on missing evidence.
+
+// The home reason keys that block the home create/delete (a prerequisite the
+// home actions need is missing); every other refusal allows them.
+static bool manualHomeSnapshotCreationBlockedByReason(const QString &detail)
+{
+    static const char *const blockingReasons[] = {
+        "reason:missing-snapper", "reason:missing-btrfs-progs",
+        "reason:no-snapper-home-config", "reason:home-config-name-unknown",
+        "reason:no-home-snapshot-store", "reason:not-btrfs-root",
+    };
+    for (const char *key : blockingReasons) {
+        if (detail.contains(QLatin1String(key))) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Scope-qualified home-rollback capability from the cached capability
+// preamble: host scope consumes `Host home snapshot rollback:`, the
+// repair-target scope `Home snapshot rollback:`.  Missing evidence fails
+// closed exactly like the root path.  (The home rollback verb itself joins
+// in the home-rollback chunk — this gate serves the capability row and the
+// future button.)
+bool MainWindow::homeSnapshotRollbackAvailable(QString *reason) const
+{
+    const QString prefix = m_hostMaintenanceMode
+        ? QStringLiteral("Host home snapshot rollback: ")
+        : QStringLiteral("Home snapshot rollback: ");
+    auto reject = [reason](const QString &text) {
+        if (reason) {
+            *reason = text;
+        }
+        return false;
+    };
+
+    const QMap<QString, QString> &cache = m_hostMaintenanceMode
+        ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    if (!m_hostMaintenanceMode
+        && m_targetDiagnosticCacheIdentity != currentTargetDiagnosticCacheIdentity()) {
+        return reject(tr("Diagnostic evidence belongs to a different target. Run diagnostics for the selected target."));
+    }
+    bool hadEvidence = false;
+    bool available = false;
+    for (const QString &evidence : cache) {
+        for (const QString &line : evidence.split(QLatin1Char('\n'))) {
+            if (!line.startsWith(prefix)) {
+                continue;
+            }
+            hadEvidence = true;
+            const QString state = line.mid(prefix.size()).trimmed();
+            if (state == QStringLiteral("available")) {
+                available = true;
+            } else if (state.startsWith(QStringLiteral("unavailable|"))) {
+                const QString detail = state.mid(QStringLiteral("unavailable|").size()).trimmed();
+                return reject(detail.isEmpty()
+                    ? (m_hostMaintenanceMode
+                        ? tr("Running-host /home snapshot rollback is unavailable.")
+                        : tr("/home snapshot rollback is unavailable for the selected target."))
+                    : localizedReason(detail));
+            } else {
+                return reject(tr("Home snapshot rollback has unknown capability evidence."));
+            }
+        }
+    }
+    if (!available) {
+        return reject(hadEvidence
+            ? (m_hostMaintenanceMode
+                ? tr("Running-host /home snapshot rollback is unavailable.")
+                : tr("/home snapshot rollback is unavailable for the selected target."))
+            : (m_hostMaintenanceMode
+                ? tr("Run running-host diagnostics in Host Maintenance first.")
+                : tr("Run read-only diagnostics for the selected target first.")));
+    }
+    if (reason) {
+        *reason = m_hostMaintenanceMode
+            ? tr("Running-host /home snapshot rollback is available.")
+            : tr("/home snapshot rollback is available for the selected target.");
+    }
+    return true;
+}
+
+// F5 B1 (D9): whether the guarded HOME manual snapshot creation (and the
+// home deletion — the same prerequisite ladder) is available for the active
+// scope.  The manualSnapshotCreateAvailable twin on the home capability
+// lines: only the home create-blocking reasons refuse; a rollback-only
+// refusal still allows creating/deleting.
+bool MainWindow::manualHomeSnapshotCreateAvailable(QString *reason) const
+{
+    const QString prefix = m_hostMaintenanceMode
+        ? QStringLiteral("Host home snapshot rollback: ")
+        : QStringLiteral("Home snapshot rollback: ");
+    auto reject = [reason](const QString &text) {
+        if (reason) {
+            *reason = text;
+        }
+        return false;
+    };
+
+    const QMap<QString, QString> &cache = m_hostMaintenanceMode
+        ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    if (!m_hostMaintenanceMode
+        && m_targetDiagnosticCacheIdentity != currentTargetDiagnosticCacheIdentity()) {
+        return reject(tr("Diagnostic evidence belongs to a different target. Run diagnostics for the selected target."));
+    }
+    bool hadEvidence = false;
+    for (const QString &evidence : cache) {
+        for (const QString &line : evidence.split(QLatin1Char('\n'))) {
+            if (!line.startsWith(prefix)) {
+                continue;
+            }
+            hadEvidence = true;
+            const QString state = line.mid(prefix.size()).trimmed();
+            if (state == QStringLiteral("available")) {
+                if (reason) {
+                    *reason = m_hostMaintenanceMode
+                        ? tr("A manual /home snapshot can be created on the running host after the confirmation.")
+                        : tr("A manual /home snapshot can be created on the repair target after the confirmation.");
+                }
+                return true;
+            }
+            if (state.startsWith(QStringLiteral("unavailable|"))) {
+                const QString detail = state.mid(QStringLiteral("unavailable|").size()).trimmed();
+                if (manualHomeSnapshotCreationBlockedByReason(detail)) {
+                    return reject(localizedReason(detail));
+                }
+                return true;
+            }
+            return reject(tr("Home snapshot rollback has unknown capability evidence."));
+        }
+    }
+    return reject(hadEvidence
+        ? (m_hostMaintenanceMode
+            ? tr("Running-host /home snapshot creation is unavailable.")
+            : tr("/home snapshot creation is unavailable for the selected target."))
+        : (m_hostMaintenanceMode
+            ? tr("Run running-host diagnostics in Host Maintenance first.")
+            : tr("Run read-only diagnostics for the selected target first.")));
+}
+
 // The Snapshots tab is reachable when the active scope has an inventory/store
 // to display OR when the cached capability evidence proves the guarded
 // first-snapshot Enable/Install action is available. Non-Btrfs scopes,
@@ -21716,35 +21999,63 @@ void MainWindow::rollbackHostSnapshot(const QString &snapshotId)
 // the shared prompt channel (the snapshot-config Enable pattern); a decline
 // or expiry reports the honest skipped outcome.  A success re-loads the
 // snapshot inventory so the new snapshot is listed immediately.
+// F5 B1 (P4): the Home scope dispatches `create --scope home` — the helper
+// creates through the home Snapper configuration natively — gated by the D9
+// home create-gate, with the scope-qualified result markers.
 void MainWindow::createSnapshot()
 {
     const bool hostScope = m_hostMaintenanceMode;
+    const bool homeScope = m_snapshotScopeCombo
+        && m_snapshotScopeCombo->currentData().toString() == QStringLiteral("home");
     QString reason;
     if (!(hostScope ? hostMaintenanceReady(&reason) : repairTargetReady(&reason))) {
         runOkDialog(this, tr("Snapshot creation unavailable"), reason);
         return;
     }
-    if (!manualSnapshotCreateAvailable(&reason)) {
+    if (!(homeScope ? manualHomeSnapshotCreateAvailable(&reason)
+                    : manualSnapshotCreateAvailable(&reason))) {
         runOkDialog(this, tr("Snapshot creation unavailable"), reason);
         return;
     }
 
+    const QString resultMarker = homeScope
+        ? QStringLiteral("SNAPSHOT_CREATE_RESULT_HOME")
+        : QStringLiteral("SNAPSHOT_CREATE_RESULT");
     BusyOperationScope busy(this, hostScope
-        ? tr("Creating a manual snapshot on the running host")
-        : tr("Creating a manual snapshot on the repair target"));
+        ? (homeScope
+            ? tr("Creating a manual /home snapshot on the running host")
+            : tr("Creating a manual snapshot on the running host"))
+        : (homeScope
+            ? tr("Creating a manual /home snapshot on the repair target")
+            : tr("Creating a manual snapshot on the repair target")));
 
     bool succeeded = false;
     appendLog(hostScope
-                  ? tr("Creating one single-type 'Boot Bitch manual snapshot' on the running host %1 (%2).")
-                        .arg(snapshotDiskPath(), snapshotComponentPath())
-                  : tr("Creating one single-type 'Boot Bitch manual snapshot' on the repair target %1 (%2).")
-                        .arg(snapshotDiskPath(), snapshotComponentPath()),
+                  ? (homeScope
+                      ? tr("Creating one single-type 'Boot Bitch manual home snapshot' on the running host %1 (%2 /home).")
+                            .arg(snapshotDiskPath(), snapshotComponentPath())
+                      : tr("Creating one single-type 'Boot Bitch manual snapshot' on the running host %1 (%2).")
+                            .arg(snapshotDiskPath(), snapshotComponentPath()))
+                  : (homeScope
+                      ? tr("Creating one single-type 'Boot Bitch manual home snapshot' on the repair target %1 (%2 /home).")
+                            .arg(snapshotDiskPath(), snapshotComponentPath())
+                      : tr("Creating one single-type 'Boot Bitch manual snapshot' on the repair target %1 (%2).")
+                            .arg(snapshotDiskPath(), snapshotComponentPath())),
               QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    QStringList arguments{snapshotHelperCommand(), snapshotDiskPath(), snapshotComponentPath(),
+                          QStringLiteral("create")};
+    if (homeScope) {
+        arguments.append(QStringLiteral("--scope"));
+        arguments.append(QStringLiteral("home"));
+    }
     const QString output = runPrivilegedRequest(
-        hostScope ? tr("Create a manual snapshot on the running host")
-                  : tr("Create a manual snapshot on the repair target"),
-        {snapshotHelperCommand(), snapshotDiskPath(), snapshotComponentPath(),
-         QStringLiteral("create")},
+        hostScope ? (homeScope
+            ? tr("Create a manual /home snapshot on the running host")
+            : tr("Create a manual snapshot on the running host"))
+                  : (homeScope
+            ? tr("Create a manual /home snapshot on the repair target")
+            : tr("Create a manual snapshot on the repair target")),
+        arguments,
         QByteArray(),
         &succeeded,
         true,
@@ -21766,10 +22077,12 @@ void MainWindow::createSnapshot()
         // the create decline path publishes no skipped change status, so
         // the fail-safe invalidating-key rule alone would fire the
         // terminal on a DECLINED create too — a decline must invalidate
-        // nothing (the round-134 decline semantics).
+        // nothing (the round-134 decline semantics).  F5 B1 (P4): the home
+        // create rides the SAME map row (the action key is unchanged — the
+        // scope rides the --scope argument) and the home result marker.
         QStringList{QStringLiteral("snapshots-create")},
-        [this](const QString &transcript) {
-            if (!transcript.contains(QStringLiteral("SNAPSHOT_CREATE_RESULT=SUCCESS"))) {
+        [this, resultMarker](const QString &transcript) {
+            if (!transcript.contains(resultMarker + QStringLiteral("=SUCCESS"))) {
                 return;
             }
             handleIndividualRepairSuccessTerminal(
@@ -21777,7 +22090,7 @@ void MainWindow::createSnapshot()
                 LogEntryKind::Snapshot);
         });
 
-    if (succeeded && output.contains(QStringLiteral("SNAPSHOT_CREATE_RESULT=SUCCESS"))) {
+    if (succeeded && output.contains(resultMarker + QStringLiteral("=SUCCESS"))) {
         // Round 147 (ITEM 1): the create completion follows the round-119/120
         // discipline — NO secondary popup.  The result is in the operation
         // transcript and the Logs, and the snapshot inventory refreshes in
@@ -21801,9 +22114,14 @@ void MainWindow::createSnapshot()
             m_repairSuccessTerminalHandled = false;
         }
         const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
-        m_snapshotDetails->setPlainText(tr("Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.")
-                                            .arg(stamp));
-        appendLog(tr("The manual snapshot was created; the snapshot inventory is reloaded in the background."),
+        m_snapshotDetails->setPlainText(homeScope
+            ? tr("Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.")
+                  .arg(stamp)
+            : tr("Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.")
+                  .arg(stamp));
+        appendLog(homeScope
+                      ? tr("The manual /home snapshot was created; the snapshot inventory is reloaded in the background.")
+                      : tr("The manual snapshot was created; the snapshot inventory is reloaded in the background."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         ++m_snapshotScopeGeneration;
         scheduleSnapshotPreload();
@@ -21812,24 +22130,36 @@ void MainWindow::createSnapshot()
         // the pane renders the PURE snapshot details (the round-229
         // presentation).  The bounded poll fails HONEST (the concise
         // outcome + a one-line note) when the reload, the id resolution or
-        // the inspect does not complete.
+        // the inspect does not complete.  F5 B1 (P4): the home create
+        // matches the home description and the auto-inspect routes the
+        // resolved row's scope.
         scheduleSnapshotAutoInspect(
-            tr("Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.")
-                .arg(stamp),
+            homeScope
+                ? tr("Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.")
+                      .arg(stamp)
+                : tr("Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.")
+                      .arg(stamp),
             /*resolveLatestRemaining=*/false,
             tr("The new snapshot could not be identified in the reloaded inventory; select it in the snapshot list and choose Inspect Selected."),
             tr("The automatic inspection of the new snapshot did not complete; select it in the snapshot list and choose Inspect Selected."),
-            QString());
+            QString(),
+            homeScope ? QStringLiteral("Boot Bitch manual home snapshot")
+                      : QStringLiteral("Boot Bitch manual snapshot"));
         return;
     }
-    if (output.contains(QStringLiteral("SNAPSHOT_CREATE_RESULT=DECLINED"))) {
+    if (output.contains(resultMarker + QStringLiteral("=DECLINED"))) {
         // Round 228 (ITEM 3): the pane outcome write restored (the round-226
         // curated-only sweep removed it).  Round 12 (0.2.32): the pane
         // outcome is the concise one-liner — no raw transcript.
         const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
-        m_snapshotDetails->setPlainText(tr("Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.")
-                                            .arg(stamp));
-        appendLog(tr("The manual snapshot creation was declined at the confirmation prompt; nothing was changed."),
+        m_snapshotDetails->setPlainText(homeScope
+            ? tr("Home snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.")
+                  .arg(stamp)
+            : tr("Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.")
+                  .arg(stamp));
+        appendLog(homeScope
+                      ? tr("The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.")
+                      : tr("The manual snapshot creation was declined at the confirmation prompt; nothing was changed."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         // The round-220 delete completion's declined-branch parity: after the
         // honest skipped outcome the button states are re-evaluated — nothing
@@ -21860,14 +22190,20 @@ void MainWindow::createSnapshot()
         const bool anyCreateChange = repairTranscriptHasChangedStatus(output)
             || output.contains(QStringLiteral("TARGET_WRITE_INTENT=1"));
         if (anyCreateChange) {
-            m_snapshotDetails->setPlainText(tr("Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.")
-                                                .arg(stamp));
+            m_snapshotDetails->setPlainText(homeScope
+                ? tr("Home snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.")
+                      .arg(stamp)
+                : tr("Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.")
+                      .arg(stamp));
             ++m_snapshotScopeGeneration;
             updateSnapshotControls();
             scheduleSnapshotPreload();
         } else {
-            m_snapshotDetails->setPlainText(tr("Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.")
-                                                .arg(stamp));
+            m_snapshotDetails->setPlainText(homeScope
+                ? tr("Home snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.")
+                      .arg(stamp)
+                : tr("Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.")
+                      .arg(stamp));
             updateSnapshotControls();
         }
         return;
@@ -21877,12 +22213,17 @@ void MainWindow::createSnapshot()
     // the pane outcome is the concise one-liner — the raw transcript lives
     // only in the operation's terminal window (closed at dismiss).
     const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
-    m_snapshotDetails->setPlainText(tr("Manual snapshot creation failed: %1 — the creation did not complete.")
-                                        .arg(stamp));
-    appendLog(tr("The manual snapshot creation failed."),
+    m_snapshotDetails->setPlainText(homeScope
+        ? tr("Manual /home snapshot creation failed: %1 — the creation did not complete.").arg(stamp)
+        : tr("Manual snapshot creation failed: %1 — the creation did not complete.").arg(stamp));
+    appendLog(homeScope
+                  ? tr("The manual /home snapshot creation failed.")
+                  : tr("The manual snapshot creation failed."),
               QStringLiteral("ERROR"), LogEntryKind::Snapshot);
     runOkDialog(this, tr("Snapshot creation failed"),
-                tr("The manual snapshot creation did not complete. Review the Logs for the outcome."),
+                homeScope
+                    ? tr("The manual /home snapshot creation did not complete. Review the Logs for the outcome.")
+                    : tr("The manual snapshot creation did not complete. Review the Logs for the outcome."),
                 QString(), QMessageBox::Critical);
 }
 
@@ -21896,26 +22237,37 @@ void MainWindow::createSnapshot()
 // while the tab stays open; the scoped invalidation rides the snapshot-delete
 // map row (btrfs usage capabilities) at the DONE-record success terminal, so
 // the regeneration starts while the popup stays open.
+// F5 B1 (P4): the Home scope dispatches `delete --scope home` — the helper
+// deletes natively against the home Snapper configuration — gated by the D9
+// home create-gate, with the scope-qualified result markers.
 void MainWindow::deleteSelectedSnapshots()
 {
     if (!m_snapshotTable || !m_snapshotDetails) {
         return;
     }
     const bool hostScope = m_hostMaintenanceMode;
+    const bool homeScope = m_snapshotScopeCombo
+        && m_snapshotScopeCombo->currentData().toString() == QStringLiteral("home");
     QString reason;
     if (!(hostScope ? hostMaintenanceReady(&reason) : repairTargetReady(&reason))) {
         runOkDialog(this, tr("Snapshot deletion unavailable"), reason);
         return;
     }
-    if (!manualSnapshotCreateAvailable(&reason)) {
+    if (!(homeScope ? manualHomeSnapshotCreateAvailable(&reason)
+                    : manualSnapshotCreateAvailable(&reason))) {
         runOkDialog(this, tr("Snapshot deletion unavailable"), reason);
         return;
     }
 
+    const QString resultMarker = homeScope
+        ? QStringLiteral("SNAPSHOT_DELETE_RESULT_HOME")
+        : QStringLiteral("SNAPSHOT_DELETE_RESULT");
+
     // Collect the selected VISIBLE numeric snapshots in row order.  Undo
     // rows (non-numeric ids / the rollback-backup type) are never deletable;
     // a selection without any numeric snapshot refuses here with the honest
-    // reason and re-evaluates the button state.
+    // reason and re-evaluates the button state.  F5 B1 (P4): the Home scope
+    // collects the selected HOME rows only.
     QStringList ids;
     for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
         if (m_snapshotTable->isRowHidden(row)) {
@@ -21923,6 +22275,10 @@ void MainWindow::deleteSelectedSnapshots()
         }
         QTableWidgetItem *item = m_snapshotTable->item(row, 0);
         if (!item || !item->isSelected()) {
+            continue;
+        }
+        if (homeScope
+            && item->data(Qt::UserRole + 2).toString() != QStringLiteral("home")) {
             continue;
         }
         const QString id = item->data(Qt::UserRole).toString();
@@ -21948,22 +22304,40 @@ void MainWindow::deleteSelectedSnapshots()
     }
 
     BusyOperationScope busy(this, hostScope
-        ? tr("Deleting running-host snapshots")
-        : tr("Deleting snapshots"));
+        ? (homeScope
+            ? tr("Deleting running-host /home snapshots")
+            : tr("Deleting running-host snapshots"))
+        : (homeScope
+            ? tr("Deleting /home snapshots")
+            : tr("Deleting snapshots")));
 
     bool succeeded = false;
     QStringList arguments{snapshotHelperCommand(), snapshotDiskPath(), snapshotComponentPath(),
                           QStringLiteral("delete")};
+    if (homeScope) {
+        arguments.append(QStringLiteral("--scope"));
+        arguments.append(QStringLiteral("home"));
+    }
     arguments += ids;
     appendLog(hostScope
-                  ? tr("Deleting %1 running-host Btrfs snapshot(s): %2.")
-                        .arg(ids.size()).arg(ids.join(QStringLiteral(", ")))
-                  : tr("Deleting %1 Btrfs snapshot(s) for the repair target: %2.")
-                        .arg(ids.size()).arg(ids.join(QStringLiteral(", "))),
+                  ? (homeScope
+                      ? tr("Deleting %1 running-host /home Btrfs snapshot(s): %2.")
+                            .arg(ids.size()).arg(ids.join(QStringLiteral(", ")))
+                      : tr("Deleting %1 running-host Btrfs snapshot(s): %2.")
+                            .arg(ids.size()).arg(ids.join(QStringLiteral(", "))))
+                  : (homeScope
+                      ? tr("Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.")
+                            .arg(ids.size()).arg(ids.join(QStringLiteral(", ")))
+                      : tr("Deleting %1 Btrfs snapshot(s) for the repair target: %2.")
+                            .arg(ids.size()).arg(ids.join(QStringLiteral(", ")))),
               QStringLiteral("INFO"), LogEntryKind::Snapshot);
     const QString output = runPrivilegedRequest(
-        hostScope ? tr("Delete running-host Btrfs snapshots")
-                  : tr("Delete Btrfs snapshots"),
+        hostScope ? (homeScope
+            ? tr("Delete running-host /home Btrfs snapshots")
+            : tr("Delete running-host Btrfs snapshots"))
+                  : (homeScope
+            ? tr("Delete /home Btrfs snapshots")
+            : tr("Delete Btrfs snapshots")),
         arguments,
         QByteArray(),
         &succeeded,
@@ -21979,6 +22353,8 @@ void MainWindow::deleteSelectedSnapshots()
         // regeneration dispatch at the DONE record while the popup stays
         // open.  A proven no-op (declined / already-gone) transcript carries
         // no changed status, so the terminal never fires for it.
+        // F5 B1 (P4): the home delete rides the SAME map row (the action key
+        // is unchanged — the scope rides the --scope argument).
         QStringList{QStringLiteral("snapshot-delete")},
         [this](const QString &transcript) {
             handleIndividualRepairSuccessTerminal(
@@ -22019,7 +22395,7 @@ void MainWindow::deleteSelectedSnapshots()
     const QString summary = tr("Deleted: %1 · Already gone: %2 · Failed: %3")
                                 .arg(deleted).arg(unchanged).arg(failedCount);
 
-    if (succeeded && output.contains(QStringLiteral("SNAPSHOT_DELETE_RESULT=SUCCESS"))) {
+    if (succeeded && output.contains(resultMarker + QStringLiteral("=SUCCESS"))) {
         // Round 135 (X3): the generation bump defeats the "already loaded"
         // dedupe so the deleted rows disappear without leaving and re-entering
         // the scope (the create completion's pattern).
@@ -22031,10 +22407,14 @@ void MainWindow::deleteSelectedSnapshots()
         // round-12b two-step flow follows (the reload resolves the LATEST
         // remaining snapshot and the pane renders its pure details).
         const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
-        const QString conciseOutcome = tr("Snapshot deletion complete: %1\n\n%2")
+        const QString conciseOutcome = (homeScope
+            ? tr("Home snapshot deletion complete: %1\n\n%2")
+            : tr("Snapshot deletion complete: %1\n\n%2"))
                                            .arg(stamp, summary);
         m_snapshotDetails->setPlainText(conciseOutcome);
-        appendLog(tr("The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.").arg(summary),
+        appendLog(homeScope
+                      ? tr("The /home snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.").arg(summary)
+                      : tr("The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.").arg(summary),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         ++m_snapshotScopeGeneration;
         updateSnapshotControls();
@@ -22047,7 +22427,7 @@ void MainWindow::deleteSelectedSnapshots()
             tr("No snapshots remain in the store; there is no snapshot to inspect."));
         return;
     }
-    if (output.contains(QStringLiteral("SNAPSHOT_DELETE_RESULT=DECLINED"))) {
+    if (output.contains(resultMarker + QStringLiteral("=DECLINED"))) {
         // Round 134 (ITEM R1): the honest skipped outcome — the CONFIRM was
         // declined or expired BEFORE any mutation; nothing changed, nothing is
         // invalidated, no failure dialog.
@@ -22055,14 +22435,17 @@ void MainWindow::deleteSelectedSnapshots()
         // curated-only sweep removed it).  Round 13 (the round-12 mirror):
         // the pane outcome is the concise one-liner — no raw transcript.
         const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
-        m_snapshotDetails->setPlainText(tr("Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.")
-                                            .arg(stamp));
-        appendLog(tr("The snapshot deletion was declined at the confirmation prompt; nothing was changed."),
+        m_snapshotDetails->setPlainText(homeScope
+            ? tr("Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.").arg(stamp)
+            : tr("Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.").arg(stamp));
+        appendLog(homeScope
+                      ? tr("The /home snapshot deletion was declined at the confirmation prompt; nothing was changed.")
+                      : tr("The snapshot deletion was declined at the confirmation prompt; nothing was changed."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         updateSnapshotControls();
         return;
     }
-    if (succeeded && output.contains(QStringLiteral("SNAPSHOT_DELETE_RESULT=PARTIAL"))) {
+    if (succeeded && output.contains(resultMarker + QStringLiteral("=PARTIAL"))) {
         // Round 220 (D6): the batch applied some deletions but at least one
         // id failed — the honest PARTIAL outcome with the per-id reasons.
         QString failedList;
@@ -22076,12 +22459,16 @@ void MainWindow::deleteSelectedSnapshots()
         // and the round-12b two-step flow follows (a partial delete still
         // changes the set).
         const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
-        const QString conciseOutcome = tr("Snapshot deletion partially completed: %1\n\n%2")
+        const QString conciseOutcome = (homeScope
+            ? tr("Home snapshot deletion partially completed: %1\n\n%2")
+            : tr("Snapshot deletion partially completed: %1\n\n%2"))
                                            .arg(stamp, summary)
             + (failedList.isEmpty() ? QString()
                                     : QStringLiteral("\n\n") + failedList);
         m_snapshotDetails->setPlainText(conciseOutcome);
-        appendLog(tr("The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.").arg(summary),
+        appendLog(homeScope
+                      ? tr("The /home snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.").arg(summary)
+                      : tr("The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.").arg(summary),
                   QStringLiteral("WARNING"), LogEntryKind::Snapshot);
         statusBar()->showMessage(tr("Snapshot deletion partially completed: %1").arg(summary), 8000);
         ++m_snapshotScopeGeneration;
@@ -26141,9 +26528,10 @@ void MainWindow::splitDiagnosticCapabilityPreamble(const QString &captured,
 
     // The preamble is the contiguous run of `Repair ...` lines plus the
     // scope-neutral `Storage ...` inspection lines, the repair-target
-    // `Snapshot rollback:`/`Snapshot rollback evidence:` lines and the
-    // running-host `Host ...` evidence lines that starts at the header and ends
-    // at the first blank or unrelated line.
+    // `Snapshot rollback:`/`Snapshot rollback evidence:` and (F5 B1, D9)
+    // `Home snapshot rollback:`/`Home snapshot rollback evidence:` lines and
+    // the running-host `Host ...` evidence lines that starts at the header
+    // and ends at the first blank or unrelated line.
     int end = start;
     while (end < lines.size()) {
         const QString line = lines.at(end).trimmed();
@@ -26151,6 +26539,7 @@ void MainWindow::splitDiagnosticCapabilityPreamble(const QString &captured,
             || (!line.startsWith(QStringLiteral("Repair "))
                 && !line.startsWith(QStringLiteral("Host "))
                 && !line.startsWith(QStringLiteral("Snapshot rollback"))
+                && !line.startsWith(QStringLiteral("Home snapshot rollback"))
                 && !line.startsWith(QStringLiteral("Storage lvm inspection"))
                 && !line.startsWith(QStringLiteral("Storage software raid")))) {
             break;

@@ -37,6 +37,30 @@ grep -q '^host_snapshot_other_nested_children()' "$HELPER"
 grep -q '^host_snapshot_resolve_target()' "$HELPER"
 grep -q '^host_snapshot_rollback_unavailable_reason()' "$HELPER"
 grep -q '^host_reboot_unavailable_reason()' "$HELPER"
+# F5 B1 (P3+P4, D9): the home action set + the scope-qualified capability
+# lines must exist in the helper.
+grep -q '^inspect_snapshot_home()' "$HELPER"
+grep -q '^host_inspect_snapshot_home()' "$HELPER"
+grep -q '^snapshot_find_home_path()' "$HELPER"
+grep -q '^create_snapshot_target_home()' "$HELPER"
+grep -q '^create_snapshot_host_home()' "$HELPER"
+grep -q '^delete_snapshot_target_home()' "$HELPER"
+grep -q '^delete_snapshot_host_home()' "$HELPER"
+grep -q '^target_home_snapshot_rollback_unavailable_reason()' "$HELPER"
+grep -q '^host_home_snapshot_rollback_unavailable_reason()' "$HELPER"
+grep -Fq 'Home snapshot rollback: available' "$HELPER"
+grep -Fq 'Home snapshot rollback: unavailable|%s' "$HELPER"
+grep -Fq 'Host home snapshot rollback: available' "$HELPER"
+grep -Fq 'Host home snapshot rollback: unavailable|%s' "$HELPER"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS' "$HELPER"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED' "$HELPER"
+grep -Fq 'result_marker="SNAPSHOT_DELETE_RESULT_HOME"' "$HELPER"
+grep -Fq "snapper --no-dbus -c home create" "$HELPER"
+grep -Fq 'snapper --no-dbus -c "$config" delete "$id"' "$HELPER"
+# The root resolver must skip home rows (the same-id cross-store hazard).
+snapshot_find_body="$(sed -n '/^snapshot_find_path()/,/^}/p' "$HELPER")"
+grep -Fq '[[ "$scope" == "home" ]] && continue' <<<"$snapshot_find_body" \
+    || { echo 'FAIL: snapshot_find_path does not skip home rows' >&2; exit 1; }
 
 # Host-only capability lines never become a Repair tool key; the storage-stack
 # markers are scope-neutral and must be present for every scope.
@@ -165,6 +189,33 @@ snapper() {
     if [[ "\${*}" == *--no-dbus*list* && "\${FAKE_SNAPPER_LIST_RC:-0}" != 0 ]]; then
         return "\$FAKE_SNAPPER_LIST_RC"
     fi
+    # F5 B1 (P4): the home create/delete mock — writes/removes the fixture
+    # fixture home store (the sandbox home directory's .snapshots) the way
+    # the real snapper would.
+    if [[ "\${*}" == *"-c home create"* ]]; then
+        local store="$sandbox/home"/.snapshots max=0 next
+        mkdir -p "\$store"
+        max="\$(find "\$store" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | grep -E '^[0-9]+$' | sort -n | tail -n1 || true)"
+        [[ -z "\$max" ]] && max=0
+        next=\$((max + 1))
+        mkdir -p "\$store/\$next/snapshot"
+        {
+            printf '%s\n' '<?xml version="1.0"?>'
+            printf '%s\n' '<snapshot>'
+            printf '%s\n' '  <type>single</type>'
+            printf '%s\n' '  <description>Boot Bitch manual home snapshot</description>'
+            printf '%s\n' '</snapshot>'
+        } > "\$store/\$next/info.xml"
+        return "\${FAKE_HOME_SNAPPER_CREATE_RC:-0}"
+    fi
+    if [[ "\${*}" == *"-c home delete"* ]]; then
+        local id
+        id="\$(sed -n 's/.*delete[[:space:]]\\+\\([0-9][0-9]*\\)[[:space:]]*$/\\1/p' <<<"\${*}")"
+        if [[ -n "\$id" ]]; then
+            rm -rf -- "$sandbox/home"/.snapshots/"\$id" 2>/dev/null || true
+        fi
+        return "\${FAKE_HOME_SNAPPER_DELETE_RC:-0}"
+    fi
     return 0
 }
 pgrep() { return "\${FAKE_SNAPPER_PROC_RC:-1}"; }
@@ -201,6 +252,14 @@ snapshot_home_name_from_fstab() {
 snapshot_home_name_from_live_mount() {
     [[ -n "\${FAKE_HOME_MOUNT:-}" ]] && printf '%s\n' "\$FAKE_HOME_MOUNT"
     return "\${FAKE_HOME_MOUNT_RC:-1}"
+}
+# F5 B1 (P4): the live home store path seam — the sandbox store stands in
+# for the live home store path (the real body probes the live /home, which the
+# contract must never touch).
+host_home_store_path() {
+    [[ -n "\${FAKE_NO_RUNNING_HOME_STORE:-}" ]] && return 1
+    printf '%s\n' "$sandbox/home"/.snapshots
+    return 0
 }
 host_snapshot_running_path() { printf '%s\n' "\${FAKE_RUNNING_PATH:-@}"; }
 host_snapshot_subvolid_pinned() { return "\${FAKE_SUBVOLID_RC:-1}"; }
@@ -787,6 +846,226 @@ grep -Fq 'SNAPSHOT_CREATE_RESULT=DECLINED' <<<"$staged_decline" \
     || { echo 'FAIL: the staged decline was not reported' >&2; printf '%s\n' "$staged_decline" >&2; exit 1; }
 [[ ! -e "$sandbox/top/@/.snapshots/3" ]] \
     || { echo 'FAIL: the staged decline still created snapshot 3' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 2e. F5 B1 (P3): the HOME-scope inspect + the D9 capability probes.  The
+#     home row resolves through the home config's own store — scope-qualified,
+#     never the root verb resolving a home row (the same numeric id exists in
+#     BOTH stores) — the output shows the home context (no ROOT validation
+#     verdict), and the missing-config/name-unknown states fail closed with
+#     the honest reason.
+# ---------------------------------------------------------------------------
+build_home_host_fixture() {
+    local top="$sandbox/top"
+    rm -rf -- "$top" "${sandbox:?}/home"
+    mkdir -p "$top/@/etc" "$top/@/.snapshots/1/snapshot/etc" \
+        "$top/@home/.snapshots/2/snapshot/etc" \
+        "$sandbox/home"/.snapshots/7/snapshot
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$top/@/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$top/@/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$top/@/.snapshots/1/snapshot/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$top/@/.snapshots/1/snapshot/etc/fstab"
+    cat > "$top/@/.snapshots/1/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>root store snapshot</description>
+</snapshot>
+XML
+    cat > "$top/@home/.snapshots/2/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>home store snapshot (home scope)</description>
+</snapshot>
+XML
+    cat > "$sandbox/home"/.snapshots/7/info.xml <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>home store snapshot (home scope)</description>
+</snapshot>
+XML
+}
+
+# 2e-1 (host): the home inspect body + the A/B discrimination.  Flag-on
+# resolves the home row with the home context; flag-off routes the ROOT verb,
+# which must NEVER resolve the home row (the same-id cross-store hazard).
+build_home_host_fixture
+home_inspect="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_snapshots inspect --scope home 2')"
+grep -Fq 'Home snapshot: 2' <<<"$home_inspect" \
+    || { echo 'FAIL: the host home inspect did not anchor on the home snapshot' >&2; printf '%s\n' "$home_inspect" >&2; exit 1; }
+grep -Fq 'OK: a /home subvolume snapshot' <<<"$home_inspect" \
+    || { echo 'FAIL: the host home inspect lacks the home-scope validation' >&2; printf '%s\n' "$home_inspect" >&2; exit 1; }
+if grep -Fq 'Root validation:' <<<"$home_inspect"; then
+    echo 'FAIL: the home inspect emitted the ROOT validation verdict' >&2
+    exit 1
+fi
+if root_inspect="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_snapshots inspect 2' 2>&1)"; then
+    echo 'FAIL: the root inspect resolved the home row (same-id cross-store hazard)' >&2
+    printf '%s\n' "$root_inspect" >&2
+    exit 1
+fi
+grep -Fq 'was not found' <<<"$root_inspect" \
+    || { echo 'FAIL: the root inspect refusal is missing' >&2; printf '%s\n' "$root_inspect" >&2; exit 1; }
+
+# 2e-2 (host): the fail-closed preflight reasons stay honest.
+build_home_host_fixture
+home_inspect_noconfig="$(run_harness 'FAKE_HOME_CONFIG_RC=1; run_host_snapshots inspect --scope home 2' 2>&1 || true)"
+grep -Fq 'reason:no-snapper-home-config' <<<"$home_inspect_noconfig" \
+    || { echo 'FAIL: the no-config home inspect did not name the honest reason' >&2; printf '%s\n' "$home_inspect_noconfig" >&2; exit 1; }
+build_home_host_fixture
+rm -rf -- "$sandbox/top/@home"
+home_inspect_nameless="$(run_harness 'FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; run_host_snapshots inspect --scope home 2' 2>&1 || true)"
+grep -Fq 'reason:home-config-name-unknown' <<<"$home_inspect_nameless" \
+    || { echo 'FAIL: the unknown-name home inspect did not name the honest reason' >&2; printf '%s\n' "$home_inspect_nameless" >&2; exit 1; }
+build_home_host_fixture
+home_inspect_nonnum="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_snapshots inspect --scope home @home' 2>&1 || true)"
+grep -Fq 'Only numeric Snapper snapshot ids' <<<"$home_inspect_nonnum" \
+    || { echo 'FAIL: the non-numeric home inspect was not refused' >&2; printf '%s\n' "$home_inspect_nonnum" >&2; exit 1; }
+
+# 2e-4 (D9, host): the home capability probe fails closed with the honest
+# reasons and reports available only with the full ladder resolved.
+build_home_host_fixture
+home_probe_avail="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; host_home_snapshot_rollback_unavailable_reason && printf "AVAILABLE\n"')"
+grep -Fq 'AVAILABLE' <<<"$home_probe_avail" \
+    || { echo 'FAIL: the host home probe did not report available' >&2; printf '%s\n' "$home_probe_avail" >&2; exit 1; }
+if grep -q '^reason:' <<<"$home_probe_avail"; then
+    echo 'FAIL: the host home probe printed a reason while available' >&2
+    exit 1
+fi
+build_home_host_fixture
+home_probe_noconfig="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_CONFIG_RC=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+grep -Fq 'reason:no-snapper-home-config' <<<"$home_probe_noconfig" \
+    || { echo 'FAIL: the no-config host home probe reason is missing' >&2; printf '%s\n' "$home_probe_noconfig" >&2; exit 1; }
+build_home_host_fixture
+rm -rf -- "$sandbox/top/@home"
+home_probe_nameless="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+grep -Fq 'reason:home-config-name-unknown' <<<"$home_probe_nameless" \
+    || { echo 'FAIL: the unknown-name host home probe reason is missing' >&2; printf '%s\n' "$home_probe_nameless" >&2; exit 1; }
+build_home_host_fixture
+home_probe_nostore="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+grep -Fq 'reason:no-home-snapshot-store' <<<"$home_probe_nostore" \
+    || { echo 'FAIL: the missing-store host home probe reason is missing' >&2; printf '%s\n' "$home_probe_nostore" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 2f. F5 B1 (P4): the HOME create/delete verbs.  The verbs run the home
+#     Snapper configuration's own semantics (snapper -c home) natively, the
+#     preflights fail closed with the home reasons, ONE round-134 CONFIRM
+#     names the home scope, the info.xml-count post-proof gates the success,
+#     and the scope-qualified result markers carry the outcome.
+# ---------------------------------------------------------------------------
+home_refuse() {
+    local label="$1" code="$2" needle="$3" output
+    build_home_host_fixture
+    if output="$(run_harness "$code" 2>&1)"; then
+        echo "FAIL: $label was accepted" >&2
+        printf '%s\n' "$output" >&2
+        exit 1
+    fi
+    grep -Fq "$needle" <<<"$output" \
+        || { echo "FAIL: $label refusal reason is missing '$needle'" >&2; printf '%s\n' "$output" >&2; exit 1; }
+}
+
+# 2f-1: the home create success — the mock snapper writes the fixture store
+# (max+1), the info.xml-count post-proof verifies, and the scope-qualified
+# marker + the unchanged map-key change status land.
+build_home_host_fixture
+home_create="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_command_isolated() { shift 4; snapper "$@"; }; run_host_snapshots create --scope home')"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS' <<<"$home_create" \
+    || { echo 'FAIL: the home create did not succeed' >&2; printf '%s\n' "$home_create" >&2; exit 1; }
+[[ -f "$sandbox/home"/.snapshots/8/info.xml ]] \
+    || { echo 'FAIL: the home create did not write snapshot 8 (max+1)' >&2; exit 1; }
+grep -Fq '<description>Boot Bitch manual home snapshot</description>' "$sandbox/home"/.snapshots/8/info.xml \
+    || { echo 'FAIL: the home info.xml lacks the home description' >&2; exit 1; }
+grep -Fq 'Repair change status snapshots-create: changed' <<<"$home_create" \
+    || { echo 'FAIL: the home create change status is missing' >&2; printf '%s\n' "$home_create" >&2; exit 1; }
+if grep -Fq 'SNAPSHOT_CREATE_RESULT=SUCCESS' <<<"$home_create"; then
+    echo 'FAIL: the home create emitted the ROOT result marker' >&2
+    exit 1
+fi
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the home create disturbed the root store' >&2; exit 1; }
+
+# 2f-2: the home create decline (the round-134 channel) — the HOME marker,
+# nothing created.
+build_home_host_fixture
+home_create_decline="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; confirm_home_snapshot_create() { return 1; }; run_host_snapshots create --scope home')"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED' <<<"$home_create_decline" \
+    || { echo 'FAIL: the home create decline was not reported' >&2; printf '%s\n' "$home_create_decline" >&2; exit 1; }
+[[ ! -e "$sandbox/home"/.snapshots/8 ]] \
+    || { echo 'FAIL: the home create decline still created snapshot 8' >&2; exit 1; }
+
+# 2f-3: the home create/delete preflight refusals (the honest reasons).
+home_refuse 'home create without config' \
+    'FAKE_HOME_CONFIG_RC=1; run_host_snapshots create --scope home' \
+    'reason:no-snapper-home-config'
+home_refuse 'home create with unknown name' \
+    "rm -rf \"$sandbox/top/@home\"; FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; run_host_snapshots create --scope home" \
+    'reason:home-config-name-unknown'
+home_refuse 'home create without store' \
+    'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; run_host_snapshots create --scope home' \
+    'reason:no-home-snapshot-store'
+home_refuse 'home create with concurrent snapper' \
+    'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_SNAPPER_PROC_RC=0; run_host_snapshots create --scope home' \
+    'reason:snapper-running'
+home_refuse 'home create with package lock' \
+    'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_PKG_GATE_RC=1; run_host_snapshots create --scope home' \
+    'package manager'
+home_refuse 'home delete without config' \
+    'FAKE_HOME_CONFIG_RC=1; run_host_snapshots delete --scope home 7' \
+    'reason:no-snapper-home-config'
+home_refuse 'home delete of a non-numeric id' \
+    'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_snapshots delete --scope home @home-rollback-before-20260101-000000' \
+    'reason:snapshot-delete-invalid-id'
+
+# 2f-4: the A/B (round 5) — flag-off routes the ROOT verb's own store gate,
+# flag-on routes the HOME verb's gate, never the other store's.
+build_home_host_fixture
+root_create_route="$(run_harness 'FAKE_NO_RUNNING_STORE=1; FAKE_HOME_CONFIG_RC=1; run_host_snapshots create' 2>&1 || true)"
+grep -Fq 'reason:no-snapshot-store' <<<"$root_create_route" \
+    || { echo 'FAIL: the flag-off create did not route the ROOT verb' >&2; printf '%s\n' "$root_create_route" >&2; exit 1; }
+home_create_route="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; run_host_snapshots create --scope home' 2>&1 || true)"
+grep -Fq 'reason:no-home-snapshot-store' <<<"$home_create_route" \
+    || { echo 'FAIL: the flag-on create did not route the HOME verb' >&2; printf '%s\n' "$home_create_route" >&2; exit 1; }
+build_home_host_fixture
+root_delete_route="$(run_harness 'FAKE_NO_RUNNING_STORE=1; FAKE_HOME_CONFIG_RC=1; run_host_snapshots delete 7' 2>&1 || true)"
+grep -Fq 'reason:no-snapshot-store' <<<"$root_delete_route" \
+    || { echo 'FAIL: the flag-off delete did not route the ROOT verb' >&2; printf '%s\n' "$root_delete_route" >&2; exit 1; }
+
+# 2f-5: the home delete transaction — the batch resolves, the mock snapper
+# removes the store entry, the per-id outcome + the scope-qualified marker
+# land, and the root store stays untouched.
+build_home_host_fixture
+home_delete="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_command_isolated() { shift 4; snapper "$@"; }; run_host_snapshots delete --scope home 7')"
+grep -Fq 'SNAPSHOT_DELETE_RESULT_HOME=SUCCESS' <<<"$home_delete" \
+    || { echo 'FAIL: the home delete did not succeed' >&2; printf '%s\n' "$home_delete" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=7:deleted' <<<"$home_delete" \
+    || { echo 'FAIL: the home delete per-id outcome is missing' >&2; printf '%s\n' "$home_delete" >&2; exit 1; }
+if grep -Fq 'SNAPSHOT_DELETE_RESULT=SUCCESS' <<<"$home_delete"; then
+    echo 'FAIL: the home delete emitted the ROOT result marker' >&2
+    exit 1
+fi
+[[ ! -e "$sandbox/home"/.snapshots/7 ]] \
+    || { echo 'FAIL: the home delete left snapshot 7 in the store' >&2; exit 1; }
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the home delete disturbed the root store' >&2; exit 1; }
+
+# 2f-6: the home delete decline + the proven no-op batch.
+build_home_host_fixture
+home_delete_decline="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; confirm_home_snapshot_delete() { return 1; }; run_host_snapshots delete --scope home 7')"
+grep -Fq 'SNAPSHOT_DELETE_RESULT_HOME=DECLINED' <<<"$home_delete_decline" \
+    || { echo 'FAIL: the home delete decline was not reported' >&2; printf '%s\n' "$home_delete_decline" >&2; exit 1; }
+[[ -e "$sandbox/home"/.snapshots/7/info.xml ]] \
+    || { echo 'FAIL: the home delete decline removed snapshot 7' >&2; exit 1; }
+build_home_host_fixture
+home_delete_gone="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_command_isolated() { shift 4; snapper "$@"; }; run_host_snapshots delete --scope home 99')"
+grep -Fq 'SNAPSHOT_DELETE_RESULT_HOME=SUCCESS' <<<"$home_delete_gone" \
+    || { echo 'FAIL: the already-gone home batch did not report the honest success' >&2; printf '%s\n' "$home_delete_gone" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=99:unchanged|already-gone' <<<"$home_delete_gone" \
+    || { echo 'FAIL: the already-gone per-id outcome is missing' >&2; printf '%s\n' "$home_delete_gone" >&2; exit 1; }
+grep -Fq 'Repair change status snapshot-delete: unchanged|reason:already-gone' <<<"$home_delete_gone" \
+    || { echo 'FAIL: the already-gone home batch lacks the honest unchanged status' >&2; printf '%s\n' "$home_delete_gone" >&2; exit 1; }
 
 # ---------------------------------------------------------------------------
 # 3. Plan succeeds only after every check and creates nothing.
@@ -1481,6 +1760,59 @@ XML
 
 target_code='TARGET_DISK=/dev/test-disk
 ROOT_DEVICE=/dev/test-root'
+
+# 2e-3 (target): the home inspect resolves from the store path (the root is
+# not mounted — the §1.5 semantics) and the A/B discriminates the same-id
+# hazard on the target side.
+rm -rf "$sandbox/top"
+mkdir -p "$sandbox/top/@/etc" "$sandbox/top/@/.snapshots/1/snapshot/etc" \
+         "$sandbox/top/@home/.snapshots/2/snapshot/etc"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/etc/os-release"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@/etc/fstab"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/.snapshots/1/snapshot/etc/os-release"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@/.snapshots/1/snapshot/etc/fstab"
+cat > "$sandbox/top/@/.snapshots/1/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>root store snapshot</description>
+</snapshot>
+XML
+cat > "$sandbox/top/@home/.snapshots/2/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>home store snapshot (home scope)</description>
+</snapshot>
+XML
+mkdir -p "$sandbox/session-dir/mount"
+target_home_inspect="$(run_target_snapshot_harness "$target_code
+run_snapshots inspect --scope home 2")"
+grep -Fq 'Home snapshot: 2' <<<"$target_home_inspect" \
+    || { echo 'FAIL: the target home inspect did not anchor on the home snapshot' >&2; printf '%s\n' "$target_home_inspect" >&2; exit 1; }
+if grep -Fq 'Root validation:' <<<"$target_home_inspect"; then
+    echo 'FAIL: the target home inspect emitted the ROOT validation verdict' >&2
+    exit 1
+fi
+if target_root_inspect="$(run_target_snapshot_harness "$target_code
+run_snapshots inspect 2" 2>&1)"; then
+    echo 'FAIL: the target root inspect resolved the home row (same-id cross-store hazard)' >&2
+    printf '%s\n' "$target_root_inspect" >&2
+    exit 1
+fi
+grep -Fq 'was not found' <<<"$target_root_inspect" \
+    || { echo 'FAIL: the target root inspect refusal is missing' >&2; printf '%s\n' "$target_root_inspect" >&2; exit 1; }
+
+# 2e-5 (D9, target): the home capability probe on the mounted top level.
+target_home_probe="$(run_target_snapshot_harness "$target_code
+target_home_snapshot_rollback_unavailable_reason && printf 'AVAILABLE\n' || printf 'REASON %s\n' \"\$TARGET_HOME_SNAPSHOT_ROLLBACK_REASON\"")"
+grep -Fq 'AVAILABLE' <<<"$target_home_probe" \
+    || { echo 'FAIL: the target home probe did not report available' >&2; printf '%s\n' "$target_home_probe" >&2; exit 1; }
+rm -rf "$sandbox/top/@home"
+target_home_probe_none="$(run_target_snapshot_harness "$target_code
+target_home_snapshot_rollback_unavailable_reason && printf 'AVAILABLE\n' || printf 'REASON %s\n' \"\$TARGET_HOME_SNAPSHOT_ROLLBACK_REASON\"")"
+grep -Fq 'REASON reason:no-home-snapshot-store' <<<"$target_home_probe_none" \
+    || { echo 'FAIL: the store-less target home probe reason is missing' >&2; printf '%s\n' "$target_home_probe_none" >&2; exit 1; }
 
 # 10a. list succeeds and reports the intact snapshot without the hard failure.
 build_damaged_target_fixture

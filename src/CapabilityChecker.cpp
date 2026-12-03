@@ -486,6 +486,77 @@ Capability snapshotRollbackCapability(const QString &preamble,
     }
     return capability;
 }
+
+// F5 B1 (D9): builds the SECOND snapshot-rollback Capability row — the /home
+// store — from the cached capability preamble's `Home snapshot rollback:` /
+// `Host home snapshot rollback:` lines.  The two stores carry independent
+// states, so the home row is a SEPARATE row (never merged into the root row:
+// one store's gate must never mask the other's).  The home ENABLE affordance
+// is deferred (D10) — no Install/Enable button on this row; the Packages
+// cell still names the providing package the reason names (the round-141
+// pattern) so a missing prerequisite surfaces truthfully.
+Capability homeSnapshotRollbackCapability(const QString &preamble,
+                                          const QString &scopeLabel,
+                                          bool targetScope,
+                                          const QMap<QString, QString> &)
+{
+    const QString marker = targetScope
+        ? QStringLiteral("Home snapshot rollback")
+        : QStringLiteral("Host home snapshot rollback");
+    const QString markerColon = marker + QLatin1Char(':');
+    const QString markerEvidence = marker + QStringLiteral(" evidence:");
+    QString state;
+    QString evidenceText;
+    for (const QString &rawLine : preamble.split(QLatin1Char('\n'))) {
+        const QString line = rawLine.trimmed();
+        if (line.startsWith(markerEvidence)) {
+            evidenceText = line.mid(markerEvidence.size()).trimmed();
+        } else if (line.startsWith(markerColon)) {
+            state = line.mid(markerColon.size()).trimmed();
+        }
+    }
+    if (state.isEmpty()) {
+        return {};
+    }
+    Capability capability;
+    capability.feature = QCoreApplication::translate("CapabilityChecker", "Snapshot rollback — /home");
+    capability.scope = scopeLabel.isEmpty()
+        ? QCoreApplication::translate("CapabilityChecker", "Repair target")
+        : scopeLabel;
+    capability.targetScope = targetScope;
+    capability.optional = true;
+    capability.available = state == QStringLiteral("available");
+    capability.unavailableWithReason = state.startsWith(QStringLiteral("unavailable|"));
+    capability.command = evidenceText.isEmpty()
+        ? (targetScope ? QStringLiteral("btrfs") : QStringLiteral("snapper"))
+        : evidenceText;
+    // The Packages cell names the providing package the reason names (the
+    // round-141 pattern); the default set stays snapper + btrfs-progs.  No
+    // Install/Enable affordance this round (D10 — the home enable ladder is
+    // deferred), so installable stays false.
+    capability.packageName = targetScope
+        ? QStringLiteral("btrfs-progs") : QStringLiteral("snapper");
+    const QString reasonKey = capabilityReasonKey(state);
+    if (reasonKey == QStringLiteral("missing-snapper")) {
+        capability.packageName = QStringLiteral("snapper");
+    } else if (reasonKey == QStringLiteral("missing-btrfs-progs")) {
+        capability.packageName = QStringLiteral("btrfs-progs");
+    }
+    capability.installable = false;
+    capability.missingPackageStatus = reasonKey == QStringLiteral("missing-snapper")
+        || reasonKey == QStringLiteral("missing-btrfs-progs");
+    capability.note = QCoreApplication::translate("CapabilityChecker",
+                                                  "Optional Btrfs snapshot rollback support for the /home store");
+    if (!capability.available) {
+        const QString reason = state.startsWith(QStringLiteral("unavailable|"))
+            ? state.mid(QStringLiteral("unavailable|").size())
+            : state;
+        if (!reason.isEmpty()) {
+            capability.note += QStringLiteral(" (") + reason + QStringLiteral(")");
+        }
+    }
+    return capability;
+}
 } // namespace
 
 // Human-readable title for a repair-tool capability key, mirroring the Repair
@@ -1019,6 +1090,18 @@ QList<Capability> CapabilityChecker::capabilitiesFromRepairEvidence(const QStrin
         capabilitiesPreamble, scopeLabel, targetScope, evidence, nullptr);
     if (!snapshot.feature.isEmpty()) {
         capabilities.append(snapshot);
+    }
+    // F5 B1 (D9): the SECOND snapshot row — the /home store
+    // (`Home snapshot rollback:` / `Host home snapshot rollback:`).  The two
+    // stores carry independent states, so the home store gets its own row
+    // (a merged row could hide one store's gate); the row appears in BOTH
+    // available and unavailable states like the root row, with no
+    // Install/Enable affordance this round (the home enable ladder is
+    // deferred, D10).
+    const Capability homeSnapshot = homeSnapshotRollbackCapability(
+        capabilitiesPreamble, scopeLabel, targetScope, evidence);
+    if (!homeSnapshot.feature.isEmpty()) {
+        capabilities.append(homeSnapshot);
     }
     return capabilities;
 }

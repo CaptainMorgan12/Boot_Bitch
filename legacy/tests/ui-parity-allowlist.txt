@@ -3346,3 +3346,110 @@ Browse the repaired system's folders through temporary read-only mounts. Browsin
 Open a read-only folder view; the mount is released when the browser closes.
 # [feature]
 The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.
+
+# F5 B1 (P3+P4, the home-scope snapshots): the Home-scope inspect/create/
+# delete wording.  Etch has no snapshot surface at all (the round-33-era
+# evaluation — no btrfs/snapper on Etch, snapshot rollback deliberately
+# omitted from its capability table), so the whole home action set is
+# N/A on the Qt3 frontend; the ported helper keeps the raw-render
+# acceptance for the wire surface.
+# [feature]
+/home snapshot creation is unavailable for the selected target.
+# [feature]
+/home snapshot rollback is available for the selected target.
+# [feature]
+/home snapshot rollback is unavailable for the selected target.
+# [feature]
+A manual /home snapshot can be created on the repair target after the confirmation.
+# [feature]
+A manual /home snapshot can be created on the running host after the confirmation.
+# [feature]
+Create a manual /home snapshot on the repair target
+# [feature]
+Create a manual /home snapshot on the running host
+# [feature]
+Create one single-type 'Boot Bitch manual home snapshot' on the repair target /home after the confirmation prompt.
+# [feature]
+Create one single-type 'Boot Bitch manual home snapshot' on the running host /home after the confirmation prompt.
+# [feature]
+Creating a manual /home snapshot on the repair target
+# [feature]
+Creating a manual /home snapshot on the running host
+# [feature]
+Creating one single-type 'Boot Bitch manual home snapshot' on the repair target %1 (%2 /home).
+# [feature]
+Creating one single-type 'Boot Bitch manual home snapshot' on the running host %1 (%2 /home).
+# [feature]
+Delete %1 home snapshot(s)…
+# [feature]
+Delete /home Btrfs snapshots
+# [feature]
+Delete running-host /home Btrfs snapshots
+# [feature]
+Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.
+# [feature]
+Deleting %1 running-host /home Btrfs snapshot(s): %2.
+# [feature]
+Deleting /home snapshots
+# [feature]
+Deleting running-host /home snapshots
+# [feature]
+Home snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.
+# [feature]
+Home snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.
+# [feature]
+Home snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.
+# [feature]
+Home snapshot deletion complete: %1\n\n%2
+# [feature]
+Home snapshot deletion partially completed: %1\n\n%2
+# [feature]
+Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.
+# [feature]
+Home snapshot rollback has unknown capability evidence.
+# [feature]
+Home snapshot rollback is not available in this version; the Home view supports inspect, create and delete.
+# [feature]
+Inspect /home Btrfs snapshot %1
+# [feature]
+Inspect running-host /home Btrfs snapshot %1
+# [feature]
+Inspect the selected home snapshot read-only.
+# [feature]
+Inspecting /home Btrfs snapshot %1 read-only.
+# [feature]
+Inspecting /home snapshot %1
+# [feature]
+Inspecting running-host /home Btrfs snapshot %1 read-only.
+# [feature]
+Inspecting running-host /home snapshot %1
+# [feature]
+Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.
+# [feature]
+Manual /home snapshot creation failed: %1 — the creation did not complete.
+# [feature]
+Running-host /home snapshot creation is unavailable.
+# [feature]
+Running-host /home snapshot rollback is available.
+# [feature]
+Running-host /home snapshot rollback is unavailable.
+# [feature]
+Select a home snapshot row first.
+# [feature]
+Select one or more home snapshots first.
+# [feature]
+The /home snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.
+# [feature]
+The /home snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.
+# [feature]
+The /home snapshot deletion was declined at the confirmation prompt; nothing was changed.
+# [feature]
+The /home snapshot store does not exist; the home Snapper configuration has no snapshot store.
+# [feature]
+The manual /home snapshot creation did not complete. Review the Logs for the outcome.
+# [feature]
+The manual /home snapshot creation failed.
+# [feature]
+The manual /home snapshot was created; the snapshot inventory is reloaded in the background.
+# [feature]
+The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.

@@ -646,6 +646,12 @@ private:
 
     void updateSnapshotControls();
     void updateSnapshotScopeDetails();
+    // F5 B1 (P3/P4): the honest disabled-hint reason for the Home-scope
+    // action buttons — the fail-closed home state the inventory reported
+    // (no-snapper-home-config / home-config-name-unknown), localized; the
+    // fallback text when no honest reason is available (an empty store keeps
+    // the neutral wording).
+    QString homeScopeDisabledReason(const QString &fallback) const;
     void clearSnapshotResults();
     void scheduleSnapshotPreload();
     void probeSnapshotStorePresence();
@@ -685,6 +691,15 @@ private:
     // only the prerequisites the CREATION needs block it (a rollback-only
     // refusal such as separate-boot does not).
     bool manualSnapshotCreateAvailable(QString *reason = nullptr) const;
+    // F5 B1 (D9): the HOME-scope capability gates.  The home rollback gate
+    // consumes the cached `Home snapshot rollback:` / `Host home snapshot
+    // rollback:` evidence (the second capability row); the home create-gate
+    // is the manualSnapshotCreateAvailable twin — only the home action
+    // prerequisites (missing packages/config/name/store) block it, so a
+    // rollback-only refusal never blocks the home create/delete verbs.  Both
+    // fail closed on missing evidence.
+    bool homeSnapshotRollbackAvailable(QString *reason = nullptr) const;
+    bool manualHomeSnapshotCreateAvailable(QString *reason = nullptr) const;
     // Running-host rollback flow and its persisted reboot-required state.
     void rollbackHostSnapshot(const QString &snapshotId);
     void setHostRebootRequired(const QString &snapshotId, const QString &undoPoint = QString());
@@ -756,8 +771,10 @@ private:
     // keys and the round-146 single-first default ordering; the type filter
     // and the row visibility are applied by applySnapshotFilter().
     void populateSnapshotTable(const QList<SnapshotInventoryRow> &rows);
-    // Round 146 (ITEM 2): applies the All/Single/Pre/Post filter to the
-    // snapshot inventory rows (type stored in the Type column's UserRole).
+    // Round 146 (ITEM 2) + F5 P1: applies the All/Single/Pre/Post type filter
+    // AND the Root/Home scope filter to the snapshot inventory rows (the raw
+    // type stored in the Type column's UserRole, the per-row scope tag in the
+    // id column's UserRole + 2).  Row visibility only.
     void applySnapshotFilter();
     // A non-Btrfs repair target has no Btrfs snapshot inventory. This is an
     // informational outcome: the Snapshots page states the applicability and
@@ -793,7 +810,9 @@ private:
                                      bool resolveLatestRemaining,
                                      const QString &unresolvedNote,
                                      const QString &inspectFailedNote,
-                                     const QString &emptyNote);
+                                     const QString &emptyNote,
+                                     const QString &expectedDescription
+                                         = QStringLiteral("Boot Bitch manual snapshot"));
     void cancelSnapshotAutoInspect();
     // Round 14 (item 3): the explicit Load Snapshots press completes with the
     // newest VISIBLE row selected (the table's presentation order — the row
@@ -808,12 +827,18 @@ private:
     void selectLatestVisibleSnapshotAndInspect();
     // The shared read-only inspect request: the BusyOperationScope
     // discipline, the inspecting log line, the inspect verb and the
-    // completion/failure log line.  The caller renders the outcome.
-    QString runSnapshotInspectRequest(const QString &snapshotId, bool *succeeded);
+    // completion/failure log line.  The caller renders the outcome.  F5 B1
+    // (P3): the scope argument routes the HOME inspect through
+    // `--scope home` — the same numeric id exists in BOTH stores, so the
+    // root verb must never resolve a home row.
+    QString runSnapshotInspectRequest(const QString &snapshotId, bool *succeeded,
+                                      const QString &scope = QString());
     // The round-229 pure-details render, shared by the manual inspect and
     // the completion auto-inspect: the inspect output from its first
-    // "Snapshot: <id>" line onward.  Returns false when the output carries
-    // no such line (the caller chooses the honest fallback presentation).
+    // "Snapshot: <id>" line onward.  F5 B1 (P3): the "Home snapshot: <id>"
+    // anchor of the home inspect is the scope-aware twin.  Returns false
+    // when the output carries no such line (the caller chooses the honest
+    // fallback presentation).
     bool renderSnapshotInspectDetails(const QString &output);
     void runChrootShellCommand();
     // Session-scoped (in-memory only) command history navigation for the

@@ -2708,10 +2708,10 @@ Usage:
   $PROGRAM_NAME config-read  <target-disk> <root-device> <config-key>
   $PROGRAM_NAME config-write <target-disk> <root-device> <config-key> --content-file <path> --content-owner <uid>
   $PROGRAM_NAME config-write <target-disk> <root-device> <config-key> <content>   (deprecated argv transport)
-  $PROGRAM_NAME snapshots    <target-disk> <root-device> <list|inspect|plan|rollback|create|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
-                           (list accepts an optional --scope root|home selector)
-  $PROGRAM_NAME host-snapshots <host-disk> <root-device> <list|inspect|plan|rollback|create|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
-                           (list accepts an optional --scope root|home selector)
+  $PROGRAM_NAME snapshots    <target-disk> <root-device> <list|inspect|plan|rollback|create|delete|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
+                           (list/inspect/create/delete accept an optional --scope root|home selector)
+  $PROGRAM_NAME host-snapshots <host-disk> <root-device> <list|inspect|plan|rollback|create|delete|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
+                           (list/inspect/create/delete accept an optional --scope root|home selector)
   $PROGRAM_NAME repair       <target-disk> <root-device> <stage> [stage ...]
   $PROGRAM_NAME host-repair  <host-disk> <root-device> <stage> [stage ...]
   $PROGRAM_NAME install-target-package <target-disk> <root-device> <package> [package ...]
@@ -29678,6 +29678,17 @@ diagnostic_repair_capabilities_modern()
             printf 'Host snapshot rollback: unavailable|%s\n' "$host_reason"
         fi
         printf 'Host snapshot rollback evidence: %s\n' "$(host_snapshot_rollback_evidence)"
+        # F5 B1 (D9): the SECOND snapshot capability row — the /home store's
+        # own scope-qualified line.  The two stores carry independent states,
+        # so the home line is never merged into the root line (one store's
+        # gate must never mask the other's); the home actions consume THIS
+        # line, never the root line.
+        if host_reason="$(host_home_snapshot_rollback_unavailable_reason)"; then
+            printf 'Host home snapshot rollback: available\n'
+        else
+            printf 'Host home snapshot rollback: unavailable|%s\n' "$host_reason"
+        fi
+        printf 'Host home snapshot rollback evidence: %s\n' "$(host_home_snapshot_rollback_evidence)"
         # Round 143 (ITEM T2): the FULL-ENABLE side-channels for the host
         # snapshot row.  The enable-able reasons (a missing package or the
         # missing config) all offer ONE guarded full-enable verb — the
@@ -29728,6 +29739,14 @@ diagnostic_repair_capabilities_modern()
             printf 'Snapshot rollback: unavailable|%s\n' "${TARGET_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
         fi
         printf 'Snapshot rollback evidence: %s\n' "$(target_snapshot_rollback_evidence)"
+        # F5 B1 (D9): the SECOND snapshot capability row — the /home store's
+        # own scope-qualified line (the host-block pattern above).
+        if target_home_snapshot_rollback_unavailable_reason; then
+            printf 'Home snapshot rollback: available\n'
+        else
+            printf 'Home snapshot rollback: unavailable|%s\n' "${TARGET_HOME_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
+        fi
+        printf 'Home snapshot rollback evidence: %s\n' "$(target_home_snapshot_rollback_evidence)"
         # Round 143 (ITEM T2): the FULL-ENABLE side-channels for the
         # repair-target snapshot row (the host-row pattern above).  The
         # enable-able reasons (a missing btrfs tool or the missing store)
@@ -45522,10 +45541,16 @@ snapshot_rollback_staging_name_usable()
 # found); nothing is ever guessed.
 snapshot_find_path()
 {
-    local requested="$1" id candidate
+    local requested="$1" id candidate scope
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
-        while IFS=$'\t' read -r id candidate _scope; do
+        while IFS=$'\t' read -r id candidate scope; do
             [[ "$id" == "$requested" ]] || continue
+            # F5 B1 (P3): the root resolver must never resolve a HOME row —
+            # the same numeric id exists in BOTH stores (id 7 root + id 7
+            # home, the common shape), so the id-first match is
+            # scope-qualified on the root side too (the home rows resolve
+            # through snapshot_find_home_path).
+            [[ "$scope" == "home" ]] && continue
             printf '%s\n' "$candidate"
             return 0
         done < <(snapshot_paths)
@@ -45929,6 +45954,81 @@ inspect_snapshot()
     echo "Snapshot crypttab:"
     sed -n '1,120p' "$snap/etc/crypttab" 2>/dev/null || echo "  unavailable"
 
+    echo
+    echo "Inspection is read-only. No snapshot, subvolume, boot file or package state was modified."
+}
+
+# F5 B1 (P3): the SCOPE-QUALIFIED home resolution — the round-175
+# snapshot_find_path twin for the HOME store.  A numeric id exists in BOTH
+# stores (id 7 root + id 7 home — the common shape), so the ROOT resolver's
+# id-first match must never resolve a home row; only a row tagged scope=home
+# resolves here (fail closed).  The home undo-point resolution joins in the
+# home-rollback chunk (B2).
+snapshot_find_home_path()
+{
+    local requested="$1" id candidate scope
+    [[ "$requested" =~ ^[0-9]+$ ]] || return 1
+    while IFS=$'\t' read -r id candidate scope; do
+        [[ "$id" == "$requested" && "$scope" == "home" ]] || continue
+        printf '%s\n' "$candidate"
+        return 0
+    done < <(snapshot_paths)
+    return 1
+}
+
+# F5 B1 (P3/P4): the home action preflight ladder's fail-closed reason — the
+# honest home-scope state the list reports (no-snapper-home-config /
+# home-config-name-unknown) or the unresolved-store reason.  The caller fails
+# with the key so the GUI's reason registry renders the localized text.
+home_snapshot_action_reason()
+{
+    case "${SNAPSHOT_HOME_STATE:-}" in
+        no-snapper-home-config) reason no-snapper-home-config ;;
+        home-config-name-unknown) reason home-config-name-unknown ;;
+        *) reason no-home-snapshot-store ;;
+    esac
+}
+
+# F5 B1 (P3): the HOME-scope inspect (repair-target scope).  The home row
+# resolves through the home config's own store — scope-qualified, never the
+# root verb resolving a home row (the same-id cross-store hazard) — and the
+# output shows the home context: no ROOT validation (a home snapshot is not a
+# Linux root by construction, so the "FAIL: not a complete Linux root"
+# verdict is replaced by the home shape), the btrfs subvolume info, the
+# info.xml metadata and the read-only closing line.  The round-229
+# pure-details pane render reuses the "Home snapshot:" anchor line.
+inspect_snapshot_home()
+{
+    local requested="$1" snap info rel
+    [[ "$requested" =~ ^[0-9]+$ ]] \
+        || fail "Only numeric Snapper snapshot ids can be inspected in the home store."
+
+    # The target inspect runs through prepare_target_snapshots_only (the root
+    # is NOT mounted), so the home scope resolves from the store path on the
+    # mounted top level — the §1.5 list-scope semantics; the config gate and
+    # the fstab cross-check belong to the create/delete/rollback verbs, which
+    # mount the root anyway.
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing the home inspect."
+    snap="$(snapshot_find_home_path "$requested" || true)"
+    [[ -n "$snap" ]] || fail "Snapshot $requested was not found in the home store on the selected Btrfs filesystem."
+
+    info="$(snapshot_info_file "$snap" || true)"
+    rel="${snap#"$SNAPSHOT_TOP"/}"
+
+    echo "Home snapshot: $requested"
+    echo "Path: $rel"
+    echo
+    btrfs subvolume show "$snap" 2>&1 || true
+    echo
+    if [[ -n "$info" ]]; then
+        echo "Snapper metadata:"
+        echo "  Type: $(snapshot_xml_value "$info" type || true)"
+        echo "  Description: $(snapshot_xml_value "$info" description || true)"
+        echo
+    fi
+    echo "Home-scope validation:"
+    echo "  OK: a /home subvolume snapshot (home snapshots are not Linux root snapshots; root validation is not applicable)."
     echo
     echo "Inspection is read-only. No snapshot, subvolume, boot file or package state was modified."
 }
@@ -47656,6 +47756,143 @@ create_snapshot_host()
     printf 'SNAPSHOT_CREATE_RESULT=SUCCESS\n'
 }
 
+# F5 B1 (P4): the guarded HOME manual snapshot creation (repair-target
+# scope).  The round-146 create ladder parameterized by the home config:
+# the target's own snapper runs `-c home create --type single --description
+# 'Boot Bitch manual home snapshot'` in the repair chroot (the fstab /home
+# subvolume is mounted by prepare_target and promoted rw), preflights naming
+# the home reasons (no-snapper-home-config / home-config-name-unknown /
+# no-home-snapshot-store / the missing-package reasons), ONE round-134
+# CONFIRM naming the home scope, the info.xml-count post-proof and the
+# scope-qualified result marker (the ROLLBACK_RESULT-vs-HOST_ROLLBACK_RESULT
+# lesson — the home marker is never the root marker).
+create_snapshot_target_home()
+{
+    local fstype rc before=0 after=0
+    CURRENT_STAGE="create target home snapshot"
+    prepare_target ro
+
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    [[ "$fstype" == "btrfs" ]] \
+        || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Home snapshot creation requires a Btrfs repair root."
+    target_has_executable /usr/sbin/snapper /usr/bin/snapper \
+        || fail "$(reason missing-snapper). Snapper is the required snapshot producer."
+    target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+        || fail "$(reason missing-btrfs-progs). Home snapshot creation requires btrfs-progs."
+    # The home preflight ladder: the home config gate (the mounted root's
+    # copy — the create verb mounts the root, unlike the list), the detected
+    # home name and the home store reachability on the mounted /home.
+    home_snapshot_snapper_config_ok \
+        || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing home snapshot creation."
+    mount_snapshot_top
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing home snapshot creation."
+    [[ -d "$TARGET_ROOT/home"/.snapshots ]] \
+        || fail "$(reason no-home-snapshot-store). The /home snapshot store does not exist; refusing home snapshot creation."
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+    before="$(snapshot_store_snapshot_count "$TARGET_ROOT/home")"
+
+    # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
+    # preflights and BEFORE any mutation.
+    if ! confirm_home_snapshot_create; then
+        printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
+        msg_log snapshot-create-declined
+        return 0
+    fi
+
+    promote_target_rw
+    set +e
+    run_selected_chroot /usr/bin/env \
+        HOME=/root \
+        PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        LC_ALL=C \
+        snapper --no-dbus -c home create --type single --description 'Boot Bitch manual home snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+    rc=${PIPESTATUS[0]}
+    set -e
+    ((rc == 0)) || fail "The target's snapper failed to create the manual home snapshot with exit code $rc; no snapshot was created."
+
+    after="$(snapshot_store_snapshot_count "$TARGET_ROOT/home")"
+    [[ "$after" -gt "$before" ]] \
+        || fail "Snapper reported success but the home store's snapshot count did not increase; refusing to report success."
+    repair_change_status snapshots-create changed
+    msg_log snapshot-create-complete "$ROOT_DEVICE"
+    printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
+}
+
+# F5 B1 (P4): the guarded HOME manual snapshot creation (running-host scope).
+# The host's own snapper runs `-c home create` natively against the live
+# /home; the same home preflight ladder, CONFIRM, count post-proof and
+# scope-qualified marker as the target verb.
+create_snapshot_host_home()
+{
+    local fstype rc before=0 after=0 home_store=""
+    CURRENT_STAGE="create host home snapshot"
+    RUNNING_HOST_MODE=1
+    prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
+
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    [[ "$fstype" == "btrfs" ]] \
+        || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Host home snapshot creation requires a Btrfs running host root."
+    command -v snapper >/dev/null 2>&1 \
+        || fail "$(reason missing-snapper). Snapper is the required snapshot producer."
+    command -v btrfs >/dev/null 2>&1 \
+        || fail "$(reason missing-btrfs-progs). Host home snapshot creation requires btrfs-progs."
+    home_snapshot_snapper_config_ok \
+        || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing host home snapshot creation."
+    mount_snapshot_top
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing host home snapshot creation."
+    home_store="$(host_home_store_path)" \
+        || fail "$(reason no-home-snapshot-store). The /home snapshot store does not exist; refusing host home snapshot creation."
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+    ( host_package_manager_gate ) >/dev/null 2>&1 \
+        || fail "A package manager or package-manager lock is active; refusing a concurrent host home snapshot creation."
+
+    before="$(snapshot_store_snapshot_count "${home_store%/.snapshots}")"
+
+    prepare_host_command_guard
+
+    # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
+    # preflights and BEFORE any mutation.
+    if ! confirm_home_snapshot_create; then
+        printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
+        msg_log snapshot-create-declined
+        return 0
+    fi
+
+    set +e
+    run_host_command_isolated /usr/bin/env \
+        HOME=/root \
+        PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        LC_ALL=C \
+        snapper --no-dbus -c home create --type single --description 'Boot Bitch manual home snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+    rc=${PIPESTATUS[0]}
+    set -e
+    ((rc == 0)) || fail "snapper failed to create the manual home snapshot with exit code $rc on the running host; no snapshot was created."
+
+    after="$(snapshot_store_snapshot_count "${home_store%/.snapshots}")"
+    [[ "$after" -gt "$before" ]] \
+        || fail "Snapper reported success but the home store's snapshot count did not increase; refusing to report success."
+    repair_change_status snapshots-create changed
+    msg_log snapshot-create-complete "$ROOT_DEVICE"
+    printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
+}
+
+# F5 B1 (P4): the live home store path (the snapshot_store_path twin for the
+# home scope) — the store directory the home Snapper configuration
+# writes into.  One place for the fact; the contract harness overrides it to
+# point at its sandbox store.
+host_home_store_path()
+{
+    [[ -d "/home"/.snapshots && -z "${FAKE_NO_RUNNING_HOME_STORE:-}" ]] \
+        && { printf '%s/.snapshots\n' "/home"; return 0; }
+    return 1
+}
+
 # Round 220 (ITEM 1): the guarded snapshot DELETION (single + batch).  Deletes
 # the named NUMERIC Snapper snapshots through the scope's OWN snapper (the
 # repair target's snapper in the chroot, the running host's natively) — the
@@ -47756,16 +47993,23 @@ snapshot_staged_source_resolve()
 # host /), $2 = the scope label for the CONFIRM, $3 = the scope's canonical
 # root disk (the persisted staged-state key; the guard is skipped when it is
 # unavailable, which cannot happen on the real verbs — the prepare_* preambles
-# always resolve it).  The ids arrive as the remaining arguments.  The caller
-# has already run the preflight ladder; this function resolves the batch
-# read-only (including the round-227 staged-source guard), confirms, THEN
-# promotes rw (a proven no-op or a decline never mounts rw and never sets the
-# write-intent evidence), deletes per id and emits the per-id outcomes + the
-# batch verdict.
+# always resolve it), $4 = the Snapper config name (root|home — F5 B1 routes
+# the home delete through `-c home`).  The ids arrive as the remaining
+# arguments.  The caller has already run the preflight ladder; this function
+# resolves the batch read-only (including the round-227 staged-source guard),
+# confirms, THEN promotes rw (a proven no-op or a decline never mounts rw and
+# never sets the write-intent evidence), deletes per id and emits the per-id
+# outcomes + the batch verdict.
 snapshot_delete_batch()
 {
-    local store_root="${1:-/}" scope="$2" canonical="${3:-}"
-    shift 3
+    local store_root="${1:-/}" scope="$2" canonical="${3:-}" config="${4:-root}"
+    shift 4
+    local result_marker="SNAPSHOT_DELETE_RESULT"
+    case "$config" in
+        root) ;;
+        home) result_marker="SNAPSHOT_DELETE_RESULT_HOME" ;;
+        *) fail "Internal snapshot deletion config error: $config" ;;
+    esac
     local rc id resolved="" deleted=0 unchanged=0 failed=0 changed_reported=0
     local resolved_count=0 refused="" refused_count=0 staged_id="" staged_rc=0
     (($# >= 1)) || fail "The snapshot deletion batch is empty."
@@ -47776,8 +48020,11 @@ snapshot_delete_batch()
     # will be deleted" contract); an EXISTING but unresolvable record is the
     # ambiguity — reported honestly, never used to block unrelated ids (the
     # refusal applies only to the proven staged id); no record means the
-    # delete behaves exactly as before round 227.
-    if [[ -n "${STATE_ROOT:-}" && -n "$canonical" ]]; then
+    # delete behaves exactly as before round 227.  F5 B1: the guard protects
+    # the ROOT store's staged source only — a HOME batch is a different store
+    # (the same numeric id is a different snapshot), and the home rollback's
+    # own staged record joins in the home-rollback chunk (B2).
+    if [[ -n "${STATE_ROOT:-}" && -n "$canonical" && "$config" == "root" ]]; then
         staged_id="$(snapshot_staged_source_resolve "$canonical")" || staged_rc=$?
     fi
     if (( staged_rc == 2 )); then
@@ -47817,14 +48064,14 @@ snapshot_delete_batch()
             # Round 227: a batch whose ONLY actionable id is the staged source
             # — the honest refusal verdict (the round-220 all-refused shape),
             # never a mutation and never a changed status.
-            printf 'SNAPSHOT_DELETE_RESULT=FAILED\n'
+            printf '%s=FAILED\n' "$result_marker"
             fail "No snapshot in the deletion batch could be deleted; the per-id outcomes above name each refusal."
         fi
         # The truthful unchanged verdict keeps the evidence-driven
         # invalidation exact (the round-90 no-op contract).
         repair_change_status snapshot-delete "unchanged|reason:already-gone"
         msg_log snapshot-delete-complete 0 "$#" 0
-        printf 'SNAPSHOT_DELETE_RESULT=SUCCESS\n'
+        printf '%s=SUCCESS\n' "$result_marker"
         return 0
     fi
 
@@ -47843,9 +48090,16 @@ snapshot_delete_batch()
     # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
     # resolution and BEFORE any mutation (including the rw promotion).  One
     # prompt per batch; the staged-refused ids are named and excluded.
-    if ! confirm_snapshot_delete "$scope" "$resolved" "$refused"; then
+    # F5 B1 (P4): the home batch confirms through the home wording.
+    local declined=0
+    if [[ "$config" == "home" ]]; then
+        confirm_home_snapshot_delete "$scope" "$resolved" || declined=1
+    else
+        confirm_snapshot_delete "$scope" "$resolved" "$refused" || declined=1
+    fi
+    if (( declined == 1 )); then
         repair_change_status snapshot-delete "skipped|reason:user-declined"
-        printf 'SNAPSHOT_DELETE_RESULT=DECLINED\n'
+        printf '%s=DECLINED\n' "$result_marker"
         msg_log snapshot-delete-declined
         return 0
     fi
@@ -47874,13 +48128,13 @@ snapshot_delete_batch()
                 HOME=/root \
                 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
                 LC_ALL=C \
-                snapper --no-dbus -c root delete "$id" 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+                snapper --no-dbus -c "$config" delete "$id" 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
         else
             run_selected_chroot /usr/bin/env \
                 HOME=/root \
                 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
                 LC_ALL=C \
-                snapper --no-dbus -c root delete "$id" 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+                snapper --no-dbus -c "$config" delete "$id" 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
         fi
         rc=${PIPESTATUS[0]}
         set -e
@@ -47912,16 +48166,16 @@ snapshot_delete_batch()
     done
 
     if (( failed > 0 && deleted == 0 )); then
-        printf 'SNAPSHOT_DELETE_RESULT=FAILED\n'
+        printf '%s=FAILED\n' "$result_marker"
         fail "No snapshot in the deletion batch could be deleted; the per-id outcomes above name each refusal."
     fi
     if (( failed > 0 )); then
         msg_log snapshot-delete-partial "$deleted" "$unchanged" "$failed"
-        printf 'SNAPSHOT_DELETE_RESULT=PARTIAL\n'
+        printf '%s=PARTIAL\n' "$result_marker"
         return 0
     fi
     msg_log snapshot-delete-complete "$deleted" "$unchanged" 0
-    printf 'SNAPSHOT_DELETE_RESULT=SUCCESS\n'
+    printf '%s=SUCCESS\n' "$result_marker"
 }
 
 # Target scope: delete the named snapshots in the selected repair target.
@@ -47952,7 +48206,45 @@ delete_snapshot_target()
             || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
     done
 
-    snapshot_delete_batch "$TARGET_ROOT" "the selected repair target" "$ROOT_CANONICAL" "$@"
+    snapshot_delete_batch "$TARGET_ROOT" "the selected repair target" "$ROOT_CANONICAL" root "$@"
+}
+
+# F5 B1 (P4): the guarded HOME snapshot deletion (repair-target scope).  The
+# round-220 delete ladder parameterized by the home config: the target's own
+# snapper runs `-c home delete` in the repair chroot, the preflights name the
+# home reasons, and the scope-qualified batch marker
+# SNAPSHOT_DELETE_RESULT_HOME rides the shared batch core.
+delete_snapshot_target_home()
+{
+    local fstype id
+    (($# >= 1)) || fail "snapshots delete --scope home requires at least one numeric snapshot id."
+    CURRENT_STAGE="delete target home snapshots"
+    prepare_target ro
+
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    [[ "$fstype" == "btrfs" ]] \
+        || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Home snapshot deletion requires a Btrfs repair root."
+    target_has_executable /usr/sbin/snapper /usr/bin/snapper \
+        || fail "$(reason missing-snapper). Snapper is the required snapshot store owner."
+    target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+        || fail "$(reason missing-btrfs-progs). Home snapshot deletion requires btrfs-progs."
+    home_snapshot_snapper_config_ok \
+        || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing home snapshot deletion."
+    mount_snapshot_top
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing home snapshot deletion."
+    [[ -d "$TARGET_ROOT/home"/.snapshots ]] \
+        || fail "$(reason no-home-snapshot-store). The /home snapshot store does not exist; refusing home snapshot deletion."
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+
+    for id in "$@"; do
+        [[ "$id" =~ ^[0-9]+$ ]] \
+            || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
+    done
+
+    snapshot_delete_batch "$TARGET_ROOT/home" "the selected repair target /home store" "" home "$@"
 }
 
 # Host scope: delete the named snapshots on the running host natively.
@@ -47989,7 +48281,46 @@ delete_snapshot_host()
             || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
     done
 
-    snapshot_delete_batch "" "the running host" "$ROOT_CANONICAL" "$@"
+    snapshot_delete_batch "" "the running host" "$ROOT_CANONICAL" root "$@"
+}
+
+# F5 B1 (P4): the guarded HOME snapshot deletion (running-host scope).  The
+# host's own snapper runs `-c home delete` natively; the same home preflight
+# ladder and the scope-qualified marker as the target verb.
+delete_snapshot_host_home()
+{
+    local fstype id home_store=""
+    (($# >= 1)) || fail "host-snapshots delete --scope home requires at least one numeric snapshot id."
+    CURRENT_STAGE="delete host home snapshots"
+    RUNNING_HOST_MODE=1
+    prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
+
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    [[ "$fstype" == "btrfs" ]] \
+        || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Host home snapshot deletion requires a Btrfs running host root."
+    command -v snapper >/dev/null 2>&1 \
+        || fail "$(reason missing-snapper). Snapper is the required snapshot store owner."
+    command -v btrfs >/dev/null 2>&1 \
+        || fail "$(reason missing-btrfs-progs). Host home snapshot deletion requires btrfs-progs."
+    home_snapshot_snapper_config_ok \
+        || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing host home snapshot deletion."
+    mount_snapshot_top
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing host home snapshot deletion."
+    home_store="$(host_home_store_path)" \
+        || fail "$(reason no-home-snapshot-store). The /home snapshot store does not exist; refusing host home snapshot deletion."
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+    ( host_package_manager_gate ) >/dev/null 2>&1 \
+        || fail "A package manager or package-manager lock is active; refusing a concurrent host home snapshot deletion."
+
+    for id in "$@"; do
+        [[ "$id" =~ ^[0-9]+$ ]] \
+            || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
+    done
+
+    snapshot_delete_batch "${home_store%/.snapshots}" "the running host /home store" "" home "$@"
 }
 
 # snapshots dispatch: list|inspect|plan|rollback against the mounted top-level
@@ -48001,6 +48332,11 @@ delete_snapshot_host()
 run_snapshots_modern()
 {
     local action="${1:-}" requested="${2:-}" fstype
+    # F5 B1 (D4): the optional `--scope root|home` argument on the
+    # inspect/create/delete verbs routes them through the named store's own
+    # semantics (missing = root, the byte-unchanged historical behavior).
+    # plan/rollback gain the flag in the home-rollback chunk (B2).
+    local snapshot_action_scope=""
     need base64
     need tr
     need find
@@ -48021,14 +48357,43 @@ run_snapshots_modern()
         staged-state)
             [[ $# -eq 1 ]] || fail "snapshots staged-state does not accept extra arguments."
             ;;
-        inspect|plan|rollback)
-            [[ $# -eq 2 ]] || fail "snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
+        inspect)
+            if [[ "${2:-}" == "--scope" ]]; then
+                [[ $# -eq 4 ]] \
+                    || fail "snapshots inspect --scope expects root or home followed by exactly one snapshot id."
+                case "$3" in
+                    root|home) snapshot_action_scope="$3" ;;
+                    *) fail "snapshots inspect --scope expects root or home." ;;
+                esac
+                requested="$4"
+            else
+                [[ $# -eq 2 ]] || fail "snapshots inspect requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
+            fi
             ;;
         create)
-            [[ $# -eq 1 ]] || fail "snapshots create does not accept extra arguments."
+            if [[ "${2:-}" == "--scope" ]]; then
+                [[ $# -eq 3 ]] || fail "snapshots create --scope expects root or home."
+                case "$3" in
+                    root|home) snapshot_action_scope="$3" ;;
+                    *) fail "snapshots create --scope expects root or home." ;;
+                esac
+            else
+                [[ $# -eq 1 ]] || fail "snapshots create does not accept extra arguments."
+            fi
             ;;
         delete)
-            [[ $# -ge 2 ]] || fail "snapshots delete requires at least one numeric snapshot id."
+            if [[ "${2:-}" == "--scope" ]]; then
+                [[ $# -ge 4 ]] || fail "snapshots delete --scope requires at least one numeric snapshot id."
+                case "$3" in
+                    root|home) snapshot_action_scope="$3" ;;
+                    *) fail "snapshots delete --scope expects root or home." ;;
+                esac
+            else
+                [[ $# -ge 2 ]] || fail "snapshots delete requires at least one numeric snapshot id."
+            fi
+            ;;
+        plan|rollback)
+            [[ $# -eq 2 ]] || fail "snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
             ;;
         cancel)
             # Round 222 (plan §1 item 16): the GUI passes its staged record
@@ -48046,15 +48411,27 @@ run_snapshots_modern()
     # Round 146 (ITEM 2): the guarded manual snapshot creation runs against
     # the mounted repair target (the target's own snapper in the repair
     # chroot), not against the read-only top-level snapshot store.
+    # F5 B1 (P4): the home scope routes through the home Snapper
+    # configuration's own semantics (`snapper -c home`).
     if [[ "$action" == "create" ]]; then
-        create_snapshot_target
+        if [[ "$snapshot_action_scope" == "home" ]]; then
+            create_snapshot_target_home
+        else
+            create_snapshot_target
+        fi
         return 0
     fi
     # Round 220 (ITEM 1): the guarded snapshot deletion runs through the
     # target's own snapper in the repair chroot, like the creation.
+    # F5 B1 (P4): the home scope deletes natively against the home config.
     if [[ "$action" == "delete" ]]; then
-        shift
-        delete_snapshot_target "$@"
+        if [[ "$snapshot_action_scope" == "home" ]]; then
+            shift 3
+            delete_snapshot_target_home "$@"
+        else
+            shift
+            delete_snapshot_target "$@"
+        fi
         return 0
     fi
 
@@ -48082,7 +48459,16 @@ run_snapshots_modern()
 
     case "$action" in
         list) target_list_snapshots ;;
-        inspect) inspect_snapshot "$requested" ;;
+        inspect)
+            # F5 B1 (P3): the home inspect resolves through the HOME store —
+            # a numeric id exists in BOTH stores, so the root verb must never
+            # resolve a home row.
+            if [[ "$snapshot_action_scope" == "home" ]]; then
+                inspect_snapshot_home "$requested"
+            else
+                inspect_snapshot "$requested"
+            fi
+            ;;
         plan) snapshot_rollback_plan "$requested" ;;
         rollback) rollback_snapshot "$requested" ;;
         cancel) snapshot_rollback_cancel "${2:-}" ;;
@@ -48397,6 +48783,60 @@ target_snapshot_rollback_evidence()
     printf 'btrfs root %s; %s' "${ROOT_CANONICAL:-unknown}" "$store"
 }
 
+# F5 B1 (D9): probe-based reason for the `Home snapshot rollback:` capability
+# line (repair-target scope) — the second snapshot capability row.  The probe
+# names the HOME action prerequisites (Btrfs root, the btrfs tool, the
+# resolvable home scope on the mounted top level, the home store); the
+# round-146 create/delete gating split is mirrored — a rollback-only refusal
+# never blocks the home create/delete verbs, whose runtime preflights stay
+# authoritative.  The home-subvolid pin check joins with the home-rollback
+# chunk (B2).  Like target_snapshot_rollback_unavailable_reason the probe
+# runs in the CALLER's shell (the top-level mount must be recorded by this
+# shell); the reason returns through TARGET_HOME_SNAPSHOT_ROLLBACK_REASON.
+target_home_snapshot_rollback_unavailable_reason()
+{
+    local fstype
+    TARGET_HOME_SNAPSHOT_ROLLBACK_REASON=""
+
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    if [[ "$fstype" != "btrfs" ]]; then
+        TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason not-btrfs-root "${fstype:-unknown}")"
+        return 1
+    fi
+    command -v btrfs >/dev/null 2>&1 || {
+        TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason missing-btrfs-progs)"
+        return 1
+    }
+    if ! mount_snapshot_top; then
+        TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-snapshot-store)"
+        return 1
+    fi
+    # The target scope resolves the home name from the store path on the
+    # mounted top level (the §1.5 list semantics — the config cannot be read
+    # with the root unmounted); a fail-closed state names the honest reason.
+    if ! snapshot_resolve_home_scope; then
+        case "${SNAPSHOT_HOME_STATE:-}" in
+            no-snapper-home-config) TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-snapper-home-config)" ;;
+            home-config-name-unknown) TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-config-name-unknown)" ;;
+            *) TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-home-snapshot-store)" ;;
+        esac
+        return 1
+    fi
+    [[ -d "$SNAPSHOT_TOP/${SNAPSHOT_HOME_NAME}/.snapshots" ]] || {
+        TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-home-snapshot-store)"
+        return 1
+    }
+    return 0
+}
+
+# F5 B1 (D9): read-only capability detail line for the home row (target
+# scope); never fails.
+target_home_snapshot_rollback_evidence()
+{
+    printf 'btrfs root %s; home subvolume %s' \
+        "${ROOT_CANONICAL:-unknown}" "${SNAPSHOT_HOME_NAME:-not detected}"
+}
+
 # Read-only capability detail line; never fails.
 host_snapshot_rollback_evidence()
 {
@@ -48494,6 +48934,55 @@ host_snapshot_rollback_unavailable_reason()
         return 1
     fi
     return 0
+}
+
+# F5 B1 (D9): probe-based reason for the `Host home snapshot rollback:`
+# capability line (running-host scope) — the second snapshot capability row.
+# The host reads everything live: Btrfs root, the snapper/btrfs tools, the
+# home config gate, the full home-name detection ladder and the live home
+# store.  The round-146 create/delete gating split is mirrored (a
+# rollback-only refusal never blocks the home create/delete verbs); the
+# home-subvolid pin check joins with the home-rollback chunk (B2).  Returns
+# 0 (available) with no output, or 1 with the exact missing prerequisite on
+# stdout (the host_snapshot_rollback_unavailable_reason contract).
+host_home_snapshot_rollback_unavailable_reason()
+{
+    local fstype
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    if [[ "$fstype" != "btrfs" ]]; then
+        reason not-btrfs-root "${fstype:-unknown}"
+        return 1
+    fi
+    command -v btrfs >/dev/null 2>&1 || { reason missing-btrfs-progs; return 1; }
+    command -v snapper >/dev/null 2>&1 || { reason missing-snapper; return 1; }
+    home_snapshot_snapper_config_ok || { reason no-snapper-home-config; return 1; }
+    if ! snapshot_resolve_home_scope; then
+        case "${SNAPSHOT_HOME_STATE:-}" in
+            no-snapper-home-config) reason no-snapper-home-config ;;
+            home-config-name-unknown) reason home-config-name-unknown ;;
+            *) reason no-home-snapshot-store ;;
+        esac
+        return 1
+    fi
+    host_home_store_path >/dev/null 2>&1 \
+        || { reason no-home-snapshot-store; return 1; }
+    if pgrep -x snapper >/dev/null 2>&1; then
+        reason snapper-running
+        return 1
+    fi
+    ( host_package_manager_gate ) >/dev/null 2>&1 \
+        || { reason package-lock-active; return 1; }
+    return 0
+}
+
+# F5 B1 (D9): read-only capability detail line for the home row (host scope);
+# never fails.
+host_home_snapshot_rollback_evidence()
+{
+    local version
+    version="$(LC_ALL=C snapper --version 2>/dev/null | head -n1 || true)"
+    printf 'snapper %s; home subvolume %s' \
+        "${version:-not detected}" "${SNAPSHOT_HOME_NAME:-not detected}"
 }
 
 # Probe-based reason for the `Host reboot:` capability line.
@@ -48622,6 +49111,38 @@ host_inspect_snapshot()
     sed -n '1,120p' "$snap/etc/crypttab" 2>/dev/null || echo "  unavailable"
     echo
     echo "Inspection is read-only. No snapshot, subvolume, boot file or package state was modified."
+}
+
+# F5 B1 (P3): the HOME-scope inspect (running-host scope).  The full home
+# preflight ladder applies (the host reads everything live): the home config
+# gate, the name detection and the scope-qualified store resolution — the
+# root verb never resolves a home row (the same-id cross-store hazard).  The
+# body is the target home inspect; the host context block names the running
+# root and the detected home subvolume.
+host_inspect_snapshot_home()
+{
+    local requested="$1" running default_line
+    [[ "$requested" =~ ^[0-9]+$ ]] \
+        || fail "Only numeric Snapper snapshot ids can be inspected in the home store."
+
+    # The host inspect preflights: the home config gate + the full detection
+    # ladder (the list-scope resolver) fail closed with the honest reason.
+    home_snapshot_snapper_config_ok \
+        || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing the home inspect."
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing the home inspect."
+    snapshot_find_home_path "$requested" >/dev/null 2>&1 \
+        || fail "Snapshot $requested was not found in the home store on the running host's Btrfs filesystem."
+
+    running="$(host_snapshot_running_path 2>/dev/null || true)"
+    default_line="$(btrfs subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
+
+    echo "Running host context:"
+    echo "  Running root subvolume: ${running:-unknown}"
+    echo "  Current default subvolume: ${default_line:-unknown}"
+    echo "  Home subvolume: ${SNAPSHOT_HOME_NAME:-unknown}"
+    echo
+    inspect_snapshot_home "$requested"
 }
 
 # Complete read-only preflight and transactional plan for a running-host
@@ -49593,6 +50114,11 @@ host_snapshot_cancel_recognizable_artifacts()
 run_host_snapshots_modern()
 {
     local action="${1:-}" requested="${2:-}" fstype
+    # F5 B1 (D4): the optional `--scope root|home` argument on the
+    # inspect/create/delete verbs routes them through the named store's own
+    # semantics (missing = root, the byte-unchanged historical behavior).
+    # plan/rollback gain the flag in the home-rollback chunk (B2).
+    local snapshot_action_scope=""
     need base64
     need tr
     need find
@@ -49610,14 +50136,43 @@ run_host_snapshots_modern()
                 esac
             fi
             ;;
-        inspect|plan|rollback)
-            [[ $# -eq 2 ]] || fail "host-snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
+        inspect)
+            if [[ "${2:-}" == "--scope" ]]; then
+                [[ $# -eq 4 ]] \
+                    || fail "host-snapshots inspect --scope expects root or home followed by exactly one snapshot id."
+                case "$3" in
+                    root|home) snapshot_action_scope="$3" ;;
+                    *) fail "host-snapshots inspect --scope expects root or home." ;;
+                esac
+                requested="$4"
+            else
+                [[ $# -eq 2 ]] || fail "host-snapshots inspect requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
+            fi
             ;;
         create)
-            [[ $# -eq 1 ]] || fail "host-snapshots create does not accept extra arguments."
+            if [[ "${2:-}" == "--scope" ]]; then
+                [[ $# -eq 3 ]] || fail "host-snapshots create --scope expects root or home."
+                case "$3" in
+                    root|home) snapshot_action_scope="$3" ;;
+                    *) fail "host-snapshots create --scope expects root or home." ;;
+                esac
+            else
+                [[ $# -eq 1 ]] || fail "host-snapshots create does not accept extra arguments."
+            fi
             ;;
         delete)
-            [[ $# -ge 2 ]] || fail "host-snapshots delete requires at least one numeric snapshot id."
+            if [[ "${2:-}" == "--scope" ]]; then
+                [[ $# -ge 4 ]] || fail "host-snapshots delete --scope requires at least one numeric snapshot id."
+                case "$3" in
+                    root|home) snapshot_action_scope="$3" ;;
+                    *) fail "host-snapshots delete --scope expects root or home." ;;
+                esac
+            else
+                [[ $# -ge 2 ]] || fail "host-snapshots delete requires at least one numeric snapshot id."
+            fi
+            ;;
+        plan|rollback)
+            [[ $# -eq 2 ]] || fail "host-snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
             ;;
         cancel)
             # Round 189 (the robust cancel): the GUI passes its persisted
@@ -49638,15 +50193,27 @@ run_host_snapshots_modern()
     # Round 146 (ITEM 2): the guarded manual snapshot creation runs against
     # the running host natively (its own snapper), never through the
     # read-only top-level snapshot store.
+    # F5 B1 (P4): the home scope routes through the home Snapper
+    # configuration's own semantics (`snapper -c home`).
     if [[ "$action" == "create" ]]; then
-        create_snapshot_host
+        if [[ "$snapshot_action_scope" == "home" ]]; then
+            create_snapshot_host_home
+        else
+            create_snapshot_host
+        fi
         return 0
     fi
     # Round 220 (ITEM 1): the guarded snapshot deletion runs natively on the
     # running host, like the creation.
+    # F5 B1 (P4): the home scope deletes natively against the home config.
     if [[ "$action" == "delete" ]]; then
-        shift
-        delete_snapshot_host "$@"
+        if [[ "$snapshot_action_scope" == "home" ]]; then
+            shift 3
+            delete_snapshot_host_home "$@"
+        else
+            shift
+            delete_snapshot_host "$@"
+        fi
         return 0
     fi
     if [[ "$action" == "rollback" || "$action" == "cancel" ]]; then
@@ -49675,7 +50242,16 @@ run_host_snapshots_modern()
 
     case "$action" in
         list) host_list_snapshots ;;
-        inspect) host_inspect_snapshot "$requested" ;;
+        inspect)
+            # F5 B1 (P3): the home inspect resolves through the HOME store —
+            # a numeric id exists in BOTH stores, so the root verb must never
+            # resolve a home row.
+            if [[ "$snapshot_action_scope" == "home" ]]; then
+                host_inspect_snapshot_home "$requested"
+            else
+                host_inspect_snapshot "$requested"
+            fi
+            ;;
         plan) host_snapshot_rollback_plan "$requested" ;;
         rollback) host_rollback_snapshot "$requested" ;;
         cancel) host_rollback_cancel "$requested" ;;
@@ -50574,6 +51150,60 @@ confirm_snapshot_delete()
         prompt_text+="Snapshot $id cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first."$'\n'
     done
     prompt_text+="$count snapshot(s) are about to be permanently deleted from the Snapper store: $listed$extra."$'\n'
+    prompt_text+="Rollback undo points are recovery artifacts and are never deleted."$'\n'
+    prompt_text+="Answer: type y or yes to delete; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# F5 B1 (P4): the HOME create CONFIRM (the round-134 channel, 120 s window)
+# — the confirm_snapshot_create twin naming the home store and the home
+# description.
+confirm_home_snapshot_create()
+{
+    local prompt_text scope="the selected repair target"
+    shell_interactive_ready || return 0
+    (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
+    prompt_text="CONFIRM CREATE HOME SNAPSHOT"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="One Snapper snapshot of /home (type single, description 'Boot Bitch manual home snapshot') is about to be created through the home Snapper configuration."$'\n'
+    prompt_text+="Answer: type y or yes to create the snapshot; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# F5 B1 (P4): the HOME deletion batch CONFIRM (the round-134 channel) — the
+# confirm_snapshot_delete twin naming the home store.
+confirm_home_snapshot_delete()
+{
+    local scope="$1" ids="$2" id listed="" shown=0 extra="" count=0
+    local prompt_text
+    shell_interactive_ready || return 0
+    for id in $ids; do
+        count=$((count + 1))
+    done
+    for id in $ids; do
+        if (( shown < 8 )); then
+            listed+="${listed:+ }$id"
+            shown=$((shown + 1))
+        else
+            extra=" (and $((count - shown)) more)"
+            break
+        fi
+    done
+    prompt_text="CONFIRM DELETE HOME SNAPSHOTS"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="$count snapshot(s) are about to be permanently deleted from the home Snapper store: $listed$extra."$'\n'
     prompt_text+="Rollback undo points are recovery artifacts and are never deleted."$'\n'
     prompt_text+="Answer: type y or yes to delete; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
