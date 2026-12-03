@@ -320,9 +320,9 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="0.2.33" date="2026-11-27">
+    <release version="0.2.33" date="2026-12-03">
       <description>
-        <p>Planned scope for this development cycle: the reboot-required evidence feature (repairs that need a reboot report it truthfully, with the GUI banner and persistence), the legacy-port and message-key parity queue, the display-manager wording polish, the translation catalog refresh, and the carried robustness cleanup.</p>
+        <p>Repairs that only take effect at the next reboot report it truthfully with a persistent reminder, kernel care gains the preventive module-versus-kernel compatibility guard and the corrected Ubuntu derivations, the graphical-login repair gains a greetd X11 fallback, the Snapshots tab grows a home scope with rollback beside a new missing-home accounts repair, and diagnostics and boot inventories are faster across every supported distribution.</p>
       </description>
     </release>
     <release version="0.2.32" date="2026-11-26">
