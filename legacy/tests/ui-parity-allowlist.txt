@@ -23,6 +23,16 @@
 #                 registry prose (QT_TRANSLATE_NOOP("MainWindow", …)) that the
 #                 legacy GUI shows VERBATIM from the helper (or resolves via
 #                 its own legacyReasonSpecs registry), never as its own label.
+#                 DECIDED (plan-0.2.33-cycle.md §4 L1, round 33): the verbatim
+#                 RAW RENDER is the accepted, contract-enforced behavior for
+#                 helper msg: lines — the legacy transcript is the raw helper
+#                 stream (the modern GUI's captured transcript is raw too; only
+#                 its display pane localizes), the legacy GUI's own-label
+#                 surfaces carry modern byte-identical subset maps
+#                 (legacyReasonSpecs/legacyCapabilityReasonSpecs), and a full
+#                 msg-key→label map port + the 18-catalog Qt3 translation fill
+#                 is a future coordinator-scheduled project. Do not remove
+#                 entries from this bucket unless that port lands.
 #   [status]      helper/result STATUS localisations — the "Repair change
 #                 status" result phrases (repairResultPhrases) plus GUI status/
 #                 busy/log/reason lines.  The legacy GUI renders its own ASCII
