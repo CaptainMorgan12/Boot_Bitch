@@ -831,7 +831,7 @@ void testRepairDiagnosticMap(const std::string &mapPath)
         std::printf("  map load error: %s\n", error.c_str());
         return;
     }
-    check(map.rowCount() == 80, "the canonical map carries all 80 rows");
+    check(map.rowCount() == 81, "the canonical map carries all 81 rows");
 
     // The requires column (the repair-run gate).
     {

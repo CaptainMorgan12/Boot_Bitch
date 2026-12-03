@@ -3502,13 +3502,38 @@ no btrfs /home fstab entry resolves in this scope; the promoted home would not m
 the /home fstab entry (or the kernel command line) pins subvolid=; a name-preserving home rollback cannot change an id binding
 the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.
 the /home snapshot rollback
-# --- F6 chunk A (plan-missing-home-repair §7): the accounts evidence
-# surface.  The two reason-key localisations are [helper] bucket (the
-# legacy GUI shows the ported helper's reason tokens verbatim — the
-# round-33 raw-render acceptance); the repair-tool description is
-# [feature] (the 21st repair-tool key is the named follow-up — the Etch
-# row renders the evidence as a diagnostic only and carries its own
-# legacy-honest description). ---
-Review the account census and the forensic scan from the cached environment evidence: which accounts are missing their home directory, and what the rollback trail, the Boot Bitch session history, the filesystem residue and the journal corroboration say about how it went missing. The forensic verdict states honestly whether any Boot Bitch rollback or agent action is evidenced; the re-create from the skeleton template (or a proven backup source) follows in a later update once the evidence is reviewed.
+# --- F6 chunk A+B (plan-missing-home-repair §7): the accounts evidence
+# surface + walk-through.  The reason/msg-key localisations are [helper]
+# bucket (the legacy GUI shows the ported helper's tokens verbatim — the
+# round-33 raw-render acceptance); the repair-tool description/button/tooltip
+# + the session dialogs are [feature] (the 21st repair-tool key + the
+# interactive walk-through are the named follow-up — the Etch row renders the
+# evidence as a diagnostic only and carries its own legacy-honest
+# description). ---
+All missing user homes are now present; nothing remains to re-create.
+No /etc/skel template exists in the scope; the home of %1 was created empty with the standard permissions.
+No /home directory exists in the scope for the home of %1; this is a filesystem-class problem and nothing was changed.
+No missing user home remains; nothing to re-create.
+No proven backup source for the missing home exists; nothing was copied.
+Re-created the missing home %2 for %1 from the skeleton template.
+Recovered the home of %1 from %2.
+Recovered the home of %1 from the rollback undo point %2.
+Repair Missing Homes
+Restoring the SELinux contexts of %1
+Run the %1 diagnostic before starting the user accounts repair.
+The account record for %1 is no longer present in the scope's /etc/passwd; nothing was changed.
+The backup source for the home of %1 (%2) no longer exists; nothing was copied.
+The chosen backup source (%1) no longer contains the missing home; nothing was copied.
+The home directory %1 now exists in the scope; the re-create/restore was refused and nothing was changed (an existing home is never touched).
+The home of %1 (%2) now exists; the re-create/restore was refused and nothing was changed.
+The missing home routes to the home snapshot rollback (the forensic scan evidenced a Boot Bitch rollback); this walk-through made no changes.
+The missing home was left unchanged here: restore it from the home rollback in the Snapshots tab (the forensic scan evidenced a Boot Bitch rollback).
+The scope has no /home directory to re-create into; this is a filesystem-class problem, not a missing user home. Nothing was changed.
+The user-accounts walk-through was cancelled; no changes were made.
+User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).
+User accounts repair unavailable
+Walk through re-creating or recovering the missing user homes.
+Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope's skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.
+restorecon is not available (or failed) for %1; SELinux contexts were not restored (a note, not a failure).
 The selected scope's /etc/passwd is missing or unreadable, so the account census cannot run.
 The selected scope's /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.

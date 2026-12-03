@@ -192,6 +192,10 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # pair — reasons accesses 51 -> 53, legacy_assoc_set 82 -> 84 (the same two
 # sites the new key contributes, exactly like every existing key). No other
 # audited count changed.
+# F6 chunk B (plan-missing-home-repair §3): the accounts walk-through's
+# candidate/source/status arrays add thirty-two array [@] expansions
+# (1236 -> 1268 — the candidates/sources/pairs/labels/stages/kept collectors
+# and their loops). No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -221,7 +225,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1236' \
+    'array \[@\] expansions \(all forms\) +1268' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

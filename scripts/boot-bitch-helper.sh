@@ -1236,6 +1236,12 @@ Stages:
   display-walkthrough  Interactive graphical-login walk-through: restore the vendor-default
                    manager (derived from package evidence) or switch to another
                    installed/provable manager behind the from->to confirmation
+  accounts        Interactive user-accounts walk-through: re-create the missing
+                   user home(s) from the scope's skeleton template, or recover
+                   from a proven backup source (a home snapshot / the rollback
+                   undo point) — a forensic scan accounting for the missing
+                   home first; a Boot Bitch rollback evidenced as the cause
+                   routes to the home rollback instead of a blind re-create
   initramfs        Trial-build, then create/update and verify initramfs images
   efi              Preflight and repair TUXEDO UKI or conventional GRUB EFI
   boot-stack       Adaptive initramfs + EFI/UKI + GRUB reconciliation
@@ -25061,16 +25067,21 @@ accounts_rung3_filesystem_residue()
         esac
     done
     # The §3.3 backup-existence facts (Btrfs + resolved home scope only).
+    # Round-note (F6 chunk B, the P5 rig drill finding): a home-store snapshot
+    # is a snapshot OF the home subvolume — its content is the home's own
+    # content (<user> dirs at the snapshot root; the F5 promotion mounts it
+    # directly AS /home), never a nested home/ dir.  The proof tests the
+    # snapshot root.
     if [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] && mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null; then
         for snap in "$SNAPSHOT_TOP/$home_name/.snapshots"/*/snapshot; do
             [[ -d "$snap" ]] || continue
-            if [[ -d "$snap/home/$user" ]]; then
+            if [[ -d "$snap/$user" ]]; then
                 backup+="${backup:+; }home snapshot $(basename -- "$(dirname -- "$snap")")"
             fi
         done
         for name in $ACCOUNTS_RUNG1_NAMES; do
             [[ -n "$name" ]] || continue
-            if [[ -d "$SNAPSHOT_TOP/$name/home/$user" ]]; then
+            if [[ -d "$SNAPSHOT_TOP/$name/$user" ]]; then
                 backup+="${backup:+; }undo point $name"
             fi
         done
@@ -25210,6 +25221,756 @@ accounts_missing_home_census()
         fi
     done <<<"$missing_out"
     return 0
+}
+
+# ---------------------------------------------------------------------------
+# F6 chunk B (plan-missing-home-repair §3/§4): the re-create + backup-recovery
+# walk-through.  ONE interactive session per repair dispatch
+# (`repair <disk> <root> accounts` / `host-repair ... accounts`) — an
+# individual-tool interactive stage, never a Full Repair plan stage (D9).
+# The round-205 pattern layer:
+#   - the Found block renders from the CACHED `environment` section only
+#     (the `User account summary:` + `Missing user home:` + the forensic
+#     verdict lines, §1.2/§2.4); the parser FAILS CLOSED when the line
+#     family is absent (an older diagnostic -> no menu, ever);
+#   - level-1 MENU (600 s): the backup recovery FIRST whenever a proven
+#     source exists (§3.3 ordering), the skel re-create, 0) Abort (the
+#     honest `<accounts>-aborted` unchanged verdict); where the verdict is
+#     bb-rollback-implicated the route option LEADS and the menu names the
+#     finding first (§3.4); absent backup sources -> the honest
+#     `no backup source found` annotation line, never a dead menu row;
+#   - level-2 candidate MENU (600 s) only when more than one account is
+#     affected (the re-create goal) or more than one backup source exists
+#     (the backup goal), one row per candidate with the honest annotations
+#     ([no backup] / [home snapshot <id>] / [undo point <name>]);
+#   - ONE terminal CONFIRM (120 s) naming the account, the uid, the SOURCE
+#     (the scope's /etc/skel, or the named backup source with its creation
+#     date), the forensic verdict WITH the §2.5 assertion (or the named
+#     residual) and the explicit answer instruction line; a decline is
+#     per-action (`unchanged|reason:user-declined`) and the menu re-prompts
+#     (a decline never aborts the session);
+#   - the terminal OUTCOME line at the marker (accounts-recreated /
+#     accounts-recovered-from-backup / accounts-recovered-from-undo-point),
+#     then the menu RE-PROMPTS (the §1.6 loop) until 0; the round-211
+#     in-helper scoped-regen block re-emits the map row's `environment
+#     usage` set at every changed-action marker (the round-200/203 pattern,
+#     committed by the GUI's commitWalkthroughScopedRegen while the
+#     walk-through holds the single-request gate);
+#   - the pre-apply `Repair change status accounts: changed` publishes via
+#     repair_change_status_force BEFORE the copy (§3.6) so a cancel/failure
+#     mid-copy still carries the scoped set; the decline, the 0-abort, the
+#     route and a pre-mutation failure invalidate NOTHING (each emits its
+#     truthful unchanged verdict — the round-69/90 class).
+# The never-do list (§3.2): nothing is deleted/renamed/moved; an existing
+# home is never touched (re-verified fresh pre-apply — report-only); no
+# re-create into a missing /home filesystem (§8 class); no copy from a
+# source that fails the §3.3 existence proof; no re-create without the §2
+# verdict preamble; the re-create is never offered FIRST for
+# bb-rollback-implicated; never a plan stage; the mutation always rides
+# the one CONFIRM, never an automatic step.
+#
+# The walk-through re-reads NOTHING live on its first display (the cached
+# verdict is the single source — the round-199 seam); after a completed
+# MUTATION the cached candidates are provably stale, so the baseline is
+# DROPPED and the next display re-derives from the fresh on-disk state
+# (the round-196 cache-drop pattern).
+# ---------------------------------------------------------------------------
+
+# Base64-serialized cached `environment` diagnostic section handed in by the
+# GUI via `--evidence environment <value>` — the single source of truth for
+# the Found block.  Empty means no baseline was supplied (a direct CLI).
+ENVIRONMENT_BASELINE_B64=""
+# The parsed inventory (1 = ACCOUNTS_CACHED_* populated, either from the
+# cached baseline or the live post-mutation re-derivation).
+ACCOUNTS_CACHED_PARSED=0
+ACCOUNTS_CACHED_SUMMARY=""
+# "<user>|<uid>|<home>|<verdict>" records, parallel to the detail array below.
+ACCOUNTS_CACHED_ACCOUNTS=()
+# "<verdict>|<detail-b64>" records, one per missing-home account, in the same
+# order as ACCOUNTS_CACHED_ACCOUNTS.
+ACCOUNTS_CACHED_DETAILS=()
+
+# The fail-closed parser for the cached environment baseline (the round-199
+# contract): every line the Found block consumes must be present and
+# well-formed, or the walk-through refuses with the named reason — an older
+# diagnostic never shows a menu.
+parse_cached_accounts_inventory()
+{
+    local line baseline="" rest verdict detail
+    local have_missing=0 malformed=0
+    ACCOUNTS_CACHED_PARSED=0
+    ACCOUNTS_CACHED_SUMMARY=""
+    ACCOUNTS_CACHED_ACCOUNTS=()
+    ACCOUNTS_CACHED_DETAILS=()
+    if [[ -z "${ENVIRONMENT_BASELINE_B64:-}" ]]; then
+        fail "Run the diagnostics before starting the user-accounts repair (no cached environment baseline was supplied)."
+    fi
+    if ! baseline="$(printf '%s' "$ENVIRONMENT_BASELINE_B64" | base64 -d 2>/dev/null)"; then
+        fail "The cached environment baseline could not be decoded; run the diagnostics again."
+    fi
+    [[ -n "$baseline" ]] \
+        || fail "The cached environment baseline is empty; run the diagnostics again."
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ "$line" == "User account summary: "* ]] || continue
+        ACCOUNTS_CACHED_SUMMARY="${line#User account summary: }"
+        break
+    done <<<"$baseline"
+    [[ -n "$ACCOUNTS_CACHED_SUMMARY" ]] \
+        || fail "The cached environment evidence carries no account census; run the diagnostics again."
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ "$line" == "Missing user home: "* ]] || continue
+        rest="${line#Missing user home: }"
+        IFS='|' read -r user uid home verdict <<<"$rest"
+        case "$verdict" in
+            bb-rollback-implicated|no-bb-evidence|history-unavailable) ;;
+            *) malformed=1 ;;
+        esac
+        [[ -n "$user" && -n "$uid" && -n "$home" && "$malformed" == 0 ]] \
+            || fail "The cached environment evidence carries a malformed missing-home record; run the diagnostics again."
+        ACCOUNTS_CACHED_ACCOUNTS+=("$user|$uid|$home|$verdict")
+        have_missing=1
+    done <<<"$baseline"
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ "$line" == "Missing home forensic verdict: "* ]] || continue
+        rest="${line#Missing home forensic verdict: }"
+        verdict="${rest%%|*}"
+        detail="${rest#*|}"
+        [[ -n "$verdict" && -n "$detail" && "$detail" != "detail-encoding-unavailable" ]] \
+            || fail "The cached environment evidence carries a forensic verdict without a readable detail; run the diagnostics again."
+        ACCOUNTS_CACHED_DETAILS+=("$verdict|$detail")
+    done <<<"$baseline"
+    if (( have_missing == 1 )); then
+        ((${#ACCOUNTS_CACHED_DETAILS[@]} == ${#ACCOUNTS_CACHED_ACCOUNTS[@]})) \
+            || fail "The cached environment evidence carries an incomplete forensic-verdict set; run the diagnostics again."
+    fi
+    ACCOUNTS_CACHED_PARSED=1
+    return 0
+}
+
+# The single derivation point for the Found block: the cached diagnostic
+# baseline on the first display, the live census after a mutation (the
+# round-196 cache-drop pattern — the caller clears ENVIRONMENT_BASELINE_B64
+# after the first parse, so every later display re-derives fresh).
+accounts_refresh_inventory()
+{
+    local out="" line rest verdict
+    ACCOUNTS_CACHED_ACCOUNTS=()
+    ACCOUNTS_CACHED_DETAILS=()
+    if [[ -n "${ENVIRONMENT_BASELINE_B64:-}" ]]; then
+        parse_cached_accounts_inventory
+        return 0
+    fi
+    ACCOUNTS_CACHED_PARSED=1
+    out="$(accounts_missing_home_census || true)"
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ "$line" == "User account summary: "* ]] || continue
+        ACCOUNTS_CACHED_SUMMARY="${line#User account summary: }"
+        break
+    done <<<"$out"
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ "$line" == "Missing user home: "* ]] || continue
+        rest="${line#Missing user home: }"
+        ACCOUNTS_CACHED_ACCOUNTS+=("$rest")
+    done <<<"$out"
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ "$line" == "Missing home forensic verdict: "* ]] || continue
+        rest="${line#Missing home forensic verdict: }"
+        ACCOUNTS_CACHED_DETAILS+=("$rest")
+    done <<<"$out"
+    return 0
+}
+
+# The live account record for one user from the SCOPE's own /etc/passwd
+# (never the recovery host's identities — the round-4 ownership rule).
+# Prints "<uid>|<gid>|<home>" or nothing.  Bounded single-file read (the
+# never-hang rule: resolved UP FRONT, before any prompt is armed).
+accounts_passwd_record()
+{
+    local user="$1" line
+    while IFS=: read -r u _ uid gid _ home shell _; do
+        [[ "$u" == "$user" ]] || continue
+        accounts_census_record_included "$uid" "$shell" "$home" || return 1
+        printf '%s|%s|%s\n' "$uid" "$gid" "$home"
+        return 0
+    done < "$TARGET_ROOT/etc/passwd"
+    return 1
+}
+
+# The §3.3 backup-source resolution (the proven sources ONLY, never a
+# guessed path): the F5 home-store snapshots and the home-classified
+# rollback undo points that CONTAIN /home/<user> — one bounded directory
+# test per candidate.  Prints one "<user>|<kind>|<label>|<path>" line per
+# proven source (kind = home-snapshot|undo-point).  A non-Btrfs scope, a
+# missing top-level mount or an unresolved home scope yields NO sources
+# (the honest absence — the backup option is simply not offered).
+accounts_backup_sources_resolve()
+{
+    local user="$1" home_name="" name snap label
+    [[ -n "${SNAPSHOT_TOP:-}" ]] && mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null || return 0
+    home_name="${SNAPSHOT_HOME_NAME:-}"
+    [[ -n "$home_name" ]] || return 0
+    for snap in "$SNAPSHOT_TOP/$home_name/.snapshots"/*/snapshot; do
+        [[ -d "$snap" ]] || continue
+        [[ -d "$snap/$user" ]] || continue
+        printf '%s|home-snapshot|home snapshot %s|%s\n' \
+            "$user" "$(basename -- "$(dirname -- "$snap")")" "$snap"
+    done
+    while IFS= read -r name; do
+        [[ -n "$name" ]] || continue
+        accounts_home_rollback_artifact "$name" || continue
+        [[ -d "$SNAPSHOT_TOP/$name/$user" ]] || continue
+        printf '%s|undo-point|undo point %s|%s\n' "$user" "$name" "$SNAPSHOT_TOP/$name"
+    done < <(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null \
+        | sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p')
+    return 0
+}
+
+# The creation date of one proven backup source (a btrfs subvolume show
+# read; the CONFIRM names it).  The honest-0 contract: an unreadable date
+# prints nothing and returns 0 — never a silent death under `set -e`.
+accounts_source_created()
+{
+    local path="$1" created=""
+    created="$(btrfs subvolume show "$path" 2>/dev/null \
+        | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1 || true)"
+    [[ -n "$created" ]] && printf '%s' "$created"
+    return 0
+}
+
+# The §2.5 assertion/residual paragraph for one account's CONFIRM preamble
+# (the wording the design pins; the unavailable sources are named, never
+# glossed).  Readable prose, machine-derived from the verdict detail.
+accounts_verdict_preamble()
+{
+    local user="$1" verdict="$2" detail="$3"
+    local trail="" history="" residual="" source_name=""
+    trail="$(grep -m1 '^Rollback trail: ' <<<"$detail" 2>/dev/null | sed 's/^Rollback trail: //' || true)"
+    history="$(grep -m1 '^Boot Bitch history: ' <<<"$detail" 2>/dev/null | sed 's/^Boot Bitch history: //' || true)"
+    case "$verdict" in
+        bb-rollback-implicated)
+            source_name="$(sed -n 's/^found; home rollback artifacts: //p' <<<"$trail" 2>/dev/null || true)"
+            if [[ -z "$source_name" ]]; then
+                source_name="$(sed -n 's/.*\/home action found in block \(.*\)$/\1/p' <<<"$history" 2>/dev/null || true)"
+            fi
+            printf 'A Boot Bitch rollback action that swapped /home is evidenced (%s); the home of %s should be restored from the rollback trail, not re-created blindly.\n' \
+                "${source_name:-the rollback trail}" "$user"
+            ;;
+        no-bb-evidence)
+            printf 'The forensic scan read the rollback trail (%s), the Boot Bitch session history (%s) and the filesystem residue; no Boot Bitch rollback or agent action that destroyed the home of %s is evidenced.\n' \
+                "$trail" "$history" "$user"
+            ;;
+        history-unavailable)
+            residual=""
+            [[ "$trail" == unavailable* ]] && residual+="${residual:+, }${trail#unavailable}"
+            [[ "$history" == unavailable* ]] && residual+="${residual:+, }${history#unavailable}"
+            printf 'The forensic scan could not read %s; Boot Bitch asserts nothing about how the home of %s went missing — the re-create proceeds only on your explicit acceptance of this residual.\n' \
+                "${residual:-the missing-home history}" "$user"
+            ;;
+        *)
+            printf 'The forensic verdict for the home of %s is not one the walk-through understands; nothing is asserted about the cause.\n' "$user"
+            ;;
+    esac
+    return 0
+}
+
+# The Found block (the machine-stable evidence, verbatim + the decoded
+# per-rung detail).  Renders ONLY from the parsed inventory (cached or
+# post-mutation re-derived) — no live re-probe.
+accounts_found_block()
+{
+    local entry user uid home verdict detail decoded line
+    local i=0
+    printf 'Found:\n'
+    printf 'User account summary: %s\n' "${ACCOUNTS_CACHED_SUMMARY:-}"
+    for entry in "${ACCOUNTS_CACHED_ACCOUNTS[@]}"; do
+        IFS='|' read -r user uid home verdict <<<"$entry"
+        printf 'Missing user home: %s|%s|%s|%s\n' "$user" "$uid" "$home" "$verdict"
+        if (( i < ${#ACCOUNTS_CACHED_DETAILS[@]} )); then
+            detail="${ACCOUNTS_CACHED_DETAILS[$i]#*|}"
+            if decoded="$(printf '%s' "$detail" | base64 -d 2>/dev/null || true)" && [[ -n "$decoded" ]]; then
+                while IFS= read -r line; do
+                    printf '  %s\n' "$line"
+                done <<<"$decoded"
+            fi
+        fi
+        i=$((i + 1))
+    done
+    return 0
+}
+
+# The per-account backup annotation for the level-2 re-create candidate menu
+# (the §1.3 annotation rule: honest, never promising a source the flow
+# cannot complete).
+accounts_backup_annotation()
+{
+    local user="$1" src kind label path joined=""
+    local -a pieces=()
+    while IFS='|' read -r src kind label path; do
+        [[ -n "$src" && "$src" == "$user" ]] || continue
+        pieces+=("$label")
+    done < <(printf '%s\n' "${ACCOUNTS_SOURCES[@]:-}")
+    if ((${#pieces[@]} == 0)); then
+        printf '[no backup]'
+        return 0
+    fi
+    for label in "${pieces[@]}"; do
+        joined+="${joined:+, }$label"
+    done
+    printf '[%s]' "$joined"
+    return 0
+}
+
+# The collector discipline (the display walk-through shape, round 54): the
+# collected `accounts` statuses feed the terminal replay; a recorded change
+# is never overwritten by a later unchanged verdict (the GUI's own
+# first-changed-wins rule mirrored), and the abort drops the pending entry
+# so a pure abort never replays an earlier action's consumed status.
+accounts_record_status()
+{
+    local state="$1" entry=""
+    for entry in "${REPAIR_CHANGE_STATUS_COLLECTED[@]}"; do
+        [[ "$entry" == accounts$'\t'* ]] || continue
+        case "${entry#*$'\t'}" in
+            changed|changed\|*) return 0 ;;
+        esac
+        break
+    done
+    local -a kept=()
+    for entry in "${REPAIR_CHANGE_STATUS_COLLECTED[@]}"; do
+        [[ "$entry" == accounts$'\t'* ]] || kept+=("$entry")
+    done
+    REPAIR_CHANGE_STATUS_COLLECTED=("${kept[@]}")
+    REPAIR_CHANGE_STATUS_COLLECTED+=("accounts"$'\t'"$state")
+    REPAIR_CHANGE_STATUS_LAST_KEY="accounts"
+    REPAIR_CHANGE_STATUS_LAST_STATE="$state"
+    return 0
+}
+
+accounts_abort_drop_collected()
+{
+    local -a kept=()
+    local entry=""
+    for entry in "${REPAIR_CHANGE_STATUS_COLLECTED[@]}"; do
+        [[ "$entry" == accounts$'\t'* ]] || kept+=("$entry")
+    done
+    REPAIR_CHANGE_STATUS_COLLECTED=("${kept[@]}")
+    return 0
+}
+
+# The terminal replay: exactly one combined `Repair change status accounts:`
+# line (the collected verdict — the earlier per-action scoped regenerations
+# already consumed their changes).  An empty collector emits nothing.
+accounts_walkthrough_final_status()
+{
+    local entry="" state=""
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    for entry in "${REPAIR_CHANGE_STATUS_COLLECTED[@]}"; do
+        [[ "$entry" == accounts$'\t'* ]] || continue
+        state="${entry#*$'\t'}"
+        break
+    done
+    [[ -n "$state" ]] || return 0
+    repair_change_status accounts "$state"
+    return 0
+}
+
+# The re-create CONFIRM (120 s): the account + uid/gid, the source (the
+# scope's /etc/skel, or the honest skel-missing note), the §2.5 verdict
+# preamble and the explicit answer instruction line (the round-7 shape).
+# Only an explicit y/Y/yes proceeds; anything else declines and the menu
+# re-prompts.
+accounts_confirm_recreate()
+{
+    local user="$1" uid="$2" gid="$3" home="$4" verdict="$5" detail="$6"
+    local prompt_text scope="the selected repair target" source_note="" preamble=""
+    (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
+    if [[ -d "$TARGET_ROOT/etc/skel" ]]; then
+        source_note="/etc/skel of the scope (the skeleton template; copied with its file modes, ownership corrected)"
+    else
+        source_note="no /etc/skel template was found in the scope — the home will be created EMPTY with the standard permissions (directory mode 0750)"
+    fi
+    preamble="$(accounts_verdict_preamble "$user" "$verdict" "$detail")"
+    prompt_text="CONFIRM RE-CREATE MISSING HOME"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="Account: $user (uid $uid, primary gid $gid, home $home)"$'\n'
+    prompt_text+="Source: $source_note"$'\n'
+    prompt_text+="$preamble"$'\n'
+    prompt_text+="Answer: type y or yes to proceed with this change; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave the home missing."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# The backup-restore CONFIRM (120 s): the account, the named source with
+# its creation date, the directory-level restore semantics (nothing else
+# in /home is touched — never a subvolume swap) and the §2.5 preamble.
+accounts_confirm_backup_restore()
+{
+    local user="$1" uid="$2" gid="$3" home="$4" verdict="$5" detail="$6"
+    local label="$7" path="$8" kind="$9" created="" preamble="" prompt_text
+    local scope="the selected repair target"
+    (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
+    created="$(accounts_source_created "$path")"
+    preamble="$(accounts_verdict_preamble "$user" "$verdict" "$detail")"
+    prompt_text="CONFIRM RECOVER MISSING HOME FROM BACKUP"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="Account: $user (uid $uid, primary gid $gid, home $home)"$'\n'
+    prompt_text+="Source: $label${created:+ (created $created)}"$'\n'
+    prompt_text+="The recovery copies the $user tree from the read-only mounted source into $home (a directory-level copy); nothing else in /home is touched and no subvolume is swapped."$'\n'
+    prompt_text+="$preamble"$'\n'
+    prompt_text+="Answer: type y or yes to proceed with this change; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave the home missing."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# The re-create apply (§3.2): the scope's own skel copied with cp -a into
+# the newly created home (through the MOUNTED layout — the write lands in
+# the rw-promoted scope), the numeric uid:gid ownership from the scope's
+# own passwd, the top-level home directory at 0750, restorecon when the
+# scope has the tool (the absent-tool note is honest, never a failure).
+# The never-do re-checks run immediately pre-apply: an existing home and a
+# missing /home filesystem are refused, nothing touched.
+accounts_apply_recreate()
+{
+    local user="$1" uid="$2" gid="$3" home="$4"
+    if [[ -e "$TARGET_ROOT$home" || -L "$TARGET_ROOT$home" ]]; then
+        accounts_record_status "unchanged|$(reason accounts-home-now-exists "$home")"
+        msg_log accounts-home-now-exists "$user" "$home"
+        return 1
+    fi
+    [[ -d "$TARGET_ROOT/home" ]] || {
+        accounts_record_status "unchanged|$(reason accounts-no-home-filesystem)"
+        msg_log accounts-no-home-filesystem "$user"
+        return 1
+    }
+    ensure_target_rw_for_mutation
+    # Round 194/195 (§3.6): the pre-apply change evidence — a cancel/failure
+    # mid-copy must still carry the scoped invalidation set.
+    repair_change_status_force accounts changed
+    mkdir -p -- "$TARGET_ROOT$home"
+    if [[ -d "$TARGET_ROOT/etc/skel" ]]; then
+        cp -a "$TARGET_ROOT/etc/skel/." "$TARGET_ROOT$home/" \
+            || fail "Copying the skeleton template into $home failed; the home may be incomplete."
+    else
+        msg_log accounts-skel-missing "$user"
+    fi
+    chmod 0750 "$TARGET_ROOT$home"
+    chown -R "$uid:$gid" "$TARGET_ROOT$home" \
+        || fail "Setting the ownership of $home failed; the home may be incomplete."
+    if target_has_executable /usr/sbin/restorecon /sbin/restorecon /bin/restorecon; then
+        run_chroot_try "$(msg accounts-restorecon "$home")" restorecon -R -- "$home" >/dev/null \
+            || msg_log accounts-restorecon-missing "$home"
+    else
+        msg_log accounts-restorecon-missing "$home"
+    fi
+    msg_log accounts-recreated "$user" "$home"
+    accounts_record_status changed
+    return 0
+}
+
+# The backup-restore apply (§3.3): a directory-level restore — the chosen
+# source's home/<user> tree copied with cp -a into the live home, the
+# ownership corrected, the copy verified with a bounded count bound.
+# NOTHING else in /home is touched; no subvolume rename/swap.  The source
+# existence + the destination absence are re-verified fresh pre-apply (the
+# never-do list), and the pre-apply change evidence publishes first (§3.6).
+accounts_apply_backup_restore()
+{
+    local user="$1" uid="$2" gid="$3" home="$4" label="$5" path="$6" kind="$7"
+    local src_count=0 dst_count=0
+    if [[ -e "$TARGET_ROOT$home" || -L "$TARGET_ROOT$home" ]]; then
+        accounts_record_status "unchanged|$(reason accounts-home-now-exists "$home")"
+        msg_log accounts-home-now-exists "$user" "$home"
+        return 1
+    fi
+    [[ -d "$TARGET_ROOT/home" ]] || {
+        accounts_record_status "unchanged|$(reason accounts-no-home-filesystem)"
+        msg_log accounts-no-home-filesystem "$user"
+        return 1
+    }
+    if [[ ! -d "$path/$user" ]]; then
+        accounts_record_status "unchanged|$(reason accounts-source-vanished "$label")"
+        msg_log accounts-source-vanished "$user" "$label"
+        return 1
+    fi
+    ensure_target_rw_for_mutation
+    repair_change_status_force accounts changed
+    mkdir -p -- "$TARGET_ROOT$home"
+    cp -a "$path/$user/." "$TARGET_ROOT$home/" \
+        || fail "Copying the backup of $home failed; the home may be incomplete."
+    # The standard home-directory mode (the §3.2 named default) — the
+    # restored CONTENT keeps the source's own modes.
+    chmod 0750 "$TARGET_ROOT$home"
+    chown -R "$uid:$gid" "$TARGET_ROOT$home" \
+        || fail "Setting the ownership of $home failed; the home may be incomplete."
+    # The bounded count bound: the destination gains the top entry the
+    # source's own root entry accounts for, so dst+1 >= src.
+    src_count="$(find "$path/$user" 2>/dev/null | wc -l)"
+    dst_count="$(find "$TARGET_ROOT$home" 2>/dev/null | wc -l)"
+    (( dst_count + 1 >= src_count )) \
+        || fail "The backup restore verification failed (source $src_count entries, destination $dst_count); the home may be incomplete."
+    if [[ "$kind" == undo-point ]]; then
+        msg_log accounts-recovered-from-undo-point "$user" "$(basename -- "$path")"
+    else
+        msg_log accounts-recovered-from-backup "$user" "$label"
+    fi
+    accounts_record_status changed
+    return 0
+}
+
+# The walk-through session (the §3.1 loop).  Interactive channel absent ->
+# the honest refusal (there is NO automated accounts repair to fall back to
+# — the re-create is a user decision riding its CONFIRM, never a silent
+# auto-step).
+accounts_interactive_menu()
+{
+    if ! shell_interactive_enabled; then
+        fail "The user-accounts walk-through requires the interactive answer channel; run it from the graphical application."
+    fi
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    REPAIR_CHANGE_STATUS_COLLECT=1
+    # Round 211: the in-terminal scoped re-run rides the generic machinery
+    # (the map row's `environment usage` set at the changed-action marker).
+    INTERACTIVE_MENU_SCOPED_REGEN=1
+
+    local answer choice menu found cmenu cidx selected
+    local entry c_entry user uid gid home verdict detail rec
+    local implicated first_display=1
+    local -a candidates=()
+    local -a labels=() stages=() pairs=()
+    ACCOUNTS_SOURCES=()
+
+    # The Btrfs top level is mounted read-only ONLY when the scope is Btrfs
+    # (the backup-source enumeration + the undo-point restore need it); a
+    # non-Btrfs scope skips the mount entirely (rung honesty — no sources,
+    # no backup option).  The mount is helper-recorded and released by the
+    # EXIT cleanup with a plain non-lazy umount, exactly like the snapshot
+    # verbs.
+    local fstype=""
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    if [[ "$fstype" == btrfs ]] && command -v btrfs >/dev/null 2>&1; then
+        SNAPSHOT_TOP="$SESSION_DIR/snapshot-top"
+        mkdir -p -- "$SNAPSHOT_TOP"
+        if ! mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null; then
+            mount_recorded "$ROOT_DEVICE" "$SNAPSHOT_TOP" -o ro,subvolid=5 2>/dev/null || SNAPSHOT_TOP=""
+        fi
+        if [[ -n "$SNAPSHOT_TOP" ]] && mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null; then
+            snapshot_resolve_home_scope || true
+        fi
+    fi
+
+    while :; do
+        mutating_cancel_checkpoint
+        accounts_refresh_inventory
+        ENVIRONMENT_BASELINE_B64=""    # the round-196 cache-drop
+        candidates=()
+        for entry in "${ACCOUNTS_CACHED_ACCOUNTS[@]}"; do
+            [[ -n "$entry" ]] || continue
+            candidates+=("$entry")
+        done
+        if ((${#candidates[@]} == 0)); then
+            if (( first_display == 1 )); then
+                accounts_record_status "unchanged|$(reason accounts-no-missing-homes)"
+            fi
+            msg_log accounts-all-repaired
+            accounts_walkthrough_final_status
+            return 0
+        fi
+        first_display=0
+        implicated=0
+        for entry in "${candidates[@]}"; do
+            IFS='|' read -r _ _ _ verdict <<<"$entry"
+            [[ "$verdict" == bb-rollback-implicated ]] && implicated=1
+        done
+        ACCOUNTS_SOURCES=()
+        while IFS='|' read -r user kind label path; do
+            [[ -n "$user" ]] || continue
+            ACCOUNTS_SOURCES+=("$user|$kind|$label|$path")
+        done < <(
+            for entry in "${candidates[@]}"; do
+                IFS='|' read -r user _ _ _ <<<"$entry"
+                accounts_backup_sources_resolve "$user"
+            done
+        )
+
+        menu=""
+        menu+="$(accounts_found_block)"$'\n'
+        labels=()
+        stages=()
+        if (( implicated == 1 )); then
+            menu+="A Boot Bitch rollback action that swapped /home is evidenced (see the Found block); the missing home should be restored from the rollback trail, not re-created blindly."$'\n'
+            labels+=("Restore /home from the Boot Bitch rollback (the home rollback)")
+            stages+=("route")
+            if ((${#ACCOUNTS_SOURCES[@]} > 0)); then
+                labels+=("Recover a missing home from a proven backup source")
+                stages+=("backup")
+            fi
+            labels+=("Still re-create the missing home(s) from the skeleton template instead")
+            stages+=("recreate")
+        else
+            if ((${#ACCOUNTS_SOURCES[@]} > 0)); then
+                labels+=("Recover a missing home from a proven backup source")
+                stages+=("backup")
+                labels+=("Re-create the missing home(s) from the skeleton template")
+                stages+=("recreate")
+            else
+                labels+=("Re-create the missing home(s) from the skeleton template")
+                stages+=("recreate")
+            fi
+        fi
+        if ((${#ACCOUNTS_SOURCES[@]} == 0)); then
+            menu+="no backup source found — recovery from a backup is not offered (the File Copy workflow is the manual path)"$'\n'
+        fi
+        menu+=$'\n'"User accounts walk-through:"$'\n'
+        for cidx in "${!labels[@]}"; do
+            menu+="$((cidx + 1))) ${labels[$cidx]}"$'\n'
+        done
+        menu+="0) Abort"
+
+        if ! helper_menu_prompt "$menu" "$MENU_ANSWER_WINDOW_SECONDS" MENU \
+            || [[ -z "$HELPER_MENU_ANSWER" || "$HELPER_MENU_ANSWER" == "0" ]]; then
+            accounts_abort_drop_collected
+            accounts_record_status "unchanged|$(reason accounts-aborted)"
+            accounts_walkthrough_final_status
+            return 0
+        fi
+        answer="$HELPER_MENU_ANSWER"
+        if [[ "$answer" =~ ^[0-9]+$ ]] && (( answer >= 1 && answer <= ${#labels[@]} )); then
+            choice="${stages[$((answer - 1))]}"
+        else
+            continue
+        fi
+
+        case "$choice" in
+            route)
+                # §3.4: the route ends the accounts walk-through unchanged
+                # and hands off to the F5 home-scope rollback (the Snapshots
+                # tab's `snapshots rollback --scope home` verb — its own
+                # plan + CONFIRM, never folded into this session).
+                accounts_record_status "unchanged|$(reason routes-to-home-rollback)"
+                msg_log accounts-routed-to-home-rollback
+                accounts_walkthrough_final_status
+                return 0
+                ;;
+            recreate)
+                selected="1"
+                if ((${#candidates[@]} > 1)); then
+                    cmenu="Re-create the missing home — candidates:"$'\n'
+                    for cidx in "${!candidates[@]}"; do
+                        IFS='|' read -r user uid home verdict <<<"${candidates[$cidx]}"
+                        cmenu+="$((cidx + 1))) $user (uid $uid, home $home) $(accounts_backup_annotation "$user")"$'\n'
+                    done
+                    cmenu+="0) Back"
+                    if ! helper_menu_prompt "$cmenu" "$MENU_ANSWER_WINDOW_SECONDS" MENU \
+                        || [[ -z "$HELPER_MENU_ANSWER" ]]; then
+                        continue
+                    fi
+                    if [[ "$HELPER_MENU_ANSWER" == "0" ]]; then
+                        continue
+                    fi
+                    if [[ "$HELPER_MENU_ANSWER" =~ ^[0-9]+$ ]] \
+                        && (( HELPER_MENU_ANSWER >= 1 && HELPER_MENU_ANSWER <= ${#candidates[@]} )); then
+                        selected="$HELPER_MENU_ANSWER"
+                    else
+                        continue
+                    fi
+                fi
+                entry="${candidates[$((selected - 1))]}"
+                IFS='|' read -r user uid home verdict <<<"$entry"
+                rec="$(accounts_passwd_record "$user" || true)"
+                if [[ -z "$rec" ]]; then
+                    accounts_record_status "unchanged|$(reason accounts-record-missing "$user")"
+                    msg_log accounts-record-missing "$user"
+                    continue
+                fi
+                IFS='|' read -r uid gid home <<<"$rec"
+                detail=""
+                if (( selected - 1 < ${#ACCOUNTS_CACHED_DETAILS[@]} )); then
+                    detail="${ACCOUNTS_CACHED_DETAILS[$((selected - 1))]#*|}"
+                fi
+                if ! accounts_confirm_recreate "$user" "$uid" "$gid" "$home" "$verdict" "$detail"; then
+                    accounts_record_status "unchanged|$(reason user-declined)"
+                    continue
+                fi
+                accounts_apply_recreate "$user" "$uid" "$gid" "$home" || continue
+                interactive_menu_scoped_regen "environment usage"
+                ;;
+            backup)
+                pairs=()
+                while IFS='|' read -r user kind label path; do
+                    [[ -n "$user" ]] || continue
+                    pairs+=("$user|$kind|$label|$path")
+                done < <(printf '%s\n' "${ACCOUNTS_SOURCES[@]}")
+                if ((${#pairs[@]} == 0)); then
+                    accounts_record_status "unchanged|$(reason accounts-no-backup-source)"
+                    continue
+                fi
+                selected="1"
+                if ((${#pairs[@]} > 1)); then
+                    cmenu="Recover from a backup — candidates:"$'\n'
+                    for cidx in "${!pairs[@]}"; do
+                        IFS='|' read -r user kind label path <<<"${pairs[$cidx]}"
+                        cmenu+="$((cidx + 1))) $user — $label ($(accounts_source_created "$path" || true))"$'\n'
+                    done
+                    cmenu+="0) Back"
+                    if ! helper_menu_prompt "$cmenu" "$MENU_ANSWER_WINDOW_SECONDS" MENU \
+                        || [[ -z "$HELPER_MENU_ANSWER" ]]; then
+                        continue
+                    fi
+                    if [[ "$HELPER_MENU_ANSWER" == "0" ]]; then
+                        continue
+                    fi
+                    if [[ "$HELPER_MENU_ANSWER" =~ ^[0-9]+$ ]] \
+                        && (( HELPER_MENU_ANSWER >= 1 && HELPER_MENU_ANSWER <= ${#pairs[@]} )); then
+                        selected="$HELPER_MENU_ANSWER"
+                    else
+                        continue
+                    fi
+                fi
+                entry="${pairs[$((selected - 1))]}"
+                IFS='|' read -r user kind label path <<<"$entry"
+                rec="$(accounts_passwd_record "$user" || true)"
+                if [[ -z "$rec" ]]; then
+                    accounts_record_status "unchanged|$(reason accounts-record-missing "$user")"
+                    msg_log accounts-record-missing "$user"
+                    continue
+                fi
+                IFS='|' read -r uid gid home <<<"$rec"
+                verdict=""
+                detail=""
+                for cidx in "${!candidates[@]}"; do
+                    c_entry="${candidates[$cidx]}"
+                    [[ "${c_entry%%|*}" == "$user" ]] || continue
+                    IFS='|' read -r _ _ _ verdict <<<"$c_entry"
+                    if (( cidx < ${#ACCOUNTS_CACHED_DETAILS[@]} )); then
+                        detail="${ACCOUNTS_CACHED_DETAILS[$cidx]#*|}"
+                    fi
+                    break
+                done
+                if ! accounts_confirm_backup_restore "$user" "$uid" "$gid" "$home" "$verdict" "$detail" "$label" "$path" "$kind"; then
+                    accounts_record_status "unchanged|$(reason user-declined)"
+                    continue
+                fi
+                accounts_apply_backup_restore "$user" "$uid" "$gid" "$home" "$label" "$path" "$kind" || continue
+                interactive_menu_scoped_regen "environment usage"
+                ;;
+        esac
+    done
 }
 
 diagnostic_environment()
@@ -52409,7 +53170,7 @@ validate_running_host()
 validate_stage()
 {
     case "$1" in
-        dpkg-configure|fix-broken|apt-update|apt-upgrade|dkms|display-manager|initramfs|efi|boot-stack|grub|extlinux|kernels|gpu|input-devices|network|display-walkthrough|gpu-remove-older-kernel|gpu-replace-kernel|gpu-purge-wrong-driver|gpu-install-correct-driver|gpu-blacklist-module|gpu-rebuild-dkms|gpu-rebuild-boot|nomodeset|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest) return 0 ;;
+        dpkg-configure|fix-broken|apt-update|apt-upgrade|dkms|display-manager|initramfs|efi|boot-stack|grub|extlinux|kernels|gpu|input-devices|network|display-walkthrough|accounts|gpu-remove-older-kernel|gpu-replace-kernel|gpu-purge-wrong-driver|gpu-install-correct-driver|gpu-blacklist-module|gpu-rebuild-dkms|gpu-rebuild-boot|nomodeset|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest) return 0 ;;
         *) fail "Unknown repair stage: $1" ;;
     esac
 }
@@ -52445,6 +53206,7 @@ stage_rank()
         nomodeset) printf '55\n' ;;
         display-manager) printf '60\n' ;;
         display-walkthrough) printf '60\n' ;;
+        accounts) printf '60\n' ;;
         initramfs) printf '70\n' ;;
         efi) printf '80\n' ;;
         boot-stack) printf '85\n' ;;
@@ -52576,6 +53338,7 @@ store_evidence_baseline()
         uki)           UKI_BASELINE_B64="$2" ;;
         grub)          GRUB_BASELINE_B64="$2" ;;
         boot-evidence) BOOT_EVIDENCE_BASELINE_B64="$2" ;;
+        environment)   ENVIRONMENT_BASELINE_B64="$2" ;;
         report)        REPORT_BASELINE_B64="$2" ;;
         *) fail "Unknown --evidence diagnostic section key: $1." ;;
     esac
@@ -52715,6 +53478,11 @@ validate_repair_stages_against_backends()
                 ;;
             display-manager|display-walkthrough)
                 if ! reason="$(display_unavailable_reason)"; then
+                    fail "$reason."
+                fi
+                ;;
+            accounts)
+                if ! reason="$(accounts_unavailable_reason)"; then
                     fail "$reason."
                 fi
                 ;;
@@ -62473,6 +63241,7 @@ run_host_repair()
             dkms) adaptive_dkms_repair ;;
             display-manager) adaptive_display_manager_repair ;;
             display-walkthrough) display_manager_interactive_menu ;;
+            accounts) accounts_interactive_menu ;;
             initramfs) adaptive_initramfs_repair ;;
             efi) reinstall_efi_bootloader ;;
             grub) adaptive_grub_stage ;;
@@ -64819,7 +65588,7 @@ run_repair()
         mutating_cancel_checkpoint
         CURRENT_STAGE="$stage"
         case "$stage" in
-            display-walkthrough|kernels|gpu|input-devices|network)
+            display-walkthrough|kernels|gpu|input-devices|network|accounts)
                 # These stages render their evidence/action menu from the
                 # read-only preflight.  The menu itself promotes only after a
                 # real mutating selection (verify/back/abort stay read-only).
@@ -64852,6 +65621,9 @@ run_repair()
                 ;;
             display-walkthrough)
                 display_manager_interactive_menu
+                ;;
+            accounts)
+                accounts_interactive_menu
                 ;;
             initramfs)
                 adaptive_initramfs_repair

@@ -1299,6 +1299,30 @@ fi
 grep -Fq 'not a valid Linux root' <<<"$home_undo_root" \
     || { echo 'FAIL: the flag-off root plan refusal is missing' >&2; printf '%s\n' "$home_undo_root" >&2; exit 1; }
 
+# F6 chunk B (plan-missing-home-repair §7): the forensic rung-1 consumption —
+# the home undo point is a §3.3 backup source ONLY when it CONTAINS
+# /home/<user> (the bounded existence proof); the home-store snapshot
+# resolution joins it (a snapshot without the user is never listed).
+build_home_host_fixture
+mkdir -p "$sandbox/top/@home-rollback-before-20261203-101010/user" \
+         "$sandbox/top/@home-rollback-before-20261203-111111/home"
+f6b_rung1_code='FAKE_SUBVOLUME_LIST="ID 999 gen 1 top level 5 path @home-rollback-before-20261203-101010'$'\n''ID 998 gen 1 top level 5 path @home-rollback-before-20261203-111111"'$'\n''export FAKE_SUBVOLUME_LIST'$'\n'"SNAPSHOT_TOP=\"$sandbox/top\""$'\n''SNAPSHOT_HOME_NAME="@home"'$'\n''mountpoint() { [[ "${2:-$1}" == "$SNAPSHOT_TOP" ]] && return 0; return 1; }'$'\n''accounts_backup_sources_resolve user'
+f6b_src_list="$(run_harness "$f6b_rung1_code")"
+grep -Fq 'user|undo-point|undo point @home-rollback-before-20261203-101010' <<<"$f6b_src_list" \
+    || { echo 'FAIL: the containing home undo point was not listed as a backup source' >&2; printf '%s\n' "$f6b_src_list" >&2; exit 1; }
+if grep -Fq '20261203-111111' <<<"$f6b_src_list"; then
+    echo 'FAIL: a home undo point WITHOUT /home/user was listed as a backup source' >&2
+    exit 1
+fi
+if grep -Fq 'home snapshot' <<<"$f6b_src_list"; then
+    echo 'FAIL: a home-store snapshot without /home/user was listed as a backup source' >&2
+    exit 1
+fi
+mkdir -p "$sandbox/top/@home/.snapshots/2/snapshot/user"
+f6b_src_list="$(run_harness "$f6b_rung1_code")"
+grep -Fq 'user|home-snapshot|home snapshot 2' <<<"$f6b_src_list" \
+    || { echo 'FAIL: the containing home-store snapshot was not listed as a backup source' >&2; printf '%s\n' "$f6b_src_list" >&2; exit 1; }
+
 # 2g-7: the staged home source delete guard — after a successful home
 # rollback, the home delete refuses the staged source id (the ROOT batch is
 # unaffected: the same id is a different store).

@@ -43,7 +43,7 @@ boot-bitch-chroot-shell-contract	fast	10	M	backend	n
 boot-bitch-display-manager-contract	fast	1	S	backend	y
 boot-bitch-backend-profile-contract	slow	75	L	backend	n
 boot-bitch-filesystem-repair-contract	fast	12	M	backend	n
-boot-bitch-host-snapshot-contract	fast	5	S	backend	y
+boot-bitch-host-snapshot-contract	fast	18	M	backend	y
 boot-bitch-host-default-contract	fast	15	M	backend	n
 boot-bitch-reason-key-registry-contract	fast	1	S	backend	y
 boot-bitch-msg-key-registry-contract	fast	1	S	backend	y

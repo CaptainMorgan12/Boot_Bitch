@@ -232,14 +232,14 @@ MAP_FILE="$ROOT_DIR/data/repair-diagnostic-map.tsv"
 # (1) Golden full-file checksum: a map edit must deliberately re-baseline this
 # contract (the "checksum/content assertion" lock).
 MAP_SHA="$(sha256sum "$MAP_FILE" | awk '{print $1}')"
-[[ "$MAP_SHA" == 'd23433bfea3e283f652b25039959c87b4abc2c7d34c83a69b900bf35cd300b0a' ]] \
+[[ "$MAP_SHA" == 'bf0074ff01709958393545f751d0a2b93adc016c952dba0001a8d80b404cf6c3' ]] \
     || fail "repair-diagnostic-map.tsv sha256 $MAP_SHA != the golden checksum (a map change must update the parity contract)"
 
 # (2) Golden data-row content: every row key in the locked order (the row
 # content is asserted row-by-row below so a drift names the exact row).
 MAP_ROWS="$(grep -vE '^#|^[[:space:]]*$' "$MAP_FILE")"
 [[ -n "$MAP_ROWS" ]] || fail "repair-diagnostic-map.tsv carries no data rows"
-GOLDEN_ROW_COUNT=80
+GOLDEN_ROW_COUNT=81
 [[ "$(printf '%s\n' "$MAP_ROWS" | wc -l)" -eq "$GOLDEN_ROW_COUNT" ]] \
     || fail "repair-diagnostic-map.tsv row count changed (expected $GOLDEN_ROW_COUNT)"
 
@@ -302,6 +302,7 @@ bootstack	boot-evidence kernel uki grub	boot boot-evidence kernel grub uki
 boot-stack	boot-evidence kernel uki grub	boot boot-evidence kernel grub uki
 numlock	display kernel boot-evidence	numlock display kernel boot boot-evidence
 numlock:install-prerequisite	-	package backend usage capabilities display kernel
+accounts	environment	environment usage
 kernels	kernel	kernel usage boot boot-evidence grub uki
 kernels:*	kernel	kernel usage boot boot-evidence grub uki
 host-default	report	all

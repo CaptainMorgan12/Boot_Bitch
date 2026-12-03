@@ -1855,6 +1855,12 @@ private:
     // vendor package evidence, the switch behind the terminal from->to
     // confirmation) over the shared PROMPT/ANSWER channel.
     void runDisplayRepairSession();
+    // F6 (the user-accounts walk-through): the helper renders the Found block
+    // from the cached environment section, walks the backup-first re-create /
+    // backup-recovery menus (the forensic verdict preamble, the one CONFIRM)
+    // over the shared PROMPT/ANSWER channel, and a Boot Bitch rollback
+    // evidenced as the cause routes to the home rollback.
+    void runAccountsRepairSession();
 
     // ---- Presentation and responsive layout ----------------------------------
 

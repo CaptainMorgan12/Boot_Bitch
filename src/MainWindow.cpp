@@ -3023,6 +3023,17 @@ const ReasonSpec kReasonSpecs[] = {
     // reasons — the probe-based named prerequisites of the account census.
     { "accounts-no-passwd", QT_TRANSLATE_NOOP("MainWindow", "The selected scope's /etc/passwd is missing or unreadable, so the account census cannot run.") },
     { "accounts-home-unresolvable", QT_TRANSLATE_NOOP("MainWindow", "The selected scope's /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.") },
+    // F6 chunk B (plan-missing-home-repair §3): the walk-through's terminal
+    // and refusal reasons — the truthful unchanged verdicts (nothing is
+    // invalidated for any of these).
+    { "accounts-aborted", QT_TRANSLATE_NOOP("MainWindow", "The user-accounts walk-through was cancelled; no changes were made.") },
+    { "accounts-home-now-exists", QT_TRANSLATE_NOOP("MainWindow", "The home directory %1 now exists in the scope; the re-create/restore was refused and nothing was changed (an existing home is never touched).") },
+    { "accounts-no-home-filesystem", QT_TRANSLATE_NOOP("MainWindow", "The scope has no /home directory to re-create into; this is a filesystem-class problem, not a missing user home. Nothing was changed.") },
+    { "accounts-no-missing-homes", QT_TRANSLATE_NOOP("MainWindow", "No missing user home remains; nothing to re-create.") },
+    { "accounts-no-backup-source", QT_TRANSLATE_NOOP("MainWindow", "No proven backup source for the missing home exists; nothing was copied.") },
+    { "accounts-record-missing", QT_TRANSLATE_NOOP("MainWindow", "The account record for %1 is no longer present in the scope's /etc/passwd; nothing was changed.") },
+    { "accounts-source-vanished", QT_TRANSLATE_NOOP("MainWindow", "The chosen backup source (%1) no longer contains the missing home; nothing was copied.") },
+    { "routes-to-home-rollback", QT_TRANSLATE_NOOP("MainWindow", "The missing home routes to the home snapshot rollback (the forensic scan evidenced a Boot Bitch rollback); this walk-through made no changes.") },
     { "akmods-no-build-tree", QT_TRANSLATE_NOOP("MainWindow", "akmods preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.") },
     { "akmods-no-changes", QT_TRANSLATE_NOOP("MainWindow", "akmods found no packages to rebuild; the kernel module state is unchanged.") },
     { "akms-no-build-tree", QT_TRANSLATE_NOOP("MainWindow", "akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.") },
@@ -3418,6 +3429,21 @@ struct MsgSpec
 };
 
 const MsgSpec kMsgSpecs[] = {
+        // F6 chunk B (plan-missing-home-repair §3.1/§3.4): the accounts
+        // walk-through's outcome + apply detail messages (localized in the
+        // same window at the action's marker — the §1.5 pattern).
+        { "accounts-all-repaired", QT_TRANSLATE_NOOP("MainWindow", "All missing user homes are now present; nothing remains to re-create.") },
+        { "accounts-home-now-exists", QT_TRANSLATE_NOOP("MainWindow", "The home of %1 (%2) now exists; the re-create/restore was refused and nothing was changed.") },
+        { "accounts-no-home-filesystem", QT_TRANSLATE_NOOP("MainWindow", "No /home directory exists in the scope for the home of %1; this is a filesystem-class problem and nothing was changed.") },
+        { "accounts-record-missing", QT_TRANSLATE_NOOP("MainWindow", "The account record for %1 is no longer present in the scope's /etc/passwd; nothing was changed.") },
+        { "accounts-recovered-from-backup", QT_TRANSLATE_NOOP("MainWindow", "Recovered the home of %1 from %2.") },
+        { "accounts-recovered-from-undo-point", QT_TRANSLATE_NOOP("MainWindow", "Recovered the home of %1 from the rollback undo point %2.") },
+        { "accounts-recreated", QT_TRANSLATE_NOOP("MainWindow", "Re-created the missing home %2 for %1 from the skeleton template.") },
+        { "accounts-restorecon", QT_TRANSLATE_NOOP("MainWindow", "Restoring the SELinux contexts of %1") },
+        { "accounts-restorecon-missing", QT_TRANSLATE_NOOP("MainWindow", "restorecon is not available (or failed) for %1; SELinux contexts were not restored (a note, not a failure).") },
+        { "accounts-routed-to-home-rollback", QT_TRANSLATE_NOOP("MainWindow", "The missing home was left unchanged here: restore it from the home rollback in the Snapshots tab (the forensic scan evidenced a Boot Bitch rollback).") },
+        { "accounts-skel-missing", QT_TRANSLATE_NOOP("MainWindow", "No /etc/skel template exists in the scope; the home of %1 was created empty with the standard permissions.") },
+        { "accounts-source-vanished", QT_TRANSLATE_NOOP("MainWindow", "The backup source for the home of %1 (%2) no longer exists; nothing was copied.") },
         { "fixbroken-dpkg-half-configured", QT_TRANSLATE_NOOP("MainWindow", "The dependency repair cannot proceed: the half-configured package(s) %1 fail their postinst (%2). Install the prior compatible kernel or update the incompatible module's package, then run the Fix Broken Packages repair again.") },
         { "fixbroken-dpkg-module-incompatible", QT_TRANSLATE_NOOP("MainWindow", "The dependency repair cannot proceed: the DKMS module %2 genuinely fails to build against kernel %3 (the half-configured package(s) %1; the module's own declared highest compatible kernel version is %4). Choose the remedy in the kernel repair (the per-kernel actions for kernel %3), then run the Fix Broken Packages repair again.") },
         { "fixbroken-dpkg-state-blocked", QT_TRANSLATE_NOOP("MainWindow", "The dependency repair cannot proceed: the DKMS module %2's build was blocked by an inconsistent kernel state for kernel %3 (the half-configured package(s) %1). Remove the offending kernel through the kernel repair, then run the Fix Broken Packages repair again.") },
@@ -17815,7 +17841,7 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
         static const QSet<QString> regenStages = {
             QStringLiteral("display-walkthrough"), QStringLiteral("kernels"),
             QStringLiteral("gpu"), QStringLiteral("input-devices"),
-            QStringLiteral("network")};
+            QStringLiteral("network"), QStringLiteral("accounts")};
         for (const QString &argument : arguments) {
             if (regenStages.contains(argument)) {
                 regenSessionKey = argument;
@@ -28870,7 +28896,7 @@ void MainWindow::scheduleRepairCompletionRegeneration(const QStringList &toolKey
         static const QSet<QString> regenSessionStages = {
             QStringLiteral("display-walkthrough"), QStringLiteral("kernels"),
             QStringLiteral("gpu"), QStringLiteral("input-devices"),
-            QStringLiteral("network")};
+            QStringLiteral("network"), QStringLiteral("accounts")};
         bool regenSession = false;
         for (const QString &toolKey : toolKeys) {
             if (regenSessionStages.contains(toolKey)) {
@@ -36050,15 +36076,17 @@ void MainWindow::updateRepairToolDetails()
         iconName = QStringLiteral("input-keyboard");
         planText = tr("Full Repair plan: Manual recovery tool");
     } else if (key == QStringLiteral("accounts")) {
-        // F6 chunk A (plan-missing-home-repair §5 P2): the evidence surface
-        // only — the re-create/backup walk-through is the later phase, so the
-        // detail names the evidence-first workflow (the description stays
-        // within the conciseness contract).
+        // F6 chunk B (plan-missing-home-repair §3): the evidence-first
+        // walk-through — the Found block renders from the cached environment
+        // evidence, the backup recovery is offered first whenever a proven
+        // source exists, and every mutation rides the one terminal CONFIRM
+        // naming the forensic verdict.  The description stays within the
+        // conciseness contract.
         title = tr("User accounts / missing home repair");
         description = tr(
-            "Review the account census and the forensic scan from the cached environment evidence: which accounts are missing their home directory, and what the rollback trail, the Boot Bitch session history, the filesystem residue and the journal corroboration say about how it went missing. "
-            "The forensic verdict states honestly whether any Boot Bitch rollback or agent action is evidenced; the re-create from the skeleton template (or a proven backup source) follows in a later update once the evidence is reviewed.");
-        buttonText = tr("Review Evidence");
+            "Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope's skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. "
+            "Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.");
+        buttonText = tr("Repair Missing Homes");
         iconName = QStringLiteral("folder-open");
         planText = tr("Interactive tool — run individually");
     } else if (key == QStringLiteral("kernels")) {
@@ -36197,7 +36225,7 @@ void MainWindow::updateRepairToolDetails()
     } else if (key == QStringLiteral("kernels")) {
         buttonTooltip = tr("Choose a kernel repair action from the evidence.");
     } else if (key == QStringLiteral("accounts")) {
-        buttonTooltip = tr("Review the missing-home evidence from the cached diagnostics.");
+        buttonTooltip = tr("Walk through re-creating or recovering the missing user homes.");
     } else {
         buttonTooltip = tr("No repair workflow is registered.");
     }
@@ -37774,6 +37802,14 @@ void MainWindow::runSelectedRepairTool()
         // the terminal from->to confirmation.
         runDisplayRepairSession();
         return;
+    } else if (key == QStringLiteral("accounts")) {
+        // F6: the user-accounts repair is an interactive, evidence-guided
+        // walk-through (the same pattern): the Found block renders from the
+        // cached environment evidence, the backup recovery is offered first
+        // whenever a proven source exists, and every mutation rides the one
+        // terminal CONFIRM naming the forensic verdict.
+        runAccountsRepairSession();
+        return;
     } else if (key == QStringLiteral("initramfs")) {
         title = tr("Rebuild initramfs");
         stages = {QStringLiteral("initramfs")};
@@ -38025,6 +38061,34 @@ void MainWindow::runDisplayRepairSession()
     // wording (the registered surface + the Logs display-repair topic
     // filter); the walk-through is the content behind it.
     runRepairHelper(tr("Restore detected graphical login manager"), arguments, LogEntryKind::Repair, QStringLiteral("display"));
+}
+
+// F6 (the user-accounts walk-through, the gpu/display pattern): the cached
+// `environment` diagnostic section is the single source of truth for the
+// missing-home Found block (the account census + the forensic verdict —
+// serialized as --evidence environment), then the helper walks the
+// backup-first re-create / backup-recovery menus over the shared
+// PROMPT/ANSWER channel behind the one terminal CONFIRM.  Fail closed when
+// the required cached section is missing.
+void MainWindow::runAccountsRepairSession()
+{
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QStringList missing = missingRequiredDiagnosticTitles(QStringLiteral("accounts"));
+    if (!missing.isEmpty()) {
+        appendLog(tr("User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).").arg(missing.join(tr(", "))),
+                  QStringLiteral("ERROR"), LogEntryKind::Repair);
+        runOkDialog(this, tr("User accounts repair unavailable"), tr("Run the %1 diagnostic before starting the user accounts repair.").arg(missing.join(tr(", "))));
+        return;
+    }
+    const QString environmentSection = cache.value(QStringLiteral("environment"));
+    QStringList arguments = {QStringLiteral("repair"), m_previewTargetPath,
+                             m_previewTargetComponentPath, QStringLiteral("accounts")};
+    arguments << QStringLiteral("--evidence") << QStringLiteral("environment")
+              << QString::fromLatin1(environmentSection.toUtf8().toBase64());
+    // A fresh walk-through session owns its own in-terminal regen commits
+    // (the round-210 latch).
+    m_walkthroughCommittedSections.clear();
+    runRepairHelper(tr("User accounts / missing home repair"), arguments, LogEntryKind::Repair, QStringLiteral("accounts"));
 }
 
 // Executes the selected Full Repair stages as one plan. The file system

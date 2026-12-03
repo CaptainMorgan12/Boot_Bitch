@@ -196,6 +196,18 @@ bootstack	boot-evidence kernel uki grub	boot boot-evidence kernel grub uki
 boot-stack	boot-evidence kernel uki grub	boot boot-evidence kernel grub uki
 numlock	display kernel boot-evidence	numlock display kernel boot boot-evidence
 numlock:install-prerequisite	-	package backend usage capabilities display kernel
+# F6 chunk B (plan-missing-home-repair §4, D4): the accounts walk-through's
+# scoped set.  The repair consumes the environment section (the account
+# census + the forensic verdict — the Found-block baseline, serialized via
+# --evidence environment <base64>); a completed re-create/restore changes the
+# environment section's account evidence (the home-present fact) and the
+# usage section (files were created — the round-195 usage rule), and NOTHING
+# else: no package transaction, no boot/kernel/grub/uki change, no btrfs
+# subvolume-list change (the restore copies INTO the existing subvolume,
+# never creates one).  The rollback-cause route rides the existing
+# snapshot-rollback-home row (its terminal is unchanged — nothing
+# invalidated, the round-97 rule).
+accounts	environment	environment usage
 kernels	kernel	kernel usage boot boot-evidence grub uki
 # Every kernel sub-action (remove-oldest, remove-newest, remove-orphaned-*,
 # install-headers, reinstall, install-repo-latest) folds onto 'kernels'.

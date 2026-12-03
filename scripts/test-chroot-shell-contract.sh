@@ -3343,14 +3343,17 @@ cleanup_f6_verdict()
 {
     rm -rf -- "$f6_verdict_root" "$f6_top_root"
 }
-trap cleanup_f6_verdict EXIT
+# The chained cleanup: each F6 block's trap REPLACES the previous one, so the
+# chain must run every earlier cleanup (a plain `trap X EXIT` here would leak
+# the chunk-A fixtures' temp dirs).
+trap 'cleanup_f6_census; cleanup_f6_verdict' EXIT
 run_f6_verdict_case()
 {
     local label="$1" fstype="$2" top_content="$3" home_name="$4" log_content="$5"
     local root="$f6_verdict_root/$label" top="$f6_top_root/$label"
     local out summary missing_line verdict detail f6_case_fstype="$fstype"
-    mkdir -p "$root/etc" "$root/home" "$root/var/log" "$top/@home/.snapshots/7/snapshot/home/user"
-    [[ -n "$top_content" ]] && mkdir -p "$top/$top_content/home/user"
+    mkdir -p "$root/etc" "$root/home" "$root/var/log" "$top/@home/.snapshots/7/snapshot/user"
+    [[ -n "$top_content" ]] && mkdir -p "$top/$top_content/user"
     cat > "$root/etc/passwd" <<'PASSWD'
 root:x:0:0:root:/root:/bin/bash
 user:x:1000:1000:user:/home/user:/bin/bash
@@ -3516,5 +3519,235 @@ PASSWD
              printf '%s\n' "$reason_out" >&2; exit 1; }
     rm -f -- "$f6_census_root/etc/fstab"
 ) || exit 1
+
+# ---------------------------------------------------------------------------
+# F6 chunk B (plan-missing-home-repair §7, fixture extensions 3-5): the
+# re-create + backup-recovery walk-through — the REAL accounts_interactive_menu
+# body driven through a scripted PROMPT/MENU answer transport (the round-5
+# behavioral rule: the flag-on vs flag-off shapes, never a grep-only
+# assertion).  The helper's own pre-apply change evidence, the scoped-regen
+# markers, the decline/abort no-invalidation shapes and the both-layout
+# write path are asserted from the captured transcripts.
+# ---------------------------------------------------------------------------
+f6b_root="$(mktemp -d "${TMPDIR:-/tmp}/f6b-walk.XXXXXX")"
+f6b_top="$(mktemp -d "${TMPDIR:-/tmp}/f6b-top.XXXXXX")"
+cleanup_f6b()
+{
+    rm -rf -- "$f6b_root" "$f6b_top"
+}
+trap 'cleanup_f6_census; cleanup_f6_verdict; cleanup_f6b' EXIT
+f6b_setup_root()
+{
+    local variant="$1"   # plain | with-skel
+    rm -rf -- "$f6b_root"
+    mkdir -p "$f6b_root/etc" "$f6b_root/home" "$f6b_root/var/log"
+    [[ "$variant" == with-skel ]] && {
+        mkdir -p "$f6b_root/etc/skel"
+        printf 'skel bashrc\n' > "$f6b_root/etc/skel/.bashrc"
+        chmod 0644 "$f6b_root/etc/skel/.bashrc"
+    }
+    cat > "$f6b_root/etc/passwd" <<'PASSWD'
+root:x:0:0:root:/root:/bin/bash
+user:x:1000:1000:user:/home/user:/bin/bash
+PASSWD
+    printf 'user:x:1000:\n' > "$f6b_root/etc/group"
+}
+f6b_answers=()
+f6b_prompt_log="$f6b_root/prompts.log"
+f6b_answers_feed()
+{
+    f6b_answers=()
+    local a
+    for a in "$@"; do
+        f6b_answers+=("$a")
+    done
+}
+# The transport stand-in (the prompt channel is the broker's business — the
+# walk-through body under test is the menu derivation, the CONFIRM handling
+# and the apply).
+helper_menu_prompt()
+{
+    printf 'PROMPT(%s):\n%s\n' "${3:-PROMPT}" "$1" >> "$f6b_prompt_log"
+    if ((${#f6b_answers[@]} == 0)); then
+        HELPER_MENU_ANSWER=""
+        return 1
+    fi
+    HELPER_MENU_ANSWER="${f6b_answers[0]}"
+    f6b_answers=("${f6b_answers[@]:1}")
+    [[ -n "$HELPER_MENU_ANSWER" ]]
+}
+shell_interactive_enabled() { return 0; }
+f6b_prologue()
+{
+    local fstype="${1:-ext4}"
+    RUNNING_HOST_MODE=0
+    TARGET_ROOT="$f6b_root"
+    ROOT_DEVICE=/dev/fixture-disk
+    ROOT_CANONICAL=/dev/fixture-disk
+    TARGET_PRETTY="Fixture OS"
+    TARGET_DISK=/dev/fixture-disk
+    TARGET_SUBVOL="@"
+    SESSION_DIR="$f6b_root/session"
+    mkdir -p "$SESSION_DIR"
+    F6B_FSTYPE="$fstype"
+    lsblk() { printf '%s\n' "$F6B_FSTYPE"; }
+    mountpoint() { return 0; }
+    snapshot_resolve_home_scope()
+    {
+        SNAPSHOT_HOME_NAME="@home"
+        SNAPSHOT_HOME_STATE="ok"
+        return 0
+    }
+    btrfs()
+    {
+        case "${1:-}" in
+            subvolume)
+                case "${2:-}" in
+                    list) printf 'ID 256 gen 1 top level 5 path @\nID 257 gen 1 top level 5 path @home\n' ;;
+                    show) printf 'Creation time:\t\t2026-12-01 12:00:00 +0100\n' ;;
+                esac
+                ;;
+        esac
+    }
+}
+f6b_baseline()
+{
+    (   f6b_prologue ext4
+        SNAPSHOT_TOP=""
+        SNAPSHOT_HOME_NAME=""
+        accounts_missing_home_census | base64 | tr -d '\n'
+    )
+}
+f6b_run_walkthrough()
+{
+    (   f6b_prologue "${1:-ext4}"
+        trap - EXIT INT TERM HUP
+        ENVIRONMENT_BASELINE_B64="$(f6b_baseline)"
+        accounts_interactive_menu
+    )
+}
+
+# (3a) The re-create apply: skel copy + numeric ownership + the top-level
+# 0750 mode; the pre-apply force line, the terminal changed verdict, the
+# scoped-regen markers and the all-repaired re-derivation.
+f6b_setup_root with-skel
+f6b_answers_feed 1 y
+f6b_walk_out="$(f6b_run_walkthrough || true)"
+grep -Fq 'Repair change status accounts: changed' <<<"$f6b_walk_out" \
+    || { echo 'FAIL: F6 re-create did not report the changed verdict' >&2; printf '%s\n' "$f6b_walk_out" >&2; exit 1; }
+[[ "$(grep -c 'Repair change status accounts: changed' <<<"$f6b_walk_out")" -ge 2 ]] \
+    || { echo 'FAIL: F6 re-create lost the pre-apply + terminal change evidence pair' >&2; exit 1; }
+grep -Fq 'msg:scoped-regen-begin' <<<"$f6b_walk_out" \
+    && grep -Fq 'msg:scoped-regen-end' <<<"$f6b_walk_out" \
+    || { echo 'FAIL: F6 re-create did not re-emit the scoped environment/usage block at the marker' >&2; exit 1; }
+grep -Fq 'msg:accounts-recreated' <<<"$f6b_walk_out" \
+    || { echo 'FAIL: F6 re-create outcome line missing' >&2; exit 1; }
+[[ -f "$f6b_root/home/user/.bashrc" && "$(cat "$f6b_root/home/user/.bashrc")" == 'skel bashrc' ]] \
+    || { echo 'FAIL: F6 re-create did not copy the skel content' >&2; exit 1; }
+[[ "$(stat -c '%a' "$f6b_root/home/user")" == 750 ]] \
+    || { echo 'FAIL: F6 re-create top-level home mode is not 0750' >&2; exit 1; }
+[[ "$(stat -c '%u:%g' "$f6b_root/home/user")" == '1000:1000' ]] \
+    || { echo 'FAIL: F6 re-create did not apply the numeric uid:gid ownership' >&2; exit 1; }
+[[ "$(stat -c '%u:%g' "$f6b_root/home/user/.bashrc")" == '1000:1000' ]] \
+    || { echo 'FAIL: F6 re-create did not apply the numeric ownership to the copied files' >&2; exit 1; }
+
+# (3b) The skel-missing honest state: the CONFIRM names the empty creation,
+# the home is still created empty with 0750 (the .Xauthority/pam fix).
+f6b_setup_root plain
+f6b_answers_feed 1 y
+f6b_walk_out="$(f6b_run_walkthrough || true)"
+grep -Fq 'no /etc/skel template was found in the scope' "$f6b_prompt_log" \
+    || { echo 'FAIL: F6 skel-missing CONFIRM does not name the empty creation' >&2; cat "$f6b_prompt_log" >&2; exit 1; }
+grep -Fq 'msg:accounts-skel-missing' <<<"$f6b_walk_out" \
+    || { echo 'FAIL: F6 skel-missing outcome line missing' >&2; exit 1; }
+[[ -d "$f6b_root/home/user" && "$(stat -c '%a' "$f6b_root/home/user")" == 750 ]] \
+    || { echo 'FAIL: F6 skel-missing re-create did not create the empty 0750 home' >&2; exit 1; }
+
+# (3c) The backup-restore: a directory-level copy from a fixture home-store
+# snapshot; the source tree and the sibling /home content stay untouched.
+# The walk-through needs the Btrfs top level (the walk-through's own ro mount
+# of the fixture top via the session-dir path) so the backup sources resolve.
+f6b_setup_root with-skel
+mkdir -p "$f6b_top/@home/.snapshots/7/snapshot/user" \
+         "$f6b_top/@home/.snapshots/7/snapshot/example"
+printf 'backup content\n' > "$f6b_top/@home/.snapshots/7/snapshot/user/.bashrc"
+chmod 0640 "$f6b_top/@home/.snapshots/7/snapshot/user/.bashrc"
+mkdir -p "$f6b_root/home/example"
+printf 'keep me\n' > "$f6b_root/home/example/sibling.txt"
+rm -rf -- "$f6b_root/session"
+mkdir -p "$f6b_root/session"
+ln -s "$f6b_top" "$f6b_root/session/snapshot-top"
+f6b_src_before="$(find "$f6b_top" -type f -printf '%P %s\n' | LC_ALL=C sort)"
+f6b_answers_feed 1 y
+f6b_walk_out="$(f6b_run_walkthrough btrfs || true)"
+grep -Fq 'msg:accounts-recovered-from-backup' <<<"$f6b_walk_out" \
+    || { echo 'FAIL: F6 backup restore outcome line missing' >&2; printf '%s\n' "$f6b_walk_out" >&2; exit 1; }
+[[ -f "$f6b_root/home/user/.bashrc" && "$(cat "$f6b_root/home/user/.bashrc")" == 'backup content' ]] \
+    || { echo 'FAIL: F6 backup restore did not copy the source tree' >&2; exit 1; }
+[[ "$(stat -c '%u:%g' "$f6b_root/home/user/.bashrc")" == '1000:1000' ]] \
+    || { echo 'FAIL: F6 backup restore did not correct the ownership' >&2; exit 1; }
+[[ -f "$f6b_root/home/example/sibling.txt" && "$(cat "$f6b_root/home/example/sibling.txt")" == 'keep me' ]] \
+    || { echo 'FAIL: F6 backup restore touched a sibling /home entry' >&2; exit 1; }
+f6b_src_after="$(find "$f6b_top" -type f -printf '%P %s\n' | LC_ALL=C sort)"
+[[ "$f6b_src_before" == "$f6b_src_after" ]] \
+    || { echo 'FAIL: F6 backup restore mutated the read-only source store' >&2; exit 1; }
+
+# (4) The both-layout write path (the round-4 §65 contract): the plain-root
+# class writes the root's own /home directory (asserted above — the re-create
+# landed in $TARGET_ROOT/home), and the @home class writes THROUGH the mounted
+# subvolume path — the same $TARGET_ROOT/home target, never the snapshot-top
+# tree.  The two assertions pin the write lands on the mounted layout only.
+[[ -e "$f6b_top/@home/user" || -e "$f6b_top/user" ]] \
+    && { echo 'FAIL: F6 write landed on the snapshot-top tree instead of the mounted layout' >&2; exit 1; }
+
+# (5a) The route terminal: an implicated verdict's option 1 ends the session
+# unchanged and hands off to the home rollback — no mutation, no regen.
+f6b_setup_root with-skel
+printf '%s\n' '===== Boot Bitch session 2026-12-03T10:00:00+01:00 =====' '[10:00:01] msg:snapshot-home-swapped|param:@home' \
+    > "$f6b_root/var/log/boot-bitch-session.log"
+f6b_answers_feed 1
+f6b_walk_out="$(f6b_run_walkthrough || true)"
+grep -Fq 'Repair change status accounts: unchanged|reason:routes-to-home-rollback' <<<"$f6b_walk_out" \
+    || { echo 'FAIL: F6 route terminal missing' >&2; printf '%s\n' "$f6b_walk_out" >&2; exit 1; }
+[[ ! -e "$f6b_root/home/user" ]] \
+    || { echo 'FAIL: F6 route created a home (it must end unchanged)' >&2; exit 1; }
+grep -Fq 'Restore /home from the Boot Bitch rollback (the home rollback)' "$f6b_prompt_log" \
+    || { echo 'FAIL: F6 implicated menu does not lead with the rollback route' >&2; exit 1; }
+
+# (5b) The decline + abort no-invalidation shapes: a declined CONFIRM
+# re-prompts the menu (two MENU records in the prompt log) and the 0-abort
+# emits the honest unchanged verdict (no changed, no regen markers — the
+# no-change-invalidates-nothing rule).
+f6b_setup_root with-skel
+f6b_answers_feed 1 n 0
+f6b_walk_out="$(f6b_run_walkthrough ext4 || true)"
+grep -Fq 'CONFIRM RE-CREATE MISSING HOME' "$f6b_prompt_log" \
+    || { echo 'FAIL: F6 decline shape never reached the CONFIRM' >&2; cat "$f6b_prompt_log" >&2; exit 1; }
+[[ "$(grep -c 'PROMPT(MENU):' "$f6b_prompt_log")" -ge 2 ]] \
+    || { echo 'FAIL: F6 decline did not re-prompt the menu' >&2; cat "$f6b_prompt_log" >&2; exit 1; }
+grep -Fq 'Repair change status accounts: unchanged|reason:accounts-aborted' <<<"$f6b_walk_out" \
+    || { echo 'FAIL: F6 abort terminal verdict missing' >&2; printf '%s\n' "$f6b_walk_out" >&2; exit 1; }
+if grep -Fq 'Repair change status accounts: changed' <<<"$f6b_walk_out"; then
+    echo 'FAIL: F6 decline/abort session reported a change' >&2
+    exit 1
+fi
+if grep -Fq 'msg:scoped-regen-begin' <<<"$f6b_walk_out"; then
+    echo 'FAIL: F6 decline/abort session regenerated the scoped set (nothing changed)' >&2
+    exit 1
+fi
+[[ ! -e "$f6b_root/home/user" ]] \
+    || { echo 'FAIL: F6 declined session created a home' >&2; exit 1; }
+
+# (5c) The failed mid-apply mutation still carries the pre-apply change
+# evidence (the round-194/195 rule): a copy that fails after the force line
+# leaves the changed status in the transcript for the GUI's scoped failure
+# invalidation.
+f6b_setup_root with-skel
+chmod 0555 "$f6b_root/home"
+f6b_answers_feed 1 y
+f6b_walk_out="$(f6b_run_walkthrough || true)"
+chmod 0755 "$f6b_root/home"
+grep -Fq 'Repair change status accounts: changed' <<<"$f6b_walk_out" \
+    || { echo 'FAIL: F6 failed mid-apply lost the pre-apply change evidence' >&2; printf '%s\n' "$f6b_walk_out" >&2; exit 1; }
 
 echo "PASS: chroot shell helper contract is wired and ordinary commands are accepted."
