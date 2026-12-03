@@ -20143,9 +20143,18 @@ display_manager_greetd_greeter_note()
     fi
     # Round 83c (FINDING 4): the GNOME-Wayland-under-greetd annotation — the
     # detected shell cannot run under greetd's session worker (the login
-    # bounces); named read-only, the same class the landing refuses.
+    # bounces); named read-only, the same class the landing refuses.  F4 (the
+    # round-83c design note): where a PROVEN X11 GNOME-session entry exists,
+    # the annotation names the fallback instead of the fail prediction — the
+    # honest fail prediction stays byte-unchanged when none resolves.
     if display_manager_greetd_shell_is_gnome_wayland "$session_shell"; then
-        printf '%s\n' " — WARNING: the detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires): the login will fail to start the desktop. Run the graphical-login repair for the honest handling."
+        local x11_shell=""
+        x11_shell="$(display_manager_greetd_x11_shell || true)"
+        if [[ -n "$x11_shell" ]]; then
+            printf '%s\n' " — the detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); the graphical-login repair falls back to the detected X11 session of the same desktop ($x11_shell), so the login lands in that session."
+        else
+            printf '%s\n' " — WARNING: the detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires): the login will fail to start the desktop. Run the graphical-login repair for the honest handling."
+        fi
         return 0
     fi
     if [[ -n "$post_cmd" ]] && [[ "$post_cmd" != "$session_shell" ]]; then
@@ -20589,17 +20598,25 @@ confirm_display_manager_switch()
             # refuses honestly when wlgreet is unavailable.
             prompt_text+=" This switch requires the wlgreet graphical greeter. After you confirm, its repository availability is verified before any change; if it is unavailable the switch refuses without changing the display manager. When available, the guarded install runs first, then /etc/greetd/config.toml's greeter command is set to the wlgreet compositor (the documented sway --config /etc/greetd/sway-config setup) and the greeter user joins the device-access groups it needs (offline — the greeter runs at the next login/reboot, never here). greetd alone would otherwise fall back to the console text login."
         fi
-        local greetd_session_shell=""
+        local greetd_session_shell="" greetd_x11_shell=""
         greetd_session_shell="$(display_manager_greetd_session_shell || true)"
         # Round 83c (FINDING 4): the GNOME-Wayland class is named in the
         # CONFIRM BEFORE the switch — the landing refuses that session (the
         # round-207 warn-before pattern: the user learns the refusal reason
-        # before accepting).
+        # before accepting).  F4 (the round-83c design note): where a PROVEN
+        # X11 GNOME-session entry exists, the CONFIRM names the fallback
+        # instead — the landing proceeds and the login lands in the X11
+        # session of the same detected GNOME family.
         if [[ -n "$greetd_session_shell" ]] \
             && ! display_manager_greetd_shell_is_gnome_wayland "$greetd_session_shell"; then
             prompt_text+=" The post-login session command is set to the detected desktop session ($(basename -- "$(printf '%s\n' "$greetd_session_shell" | awk '{print $1}')" 2>/dev/null || printf '%s' "$greetd_session_shell")) so the login lands in the desktop shell (offline — applies at the next login; a greetd landing alone would otherwise start a bare compositor)."
         elif [[ -n "$greetd_session_shell" ]]; then
-            prompt_text+=" The detected desktop session is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires — the login would fail to start the desktop); accepting this switch refuses with that reason (no unusable session is left behind)."
+            greetd_x11_shell="$(display_manager_greetd_x11_shell || true)"
+            if [[ -n "$greetd_x11_shell" ]]; then
+                prompt_text+=" The detected desktop session is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); the landing falls back to the detected X11 session of the same desktop ($(basename -- "$(printf '%s\n' "$greetd_x11_shell" | awk '{print $1}')" 2>/dev/null || printf '%s' "$greetd_x11_shell")) instead, so the login lands in that session (offline — applies at the next login)."
+            else
+                prompt_text+=" The detected desktop session is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires — the login would fail to start the desktop); accepting this switch refuses with that reason (no unusable session is left behind)."
+            fi
         else
             prompt_text+=" No installed desktop session was found in this scope — accepting this switch refuses with that reason (a greetd login would have no desktop shell to start)."
         fi
@@ -21762,12 +21779,18 @@ display_manager_greetd_landing_preflight()
     # greetd's session worker (the login authenticates then bounces); refuse
     # UP FRONT before any pre-apply evidence (the user's "otherwise not too
     # useful" ruling — never a landing that leads to a session that cannot
-    # start).
+    # start).  F4 (the round-83c design note): where a PROVEN X11
+    # GNOME-session entry exists (an installed, evidence-resolved xsessions
+    # entry for the detected GNOME family), the landing falls back to it
+    # instead of refusing — the honest refusal stays when none exists (the
+    # Ubuntu shape: no X11 GNOME entry at all).
     if [[ -n "$session_shell" ]] && display_manager_greetd_shell_is_gnome_wayland "$session_shell"; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-gnome-wayland-unsupported"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL="$session_shell"
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start)."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        if [[ -z "$(display_manager_greetd_x11_shell || true)" ]]; then
+            DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-gnome-wayland-unsupported"
+            DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL="$session_shell"
+            DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start)."
+            return "$GREETD_LANDING_REFUSAL_RC"
+        fi
     fi
     return 0
 }
@@ -22052,6 +22075,103 @@ display_manager_greetd_shell_is_gnome_wayland()
     return 1
 }
 
+# F4 (the round-83c design note): the proven X11 GNOME-session fallback for
+# the greetd landing.  When the detected session shell is the refused GNOME
+# Wayland class, an installed, evidence-resolved X11 entry for the DETECTED
+# GNOME family can serve instead — the login lands in the same GNOME desktop
+# over X11, whose session does not need the logind session registration the
+# Wayland backend requires.  Evidence-gated, never a hardcoded fallback: the
+# entry must (a) live under /usr/share/xsessions (the X11 class), (b) be
+# evidenced GNOME-family — a gnome-session binary in its Exec chain (an
+# absolute-path token or a PATH-resolvable one, the env-prefix shape of older
+# GNOME X11 entries included), a DesktopNames naming the GNOME family, or the
+# entry stem/Name matching the installed-desktop-environment fact (the primary
+# ladder's evidence-first vocabulary) — and (c) carry a first Exec token that
+# resolves inside the scope (the usable-shell rule).  Deterministic: the
+# xsessions glob collation under the helper's LC_ALL=C pin, the first
+# qualifying entry wins.  Prints the Exec or nothing; always returns 0.
+display_manager_greetd_x11_shell()
+{
+    local f="" stem="" name_line="" exec_line="" exec_cmd="" names_line=""
+    local tok="" fact_token="" gnome_seen=false fact_match=false
+    local -a tokens=() facts=()
+    installed_desktop_environment >/dev/null 2>&1 || true
+    if [[ -n "${INSTALLED_DESKTOP_FACT:-}" ]]; then
+        while IFS= read -r fact_token; do
+            [[ -n "$fact_token" ]] || continue
+            fact_token="${fact_token%% (*}"
+            fact_token="${fact_token#"${fact_token%%[![:space:]]*}"}"
+            fact_token="${fact_token%${fact_token##*[![:space:]]}}"
+            fact_token="${fact_token//,/}"
+            ((${#fact_token} >= 3)) && facts+=("$fact_token")
+        done < <(printf '%s\n' "${INSTALLED_DESKTOP_FACT}" | tr ',' '\n')
+    fi
+    for f in "$TARGET_ROOT"/usr/share/xsessions/*.desktop; do
+        [[ -f "$f" ]] || continue
+        stem="$(basename "$f" .desktop)"
+        name_line="$(grep -m1 '^[[:space:]]*Name[[:space:]]*=' "$f" 2>/dev/null | sed 's/^[[:space:]]*Name[[:space:]]*=//' | tr -d '\r' || true)"
+        exec_line="$(grep -m1 '^[[:space:]]*Exec[[:space:]]*=' "$f" 2>/dev/null | sed 's/^[[:space:]]*Exec[[:space:]]*=//' | tr -d '\r' || true)"
+        exec_cmd="$exec_line"
+        while [[ "$exec_cmd" == *" %"* ]]; do
+            exec_cmd="${exec_cmd% %*}"
+        done
+        [[ -n "$exec_cmd" ]] || continue
+        names_line="$(grep -m1 '^[[:space:]]*DesktopNames[[:space:]]*=' "$f" 2>/dev/null | sed 's/^[[:space:]]*DesktopNames[[:space:]]*=//' | tr -d '\r' || true)"
+        # GNOME-family evidence (probe-derived from the entry's own metadata):
+        # a gnome-session binary in the Exec chain, the DesktopNames family
+        # name, or the fact match below.
+        gnome_seen=false
+        read -r -a tokens <<<"$exec_cmd"
+        for tok in "${tokens[@]:-}"; do
+            if [[ "$tok" == /* ]]; then
+                [[ "${tok##*/}" == gnome-session ]] && { gnome_seen=true; break; }
+            elif [[ "$tok" == gnome-session ]]; then
+                local dir="" resolved=false
+                for dir in /usr/bin /usr/local/bin /bin /usr/sbin /sbin; do
+                    if target_has_path "$dir/$tok"; then
+                        resolved=true
+                        break
+                    fi
+                done
+                [[ "$resolved" == true ]] && { gnome_seen=true; break; }
+            fi
+        done
+        if [[ "$gnome_seen" == false ]]; then
+            [[ "$names_line" == *GNOME* || "$names_line" == *gnome* ]] && gnome_seen=true
+        fi
+        if [[ "$gnome_seen" == false ]]; then
+            fact_match=false
+            for fact_token in "${facts[@]:-}"; do
+                if printf '%s\n' "$stem $name_line $exec_cmd" | grep -qiF -- "$fact_token" \
+                    || printf '%s\n' "${INSTALLED_DESKTOP_FACT}" | grep -qiF -- "$stem"; then
+                    fact_match=true
+                    break
+                fi
+            done
+            [[ "$fact_match" == true ]] || continue
+        fi
+        # The usable-shell rule: the first Exec token resolves inside the
+        # scope (the same honesty the primary ladder applies).
+        local first="${tokens[0]:-}"
+        [[ -n "$first" ]] || continue
+        if [[ "$first" != /* ]]; then
+            local dir="" resolved=false
+            for dir in /usr/bin /usr/local/bin /bin /usr/sbin /sbin; do
+                if target_has_path "$dir/$first"; then
+                    resolved=true
+                    break
+                fi
+            done
+            [[ "$resolved" == true ]] || continue
+        elif ! target_has_path "$first"; then
+            continue
+        fi
+        printf '%s\n' "$exec_cmd"
+        return 0
+    done
+    return 0
+}
+
 # Round 83b (ITEM 1): the existing wlgreet post-login command — the
 # TOP-LEVEL `command` key of /etc/greetd/wlgreet.toml (the session command
 # wlgreet runs after a successful login; the Ubuntu black-session evidence:
@@ -22130,12 +22250,22 @@ display_manager_greetd_write_session_command()
     # Round 83c (FINDING 4): the landing enforces the same GNOME-Wayland
     # refusal as the preflight — a session command that cannot start is
     # never written (the "otherwise not too useful" ruling; the existing
-    # wlgreet.toml line is left unchanged with the honest reason).
+    # wlgreet.toml line is left unchanged with the honest reason).  F4 (the
+    # round-83c design note): where a PROVEN X11 GNOME-session entry exists,
+    # the landing falls back to it instead of refusing — the X11 command of
+    # the same detected GNOME family is written (evidence-gated, never a
+    # hardcoded fallback).
     if display_manager_greetd_shell_is_gnome_wayland "$session_shell"; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-gnome-wayland-unsupported"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL="$session_shell"
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start)."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        local x11_shell=""
+        x11_shell="$(display_manager_greetd_x11_shell || true)"
+        if [[ -z "$x11_shell" ]]; then
+            DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-gnome-wayland-unsupported"
+            DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL="$session_shell"
+            DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start)."
+            return "$GREETD_LANDING_REFUSAL_RC"
+        fi
+        msg_log dm-greetd-x11-fallback "$x11_shell"
+        session_shell="$x11_shell"
     fi
     if [[ ! -f "$conf" ]] || [[ -z "$existing" ]]; then
         msg_log dm-greetd-session-picker

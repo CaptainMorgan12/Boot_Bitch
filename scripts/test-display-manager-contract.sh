@@ -1165,4 +1165,175 @@ fi
         || { echo "FAIL: the exactly-one fallback did not resolve (got: $shell)" >&2; exit 1; }
 )
 
+# ---------------------------------------------------------------------------
+# F4 (the round-83c design note): the greetd X11-session fallback.  Where the
+# detected session shell is the refused GNOME Wayland class AND a PROVEN X11
+# GNOME-session entry exists (an installed, evidence-resolved xsessions entry
+# for the detected GNOME family), the landing falls back to it instead of
+# refusing — evidence-gated, never a hardcoded fallback.  The honest refusal
+# stays when none exists (the Ubuntu shape: xsessions carries only the
+# generic default entry — fixture-pinned).  The fallback changes ONLY the
+# refusal decision; the primary session-shell ladder (the round-31 pinned
+# behaviors) is byte-untouched.
+# ---------------------------------------------------------------------------
+
+# F4 (the fallback shape): a GNOME Wayland entry + a proven GNOME X11 entry —
+# the primary pick stays the Wayland shell, the fallback probe resolves the
+# X11 entry, the preflight no longer refuses, the landing writes the X11
+# command (never the refused Wayland one), and the CONFIRM names the fallback.
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    fx_root="$(mktemp -d)"
+    trap 'rm -rf -- "$fx_root"' EXIT
+    SESSION_LOG="$fx_root/session.log"; : > "$SESSION_LOG"
+    SESSION_DIR="$fx_root/session"; mkdir -p "$SESSION_DIR"
+    mkdir -p "$fx_root/etc/greetd" "$fx_root/usr/share/wayland-sessions" \
+        "$fx_root/usr/share/xsessions" "$fx_root/usr/bin"
+    printf '[default_session]\ncommand = "sway --config /etc/greetd/sway-config"\nuser = "_greetd"\n' \
+        > "$fx_root/etc/greetd/config.toml"
+    printf 'command = "sway"\n' > "$fx_root/etc/greetd/wlgreet.toml"
+    printf '[Desktop Entry]\nName=Ubuntu\nExec=/usr/bin/gnome-session --session=ubuntu\nDesktopNames=ubuntu;GNOME\n' \
+        > "$fx_root/usr/share/wayland-sessions/ubuntu.desktop"
+    printf '[Desktop Entry]\nName=Ubuntu on Xorg\nExec=/usr/bin/gnome-session --session=ubuntu-xorg\n' \
+        > "$fx_root/usr/share/xsessions/ubuntu-xorg.desktop"
+    printf '#!/bin/sh\n' > "$fx_root/usr/bin/gnome-session"; chmod +x "$fx_root/usr/bin/gnome-session"
+    TARGET_ROOT="$fx_root"
+    RUNNING_HOST_MODE=0
+    INSTALLED_DESKTOP_PROBED=1
+    INSTALLED_DESKTOP_FACT="ubuntu-desktop (installed desktop metapackage)"
+    target_package_installed() { [[ "$1" == wlgreet ]]; }
+    display_manager_repo_availability() { printf 'available\n'; }
+    repair_change_status() { printf 'Repair change status %s: %s\n' "$1" "$2"; }
+    # The primary ladder is untouched: it still picks the GNOME Wayland entry
+    # (the refused class the fallback is keyed on).
+    shell="$(display_manager_greetd_session_shell)"
+    [[ "$shell" == "/usr/bin/gnome-session --session=ubuntu" ]] \
+        || { echo "FAIL: the F4 fixture's primary pick regressed (got: $shell)" >&2; exit 1; }
+    display_manager_greetd_shell_is_gnome_wayland "$shell" \
+        || { echo 'FAIL: the F4 fixture trigger class was not detected' >&2; exit 1; }
+    # The proven X11 fallback resolves (the evidence gate: an xsessions entry
+    # whose Exec chain carries the gnome-session binary).
+    x11="$(display_manager_greetd_x11_shell)"
+    [[ "$x11" == "/usr/bin/gnome-session --session=ubuntu-xorg" ]] \
+        || { echo "FAIL: the proven X11 GNOME fallback did not resolve (got: $x11)" >&2; exit 1; }
+    # The diagnostic greetd-row annotation names the fallback (never the
+    # fail prediction — the repair handles the class).
+    note="$(display_manager_greetd_greeter_note greetd.service)"
+    grep -Fq 'falls back to the detected X11 session of the same desktop' <<<"$note" \
+        || { echo 'FAIL: the F4 annotation did not name the X11 fallback' >&2; printf '%s\n' "$note" >&2; exit 1; }
+    if grep -Fq 'the login will fail to start the desktop' <<<"$note"; then
+        echo 'FAIL: the F4 annotation carried the fail prediction despite the fallback' >&2
+        exit 1
+    fi
+    # The preflight no longer refuses: the landing proceeds via the fallback.
+    rc=0
+    display_manager_greetd_landing_preflight || rc=$?
+    [[ "$rc" == 0 ]] \
+        || { echo "FAIL: the F4 preflight refused despite the proven X11 fallback (rc=$rc)" >&2; exit 1; }
+    [[ -z "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" ]] \
+        || { echo 'FAIL: the F4 preflight recorded a refusal reason' >&2; exit 1; }
+    rc=0
+    display_manager_greetd_landing || rc=$?
+    [[ "$rc" == 0 ]] || { echo "FAIL: the F4 landing did not succeed (rc=$rc)" >&2; exit 1; }
+    grep -Fq 'command = "/usr/bin/gnome-session --session=ubuntu-xorg"' "$fx_root/etc/greetd/wlgreet.toml" \
+        || { echo 'FAIL: the F4 landing did not write the X11 fallback command' >&2; cat "$fx_root/etc/greetd/wlgreet.toml" >&2; exit 1; }
+    if grep -Fq -- '--session=ubuntu"' "$fx_root/etc/greetd/wlgreet.toml"; then
+        echo 'FAIL: the F4 landing wrote the refused Wayland command' >&2
+        exit 1
+    fi
+    grep -Fq 'msg:dm-greetd-x11-fallback' "$SESSION_LOG" \
+        || { echo 'FAIL: the F4 fallback marker was not logged' >&2; cat "$SESSION_LOG" >&2; exit 1; }
+    # The CONFIRM names the fallback before the switch (the round-207
+    # warn-before pattern) — never the refusal wording.
+    captured_prompt=""
+    display_manager_purge_summary() { return 0; }
+    helper_menu_prompt() { captured_prompt="$1"; HELPER_MENU_ANSWER=n; return 0; }
+    if confirm_display_manager_switch LightDM greetd installable 0 greetd.service; then
+        echo 'FAIL: the F4 CONFIRM decline proceeded' >&2
+        exit 1
+    fi
+    grep -Fq 'falls back to the detected X11 session of the same desktop' <<<"$captured_prompt" \
+        || { echo 'FAIL: the F4 CONFIRM did not name the X11 fallback' >&2; printf '%s\n' "$captured_prompt" >&2; exit 1; }
+    if grep -Fq 'accepting this switch refuses' <<<"$captured_prompt"; then
+        echo 'FAIL: the F4 CONFIRM carried the refusal wording' >&2
+        exit 1
+    fi
+)
+
+# F4 (the refusal shape — the Ubuntu rig): a GNOME Wayland entry + ONLY the
+# generic default xsessions entry (no X11 GNOME session exists) — the
+# fallback probe derives NOTHING (the generic entry is not GNOME-family
+# evidence), the preflight AND the landing refuse with the round-83c reason,
+# the truthful unchanged status still fires, the wlgreet.toml stays
+# untouched, and the CONFIRM keeps the refusal wording.
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    fr_root="$(mktemp -d)"
+    trap 'rm -rf -- "$fr_root"' EXIT
+    SESSION_LOG="$fr_root/session.log"; : > "$SESSION_LOG"
+    SESSION_DIR="$fr_root/session"; mkdir -p "$SESSION_DIR"
+    mkdir -p "$fr_root/etc/greetd" "$fr_root/usr/share/wayland-sessions" \
+        "$fr_root/usr/share/xsessions" "$fr_root/usr/bin"
+    printf '[default_session]\ncommand = "sway --config /etc/greetd/sway-config"\nuser = "_greetd"\n' \
+        > "$fr_root/etc/greetd/config.toml"
+    printf 'command = "sway"\n' > "$fr_root/etc/greetd/wlgreet.toml"
+    printf '[Desktop Entry]\nName=Ubuntu\nExec=/usr/bin/gnome-session --session=ubuntu\nDesktopNames=ubuntu;GNOME\n' \
+        > "$fr_root/usr/share/wayland-sessions/ubuntu.desktop"
+    printf '[Desktop Entry]\nName=Default Xsession\nExec=default-xsession\n' \
+        > "$fr_root/usr/share/xsessions/lightdm-xsession.desktop"
+    printf '#!/bin/sh\n' > "$fr_root/usr/bin/gnome-session"; chmod +x "$fr_root/usr/bin/gnome-session"
+    TARGET_ROOT="$fr_root"
+    RUNNING_HOST_MODE=0
+    INSTALLED_DESKTOP_PROBED=1
+    INSTALLED_DESKTOP_FACT="ubuntu-desktop (installed desktop metapackage)"
+    target_package_installed() { [[ "$1" == wlgreet ]]; }
+    display_manager_repo_availability() { printf 'available\n'; }
+    repair_change_status() { printf 'Repair change status %s: %s\n' "$1" "$2"; }
+    # The generic X11 entry is NOT GNOME-family evidence: no fallback.
+    x11="$(display_manager_greetd_x11_shell)"
+    [[ -z "$x11" ]] \
+        || { echo "FAIL: a generic xsessions entry was taken as an X11 GNOME fallback (got: $x11)" >&2; exit 1; }
+    # The diagnostic greetd-row annotation keeps the byte-unchanged honest
+    # fail prediction (no fallback exists to name).
+    note="$(display_manager_greetd_greeter_note greetd.service)"
+    grep -Fq 'the login will fail to start the desktop. Run the graphical-login repair for the honest handling.' <<<"$note" \
+        || { echo 'FAIL: the no-X11-GNOME annotation lost the honest fail prediction' >&2; printf '%s\n' "$note" >&2; exit 1; }
+    if grep -Fq 'falls back to the detected X11 session' <<<"$note"; then
+        echo 'FAIL: the no-X11-GNOME annotation named a fallback that does not exist' >&2
+        exit 1
+    fi
+    rc=0
+    display_manager_greetd_landing_preflight || rc=$?
+    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+        || { echo "FAIL: the no-X11-GNOME preflight did not refuse (rc=$rc)" >&2; exit 1; }
+    [[ "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" == greetd-gnome-wayland-unsupported ]] \
+        || { echo 'FAIL: the no-X11-GNOME refusal reason is wrong' >&2; exit 1; }
+    rc=0
+    display_manager_greetd_landing || rc=$?
+    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+        || { echo "FAIL: the no-X11-GNOME landing did not refuse (rc=$rc)" >&2; exit 1; }
+    emit_out="$(display_manager_greetd_emit_refusal_status)"
+    grep -Fqx 'Repair change status display: unchanged|reason:greetd-gnome-wayland-unsupported|param:/usr/bin/gnome-session --session=ubuntu' <<<"$emit_out" \
+        || { echo 'FAIL: the no-X11-GNOME refusal status line is wrong' >&2; printf '%s\n' "$emit_out" >&2; exit 1; }
+    grep -Fq 'command = "sway"' "$fr_root/etc/greetd/wlgreet.toml" \
+        || { echo 'FAIL: the no-X11-GNOME refusal wrote the wlgreet.toml' >&2; exit 1; }
+    # The CONFIRM keeps the refusal wording (the user learns the refusal
+    # reason before accepting — no fallback exists to name).
+    captured_prompt=""
+    display_manager_purge_summary() { return 0; }
+    helper_menu_prompt() { captured_prompt="$1"; HELPER_MENU_ANSWER=n; return 0; }
+    if confirm_display_manager_switch LightDM greetd installable 0 greetd.service; then
+        echo 'FAIL: the no-X11-GNOME CONFIRM decline proceeded' >&2
+        exit 1
+    fi
+    grep -Fq 'accepting this switch refuses with that reason' <<<"$captured_prompt" \
+        || { echo 'FAIL: the no-X11-GNOME CONFIRM lost the refusal wording' >&2; printf '%s\n' "$captured_prompt" >&2; exit 1; }
+    if grep -Fq 'falls back to the detected X11 session' <<<"$captured_prompt"; then
+        echo 'FAIL: the no-X11-GNOME CONFIRM named a fallback that does not exist' >&2
+        exit 1
+    fi
+)
+
 echo "PASS: graphical login manager detection, diagnostics, and repair contract is wired."

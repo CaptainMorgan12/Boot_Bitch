@@ -3644,6 +3644,10 @@ const MsgSpec kMsgSpecs[] = {
     { "dm-greetd-session-already", QT_TRANSLATE_NOOP("MainWindow", "The greetd post-login session command already launches the detected desktop session (%1); nothing was changed.") },
     { "dm-greetd-session-picker", QT_TRANSLATE_NOOP("MainWindow", "The wlgreet configuration carries no fixed post-login command; wlgreet shows the installed-session picker at login (no write needed).") },
     { "dm-greetd-session-custom-kept", QT_TRANSLATE_NOOP("MainWindow", "No installed desktop session was found; the existing wlgreet post-login command (%1) was kept.") },
+    // F4 (the round-83c design note): the X11-session fallback — the refused
+    // GNOME Wayland session is replaced by a proven X11 entry of the same
+    // detected GNOME family.
+    { "dm-greetd-x11-fallback", QT_TRANSLATE_NOOP("MainWindow", "The detected desktop session is the GNOME Wayland session, which cannot run under greetd; the greetd post-login session command falls back to the detected X11 session of the same desktop (%1), so the login lands in that session (offline — applies at the next login).") },
     { "dm-staged-completion", QT_TRANSLATE_NOOP("MainWindow", "The display manager switch to %1 takes effect at the next login/reboot; %2 keeps serving the current session until then.") },
     { "dm-switch-complete", QT_TRANSLATE_NOOP("MainWindow", "Display manager switched: %1 → %2.") },
     { "dm-switch-install-plan", QT_TRANSLATE_NOOP("MainWindow", "Installing the missing %1 display manager before the switch.") },

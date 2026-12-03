@@ -106,8 +106,8 @@
         <translation>Korjaa kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21135"/>
-        <location filename="../src/MainWindow.cpp" line="24562"/>
+        <location filename="../src/MainWindow.cpp" line="21139"/>
+        <location filename="../src/MainWindow.cpp" line="24566"/>
         <source>Host</source>
         <translation>Isäntä</translation>
     </message>
@@ -249,7 +249,7 @@
     <name>MainWindow</name>
     <message>
         <location filename="../src/MainWindow.cpp" line="2328"/>
-        <location filename="../src/MainWindow.cpp" line="4503"/>
+        <location filename="../src/MainWindow.cpp" line="4507"/>
         <source>Environment validation</source>
         <translation>Ympäristön validointi</translation>
     </message>
@@ -270,7 +270,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2329"/>
-        <location filename="../src/MainWindow.cpp" line="4504"/>
+        <location filename="../src/MainWindow.cpp" line="4508"/>
         <source>Distribution and boot backend profile</source>
         <translation>Jakelu-ja käynnistystukiprofiili</translation>
     </message>
@@ -291,7 +291,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2330"/>
-        <location filename="../src/MainWindow.cpp" line="4505"/>
+        <location filename="../src/MainWindow.cpp" line="4509"/>
         <source>Package state</source>
         <translation>Paketin tila</translation>
     </message>
@@ -312,7 +312,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2331"/>
-        <location filename="../src/MainWindow.cpp" line="4505"/>
+        <location filename="../src/MainWindow.cpp" line="4509"/>
         <source>Boot diagnostics</source>
         <translation>Käynnistysdiagnostiikka</translation>
     </message>
@@ -333,7 +333,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2332"/>
-        <location filename="../src/MainWindow.cpp" line="4506"/>
+        <location filename="../src/MainWindow.cpp" line="4510"/>
         <source>Boot evidence and selection history</source>
         <translation>Todisteet ja valintahistoria</translation>
     </message>
@@ -354,7 +354,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2333"/>
-        <location filename="../src/MainWindow.cpp" line="4507"/>
+        <location filename="../src/MainWindow.cpp" line="4511"/>
         <source>Kernel / initramfs</source>
         <translation>Ytimen / initramfs</translation>
     </message>
@@ -375,9 +375,9 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2334"/>
-        <location filename="../src/MainWindow.cpp" line="4508"/>
-        <location filename="../src/MainWindow.cpp" line="10150"/>
-        <location filename="../src/MainWindow.cpp" line="35126"/>
+        <location filename="../src/MainWindow.cpp" line="4512"/>
+        <location filename="../src/MainWindow.cpp" line="10154"/>
+        <location filename="../src/MainWindow.cpp" line="35130"/>
         <source>GRUB configuration</source>
         <translation>GRUB-konfiguraatio</translation>
     </message>
@@ -398,7 +398,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2335"/>
-        <location filename="../src/MainWindow.cpp" line="4509"/>
+        <location filename="../src/MainWindow.cpp" line="4513"/>
         <source>EFI / UKI boot state</source>
         <translation>EFI / UKI-käynnistystila</translation>
     </message>
@@ -419,9 +419,9 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2336"/>
-        <location filename="../src/MainWindow.cpp" line="4510"/>
-        <location filename="../src/MainWindow.cpp" line="10144"/>
-        <location filename="../src/MainWindow.cpp" line="35029"/>
+        <location filename="../src/MainWindow.cpp" line="4514"/>
+        <location filename="../src/MainWindow.cpp" line="10148"/>
+        <location filename="../src/MainWindow.cpp" line="35033"/>
         <source>Graphical login / display manager</source>
         <translation>Graafinen kirjautuminen / näytönhallinta</translation>
     </message>
@@ -442,7 +442,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2337"/>
-        <location filename="../src/MainWindow.cpp" line="4511"/>
+        <location filename="../src/MainWindow.cpp" line="4515"/>
         <source>Graphics / GPU driver stack</source>
         <translation>Grafiikka / GPU ajuripino</translation>
     </message>
@@ -463,7 +463,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2346"/>
-        <location filename="../src/MainWindow.cpp" line="4512"/>
+        <location filename="../src/MainWindow.cpp" line="4516"/>
         <source>Boot errors</source>
         <translation>Käynnistysvirheet</translation>
     </message>
@@ -484,7 +484,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2347"/>
-        <location filename="../src/MainWindow.cpp" line="4513"/>
+        <location filename="../src/MainWindow.cpp" line="4517"/>
         <source>Disk usage</source>
         <translation>Levyn käyttö</translation>
     </message>
@@ -505,7 +505,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2348"/>
-        <location filename="../src/MainWindow.cpp" line="4514"/>
+        <location filename="../src/MainWindow.cpp" line="4518"/>
         <source>File systems</source>
         <translation>Tiedostojärjestelmät</translation>
     </message>
@@ -526,7 +526,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2349"/>
-        <location filename="../src/MainWindow.cpp" line="4515"/>
+        <location filename="../src/MainWindow.cpp" line="4519"/>
         <source>fstab</source>
         <translation>fvab</translation>
     </message>
@@ -547,7 +547,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2350"/>
-        <location filename="../src/MainWindow.cpp" line="4516"/>
+        <location filename="../src/MainWindow.cpp" line="4520"/>
         <source>Btrfs status</source>
         <translation>Btrfs-tila</translation>
     </message>
@@ -568,7 +568,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2351"/>
-        <location filename="../src/MainWindow.cpp" line="4517"/>
+        <location filename="../src/MainWindow.cpp" line="4521"/>
         <source>Mapper status</source>
         <translation>Mapper-tila</translation>
     </message>
@@ -589,7 +589,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2352"/>
-        <location filename="../src/MainWindow.cpp" line="4518"/>
+        <location filename="../src/MainWindow.cpp" line="4522"/>
         <source>LUKS / crypttab</source>
         <translation>LUKS / kryptab</translation>
     </message>
@@ -610,8 +610,8 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2353"/>
-        <location filename="../src/MainWindow.cpp" line="4519"/>
-        <location filename="../src/MainWindow.cpp" line="29732"/>
+        <location filename="../src/MainWindow.cpp" line="4523"/>
+        <location filename="../src/MainWindow.cpp" line="29736"/>
         <source>Full diagnostic report</source>
         <translation>Täydellinen vianmääritysraportti</translation>
     </message>
@@ -814,8 +814,8 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2344"/>
-        <location filename="../src/MainWindow.cpp" line="10147"/>
-        <location filename="../src/MainWindow.cpp" line="35169"/>
+        <location filename="../src/MainWindow.cpp" line="10151"/>
+        <location filename="../src/MainWindow.cpp" line="35173"/>
         <source>Num Lock at early boot stages</source>
         <translation>Num Lock aloitusvaiheessa</translation>
     </message>
@@ -1800,12 +1800,12 @@
         <translation>Num Lockin varhaiskengät ovat jo käytössä tässä laajuudessa; muutoksia ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4108"/>
+        <location filename="../src/MainWindow.cpp" line="4112"/>
         <source>The post-reboot evidence proves the Num Lock initrd set did not survive the boot handoff; the console-stage systemd getty fallback applies.</source>
         <translation>Uudelleenkäynnistyksen jälkeiset todisteet osoittavat, että Num Lock initrd -setti ei selvinnyt saappaan luovutuksesta; konsolivaiheen systemd getty varauloskäyntiä sovelletaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4109"/>
+        <location filename="../src/MainWindow.cpp" line="4113"/>
         <source>The systemd getty Num Lock drop-in was written (the console-stage fallback).</source>
         <translation>systemd getty Num Lock pudotus-in on kirjoitettu (konsoli-vaihe varalla).</translation>
     </message>
@@ -3332,3572 +3332,3577 @@
         <translation>Asennettua työpöytäistuntoa ei löytynyt; olemassa oleva wlgreet post-login-komento (%1) pidettiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3647"/>
+        <location filename="../src/MainWindow.cpp" line="3650"/>
+        <source>The detected desktop session is the GNOME Wayland session, which cannot run under greetd; the greetd post-login session command falls back to the detected X11 session of the same desktop (%1), so the login lands in that session (offline — applies at the next login).</source>
+        <translation>Havaittu työpöytäistunto on GNOME Wayland -istunto, jota ei voi suorittaa greetd:n alla; greetd:n kirjautumisen jälkeisen istunnon komento palautuu saman työpöydän havaittuun X11-istuntoon (%1), joten kirjautuminen päätyy kyseiseen istuntoon (offline — tulee voimaan seuraavalla kirjautumisella).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3651"/>
         <source>The display manager switch to %1 takes effect at the next login/reboot; %2 keeps serving the current session until then.</source>
         <translation>Näytönhallintakytkin %1:ään tulee voimaan seuraavassa kirjautumisessa/käynnistyksessä; %2 palvelee nykyistä istuntoa siihen asti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3649"/>
+        <location filename="../src/MainWindow.cpp" line="3653"/>
         <source>Installing the missing %1 display manager before the switch.</source>
         <translation>Asenna puuttuva %1-näytönhallinta ennen kytkintä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3650"/>
+        <location filename="../src/MainWindow.cpp" line="3654"/>
         <source>Template display-manager switch: enabling the %2 instance of %1 (display TTY %3).</source>
         <translation>Malli näytön hallintakytkin: mahdollistaa %2 instanssi %1 (näytön TTY %3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3651"/>
+        <location filename="../src/MainWindow.cpp" line="3655"/>
         <source>%1 ships only the template unit %2; the switch uses the template-instantiation flow.</source>
         <translation>%1 toimittaa ainoastaan malliyksikön %2; kytkimessä käytetään malli-instantinaatiovirtaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3652"/>
+        <location filename="../src/MainWindow.cpp" line="3656"/>
         <source>Vendor default display manager: %1 (derived from %2).</source>
         <translation>Valmistaja oletusnäytön hallinta: %1 (johdettu %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3653"/>
+        <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>No vendor default display manager could be derived from installed package evidence; restoring the configured manager %1.</source>
         <translation>Myyjän oletusnäytönhallintaa ei voitu johtaa asennetuista pakettitodisteista; konfiguroidun managerin %1 palauttaminen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3654"/>
+        <location filename="../src/MainWindow.cpp" line="3658"/>
         <source>Switching the graphical login manager from %1 to %2.</source>
         <translation>Vaihdetaan graafinen kirjautumishallinta %1:stä %2:ään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3655"/>
+        <location filename="../src/MainWindow.cpp" line="3659"/>
         <source>Corrected the stale X11 display-manager registry (it named %2) to the configured %1 binary.</source>
         <translation>Oikaistu X11-näytönhallintarekisteri (sen nimi on %2) on määritetty %1 binääri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3658"/>
+        <location filename="../src/MainWindow.cpp" line="3662"/>
         <source>PASS: dnf5 upgrade removes only the old kernel package(s) (%1) — accepted as in-place kernel replacement.</source>
         <translation>PASS: dnf5 päivitys poistaa vain vanhan ytimen paketti(s) (%1) .</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3659"/>
+        <location filename="../src/MainWindow.cpp" line="3663"/>
         <source>dnf5 repository metadata cache rewritten (cache fingerprint changed); reporting the metadata refresh as changed.</source>
         <translation>dnf5 arkiston metadata välimuistin uudelleenkirjoitettu (välimuistin sormenjälki muuttunut); metadatan päivitys muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3660"/>
+        <location filename="../src/MainWindow.cpp" line="3664"/>
         <source>PASS: dnf5 metadata cache refreshed (repository metadata cache is byte-identical).</source>
         <translation>PASS: dnf5 metadata välimuisti päivitetty (repository metadata välimuisti on byte-identtinen).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3661"/>
+        <location filename="../src/MainWindow.cpp" line="3665"/>
         <source>REFUSED: dnf5 simulation reported an unresolved or conflicting transaction.</source>
         <translation>EPÄÄMINEN: dnf5-simulaatio ilmoitti selvittämättömästä tai ristiriitaisesta tapahtumasta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3662"/>
+        <location filename="../src/MainWindow.cpp" line="3666"/>
         <source>REFUSED: dnf5 simulation proposes a package downgrade.</source>
         <translation>EPÄÄMINEN: dnf5-simulaatiossa ehdotetaan paketin vähentämistä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3663"/>
+        <location filename="../src/MainWindow.cpp" line="3667"/>
         <source>REFUSED: dnf5 simulation failed with exit code %1.</source>
         <translation>EPÄÄMISESTÄ: dnf5-simulaatio epäonnistui lähtökoodin %1 kanssa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3664"/>
+        <location filename="../src/MainWindow.cpp" line="3668"/>
         <source>REFUSED: dnf5 simulation reported a locked package database.</source>
         <translation>EPÄÄMINEN: dnf5-simulaatio ilmoitti lukitusta pakettitietokannasta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3665"/>
+        <location filename="../src/MainWindow.cpp" line="3669"/>
         <source>REFUSED: dnf5 simulation reported incomplete repository metadata.</source>
         <translation>EPÄÄMINEN: dnf5-simulaatio ilmoitti epätäydellisistä arkistometatiedoista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3666"/>
+        <location filename="../src/MainWindow.cpp" line="3670"/>
         <source>REFUSED: dnf5 upgrade would obsolete critical package &apos;%1&apos;.</source>
         <translation>EPÄÄMINEN: dnf5-päivitys olisi vanhentunut kriittinen paketti &quot;%1.&quot;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3667"/>
+        <location filename="../src/MainWindow.cpp" line="3671"/>
         <source>REFUSED: dnf5 reinstall would replace &apos;%1&apos;, which is not one of the reinstalled packages.</source>
         <translation>EPÄÄMINEN: dnf5 reinstall korvaisi &quot;%1:n,&quot; joka ei kuulu asennettuihin pakkauksiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3668"/>
+        <location filename="../src/MainWindow.cpp" line="3672"/>
         <source>REFUSED: dnf5 simulation proposes package removals.</source>
         <translation>EPÄÄMINEN: dnf5-simulaatiossa ehdotetaan pakettien poistamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3669"/>
+        <location filename="../src/MainWindow.cpp" line="3673"/>
         <source>REFUSED: dnf5 simulation would replace %1 packages (safety limit: %2).</source>
         <translation>EPÄÄMINEN: dnf5-simulaatio korvaisi %1-pakkaukset (turvallisuusraja: %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3670"/>
+        <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>REFUSED: dnf5 simulation reported an untrusted or missing package signature key.</source>
         <translation>EPÄÄMINEN: dnf5-simulaatio ilmoitti luottamattomasta tai puuttuvasta paketin allekirjoitusavaimesta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3671"/>
+        <location filename="../src/MainWindow.cpp" line="3675"/>
         <source>REFUSED: dnf5 simulation proposes %1 package changes (safety limit: %2).</source>
         <translation>EPÄÄMINEN: dnf5-simulaatiossa ehdotetaan %1-paketin muutoksia (turvallisuusraja: %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3672"/>
+        <location filename="../src/MainWindow.cpp" line="3676"/>
         <source>REFUSED: dnf5 simulation reported an error Boot Bitch does not recognize as safe.</source>
         <translation>EPÄÄMINEN: dnf5-simulaatio ilmoitti virheen Boot Bitch ei tunnista sitä turvalliseksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3673"/>
+        <location filename="../src/MainWindow.cpp" line="3677"/>
         <source>dnf5 preflight version: %1</source>
         <translation>dnf5-versio ennen lentoa: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3674"/>
+        <location filename="../src/MainWindow.cpp" line="3678"/>
         <source>SIMULATE/PREFLIGHT: dracut guarded per-kernel rebuild for %1 installed kernel(s) (single build per kernel; verified before any /boot write)</source>
         <translation>SIMULATE/PREFLIGHT: dracut vartioitu %1-ytimen uudelleenrakennettu (yksi rakenne ytimessä; todennettu ennen /boot kirjoitus)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3675"/>
+        <location filename="../src/MainWindow.cpp" line="3679"/>
         <source>dracut preflight version: %1</source>
         <translation>dracut esilentoversio: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3676"/>
+        <location filename="../src/MainWindow.cpp" line="3680"/>
         <source>e2fsck preen left uncorrected errors (exit code 4); running the confirmed forced repair pass.</source>
         <translation>e2fsck preen vasen korjaamaton virhe (poistumakoodi 4); käynnissä vahvistettu pakotettu korjauspassi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3677"/>
+        <location filename="../src/MainWindow.cpp" line="3681"/>
         <source>Annotating selected-system EFI entries with OS/model identity: %1 / %2 (PARTUUID %3).</source>
         <translation>Ilmoitetaan valittu järjestelmä EFI merkinnät OS / malli identiteetti: %1 / %2 (PARTUUID %3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3678"/>
+        <location filename="../src/MainWindow.cpp" line="3682"/>
         <source>EFI bootloader ID: %1</source>
         <translation>EFI bootloader ID: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3679"/>
+        <location filename="../src/MainWindow.cpp" line="3683"/>
         <source>PASS: EFI BootOrder already groups each drive&apos;s firmware destinations by normal use.</source>
         <translation>PASS: EFI BootOrder ryhmittää jo jokaisen aseman firmware kohteet normaaliin käyttöön.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3680"/>
+        <location filename="../src/MainWindow.cpp" line="3684"/>
         <source>PASS: EFI BootOrder grouped by drive; all retained firmware entries remain present.</source>
         <translation>PASS: EFI BootOrder ryhmitelty aseman mukaan; kaikki säilytetyt firmware merkinnät pysyvät läsnä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3681"/>
+        <location filename="../src/MainWindow.cpp" line="3685"/>
         <source>Grouping EFI BootOrder by drive and normal boot use: %1</source>
         <translation>EFI BootOrderin ryhmittely ajon ja normaalin boot-käytön avulla: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3682"/>
+        <location filename="../src/MainWindow.cpp" line="3686"/>
         <source>Clearing BootNext introduced during EFI repair.</source>
         <translation>Clearing BootNext otettiin käyttöön EFI korjaus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3683"/>
+        <location filename="../src/MainWindow.cpp" line="3687"/>
         <source>PASS: Boot%1 is first in BootOrder; all other entries were retained.</source>
         <translation>PASS: Boot%1 on ensimmäinen BootOrder; kaikki muut merkinnät pidettiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3684"/>
+        <location filename="../src/MainWindow.cpp" line="3688"/>
         <source>PASS: selected ESP firmware destinations reconciled; removed Boot%1.</source>
         <translation>PASS: Valitut ESP firmware kohteet sovitettu; poistettu Boot%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3685"/>
+        <location filename="../src/MainWindow.cpp" line="3689"/>
         <source>PASS: selected ESP firmware destinations are unique; no duplicate entries removed.</source>
         <translation>PASS: Valitut ESP-ohjelmistokohteet ovat ainutlaatuisia; kaksoismerkintää ei ole poistettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3686"/>
+        <location filename="../src/MainWindow.cpp" line="3690"/>
         <source>Removed firmware boot entry Boot%1.</source>
         <translation>Poistettu firmware boot enter Boot%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3687"/>
+        <location filename="../src/MainWindow.cpp" line="3691"/>
         <source>PASS: %1 firmware entry restored as Boot%2 on selected system ESP %3.</source>
         <translation>PASS: %1 firmware sisääntulo palautettu Boot%2 valitussa järjestelmässä ESP %3.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3688"/>
+        <location filename="../src/MainWindow.cpp" line="3692"/>
         <source>PASS: generic EFI firmware entry restored as Boot%1 on selected system ESP %2.</source>
         <translation>PASS: yleinen EFI firmware merkintä palautettu Boot%1 valitussa järjestelmässä ESP %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3689"/>
+        <location filename="../src/MainWindow.cpp" line="3693"/>
         <source>The firmware store is the volatile-NVRAM class (the -bios OVMF): the created entry Boot%1 is present on %2 with the MBR-style device path and the refreshed fallback loader is what boots this domain; the canonical entry&apos;s durability across power cycles cannot be verified on this store.</source>
         <translation>Firmware Store on haihtuva-NVRAM luokka (Bios OVMF): luotu merkintä Boot%1 on läsnä %2 kanssa MBR-tyylinen laitepolku ja virkistetty varakuormaaja on mitä saappaat tämä verkkotunnus; kanoninen sisääntulo kestävyys läpi tehosyklit ei voida tarkistaa tässä kaupassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3690"/>
+        <location filename="../src/MainWindow.cpp" line="3694"/>
         <source>EFI grouping did not retain Boot%1 first; re-promoting it once.</source>
         <translation>EFI-ryhmä ei säilyttänyt Boot%1:ää ensin; sen edistäminen uudelleen kerran.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3691"/>
+        <location filename="../src/MainWindow.cpp" line="3695"/>
         <source>EFI entry identity preserved while firmware ID changed: Boot%1 -&gt; Boot%2.</source>
         <translation>EFI-tietue säilyi, kun ohjelmistotunniste muuttui: Boot%1 -&gt; Boot%2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3692"/>
+        <location filename="../src/MainWindow.cpp" line="3696"/>
         <source>iPXE/WebFAI EFI loader is absent on selected system ESP; no recovery firmware entry was created.</source>
         <translation>iPXE/WebFAI EFI-kuormaajaa ei ole valitussa järjestelmässä ESP; palautusohjelmistoja ei ole luotu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3693"/>
+        <location filename="../src/MainWindow.cpp" line="3697"/>
         <source>iPXE/WebFAI EFI loader is present on the selected system ESP, but firmware variables are not writable; no recovery firmware entry was created.</source>
         <translation>iPXE/WebFAI EFI-kuormaaja on mukana valitussa järjestelmässä ESP, mutta firmware-muuttujat eivät ole kirjoitettavia; firmware-tiedostoa ei ole luotu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3694"/>
+        <location filename="../src/MainWindow.cpp" line="3698"/>
         <source>Repair-target EFI entry label preserved while loader changed: Boot%1 -&gt; Boot%2.</source>
         <translation>Korjaa kohde EFI merkintä etiketti säilytetään samalla kuormaaja muuttunut: Boot%1 -&gt; Boot%2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3695"/>
+        <location filename="../src/MainWindow.cpp" line="3699"/>
         <source>EFI Boot%1 already names selected model; leaving label &apos;%2&apos; unchanged.</source>
         <translation>EFI Boot%1 jo nimittää valitun mallin, jolloin etiketti &apos;%2&apos; ei muutu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3696"/>
+        <location filename="../src/MainWindow.cpp" line="3700"/>
         <source>EFI Boot%1 (%2) label updated to &apos;%3&apos; on selected system ESP only.</source>
         <translation>EFI Boot%1 (%2) - nimilappu päivitetty &quot;%3&quot; vain valitussa järjestelmässä ESP.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3697"/>
+        <location filename="../src/MainWindow.cpp" line="3701"/>
         <source>PASS: selected ESP EFI labels retain the drive model after final BootOrder maintenance.</source>
         <translation>PASS: Valitut ESP EFI tarrat säilyttävät ajomallin viimeisen BootSertder-huollon jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3698"/>
+        <location filename="../src/MainWindow.cpp" line="3702"/>
         <source>Selected EFI loader is present at %1, but firmware variables are not writable; no generic firmware entry was created.</source>
         <translation>Valittu EFI-kuormaaja on läsnä %1:ssä, mutta firmware-muuttujat eivät ole kirjoitettavia; geneerisiä firmware-ohjelmia ei luotu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3699"/>
+        <location filename="../src/MainWindow.cpp" line="3703"/>
         <source>PASS: EFI loader files verified under %1/EFI/%2</source>
         <translation>PASS: EFI-kuormaajatiedostot todennettu %1/EFI/%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3700"/>
+        <location filename="../src/MainWindow.cpp" line="3704"/>
         <source>Making Boot%1 the explicit default while preserving all other EFI entries: %2</source>
         <translation>Tehdään Boot%1:stä nimenomainen oletus säilyttäen samalla kaikki muut EFI-syötteet: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3701"/>
+        <location filename="../src/MainWindow.cpp" line="3705"/>
         <source>Multiple generic EFI entries already point to the selected system loader (%1); destination maintenance will retain one after the repair.</source>
         <translation>Useat yleiset EFI merkinnät osoittavat jo valittuun järjestelmäkuormaajaan (%1); määränpään huolto säilyttää yhden korjauksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3702"/>
+        <location filename="../src/MainWindow.cpp" line="3706"/>
         <source>Multiple iPXE/WebFAI entries already point to the selected system ESP (%1); destination maintenance will retain one after the repair.</source>
         <translation>Useat iPXE/WebFAI-merkinnät osoittavat jo valittuun ESP-järjestelmään (%1); kohdehuolto säilyttää yhden korjauksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3703"/>
+        <location filename="../src/MainWindow.cpp" line="3707"/>
         <source>Multiple TUXEDO UKI entries already point to the selected ESP (%1); destination maintenance will retain one after the repair.</source>
         <translation>Useat TUXEDO UKI merkinnät osoittavat jo valittuun ESP (%1); kohde huolto säilyttää yhden jälkeen korjaus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3704"/>
+        <location filename="../src/MainWindow.cpp" line="3708"/>
         <source>Selected EFI vendor directory has no primary loader; no generic firmware entry was created.</source>
         <translation>Valitussa EFI-toimittajahakemistossa ei ole ensisijaista laturia; geneerisiä firmware-ohjelmia ei luotu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3705"/>
+        <location filename="../src/MainWindow.cpp" line="3709"/>
         <source>KNOWN ISSUE: firmware NVRAM registration failed; retrying once as a file-only --no-nvram reinstall.</source>
         <translation>TIEDON NUMERO: firmware NVRAM -rekisteröinti epäonnistui; yritetään uudelleen kerran vain tiedostona -- no-nvram uudelleenasennukseen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3706"/>
+        <location filename="../src/MainWindow.cpp" line="3710"/>
         <source>EFI System Partition: %1 (%2)</source>
         <translation>EFI System Partition: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3707"/>
+        <location filename="../src/MainWindow.cpp" line="3711"/>
         <source>EFI registration mode: %1</source>
         <translation>EFI-rekisteröintitila: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3708"/>
+        <location filename="../src/MainWindow.cpp" line="3712"/>
         <source>EFI registration mode: Alpine --no-nvram install with helper-managed firmware entries (writable efivars: %1).</source>
         <translation>EFI-rekisteröintitila: Alpine --no-nvram asennusavulla ohjatut firmware-merkinnät (kirjoitettavat efivars: %1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3709"/>
+        <location filename="../src/MainWindow.cpp" line="3713"/>
         <source>Removing duplicate/legacy selected-ESP firmware destination Boot%1.</source>
         <translation>Poistaa kaksois-/legacy valittu-ESP firmware kohde Boot%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3710"/>
+        <location filename="../src/MainWindow.cpp" line="3714"/>
         <source>Renamed firmware boot entry Boot%1 to &apos;%2&apos;.</source>
         <translation>Nimetty firmware boot enter Boot%1 to &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3711"/>
+        <location filename="../src/MainWindow.cpp" line="3715"/>
         <source>Set EFI BootOrder to %1.</source>
         <translation>Aseta EFI BootOrder %1:ksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3712"/>
+        <location filename="../src/MainWindow.cpp" line="3716"/>
         <source>EFI BootOrder already matches the requested order %1.</source>
         <translation>EFI BootOrder vastaa jo pyydettyä tilausta %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3713"/>
+        <location filename="../src/MainWindow.cpp" line="3717"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
         <translation>EFI korjaus vain ennen lentoa: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3714"/>
+        <location filename="../src/MainWindow.cpp" line="3718"/>
         <source>EFI repair completed; simulating and regenerating the GRUB fallback configuration.</source>
         <translation>EFI korjaus valmis; simuloi ja uudistaa GRUB varakokoonpano.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3715"/>
+        <location filename="../src/MainWindow.cpp" line="3719"/>
         <source>Restoring reconciled BootNext: %1</source>
         <translation>Yhteensovitetun BootNextin palauttaminen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3716"/>
+        <location filename="../src/MainWindow.cpp" line="3720"/>
         <source>Restoring reconciled EFI BootOrder (all pre-existing entries retained): %1</source>
         <translation>Yhteensovitetun EFI BootOrderin palauttaminen (kaikki aiemmat merkinnät säilytetään): %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3717"/>
+        <location filename="../src/MainWindow.cpp" line="3721"/>
         <source>Restoring %1 firmware entry &apos;%2&apos; for PARTUUID %3 (EFI path %4).</source>
         <translation>Palautetaan %1-ohjelmiston merkintä &quot;%2&quot; PAPUUID %3:lle (EFI-polku %4).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3718"/>
+        <location filename="../src/MainWindow.cpp" line="3722"/>
         <source>Restoring missing %1 firmware entry on selected system ESP %2 as &apos;%3&apos; (%4).</source>
         <translation>Palautetaan puuttuva %1-ohjelmistomerkintä valitussa järjestelmässä ESP %2 nimellä &apos;%3&apos; (%4).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3719"/>
+        <location filename="../src/MainWindow.cpp" line="3723"/>
         <source>Restoring missing generic EFI firmware entry on selected system ESP %1 as &apos;%2&apos; (%3).</source>
         <translation>Palautetaan puuttuva yleinen EFI-ohjelmistomerkintä valitussa järjestelmässä ESP %1 nimellä &apos;%2&apos; (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3720"/>
+        <location filename="../src/MainWindow.cpp" line="3724"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
         <translation>Alpine EFI-stib korjaus luku vain ennen lentoa: PASS (%1, %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3721"/>
+        <location filename="../src/MainWindow.cpp" line="3725"/>
         <source>TUXEDO UKI firmware entry is absent for the selected system ESP; creating only that selected-system entry as &apos;%1&apos;.</source>
         <translation>TUXEDO UKI firmware -merkintä puuttuu valitusta järjestelmästä ESP; luodaan vain se valittu järjestelmämerkintä &quot;%1.&quot;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3722"/>
+        <location filename="../src/MainWindow.cpp" line="3726"/>
         <source>Writable UEFI efivars detected; first attempt will permit firmware registration.</source>
         <translation>Writable UEFI efivars havaittu; ensimmäinen yritys mahdollistaa firmware rekisteröinti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3723"/>
+        <location filename="../src/MainWindow.cpp" line="3727"/>
         <source>Writable UEFI efivars are unavailable; using the preflight-selected --no-nvram path.</source>
         <translation>Kirjoitettavat UEFI efivarit eivät ole käytettävissä; käytetään esilentoon valittua --nvram-polkua.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3724"/>
+        <location filename="../src/MainWindow.cpp" line="3728"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=%2 hint=%3</source>
         <translation>ESP-asennus: Auto-mount epäonnistui: kohde=%1 syy=%2 vihje= %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3725"/>
+        <location filename="../src/MainWindow.cpp" line="3729"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is not a block device on the selected target disk hint=%3</source>
         <translation>ESP-asennus: Auto-mount epäonnistui: tavoite=%1 syy = asennettu lähde %2 ei ole lohko laite valittu kohdelevy vihje = %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3726"/>
+        <location filename="../src/MainWindow.cpp" line="3730"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is %3, not FAT hint=%4</source>
         <translation>ESP-asennus: Auto-mount epäonnistui: tavoite=%1 syy = asennettu lähde %2 on %3, ei FAT vihje = %4</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3727"/>
+        <location filename="../src/MainWindow.cpp" line="3731"/>
         <source>ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3</source>
         <translation>ESP asennus siivous: asentamaton ro kerros tavoite=%1 lähde=%2 id=%3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3728"/>
+        <location filename="../src/MainWindow.cpp" line="3732"/>
         <source>ESP mount preflight: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 verdict=%6 leaked-ro=%7</source>
         <translation>ESP mount preflight: kohde=%1 pino=%2 top-source=%3 top-optiot=%4 top-id=%5 tuomio=%6 vuoto-ro=%7</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3729"/>
+        <location filename="../src/MainWindow.cpp" line="3733"/>
         <source>ESP mount: mounted target=%1 source=%2 method=%3</source>
         <translation>ESP-asennus: asennettu kohde=%1-lähde=%2-menetelmä=%3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3730"/>
+        <location filename="../src/MainWindow.cpp" line="3734"/>
         <source>Backed up the extlinux configuration under %1</source>
         <translation>Varmistettu extlinux-konfiguraatiolla %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3731"/>
+        <location filename="../src/MainWindow.cpp" line="3735"/>
         <source>PASS: extlinux candidate references %1 boot artifact(s) present in the target</source>
         <translation>PASS: extlinux ehdokas viittaa %1 boot artefact [s] läsnä kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3732"/>
+        <location filename="../src/MainWindow.cpp" line="3736"/>
         <source>PASS: running host default extlinux entry is LABEL %1 -&gt; LINUX %2 + INITRD %3.</source>
         <translation>PASS: käynnissä isäntä oletus extlinux merkintä on ETIKETTI %1 -&gt; LINUX %2 + INITRD %3.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3733"/>
+        <location filename="../src/MainWindow.cpp" line="3737"/>
         <source>Restored the pre-repair extlinux default configuration</source>
         <translation>Palautti extlinux:n oletusasetukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3734"/>
+        <location filename="../src/MainWindow.cpp" line="3738"/>
         <source>Extlinux default entry: label=%1 kernel=%2 action=set</source>
         <translation>Extlinux-oletusmerkintä: etiketti=%1-ydin=%2-toiminto=setti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3735"/>
+        <location filename="../src/MainWindow.cpp" line="3739"/>
         <source>Extlinux default entry: label=%1 kernel=%2 action=unchanged</source>
         <translation>Extlinux-oletussyöte: etiketti=%1-ytimen=%2-toiminto=muuttumaton</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3736"/>
+        <location filename="../src/MainWindow.cpp" line="3740"/>
         <source>PASS: /boot/extlinux.conf regenerated and verified; the boot sector was not written.</source>
         <translation>PASS: /boot/extlinux.conf regeneroitu ja tarkistettu; käynnistyssektoria ei ole kirjoitettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3737"/>
+        <location filename="../src/MainWindow.cpp" line="3741"/>
         <source>Restored the pre-repair extlinux configuration</source>
         <translation>Korjaa extlinux-kokoonpano</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3738"/>
+        <location filename="../src/MainWindow.cpp" line="3742"/>
         <source>SIMULATE/PREFLIGHT: extlinux configuration regeneration via %1 (overwrite=0 trial; no boot sector write)</source>
         <translation>SIMULATE/PREFLIGHT: extlinux:n konfiguraation regeneraatio %1:n avulla (korvaa=0 tutkimus; ei käynnistyssektorin kirjoitusta)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3739"/>
+        <location filename="../src/MainWindow.cpp" line="3743"/>
         <source>Fedora default entry: saved_entry=%1 resolves=%2 target=%3 action=set</source>
         <translation>Fedora-oletussyöte: tallennettu entry=%1 ratkaisee=%2-tavoite=%3-toiminto=asetettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3740"/>
+        <location filename="../src/MainWindow.cpp" line="3744"/>
         <source>Fedora default entry: saved_entry=%1 resolves=yes target=%2 action=set</source>
         <translation>Fedora-oletussyöte: saved entry=%1 ratkaisee=kyllä kohde=%2 toiminto=asetettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3741"/>
+        <location filename="../src/MainWindow.cpp" line="3745"/>
         <source>Fedora default entry: saved_entry=%1 resolves=yes target=%2 action=unchanged</source>
         <translation>Fedora-oletussyöte: tallennettu entry=%1 ratkaisee=kyllä kohde=%2 toiminto=muuttumaton</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3742"/>
+        <location filename="../src/MainWindow.cpp" line="3746"/>
         <source>Backed up Fedora GRUB2 configuration artifacts to %1.</source>
         <translation>Varmistin Fedora GRUB2:n konfiguraatioesineet %1: lle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3743"/>
+        <location filename="../src/MainWindow.cpp" line="3747"/>
         <source>PASS: Fedora GRUB2 configuration regenerated and verified.</source>
         <translation>PASS: Fedora GRUB2 asetus regeneroitu ja tarkistettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3744"/>
+        <location filename="../src/MainWindow.cpp" line="3748"/>
         <source>Restored the Fedora GRUB2 configuration artifacts from %1.</source>
         <translation>Palautti Fedora GRUB2-kokoonpanon %1:stä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3745"/>
+        <location filename="../src/MainWindow.cpp" line="3749"/>
         <source>SIMULATE/PREFLIGHT: generate Fedora GRUB2 configuration with --no-grubenv-update</source>
         <translation>SIMULATE/PREFLIGHT: luo Fedora GRUB2-asetukset -- no-grubenv-update</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3746"/>
+        <location filename="../src/MainWindow.cpp" line="3750"/>
         <source>PASS: Fedora GRUB2 trial configuration generated successfully.</source>
         <translation>PASS: Fedora GRUB2 kokeiluversio luotiin onnistuneesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3747"/>
+        <location filename="../src/MainWindow.cpp" line="3751"/>
         <source>Fedora default entry: grubenv keys other than saved_entry preserved (sha256 %1…).</source>
         <translation>Fedora oletusmerkintä: grubenv avaimet muut kuin tallennettu entry säilynyt (sha256 %1…).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3748"/>
+        <location filename="../src/MainWindow.cpp" line="3752"/>
         <source>PASS: Fedora initramfs for %1 rebuilt byte-identical; temporary build discarded.</source>
         <translation>PASS: Fedora initramfs %1 restructed byte-identical; väliaikainen rakentaa hylätty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3749"/>
+        <location filename="../src/MainWindow.cpp" line="3753"/>
         <source>PASS: Fedora initramfs rebuilt and verified for %1</source>
         <translation>PASS: Fedora initramfs uudelleenrakennettu ja tarkistettu %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3750"/>
+        <location filename="../src/MainWindow.cpp" line="3754"/>
         <source>File Copy %1: %2</source>
         <translation>Tiedostokopio %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3751"/>
+        <location filename="../src/MainWindow.cpp" line="3755"/>
         <source>File Copy changed diagnostic-relevant files.</source>
         <translation>Tiedostokopio muutti vianmääritykseen liittyviä tiedostoja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3752"/>
+        <location filename="../src/MainWindow.cpp" line="3756"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain valid.</source>
         <translation>Tiedostokopio ei muuttanut vianmääritykseen liittyvää tiedostojärjestelmää; välimuistin diagnostiikka on edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3753"/>
+        <location filename="../src/MainWindow.cpp" line="3757"/>
         <source>Simulation exit code for &apos;--fix-broken install&apos;: %1</source>
         <translation>Simulointi exit code for &quot;-fix-broken install&quot;: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3754"/>
+        <location filename="../src/MainWindow.cpp" line="3758"/>
         <source>Released the helper&apos;s read-only mount(s) of %1 before offline repair.</source>
         <translation>Vapautti %1:n luku-avainkiinnikkeet ennen offline-korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3755"/>
+        <location filename="../src/MainWindow.cpp" line="3759"/>
         <source>REPAIR: %1 (%2) on %3 (fstype=%4, uuid=%5, mount=%6)</source>
         <translation>KORJAUS: %1 (%2) on %3 (fstype=%4, uud=%5, mount=%6)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3756"/>
+        <location filename="../src/MainWindow.cpp" line="3760"/>
         <source>FAIL: file system repair (%1) reported unresolved issues for %2 (exit code %3).</source>
         <translation>FAIL: tiedostojärjestelmän korjaus (%1) ilmoitti ratkaisemattomia kysymyksiä %2 (poistumiskoodi %3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3757"/>
+        <location filename="../src/MainWindow.cpp" line="3761"/>
         <source>PASS: file system repair (%1) corrected errors on %2 (exit code %3).</source>
         <translation>PASS: tiedostojärjestelmän korjaus (%1) korjatut virheet %2 (poistumiskoodi %3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3758"/>
+        <location filename="../src/MainWindow.cpp" line="3762"/>
         <source>PASS: file system repair (%1) completed for %2 with exit code 0.</source>
         <translation>PASS: tiedostojärjestelmän korjaus (%1) valmis %2 kanssa exit koodi 0.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3759"/>
+        <location filename="../src/MainWindow.cpp" line="3763"/>
         <source>PASS: file system repair (%1) corrected errors on %2; a reboot is recommended before using the filesystem (exit code 2).</source>
         <translation>PASS: tiedostojärjestelmän korjaus (%1) korjatut virheet %2; uudelleenkäynnistys suositellaan ennen tiedostojärjestelmän käyttöä (poistumiskoodi 2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3760"/>
+        <location filename="../src/MainWindow.cpp" line="3764"/>
         <source>FAIL: file system repair (%1) timed out for %2 (exit code %3).</source>
         <translation>FAIL: tiedostojärjestelmän korjaus (%1) ajoitettu pois %2 (poistettu koodi %3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3761"/>
+        <location filename="../src/MainWindow.cpp" line="3765"/>
         <source>File system inspection found no resolvable scope filesystems (root, /boot, ESP and /home).</source>
         <translation>Tiedostojärjestelmän tarkastus ei löytänyt resoluutiotiedostojärjestelmiä (root, /boot, ESP ja / kotiin).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3762"/>
+        <location filename="../src/MainWindow.cpp" line="3766"/>
         <source>File system inspection started (read-only; no repair tool is invoked).</source>
         <translation>Tiedostojärjestelmän tarkastus aloitettiin (vain luku; korjaustyökalua ei käytetä).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3763"/>
+        <location filename="../src/MainWindow.cpp" line="3767"/>
         <source>WARNING: fstab %1 device %2 is not on the selected disk %3; excluded from the file system scope.</source>
         <translation>VAROITUS: fstab %1-laite %2 ei ole valitulla levyllä %3; jätetään tiedostojärjestelmän soveltamisalan ulkopuolelle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3764"/>
+        <location filename="../src/MainWindow.cpp" line="3768"/>
         <source>Captured complete firmware entry state before conventional GRUB EFI install: %1</source>
         <translation>Kaapattu täydellinen firmware sisääntulotila ennen tavanomaista GRUB EFI asennus: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3765"/>
+        <location filename="../src/MainWindow.cpp" line="3769"/>
         <source>SIMULATE/PREFLIGHT: GRUB EFI install target=%1 fs=%2 id=%3 mode=%4</source>
         <translation>SIMULATE/PREFLIGHT: GRUB EFI asenna kohde=%1 fs=%2 id=%3-tila=%4</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3766"/>
+        <location filename="../src/MainWindow.cpp" line="3770"/>
         <source>foreign-entry-added: %1</source>
         <translation>Suomeen lisätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3767"/>
+        <location filename="../src/MainWindow.cpp" line="3771"/>
         <source>foreign-entry-removed: %1</source>
         <translation>Ulkomailta poistuneet: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3768"/>
+        <location filename="../src/MainWindow.cpp" line="3772"/>
         <source>menu-entry-added: %1</source>
         <translation>Valikko lisätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3769"/>
+        <location filename="../src/MainWindow.cpp" line="3773"/>
         <source>GRUB menu entries added by the candidate: %1</source>
         <translation>GRUB valikko merkinnät lisätään ehdokas: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3770"/>
+        <location filename="../src/MainWindow.cpp" line="3774"/>
         <source>Using grub-mkconfig with an isolated output path for preflight.</source>
         <translation>grub-mkconfig:n käyttäminen erillisellä lähtöreitillä ennen lentoa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3772"/>
+        <location filename="../src/MainWindow.cpp" line="3776"/>
         <source>The saved boot menu entry %1 no longer exists in the regenerated menu; it was dropped from the saved order.</source>
         <translation>Tallennettu aloitusvalikko %1 ei ole enää olemassa regeneroidussa valikossa; se pudotettiin tallennetusta järjestyksestä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3773"/>
+        <location filename="../src/MainWindow.cpp" line="3777"/>
         <source>Re-applied the saved boot menu order after the GRUB regeneration (newly generated entries stay after the saved ones).</source>
         <translation>Sovelsi uudelleen tallennettua aloitusvalikon tilausta GRUB-regeneraation jälkeen (uusin tuotetut merkinnät pysyvät tallennettujen jälkeen).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3774"/>
+        <location filename="../src/MainWindow.cpp" line="3778"/>
         <source>The saved boot menu order could not be re-applied safely; the regenerated menu order was left unchanged.</source>
         <translation>Tallennettua aloitusvalikon järjestystä ei voitu soveltaa turvallisesti; regeneroitua valikon järjestystä ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3775"/>
+        <location filename="../src/MainWindow.cpp" line="3779"/>
         <source>Boot menu reordered to: %1 (the first entry is the boot default).</source>
         <translation>Saapasvalikko uudelleen tilattu: %1 (ensimmäinen merkintä on boot oletus).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3776"/>
+        <location filename="../src/MainWindow.cpp" line="3780"/>
         <source>The boot default still follows its own GRUB_DEFAULT rule (%1), not the reordered first entry.</source>
         <translation>Käynnistys oletus noudattaa edelleen omaa GRUB DEFAULT-sääntöä (%1), ei uusittua ensimmäistä merkintää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3777"/>
+        <location filename="../src/MainWindow.cpp" line="3781"/>
         <source>Updated the GRUB saved default to the reordered first entry (%1).</source>
         <translation>Päivitetty GRUB-tallennettu oletus tilattuun ensimmäiseen tietueeseen (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3778"/>
+        <location filename="../src/MainWindow.cpp" line="3782"/>
         <source>Note: the actual boot path is not this GRUB menu — the firmware/UKI entry boots first, so this reorder governs the GRUB menu only.</source>
         <translation>Huomaa: varsinainen käynnistyspolku ei ole tämä GRUB-valikko ... firmware/UKI-tulokengät ensin, joten tämä uudelleentilaus ohjaa vain GRUB-valikkoa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3779"/>
+        <location filename="../src/MainWindow.cpp" line="3783"/>
         <source>Boot menu order unchanged: %1.</source>
         <translation>Saapasvalikon tilaus ennallaan: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3780"/>
+        <location filename="../src/MainWindow.cpp" line="3784"/>
         <source>Setting the GRUB saved default to the reordered first entry (%1)</source>
         <translation>GRUB-tallennetun oletuksen asettaminen uudelleenjärjestettyyn ensimmäiseen tietueeseen (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3781"/>
+        <location filename="../src/MainWindow.cpp" line="3785"/>
         <source>PASS: GRUB configuration regenerated and verified.</source>
         <translation>PASS: GRUB konfiguraatio regeneroitu ja tarkistettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3782"/>
+        <location filename="../src/MainWindow.cpp" line="3786"/>
         <source>SIMULATE/PREFLIGHT: generate GRUB configuration to temporary session output</source>
         <translation>SIMULATE/PREFLIGHT: luo GRUB-konfiguraatio tilapäiseen istuntolähtöön</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3783"/>
+        <location filename="../src/MainWindow.cpp" line="3787"/>
         <source>KNOWN ISSUE: GRUB trial failed on a stale mapper path; retrying once after compatibility alias correction.</source>
         <translation>TUNTEMATON NUMERO: GRUB-koe epäonnistui väljällä karttapolulla; yritetään uudelleen kerran yhteensopivuuden jälkeen alias korjaus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3784"/>
+        <location filename="../src/MainWindow.cpp" line="3788"/>
         <source>Trial GRUB generation exit code: %1</source>
         <translation>Trial GRUB generation exit code: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3785"/>
+        <location filename="../src/MainWindow.cpp" line="3789"/>
         <source>PASS: GRUB trial configuration generated successfully.</source>
         <translation>PASS: GRUB kokeiluversio luotiin onnistuneesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3786"/>
+        <location filename="../src/MainWindow.cpp" line="3790"/>
         <source>Backed up the package selection and modprobe.d state to %1.</source>
         <translation>Paketin valinta ja modprobe.d tila %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3787"/>
+        <location filename="../src/MainWindow.cpp" line="3791"/>
         <source>Wrote the blacklist for the conflicting module %1.</source>
         <translation>Kirjoitti mustan listan ristiriitaisesta moduulista %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3788"/>
+        <location filename="../src/MainWindow.cpp" line="3792"/>
         <source>GPU driver install plan: %1</source>
         <translation>GPU-ajurin asennussuunnitelma: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3789"/>
+        <location filename="../src/MainWindow.cpp" line="3793"/>
         <source>Set the one-boot nomodeset next_entry (consumed automatically after one boot).</source>
         <translation>Aseta yhden saappaan nomodeset next entry (merkitty automaattisesti yhden bootin jälkeen).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3790"/>
+        <location filename="../src/MainWindow.cpp" line="3794"/>
         <source>GPU driver purge plan: %1</source>
         <translation>GPU-ajurin puhdistussuunnitelma: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3791"/>
+        <location filename="../src/MainWindow.cpp" line="3795"/>
         <source>Restored the package selection and modprobe.d state from %1.</source>
         <translation>Palautti paketin valinnan ja modprobe.d tila %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3792"/>
+        <location filename="../src/MainWindow.cpp" line="3796"/>
         <source>Backed up GRUB2 BIOS boot code (MBR, BIOS boot partition, i386-pc modules) to %1.</source>
         <translation>Varmistettu GRUB2 BIOS boot koodi (MBR, BIOS boot osio, i386-pc moduulit) %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3793"/>
+        <location filename="../src/MainWindow.cpp" line="3797"/>
         <source>NOTE: GRUB2 BIOS boot-code reinstall is only implemented for a mounted repair target; the running host stays config-only.</source>
         <translation>HUOMAUTUS: GRUB2 BIOS-käynnistyskoodi uudelleenasentaminen toteutetaan vain asennettu korjauskohde; käynnissä isäntä pysyy vain config-.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3794"/>
+        <location filename="../src/MainWindow.cpp" line="3798"/>
         <source>PASS: GRUB2 BIOS boot code reinstalled and verified (partition table byte-identical).</source>
         <translation>PASS: GRUB2 BIOS-käynnistyskoodi uudelleen asennettuna ja todennettuna (osittainen taulukko).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3795"/>
+        <location filename="../src/MainWindow.cpp" line="3799"/>
         <source>GRUB2 boot-code probe: MBR and BIOS boot partition contain a GRUB signature; config-only regeneration.</source>
         <translation>GRUB2-käynnistin: MBR ja BIOS-saappaan osio sisältää GRUB-allekirjoituksen; ainoastaan konfigin regeneraatio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3796"/>
+        <location filename="../src/MainWindow.cpp" line="3800"/>
         <source>REPAIR: reinstall GRUB2 BIOS boot code (%1 --target=i386-pc --boot-directory=/boot --recheck %2)</source>
         <translation>KORJAUS: Asenna uudelleen GRUB2 BIOS-käynnistyskoodi (%1 --tavoite=i386-kpl --boot-kansio=/boot -- tarkista %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3797"/>
+        <location filename="../src/MainWindow.cpp" line="3801"/>
         <source>Restored the GRUB2 BIOS boot code from %1.</source>
         <translation>Palautti GRUB2 BIOS-alkukoodin %1:stä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3798"/>
+        <location filename="../src/MainWindow.cpp" line="3802"/>
         <source>GRUB2 config-only reconciliation requested; the BIOS boot-code reinstall substage is skipped.</source>
         <translation>GRUB2:lta vaaditaan vain konfigurointia; BIOS-käynnistyskoodi uudelleenasennetaan alavaiheen ulkopuolelle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3799"/>
+        <location filename="../src/MainWindow.cpp" line="3803"/>
         <source>UEFI firmware detected; the GRUB2 BIOS boot-code reinstall substage is not applicable.</source>
         <translation>UEFI-ohjelmisto havaittu; GRUB2 BIOS-käynnistyskoodi uudelleen asentaa alavaiheen ei sovelleta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3800"/>
+        <location filename="../src/MainWindow.cpp" line="3804"/>
         <source>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
         <translation>Isäntä-pino Arch EFI luku vain ennen lentoa: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3801"/>
+        <location filename="../src/MainWindow.cpp" line="3805"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
         <translation>Isäntäkäynnistys TUXEDO UKI luku vain ennen lentoa: PASS (%1, %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3802"/>
+        <location filename="../src/MainWindow.cpp" line="3806"/>
         <source>Host command guard: firmware variables are read-only to package/kernel/vendor hooks; the helper owns explicit firmware registration.</source>
         <translation>Isännän komennon vartiointi: firmware-muuttujat luetaan vain paketti-/ydin-/koukkuihin; auttaja omistaa nimenomaisen firmware-rekisteröinnin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3803"/>
+        <location filename="../src/MainWindow.cpp" line="3807"/>
         <source>Creating host %1 firmware entry on %2 as &apos;%3&apos; (%4); existing host, repair, and foreign entries are untouched.</source>
         <translation>Luodaan isäntä %1 firmware merkintä %2 nimellä &apos;%3&apos; (%4); olemassa isäntä, korjaus, ja ulkomaiset merkinnät ovat koskemattomia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3804"/>
+        <location filename="../src/MainWindow.cpp" line="3808"/>
         <source>PASS: running host default EFI entry is Boot%1 on %2.</source>
         <translation>PASS: käynnissä isäntä oletus EFI merkintä on Boot%1 %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3805"/>
+        <location filename="../src/MainWindow.cpp" line="3809"/>
         <source>WARNING: host destination is group-writable; the copied files may be modified by the owning group: %1</source>
         <translation>VAROITUS: isäntäkohde on ryhmäkirjoitettava; kopioita voi muuttaa omistava ryhmä: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3806"/>
+        <location filename="../src/MainWindow.cpp" line="3810"/>
         <source>Host disk: %1</source>
         <translation>Käyttölevy: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3807"/>
+        <location filename="../src/MainWindow.cpp" line="3811"/>
         <source>Backed up running-host EFI loader files to %1 before the guarded reinstall.</source>
         <translation>Varmistettu käynnissä-host EFI lataaja tiedostot %1 ennen vartioitu uudelleen asentaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3808"/>
+        <location filename="../src/MainWindow.cpp" line="3812"/>
         <source>Canonical running-host EFI loader verified: %1 (%2) on %3.</source>
         <translation>Canonical juoksu-host EFI kuormain todennettu: %1 (%2) %3.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3809"/>
+        <location filename="../src/MainWindow.cpp" line="3813"/>
         <source>Host EFI read-only preflight: PASS (%1, %2, id=%3)</source>
         <translation>Isäntä EFI luku vain ennen lentoa: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3810"/>
+        <location filename="../src/MainWindow.cpp" line="3814"/>
         <source>EFI repair completed; regenerating the running host GRUB fallback configuration.</source>
         <translation>EFI korjaus valmis; regenerointi käynnissä isäntä GRUB varakokoonpano.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3811"/>
+        <location filename="../src/MainWindow.cpp" line="3815"/>
         <source>Restored the running-host EFI loader files from %1.</source>
         <translation>Palautti ajo-isäntä EFI-lataajan tiedostot %1:stä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3812"/>
+        <location filename="../src/MainWindow.cpp" line="3816"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
         <translation>Isäntä Alpine EFI-stib luku vain ennen lentoa: PASS (%1, %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3813"/>
+        <location filename="../src/MainWindow.cpp" line="3817"/>
         <source>Writable UEFI variables are unavailable; host maintenance will preserve files and BootOrder without firmware registration.</source>
         <translation>Kirjoitettavat UEFI-muuttujat eivät ole saatavilla; isäntähuolto säilyttää tiedostot ja BootSirder ilman firmware-rekisteröintiä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3814"/>
+        <location filename="../src/MainWindow.cpp" line="3818"/>
         <source>Host %1 entries %2 point to %3 on %4; keeping active entry Boot%5 and pruning the remaining duplicates.</source>
         <translation>Host %1 merkinnät %2 pisteen %3 %4; pitämällä aktiivinen merkintä Boot%5 ja karsimalla loput kaksoiskappaleet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3815"/>
+        <location filename="../src/MainWindow.cpp" line="3819"/>
         <source>Host EFI System Partition: %1 (%2) %3</source>
         <translation>Isäntä EFI System Partition: %1 (%2) %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3816"/>
+        <location filename="../src/MainWindow.cpp" line="3820"/>
         <source>Native running-host repair preflight: PASS</source>
         <translation>Native juoksu-host korjaus ennen lentoa: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3817"/>
+        <location filename="../src/MainWindow.cpp" line="3821"/>
         <source>All requested running-host repair stages completed successfully.</source>
         <translation>Kaikki vaaditut juoksu-host korjausvaiheet suoritettu onnistuneesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3818"/>
+        <location filename="../src/MainWindow.cpp" line="3822"/>
         <source>ROLLBACK: restored BootOrder=%1, but the firmware state differs from the pre-change capture:</source>
         <translation>ROLLBACK: palautettu Boot Order=%1, mutta firmware-tila eroaa ennen muutosta kaappaus:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3819"/>
+        <location filename="../src/MainWindow.cpp" line="3823"/>
         <source>CRITICAL: cannot detach the promoted host rollback mounts; refusing to rename Btrfs roots during recovery.</source>
         <translation>CRITICAINEN: ei voi irrottaa promoted isännän kaatumistelineitä; kieltäytyä nimeämästä Btrfs juuret uudelleen palautumisen aikana.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3820"/>
-        <location filename="../src/MainWindow.cpp" line="3996"/>
+        <location filename="../src/MainWindow.cpp" line="3824"/>
+        <location filename="../src/MainWindow.cpp" line="4000"/>
         <source>CRITICAL: could not determine the preserved root subvolume ID.</source>
         <translation>KRIITINEN: ei voitu määrittää säilynyttä juuri-alavolyymiä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3821"/>
+        <location filename="../src/MainWindow.cpp" line="3825"/>
         <source>CRITICAL: could not move the failed host rollback candidate out of @; refusing to promote the preserved root.</source>
         <translation>CRIITIC: Epäonnistunutta isäntäkandidaattia ei voitu siirtää pois @:stä, koska se kieltäytyi edistämästä säilynyttä juuria.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3822"/>
+        <location filename="../src/MainWindow.cpp" line="3826"/>
         <source>CRITICAL: could not move the nested @/.snapshots child back into the preserved root.</source>
         <translation>KRIITINEN: pesittyä lasta ei voitu siirtää takaisin säilyneeseen juureen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3823"/>
+        <location filename="../src/MainWindow.cpp" line="3827"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during host rollback recovery.</source>
         <translation>CRITICA: ei voitu asentaa uudelleen Btrfs-ylätason tiedostojärjestelmän luku-kirjoitusta isäntäkääntäjän palautuksen aikana.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3824"/>
-        <location filename="../src/MainWindow.cpp" line="4001"/>
+        <location filename="../src/MainWindow.cpp" line="3828"/>
+        <location filename="../src/MainWindow.cpp" line="4005"/>
         <source>CRITICAL: could not restore the previous Btrfs default subvolume.</source>
         <translation>CRITICAINEN: edellistä Btrfs-oletusosamäärää ei voitu palauttaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3825"/>
+        <location filename="../src/MainWindow.cpp" line="3829"/>
         <source>RUNNING-HOST SNAPSHOT ROLLBACK COMPLETE</source>
         <translation>RUNNING-Host snapshot rollback valmis</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3826"/>
+        <location filename="../src/MainWindow.cpp" line="3830"/>
         <source>ROLLBACK: created entry Boot%1 is active (BootCurrent/BootNext); it is retained but no longer promoted.</source>
         <translation>ROllBACK: luotu merkintä Boot%1 on aktiivinen (BootCurrent/BootNext); se säilytetään, mutta ei enää edistä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3827"/>
-        <location filename="../src/MainWindow.cpp" line="4002"/>
+        <location filename="../src/MainWindow.cpp" line="3831"/>
+        <location filename="../src/MainWindow.cpp" line="4006"/>
         <source>Creating writable rollback candidate %1</source>
         <translation>Luodaan kirjoitettava vastakanteen ehdokas %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3828"/>
+        <location filename="../src/MainWindow.cpp" line="3832"/>
         <source>RUNNING-HOST SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>RUNNING-HOST SNAPSHOT ROLLEBACK SKIPPED: vahvistuspyyntö hylättiin tai päättyi; muutoksia ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3829"/>
+        <location filename="../src/MainWindow.cpp" line="3833"/>
         <source>Host rollback default-subvolume update failed; automatically restoring the preserved root.</source>
         <translation>Host-rollback oletus-subvolyymi päivitys epäonnistui; automaattisesti palauttaa säilynyt root.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3830"/>
-        <location filename="../src/MainWindow.cpp" line="3990"/>
+        <location filename="../src/MainWindow.cpp" line="3834"/>
+        <location filename="../src/MainWindow.cpp" line="3994"/>
         <source>Restoring the separate /boot capture failed; automatically restoring the preserved root.</source>
         <translation>Erillisen /saappaan kaappauksen palauttaminen epäonnistui; säilyneen juuren palauttaminen automaattisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3831"/>
-        <location filename="../src/MainWindow.cpp" line="3991"/>
+        <location filename="../src/MainWindow.cpp" line="3835"/>
+        <location filename="../src/MainWindow.cpp" line="3995"/>
         <source>CRITICAL: the recovery could not restore the separate /boot capture.</source>
         <translation>KRITEETTI: talteenotto ei voinut palauttaa erillistä / saappaan kaappaus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3832"/>
+        <location filename="../src/MainWindow.cpp" line="3836"/>
         <source>Pre-rollback boot artifact fingerprints: fstab=%1 grub=%2 cmdline=%3 uki=%4</source>
         <translation>Esi-rollback-saappaan esineen sormenjäljet: fstab=%1-murska=%2 cmdline=%3 uki=%4</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3833"/>
+        <location filename="../src/MainWindow.cpp" line="3837"/>
         <source>Migrating nested @/.snapshots child subvolume into the promoted root.</source>
         <translation>Muuttaa pesitty @/.snapshots lapsen osavolyymi ylennetty juuri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3834"/>
+        <location filename="../src/MainWindow.cpp" line="3838"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
         <translation>Vaiheinen tila: uudelleen Säilytetään käynnissä oleva %1-juuri %2:nä ja siirretään aikaisempia lavastettuja juuria sivuun (se pysyy levyllä, ei enää tallennettua peruutuspistettä).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3835"/>
+        <location filename="../src/MainWindow.cpp" line="3839"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
         <translation>RUNNING-HOST ROLLBACKEL CANCEL TÄYDELLINEN: lavastettu %1 root oli lavastettu; seuraava uudelleenkäynnistys aloittaa alkuperäisen juuren.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3836"/>
+        <location filename="../src/MainWindow.cpp" line="3840"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
         <translation>RUNNING-HOST ROLLABack CANCEL: lavastettu rockback oli jo lavastamaton ... käynnissä oleva %1 root on btrfs oletusjuurta jälleen; mitään ei ollut vireillä eikä mikään ollut muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3837"/>
+        <location filename="../src/MainWindow.cpp" line="3841"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
         <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: vahvistuskehotus hylättiin tai päättyi; vaiheistettu paluu pysyy voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3838"/>
+        <location filename="../src/MainWindow.cpp" line="3842"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
         <translation>Mitään lavastettua juoksu-hyökkäystä ei havaittu; mikään ei muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3839"/>
+        <location filename="../src/MainWindow.cpp" line="3843"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
         <translation>Running-host peruuttaa suunnitelma: säilynyt %1 root palautetaan oletuksena %2 root; lavastettu juuri säilytetään aikaleimalla - epäonnistui - vaihenimi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3840"/>
+        <location filename="../src/MainWindow.cpp" line="3844"/>
         <source>HOST ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
         <translation>Host Rollback CANCEL ELVYTYS: edistää uudelleen lavastettu juuri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3841"/>
-        <location filename="../src/MainWindow.cpp" line="3862"/>
+        <location filename="../src/MainWindow.cpp" line="3845"/>
+        <location filename="../src/MainWindow.cpp" line="3866"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
         <translation>Un-stage epäonnistui; automaattisesti edistää vaiheistettu juuri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3842"/>
+        <location filename="../src/MainWindow.cpp" line="3846"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before reboot.</source>
         <translation>KRIITINEN: Uudelleen muotoiltu juurien täsmäytys epäonnistui myös. Manuaalinen käynnistys korjaus voidaan vaatia ennen uudelleenkäynnistystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3843"/>
-        <location filename="../src/MainWindow.cpp" line="3864"/>
+        <location filename="../src/MainWindow.cpp" line="3847"/>
+        <location filename="../src/MainWindow.cpp" line="3868"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
         <translation>KRITEETTI: ei voitu toistaa vaiheittaisen tilan epäonnistuttua.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3844"/>
-        <location filename="../src/MainWindow.cpp" line="3865"/>
+        <location filename="../src/MainWindow.cpp" line="3848"/>
+        <location filename="../src/MainWindow.cpp" line="3869"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
         <translation>PASS: vaiheistettua %1-juurta edistettiin uudelleen oletuksena; vaiheittaista paluuta jatketaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3845"/>
-        <location filename="../src/MainWindow.cpp" line="3866"/>
+        <location filename="../src/MainWindow.cpp" line="3849"/>
+        <location filename="../src/MainWindow.cpp" line="3870"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
         <translation>PASS: säilynyt pre-rollback root ja sen boot pino palautettiin; vaiheistettu rollback on peruutettu. Vaihettu juuri säilytettiin %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3846"/>
+        <location filename="../src/MainWindow.cpp" line="3850"/>
         <source>HOST ROLLBACK CANCEL: restoring the preserved pre-rollback root as the default.</source>
         <translation>HOST ROllBack CANCEL: palauttaa säilynyt pre-rollback root oletuksena.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3850"/>
+        <location filename="../src/MainWindow.cpp" line="3854"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
         <translation>TARGET ROLLABACK CANCEL TÄYDELLINEN: vaiheistettu %1 root oli lavastettu; korjauskohde aloittaa alkuperäisen juuren seuraavan kerran se käynnistyy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3851"/>
+        <location filename="../src/MainWindow.cpp" line="3855"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
         <translation>TARGET ROLLABACK CANCEL: lavastettu rockback oli jo lavastamaton ... alkuperäinen %1 root on btrfs oletusjuuri jälleen; mitään ei ollut vireillä eikä mikään muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3852"/>
+        <location filename="../src/MainWindow.cpp" line="3856"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
         <translation>TARGET ROLLBACK CANCEL SKIPPED: vahvistuskehotus hylättiin tai päättyi; vaiheittainen palautus on edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3853"/>
+        <location filename="../src/MainWindow.cpp" line="3857"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
         <translation>Lavastettua korjauskohdetta ei havaittu; mitään ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3857"/>
+        <location filename="../src/MainWindow.cpp" line="3861"/>
         <source>Repair-target rollback cancel plan: the /home opt-in swap will be restored with the root — the swapped /home subvolume %1 is removed and the preserved /home undo point %2 returns as the /home subvolume.</source>
         <translation>Korjaa-kohde peruuttaa: /home opt-in swap palautetaan juurella . Vaihdettu /home subvolume %1 poistetaan ja säilynyt /home peruuttaa pisteen %2 palaa /home subvolume.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3858"/>
+        <location filename="../src/MainWindow.cpp" line="3862"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
         <translation>WARN: /home-vaihtoa ei voitu palauttaa vaiheen aikana; säilynyt /home-vaihtopiste %1 pysyy levyllä ja /home pysyy vaihdettuna. Säilytetty peruutuspiste pitää alkuperäisen /home:n käytettävissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3859"/>
+        <location filename="../src/MainWindow.cpp" line="3863"/>
         <source>PASS: the /home opt-in swap was restored — the swapped /home subvolume %1 was removed and the preserved %2 undo point returns as the /home subvolume.</source>
         <translation>PASS: /home:n opt-in-swap palautettiin ... vaihdettu /home subvolume %1 poistettiin ja säilynyt %2:n peruutuspiste palautuu /home subvolume:ksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3860"/>
+        <location filename="../src/MainWindow.cpp" line="3864"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
         <translation>Korjaa-kohde peruuttaa suunnitelma: säilynyt %1 root palautetaan oletuksena %2 root; vaiheistettu juuri säilytetään aikaleimalla - epäonnistui- vaihe nimi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3861"/>
+        <location filename="../src/MainWindow.cpp" line="3865"/>
         <source>TARGET ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
         <translation>TAVOITE ROLLBACK CANCEL RECOVERY: edistää lavastettu juuri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3863"/>
+        <location filename="../src/MainWindow.cpp" line="3867"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before the target next boots.</source>
         <translation>KRIITINEN: Uudelleen muotoiltu juurien täsmäytys epäonnistui myös. Manuaalinen käynnistys korjaus voidaan vaatia ennen kohde saappaat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3867"/>
+        <location filename="../src/MainWindow.cpp" line="3871"/>
         <source>TARGET ROLLBACK CANCEL: restoring the preserved pre-rollback root as the default.</source>
         <translation>TARGET ROLLBACK CANCEL: säilyttää pre-rollback root oletuksena.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3868"/>
+        <location filename="../src/MainWindow.cpp" line="3872"/>
         <source>Host rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
         <translation>Isännän nousukandidaatin asennus/ennakko epäonnistui; säilynyt juuri palautuu automaattisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3869"/>
+        <location filename="../src/MainWindow.cpp" line="3873"/>
         <source>PASS: the original @ and its boot stack were restored automatically. Failed rollback candidate retained as %1.</source>
         <translation>PASS: alkuperäinen @ ja sen boot pino palautettiin automaattisesti. %1:nä pidetyssä varaehdokkaassa epäonnistuttiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3870"/>
+        <location filename="../src/MainWindow.cpp" line="3874"/>
         <source>CRITICAL: the original @ was restored, but its boot-stack reconciliation also failed. Manual boot repair is required before reboot.</source>
         <translation>CRIITIC: alkuperäinen @ palautettiin, mutta sen boot-stack sovittelu epäonnistui myös. Manuaalinen boot korjaus vaaditaan ennen uudelleenkäynnistystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3871"/>
-        <location filename="../src/MainWindow.cpp" line="4026"/>
+        <location filename="../src/MainWindow.cpp" line="3875"/>
+        <location filename="../src/MainWindow.cpp" line="4030"/>
         <source>CRITICAL: preserved root %1 is missing; refusing to move the active rollback candidate.</source>
         <translation>CRIITIC: säilynyt juuri %1 puuttuu; kieltäytyy siirtämästä aktiivinen rollback ehdokas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3872"/>
-        <location filename="../src/MainWindow.cpp" line="4075"/>
+        <location filename="../src/MainWindow.cpp" line="3876"/>
+        <location filename="../src/MainWindow.cpp" line="4079"/>
         <source>Previous root retained as: %1</source>
         <translation>Edellinen juuri säilytetään: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3873"/>
+        <location filename="../src/MainWindow.cpp" line="3877"/>
         <source>Promoted root: @ (subvolume ID %1); the running system keeps the previous root until reboot.</source>
         <translation>Edistetty root: @ (subvolume ID %1); käynnissä järjestelmä pitää edellisen root kunnes uudelleenkäynnistys.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3874"/>
+        <location filename="../src/MainWindow.cpp" line="3878"/>
         <source>HOST ROLLBACK RECOVERY: restoring the preserved pre-rollback @.</source>
         <translation>HOST ROllBACK REKISTERÖINTI: säilyttää pre-rollback @.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3875"/>
+        <location filename="../src/MainWindow.cpp" line="3879"/>
         <source>ROLLBACK: restored BootOrder=%1 and removed created entry Boot%2; firmware state equals the pre-change capture.</source>
         <translation>ROLLBACK: palautettu Käynnistysjärjestys=%1 ja poistettu luotu merkintä Boot%2; firmware tila on yhtä kuin ennen muutosta kaappaus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3876"/>
+        <location filename="../src/MainWindow.cpp" line="3880"/>
         <source>Running-host rollback selected: snapshot %1.</source>
         <translation>Running-host rockback valittu: tilannekuva %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3877"/>
+        <location filename="../src/MainWindow.cpp" line="3881"/>
         <source>Rollback source remains unchanged; the running host keeps the current root until reboot.</source>
         <translation>Rollback-lähde pysyy muuttumattomana; käynnissä oleva isäntä pitää nykyisen juuren käynnistymiseen asti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3878"/>
+        <location filename="../src/MainWindow.cpp" line="3882"/>
         <source>Selected rollback target: %1</source>
         <translation>Valittu varakohde: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3879"/>
+        <location filename="../src/MainWindow.cpp" line="3883"/>
         <source>Host rollback candidate failed post-switch validation/boot reconciliation; automatically restoring the preserved root.</source>
         <translation>Isäntärock-ehdokas epäonnistui kytkimen jälkeisessä validoinnissa/saappaan täsmäyttämisessä; säilynyt juuri palautuu automaattisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3880"/>
+        <location filename="../src/MainWindow.cpp" line="3884"/>
         <source>Host root component: %1 (%2)</source>
         <translation>Isännän juurikomponentti: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3881"/>
+        <location filename="../src/MainWindow.cpp" line="3885"/>
         <source>Host root mount: / (subvolume=%1)</source>
         <translation>Isännän juuriliitos: / (osatilavuus=%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3882"/>
+        <location filename="../src/MainWindow.cpp" line="3886"/>
         <source>FAIL: Running-host shell command was cancelled at an interactive prompt.</source>
         <translation>Suoritus-ohjain komento peruttiin interaktiivisella käskyllä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3883"/>
+        <location filename="../src/MainWindow.cpp" line="3887"/>
         <source>WARNING: Running-host shell command was declined at an interactive prompt (exit code %1); nothing was changed.</source>
         <translation>WARNING: Running-host-shell-komento hylättiin interaktiivisessa kehotteessa (poistumiskoodi %1); mitään ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3884"/>
+        <location filename="../src/MainWindow.cpp" line="3888"/>
         <source>Running-host shell exit code: %1</source>
         <translation>Running-host kuori exit koodi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3885"/>
+        <location filename="../src/MainWindow.cpp" line="3889"/>
         <source>FAIL: Running-host shell command (exit code %1)</source>
         <translation>FAIL: Running-host-shell-komento (poistumiskoodi %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3886"/>
+        <location filename="../src/MainWindow.cpp" line="3890"/>
         <source>PASS: Running-host shell command</source>
         <translation>PASS: Suoritus-ohjain komento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3887"/>
+        <location filename="../src/MainWindow.cpp" line="3891"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
         <translation>Isäntäkuvan inventaario ohitettu: %1 ei ole Btrfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3888"/>
+        <location filename="../src/MainWindow.cpp" line="3892"/>
         <source>Host TUXEDO UKI firmware entry already present: Boot%1 on %2.</source>
         <translation>Isäntä TUXEDO UKI firmware-merkintä on jo läsnä: Boot%1 on %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3889"/>
+        <location filename="../src/MainWindow.cpp" line="3893"/>
         <source>Host TUXEDO UKI file is present on %1, but firmware variables are not writable; host registration was not changed.</source>
         <translation>Isäntä TUXEDO UKI tiedosto on läsnä %1, mutta firmware muuttujat eivät ole kirjoitettavia; isäntä rekisteröinti ei muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3890"/>
+        <location filename="../src/MainWindow.cpp" line="3894"/>
         <source>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
         <translation>Isäntä TUXEDO UKI luku vain ennen lentoa: PASS (%1, %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3891"/>
+        <location filename="../src/MainWindow.cpp" line="3895"/>
         <source>PASS: host TUXEDO UKI firmware entry restored as Boot%1 on %2.</source>
         <translation>PASS: isäntä TUXEDO UKI firmware merkintä palautettu Boot%1 %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3892"/>
+        <location filename="../src/MainWindow.cpp" line="3896"/>
         <source>Restoring missing host TUXEDO UKI firmware entry on %1 as &apos;%2&apos;; existing host, repair, and foreign entries are untouched.</source>
         <translation>Palauttaa puuttuvat isäntä TUXEDO UKI firmware merkintä %1 &apos;%2&apos;; olemassa isäntä, korjaus, ja ulkomaiset merkinnät ovat koskemattomia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3893"/>
+        <location filename="../src/MainWindow.cpp" line="3897"/>
         <source>Running-host validation complete; no host files were changed.</source>
         <translation>Running-host validointi valmis; mitään isäntätiedostoja ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3894"/>
+        <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Running-host validation summary</source>
         <translation>Running-host validation -tiivistelmä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3895"/>
+        <location filename="../src/MainWindow.cpp" line="3899"/>
         <source>KNOWN ISSUE: %1 is missing; creating it instead of attempting an update.</source>
         <translation>TIEDON NUMERO: %1 puuttuu; luoda sen sijaan yrittää päivittää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3896"/>
+        <location filename="../src/MainWindow.cpp" line="3900"/>
         <source>PASS: initramfs %1 verified by mkinitfs -l build-input listing</source>
         <translation>PASS: initramfs %1 todentanut mkinitfs -l sisäänrakennettu listaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3897"/>
+        <location filename="../src/MainWindow.cpp" line="3901"/>
         <source>SIMULATE/PREFLIGHT: initramfs generation for %1 installed kernel(s)</source>
         <translation>SIMULATE/PREFLIGHT: initramfs-tuotanto asennetuille %1-ytimille</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3898"/>
+        <location filename="../src/MainWindow.cpp" line="3902"/>
         <source>PASS: trial initramfs build for %1</source>
         <translation>PASS: kokeilu initramfs rakentaa %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3899"/>
+        <location filename="../src/MainWindow.cpp" line="3903"/>
         <source>PASS: initramfs verified for %1</source>
         <translation>PASS: initramfs todennettu %1:lle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3900"/>
+        <location filename="../src/MainWindow.cpp" line="3904"/>
         <source>PASS: initramfs %1 verified by zcat/cpio listing</source>
         <translation>PASS: initramfs %1 todennettu zcat/cpio listaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3901"/>
+        <location filename="../src/MainWindow.cpp" line="3905"/>
         <source>KNOWN ISSUE: initrd.img-%1 is missing; creating it instead of attempting an update.</source>
         <translation>TIEDON NUMERO: initrd.img-%1 puuttuu; luoda sen sijaan yrittää päivittää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3902"/>
+        <location filename="../src/MainWindow.cpp" line="3906"/>
         <source>Kernel cleanup plan: removing %1 versioned kernel package(s): %2</source>
         <translation>Ytimen puhdistussuunnitelma: poistamalla %1 versioitu ytimen paketti(s): %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3903"/>
+        <location filename="../src/MainWindow.cpp" line="3907"/>
         <source>Installing the missing headers for the newest kernel: %1</source>
         <translation>Puuttuvien otsikoiden asentaminen uusimpaan ytimeen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3904"/>
+        <location filename="../src/MainWindow.cpp" line="3908"/>
         <source>Installing the repository-latest kernel image: %1</source>
         <translation>Varaston viimeisimmän ytimen kuvan asennus: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3905"/>
+        <location filename="../src/MainWindow.cpp" line="3909"/>
         <source>Orphaned kernel cleanup plan: removing the leftover on-disk components of kernel %1.</source>
         <translation>Orvon ytimen puhdistussuunnitelma: poistamalla jäljellä olevia osia ytimen %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3906"/>
+        <location filename="../src/MainWindow.cpp" line="3910"/>
         <source>Incomplete kernel removal plan: removing %2 versioned package(s) of kernel %1: %3</source>
         <translation>Puutteellisen kernelin poistosuunnitelma: poistetaan kernelin %1 %2 versioitua pakettia: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3907"/>
+        <location filename="../src/MainWindow.cpp" line="3911"/>
         <source>FAIL: a protected kernel package was removed by the transaction; restoring protected package(s): %1</source>
         <translation>FAIL: Suojattu ytimen paketti poistettiin tapahtuma; palauttaa suojattu paketti(s): %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3908"/>
+        <location filename="../src/MainWindow.cpp" line="3912"/>
         <source>Kernel reinstall plan: reinstalling %1 incomplete kernel package(s): %2</source>
         <translation>Ytimen asentaminen uudelleen: %1:n epätäydellisen ytimen paketti [s] asentaminen uudelleen: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3910"/>
+        <location filename="../src/MainWindow.cpp" line="3914"/>
         <source>The kernel removal completed; the target&apos;s unrelated half-configured package(s) %1 (their postinst failed) still need the Fix Broken Packages repair.</source>
         <translation>Ytimen poisto on valmis; kohteen asiaan liittymättömät puoliksi asennetut paketit %1 (niiden postinst epäonnistui) tarvitsevat edelleen korjauksen ”Korjaa rikkinäiset pakettiriippuvuudet”.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3911"/>
+        <location filename="../src/MainWindow.cpp" line="3915"/>
         <source>The %1 removal completed; the target&apos;s unrelated half-configured package(s) %2 (their postinst failed) still need the Fix Broken Packages repair.</source>
         <translation>%1:n poisto on valmis; kohteen asiaan liittymättömät puoliksi asennetut paketit %2 (niiden postinst epäonnistui) tarvitsevat edelleen korjauksen ”Korjaa rikkinäiset pakettiriippuvuudet”.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3916"/>
+        <location filename="../src/MainWindow.cpp" line="3920"/>
         <source>Removed the DKMS state of kernel %1 for module %2 version %3 (the removed kernel&apos;s lineage).</source>
         <translation>Poisti dkms tila ytimen %1 moduulin %2 versio %3 (poistetun ytimen sukulinja).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3917"/>
+        <location filename="../src/MainWindow.cpp" line="3921"/>
         <source>The DKMS lineage sweep for kernel %1 hit its bound; the remaining DKMS entries were left for review.</source>
         <translation>dkms-linjan pyyhkäisyyytimen %1:n osalta osui siihen; jäljellä olevat dkms-kirjaukset jätettiin tarkistettavaksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3918"/>
+        <location filename="../src/MainWindow.cpp" line="3922"/>
         <source>The DKMS lineage sweep for kernel %1 could not complete; the removal&apos;s absence proof will fail closed.</source>
         <translation>dkms-linjan pyyhkäisy ytimelle %1 ei onnistunut; poiston poissaolotodiste epäonnistuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3919"/>
+        <location filename="../src/MainWindow.cpp" line="3923"/>
         <source>Cleaning leftover on-disk components of removed kernel %1 (zombie cleanup)</source>
         <translation>Poistetun ytimen %1:n (zombien puhdistus) jäänteiden puhdistus levyllä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3921"/>
+        <location filename="../src/MainWindow.cpp" line="3925"/>
         <source>%1 lives on the root filesystem; no separate mount required</source>
         <translation>%1 elää juuritiedostojärjestelmässä; erillistä asennusta ei tarvita</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3922"/>
+        <location filename="../src/MainWindow.cpp" line="3926"/>
         <source>PASS: lsinitcpio verified %1 Arch initramfs image(s)</source>
         <translation>PASS: lsinitcpio todennettu %1 Arch initramfs kuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3923"/>
+        <location filename="../src/MainWindow.cpp" line="3927"/>
         <source>PASS: lsinitramfs verified /boot/initrd.img-%1</source>
         <translation>PASS: lsinitramfs todennettu /boot/initrd.img-%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3924"/>
+        <location filename="../src/MainWindow.cpp" line="3928"/>
         <source>PASS: lsinitrd verified %1</source>
         <translation>PASS: Lsinitrd todennettu %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3925"/>
+        <location filename="../src/MainWindow.cpp" line="3929"/>
         <source>LUKS target is already unlocked by existing mapper: %1</source>
         <translation>LUKS-kohde on jo avattu olemassa olevan mapper: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3926"/>
+        <location filename="../src/MainWindow.cpp" line="3930"/>
         <source>Mapper name: %1</source>
         <translation>Mapper-nimi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3927"/>
+        <location filename="../src/MainWindow.cpp" line="3931"/>
         <source>LUKS unlock complete. The mapper remains open for this recovery session.</source>
         <translation>LUKS-lukko valmis. Mapper on avoinna toipumisistuntoa varten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3928"/>
+        <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Unlocking LUKS target %1</source>
         <translation>Avataan LUKS-tavoite %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3929"/>
+        <location filename="../src/MainWindow.cpp" line="3933"/>
         <source>Downgrade the managed kernel metapackage(s) %1 to pin the surviving kernel</source>
         <translation>Alenna hallittua kernel-metapakettia [s] %1 elossa olevan kernel:n naulaamiseksi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3930"/>
+        <location filename="../src/MainWindow.cpp" line="3934"/>
         <source>REFUSED: the managed metapackage %1 was not downgraded to pin the surviving kernel %2.</source>
         <translation>EPÄÄMINEN: hallittua %1-metapakettia ei alennettu jäljellä olevan kernel %2:n kiinnittämiseksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3931"/>
+        <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>Remove the managed kernel metapackage(s) %1 with the removed kernel (they pin only the removed kernel and have no survivor-pinning version).</source>
         <translation>Poista hallinnoitu ytimen metapaketti [s) %1 poistettu ydin (ne pin vain poistettu ydin ja ei ole eloonjäänti-pinning versio).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3932"/>
+        <location filename="../src/MainWindow.cpp" line="3936"/>
         <source>Reaped the stray process(es) %1 that a failed stage left using the session mounts; the mounts release cleanly.</source>
         <translation>Reaped harhautusprosessi [es) %1 että epäonnistunut vaihe vasemmalle käyttäen istunto kiinnikkeet; liitokset vapauttaa siististi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3933"/>
+        <location filename="../src/MainWindow.cpp" line="3937"/>
         <source>Mandatory safety preflight: PASS</source>
         <translation>Pakollinen turvallisuus ennen lentoa: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3934"/>
+        <location filename="../src/MainWindow.cpp" line="3938"/>
         <source>Mapper compatibility: %1 already resolves to %2</source>
         <translation>Mapper yhteensopivuus: %1 jo ratkaisee %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3935"/>
+        <location filename="../src/MainWindow.cpp" line="3939"/>
         <source>Mapper compatibility: temporary %1 -&gt; %2</source>
         <translation>Mapper yhteensopivuus: väliaikainen %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3936"/>
+        <location filename="../src/MainWindow.cpp" line="3940"/>
         <source>SIMULATE/PREFLIGHT: mkinitcpio trial builds for %1 installed kernel(s)</source>
         <translation>SIMULATE/PREFLIGHT: mkinitcpio kokeilu rakentaa %1 asennettujen ytimet(s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3937"/>
+        <location filename="../src/MainWindow.cpp" line="3941"/>
         <source>PASS: trial mkinitcpio build for %1</source>
         <translation>PASS: kokeilu mkinitcpio rakentaa %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3938"/>
+        <location filename="../src/MainWindow.cpp" line="3942"/>
         <source>SIMULATE/PREFLIGHT: mkinitfs trial builds for %1 installed kernel(s)</source>
         <translation>SIMULATE/PREFLIGHT: mkinitfs-kokeilu rakentaa %1-asennettuun ytimeen(s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3939"/>
+        <location filename="../src/MainWindow.cpp" line="3943"/>
         <source>PASS: trial mkinitfs build for %1</source>
         <translation>PASS: tutkimus mkinitfs rakentaa %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3940"/>
+        <location filename="../src/MainWindow.cpp" line="3944"/>
         <source>Mounted target ESP discovered by GPT type: %1 at /boot/efi (%2)</source>
         <translation>Asennettu kohde ESP löydetty GPT-tyypillä: %1 at /boot/efi (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3941"/>
+        <location filename="../src/MainWindow.cpp" line="3945"/>
         <source>Mounted target %1 from %2 (%3)</source>
         <translation>Asennettu kohde %1 %2:stä (%3)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3942"/>
+        <location filename="../src/MainWindow.cpp" line="3946"/>
         <source>Mounting target %1 from %2 (%3)</source>
         <translation>Asennuskohde %1 %2:stä (%3)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3943"/>
+        <location filename="../src/MainWindow.cpp" line="3947"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
         <translation>Asennuskohteet Btrfs fstabin alatilavuudet (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3944"/>
+        <location filename="../src/MainWindow.cpp" line="3948"/>
         <source>Mounting target %1 from %2</source>
         <translation>Asennuskohde %1 %2:stä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3945"/>
+        <location filename="../src/MainWindow.cpp" line="3949"/>
         <source>No TUXEDO UKI builder detected; retaining the distribution&apos;s existing EFI layout.</source>
         <translation>TUXEDO UKI -rakentajaa ei ole havaittu; jakelun nykyinen EFI-asettelu säilytetään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3946"/>
+        <location filename="../src/MainWindow.cpp" line="3950"/>
         <source>FAIL: ntfsfix could not fully repair %1 (exit code %2); run Windows chkdsk /f for a real NTFS repair.</source>
         <translation>FAIL: ntffix ei pystynyt korjaamaan %1:ää (poistumiskoodi %2); suorita Windows chkdsk /f todellista NTFS korjausta varten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3947"/>
+        <location filename="../src/MainWindow.cpp" line="3951"/>
         <source>NOTE: ntfsfix only clears the NTFS dirty state; Windows chkdsk /f is required for a real NTFS repair.</source>
         <translation>HUOMAUTUS: ntffix puhdistaa vain NTFS:n likaisen tilan; Windows chkdsk /f tarvitaan todelliseen NTFS-korjaukseen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3948"/>
+        <location filename="../src/MainWindow.cpp" line="3952"/>
         <source>Orphaned kernel build/support cleanup plan: removing %1 package(s): %2</source>
         <translation>Orvon ytimen rakenne/tuki puhdistussuunnitelma: poistamalla %1-paketti(s): %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3949"/>
+        <location filename="../src/MainWindow.cpp" line="3953"/>
         <source>FAIL: orphaned kernel build/support removal exited %1</source>
         <translation>FAIL: orvon ytimen rakenne / tuki poisto poistettu %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3950"/>
+        <location filename="../src/MainWindow.cpp" line="3954"/>
         <source>Orphaned kernel headers cleanup plan: removing %1 header package(s): %2</source>
         <translation>Orvon ytimen otsakkeet puhdistus suunnitelma: poistamalla %1 otsakepaketti(s): %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3951"/>
+        <location filename="../src/MainWindow.cpp" line="3955"/>
         <source>FAIL: orphaned kernel headers removal exited %1; cleaning leftover header directories</source>
         <translation>FAIL: orvon ytimen otsakkeiden poisto poistunut %1; siivous ylijäämän otsakehakemistot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3952"/>
+        <location filename="../src/MainWindow.cpp" line="3956"/>
         <source>Ownership validation: %1:%2 maps to %3:%4 on both sides; preserving numeric ownership</source>
         <translation>Omistajuuden validointi: %1:%2 kartat %3:%4 molemmin puolin; numeerisen omistusoikeuden säilyttäminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3953"/>
+        <location filename="../src/MainWindow.cpp" line="3957"/>
         <source>Ownership validation: source %1:%2 (%3:%4) does not map identically on the destination side; using destination owner %5:%6</source>
         <translation>Omistajan validointi: lähde %1:%2 (%3:%4) ei kartalla identtisesti kohdepuolella; käyttäen kohdeomistajaa %5:%6</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3954"/>
+        <location filename="../src/MainWindow.cpp" line="3958"/>
         <source>Ownership policy: %1</source>
         <translation>Omistusoikeus: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3955"/>
+        <location filename="../src/MainWindow.cpp" line="3959"/>
         <source>Package backend %1 did not report a change status; treating the stage as changed.</source>
         <translation>Paketin taustaosa %1 ei ilmoittanut muutostilaa; käsittely vaiheessa muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3956"/>
+        <location filename="../src/MainWindow.cpp" line="3960"/>
         <source>SKIP: package backend %1 is not runnable for stage &apos;%2&apos;: %3</source>
         <translation>SKIP: Paketin taustaosa %1 ei ole käytettävissä vaiheessa &quot;%2&quot;: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3957"/>
+        <location filename="../src/MainWindow.cpp" line="3961"/>
         <source>Package backend %1 change status: %2</source>
         <translation>Paketin taustaosan %1 muutostila: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3958"/>
+        <location filename="../src/MainWindow.cpp" line="3962"/>
         <source>Package stage &apos;%1&apos;: running %2 runnable backend(s): %3</source>
         <translation>Pakettivaihe &apos;%1&apos;: käynnissä %2-juoksutettava taustaosa [s]: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3959"/>
+        <location filename="../src/MainWindow.cpp" line="3963"/>
         <source>PackageKit daemon is running; it is only a conflict while it holds package-manager locks or spawns apt/dpkg.</source>
         <translation>PakettiKit Daemon on käynnissä; se on vain ristiriita, kun sillä on paketti-manageri lukot tai spawns apt/dpkg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3960"/>
+        <location filename="../src/MainWindow.cpp" line="3964"/>
         <source>Arch pacman transaction completed successfully despite mirror fallback.</source>
         <translation>Arch pacman -tapahtuma suoritettu onnistuneesti huolimatta peilivarauksesta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3961"/>
+        <location filename="../src/MainWindow.cpp" line="3965"/>
         <source>WARN: pacman encountered %1 recoverable mirror retrieval failure(s).</source>
         <translation>WARN: pacman havaitsi %1:n palautuvan peilin hakuvirheen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3962"/>
+        <location filename="../src/MainWindow.cpp" line="3966"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
         <translation>PASS: Arch pacman tapahtuma ennen lentoa ratkaistu ilman poistoja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3963"/>
+        <location filename="../src/MainWindow.cpp" line="3967"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
         <translation>EPÄÄMINEN: pacman:ssä ennen lentoa ehdotetaan %1-paketteja (turvallisuusraja 1000).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3964"/>
+        <location filename="../src/MainWindow.cpp" line="3968"/>
         <source>REFUSED: pacman preflight reported repository, download or transaction integrity errors.</source>
         <translation>EPÄÄMINEN: pacman ennen lentoa raportoitu arkisto, lataus tai tapahtuma eheys virheet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3965"/>
+        <location filename="../src/MainWindow.cpp" line="3969"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
         <translation>EPÄÄMINEN: pacman ennen lentoa ehdottaa poistoja tai ratkaisemattomia riippuvuuksia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3966"/>
+        <location filename="../src/MainWindow.cpp" line="3970"/>
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
         <translation>Arch pacman tapahtumahiekkalaatikko valmistettu %1; kohdepaketti tietokantaa ei käytetä ennen lentoa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3967"/>
+        <location filename="../src/MainWindow.cpp" line="3971"/>
         <source>SIMULATE/PREFLIGHT: full Arch pacman transaction (sandboxed database/cache; no target packages will be changed)</source>
         <translation>SIMULATE/PREFLIGHT: koko Arch pacman-tapahtuma (Sandboxed database/cache; kohdepaketteja ei muuteta)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3968"/>
+        <location filename="../src/MainWindow.cpp" line="3972"/>
         <source>PASS: dnf5 metadata cache refreshed.</source>
         <translation>PASS: dnf5-metadatavälimuisti päivitetty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3969"/>
+        <location filename="../src/MainWindow.cpp" line="3973"/>
         <source>PASS: %1</source>
         <translation>PASS: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3970"/>
+        <location filename="../src/MainWindow.cpp" line="3974"/>
         <source>PASS: %1 completed through one full pacman transaction.</source>
         <translation>PASS: %1 suoritettu yhdellä täydellä pacman-tapahtumalla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3971"/>
+        <location filename="../src/MainWindow.cpp" line="3975"/>
         <source>PASS: Refresh package metadata</source>
         <translation>PASS: Päivitä paketin metatiedot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3972"/>
+        <location filename="../src/MainWindow.cpp" line="3976"/>
         <source>PASS: Refresh package metadata (package lists byte-identical; no repository index was fetched)</source>
         <translation>PASS: Päivitä pakettien metatiedot (pakettiluettelot byte-identiteetti; arkistoindeksiä ei noudettu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3973"/>
+        <location filename="../src/MainWindow.cpp" line="3977"/>
         <source>Host package-manager concurrency gate: PASS</source>
         <translation>Isäntäpaketti-hallintavaluutta portti: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3974"/>
+        <location filename="../src/MainWindow.cpp" line="3978"/>
         <source>Post-upgrade dpkg audit:</source>
         <translation>Korkea-asteen jälkeinen dpkg-tarkastus:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3975"/>
+        <location filename="../src/MainWindow.cpp" line="3979"/>
         <source>PREVIEW COMPLETE — no files were changed.</source>
         <translation>ENNAKKO TÄYDELLINEN</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3976"/>
+        <location filename="../src/MainWindow.cpp" line="3980"/>
         <source>PREVIEW: target destination directory would be created: %1</source>
         <translation>ENNAKKO: kohde kohdehakemisto luodaan: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3977"/>
+        <location filename="../src/MainWindow.cpp" line="3981"/>
         <source>Protected host check: PASS</source>
         <translation>Suojattu isäntätarkistus: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3978"/>
+        <location filename="../src/MainWindow.cpp" line="3982"/>
         <source>Scheduling running-host reboot through the system reboot command.</source>
         <translation>Käynnistetään järjestelmä uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3979"/>
+        <location filename="../src/MainWindow.cpp" line="3983"/>
         <source>Scheduling running-host reboot through OpenRC.</source>
         <translation>Suunnitelmia käynnissä-host käynnistää uudelleen OpenRC.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3980"/>
+        <location filename="../src/MainWindow.cpp" line="3984"/>
         <source>Scheduling running-host reboot through systemd.</source>
         <translation>Aikataulun mukaan isännät käynnistyvät uudelleen järjestelmällisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3981"/>
+        <location filename="../src/MainWindow.cpp" line="3985"/>
         <source>WARNING: refusing an unsafe target Btrfs mountpoint (not absolute): %1</source>
         <translation>VAROITUS: vaarallisen kohteen Btrfs asennuspiste (ei absoluuttinen): %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3982"/>
+        <location filename="../src/MainWindow.cpp" line="3986"/>
         <source>WARNING: refusing an unsafe target Btrfs subvolume mount path: %1</source>
         <translation>VAROITUS: vaarallisen kohteen Btrfs alavolyymi asennus polku: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3983"/>
+        <location filename="../src/MainWindow.cpp" line="3987"/>
         <source>WARNING: refusing an unsafe target %1 mount path: %2</source>
         <translation>VAROITUS: epäturvallisen kohteen %1 asennuspolku: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3984"/>
+        <location filename="../src/MainWindow.cpp" line="3988"/>
         <source>Remounting confirmed target filesystem read-write for file copy</source>
         <translation>Luodaan uudelleen vahvistettu kohdetiedostojärjestelmän lukukirjoitus tiedostokopiota varten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3985"/>
+        <location filename="../src/MainWindow.cpp" line="3989"/>
         <source>Remounting confirmed target root read-write</source>
         <translation>Palautetaan vahvistettu kohde juurilukukirjoitus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3986"/>
+        <location filename="../src/MainWindow.cpp" line="3990"/>
         <source>Remounting target data filesystem %1 read-write</source>
         <translation>Kohteen datatiedostojärjestelmän muuttaminen %1 lukukirjoitus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3987"/>
+        <location filename="../src/MainWindow.cpp" line="3991"/>
         <source>Remounting target %1 read-write</source>
         <translation>Korjataan kohdetta %1 lukukirjoitus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3988"/>
+        <location filename="../src/MainWindow.cpp" line="3992"/>
         <source>All requested repair stages completed successfully.</source>
         <translation>Kaikki vaaditut korjausvaiheet valmistuivat onnistuneesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3989"/>
+        <location filename="../src/MainWindow.cpp" line="3993"/>
         <source>Rollback boot-stack reconciliation: using simulation-first adaptive component workflows.</source>
         <translation>Rollback boot-stack täsmäytys: käyttämällä simulointi-ensimmäinen adaptiivinen komponentti työnkulkuja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3992"/>
+        <location filename="../src/MainWindow.cpp" line="3996"/>
         <source>Rollback candidate default-subvolume update failed; automatically restoring the preserved root.</source>
         <translation>Rollback ehdokas oletus-subvolyymi päivitys epäonnistui; automaattisesti palauttaa säilynyt juuri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3993"/>
+        <location filename="../src/MainWindow.cpp" line="3997"/>
         <source>Rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
         <translation>Rollback-ehdokkaan asennus/valmistelu epäonnistui; säilyneen juuren palauttaminen automaattisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3994"/>
+        <location filename="../src/MainWindow.cpp" line="3998"/>
         <source>Rollback candidate failed post-switch validation/boot reconciliation; automatically restoring the preserved root.</source>
         <translation>Rollback-ehdokas epäonnistui kytkimen jälkeisessä validoinnissa/saappaan täsmäyttämisessä; säilynyt juuri palautuu automaattisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3995"/>
+        <location filename="../src/MainWindow.cpp" line="3999"/>
         <source>CRITICAL: cannot detach promoted rollback mounts; refusing to rename Btrfs roots during recovery.</source>
         <translation>CRITICA: ei voi irrottaa promotoituja kaatumistelineitä, kieltäytyä nimeämästä Btrfs-juuria uudelleen palautumisen aikana.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3997"/>
+        <location filename="../src/MainWindow.cpp" line="4001"/>
         <source>CRITICAL: could not move failed rollback candidate out of @; refusing to promote the preserved root.</source>
         <translation>CRITICAINEN: ei voinut siirtää epäonnistunut rockback ehdokas pois @; kieltäytyä edistää säilynyt juuri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3998"/>
+        <location filename="../src/MainWindow.cpp" line="4002"/>
         <source>CRITICAL: could not move the nested .snapshots child back into the preserved root.</source>
         <translation>CRIITIC: ei voinut siirtää pesiytynyt . snapshots lapsi takaisin säilynyt juuri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3999"/>
+        <location filename="../src/MainWindow.cpp" line="4003"/>
         <source>CRITICAL: could not restore the /home opt-in swap during the preserved-root restore; the preserved /home undo point %1 remains on disk and /home stays swapped.</source>
         <translation>/home:n opt-in-vaihtoa ei voitu palauttaa säilytetyn juurien palauttamisen aikana; säilynyt /home:n perumispiste %1 pysyy levyllä ja /home pysyy vaihdettuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4000"/>
+        <location filename="../src/MainWindow.cpp" line="4004"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during rollback recovery.</source>
         <translation>CRITICA: Btrfs-ylätason tiedostojärjestelmän luku-kirjoitusta ei voitu asentaa uudelleen palautuksen aikana.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4003"/>
+        <location filename="../src/MainWindow.cpp" line="4007"/>
         <source>CRITICAL ROLLBACK FAILURE: could not restore original @ after default-subvolume failure. Do not reboot.</source>
         <translation>KRIITINEN ROLLBACK FILURE: ei voitu palauttaa alkuperäistä @ jälkeen oletus-subvolyymi vika. Älä käynnistä uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4004"/>
+        <location filename="../src/MainWindow.cpp" line="4008"/>
         <source>CRITICAL ROLLBACK FAILURE: automatic restoration was incomplete. Do not reboot until Btrfs/boot state is inspected manually.</source>
         <translation>KRIITINEN PYSÄKÖINTI: Automaattinen ennallistaminen oli kesken. Älä käynnistä uudelleen ennen kuin Btrfs/boot-tila on tarkastettu käsin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4005"/>
+        <location filename="../src/MainWindow.cpp" line="4009"/>
         <source>CRITICAL ROLLBACK FAILURE: could not restore original @ after candidate mount failure. Do not reboot.</source>
         <translation>CRIITIC ROLLBACK FILURE: ei voinut palauttaa alkuperäistä @ jälkeen ehdokas asentaa vikaa. Älä käynnistä uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4006"/>
+        <location filename="../src/MainWindow.cpp" line="4010"/>
         <source>Detaching target mounts before atomic @ name switch.</source>
         <translation>Irrotetaan kohteen liitokset ennen atomi@ nimikytkintä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4007"/>
+        <location filename="../src/MainWindow.cpp" line="4011"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored; failed candidate retained as %1.</source>
         <translation>ROLLBACK PYSYVÄSTI: alkuperäinen @ palautettu; epäonnistunut ehdokas valittu %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4008"/>
+        <location filename="../src/MainWindow.cpp" line="4012"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored after default-subvolume failure; failed candidate retained as %1.</source>
         <translation>ROLLBACK HALLINNOLLISESTI: alkuperäinen @ palautettu oletus-subvolyymi vika; epäonnistui ehdokas säilyttää %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4009"/>
+        <location filename="../src/MainWindow.cpp" line="4013"/>
         <source>ROLLBACK FAILED SAFELY: original @ and the captured /boot were restored; failed candidate retained as %1.</source>
         <translation>ROLLBACK HALLITTU: alkuperäinen @ ja kaapattu / saapas palautettiin; epäonnistunut ehdokas säilyttää %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4010"/>
+        <location filename="../src/MainWindow.cpp" line="4014"/>
         <source>CRITICAL ROLLBACK FAILURE: could not restore original @ or the /boot capture after a restore failure. Do not reboot.</source>
         <translation>KRIITINEN ROLLBACK FILURE: ei voitu palauttaa alkuperäistä @ tai /boot kaappaus jälkeen palauttaa vika. Älä käynnistä uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4011"/>
+        <location filename="../src/MainWindow.cpp" line="4015"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored after candidate mount failure; failed candidate retained as %1.</source>
         <translation>ROLLBACK HALLINNOLLISESTI: alkuperäinen @ palautettu jälkeen ehdokas asentaa vika; epäonnistui ehdokas säilyttää %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4012"/>
+        <location filename="../src/MainWindow.cpp" line="4016"/>
         <source>Rollback kernel %1 is missing initramfs before rebuild; update-initramfs will be asked to regenerate it.</source>
         <translation>Rollback-ytimen %1 puuttuu initramfs ennen jälleenrakentamista; update-initramfs pyydetään uudistamaan se.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4013"/>
+        <location filename="../src/MainWindow.cpp" line="4017"/>
         <source>Rollback kernel %1 has no matching modules directory.</source>
         <translation>Rollback-ytimen %1:ssä ei ole vastaavaa moduulihakemistoa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4014"/>
+        <location filename="../src/MainWindow.cpp" line="4018"/>
         <source>Rollback kernel pair before rebuild: %1</source>
         <translation>Rollback-ytimen pari ennen rakentamista: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4015"/>
+        <location filename="../src/MainWindow.cpp" line="4019"/>
         <source>Rollback kernel pair before rebuild: %1 (mkinitcpio flavor naming)</source>
         <translation>Rollback-ytimen pari ennen jälleenrakentamista: %1 (mkinitcpio makunimitys)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4016"/>
+        <location filename="../src/MainWindow.cpp" line="4020"/>
         <source>Migrating nested %1/.snapshots child subvolume into the promoted root.</source>
         <translation>%1/... snapshots lapsen osavolyymi promoted juuri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4017"/>
+        <location filename="../src/MainWindow.cpp" line="4021"/>
         <source>PASS: original @ and its boot stack were restored automatically. Failed rollback candidate retained as %1.</source>
         <translation>PASS: alkuperäinen @ ja sen boot pino palautettiin automaattisesti. %1:nä pidetyssä varaehdokkaassa epäonnistuttiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4018"/>
+        <location filename="../src/MainWindow.cpp" line="4022"/>
         <source>CRITICAL: original @ was restored, but its boot-stack reconciliation also failed. Manual boot repair is required before reboot.</source>
         <translation>CRIITIC: alkuperäinen @ palautettiin, mutta sen boot-stack sovittelu epäonnistui myös. Manuaalinen boot korjaus vaaditaan ennen uudelleenkäynnistystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4019"/>
+        <location filename="../src/MainWindow.cpp" line="4023"/>
         <source>Rollback preflight: snapshot root fstab is compatible with promoted @.</source>
         <translation>Rollback ennen lentoa: tilannekuva root fstab on yhteensopiva promoted @.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4020"/>
+        <location filename="../src/MainWindow.cpp" line="4024"/>
         <source>Rollback preflight: snapshot fstab has no root (/) entry.</source>
         <translation>Rollback ennen lentoa: kuvassa fstab ei ole juuria (/) merkintä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4021"/>
+        <location filename="../src/MainWindow.cpp" line="4025"/>
         <source>Rollback preflight: snapshot root fstab type is &apos;%1&apos;, not btrfs.</source>
         <translation>Rollback ennen lentoa: tilannekuva root fstab tyyppi on &apos;%1&apos;, ei btrfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4022"/>
+        <location filename="../src/MainWindow.cpp" line="4026"/>
         <source>Rollback preflight: snapshot fstab expects root subvolume &apos;%1&apos;, but transactional rollback promotes the selected snapshot to @.</source>
         <translation>Rollback ennen lentoa: tilannekuva fstab odottaa root subvolume &apos;%1&apos;, mutta transaktion palautus edistää valitun tilannekuvan @.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4023"/>
+        <location filename="../src/MainWindow.cpp" line="4027"/>
         <source>Rollback preflight: snapshot / fstab source cannot be resolved: %1</source>
         <translation>Perääntyminen ennen lentoa: tilannekuvaa / fstab-lähdettä ei voida ratkaista: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4024"/>
+        <location filename="../src/MainWindow.cpp" line="4028"/>
         <source>Rollback preflight: snapshot / fstab root source has an unsupported format: %1</source>
         <translation>Rollback ennen lentoa: kuva / ftab juurilähde on tueton muoto: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4025"/>
+        <location filename="../src/MainWindow.cpp" line="4029"/>
         <source>Rollback preflight: snapshot / fstab source resolves to %1 rather than selected root %2.</source>
         <translation>Rollback ennen lentoa: kuva / fstab-lähde ratkaisee %1:n eikä valitun juuri %2:n.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4027"/>
+        <location filename="../src/MainWindow.cpp" line="4031"/>
         <source>Preserved root name: %1</source>
         <translation>Säilötty juurinimi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4028"/>
+        <location filename="../src/MainWindow.cpp" line="4032"/>
         <source>WARNING: the restored @ preserved root is damaged (missing /etc/os-release); the @ name and default subvolume were restored, but boot-stack reconciliation was skipped. Failed rollback candidate retained as %1.</source>
         <translation>VAROITUS: @ säilynyt juuri on vaurioitunut (puuttuu /etc/os-release); @ nimi ja oletus alivolyymi palautettiin, mutta boot-stack täsmäytys ohitettiin. %1:nä pidetyssä varaehdokkaassa epäonnistuttiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4029"/>
+        <location filename="../src/MainWindow.cpp" line="4033"/>
         <source>PASS: promoted rollback root and boot stack validated.</source>
         <translation>PASS: edistää rockback root ja boot pino validoitu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4030"/>
+        <location filename="../src/MainWindow.cpp" line="4034"/>
         <source>ROLLBACK RECOVERY: restoring preserved pre-rollback @.</source>
         <translation>ROLLBACK ELVYTYS: säilyneen pre-rollback @.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4031"/>
+        <location filename="../src/MainWindow.cpp" line="4035"/>
         <source>Transactional rollback selected: snapshot %1 (%2).</source>
         <translation>Transaktiokäännös valittu: valokuva %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4032"/>
+        <location filename="../src/MainWindow.cpp" line="4036"/>
         <source>Rollback source snapshot will remain unchanged.</source>
         <translation>Rollback-lähdekuva pysyy ennallaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4034"/>
+        <location filename="../src/MainWindow.cpp" line="4038"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
         <translation>/home:n inclusion oped in: erillinen /home subvolume %1 vierii takaisin juuri (täydellinen semanttisuus; nykyinen subvolume on säilynyt kumouspisteenä).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4035"/>
+        <location filename="../src/MainWindow.cpp" line="4039"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
         <translation>/home: erillinen /home subvolume %1 ei ole osa tätä kääntöä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4036"/>
+        <location filename="../src/MainWindow.cpp" line="4040"/>
         <source>Preserving the separate /home subvolume %1 as the undo point %2.</source>
         <translation>Erillisen /home subvolume %1:n säilyttäminen poistopisteenä %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4037"/>
+        <location filename="../src/MainWindow.cpp" line="4041"/>
         <source>The /home subvolume %1 now rolls back with the promoted root (full-restore opt-in).</source>
         <translation>/home subvolume %1 rullaa nyt takaisin promoted root (full-reture opt-in).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4038"/>
+        <location filename="../src/MainWindow.cpp" line="4042"/>
         <source>Root component: %1 (%2)</source>
         <translation>Juurikomponentti: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4039"/>
+        <location filename="../src/MainWindow.cpp" line="4043"/>
         <source>Root component fallback: selected component %1 (%2) lacks /etc/os-release; resolved %3 (%4) from %5.</source>
         <translation>Juurikomponentin varaosa: valitusta %1:stä (%2) puuttuu /etc/os-release; ratkaistu %3 (%4) %5:stä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4040"/>
+        <location filename="../src/MainWindow.cpp" line="4044"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
         <translation>Kohderoot %1 on jo asennettu %2:ään; olemassa oleva asennus on hyväksytty vain luettavaksi istuntoon (ei toista asennusta yritetty).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4043"/>
+        <location filename="../src/MainWindow.cpp" line="4047"/>
         <source>The selected repair target root (%1) is damaged or missing /etc/os-release. A snapshot rollback is required — open the Snapshots tab and roll back to a recent snapshot.</source>
         <translation>Valittu korjauskohde juuri (%1) on vaurioitunut tai puuttuu /etc/os-release. Kuvan rollback vaaditaan Avaa Snapshots-välilehti ja vie takaisin viimeaikaiseen tilannekuvaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4044"/>
+        <location filename="../src/MainWindow.cpp" line="4048"/>
         <source>RPM missing-file repair: reinstalling %1 package(s) with missing files: %2</source>
         <translation>RPM puuttuva-tiedosto korjaus: asentaminen %1 paketti(s) puuttuvat tiedostot: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4045"/>
+        <location filename="../src/MainWindow.cpp" line="4049"/>
         <source>RPM missing-file detection: no missing package files; recording read-only dnf5 dependency-check evidence.</source>
         <translation>RPM:n puuttuva tiedostontunnistus: ei puuttuvia pakettitiedostoja; tallennetaan vain luettavia dnf5-tiedostoja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4046"/>
+        <location filename="../src/MainWindow.cpp" line="4050"/>
         <source>rpm preflight version: %1</source>
         <translation>rpm esilentoversio: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4047"/>
+        <location filename="../src/MainWindow.cpp" line="4051"/>
         <source>Running-host identity and boot-mount check: PASS</source>
         <translation>Running-host identiteetti ja boot-mount tarkistaa: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4048"/>
+        <location filename="../src/MainWindow.cpp" line="4052"/>
         <source>Security: host-to-repair copies keep -aHAX (modes, ownership and xattrs are copied from the trusted host source).</source>
         <translation>Turvallisuus: isäntä-korjaus kopiot pitää -aHAX (tilat, omistajuus ja xatters kopioidaan luotettava isäntä lähde).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4049"/>
+        <location filename="../src/MainWindow.cpp" line="4053"/>
         <source>Security: setuid/setgid bits and file capabilities are removed on repair-to-host copies.</source>
         <translation>Turvallisuus: setuid/setgid-bitit ja tiedoston ominaisuudet poistetaan korjauksesta isännöiksi -kopioilla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4050"/>
+        <location filename="../src/MainWindow.cpp" line="4054"/>
         <source>Selected EFI System Partition: %1 (%2) mounted at %3</source>
         <translation>Valittu EFI System Partition: %1 (%2) asennettuna %3:lle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4051"/>
+        <location filename="../src/MainWindow.cpp" line="4055"/>
         <source>SELinux enforcement: %1</source>
         <translation>Selinuxin valvonta: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4052"/>
+        <location filename="../src/MainWindow.cpp" line="4056"/>
         <source>SELinux status: %1</source>
         <translation>SELinux-status: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4053"/>
+        <location filename="../src/MainWindow.cpp" line="4057"/>
         <source>SELinux status: sestatus/getenforce are not installed in the target; recorded as unavailable.</source>
         <translation>SELinux status: sestatus/getenforce ei ole asennettu kohteeseen; tallennettu ei saatavilla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4054"/>
+        <location filename="../src/MainWindow.cpp" line="4058"/>
         <source>========================================</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4055"/>
+        <location filename="../src/MainWindow.cpp" line="4059"/>
         <source>Session log was NOT appended into the target: unsafe target log path.</source>
         <translation>Istunnon lokia EI ole liitetty kohteeseen: vaarallinen kohdelokin polku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4056"/>
+        <location filename="../src/MainWindow.cpp" line="4060"/>
         <source>Shell command changed diagnostic-relevant files.</source>
         <translation>Shell-komento muutti vianmääritykseen liittyviä tiedostoja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4057"/>
+        <location filename="../src/MainWindow.cpp" line="4061"/>
         <source>Shell command made no diagnostic-relevant filesystem change; cached diagnostics remain valid.</source>
         <translation>Shell-komento ei muuttanut vianmääritykseen liittyvää tiedostojärjestelmää; välimuistidiagnostiikka pysyy voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4058"/>
+        <location filename="../src/MainWindow.cpp" line="4062"/>
         <source>%1 reported nothing to do; no package or metadata change was applied, so cached diagnostics remain valid.</source>
         <translation>%1 ei ilmoittanut mitään tekemistä; pakettia tai metatietoja ei muutettu, joten välimuistidiagnostiikka on edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4059"/>
+        <location filename="../src/MainWindow.cpp" line="4063"/>
         <source>SIMULATE: apk %1 --simulate (no packages will be changed)</source>
         <translation>SIMULATE: apk %1 -- simuloidaan (paketteja ei muuteta)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4060"/>
+        <location filename="../src/MainWindow.cpp" line="4064"/>
         <source>SIMULATE: apt-get %1 (no packages will be changed)</source>
         <translation>SIMULATE: apt-get %1 (paketteja ei muuteta)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4061"/>
+        <location filename="../src/MainWindow.cpp" line="4065"/>
         <source>SIMULATE CORRECTION: %1</source>
         <translation>YKSINKERTAINEN KORJAUS: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4062"/>
+        <location filename="../src/MainWindow.cpp" line="4066"/>
         <source>SIMULATE: dnf5 %1 --assumeno (no packages will be changed)</source>
         <translation>SIMULATE: dnf5 %1 --assumeno (paketteja ei muuteta)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4063"/>
+        <location filename="../src/MainWindow.cpp" line="4067"/>
         <source>SIMULATE: apt-get --fix-broken install (no packages will be changed)</source>
         <translation>SIMULATE: apt-get --fix-broken install (paketteja ei muuteta)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4064"/>
+        <location filename="../src/MainWindow.cpp" line="4068"/>
         <source>Simulation exit code for &apos;%1&apos;: %2</source>
         <translation>&quot;%1&quot;:n simulointilähdön koodi: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4065"/>
+        <location filename="../src/MainWindow.cpp" line="4069"/>
         <source>WARNING: skipping unresolved Btrfs fstab entry %1 -&gt; %2</source>
         <translation>VAROITUS: ohitetaan ratkaisematon Btrfs fstab merkintä %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4066"/>
+        <location filename="../src/MainWindow.cpp" line="4070"/>
         <source>WARNING: skipping unresolved data fstab entry %1 -&gt; %2</source>
         <translation>VAROITUS: ratkaisemattomien tietojen ohittaminen fstab-tietue %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4067"/>
+        <location filename="../src/MainWindow.cpp" line="4071"/>
         <source>Target has snapper apt hooks; guarding the chroot shell against snapshots (temporary, read-only)</source>
         <translation>Kohde on napsija apt koukkuja; vartioi Chroot kuori vastaan valokuvia (tilapäinen, luku-vain)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4068"/>
+        <location filename="../src/MainWindow.cpp" line="4072"/>
         <source>WARNING: could not bind the read-only snapper guard over %1; the chroot shell continues without the snapshot kill-switch.</source>
         <translation>VAROITUS: %1:n päällä ei voitu sitoa vain lukunapsijasuojaa; ruskokuori jatkuu ilman kuvan tappokytkintä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4069"/>
+        <location filename="../src/MainWindow.cpp" line="4073"/>
         <source>Active writable root: @ (subvolume ID %1)</source>
         <translation>Aktiivinen kirjoitettava juuri: @ (subvolume ID %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4070"/>
+        <location filename="../src/MainWindow.cpp" line="4074"/>
         <source>Initramfs/UKI/GRUB reconciliation: PASS</source>
         <translation>Initramfs/UKI/GRUB täsmäytys: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4071"/>
+        <location filename="../src/MainWindow.cpp" line="4075"/>
         <source>Btrfs default subvolume now points to the promoted @.</source>
         <translation>Btrfs:n oletusalivolyymi osoittaa nyt ylennettyyn @.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4072"/>
+        <location filename="../src/MainWindow.cpp" line="4076"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
         <translation>Snapshot-inventaario valmis: %1-kuvake [s] löytyi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4073"/>
+        <location filename="../src/MainWindow.cpp" line="4077"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
         <translation>Snapshot inventory complete: %1 shothotworm(s) + %2 rollback backup(s) found.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4074"/>
+        <location filename="../src/MainWindow.cpp" line="4078"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
         <translation>Snapshot inventaario ohitettu: %1 ei ole Btrfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4076"/>
+        <location filename="../src/MainWindow.cpp" line="4080"/>
         <source>SNAPSHOT ROLLBACK COMPLETE</source>
         <translation>PALKKAUS PELASTETTU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4077"/>
+        <location filename="../src/MainWindow.cpp" line="4081"/>
         <source>SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>SNAPSHOT ROLLBACK SKIPPED: vahvistuspyyntö hylättiin tai päättyi; muutoksia ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4078"/>
+        <location filename="../src/MainWindow.cpp" line="4082"/>
         <source>MANUAL SNAPSHOT SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>MANUAALINEN SNAPSHOT SKIPPED: vahvistuspyyntö hylättiin tai päättyi; muutoksia ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4079"/>
+        <location filename="../src/MainWindow.cpp" line="4083"/>
         <source>Manual snapshot created on %1: one single-type &apos;Boot Bitch manual snapshot&apos; was added to the snapshot store.</source>
         <translation>%1:ssä luotu manuaalinen kuvakuva: yksi tyyppi &apos;Boot Bitch manuaalinen valokuva&apos; lisättiin kuvastokauppaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4082"/>
+        <location filename="../src/MainWindow.cpp" line="4086"/>
         <source>SNAPSHOT DELETE SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>SNAPSHOT DELETE SKIPPED: vahvistuspyyntö hylättiin tai päättyi; muutoksia ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4083"/>
+        <location filename="../src/MainWindow.cpp" line="4087"/>
         <source>Snapshot %1 deleted.</source>
         <translation>Snapshot %1 poistettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4084"/>
+        <location filename="../src/MainWindow.cpp" line="4088"/>
         <source>Snapshot %1 was already gone; nothing was deleted.</source>
         <translation>Snapshot %1 oli jo poissa; mitään ei poistettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4085"/>
+        <location filename="../src/MainWindow.cpp" line="4089"/>
         <source>Snapshot %1 could not be deleted: snapper refused it (exit code %2).</source>
         <translation>Snapshot %1:ää ei voitu poistaa: snapper kieltäytyi siitä (poistuskoodi %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4086"/>
+        <location filename="../src/MainWindow.cpp" line="4090"/>
         <source>Snapshot %1: snapper reported success but the snapshot is still in the store; the outcome is recorded as a failure.</source>
         <translation>Snapshot %1: snapper ilmoitti onnistuneensa, mutta tilannekuva on edelleen varastossa; tulos kirjataan vikana.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4087"/>
+        <location filename="../src/MainWindow.cpp" line="4091"/>
         <source>Snapshot deletion complete: %1 deleted, %2 already gone, %3 failed.</source>
         <translation>Snapshot poisto valmis: %1 poistettu, %2 jo poissa, %3 epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4088"/>
+        <location filename="../src/MainWindow.cpp" line="4092"/>
         <source>Snapshot deletion partially completed: %1 deleted, %2 already gone, %3 failed.</source>
         <translation>Snapshot poisto osittain valmis: %1 poistettu, %2 jo poissa, %3 epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4092"/>
+        <location filename="../src/MainWindow.cpp" line="4096"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
         <translation>Snapshot %1:tä ei voida poistaa: se on aktiivisesti lavastettu rollback-kuvake .</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4093"/>
+        <location filename="../src/MainWindow.cpp" line="4097"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
         <translation>Lavastettu kääntötila on olemassa, mutta sen lähdekuvaa id ei voitu ratkaista; vaiheistettua kuvaa ei ole suojattu poistamiselta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4094"/>
+        <location filename="../src/MainWindow.cpp" line="4098"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
         <translation>Lavastettu takaisinvienti valmistui, mutta sen lähdekuvaa ei voitu jatkaa; vaiheistettua kuvaa ei ole suojattu poistolta ennen kuin tietue on kirjoitettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4095"/>
+        <location filename="../src/MainWindow.cpp" line="4099"/>
         <source>Selected snapshot: %1</source>
         <translation>Valittu kuvakuva: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4096"/>
+        <location filename="../src/MainWindow.cpp" line="4100"/>
         <source>Source snapshot retained unchanged.</source>
         <translation>Lähdekuva säilyi ennallaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4097"/>
+        <location filename="../src/MainWindow.cpp" line="4101"/>
         <source>The Snapper root configuration already exists in this scope; no changes were made.</source>
         <translation>Snapper-juurikokoonpano on jo olemassa tässä laajuudessa; muutoksia ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4098"/>
+        <location filename="../src/MainWindow.cpp" line="4102"/>
         <source>Creating the initial Snapper root configuration.</source>
         <translation>Luodaan alkuperäinen Snapper juurikokoonpano.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4099"/>
+        <location filename="../src/MainWindow.cpp" line="4103"/>
         <source>The initial Snapper root configuration and the .snapshots store were created on %1.</source>
         <translation>Alkuperäinen Snapper juuri kokoonpano ja .snapshots tallentaa luotiin %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4100"/>
+        <location filename="../src/MainWindow.cpp" line="4104"/>
         <source>Snapshot configuration declined; nothing was changed.</source>
         <translation>Kuvat eivät muuttuneet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4101"/>
+        <location filename="../src/MainWindow.cpp" line="4105"/>
         <source>Creating the missing .snapshots snapshot store (the Snapper root configuration already exists).</source>
         <translation>Luodaan puuttuvat .snapshots kuvakaappaus tallentaa (Snapper root asetus on jo olemassa).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4102"/>
+        <location filename="../src/MainWindow.cpp" line="4106"/>
         <source>The .snapshots snapshot store was created on %1 (the Snapper root configuration already existed).</source>
         <translation>.snapshots kuvasto tallentaa luotiin %1 (Snapper juuri kokoonpano jo olemassa).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4103"/>
+        <location filename="../src/MainWindow.cpp" line="4107"/>
         <source>Installing the missing snapshot prerequisite package(s): %1</source>
         <translation>Puuttuva tilannekuvan ennakkoedellytyspaketti [s]: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4104"/>
+        <location filename="../src/MainWindow.cpp" line="4108"/>
         <source>Creating the first snapshot in the new store.</source>
         <translation>Luon ensimmäisen kuvan uudessa kaupassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4105"/>
+        <location filename="../src/MainWindow.cpp" line="4109"/>
         <source>Snapshot enablement complete on %1: the packages, the initial Snapper root configuration, the .snapshots store and the first snapshot are in place.</source>
         <translation>Snapshot mahdollistaa täydellinen %1: paketit, alkuperäinen Snapper juuri kokoonpano, .snapshots tallentaa ja ensimmäinen tilannekuva ovat paikallaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4106"/>
+        <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>Num Lock early boot declined; nothing was changed.</source>
         <translation>Num Lockin varhainen saapas laski; mikään ei muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4107"/>
+        <location filename="../src/MainWindow.cpp" line="4111"/>
         <source>Num Lock early boot is already enabled; nothing was changed.</source>
         <translation>Num Lock on jo käytössä; mikään ei muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4110"/>
+        <location filename="../src/MainWindow.cpp" line="4114"/>
         <source>The Num Lock module was written into the %1 initramfs integration.</source>
         <translation>Num Lock -moduuli kirjoitettiin %1 initramfs -integrointiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4111"/>
+        <location filename="../src/MainWindow.cpp" line="4115"/>
         <source>The Alpine mkinitfs initramfs carries no boot-time hook mechanism; the Num Lock payload is included but the initrd-side execution has no supported hook point — the console stage rides the OpenRC fallback instead.</source>
         <translation>Alpinen mkinitfs-initramfsissa ei ole käynnistyksenaikaista hook-mekanismia; Num Lock -sisältö on mukana, mutta initrd-puolen suorituksella ei ole tuettua hook-pistettä — konsolivaihe käyttää sen sijaan OpenRC-varajärjestelyä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4112"/>
+        <location filename="../src/MainWindow.cpp" line="4116"/>
         <source>Num Lock early boot enabled: the module is integrated into the %1 initramfs and the initrd image(s) rebuilt.</source>
         <translation>Num Lock varhaisen käynnistyksen käytössä: moduuli on integroitu %1 initramfs ja initrd-kuvat uudelleenrakennettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4113"/>
+        <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>The change takes effect at the next boot — reboot and re-run the diagnostic to confirm.</source>
         <translation>Muutos tulee voimaan seuraavan boot ... Käynnistä uudelleen ja suorita diagnostiikka uudelleen vahvistaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4114"/>
+        <location filename="../src/MainWindow.cpp" line="4118"/>
         <source>The OpenRC numlock service is enabled and started — the console login shows Num Lock on from the next login.</source>
         <translation>openrc-numlock-palvelu on käytössä ja käynnistynyt . Konsolin kirjautuminen näyttää Num Lockin seuraavan kirjautumisen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4115"/>
+        <location filename="../src/MainWindow.cpp" line="4119"/>
         <source>The mkinitcpio Num Lock drop-in was written with the derived hook order.</source>
         <translation>mkinitcpio Num Lock pudotus oli kirjoitettu johdettu koukku järjestyksessä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4116"/>
+        <location filename="../src/MainWindow.cpp" line="4120"/>
         <source>The Num Lock payload was placed by the repair (the installed package predates it).</source>
         <translation>Num Lock kuorma oli sijoitettu korjaus (asennuspaketti on ennen sitä).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4117"/>
+        <location filename="../src/MainWindow.cpp" line="4121"/>
         <source>CRITICAL: the detected root subvolume name is missing; refusing to restore the preserved root instead of guessing a name.</source>
         <translation>CRITICA: Havaittu subvolume nimi puuttuu; kieltäytyy palauttamasta säilynyt juuri sijaan arvata nimeä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4118"/>
+        <location filename="../src/MainWindow.cpp" line="4122"/>
         <source>Sources: %1</source>
         <translation>Lähteet: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4119"/>
+        <location filename="../src/MainWindow.cpp" line="4123"/>
         <source>Removed leaked Boot Bitch session mount at %1 (source=%2)</source>
         <translation>Poistettu vuotanut Boot Bitch-istuinasennus %1:ssä (lähde=%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4120"/>
+        <location filename="../src/MainWindow.cpp" line="4124"/>
         <source>Removed propagated Boot Bitch session mount copy at %1 (source=%2, namespace pid=%3)</source>
         <translation>Poistettiin levinnyt Boot Bitch -istunnon liitoskopio kohteessa %1 (lähde=%2, nimiavaruuden pid=%3)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4121"/>
+        <location filename="../src/MainWindow.cpp" line="4125"/>
         <source>Removed a leftover Boot Bitch session artifact at %1 (%2)</source>
         <translation>Poisti jäljelle jäävän Boot Bitch- istunnon esineen %1:stä (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4122"/>
+        <location filename="../src/MainWindow.cpp" line="4126"/>
         <source>Kept the Boot Bitch session artifact at %1 (%2)</source>
         <translation>Säilytti Boot Bitch- istunnon esineen %1:ssä (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4123"/>
+        <location filename="../src/MainWindow.cpp" line="4127"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
         <translation>Kohde /dev: Yksityiset kirjoitettavat tmpf:t, jotka on asutettu palautusisännästä yksityisellä devptillä osoitteessa /dev/pts; käynnissä oleva isäntä /dev ja sen ptyt eivät muutu tai vuoda.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4124"/>
+        <location filename="../src/MainWindow.cpp" line="4128"/>
         <source>Target disk: %1</source>
         <translation>Kohdelevy: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4125"/>
+        <location filename="../src/MainWindow.cpp" line="4129"/>
         <source>Target root mount: %1 (subvolume=%2)</source>
         <translation>Kohde juuriliitos: %1 (subvolyymi=%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4126"/>
+        <location filename="../src/MainWindow.cpp" line="4130"/>
         <source>TRY exit code: %1 (%2)</source>
         <translation>Kokeile poistumiskoodi: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4127"/>
+        <location filename="../src/MainWindow.cpp" line="4131"/>
         <source>TRY: %1</source>
         <translation>Kokeile: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4128"/>
+        <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>PASS: TUXEDO UKI root/LUKS/subvolume binding verified.</source>
         <translation>PASS: TUXEDO UKI root/LUKS/subvolyymisitoutuminen todennettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4129"/>
+        <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Captured complete firmware entry state before UKI rebuild: %1</source>
         <translation>Kaapattu täydellinen firmware sisääntulotila ennen UKI uudelleen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4130"/>
+        <location filename="../src/MainWindow.cpp" line="4134"/>
         <source>TUXEDO UKI cmdline: %1</source>
         <translation>TUXEDO UKI cmdline: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4131"/>
+        <location filename="../src/MainWindow.cpp" line="4135"/>
         <source>TUXEDO UKI embedded kernel: %1</source>
         <translation>TUXEDO UKI sulautettu ydin: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4132"/>
+        <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>PASS: existing TUXEDO UKI validated for %1 on selected ESP %2; no replacement image was needed.</source>
         <translation>PASS: nykyinen TUXEDO UKI validoitu %1 valitulle ESP %2:lle; korvaavaa kuvaa ei tarvittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4133"/>
+        <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>KNOWN ISSUE: UKI kernel is stale; vendor UKI rebuild will correct it.</source>
         <translation>TIEDON NUMERO: UKI ydin on kulunut; toimittaja UKI jälleenrakentaminen korjaa sen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4134"/>
+        <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>TUXEDO UKI layout detected; simulating/prereflighting the vendor boot path before rebuild.</source>
         <translation>TUXEDO UKI:n ulkoasu havaittu; simuloidaan/esitellään myyjän käynnistyspolkua ennen jälleenrakentamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4135"/>
+        <location filename="../src/MainWindow.cpp" line="4139"/>
         <source>TUXEDO UKI LUKS guard preflight: luks_uuid=%1 findmnt=%2</source>
         <translation>TUXEDO UKI LUKS vartiointi ennen lentoa: luks uuid=%1 findmnt=%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4136"/>
+        <location filename="../src/MainWindow.cpp" line="4140"/>
         <source>TUXEDO UKI LUKS findmnt guard installed; redirects the vendor LUKS-detection probe to the selected target&apos;s unlocked mapper.</source>
         <translation>TUXEDO UKI LUKS löytösuoja asennettu; ohjaa myyjän LYKS-tunnistusanturin valitun kohteen lukitsemattomaan mapperiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4137"/>
+        <location filename="../src/MainWindow.cpp" line="4141"/>
         <source>TUXEDO UKI LUKS findmnt guard skipped: %1</source>
         <translation>TUXEDO UKI LUKS löydettiin: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4138"/>
+        <location filename="../src/MainWindow.cpp" line="4142"/>
         <source>Resolved target LUKS UUID %2 from backing device %1.</source>
         <translation>Selvitetty kohde LUKS UUID %2 taustalaitteesta %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4139"/>
+        <location filename="../src/MainWindow.cpp" line="4143"/>
         <source>Target LUKS UUID unresolved: %1</source>
         <translation>Kohde LUKS UUID ratkaisematon: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4140"/>
+        <location filename="../src/MainWindow.cpp" line="4144"/>
         <source>KNOWN ISSUE: newest TUXEDO kernel %1 has no matching initramfs; rebuilding initramfs before UKI.</source>
         <translation>TIEDON NUMERO: uusin TUXEDO ydin %1 ei ole yhteensopiva initramfs; jälleenrakentaminen initramfs ennen UKI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4141"/>
+        <location filename="../src/MainWindow.cpp" line="4145"/>
         <source>Writable UEFI variables/efibootmgr are unavailable; UKI file rebuild will proceed without BootOrder restoration.</source>
         <translation>Kirjoitettavat UEFI-muuttujat / efibootmgr eivät ole käytettävissä; UKI-tiedoston uudelleenrakentaminen jatkuu ilman BootSerderin palauttamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4142"/>
+        <location filename="../src/MainWindow.cpp" line="4146"/>
         <source>WARNING: objcopy could not inspect the rebuilt UKI .uname section.</source>
         <translation>VAROITUS: objcopy ei voinut tarkastaa uudelleen rakennettu UKI .uname osa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4143"/>
+        <location filename="../src/MainWindow.cpp" line="4147"/>
         <source>UKI preflight: current embedded kernel=%1; target newest kernel=%2</source>
         <translation>UKI ennen lentoa: nykyinen upotettu ydin=%1; kohde uusin ydin=%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4144"/>
+        <location filename="../src/MainWindow.cpp" line="4148"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
         <translation>PASS: TUXEDO UKI ennen lentoa edellytykset täyttyvät.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4145"/>
+        <location filename="../src/MainWindow.cpp" line="4149"/>
         <source>PASS: TUXEDO UKI rebuilt for %1 on selected ESP %2</source>
         <translation>PASS: TUXEDO UKI uudelleenrakennettu %1 valitulle ESP %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4146"/>
+        <location filename="../src/MainWindow.cpp" line="4150"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
         <translation>TUXEDO UKI korjaus luku vain ennen lentoa: PASS (%1, %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4147"/>
+        <location filename="../src/MainWindow.cpp" line="4151"/>
         <source>PASS: vendor UKI command produced a changed TUX.EFI image.</source>
         <translation>PASS: Myyjä UKI komento tuotti muuttunut TUX.EFI kuva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4148"/>
+        <location filename="../src/MainWindow.cpp" line="4152"/>
         <source>TUXEDO UKI vendor builder raw output (exit code %1), last 15 lines:</source>
         <translation>TUXEDO UKI myyjän rakentaja raakatuotos (poistettu koodi %1), viimeiset 15 riviä:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4149"/>
+        <location filename="../src/MainWindow.cpp" line="4153"/>
         <source>TUXEDO UKI vendor script LUKS-detection block (lines 54-73):</source>
         <translation>TUXEDO UKI myyjän script LUKS-tunnistuskatkos (linjat 54-73):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4150"/>
+        <location filename="../src/MainWindow.cpp" line="4154"/>
         <source>TUXEDO UKI vendor script not found: %1</source>
         <translation>TUXEDO UKI myyjän komentosarjaa ei löytynyt: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4151"/>
+        <location filename="../src/MainWindow.cpp" line="4155"/>
         <source>TUXEDO UKI vendor script identity: %1</source>
         <translation>TUXEDO UKI -toimittajan skriptinimi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4152"/>
+        <location filename="../src/MainWindow.cpp" line="4156"/>
         <source>KNOWN ISSUE: vendor UKI command left TUX.EFI stale (embedded %1, newest %2); rebuilding directly with ukify.</source>
         <translation>Tuntematon NUMERO: toimittaja UKI komento vasemmalle TUX.EFI umpikuja (sulatettu %1, uusin %2); jälleenrakentaminen suoraan utify.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4153"/>
+        <location filename="../src/MainWindow.cpp" line="4157"/>
         <source>WARNING: vendor UKI command completed without changing TUX.EFI; the existing image will be validated against the selected target before this repair is reported successful.</source>
         <translation>VAROITUS: Myyjä UKI-komento valmistunut ilman muutoksia TUX.EFI; nykyinen kuva validoidaan valitun kohteen mukaan ennen kuin tämä korjaus ilmoitetaan onnistuneeksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4154"/>
+        <location filename="../src/MainWindow.cpp" line="4158"/>
         <source>/boot: %1</source>
         <translation>/boot: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4155"/>
+        <location filename="../src/MainWindow.cpp" line="4159"/>
         <source>/boot/efi: %1</source>
         <translation>/boot/efi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4156"/>
+        <location filename="../src/MainWindow.cpp" line="4160"/>
         <source>Validation complete; no target files were changed.</source>
         <translation>Validointi valmis; kohdetiedostoja ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4157"/>
+        <location filename="../src/MainWindow.cpp" line="4161"/>
         <source>/etc/crypttab: %1</source>
         <translation>/etc/cryptab: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4158"/>
+        <location filename="../src/MainWindow.cpp" line="4162"/>
         <source>ESP mount candidate: %1</source>
         <translation>ESP-asennuskandidaatti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4159"/>
+        <location filename="../src/MainWindow.cpp" line="4163"/>
         <source>/etc/fstab: %1</source>
         <translation>/etc/fstab: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4160"/>
+        <location filename="../src/MainWindow.cpp" line="4164"/>
         <source>GRUB config: %1</source>
         <translation>GRUB config: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4161"/>
+        <location filename="../src/MainWindow.cpp" line="4165"/>
         <source>Supported modifying backend: %1</source>
         <translation>Tuettu muokkaustaustaosa: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4162"/>
+        <location filename="../src/MainWindow.cpp" line="4166"/>
         <source>OS: %1</source>
         <translation>OS: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4163"/>
+        <location filename="../src/MainWindow.cpp" line="4167"/>
         <source>Root: %1</source>
         <translation>Juuri: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4164"/>
+        <location filename="../src/MainWindow.cpp" line="4168"/>
         <source>Root filesystem: %1</source>
         <translation>Juuritiedostojärjestelmä: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4165"/>
+        <location filename="../src/MainWindow.cpp" line="4169"/>
         <source>Root fs: %1</source>
         <translation>Juurifs: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4166"/>
+        <location filename="../src/MainWindow.cpp" line="4170"/>
         <source>Repair root mount source: %1</source>
         <translation>Korjaa juuriasennuslähde: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4167"/>
+        <location filename="../src/MainWindow.cpp" line="4171"/>
         <source>Root subvolume: %1</source>
         <translation>Juuriosamäärä: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4168"/>
+        <location filename="../src/MainWindow.cpp" line="4172"/>
         <source>Validation summary</source>
         <translation>Validoinnin yhteenveto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4169"/>
+        <location filename="../src/MainWindow.cpp" line="4173"/>
         <source>Vendor command completed successfully: %1</source>
         <translation>Valmistajakomento suoritettu onnistuneesti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4170"/>
+        <location filename="../src/MainWindow.cpp" line="4174"/>
         <source>Repair-to-host capability scan: xattr inspection tooling is unavailable; the rsync security.capability filter was applied and trusted.</source>
         <translation>Korjaus-to-host kyky skannaus: xattr tarkastus työkalut ei ole saatavilla; rsync turvallisuus. käyttökykysuodatinta käytettiin ja luotettiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4171"/>
+        <location filename="../src/MainWindow.cpp" line="4175"/>
         <source>PASS: zpool scrub clean; clearing pool error counters with zpool clear.</source>
         <translation>PASS: zpool pesu puhdas; clearing allas virhelaskurit zpool selkeä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4178"/>
+        <location filename="../src/MainWindow.cpp" line="4182"/>
         <source>Alpine apk audit --system (missing-file detection)</source>
         <translation>Alpine apk -auditointijärjestelmä (puuttuvan tiedoston havaitseminen)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4179"/>
+        <location filename="../src/MainWindow.cpp" line="4183"/>
         <source>Alpine apk info --who-owns (%1 missing files)</source>
         <translation>Alpine apk info -- kuka-owns (%1 puuttuvat tiedostot)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4180"/>
+        <location filename="../src/MainWindow.cpp" line="4184"/>
         <source>Arch pacman full transaction preflight</source>
         <translation>Arch pacman koko tapahtuma ennen lentoa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4181"/>
+        <location filename="../src/MainWindow.cpp" line="4185"/>
         <source>Build and verify Fedora initramfs for %1 (temporary output only)</source>
         <translation>Rakenna ja varmista Fedora initramfs %1:lle (vain nykyulostulo)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4182"/>
+        <location filename="../src/MainWindow.cpp" line="4186"/>
         <source>Check Alpine grub-install availability/version</source>
         <translation>Tarkista Alpine grub-install:n saatavuus/versio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4183"/>
+        <location filename="../src/MainWindow.cpp" line="4187"/>
         <source>Check grub-install availability/version</source>
         <translation>Tarkista grub-install:n saatavuus/versio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4185"/>
+        <location filename="../src/MainWindow.cpp" line="4189"/>
         <source>Complete interrupted package configuration before correction</source>
         <translation>Keskeytä pakettien konfigurointi ennen korjausta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4186"/>
+        <location filename="../src/MainWindow.cpp" line="4190"/>
         <source>Create missing initramfs for %1</source>
         <translation>Luo puuttuva initramfs %1: lle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4187"/>
+        <location filename="../src/MainWindow.cpp" line="4191"/>
         <source>dnf5 dependency check (read-only evidence)</source>
         <translation>dnf5-riippuvuustarkastus (vain luettavat todisteet)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4188"/>
+        <location filename="../src/MainWindow.cpp" line="4192"/>
         <source>Inspect akmods state</source>
         <translation>Tutki akmods-tila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4189"/>
+        <location filename="../src/MainWindow.cpp" line="4193"/>
         <source>Inspect akms state</source>
         <translation>Tutki akms-tila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4190"/>
+        <location filename="../src/MainWindow.cpp" line="4194"/>
         <source>Inspect DKMS state</source>
         <translation>Tutki DKMS-valtio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4191"/>
+        <location filename="../src/MainWindow.cpp" line="4195"/>
         <source>Inspect DKMS state for GPU driver</source>
         <translation>Tutki DKMS-järjestelmä GPU-ajurille</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4192"/>
+        <location filename="../src/MainWindow.cpp" line="4196"/>
         <source>Install package %1 into the repair target</source>
         <translation>Asenna paketti %1 korjauskohteeseen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4193"/>
+        <location filename="../src/MainWindow.cpp" line="4197"/>
         <source>Install package %1 on the running host</source>
         <translation>Asenna paketti %1 käynnissä isäntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4194"/>
+        <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Post-repair akmods status</source>
         <translation>Korjaamisen jälkeinen akmods-tila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4195"/>
+        <location filename="../src/MainWindow.cpp" line="4199"/>
         <source>Post-repair akms status</source>
         <translation>Korjauksen jälkeinen akms-tila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4196"/>
+        <location filename="../src/MainWindow.cpp" line="4200"/>
         <source>Post-repair DKMS status</source>
         <translation>Korjaamisen jälkeinen DKMS-tilanne</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4197"/>
+        <location filename="../src/MainWindow.cpp" line="4201"/>
         <source>Purge the wrong GPU driver</source>
         <translation>Puhdista väärä GPU-ajuri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4198"/>
+        <location filename="../src/MainWindow.cpp" line="4202"/>
         <source>Read Fedora grubenv (grub2-editenv list)</source>
         <translation>Lue Fedora grubenv (grub2-editenv-luettelo)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4199"/>
+        <location filename="../src/MainWindow.cpp" line="4203"/>
         <source>Rebuild akmods modules for kernel %1</source>
         <translation>Rakenna akmods-moduulit uudelleen ytimeen %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4200"/>
-        <location filename="../src/MainWindow.cpp" line="30656"/>
+        <location filename="../src/MainWindow.cpp" line="4204"/>
+        <location filename="../src/MainWindow.cpp" line="30660"/>
         <source>Rebuild AKMS modules</source>
         <translation>Rakenna AKMS-moduulit uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4201"/>
+        <location filename="../src/MainWindow.cpp" line="4205"/>
         <source>Rebuild Alpine initramfs for %1 with mkinitfs</source>
         <translation>Korjaa Alpine initramfs %1:lle mkinitfs:llä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4202"/>
+        <location filename="../src/MainWindow.cpp" line="4206"/>
         <source>Rebuild Arch initramfs images with mkinitcpio -P</source>
         <translation>Rakenna Arch initramfs-kuvat uudelleen mkinitcpio -P:llä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4204"/>
+        <location filename="../src/MainWindow.cpp" line="4208"/>
         <source>Record Alpine apk version</source>
         <translation>Record Alpine apk versio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4205"/>
+        <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Record dnf5 version</source>
         <translation>Tallenna dnf5-versio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4206"/>
+        <location filename="../src/MainWindow.cpp" line="4210"/>
         <source>Record dracut version</source>
         <translation>Tallenna dracut versio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4207"/>
+        <location filename="../src/MainWindow.cpp" line="4211"/>
         <source>Record grub2-install version</source>
         <translation>Record grub2-install version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4208"/>
+        <location filename="../src/MainWindow.cpp" line="4212"/>
         <source>Record rpm version</source>
         <translation>Tallenna rpm versio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4209"/>
+        <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Record SELinux enforcement mode</source>
         <translation>Tallenna SELinux-valvontatila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4210"/>
+        <location filename="../src/MainWindow.cpp" line="4214"/>
         <source>Record SELinux status</source>
         <translation>Tallenna SELinuxin tila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4211"/>
+        <location filename="../src/MainWindow.cpp" line="4215"/>
         <source>Refresh dnf5 package metadata (dnf5 makecache)</source>
         <translation>Päivitä dnf5-paketin metatiedot (dnf5 makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4212"/>
+        <location filename="../src/MainWindow.cpp" line="4216"/>
         <source>Regenerate extlinux configuration (overwrite=0 trial; no boot sector write)</source>
         <translation>Uudista extlinux-konfiguraatio (korvaa=0 koe; ei käynnistyssektorin kirjoitusta)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4213"/>
+        <location filename="../src/MainWindow.cpp" line="4217"/>
         <source>Regenerate extlinux configuration (default=%1, overwrite=0 trial; no boot sector write)</source>
         <translation>Uudista extlinux-konfiguraatio (oletus=%1, overwrite=0 experience; no boot sector write)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4214"/>
+        <location filename="../src/MainWindow.cpp" line="4218"/>
         <source>Regenerate Fedora GRUB2 configuration (grub2-mkconfig --no-grubenv-update)</source>
         <translation>Luo Fedora GRUB2-kokoonpano (grub2-mkconfig --no-grubenv-update)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4216"/>
+        <location filename="../src/MainWindow.cpp" line="4220"/>
         <source>Regenerate GRUB configuration with grub-mkconfig</source>
         <translation>Luo GRUB-konfiguraatio uudelleen grub-mkconfig:llä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4217"/>
+        <location filename="../src/MainWindow.cpp" line="4221"/>
         <source>Reinstall Alpine GRUB EFI bootloader (--no-nvram)</source>
         <translation>Reinstall Alpine GRUB EFI bootloader (-- no-nvram)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4218"/>
+        <location filename="../src/MainWindow.cpp" line="4222"/>
         <source>Reinstall GRUB EFI bootloader</source>
         <translation>Asenna GRUB EFI-käynnistin uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4219"/>
+        <location filename="../src/MainWindow.cpp" line="4223"/>
         <source>Reinstall GRUB EFI fallback loader (--removable)</source>
         <translation>Asenna GRUB EFI varakuormaaja uudelleen (--poistettava)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4220"/>
+        <location filename="../src/MainWindow.cpp" line="4224"/>
         <source>Reinstall GRUB EFI bootloader files</source>
         <translation>Asenna GRUB EFI -käynnistintiedostot uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4221"/>
+        <location filename="../src/MainWindow.cpp" line="4225"/>
         <source>Reinstall GRUB2 BIOS boot code</source>
         <translation>Asenna GRUB2 BIOS-käynnistyskoodi uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4222"/>
+        <location filename="../src/MainWindow.cpp" line="4226"/>
         <source>Reinstall protected kernel packages (rollback)</source>
         <translation>Asenna suojatut ydinpaketit uudelleen (rollback)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4223"/>
+        <location filename="../src/MainWindow.cpp" line="4227"/>
         <source>Remove the incomplete kernel</source>
         <translation>Poista epätäydellinen kernel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4224"/>
-        <location filename="../src/MainWindow.cpp" line="34846"/>
+        <location filename="../src/MainWindow.cpp" line="4228"/>
+        <location filename="../src/MainWindow.cpp" line="34850"/>
         <source>Remove orphaned kernel build support</source>
         <translation>Poista orvon ytimen rakennetuki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4225"/>
+        <location filename="../src/MainWindow.cpp" line="4229"/>
         <source>Remove orphaned kernel headers</source>
         <translation>Poista orvot ytimen otsikot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4226"/>
+        <location filename="../src/MainWindow.cpp" line="4230"/>
         <source>Remove superseded kernel packages</source>
         <translation>Poista korvatut ydinpaketit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4227"/>
+        <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Repair broken dependencies before known package correction</source>
         <translation>Korjaa rikkoutuneet riippuvuudet ennen tunnettua pakettikorjausta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4229"/>
+        <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>Restore package selections after failed GPU repair</source>
         <translation>Palauta pakettivalinnat epäonnistuttuasi GPU-korjauksen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4230"/>
+        <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>Retry DKMS autoinstall after header correction</source>
         <translation>Yritä DKMS:ää asentaa automaattisesti otsikkokorjauksen jälkeen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4231"/>
+        <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>Retry DKMS autoinstall after the module remedy</source>
         <translation>Yritä DKMS autoinstall uudelleen moduulin korjauskeinon jälkeen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4232"/>
+        <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Retry GRUB configuration after mapper alias correction</source>
         <translation>Yritä GRUB-koostumusta uudelleen mapper-nimesikorjauksen jälkeen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4233"/>
+        <location filename="../src/MainWindow.cpp" line="4237"/>
         <source>Retry GRUB EFI bootloader files without NVRAM update</source>
         <translation>Yritä uudelleen GRUB EFI-käynnistystiedostoja ilman NVRAM-päivitystä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4234"/>
+        <location filename="../src/MainWindow.cpp" line="4238"/>
         <source>Retry initramfs for %1 after mapper alias correction</source>
         <translation>Kokeile initramfs:ää uudelleen %1:lle mapper-aliaskorjausten jälkeen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4235"/>
+        <location filename="../src/MainWindow.cpp" line="4239"/>
         <source>Retry trial initramfs build for %1 after mapper alias correction</source>
         <translation>Kokeile uudelleen initramfs rakentaa %1 jälkeen mapper alias korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4236"/>
+        <location filename="../src/MainWindow.cpp" line="4240"/>
         <source>RPM file ownership mapping (rpm -qf, %1 missing files)</source>
         <translation>RPM-tiedoston omistuskartoitus (rpm -qf, %1 puuttuvat tiedostot)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4237"/>
+        <location filename="../src/MainWindow.cpp" line="4241"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
         <translation>RPM-pakettitiedoston tarkistus (rpm - Va -- nofiledigest, vain luettava)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4238"/>
+        <location filename="../src/MainWindow.cpp" line="4242"/>
         <source>Set Fedora GRUB2 default BLS entry (%1)</source>
         <translation>Aseta Fedora GRUB2 -oletussyöte (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4239"/>
+        <location filename="../src/MainWindow.cpp" line="4243"/>
         <source>Set one-boot nomodeset next_entry</source>
         <translation>Aseta yhden saappaan nomodeset next entry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4240"/>
+        <location filename="../src/MainWindow.cpp" line="4244"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
         <translation>Pakettimutaatiovaihe %1 (%2): vahvistus väheni tai ajoitettiin pois; vaihe ohitettiin ja suunnitelma jatkuu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4241"/>
+        <location filename="../src/MainWindow.cpp" line="4245"/>
         <source>Syntax-check %1 OpenRC init script</source>
         <translation>Syntax-check %1 OpenRC init script</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4242"/>
+        <location filename="../src/MainWindow.cpp" line="4246"/>
         <source>Syntax-check trial Fedora GRUB2 configuration</source>
         <translation>Syntax-tarkistus kokeilu Fedora GRUB2 asetukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4243"/>
+        <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>Syntax-check trial GRUB configuration</source>
         <translation>Syntax-check kokeiluversio GRUB asetukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4244"/>
+        <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>Trial initramfs build for %1 (temporary output only)</source>
         <translation>Trial initramfs rakentaa %1 (tilapäistä ulostuloa vain)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4245"/>
+        <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>Trial mkinitcpio build for %1 (temporary output only)</source>
         <translation>Trial mkinitcpio rakentaa %1 (tilapäinen ulostulo vain)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4246"/>
+        <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>Trial mkinitfs build for %1 (temporary output only)</source>
         <translation>Trial mkinitfs rakentaa %1 (tilapäisen ulostulon vain)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4247"/>
+        <location filename="../src/MainWindow.cpp" line="4251"/>
         <source>Update initramfs for %1</source>
         <translation>Päivitä initramfs %1:lle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4248"/>
+        <location filename="../src/MainWindow.cpp" line="4252"/>
         <source>Upgrade installed packages (%1)</source>
         <translation>Päivitä asennetut paketit (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4249"/>
+        <location filename="../src/MainWindow.cpp" line="4253"/>
         <source>Verify Fedora GRUB2 configuration syntax after boot-code reinstall</source>
         <translation>Varmista Fedora GRUB2 -asetussyntaksi käynnistyskoodin uudelleenasennuksen jälkeen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4250"/>
+        <location filename="../src/MainWindow.cpp" line="4254"/>
         <source>Verify installed Fedora GRUB2 configuration syntax</source>
         <translation>Tarkista asennettu Fedora GRUB2 asetus syntaksi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4251"/>
+        <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>Verify installed GRUB configuration syntax</source>
         <translation>Tarkista asennettu GRUB-asetus syntaksi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4252"/>
+        <location filename="../src/MainWindow.cpp" line="4256"/>
         <source>Verify mkinitfs build inputs for %1 (mkinitfs -l)</source>
         <translation>Varmista mkinitfs:n rakennussyötteet %1:lle (mkinitfs -l)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4253"/>
+        <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Verify %1 service exists (rc-service -e)</source>
         <translation>Tarkista %1-palvelu on olemassa (rc-palvelu -e)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4260"/>
+        <location filename="../src/MainWindow.cpp" line="4264"/>
         <source>Alpine apk %1 simulation</source>
         <translation>Alpine apk %1 -simulaatio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4261"/>
+        <location filename="../src/MainWindow.cpp" line="4265"/>
         <source>Repair Alpine package dependencies and missing files (apk fix --depends %1)</source>
         <translation>Korjaa Alpine pakettiriippuvuudet ja puuttuvat tiedostot (apk korjaus --riippuu %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4262"/>
+        <location filename="../src/MainWindow.cpp" line="4266"/>
         <source>Repair Alpine package dependencies (apk fix --depends)</source>
         <translation>Korjaa Alpine pakettiriippuvuus (apk fix --riippuu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4263"/>
+        <location filename="../src/MainWindow.cpp" line="4267"/>
         <source>Upgrade installed Alpine packages (apk upgrade)</source>
         <translation>Päivitä asennetut Alpine-paketit (apk-päivitys)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4264"/>
+        <location filename="../src/MainWindow.cpp" line="4268"/>
         <source>Install the correct GPU driver</source>
         <translation>Asenna oikea GPU-ohjain</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4265"/>
+        <location filename="../src/MainWindow.cpp" line="4269"/>
         <source>Install the missing %1 display manager</source>
         <translation>Asenna puuttuva %1- näytönhallinta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4267"/>
+        <location filename="../src/MainWindow.cpp" line="4271"/>
         <source>Install the wlgreet graphical greeter</source>
         <translation>Asenna graafinen tervehtijä wlgreet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4268"/>
+        <location filename="../src/MainWindow.cpp" line="4272"/>
         <source>Install missing kernel headers required by DKMS</source>
         <translation>Asenna puuttuvat kernel-otsikkotiedostot, joita DKMS tarvitsee</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4269"/>
+        <location filename="../src/MainWindow.cpp" line="4273"/>
         <source>Install missing kernel headers for the newest kernel</source>
         <translation>Asenna puuttuvat kernel-otsikot uusimpaan kernel:ään</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4270"/>
+        <location filename="../src/MainWindow.cpp" line="4274"/>
         <source>Install the repository-latest kernel</source>
         <translation>Asenna arkiston viimeisin kernel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4271"/>
+        <location filename="../src/MainWindow.cpp" line="4275"/>
         <source>Repair Arch package dependencies (pacman -Syu)</source>
         <translation>Korjaus Arch pakettiriippuvuus (pacman - Syu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4272"/>
+        <location filename="../src/MainWindow.cpp" line="4276"/>
         <source>Upgrade installed Arch packages (pacman -Syu)</source>
         <translation>Päivitä asennetut Arch-paketit (pacman - Syu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4273"/>
+        <location filename="../src/MainWindow.cpp" line="4277"/>
         <source>Reinstall the incomplete kernel package(s)</source>
         <translation>Asenna puutteelliset kernel-paketit uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4274"/>
+        <location filename="../src/MainWindow.cpp" line="4278"/>
         <source>Reinstall the managed OEM/HWE kernel for GPU driver rebuild</source>
         <translation>Asenna hallinnoitu OEM/HWE kernel uudelleen GPU-ajuri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4275"/>
+        <location filename="../src/MainWindow.cpp" line="4279"/>
         <source>Restore the TUXEDO desktop meta-package required for graphical login</source>
         <translation>Palauta graafiseen kirjautumiseen vaadittava TUXEDO-työpöydän metapaketti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4276"/>
+        <location filename="../src/MainWindow.cpp" line="4280"/>
         <source>Repair RPM package files (dnf5 reinstall %1)</source>
         <translation>Korjaa RPM-pakettitiedostot (dnf5 uudelleenasennus %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4277"/>
+        <location filename="../src/MainWindow.cpp" line="4281"/>
         <source>Upgrade installed RPM packages (dnf5 upgrade)</source>
         <translation>Päivitä asennetut RPM-paketit (dnf5-päivitys)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4279"/>
+        <location filename="../src/MainWindow.cpp" line="4283"/>
         <source>Removed the input module blacklist entries for %1.</source>
         <translation>Poistanut tulomoduulin musta lista merkinnät %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4280"/>
+        <location filename="../src/MainWindow.cpp" line="4284"/>
         <source>Wrote the blacklist for the conflicting input module %1.</source>
         <translation>Kirjoitti mustan listan ristiriitaiseen tulomoduuliin %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4281"/>
+        <location filename="../src/MainWindow.cpp" line="4285"/>
         <source>Added the input modules %1 to the initramfs inclusion configuration.</source>
         <translation>Lisäsi tulomoduulit %1 initramfs inclusion -kokoonpanoon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4284"/>
+        <location filename="../src/MainWindow.cpp" line="4288"/>
         <source>The input module %1 is not shipped by any kernel of this system and cannot be included in an initramfs image; every includable module was verified in the rebuilt image.</source>
         <translation>Syöttömoduuli %1 ei ole tämän järjestelmän ytimen lähettämä eikä sitä voida sisällyttää initramfs-kuvaan; jokainen includable-moduuli on tarkistettu uudelleen rakennetussa kuvassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4285"/>
+        <location filename="../src/MainWindow.cpp" line="4289"/>
         <source>Install the input device driver package</source>
         <translation>Asenna syöttölaitteen ohjainpaketti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4286"/>
+        <location filename="../src/MainWindow.cpp" line="4290"/>
         <source>Could not load the input module %1 on the running host.</source>
         <translation>Syöttömoduulia %1 ei voitu ladata käynnissä olevaan isäntään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4287"/>
+        <location filename="../src/MainWindow.cpp" line="4291"/>
         <source>Loaded the input module %1 on the running host.</source>
         <translation>Ladattu syöttömoduuli %1 käynnissä isäntä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4288"/>
+        <location filename="../src/MainWindow.cpp" line="4292"/>
         <source>Wrote the Apple hid_apple fnmode quirk (config + initramfs rebuild; never applied live).</source>
         <translation>Kirjoitti Apple piilotettu apple fnmode ommel (config + initramfs uudelleen; koskaan sovellettu elävä).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4289"/>
+        <location filename="../src/MainWindow.cpp" line="4293"/>
         <source>Re-verifying the input evidence in this window…</source>
         <translation>Tässä ikkunassa… olevien syötenäyttöjen tarkistaminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4290"/>
+        <location filename="../src/MainWindow.cpp" line="4294"/>
         <source>Input re-verify: FIXED — the evidence now reports a healthy input stack (verdict ok).</source>
         <translation>Input re-verify: KIINTEÄT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4291"/>
+        <location filename="../src/MainWindow.cpp" line="4295"/>
         <source>Input re-verify: NOT FIXED — the evidence still reports verdict %1; choose the next option.</source>
         <translation>Syöte tarkistaa: EI KIINTEÄNÄ todisteita edelleen raportoi tuomio %1; valitse seuraava vaihtoehto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4292"/>
+        <location filename="../src/MainWindow.cpp" line="4296"/>
         <source>Input re-verify: verdict %1 → %2.</source>
         <translation>Syöttötarkistus: tuomio %1 → %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4293"/>
+        <location filename="../src/MainWindow.cpp" line="4297"/>
         <source>Input device repair complete: %1.</source>
         <translation>Syöttölaitteen korjaus valmis: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4294"/>
+        <location filename="../src/MainWindow.cpp" line="4298"/>
         <source>Removed the network module blacklist entries for %1.</source>
         <translation>Poistanut verkkomoduulin musta lista merkinnät %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4295"/>
+        <location filename="../src/MainWindow.cpp" line="4299"/>
         <source>Wrote the blacklist for the wrong network module %1.</source>
         <translation>Kirjoitti mustan listan väärälle verkkomoduulille %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4296"/>
+        <location filename="../src/MainWindow.cpp" line="4300"/>
         <source>Added the network modules %1 to the initramfs inclusion configuration.</source>
         <translation>Lisää verkkomoduulit %1 initramfs inclusion -kokoonpanoon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4297"/>
+        <location filename="../src/MainWindow.cpp" line="4301"/>
         <source>Install the network firmware package</source>
         <translation>Asenna verkko-ohjelmistopaketti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4298"/>
+        <location filename="../src/MainWindow.cpp" line="4302"/>
         <source>Could not load the candidate network module %1 on the running host.</source>
         <translation>Ei voitu ladata ehdokasverkkomoduulia %1 käynnissä olevaan isäntään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4299"/>
+        <location filename="../src/MainWindow.cpp" line="4303"/>
         <source>Loaded the candidate network module %1 on the running host.</source>
         <translation>Ladattu ehdokasverkkomoduuli %1 käynnissä isäntä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4300"/>
+        <location filename="../src/MainWindow.cpp" line="4304"/>
         <source>Wrote the persistent modules-load.d entry for %1.</source>
         <translation>Kirjoitti %1:n jatkuvan moduulilatauksen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4301"/>
+        <location filename="../src/MainWindow.cpp" line="4305"/>
         <source>Re-verifying the network evidence in this window…</source>
         <translation>Verkkotodisteiden tarkistaminen tässä ikkunassa…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4302"/>
+        <location filename="../src/MainWindow.cpp" line="4306"/>
         <source>Network re-verify: FIXED — the evidence now classifies the network as verified.</source>
         <translation>Verkko tarkistaa uudelleen: KIINTEÄT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4303"/>
+        <location filename="../src/MainWindow.cpp" line="4307"/>
         <source>Network re-verify: NOT FIXED — the evidence still classifies %1; choose the next option.</source>
         <translation>Verkko tarkistaa: EI KIINTEÄÄ . Todisteet edelleen luokitella %1; valitse seuraava vaihtoehto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4304"/>
+        <location filename="../src/MainWindow.cpp" line="4308"/>
         <source>Network re-verify: classification %1 → %2.</source>
         <translation>Verkko tarkistaa: luokitus %1 → %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4305"/>
+        <location filename="../src/MainWindow.cpp" line="4309"/>
         <source>Network repair complete: %1.</source>
         <translation>Verkkokorjaus valmis: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4308"/>
+        <location filename="../src/MainWindow.cpp" line="4312"/>
         <source>Wrote the apt Pin-Priority: -1 preference for package %1, version %2.</source>
         <translation>Kirjoitti apt Pin-Priority: -1 suosio paketti %1, versio %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4309"/>
-        <location filename="../src/MainWindow.cpp" line="4312"/>
+        <location filename="../src/MainWindow.cpp" line="4313"/>
+        <location filename="../src/MainWindow.cpp" line="4316"/>
         <source>Downgrading package %1 to the older version %2 (newest available: %3).</source>
         <translation>Downgrading package %1 vanhempi versio %2 (uusin saatavilla: %3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4310"/>
+        <location filename="../src/MainWindow.cpp" line="4314"/>
         <source>Install the older input driver package version %1=%2</source>
         <translation>Asenna vanhempi tuloajuri paketti versio %1=%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4311"/>
+        <location filename="../src/MainWindow.cpp" line="4315"/>
         <source>Reinstall the input device driver package %1</source>
         <translation>Asenna uudelleen syöttölaitteen ohjainpaketti %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4313"/>
+        <location filename="../src/MainWindow.cpp" line="4317"/>
         <source>Install the older network driver package version %1=%2</source>
         <translation>Asenna vanhempi verkkoohjain paketti versio %1=%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4314"/>
+        <location filename="../src/MainWindow.cpp" line="4318"/>
         <source>Reinstall the network driver package %1</source>
         <translation>Palauta verkko-ohjainpaketti %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4316"/>
+        <location filename="../src/MainWindow.cpp" line="4320"/>
         <source>Runtime swap: unloading the conflicting input module %1 and loading %2.</source>
         <translation>Runtime swap: puretaan ristiriitainen tulomoduuli %1 ja ladataan %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4317"/>
+        <location filename="../src/MainWindow.cpp" line="4321"/>
         <source>Could not unload the input module %1 on the running host.</source>
         <translation>Syöttömoduulia %1 ei voitu purkaa käynnissä olevalla koneella.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4318"/>
+        <location filename="../src/MainWindow.cpp" line="4322"/>
         <source>Runtime swap: unloading the conflicting network module %1 and loading %2.</source>
         <translation>Runtime swap: puretaan ristiriitainen verkkomoduuli %1 ja ladataan %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4319"/>
+        <location filename="../src/MainWindow.cpp" line="4323"/>
         <source>Could not unload the network module %1 on the running host.</source>
         <translation>Verkkomoduulia %1 ei voitu purkaa käynnissä olevalla koneella.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4320"/>
+        <location filename="../src/MainWindow.cpp" line="4324"/>
         <source>Install the user-supplied driver package %1 through %2</source>
         <translation>Asenna käyttäjän toimittama ajuripaketti %1 %2:n kautta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4321"/>
+        <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>Preflight for the user-supplied driver package: %1.</source>
         <translation>Käyttöönotetun kuljettajapaketin valmistelu: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4322"/>
+        <location filename="../src/MainWindow.cpp" line="4326"/>
         <source>PASS: the user-supplied package %1 is now reported installed by the package manager (%2).</source>
         <translation>PASS: käyttäjän toimittama paketti %1 on nyt raportoitu asentanut pakettipäällikkö (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4323"/>
+        <location filename="../src/MainWindow.cpp" line="4327"/>
         <source>WARNING: %1 is a user-supplied file that was NOT downloaded or verified by Boot Bitch; only the package-manager checks below apply.</source>
         <translation>VAROITUS: %1 on käyttäjän tarjoama tiedosto, jota Boot Bitch EI ladannut tai todentanut; ainoastaan alla olevat pakettihallintatarkastukset koskevat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4325"/>
+        <location filename="../src/MainWindow.cpp" line="4329"/>
         <source>Wrote the persistent DHCP configuration (%1) for: %2.</source>
         <translation>Kirjoitti jatkuvan DHCP-konfiguraation (%1) %2:lle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4326"/>
+        <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Renewing the DHCP lease on %1 (%2).</source>
         <translation>DHCP-vuokrasopimuksen uusiminen %1:llä (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4327"/>
+        <location filename="../src/MainWindow.cpp" line="4331"/>
         <source>The DHCP lease renew on %1 did not complete.</source>
         <translation>%1:n DHCP-vuokran uusiminen ei päättynyt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4328"/>
+        <location filename="../src/MainWindow.cpp" line="4332"/>
         <source>Replaced the broken resolv.conf chain with a plain file.</source>
         <translation>Korvasi rikkinäisen resolution.conf-ketjun tavallisella tiedostolla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4329"/>
+        <location filename="../src/MainWindow.cpp" line="4333"/>
         <source>Restarting the systemd-resolved resolver.</source>
         <translation>Käynnistän uudelleen järjestelmän ratkaiseman ratkaisijan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4330"/>
+        <location filename="../src/MainWindow.cpp" line="4334"/>
         <source>Wrote a plain resolv.conf from the lease DNS servers.</source>
         <translation>Kirjoitti tavallinen ratkaisu.conf vuokrasopimuksen DNS-palvelimet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4331"/>
+        <location filename="../src/MainWindow.cpp" line="4335"/>
         <source>Applying the default route via %1 on %2.</source>
         <translation>Käytetään oletusreittiä %1:n kautta %2:ssä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4332"/>
+        <location filename="../src/MainWindow.cpp" line="4336"/>
         <source>Wrote the persistent gateway %1 (%2).</source>
         <translation>Kirjoitti jatkuvan yhdyskäytävän %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4333"/>
+        <location filename="../src/MainWindow.cpp" line="4337"/>
         <source>Rolled back the failed default-route change on %1.</source>
         <translation>%1:n viallinen oletusreitin muutos pyöritetty takaisin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4501"/>
+        <location filename="../src/MainWindow.cpp" line="4505"/>
         <source>Running-host identity and boot-mount check</source>
         <translation>Ajo-isäntä- ja käynnistystarkastus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4502"/>
+        <location filename="../src/MainWindow.cpp" line="4506"/>
         <source>Repair capability probes</source>
         <translation>Korjauskykyanturit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4520"/>
+        <location filename="../src/MainWindow.cpp" line="4524"/>
         <source>Damaged target snapshot recovery</source>
         <translation>Vahingoittunut kohdekuvan talteenotto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4529"/>
+        <location filename="../src/MainWindow.cpp" line="4533"/>
         <source>Block dependency tree for selected component:</source>
         <translation>Lohkoriippuvuuspuu valitulle osalle:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4530"/>
+        <location filename="../src/MainWindow.cpp" line="4534"/>
         <source>Boot evidence (read-only):</source>
         <translation>Saappaan näyttö (vain luku):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4531"/>
+        <location filename="../src/MainWindow.cpp" line="4535"/>
         <source>Btrfs filesystem:</source>
         <translation>btrfs-tiedostojärjestelmä:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4532"/>
+        <location filename="../src/MainWindow.cpp" line="4536"/>
         <source>Btrfs filesystem usage:</source>
         <translation>btrfs-tiedostojärjestelmän käyttö:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4533"/>
+        <location filename="../src/MainWindow.cpp" line="4537"/>
         <source>Btrfs subvolumes:</source>
         <translation>btrfs-alivolyymit:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4534"/>
+        <location filename="../src/MainWindow.cpp" line="4538"/>
         <source>Configured display manager:</source>
         <translation>Määritelty näytönhallinta:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4535"/>
+        <location filename="../src/MainWindow.cpp" line="4539"/>
         <source>Current recovery host kernel (context only):</source>
         <translation>Nykyinen palautuksen isäntä kernel (vain teksti):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4536"/>
+        <location filename="../src/MainWindow.cpp" line="4540"/>
         <source>Default runlevel:</source>
         <translation>Oletusajotaso:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4537"/>
+        <location filename="../src/MainWindow.cpp" line="4541"/>
         <source>Detected boot chain (read-only):</source>
         <translation>Havaittu käynnistysketju (vain luku):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4538"/>
+        <location filename="../src/MainWindow.cpp" line="4542"/>
         <source>Device-mapper tree:</source>
         <translation>Laitekarttapuu:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4539"/>
+        <location filename="../src/MainWindow.cpp" line="4543"/>
         <source>EFI fallback binary:</source>
         <translation>EFI-varabinaari:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4540"/>
+        <location filename="../src/MainWindow.cpp" line="4544"/>
         <source>EFI fallback binary (present, not the active boot path for this legacy BIOS boot):</source>
         <translation>EFI varmuuskopiointi binary (läsnä, ei aktiivinen käynnistys polku tämän perinteisen BIOS boot):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4541"/>
+        <location filename="../src/MainWindow.cpp" line="4545"/>
         <source>EFI files:</source>
         <translation>EFI-tiedostot:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4542"/>
+        <location filename="../src/MainWindow.cpp" line="4546"/>
         <source>Embedded command line:</source>
         <translation>Upotettu komentorivi:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4543"/>
+        <location filename="../src/MainWindow.cpp" line="4547"/>
         <source>Encrypted/mapped ancestry:</source>
         <translation>Salattu/ladattu esihistoria:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4544"/>
+        <location filename="../src/MainWindow.cpp" line="4548"/>
         <source>Extlinux entry keys (normalized):</source>
         <translation>extlinux-merkintäavaimet (normalisoidut):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4545"/>
+        <location filename="../src/MainWindow.cpp" line="4549"/>
         <source>Filesystem usage:</source>
         <translation>Tiedostojärjestelmän käyttö:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4546"/>
+        <location filename="../src/MainWindow.cpp" line="4550"/>
         <source>Firmware boot selection and ownership (host NVRAM context):</source>
         <translation>Firmware boot valinta ja omistus (isäntä NVRAM konteksti):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4547"/>
+        <location filename="../src/MainWindow.cpp" line="4551"/>
         <source>GRUB2 BLS loader entries (/boot/loader/entries):</source>
         <translation>GRUB2 BLS-kuormaajamerkinnät (/saapas/kuormaaja/kiinnikkeet):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4548"/>
+        <location filename="../src/MainWindow.cpp" line="4552"/>
         <source>GRUB environment (saved/next selection):</source>
         <translation>GRUB-ympäristö (tallennettu/seuraava valinta):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4549"/>
+        <location filename="../src/MainWindow.cpp" line="4553"/>
         <source>Grub menu entry keys (normalized):</source>
         <translation>GRUB-valikon merkintäavaimet (normalisoidut):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4550"/>
+        <location filename="../src/MainWindow.cpp" line="4554"/>
         <source>Installed display managers and OpenRC services:</source>
         <translation>Asennetut näyttöpäälliköt ja OpenRC-palvelut:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4551"/>
+        <location filename="../src/MainWindow.cpp" line="4555"/>
         <source>Installed display managers and units:</source>
         <translation>Asennetut näytönohjaajat ja -yksiköt:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4552"/>
+        <location filename="../src/MainWindow.cpp" line="4556"/>
         <source>Initramfs backend switchover evidence (read-only):</source>
         <translation>Initramfs-taustajärjestelmän vaihdon todisteet (vain luku):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4553"/>
+        <location filename="../src/MainWindow.cpp" line="4557"/>
         <source>Kernel/initramfs pairing:</source>
         <translation>kernel/initramfs-paritus:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4554"/>
+        <location filename="../src/MainWindow.cpp" line="4558"/>
         <source>LUKS metadata/keyslot state (volume key and passphrase are never read):</source>
         <translation>LUKS metadata/keyslot-tila (volyymiavainta ja salauslausetta ei koskaan lueta):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4555"/>
+        <location filename="../src/MainWindow.cpp" line="4559"/>
         <source>OpenRC service manager:</source>
         <translation>OpenRC-palvelupäällikkö:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4556"/>
+        <location filename="../src/MainWindow.cpp" line="4560"/>
         <source>Repair capability evidence (read-only):</source>
         <translation>Korjauskykyä koskevat todisteet (vain luku):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4557"/>
+        <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Repair capability probes (read-only, selected target):</source>
         <translation>Korjauskykyanturit (vain luku, valittu kohde):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4558"/>
+        <location filename="../src/MainWindow.cpp" line="4562"/>
         <source>Snapshot selection evidence:</source>
         <translation>Kuvanvalintatodisteet:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4559"/>
+        <location filename="../src/MainWindow.cpp" line="4563"/>
         <source>SysVinit display-manager scripts:</source>
         <translation>SysVinit-näytönhallintaskriptit:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4560"/>
+        <location filename="../src/MainWindow.cpp" line="4564"/>
         <source>Systemd default target:</source>
         <translation>Järjestelmän oletusarvo:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4561"/>
+        <location filename="../src/MainWindow.cpp" line="4565"/>
         <source>TUXEDO EFI-side GRUB handoff (/boot/efi/EFI/TUXEDO/grub.cfg):</source>
         <translation>TUXEDO EFI-puolen GRUB-luovutus (/boot/EFI/EFI/TUXEDO/GRUB.cfg):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4562"/>
+        <location filename="../src/MainWindow.cpp" line="4566"/>
         <source>Unlock / master-password attempt evidence (passphrases redacted):</source>
         <translation>Avaa / Master-salasanan yritys todiste (salasanat poistettu):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4563"/>
+        <location filename="../src/MainWindow.cpp" line="4567"/>
         <source>Unlock prompt visibility / console routing (read-only):</source>
         <translation>Avaa nopea näkyvyys/konsolin reititys (vain luku):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4564"/>
+        <location filename="../src/MainWindow.cpp" line="4568"/>
         <source>ZFS datasets:</source>
         <translation>ZFS-tietojoukot:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4565"/>
+        <location filename="../src/MainWindow.cpp" line="4569"/>
         <source>ZFS pool layout:</source>
         <translation>ZFS-poolin asettelu:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4566"/>
+        <location filename="../src/MainWindow.cpp" line="4570"/>
         <source>ZFS pool properties:</source>
         <translation>ZFS allasominaisuudet:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4567"/>
+        <location filename="../src/MainWindow.cpp" line="4571"/>
         <source>ZFS pool status:</source>
         <translation>ZFS poolin tila:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4568"/>
+        <location filename="../src/MainWindow.cpp" line="4572"/>
         <source>systemd-boot loader layout:</source>
         <translation>systemd-boot-lataajan asettelu:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4569"/>
+        <location filename="../src/MainWindow.cpp" line="4573"/>
         <source>systemd-boot loader selection:</source>
         <translation>systemd-boot-lataajan valinta:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4645"/>
+        <location filename="../src/MainWindow.cpp" line="4649"/>
         <source>Diagnostic:</source>
         <translation>Diagnostiikka:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4653"/>
+        <location filename="../src/MainWindow.cpp" line="4657"/>
         <source>Title:</source>
         <translation>Nimi:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4661"/>
+        <location filename="../src/MainWindow.cpp" line="4665"/>
         <source>Repair Target</source>
         <translation>Korjauskohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4663"/>
+        <location filename="../src/MainWindow.cpp" line="4667"/>
         <source>Running Host</source>
         <translation>Juokseva isäntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4665"/>
+        <location filename="../src/MainWindow.cpp" line="4669"/>
         <source>Scope:</source>
         <translation>Soveltamisala:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4673"/>
+        <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>What was actually run:</source>
         <translation>Mitä oikeasti tehtiin:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4692"/>
+        <location filename="../src/MainWindow.cpp" line="4696"/>
         <source>Time:</source>
         <translation>Aika:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4772"/>
-        <location filename="../src/MainWindow.cpp" line="26508"/>
+        <location filename="../src/MainWindow.cpp" line="4776"/>
+        <location filename="../src/MainWindow.cpp" line="26512"/>
         <source>Repair tool %1 is unavailable.</source>
         <translation>Korjaustyökalu %1 ei ole käytettävissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4778"/>
-        <location filename="../src/MainWindow.cpp" line="26513"/>
+        <location filename="../src/MainWindow.cpp" line="4782"/>
+        <location filename="../src/MainWindow.cpp" line="26517"/>
         <source>Repair tool %1 has unknown or unavailable diagnostic evidence.</source>
         <translation>Korjaustyökalu %1 on tuntematon tai ei saatavilla diagnostisia todisteita.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4785"/>
-        <location filename="../src/MainWindow.cpp" line="26516"/>
+        <location filename="../src/MainWindow.cpp" line="4789"/>
+        <location filename="../src/MainWindow.cpp" line="26520"/>
         <source>No capability evidence for repair tool %1 in the selected scope. Run diagnostics first.</source>
         <translation>Valitussa laajuudessa ei ole näyttöä korjaustyökalusta %1. Tee ensin diagnostiikka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4915"/>
-        <location filename="../src/MainWindow.cpp" line="4920"/>
-        <location filename="../src/MainWindow.cpp" line="4991"/>
+        <location filename="../src/MainWindow.cpp" line="4919"/>
+        <location filename="../src/MainWindow.cpp" line="4924"/>
+        <location filename="../src/MainWindow.cpp" line="4995"/>
         <source>Running-host default boot entry selection is unavailable.</source>
         <translation>Running-host oletus käynnistyksen valinta ei ole käytettävissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4930"/>
-        <location filename="../src/MainWindow.cpp" line="4949"/>
+        <location filename="../src/MainWindow.cpp" line="4934"/>
+        <location filename="../src/MainWindow.cpp" line="4953"/>
         <source>The helper did not identify a bootable running-host default entry.</source>
         <translation>Auttaja ei tunnistanut käynnistyvää juoksu-host-oletusmerkintää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6382"/>
-        <location filename="../src/MainWindow.cpp" line="23364"/>
+        <location filename="../src/MainWindow.cpp" line="6386"/>
+        <location filename="../src/MainWindow.cpp" line="23368"/>
         <source>OK</source>
         <translation>Selvä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6586"/>
+        <location filename="../src/MainWindow.cpp" line="6590"/>
         <source>About %1</source>
         <translation>Tietoja %1:stä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7160"/>
-        <location filename="../src/MainWindow.cpp" line="15426"/>
-        <location filename="../src/MainWindow.cpp" line="19326"/>
+        <location filename="../src/MainWindow.cpp" line="7164"/>
+        <location filename="../src/MainWindow.cpp" line="15430"/>
+        <location filename="../src/MainWindow.cpp" line="19330"/>
         <source>Linux detected — %1</source>
         <translation>Linux havaittu %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7169"/>
+        <location filename="../src/MainWindow.cpp" line="7173"/>
         <source>Unlocked Linux filesystem — inspect to confirm</source>
         <translation>Avaa Linux-tiedostojärjestelmä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7172"/>
+        <location filename="../src/MainWindow.cpp" line="7176"/>
         <source>Likely Linux — inspect to confirm</source>
         <translation>Todennäköisesti Linux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7175"/>
+        <location filename="../src/MainWindow.cpp" line="7179"/>
         <source>Likely Linux — encrypted</source>
         <translation>Todennäköisesti Linux salattu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7178"/>
+        <location filename="../src/MainWindow.cpp" line="7182"/>
         <source>Encrypted — unlock to inspect</source>
         <translation>Salattu Avaa tarkastaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7181"/>
+        <location filename="../src/MainWindow.cpp" line="7185"/>
         <source>Linux-capable — inspect to confirm</source>
         <translation>Linux-capable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7183"/>
+        <location filename="../src/MainWindow.cpp" line="7187"/>
         <source>Available for inspection</source>
         <translation>Käytettävissä tarkastusta varten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7203"/>
+        <location filename="../src/MainWindow.cpp" line="7207"/>
         <source>Encrypted volume</source>
         <translation>Salattu määrä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7205"/>
+        <location filename="../src/MainWindow.cpp" line="7209"/>
         <source>%1 volume</source>
         <translation>%1-tilavuus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7207"/>
+        <location filename="../src/MainWindow.cpp" line="7211"/>
         <source>Partition</source>
         <translation>Jako</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7212"/>
+        <location filename="../src/MainWindow.cpp" line="7216"/>
         <source>Unnamed device</source>
         <translation>Nimeämätön laite</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8033"/>
+        <location filename="../src/MainWindow.cpp" line="8037"/>
         <source>Preparing the Boot Bitch administrator session; authorization may be requested before the action starts.</source>
         <translation>Boot Bitch-valvojaistunnon valmistelu; valtuutusta voidaan pyytää ennen toimen aloittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8064"/>
-        <location filename="../src/MainWindow.cpp" line="13477"/>
+        <location filename="../src/MainWindow.cpp" line="8068"/>
+        <location filename="../src/MainWindow.cpp" line="13481"/>
         <source>Send</source>
         <translation>Lähetä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9965"/>
-        <location filename="../src/MainWindow.cpp" line="9972"/>
+        <location filename="../src/MainWindow.cpp" line="9969"/>
+        <location filename="../src/MainWindow.cpp" line="9976"/>
         <source>Reboot reminder hidden; the pending repairs stay in effect until the host is rebooted.</source>
         <translation>Uudelleenkäynnistysmuistutus piilotettu; vireillä olevat korjaukset pysyvät voimassa kunnes isäntä käynnistyy uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10338"/>
+        <location filename="../src/MainWindow.cpp" line="10342"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Un-stage vireillä rollback: säilynyt pre-rollback root palautetaan oletus juuri, joten seuraava uudelleenkäynnistys aloittaa alkuperäisen järjestelmän.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10385"/>
+        <location filename="../src/MainWindow.cpp" line="10389"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
         <translation>Un-astele vireillä oleva kohde rollback: säilynyt pre-rollback root palautetaan oletuksena juuri, joten korjaus kohde aloittaa alkuperäisen järjestelmän seuraavan kerran se käynnistyy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10480"/>
+        <location filename="../src/MainWindow.cpp" line="10484"/>
         <source>Create Snapshot</source>
         <translation>Luo kuvakaappaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10500"/>
+        <location filename="../src/MainWindow.cpp" line="10504"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos;.</source>
         <translation>Luo yksi tyyppi &quot;Boot Bitch manuaalinen tilannekuva.&quot;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10503"/>
+        <location filename="../src/MainWindow.cpp" line="10507"/>
         <source>Delete the selected Snapper snapshots after the confirmation prompt.</source>
         <translation>Poista valitut snapper-kuvat vahvistuksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10522"/>
+        <location filename="../src/MainWindow.cpp" line="10526"/>
         <source>Show:</source>
         <translation>Näytä:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10528"/>
+        <location filename="../src/MainWindow.cpp" line="10532"/>
         <source>All snapshots</source>
         <translation>Kaikki kuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10529"/>
+        <location filename="../src/MainWindow.cpp" line="10533"/>
         <source>Single snapshots</source>
         <translation>Yksittäiset kuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10530"/>
+        <location filename="../src/MainWindow.cpp" line="10534"/>
         <source>Pre snapshots</source>
         <translation>Esikuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10531"/>
+        <location filename="../src/MainWindow.cpp" line="10535"/>
         <source>Post snapshots</source>
         <translation>Jälkikuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10533"/>
+        <location filename="../src/MainWindow.cpp" line="10537"/>
         <source>Filter the snapshot list by Snapper type.</source>
         <translation>Suodata tilannekuvalista Snapper-tyypin mukaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11161"/>
+        <location filename="../src/MainWindow.cpp" line="11165"/>
         <source>Manage UEFI firmware boot entries. Entries are listed read-only; Move Up/Move Down reorder them in the table only, Delete Selected marks an entry for deletion and double-clicking the Label column stages a rename. Save commits all staged changes (reorder, delete and rename) through the verified helper. The active (BootCurrent) entry can never be deleted or renamed. Changes are verified and rolled back on any mismatch.
 
 Firmware boot entries live in the running host&apos;s UEFI NVRAM (there is only one firmware). In Host Maintenance you manage the running host&apos;s own entries; with a repair target selected you manage that drive&apos;s entries, which are the NVRAM entries whose PARTUUID points to that drive&apos;s EFI system partition. A repair target has no firmware of its own.
@@ -6948,87 +6953,87 @@ Käytä yllä olevaa näkymävalitsinta vaihtaaksesi UEFI/UKI-laiteohjelmistomer
         <translation type="vanished">✓ merkitsee merkinnän GRUB saappaat: grubenv tallennettu entry alla GRUB DEFAULT=saved, merkintä GRUB DEFAULT nimet, tai ensimmäinen valikko merkintä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11406"/>
+        <location filename="../src/MainWindow.cpp" line="11410"/>
         <source>Generated boot menu in file order; Move Up/Down reorder the top-level entries and Save applies the order.</source>
         <translation>Luotu käynnistysvalikko tiedostojärjestyksessä; Siirrä ylös/ alas uudelleentilata ylätason merkinnät ja Tallenna soveltaa järjestyksessä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12558"/>
+        <location filename="../src/MainWindow.cpp" line="12562"/>
         <source>Move the selected boot menu entry up; not applied until Save.</source>
         <translation>Siirrä valittu aloitusvalikko ylös; ei sovelleta ennen Tallenna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12562"/>
-        <location filename="../src/MainWindow.cpp" line="12576"/>
-        <location filename="../src/MainWindow.cpp" line="12590"/>
-        <location filename="../src/MainWindow.cpp" line="13058"/>
+        <location filename="../src/MainWindow.cpp" line="12566"/>
+        <location filename="../src/MainWindow.cpp" line="12580"/>
+        <location filename="../src/MainWindow.cpp" line="12594"/>
+        <location filename="../src/MainWindow.cpp" line="13062"/>
         <source>Reorder is available for the GRUB boot menu only.</source>
         <translation>Uudelleentilaus on saatavilla vain GRUB-kengänvalikkoon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12566"/>
-        <location filename="../src/MainWindow.cpp" line="12580"/>
+        <location filename="../src/MainWindow.cpp" line="12570"/>
+        <location filename="../src/MainWindow.cpp" line="12584"/>
         <source>Nested entries move with their parent; select a top-level entry to reorder.</source>
         <translation>Pesityt merkinnät liikkuvat vanhemman kanssa; valitse ylätason merkintä uudelleenjärjestää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12567"/>
+        <location filename="../src/MainWindow.cpp" line="12571"/>
         <source>The first boot menu entry is already at the top.</source>
         <translation>Ensimmäinen aloitusvalikko on jo huipulla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12572"/>
+        <location filename="../src/MainWindow.cpp" line="12576"/>
         <source>Move the selected boot menu entry down; not applied until Save.</source>
         <translation>Siirrä valittua aloitusvalikkoa alaspäin; ei sovelleta ennen Tallenna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12581"/>
+        <location filename="../src/MainWindow.cpp" line="12585"/>
         <source>The last boot menu entry is already at the bottom.</source>
         <translation>Viimeinen aloitusvalikko on jo alhaalla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12586"/>
+        <location filename="../src/MainWindow.cpp" line="12590"/>
         <source>Apply the boot menu reorder; the first entry becomes the default.</source>
         <translation>Käytä aloitusvalikon uudelleentilausta; ensimmäisestä kirjauksesta tulee oletus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12591"/>
+        <location filename="../src/MainWindow.cpp" line="12595"/>
         <source>No pending boot menu reorder. Move rows first.</source>
         <translation>Ei odottavaa aloitusvalikkoa. Siirrä rivit ensin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12928"/>
+        <location filename="../src/MainWindow.cpp" line="12932"/>
         <source>firmware boot entry changes were incomplete after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>firmware boot-merkinnän muutokset olivat epätäydellisiä muuttavan toimen jälkeen. Uusi diagnostiikka ennen seuraavaa korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13050"/>
+        <location filename="../src/MainWindow.cpp" line="13054"/>
         <source>Save boot menu order refused: %1</source>
         <translation>Tallenna käynnistysvalikon tilaus hylätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13054"/>
+        <location filename="../src/MainWindow.cpp" line="13058"/>
         <source>Save boot menu order unavailable</source>
         <translation>Tallenna käynnistysvalikon tilausta ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13063"/>
+        <location filename="../src/MainWindow.cpp" line="13067"/>
         <source>No pending boot menu reorder to save.</source>
         <translation>Ei odottavaa aloitusvalikon uudelleentilausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13076"/>
+        <location filename="../src/MainWindow.cpp" line="13080"/>
         <source>Apply the boot menu reorder?</source>
         <translation>Käytätkö aloitusvalikon uudelleentilausta?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13077"/>
-        <location filename="../src/MainWindow.cpp" line="13097"/>
+        <location filename="../src/MainWindow.cpp" line="13081"/>
+        <location filename="../src/MainWindow.cpp" line="13101"/>
         <source>Save boot menu order</source>
         <translation>Tallenna käynnistysvalikon järjestys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13078"/>
+        <location filename="../src/MainWindow.cpp" line="13082"/>
         <source>%1 disk: %2
 Root: %3
 
@@ -7045,37 +7050,37 @@ Tilaa aloitusvalikko uudelleen:
 Ensimmäisestä kirjauksesta tulee boot-oletus (GRUB DEFAULT=tallennetuista järjestelmistä tallennettu oletus päivitetään siihen; jos firmware/UKI-saappaat ensin, uudelleentilaus ohjaa vain GRUB-valikkoa). Varmennettu apuri tarkistaa valikon uudelleen, kirjoittaa sen ja palauttaa aikaisemman asetukset mahdollisiin epäsuhtoihin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13080"/>
+        <location filename="../src/MainWindow.cpp" line="13084"/>
         <source>%1 (first)</source>
         <translation>%1 (ensimmäinen)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13087"/>
+        <location filename="../src/MainWindow.cpp" line="13091"/>
         <source>Starting privileged boot menu reorder on %1 (%2).</source>
         <translation>Käynnistää etuoikeutetun boot menu uudelleen tilata %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13120"/>
+        <location filename="../src/MainWindow.cpp" line="13124"/>
         <source>Boot menu order saved.</source>
         <translation>Saapasvalikon tilaus tallennettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13124"/>
+        <location filename="../src/MainWindow.cpp" line="13128"/>
         <source>Boot menu reorder failed: %1</source>
         <translation>Käynnistysvalikon uudelleentilaus epäonnistui: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13128"/>
+        <location filename="../src/MainWindow.cpp" line="13132"/>
         <source>Boot menu order save failed.</source>
         <translation>Saapasvalikon järjestystallennus epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13129"/>
+        <location filename="../src/MainWindow.cpp" line="13133"/>
         <source>Boot menu order save failed</source>
         <translation>Boot-valikon tilaustallennus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13129"/>
+        <location filename="../src/MainWindow.cpp" line="13133"/>
         <source>The boot menu reorder failed:
 %1
 
@@ -7086,126 +7091,126 @@ Your reordered view was kept so you can retry. Full helper output is available i
 Tilattu näkymä säilytettiin, jotta voit yrittää uudelleen. Täysi apuri tuloste on saatavilla lokeissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14232"/>
-        <location filename="../src/MainWindow.cpp" line="14309"/>
+        <location filename="../src/MainWindow.cpp" line="14236"/>
+        <location filename="../src/MainWindow.cpp" line="14313"/>
         <source>Packages</source>
         <translation>Paketit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16096"/>
-        <location filename="../src/MainWindow.cpp" line="16403"/>
+        <location filename="../src/MainWindow.cpp" line="16100"/>
+        <location filename="../src/MainWindow.cpp" line="16407"/>
         <source>Authorization attempt: exit %1, class %2, first-popup %3</source>
         <translation>Valtuutus yritys: poistua %1, luokka %2, ensimmäinen popup %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16135"/>
-        <location filename="../src/MainWindow.cpp" line="16451"/>
+        <location filename="../src/MainWindow.cpp" line="16139"/>
+        <location filename="../src/MainWindow.cpp" line="16455"/>
         <source>The administrator password was not accepted. Try again — the password prompt will reopen.</source>
         <translation>Hallinnoijan salasanaa ei hyväksytty. Yritä uudelleen ... salasanakehotus avataan uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16138"/>
-        <location filename="../src/MainWindow.cpp" line="16454"/>
+        <location filename="../src/MainWindow.cpp" line="16142"/>
+        <location filename="../src/MainWindow.cpp" line="16458"/>
         <source>The administrator authorization failed. Try again — press Authorize to reopen the password prompt.</source>
         <translation>Valtuutus epäonnistui. Yritä uudelleen painaa Valtuuta avata salasanan pikaviesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16311"/>
+        <location filename="../src/MainWindow.cpp" line="16315"/>
         <source>In-app authorization agent registration failed: %1 (external-agent fallback)</source>
         <translation>App-valtuutusasiamiehen rekisteröinti epäonnistui: %1 (ulkoinen agenttien varasuunnitelma)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16317"/>
+        <location filename="../src/MainWindow.cpp" line="16321"/>
         <source>In-app authorization agent registered for process %1</source>
         <translation>App-valtuutusaine rekisteröity prosessi %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16752"/>
+        <location filename="../src/MainWindow.cpp" line="16756"/>
         <source>Administrator authorization</source>
         <translation>Hallintoviranomaisen valtuutus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16771"/>
+        <location filename="../src/MainWindow.cpp" line="16775"/>
         <source>User: %1</source>
         <translation>Käyttäjä: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16815"/>
+        <location filename="../src/MainWindow.cpp" line="16819"/>
         <source>In-app authorization agent: the password dialog was dismissed — quiet outcome.</source>
         <translation>In-app-valtuutus agentti: salasana ikkuna hylättiin hiljainen tulos.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16832"/>
+        <location filename="../src/MainWindow.cpp" line="16836"/>
         <source>In-app authorization agent: the password was not accepted — one popup + one re-open.</source>
         <translation>App-valtuutusagentti: salasanaa ei hyväksytty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16838"/>
+        <location filename="../src/MainWindow.cpp" line="16842"/>
         <source>In-app authorization agent: initiateAuthentication for %1 (%2)</source>
         <translation>App-valtuutusaine: käynnistä %1:n (%2) hyväksyntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16848"/>
+        <location filename="../src/MainWindow.cpp" line="16852"/>
         <source>Polkit agent: a foreign action (%1) was refused while the Boot Bitch authorization was pending.</source>
         <translation>Polkit:n agentti: Ulkomainen kanne (%1) hylättiin Boot Bitch-valtuutuksen ollessa vireillä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17342"/>
+        <location filename="../src/MainWindow.cpp" line="17346"/>
         <source>%1 stage(s) reported changes before the stop; those changes are applied and the affected diagnostics were regenerated</source>
         <translation>%1-vaihe [s] ilmoitti muutoksista ennen pysähdystä; näitä muutoksia sovelletaan ja vaikuttaa diagnostiikan uusittiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19521"/>
+        <location filename="../src/MainWindow.cpp" line="19525"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the running host after the confirmation prompt.</source>
         <translation>Luo yksi tyyppi &quot;Boot Bitch manuaalinen tilannekuva&quot; käynnissä olevaan isäntään vahvistuksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19522"/>
+        <location filename="../src/MainWindow.cpp" line="19526"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target after the confirmation prompt.</source>
         <translation>Luo yksi tyyppi &quot;Boot Bitch manuaalinen tilannekuva&quot; korjauskohteeseen vahvistuksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19570"/>
+        <location filename="../src/MainWindow.cpp" line="19574"/>
         <source>Rollback undo points are recovery artifacts and cannot be deleted.</source>
         <translation>Palautuspisteet ovat palautusesineitä, eikä niitä voida poistaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19571"/>
+        <location filename="../src/MainWindow.cpp" line="19575"/>
         <source>Select one or more snapshots first.</source>
         <translation>Valitse ensin yksi tai useampi valokuva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19579"/>
+        <location filename="../src/MainWindow.cpp" line="19583"/>
         <source>Delete %1 snapshot(s)…</source>
         <translation>Poista %1-kuvakuva(s)…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19980"/>
+        <location filename="../src/MainWindow.cpp" line="19984"/>
         <source>Snapshot inventory failed: %1</source>
         <translation>Kuvauksen inventaario epäonnistui: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19988"/>
+        <location filename="../src/MainWindow.cpp" line="19992"/>
         <source>Btrfs snapshot inventory failed: %1</source>
         <translation>Btrfs-tilannekuvaluettelon lataus epäonnistui: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20141"/>
+        <location filename="../src/MainWindow.cpp" line="20145"/>
         <source>Resolve the staged target rollback state</source>
         <translation>Selvitä vaiheittainen maalin palautustila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20182"/>
+        <location filename="../src/MainWindow.cpp" line="20186"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
         <translation>Uudelleen ratkaistu vaiheistettu korjaus-kohde takaisin %1: tilannekuva %2 on lavastettu seuraavana juurena ja säilynyt perumispiste on %3. Lavastettu banner ja Peruuta palautetaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20506"/>
+        <location filename="../src/MainWindow.cpp" line="20510"/>
         <source>The automatic inspection of snapshot %1 did not complete; choose Inspect Selected to retry.</source>
         <translation>%1-kuvan automaattinen tarkastus ei valmistunut; valitse Inspect Valittu uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20738"/>
+        <location filename="../src/MainWindow.cpp" line="20742"/>
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7214,7 +7219,7 @@ Review the Logs for the outcome.</source>
 Tarkista lokit tuloksen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21314"/>
+        <location filename="../src/MainWindow.cpp" line="21318"/>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7223,398 +7228,398 @@ Review the Logs for the outcome.</source>
 Tarkista lokit tuloksen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21617"/>
+        <location filename="../src/MainWindow.cpp" line="21621"/>
         <source>The new snapshot could not be identified in the reloaded inventory; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Uutta kuvaa ei voitu tunnistaa uudelleen ladatusta varastosta; valitse se tilannekuvaluettelosta ja valitse Inspect Valittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21618"/>
+        <location filename="../src/MainWindow.cpp" line="21622"/>
         <source>The automatic inspection of the new snapshot did not complete; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Uuden valokuvan automaattinen tarkastus ei valmistunut; valitse se kuvastoluettelosta ja valitse Inspect Valittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20693"/>
+        <location filename="../src/MainWindow.cpp" line="20697"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
         <translation>Snapshot %1 on jo lavastettu varauksen ... mitään toimintaa tai muutosta ei tarvita.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20707"/>
+        <location filename="../src/MainWindow.cpp" line="20711"/>
         <source>Snapshot rollback</source>
         <translation>Tilannekuvan palautus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20711"/>
+        <location filename="../src/MainWindow.cpp" line="20715"/>
         <source>The transactional rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>Liiketoimien palautussuunnitelmaa valmistellaan parhaillaan. Suunnitelma näkyy alla; vahvistuspyyntöyn vastataan tässä ikkunassa ennen kuin mikään muuttuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20736"/>
+        <location filename="../src/MainWindow.cpp" line="20740"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
         <translation>Peruuttaminen ennen lentoa epäonnistui; kohdetietoja ei muutettu. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20835"/>
+        <location filename="../src/MainWindow.cpp" line="20839"/>
         <source>Snapshot %1 rollback was declined at the confirmation prompt; no target data was changed.</source>
         <translation>Snapshot %1:n palautuminen väheni varmistuskehotuksen yhteydessä; kohdetietoja ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20837"/>
+        <location filename="../src/MainWindow.cpp" line="20841"/>
         <source>Snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Snapshot Rockback ohitti . vahvistus hylättiin tai päättyi; muutoksia ei tehty. Sulje tämä ikkuna jatkaaksesi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20875"/>
+        <location filename="../src/MainWindow.cpp" line="20879"/>
         <source>Snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Snapshot %1-vastaisku pysäytettiin pyynnöstäsi sen jälkeen, kun mutaatioaikomus oli asetettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20878"/>
+        <location filename="../src/MainWindow.cpp" line="20882"/>
         <source>Snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot %1-vastaisku peruutettiin ennen muutoksia; mitään ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20882"/>
+        <location filename="../src/MainWindow.cpp" line="20886"/>
         <source>Snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>- Snapshot peruuntui. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20884"/>
+        <location filename="../src/MainWindow.cpp" line="20888"/>
         <source>Snapshot rollback stopped at your request.</source>
         <translation>Snapshot Rockback pysähtyi pyynnöstäsi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20885"/>
+        <location filename="../src/MainWindow.cpp" line="20889"/>
         <source>Snapshot rollback cancelled</source>
         <translation>Snapshot-takaisku peruttu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20887"/>
+        <location filename="../src/MainWindow.cpp" line="20891"/>
         <source>The snapshot rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Kuvakaappaus pysäytettiin pyynnöstäsi mutaation alkamisen jälkeen; kyseinen välimuistin diagnostiikka mitätöitiin ja regeneroidaan automaattisesti. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20888"/>
+        <location filename="../src/MainWindow.cpp" line="20892"/>
         <source>The snapshot rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>Kuvan palautus pysäytettiin pyynnöstäsi ennen muutosten tekemistä. Mitään ei muutettu; valokuvan inventaario ja välimuistin diagnostiikka ovat edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20918"/>
+        <location filename="../src/MainWindow.cpp" line="20922"/>
         <source>The snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Kuvan kääntäminen ei onnistunut. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21079"/>
+        <location filename="../src/MainWindow.cpp" line="21083"/>
         <source>A manual snapshot can be created on the running host after the confirmation.</source>
         <translation>Käyttöisään voidaan luoda manuaalinen tilannekuva vahvistuksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21080"/>
+        <location filename="../src/MainWindow.cpp" line="21084"/>
         <source>A manual snapshot can be created on the repair target after the confirmation.</source>
         <translation>Korjauskohteeseen voidaan luoda manuaalinen tilannekuva vahvistuksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21096"/>
+        <location filename="../src/MainWindow.cpp" line="21100"/>
         <source>Running-host snapshot creation is unavailable.</source>
         <translation>Juokseva isännän kuvaluonti ei ole käytettävissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21097"/>
+        <location filename="../src/MainWindow.cpp" line="21101"/>
         <source>Snapshot creation is unavailable for the selected target.</source>
         <translation>Snapshot luonti ei ole käytettävissä valitun kohteen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21283"/>
+        <location filename="../src/MainWindow.cpp" line="21287"/>
         <source>Running-host snapshot rollback</source>
         <translation>Juokseva isännän kuva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21287"/>
+        <location filename="../src/MainWindow.cpp" line="21291"/>
         <source>The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>Hyökkäyssuunnitelma on valmisteilla. Suunnitelma näkyy alla; vahvistuspyyntöyn vastataan tässä ikkunassa ennen kuin mikään muuttuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21312"/>
+        <location filename="../src/MainWindow.cpp" line="21316"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
         <translation>Ajo-ohjainten paluu ennen lentoa epäonnistui; isäntätietoja ei muutettu. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21386"/>
+        <location filename="../src/MainWindow.cpp" line="21390"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
         <translation>Juokseva isännällinen takaisku lavastettu. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21416"/>
+        <location filename="../src/MainWindow.cpp" line="21420"/>
         <source>Running-host snapshot %1 rollback was declined at the confirmation prompt; no host data was changed.</source>
         <translation>Running-host-kuva %1-vastaisku hylättiin vahvistuskeholla; isäntätietoja ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21418"/>
+        <location filename="../src/MainWindow.cpp" line="21422"/>
         <source>Running-host rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Running-host rollback ohitti ...vahvistus hylättiin tai päättyi; muutoksia ei tehty. Sulje tämä ikkuna jatkaaksesi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21456"/>
+        <location filename="../src/MainWindow.cpp" line="21460"/>
         <source>Running-host snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached host diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Running-host-kuva %1-rollback pysäytettiin pyynnöstäsi, kun mutaation tarkoitus oli asetettu; kyseinen välimuistin isäntädiagnostiikka mitätöitiin ja kuvavarasto tyhjennettiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21459"/>
+        <location filename="../src/MainWindow.cpp" line="21463"/>
         <source>Running-host snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Running-host-kuva %1-vastaisku peruutettiin ennen mitään muutoksia; mitään ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21463"/>
+        <location filename="../src/MainWindow.cpp" line="21467"/>
         <source>Running-host rollback cancelled. Review the output, then close this window.</source>
         <translation>Hyökkäys peruuntui. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21465"/>
+        <location filename="../src/MainWindow.cpp" line="21469"/>
         <source>Running-host rollback stopped at your request.</source>
         <translation>Hyökkäys keskeytyi pyynnöstäsi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21466"/>
+        <location filename="../src/MainWindow.cpp" line="21470"/>
         <source>Running-host rollback cancelled</source>
         <translation>Hyökkäys peruuntui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21468"/>
+        <location filename="../src/MainWindow.cpp" line="21472"/>
         <source>The running-host rollback was stopped at your request after the mutation began; the affected cached host diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Hyökkäys pysäytettiin pyynnöstänne mutaation alkamisen jälkeen. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21469"/>
+        <location filename="../src/MainWindow.cpp" line="21473"/>
         <source>The running-host rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached host diagnostics remain valid.</source>
         <translation>Hyökkäys pysäytettiin pyynnöstäsi ennen kuin mitään muutoksia tehtiin. Mitään ei muutettu; tilannekuvan inventaario ja välimuistin isäntädiagnostiikka ovat edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21500"/>
+        <location filename="../src/MainWindow.cpp" line="21504"/>
         <source>The running-host rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Running-host takaisin ei onnistunut. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21521"/>
         <location filename="../src/MainWindow.cpp" line="21525"/>
+        <location filename="../src/MainWindow.cpp" line="21529"/>
         <source>Snapshot creation unavailable</source>
         <translation>Snapshot-luonti ei ole käytettävissä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21530"/>
+        <location filename="../src/MainWindow.cpp" line="21534"/>
         <source>Creating a manual snapshot on the running host</source>
         <translation>Luodaan manuaalinen tilannekatsaus käynnissä olevaan isäntään</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21531"/>
+        <location filename="../src/MainWindow.cpp" line="21535"/>
         <source>Creating a manual snapshot on the repair target</source>
         <translation>Luodaan manuaalinen tilannekuva korjauskohteesta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21535"/>
+        <location filename="../src/MainWindow.cpp" line="21539"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the running host %1 (%2).</source>
         <translation>Luodaan yksityyppinen &quot;Boot Bitch manuaalinen tilannekuva&quot; käynnissä olevalle %1:lle (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21537"/>
+        <location filename="../src/MainWindow.cpp" line="21541"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target %1 (%2).</source>
         <translation>Luodaan yksi-tyypin &quot;Boot Bitch manuaalinen tilannekuva&quot; korjauskohde %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21541"/>
+        <location filename="../src/MainWindow.cpp" line="21545"/>
         <source>Create a manual snapshot on the running host</source>
         <translation>Luo manuaalinen tilannekuva käynnissä olevasta koneesta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21542"/>
+        <location filename="../src/MainWindow.cpp" line="21546"/>
         <source>Create a manual snapshot on the repair target</source>
         <translation>Luo manuaalinen tilannekuva korjauskohteesta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21629"/>
+        <location filename="../src/MainWindow.cpp" line="21633"/>
         <source>The manual snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Käsikäyttöinen kuvakaappauksen luominen hylättiin vahvistuskeholla; mikään ei muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21679"/>
+        <location filename="../src/MainWindow.cpp" line="21683"/>
         <source>The manual snapshot creation failed.</source>
         <translation>Manuaalinen kuvanluonti epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21681"/>
+        <location filename="../src/MainWindow.cpp" line="21685"/>
         <source>Snapshot creation failed</source>
         <translation>Kuvan luonti epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24524"/>
+        <location filename="../src/MainWindow.cpp" line="24528"/>
         <source>Installed</source>
         <translation>Asennettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24893"/>
-        <location filename="../src/MainWindow.cpp" line="24935"/>
+        <location filename="../src/MainWindow.cpp" line="24897"/>
+        <location filename="../src/MainWindow.cpp" line="24939"/>
         <source>Enable snapshot configuration</source>
         <translation>Käytä tilannekuvan asetuksia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24897"/>
+        <location filename="../src/MainWindow.cpp" line="24901"/>
         <source>Enable snapshot configuration on the running host</source>
         <translation>Ota käyttöön tilannekuvan asetus käynnissä olevassa isäntässä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24908"/>
-        <location filename="../src/MainWindow.cpp" line="24919"/>
-        <location filename="../src/MainWindow.cpp" line="24950"/>
-        <location filename="../src/MainWindow.cpp" line="24961"/>
+        <location filename="../src/MainWindow.cpp" line="24912"/>
+        <location filename="../src/MainWindow.cpp" line="24923"/>
+        <location filename="../src/MainWindow.cpp" line="24954"/>
+        <location filename="../src/MainWindow.cpp" line="24965"/>
         <source>Enable snapshot configuration output
 %1</source>
         <translation>Ota käyttöön tilannekuvan asetustuloste
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24910"/>
-        <location filename="../src/MainWindow.cpp" line="24952"/>
+        <location filename="../src/MainWindow.cpp" line="24914"/>
+        <location filename="../src/MainWindow.cpp" line="24956"/>
         <source>Enable snapshot configuration failed</source>
         <translation>Ota tilannekuvan asetus käyttöön epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24911"/>
-        <location filename="../src/MainWindow.cpp" line="24953"/>
+        <location filename="../src/MainWindow.cpp" line="24915"/>
+        <location filename="../src/MainWindow.cpp" line="24957"/>
         <source>The guarded snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Vartioitu kuvausasetus epäonnistui. Tarkista kaapattu auttajan tuloste lokeissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24939"/>
+        <location filename="../src/MainWindow.cpp" line="24943"/>
         <source>Enable snapshot configuration for the repair target</source>
         <translation>Käytä tilannekuvan asetuksia korjauskohteelle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24997"/>
+        <location filename="../src/MainWindow.cpp" line="25001"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>Kuvan asetukset hylättiin; mikään ei muuttunut käynnissä isäntä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24998"/>
+        <location filename="../src/MainWindow.cpp" line="25002"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>Tilannekuvan konfigurointia ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25004"/>
+        <location filename="../src/MainWindow.cpp" line="25008"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snapper-juurikokoonpano on jo olemassa käynnissä olevassa isäntä; muutoksia ei tehty. Valmiustodisteet on valmistettu uudelleen, joten saapaskykyrivi heijastaa nykyistä tilaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25005"/>
+        <location filename="../src/MainWindow.cpp" line="25009"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Korjaavassa kohteessa on jo Snapper-juurikokoonpano; muutoksia ei tehty. Valmiustodisteet on valmistettu uudelleen, joten saapaskykyrivi heijastaa nykyistä tilaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25046"/>
+        <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Enable</source>
         <translation>Käytä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26821"/>
+        <location filename="../src/MainWindow.cpp" line="26825"/>
         <source>GRUB EFI tooling</source>
         <translation>GRUB EFI -työkalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26823"/>
+        <location filename="../src/MainWindow.cpp" line="26827"/>
         <source>TUXEDO UKI builder</source>
         <translation>TUXEDO UKI -rakentaja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26825"/>
-        <location filename="../src/MainWindow.cpp" line="26843"/>
+        <location filename="../src/MainWindow.cpp" line="26829"/>
+        <location filename="../src/MainWindow.cpp" line="26847"/>
         <source>GRUB installation tooling</source>
         <translation>GRUB asennustyökalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26827"/>
-        <location filename="../src/MainWindow.cpp" line="26847"/>
+        <location filename="../src/MainWindow.cpp" line="26831"/>
+        <location filename="../src/MainWindow.cpp" line="26851"/>
         <source>GRUB configuration tooling</source>
         <translation>GRUB-määritystyökalut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26835"/>
+        <location filename="../src/MainWindow.cpp" line="26839"/>
         <source>mkinitfs</source>
         <translation>mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26837"/>
+        <location filename="../src/MainWindow.cpp" line="26841"/>
         <source>mkinitcpio</source>
         <translation>mkinitcpio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26839"/>
+        <location filename="../src/MainWindow.cpp" line="26843"/>
         <source>dracut</source>
         <translation>dracut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26841"/>
+        <location filename="../src/MainWindow.cpp" line="26845"/>
         <source>initramfs-tools</source>
         <translation>initramf-työkalut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26845"/>
+        <location filename="../src/MainWindow.cpp" line="26849"/>
         <source>boot-stack prerequisite</source>
         <translation>boot-stack ennakkoedellytys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26878"/>
+        <location filename="../src/MainWindow.cpp" line="26882"/>
         <source>Missing %1: install the matching package(s) %2 from the Boot capabilities table.</source>
         <translation>Puuttuu %1: asenna vastaava paketti(s) %2 Boot-ominaisuustaulusta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26885"/>
+        <location filename="../src/MainWindow.cpp" line="26889"/>
         <source>Missing %1: install the matching package from the Boot capabilities table.</source>
         <translation>Puuttuu %1: asenna vastaava paketti Boot-ominaisuustaulukosta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27740"/>
+        <location filename="../src/MainWindow.cpp" line="27744"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
         <translation> — suunnitelma pysäytettiin pyynnöstäsi; ennen pysäytystä muutoksia ilmoittaneet vaiheet jäävät voimaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35055"/>
+        <location filename="../src/MainWindow.cpp" line="35059"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Kävele näyttö-ohjatulla interaktiivisella sessiolla korjataksesi GPU-ajurin; valikko mukautuu diagnostiseen näyttöön, jokainen vartioitu vaihe tarkistetaan tässä ikkunassa uudelleen ennen seuraavaa vaihtoehtoa, ja yhden boot nomodeset varalla pitää konsolin tavoitettavissa rikki kuljettaja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35065"/>
+        <location filename="../src/MainWindow.cpp" line="35069"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>Käy läpi todisteisiin perustuva interaktiivinen istunto näppäimistön, hiiren ja kosketuslevyn syötteen korjaamiseksi; valikko mukautuu diagnostiikkatodisteisiin, jokainen toiminto tarkistetaan uudelleen tässä ikkunassa ennen seuraavaa vaihtoehtoa, ja suojatut vaiheet kattavat ajurit, moduulit, laiteohjelmistot, mustalistat, HID-varavaihtoehdon ja initramfs-näppäimistömoduulit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35076"/>
+        <location filename="../src/MainWindow.cpp" line="35080"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>Kävele näyttöön perustuva interaktiivinen istunto verkkopinon korjaamiseksi; valikko mukautuu diagnostiseen näyttöön, jokainen toiminto tarkistetaan tässä ikkunassa ennen seuraavaa vaihtoehtoa, ja vartioidut vaiheet kattavat ajurit, moduulit, laitteistot, mustat listat, initramfs NIC-moduulit, osoite, reitit ja DNS. Live-yhteyden muutokset eivät koskaan koske oletusreittiä pitävää käyttöliittymää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35145"/>
+        <location filename="../src/MainWindow.cpp" line="35149"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>Tarkista juoksuisäntä tai valitun korjausjärjestelmän juuri, /boot, ESP ja /home tiedostojärjestelmät lukea vain ensin, sitten korjata vain laitteet, jotka ilmoittivat virheitä niiden havaittu natiivi tarkistustyökaluja, jokainen tulos raportoitu takaisin tässä ikkunassa. Offline korjaus kieltäytyy edelleen asennettu tiedostojärjestelmät, käynnissä isäntä root ei koskaan korjattu offline, ja tuettomia tiedostojärjestelmiä raportoidaan pikemminkin kuin arvataan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35156"/>
+        <location filename="../src/MainWindow.cpp" line="35160"/>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
         <translation>Reconcile juoksuisäntä tai valitun korjausjärjestelmän juuri sen boot artefacts välimuistissa lukua vain diagnostiikka: validoi mapper / cryptab, jälleenrakentaa asennettu-kernel initramfs kuvia, korjata havaittu bootloader polku ja uudistaa sen kokoonpano, jokainen komponentti uudelleen tarkistettu tässä ikkunassa. Tämä on keskitetty toipuminen juuri/saappaan yhteensopimattomuuteen osittaisen päivityksen tai tilannekatsauksen palauttamisen jälkeen; se ei koskaan poista ytimiä tai etuyhteydettömiä käynnistysmerkintöjä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35163"/>
+        <location filename="../src/MainWindow.cpp" line="35167"/>
         <source>When the EFI / UKI bootloader repair already ran for this system in this session, it is reused here while mapper/crypttab validation and initramfs reconciliation still run.</source>
         <translation>Kun EFI / UKI bootloader korjaus jo käynnissä tämän järjestelmän tässä istunnossa, se käytetään täällä, kun mapper / cryptab validointi ja initramfs täsmäytys vielä käynnissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36778"/>
+        <location filename="../src/MainWindow.cpp" line="36782"/>
         <source>Reboot required</source>
         <translation>Uudelleenkäynnistys vaaditaan</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36779"/>
+        <location filename="../src/MainWindow.cpp" line="36783"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>Täydennyksen voimaantulo edellyttää uudelleenkäynnistystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36780"/>
+        <location filename="../src/MainWindow.cpp" line="36784"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -7627,26 +7632,26 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa työskentelyä ja uudelleenkäynnistä manuaalisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37292"/>
+        <location filename="../src/MainWindow.cpp" line="37296"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Täydellinen korjaussuunnitelma päättyi epäonnistumisiin. Tarkista per-stage tulokset (%1) lokeissa ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37294"/>
+        <location filename="../src/MainWindow.cpp" line="37298"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Koko korjaussuunnitelma valmis. Tarkista per-stage tulokset (%1) lokeissa ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6310"/>
-        <location filename="../src/MainWindow.cpp" line="6418"/>
-        <location filename="../src/MainWindow.cpp" line="8083"/>
-        <location filename="../src/MainWindow.cpp" line="8430"/>
-        <location filename="../src/MainWindow.cpp" line="9664"/>
-        <location filename="../src/MainWindow.cpp" line="10337"/>
-        <location filename="../src/MainWindow.cpp" line="10384"/>
-        <location filename="../src/MainWindow.cpp" line="13411"/>
-        <location filename="../src/MainWindow.cpp" line="16789"/>
-        <location filename="../src/MainWindow.cpp" line="18630"/>
+        <location filename="../src/MainWindow.cpp" line="6314"/>
+        <location filename="../src/MainWindow.cpp" line="6422"/>
+        <location filename="../src/MainWindow.cpp" line="8087"/>
+        <location filename="../src/MainWindow.cpp" line="8434"/>
+        <location filename="../src/MainWindow.cpp" line="9668"/>
+        <location filename="../src/MainWindow.cpp" line="10341"/>
+        <location filename="../src/MainWindow.cpp" line="10388"/>
+        <location filename="../src/MainWindow.cpp" line="13415"/>
+        <location filename="../src/MainWindow.cpp" line="16793"/>
+        <location filename="../src/MainWindow.cpp" line="18634"/>
         <source>Cancel</source>
         <translation>Peruuta</translation>
     </message>
@@ -7666,920 +7671,920 @@ Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa
         <translation>Jokainen kuljettajamoduuli on jo ladattu käynnissä isäntä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8090"/>
+        <location filename="../src/MainWindow.cpp" line="8094"/>
         <source>Stop the running operation.</source>
         <translation>Pysäytä toiminta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8320"/>
-        <location filename="../src/MainWindow.cpp" line="34260"/>
-        <location filename="../src/MainWindow.cpp" line="37704"/>
+        <location filename="../src/MainWindow.cpp" line="8324"/>
+        <location filename="../src/MainWindow.cpp" line="34264"/>
+        <location filename="../src/MainWindow.cpp" line="37708"/>
         <source>Repair file system errors</source>
         <translation>Korjaa tiedostojärjestelmän virheet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8330"/>
+        <location filename="../src/MainWindow.cpp" line="8334"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
         <translation>%1: stä löytyi tiedostojärjestelmän virheitä vain lukemalla. Valitse korjattavat laitteet ja käytettävä tila. Jokainen korjaus toimii erikseen sen jälkeen, kun apuri toistaa sen laajuus, asennustila ja työkalu ennen lentoa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8343"/>
-        <location filename="../src/MainWindow.cpp" line="9929"/>
-        <location filename="../src/MainWindow.cpp" line="9930"/>
+        <location filename="../src/MainWindow.cpp" line="8347"/>
+        <location filename="../src/MainWindow.cpp" line="9933"/>
+        <location filename="../src/MainWindow.cpp" line="9934"/>
         <source>Repair</source>
         <translation>Korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8343"/>
-        <location filename="../src/MainWindow.cpp" line="9400"/>
+        <location filename="../src/MainWindow.cpp" line="8347"/>
+        <location filename="../src/MainWindow.cpp" line="9404"/>
         <source>Device</source>
         <translation>Laite</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8344"/>
+        <location filename="../src/MainWindow.cpp" line="8348"/>
         <source>File system</source>
         <translation>Tiedostojärjestelmä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8344"/>
+        <location filename="../src/MainWindow.cpp" line="8348"/>
         <source>Mode</source>
         <translation>Tila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8345"/>
+        <location filename="../src/MainWindow.cpp" line="8349"/>
         <source>Issue summary</source>
         <translation>Tiivistelmä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8775"/>
+        <location filename="../src/MainWindow.cpp" line="8779"/>
         <source>Select and inspect the protected host and repair targets.</source>
         <translation>Valitse ja tarkista suojatut isäntä- ja korjauskohteet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8776"/>
+        <location filename="../src/MainWindow.cpp" line="8780"/>
         <source>Run read-only diagnostics for the current scope.</source>
         <translation>Suorita vain lukudiagnostiikka nykyisen soveltamisalan osalta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8777"/>
-        <location filename="../src/MainWindow.cpp" line="21243"/>
+        <location filename="../src/MainWindow.cpp" line="8781"/>
+        <location filename="../src/MainWindow.cpp" line="21247"/>
         <source>Manage UEFI firmware boot entries and view the boot menu.</source>
         <translation>Hallitse UEFI firmware-käynnistystuloksia ja näytä käynnistysvalikko.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8778"/>
+        <location filename="../src/MainWindow.cpp" line="8782"/>
         <source>Run guarded repair tools and the Full Repair plan.</source>
         <translation>Suorita vartioidut korjaustyökalut ja Full Repair suunnitelma.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8779"/>
-        <location filename="../src/MainWindow.cpp" line="21246"/>
+        <location filename="../src/MainWindow.cpp" line="8783"/>
+        <location filename="../src/MainWindow.cpp" line="21250"/>
         <source>Inspect and roll back Btrfs root snapshots.</source>
         <translation>Tarkasta ja kieri takaisin Btrfs juurikuvia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8781"/>
+        <location filename="../src/MainWindow.cpp" line="8785"/>
         <source>Copy files between the host and the repair system.</source>
         <translation>Kopioi tiedostot isäntä ja korjausjärjestelmän välillä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8782"/>
+        <location filename="../src/MainWindow.cpp" line="8786"/>
         <source>Review the session log and diagnostic history.</source>
         <translation>Tarkista istunnon loki ja diagnostinen historia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8783"/>
+        <location filename="../src/MainWindow.cpp" line="8787"/>
         <source>Configure the Full Repair plan and preferences.</source>
         <translation>Aseta koko korjaussuunnitelma ja asetukset.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8908"/>
+        <location filename="../src/MainWindow.cpp" line="8912"/>
         <source>Boot Bitch %1 started in guarded repair mode.</source>
         <translation>Boot Bitch %1 alkoi vartioitu korjaustilassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9204"/>
+        <location filename="../src/MainWindow.cpp" line="9208"/>
         <source>Administrator authorization session was explicitly locked by the user. Boot Bitch-owned temporary mounts were already released after each request and any Boot Bitch-owned LUKS mapper was asked to close.</source>
         <translation>Käyttäjä lukitsi hallinimen istuntoon. Boot Bitch-omistettuja väliaikaisia mountseja vapautettiin jo jokaisen pyynnön jälkeen ja minkä tahansa Boot Bitch-omistetun LUKS mapper pyydettiin sulkemaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9467"/>
-        <location filename="../src/MainWindow.cpp" line="16885"/>
+        <location filename="../src/MainWindow.cpp" line="9471"/>
+        <location filename="../src/MainWindow.cpp" line="16889"/>
         <source>Authorization deferred; press Authorize.</source>
         <translation>Valtuutusta on lykätty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9667"/>
+        <location filename="../src/MainWindow.cpp" line="9671"/>
         <source>Stop the running diagnostic.</source>
         <translation>Pysäytä diagnostiikka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9682"/>
+        <location filename="../src/MainWindow.cpp" line="9686"/>
         <source>Select a target configuration file to inspect or edit.</source>
         <translation>Valitse tarkastettava tai muokattava kohdeasetustiedosto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9689"/>
+        <location filename="../src/MainWindow.cpp" line="9693"/>
         <source>Edit Target File</source>
         <translation>Muokkaa kohdetiedostoa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10012"/>
+        <location filename="../src/MainWindow.cpp" line="10016"/>
         <source>Configure Plan</source>
         <translation>Muokkaa suunnitelmaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10025"/>
-        <location filename="../src/MainWindow.cpp" line="10205"/>
+        <location filename="../src/MainWindow.cpp" line="10029"/>
+        <location filename="../src/MainWindow.cpp" line="10209"/>
         <source>Select a repair drive, or enter Host Maintenance.</source>
         <translation>Valitse korjausasema tai syötä huoltoasema.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10145"/>
-        <location filename="../src/MainWindow.cpp" line="35051"/>
-        <location filename="../src/MainWindow.cpp" line="37057"/>
+        <location filename="../src/MainWindow.cpp" line="10149"/>
+        <location filename="../src/MainWindow.cpp" line="35055"/>
+        <location filename="../src/MainWindow.cpp" line="37061"/>
         <source>GPU driver repair</source>
         <translation>GPU-ohjaimen korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10146"/>
-        <location filename="../src/MainWindow.cpp" line="35061"/>
-        <location filename="../src/MainWindow.cpp" line="37083"/>
+        <location filename="../src/MainWindow.cpp" line="10150"/>
+        <location filename="../src/MainWindow.cpp" line="35065"/>
+        <location filename="../src/MainWindow.cpp" line="37087"/>
         <source>Input device repair</source>
         <translation>Syöttölaitteen korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10148"/>
-        <location filename="../src/MainWindow.cpp" line="35071"/>
-        <location filename="../src/MainWindow.cpp" line="37106"/>
+        <location filename="../src/MainWindow.cpp" line="10152"/>
+        <location filename="../src/MainWindow.cpp" line="35075"/>
+        <location filename="../src/MainWindow.cpp" line="37110"/>
         <source>Network / connectivity repair</source>
         <translation>Verkko/liitettävyyskorjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11653"/>
+        <location filename="../src/MainWindow.cpp" line="11657"/>
         <source>Boot entries refresh refused: %1</source>
         <translation>Käynnistysmerkintöjen päivitys hylätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11693"/>
+        <location filename="../src/MainWindow.cpp" line="11697"/>
         <source>Loading %1 UEFI firmware boot entries read-only for %2 (%3).</source>
         <translation>Ladataan %1 UEFI:n firmware-saappaat vain luettavaksi %2:lle (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11694"/>
-        <location filename="../src/MainWindow.cpp" line="11787"/>
-        <location filename="../src/MainWindow.cpp" line="11826"/>
-        <location filename="../src/MainWindow.cpp" line="12008"/>
-        <location filename="../src/MainWindow.cpp" line="25656"/>
-        <location filename="../src/MainWindow.cpp" line="25668"/>
+        <location filename="../src/MainWindow.cpp" line="11698"/>
+        <location filename="../src/MainWindow.cpp" line="11791"/>
+        <location filename="../src/MainWindow.cpp" line="11830"/>
+        <location filename="../src/MainWindow.cpp" line="12012"/>
+        <location filename="../src/MainWindow.cpp" line="25660"/>
+        <location filename="../src/MainWindow.cpp" line="25672"/>
         <source>running-host</source>
         <translation>juokseva isäntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11694"/>
-        <location filename="../src/MainWindow.cpp" line="11787"/>
-        <location filename="../src/MainWindow.cpp" line="11826"/>
-        <location filename="../src/MainWindow.cpp" line="12008"/>
+        <location filename="../src/MainWindow.cpp" line="11698"/>
+        <location filename="../src/MainWindow.cpp" line="11791"/>
+        <location filename="../src/MainWindow.cpp" line="11830"/>
+        <location filename="../src/MainWindow.cpp" line="12012"/>
         <source>repair-target</source>
         <translation>korjauskohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11753"/>
+        <location filename="../src/MainWindow.cpp" line="11757"/>
         <source>Firmware boot entry list failed.</source>
         <translation>Firmware-käynnistyslista epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11785"/>
+        <location filename="../src/MainWindow.cpp" line="11789"/>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
         <translation>Ladattu %1 %2 firmware boot entr%3 luku vain.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11801"/>
+        <location filename="../src/MainWindow.cpp" line="11805"/>
         <source>Boot menu refresh refused: %1</source>
         <translation>Käynnistysvalikon päivitys hylätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11825"/>
+        <location filename="../src/MainWindow.cpp" line="11829"/>
         <source>Loading %1 boot menu read-only for %2 (%3).</source>
         <translation>Ladataan %1-käynnistysvalikkoa vain %2:lle (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11887"/>
+        <location filename="../src/MainWindow.cpp" line="11891"/>
         <source>Boot menu list failed.</source>
         <translation>Käynnistysvalikkolista epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11933"/>
+        <location filename="../src/MainWindow.cpp" line="11937"/>
         <source>extlinux boot menu list failed.</source>
         <translation>extlinux-käynnistysvalikon luettelointi epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11943"/>
+        <location filename="../src/MainWindow.cpp" line="11947"/>
         <source>Loaded %1 extlinux menu entr%2 read-only.</source>
         <translation>Ladattu %1 extlinux menu entr%2 luku vain.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11967"/>
+        <location filename="../src/MainWindow.cpp" line="11971"/>
         <source>GRUB legacy boot menu list failed.</source>
         <translation>GRUB-perintökäynnistysvalikon luettelointi epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11975"/>
+        <location filename="../src/MainWindow.cpp" line="11979"/>
         <source>Loaded %1 GRUB legacy menu entr%2 read-only.</source>
         <translation>Ladattu %1 GRUB perintö valikko entr%2 luku-vain.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11995"/>
+        <location filename="../src/MainWindow.cpp" line="11999"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
         <translation>Ladattu 0 boot menu vain lukea (ei GRUB, extlinux tai GRUB perintö config).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12006"/>
+        <location filename="../src/MainWindow.cpp" line="12010"/>
         <source>Loaded %1 %2 GRUB menu entr%3 read-only.</source>
         <translation>Ladattu %1 %2 GRUB menu entr%3 luku vain.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12695"/>
+        <location filename="../src/MainWindow.cpp" line="12699"/>
         <source>Save firmware boot entry changes refused: %1</source>
         <translation>Tallenna firmware-käyttöoikeuden muutokset hylätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12784"/>
+        <location filename="../src/MainWindow.cpp" line="12788"/>
         <source>Starting privileged firmware boot entry changes on %1 (%2).</source>
         <translation>Käynnistää etuoikeutettu firmware käynnistyksen muutoksia %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28274"/>
+        <location filename="../src/MainWindow.cpp" line="28278"/>
         <source>firmware boot entries were changed by the Save action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>firmware-alkumerkinnät muutettiin Save-toiminnolla. State välimuistin diagnostiset osat: %1. Ne uusitaan automaattisesti ennen seuraavaa korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12912"/>
+        <location filename="../src/MainWindow.cpp" line="12916"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmware-käynnistyksen muutokset epätäydellisiä: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13141"/>
+        <location filename="../src/MainWindow.cpp" line="13145"/>
         <source>Boot entry delete refused: %1</source>
         <translation>Käynnistysmerkinnän poisto hylätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13192"/>
+        <location filename="../src/MainWindow.cpp" line="13196"/>
         <source>Deletion of Boot%1 cancelled (still pending until Save).</source>
         <translation>Boot%1:n poisto peruttu (odotetaan edelleen Saveen asti).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13199"/>
+        <location filename="../src/MainWindow.cpp" line="13203"/>
         <source>Boot%1 marked for deletion (pending until Save).</source>
         <translation>Boot%1 merkitty poistettavaksi (käyttö kunnes Save).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13224"/>
+        <location filename="../src/MainWindow.cpp" line="13228"/>
         <source>Boot entry rename refused: %1</source>
         <translation>Käynnistysmerkinnän uudelleennimeäminen hylätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13259"/>
+        <location filename="../src/MainWindow.cpp" line="13263"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
         <translation>Boot%1 uudelleennimitys &quot;%2&quot; (käyttö kunnes Save).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13310"/>
-        <location filename="../src/MainWindow.cpp" line="13321"/>
+        <location filename="../src/MainWindow.cpp" line="13314"/>
+        <location filename="../src/MainWindow.cpp" line="13325"/>
         <source>Boot entries restore refused: %1</source>
         <translation>Käynnistysmerkintöjen palautus hylätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13372"/>
-        <location filename="../src/MainWindow.cpp" line="23999"/>
-        <location filename="../src/MainWindow.cpp" line="24026"/>
+        <location filename="../src/MainWindow.cpp" line="13376"/>
+        <location filename="../src/MainWindow.cpp" line="24003"/>
+        <location filename="../src/MainWindow.cpp" line="24030"/>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Suorita komento valitun korjausjärjestelmän sisällä juurina (sudoa ei tarvita). Komennot suoritetaan yksi kerrallaan tuoreella krootilla. Kun komento kysyy kysymyksen, se näkyy tulostusikkunassa ja vastaat siihen tulosteen alapuolella olevalla vastausrivillä; komento keskeytetään (tai vastaus jätetään tyhjäksi). Ei-interaktiiviset liput, kuten dnf update -y tai apt-get -y päivitys on edelleen suositeltavaa valvomattomille ajoille. Tulosta säilytetään tässä ikkunassa ja sovelluslokissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13414"/>
+        <location filename="../src/MainWindow.cpp" line="13418"/>
         <source>Stop the running shell command.</source>
         <translation>Pysäytä käynnissä oleva Shell-komento.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13589"/>
-        <location filename="../src/MainWindow.cpp" line="23158"/>
-        <location filename="../src/MainWindow.cpp" line="23236"/>
+        <location filename="../src/MainWindow.cpp" line="13593"/>
+        <location filename="../src/MainWindow.cpp" line="23162"/>
+        <location filename="../src/MainWindow.cpp" line="23240"/>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
         <translation>Selaa korjatun järjestelmän kansioita vain luku -tilassa ja valitse haluamasi kansio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13673"/>
+        <location filename="../src/MainWindow.cpp" line="13677"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
         <translation>Tiedostokopion suunta muuttui %1:ksi; vaiheittaiset polut tyhjennettiin, jotta vältyttäisiin sekoittamasta lähde-/kohdenimiavaruuksia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14178"/>
+        <location filename="../src/MainWindow.cpp" line="14182"/>
         <source>Capabilities and dependencies</source>
         <translation>Kyvyt ja riippuvuudet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14207"/>
-        <location filename="../src/MainWindow.cpp" line="14299"/>
+        <location filename="../src/MainWindow.cpp" line="14211"/>
+        <location filename="../src/MainWindow.cpp" line="14303"/>
         <source>Repair target</source>
         <translation>Korjaa kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14209"/>
+        <location filename="../src/MainWindow.cpp" line="14213"/>
         <source>Choose which cached scope&apos;s capabilities the table shows.</source>
         <translation>Valitse, mitkä välimuistit ovat taulukossa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14219"/>
+        <location filename="../src/MainWindow.cpp" line="14223"/>
         <source>Show capabilities for:</source>
         <translation>Näytä ominaisuudet:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14232"/>
+        <location filename="../src/MainWindow.cpp" line="14236"/>
         <source>Action</source>
         <translation>Toiminto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14687"/>
+        <location filename="../src/MainWindow.cpp" line="14691"/>
         <source>lsblk scan completed successfully.</source>
         <translation>lsblk-skannaus suoritettu onnistuneesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14694"/>
+        <location filename="../src/MainWindow.cpp" line="14698"/>
         <source>Discovered %1 top-level physical disk(s).</source>
         <translation>Löysin %1:n huipputason fyysisen levykkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14706"/>
+        <location filename="../src/MainWindow.cpp" line="14710"/>
         <source>Launch detection: %1 device(s) scanned; protected running host %2; repair target %3; privileged helper %4 (%5); pkexec %6.</source>
         <translation>Laukaisutunnistus: %1-laite [s] skannattu; suojattu käynnissä isäntä %2; korjauskohde %3; etuoikeutettu auttaja %4 (%5); pkexec %6.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14709"/>
+        <location filename="../src/MainWindow.cpp" line="14713"/>
         <source>not selected</source>
         <translation>ei valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15046"/>
-        <location filename="../src/MainWindow.cpp" line="15648"/>
+        <location filename="../src/MainWindow.cpp" line="15050"/>
+        <location filename="../src/MainWindow.cpp" line="15652"/>
         <source>Preparing Target diagnostics…</source>
         <translation>Kohdediagnostiikan valmistelu…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15071"/>
+        <location filename="../src/MainWindow.cpp" line="15075"/>
         <source>Running-host maintenance deselected; ordinary repair-target mode restored. Diagnostics scope returned to Repair Target.</source>
         <translation>Running-host huolto desvalided; tavallinen korjaus-kohde tila palautettu. - Diagnostiikka on palannut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15177"/>
+        <location filename="../src/MainWindow.cpp" line="15181"/>
         <source>Preparing Host diagnostics…</source>
         <translation>Valmistellaan isäntädiagnostiikkaa…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15191"/>
+        <location filename="../src/MainWindow.cpp" line="15195"/>
         <source>Running host selected for explicit maintenance: %1 (%2). All supported repair stages are available in this deliberate host scope; running-host Snapper @ snapshots are available in the Snapshots tab, while the chroot shell and file-copy workflows remain separate target tools.</source>
         <translation>Running isäntä valittu nimenomaisesti huolto: %1 (%2). Kaikki tuetut korjausvaiheet ovat saatavilla tässä harkitussa isännän ulottuvuudessa; juoksu-host Snapper @ kuvakaappaukset ovat saatavilla Snapshots-välilehdessä, kun taas chroot Shell ja tiedostokopiointi työnkulku pysyvät erillisinä kohdetyökaluina.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15238"/>
+        <location filename="../src/MainWindow.cpp" line="15242"/>
         <source>Make Default refused: %1</source>
         <translation>Tee oletus hylätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15268"/>
+        <location filename="../src/MainWindow.cpp" line="15272"/>
         <source>Starting privileged default boot entry operation on %1 (%2).</source>
         <translation>Käynnistetään etuoikeutettu oletuskäynnistys operaatio %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15302"/>
-        <location filename="../src/MainWindow.cpp" line="36442"/>
+        <location filename="../src/MainWindow.cpp" line="15306"/>
+        <location filename="../src/MainWindow.cpp" line="36446"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>Etuoikeutettu apuri ei palauttanut diagnostisia tuloksia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15307"/>
+        <location filename="../src/MainWindow.cpp" line="15311"/>
         <source>Host default output</source>
         <translation>Oletustuloste</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15348"/>
-        <location filename="../src/MainWindow.cpp" line="27995"/>
-        <location filename="../src/MainWindow.cpp" line="28006"/>
-        <location filename="../src/MainWindow.cpp" line="28176"/>
-        <location filename="../src/MainWindow.cpp" line="37341"/>
-        <location filename="../src/MainWindow.cpp" line="37654"/>
-        <location filename="../src/MainWindow.cpp" line="37850"/>
+        <location filename="../src/MainWindow.cpp" line="15352"/>
+        <location filename="../src/MainWindow.cpp" line="27999"/>
+        <location filename="../src/MainWindow.cpp" line="28010"/>
+        <location filename="../src/MainWindow.cpp" line="28180"/>
+        <location filename="../src/MainWindow.cpp" line="37345"/>
+        <location filename="../src/MainWindow.cpp" line="37658"/>
+        <location filename="../src/MainWindow.cpp" line="37854"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>Järjestelmämuutoksia ei havaittu; välimuistidiagnostiikka on edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15374"/>
+        <location filename="../src/MainWindow.cpp" line="15378"/>
         <source>Host default not verified: %1</source>
         <translation>Asennuksen oletusarvoa ei ole tarkistettu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15381"/>
+        <location filename="../src/MainWindow.cpp" line="15385"/>
         <source>Host default operation stopped at your request.</source>
         <translation>Oletustoiminto keskeytyi pyynnöstäsi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15382"/>
+        <location filename="../src/MainWindow.cpp" line="15386"/>
         <source>Host default operation stopped</source>
         <translation>Isännän oletustoiminta keskeytetty</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15382"/>
+        <location filename="../src/MainWindow.cpp" line="15386"/>
         <source>The host default operation was stopped at your request. Review Logs for the complete helper output.</source>
         <translation>Oletustoiminto lopetettiin pyynnöstäsi. Arvostelu lokit täydellinen auttaja tuotos.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15478"/>
+        <location filename="../src/MainWindow.cpp" line="15482"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
         <translation>Korjattu kohde. Korjaus, Diagnostiikka, Snapshots ja Tiedosto Kopioi tämän aseman kunnes Valitse Target valitsee toisen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16043"/>
-        <location filename="../src/MainWindow.cpp" line="16259"/>
+        <location filename="../src/MainWindow.cpp" line="16047"/>
+        <location filename="../src/MainWindow.cpp" line="16263"/>
         <source>Administrator authorization session established. The GUI remains unprivileged.</source>
         <translation>Hallitsijan valtuutusistunto on valmis. Käyttöliittymä on edelleen vailla etuoikeuksia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16105"/>
-        <location filename="../src/MainWindow.cpp" line="16274"/>
-        <location filename="../src/MainWindow.cpp" line="16369"/>
+        <location filename="../src/MainWindow.cpp" line="16109"/>
+        <location filename="../src/MainWindow.cpp" line="16278"/>
+        <location filename="../src/MainWindow.cpp" line="16373"/>
         <source>Authorization session: %1</source>
         <translation>Valtuutusistunto: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16161"/>
-        <location filename="../src/MainWindow.cpp" line="16181"/>
+        <location filename="../src/MainWindow.cpp" line="16165"/>
+        <location filename="../src/MainWindow.cpp" line="16185"/>
         <source>The privileged Boot Bitch helper could not be prepared for pkexec: %1</source>
         <translation>Boot Bitchin etuoikeutettua apuria ei voitu valmistella pkexecille: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16170"/>
+        <location filename="../src/MainWindow.cpp" line="16174"/>
         <source>Privileged helper: %1 (%2).</source>
         <translation>Etuoikeutettu apuri: %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16173"/>
+        <location filename="../src/MainWindow.cpp" line="16177"/>
         <source>resolution detail unavailable</source>
         <translation>Resoluutiota ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16210"/>
+        <location filename="../src/MainWindow.cpp" line="16214"/>
         <source>Administrator authorization session ended (helper exit code %1). The next privileged action will request authorization again.</source>
         <translation>Administrator-valtuutusistunto päättyi (apulaisen poistumiskoodi %1). Seuraava etuoikeutettu toimi vaatii jälleen luvan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16654"/>
-        <location filename="../src/MainWindow.cpp" line="16706"/>
+        <location filename="../src/MainWindow.cpp" line="16658"/>
+        <location filename="../src/MainWindow.cpp" line="16710"/>
         <source>Administrator authorization was deferred; the next privileged action will request it again.</source>
         <translation>Hallintoviranomaisen valtuutusta lykättiin; seuraava etuoikeutettu toimi pyytää sitä uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16660"/>
+        <location filename="../src/MainWindow.cpp" line="16664"/>
         <source>Authorization retry failed: %1</source>
         <translation>Uudelleenjärjestely epäonnistui: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16915"/>
-        <location filename="../src/MainWindow.cpp" line="16953"/>
+        <location filename="../src/MainWindow.cpp" line="16919"/>
+        <location filename="../src/MainWindow.cpp" line="16957"/>
         <source>Cancelling diagnostic run…</source>
         <translation>Perutaan vianmääritys käynnissä…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17060"/>
+        <location filename="../src/MainWindow.cpp" line="17064"/>
         <source>Cancel Operation</source>
         <translation>Peru operaatio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17060"/>
+        <location filename="../src/MainWindow.cpp" line="17064"/>
         <source>Keep Running</source>
         <translation>Jatka juoksemista</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18482"/>
-        <location filename="../src/MainWindow.cpp" line="18759"/>
+        <location filename="../src/MainWindow.cpp" line="18486"/>
+        <location filename="../src/MainWindow.cpp" line="18763"/>
         <source>The privileged operation was stopped at your request. Review the output before closing; the affected cached diagnostic sections were invalidated.</source>
         <translation>Erikoisoperaatio lopetettiin pyynnöstänne. Tarkista lähtö ennen sulkemista; vaikuttaa välimuistin diagnostiset osat mitätöitiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18714"/>
+        <location filename="../src/MainWindow.cpp" line="18718"/>
         <source>The read-only diagnostic &apos;%1&apos; was stopped because the application is closing.</source>
         <translation>Ainoastaan lukudiagnostiikka &quot;%1&quot; lopetettiin, koska sovellus suljetaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18723"/>
+        <location filename="../src/MainWindow.cpp" line="18727"/>
         <source>%1: aborted because the application is closing.</source>
         <translation>%1: Keskeytetään, koska sovellus suljetaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18741"/>
+        <location filename="../src/MainWindow.cpp" line="18745"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted mid-run: some of its changes may already have been applied. The affected cached diagnostic sections were invalidated; run the diagnostics again before retrying any repair.</source>
         <translation>Etuoikeutettu operaatio &quot;%1&quot; pysäytettiin pyynnöstänne. Se keskeytettiin puolivälissä: joitakin sen muutoksia on ehkä jo sovellettu. Vaikuttaa välimuistin diagnostiset osat mitätöitiin; ajaa diagnostiikka uudelleen ennen korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18755"/>
+        <location filename="../src/MainWindow.cpp" line="18759"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); a stage had reported a change, so the affected diagnostic sections were invalidated.</source>
         <translation>%1: käyttäjän pysäytys kesken ajon (apulaisen poistumiskoodi %2); vaihe oli ilmoittanut muutoksen, joten vaikuttaa diagnostiset osat mitätöitiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18816"/>
-        <location filename="../src/MainWindow.cpp" line="28222"/>
+        <location filename="../src/MainWindow.cpp" line="18820"/>
+        <location filename="../src/MainWindow.cpp" line="28226"/>
         <source>a cancelled repair reported a change before the abort. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>peruttu korjaus ilmoitti muutoksesta ennen keskeytystä. State välimuistin diagnostiset osat: %1. Ne uusitaan automaattisesti ennen seuraavaa korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18824"/>
+        <location filename="../src/MainWindow.cpp" line="18828"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); no stage reported a change before the stop, so cached diagnostics were kept.</source>
         <translation>%1: käyttäjän pysäytys kesken ajon (auttaja uloskäyntikoodi %2); mitään vaihetta ei ilmoitettu muutoksesta ennen pysähdystä, joten välimuistidiagnostiikka säilytettiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18845"/>
+        <location filename="../src/MainWindow.cpp" line="18849"/>
         <source>%1: the privileged helper did not return a protocol DONE record; treating the request as failed.</source>
         <translation>%1: Etuoikeutettu auttaja ei palauttanut protokollan Done-tietuetta, vaan käsitteli pyyntöä epäonnistuneena.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18853"/>
+        <location filename="../src/MainWindow.cpp" line="18857"/>
         <source>%1 finished with exit code %2 (success).</source>
         <translation>%1 päättyi poistumiskoodilla %2 (menestys).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18854"/>
+        <location filename="../src/MainWindow.cpp" line="18858"/>
         <source>%1 finished with exit code %2 (error).</source>
         <translation>%1 viimeisteli poistumiskoodin %2 (virhe).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18893"/>
+        <location filename="../src/MainWindow.cpp" line="18897"/>
         <source>Retained protocol status lines (the earlier output was truncated for the log):</source>
         <translation>Säilytetään protokollan tilalinjat (aikaisempi tuloste katkaistiin lokia varten):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18936"/>
+        <location filename="../src/MainWindow.cpp" line="18940"/>
         <source>Unlocking the LUKS target — queued behind the running operation</source>
         <translation>LUKS-kohteen avaaminen — jonossa käynnissä olevan toiminnon takana</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19134"/>
+        <location filename="../src/MainWindow.cpp" line="19138"/>
         <source>Starting privileged LUKS unlock for %1 on %2. Passphrase is not logged.</source>
         <translation>Aloitetaan etuoikeutettu LUKS-avaus kohteelle %1 laitteella %2. Tunnuslausetta ei kirjata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19165"/>
+        <location filename="../src/MainWindow.cpp" line="19169"/>
         <source>LUKS passphrase was not accepted for %1; offering retry without re-authorizing the administrator session.</source>
         <translation>LUKS:n salasanalausetta ei hyväksytty %1:lle; se tarjoaa uusintakokeilun ilman, että se hyväksyisi uudelleen järjestelmänvalvojan istunnon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19170"/>
+        <location filename="../src/MainWindow.cpp" line="19174"/>
         <source>Try Again</source>
         <translation>Yritä uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19177"/>
+        <location filename="../src/MainWindow.cpp" line="19181"/>
         <source>LUKS unlock did not complete for %1.</source>
         <translation>LUKS-avaus ei valmistunut kohteelle %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19183"/>
+        <location filename="../src/MainWindow.cpp" line="19187"/>
         <source>LUKS volume unlocked for %1; refreshing device topology.</source>
         <translation>LUKS-taltio avattiin kohteelle %1; päivitetään laitepuuta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19636"/>
+        <location filename="../src/MainWindow.cpp" line="19640"/>
         <source>The queued Btrfs snapshot load was resolved without a new request: %1</source>
         <translation>Jonossa ollut btrfs-tilannekuvan lataus ratkaistiin ilman uutta pyyntöä: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19683"/>
+        <location filename="../src/MainWindow.cpp" line="19687"/>
         <source>no repair scope is committed, so there is no snapshot inventory to load.</source>
         <translation>Korjaavaa kenttää ei ole tehty, joten ladattavaa kuvavarastoa ei ole.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19698"/>
+        <location filename="../src/MainWindow.cpp" line="19702"/>
         <source>the snapshot inventory for this scope is already loaded.</source>
         <translation>Kuvan inventointi on jo ladattu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19706"/>
+        <location filename="../src/MainWindow.cpp" line="19710"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
         <translation>Tätä soveltamisalaa koskeva tilannekatsauspyyntö on jo lennolla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19780"/>
+        <location filename="../src/MainWindow.cpp" line="19784"/>
         <source>The deferred Btrfs snapshot load was not dispatched because the scope is not ready: %1.</source>
         <translation>Lykättyä btrfs-tilannekuvan latausta ei lähetetty, koska kohde ei ole valmis: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19810"/>
+        <location filename="../src/MainWindow.cpp" line="19814"/>
         <source>Btrfs snapshot inventory is not applicable for the running host: the root filesystem is %1, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs-kuvan inventointia ei sovelleta käynnissä olevaan isäntään: juuritiedostojärjestelmä on %1, ei btrfs. Valokuvia ei ladattu eikä mitään muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19811"/>
+        <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Btrfs snapshot inventory is not applicable for %1: the selected target filesystem is %2, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs-kuvan inventointia ei sovelleta %1:ään: valittu kohdetiedostojärjestelmä on %2, ei btrfs. Valokuvia ei ladattu eikä mitään muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19874"/>
+        <location filename="../src/MainWindow.cpp" line="19878"/>
         <source>Loading Btrfs snapshots — queued behind the running operation</source>
         <translation>Ladataan btrfs-tilannekuvia — jonossa käynnissä olevan toiminnon takana</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19898"/>
+        <location filename="../src/MainWindow.cpp" line="19902"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
         <translation>Ladataan käynnissä olevan isännän btrfs-tilannekuvia vain luku -tilassa kohteelle %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19900"/>
+        <location filename="../src/MainWindow.cpp" line="19904"/>
         <source>Loading Btrfs snapshots read-only for %1 (%2).</source>
         <translation>Ladataan btrfs-tilannekuvia vain luku -tilassa kohteelle %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19933"/>
+        <location filename="../src/MainWindow.cpp" line="19937"/>
         <source>Discarded the Btrfs snapshot inventory for %1 (%2) because the active scope changed while the request was running.</source>
         <translation>Hylättiin btrfs-tilannekuvaluettelo kohteelle %1 (%2), koska aktiivinen soveltamisala muuttui pyynnön ollessa käynnissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19955"/>
+        <location filename="../src/MainWindow.cpp" line="19959"/>
         <source>the completed snapshot inventory request for this scope already covers it.</source>
         <translation>tätä soveltamisalaa koskeva täydellinen tilannekatsauksen inventaariopyyntö kattaa jo sen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19987"/>
+        <location filename="../src/MainWindow.cpp" line="19991"/>
         <source>Btrfs snapshot inventory failed.</source>
         <translation>btrfs-tilannekuvaluettelo epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20092"/>
+        <location filename="../src/MainWindow.cpp" line="20096"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
         <translation>Ladattu %1 juoksu-isäntä btrfs kuvakaappaukset [s] luku vain.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20093"/>
+        <location filename="../src/MainWindow.cpp" line="20097"/>
         <source>Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.</source>
         <translation>Ladattiin %1 btrfs-tilannekuva(a) vain luku -tilassa valitulle korjauskohteelle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20420"/>
+        <location filename="../src/MainWindow.cpp" line="20424"/>
         <source>Inspecting running-host Btrfs snapshot %1 read-only.</source>
         <translation>Tarkastaa juoksu-isäntä btrfs kuva %1 luku vain.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20421"/>
+        <location filename="../src/MainWindow.cpp" line="20425"/>
         <source>Inspecting Btrfs snapshot %1 read-only.</source>
         <translation>Tarkastellaan btrfs-tilannekuvaa %1 vain luku -tilassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20436"/>
+        <location filename="../src/MainWindow.cpp" line="20440"/>
         <source>Snapshot %1 read-only inspection completed.</source>
         <translation>Snapshot %1 luku vain tarkastus suoritettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20437"/>
+        <location filename="../src/MainWindow.cpp" line="20441"/>
         <source>Snapshot %1 read-only inspection failed.</source>
         <translation>Snapshot %1 luku vain tarkastus epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20720"/>
+        <location filename="../src/MainWindow.cpp" line="20724"/>
         <source>Preparing read-only transactional rollback plan for Btrfs snapshot %1.</source>
         <translation>Valmistellaan vain luku -tapahtumapohjaista palautussuunnitelmaa btrfs-tilannekuvalle %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20734"/>
+        <location filename="../src/MainWindow.cpp" line="20738"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
         <translation>Snapshot %1:n paluu ennen lentoa epäonnistui; kohdetietoja ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20743"/>
+        <location filename="../src/MainWindow.cpp" line="20747"/>
         <source>Starting transactional Btrfs rollback to snapshot %1 on committed target %2.</source>
         <translation>Käynnistän btrfs:n varauksen %1-kuvaukseen sidotusta %2:stä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20916"/>
+        <location filename="../src/MainWindow.cpp" line="20920"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>Kuva %1:n kaatuminen ei ollut valmis; välimuistin diagnostiikka ja kuvat mitätöitiin. Uudista diagnostiikka ja tarkistaa toiminnan lähtö ennen seuraavaa korjausta tai käynnistää uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21005"/>
-        <location filename="../src/MainWindow.cpp" line="21014"/>
+        <location filename="../src/MainWindow.cpp" line="21009"/>
+        <location filename="../src/MainWindow.cpp" line="21018"/>
         <source>Snapshot rollback is unavailable for the selected target.</source>
         <translation>Snapshot Rackback ei ole käytettävissä valittuun kohteeseen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21008"/>
-        <location filename="../src/MainWindow.cpp" line="21091"/>
+        <location filename="../src/MainWindow.cpp" line="21012"/>
+        <location filename="../src/MainWindow.cpp" line="21095"/>
         <source>Snapshot rollback has unknown capability evidence.</source>
         <translation>Snapshotin varashälytyksellä on tuntematon näyttö.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21015"/>
-        <location filename="../src/MainWindow.cpp" line="21100"/>
+        <location filename="../src/MainWindow.cpp" line="21019"/>
+        <location filename="../src/MainWindow.cpp" line="21104"/>
         <source>Run read-only diagnostics for the selected target first.</source>
         <translation>Suorita ensin vain lukudiagnostiikka valitulle kohteelle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21018"/>
+        <location filename="../src/MainWindow.cpp" line="21022"/>
         <source>Snapshot rollback is available for the selected target.</source>
         <translation>Snapshot on käytettävissä valittuun kohteeseen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21270"/>
+        <location filename="../src/MainWindow.cpp" line="21274"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
         <translation>Varavaroituksen yhteydessä peruttu juoksu-isäntä-peruuttaminen; aiemmin toteutettu takaisinveto on edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21296"/>
+        <location filename="../src/MainWindow.cpp" line="21300"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
         <translation>Valmistellaan vain luku-ohjaamon varasuunnitelma %1-kuvaa varten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21310"/>
+        <location filename="../src/MainWindow.cpp" line="21314"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
         <translation>Running-host tilannekuva %1:n paluu ennen lentoa epäonnistui; isäntätietoja ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21319"/>
+        <location filename="../src/MainWindow.cpp" line="21323"/>
         <source>Starting running-host Btrfs rollback to snapshot %1 on %2.</source>
         <translation>Käynnistän juoksuisäntä btrfs:n paluun %1-kuvaan %2:ssä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21498"/>
+        <location filename="../src/MainWindow.cpp" line="21502"/>
         <source>running-host snapshot %1 rollback did not complete; cached host diagnostics and snapshots were invalidated. Review the operation output before the next repair or reboot.</source>
         <translation>juoksu-isäntä kuva %1 rollback ei ollut valmis; välimuistissa isännän diagnostiikka ja kuvat mitätöitiin. Tarkista toiminnan tuotos ennen seuraavaa korjausta tai uudelleenkäynnistystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22390"/>
-        <location filename="../src/MainWindow.cpp" line="22417"/>
+        <location filename="../src/MainWindow.cpp" line="22394"/>
+        <location filename="../src/MainWindow.cpp" line="22421"/>
         <source>Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.</source>
         <translation>Edellinen juoksu-isäntä takaisin tuli voimaan saapas %1; uudelleenkäynnistys muistutus oli selvitetty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22639"/>
+        <location filename="../src/MainWindow.cpp" line="22643"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
         <translation>Running-host uudelleenkäynnistys peruuntui toisen vahvistuksen; vaiheittainen paluu pysyy voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22671"/>
+        <location filename="../src/MainWindow.cpp" line="22675"/>
         <source>Running-host reboot scheduled by the privileged helper.</source>
         <translation>Hyökkääjän on määrä aloittaa uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22676"/>
+        <location filename="../src/MainWindow.cpp" line="22680"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
         <translation>Running-host uudelleenkäynnistys ei ollut suunniteltu; lavastettu takaisin ja sen muistutus pysyy voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23157"/>
-        <location filename="../src/MainWindow.cpp" line="23235"/>
-        <location filename="../src/MainWindow.cpp" line="23683"/>
+        <location filename="../src/MainWindow.cpp" line="23161"/>
+        <location filename="../src/MainWindow.cpp" line="23239"/>
+        <location filename="../src/MainWindow.cpp" line="23687"/>
         <source>Select the repair drive in Systems before choosing a source folder inside it.</source>
         <translation>Valitse järjestelmän korjausasema ennen lähdekansiota.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23199"/>
-        <location filename="../src/MainWindow.cpp" line="23827"/>
+        <location filename="../src/MainWindow.cpp" line="23203"/>
+        <location filename="../src/MainWindow.cpp" line="23831"/>
         <source>A diagnostic run is still in progress for this scope; file copy unlocks automatically when the run completes.</source>
         <translation>Diagnostinen ajo on edelleen käynnissä tämän soveltamisalan; tiedoston kopio aukeaa automaattisesti, kun ajo päättyy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23289"/>
+        <location filename="../src/MainWindow.cpp" line="23293"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
         <translation>Vaiheinen korjaus → Isäntäkohde: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23389"/>
+        <location filename="../src/MainWindow.cpp" line="23393"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
         <translation>Vaihettu isäntä → Korjauskohde: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23728"/>
+        <location filename="../src/MainWindow.cpp" line="23732"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Lisätty korjattu-järjestelmä tiedostopolku Korjaus → Host vaiheluettelo: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23744"/>
+        <location filename="../src/MainWindow.cpp" line="23748"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
         <translation>Lisätty %1- palvelintiedostot [s] Host → Korjaa vaihelistaan. Kopiota ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23695"/>
-        <location filename="../src/MainWindow.cpp" line="23778"/>
+        <location filename="../src/MainWindow.cpp" line="23699"/>
+        <location filename="../src/MainWindow.cpp" line="23782"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Lisätty korjattu-järjestelmä kansio polku Korjaus → Host vaiheluettelo: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23791"/>
+        <location filename="../src/MainWindow.cpp" line="23795"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
         <translation>Lisätty isäntäkansio Host → korjaus vaiheluetteloon: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24212"/>
+        <location filename="../src/MainWindow.cpp" line="24216"/>
         <source>[running…]</source>
         <translation>[juoksu…]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24228"/>
+        <location filename="../src/MainWindow.cpp" line="24232"/>
         <source>[exit 0]</source>
         <translation>[Exit]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24250"/>
+        <location filename="../src/MainWindow.cpp" line="24254"/>
         <source>[command failed]</source>
         <translation>[komento epäonnistui]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24254"/>
+        <location filename="../src/MainWindow.cpp" line="24258"/>
         <source>(no command output)</source>
         <translation>(ei komennon tulosta)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24259"/>
+        <location filename="../src/MainWindow.cpp" line="24263"/>
         <source>%1 output</source>
         <translation>%1- tuloste</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24269"/>
+        <location filename="../src/MainWindow.cpp" line="24273"/>
         <source>%1 command completed: %2</source>
         <translation>%1-komento suoritettu: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24273"/>
+        <location filename="../src/MainWindow.cpp" line="24277"/>
         <source>%1 command failed: %2</source>
         <translation>%1-komento epäonnistui: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24311"/>
+        <location filename="../src/MainWindow.cpp" line="24315"/>
         <source>%1 repository metadata change accepted for %2; retrying once with Acquire::AllowReleaseInfoChange=true: %3</source>
         <translation>%1-varaston metatietojen muutos hyväksytty %2:lle; yritetään uudelleen kerran Acquire::AllowReleaseInfoChange=true: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24316"/>
+        <location filename="../src/MainWindow.cpp" line="24320"/>
         <source>%1 repository metadata change for %2 was not accepted; the original failure stands.</source>
         <translation>%1-varaston metatietojen muutosta %2:lle ei hyväksytty; alkuperäinen vikatila.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24347"/>
+        <location filename="../src/MainWindow.cpp" line="24351"/>
         <source>Host shell command made no diagnostic-relevant filesystem change; cached host diagnostics remain usable.</source>
         <translation>Isäntä Shell komento ei muuttanut vianmääritykseen liittyvää tiedostojärjestelmää; välimuistin isäntädiagnostiikka on edelleen käytettävissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24348"/>
+        <location filename="../src/MainWindow.cpp" line="24352"/>
         <source>Chroot shell command made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Chroot Shell -komento ei muuttanut vianmääritykseen liittyvää tiedostojärjestelmää; välimuistidiagnostiikka on edelleen käytettävissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24364"/>
+        <location filename="../src/MainWindow.cpp" line="24368"/>
         <source>Host shell command was cancelled after it reported a filesystem change; the affected cached host diagnostic sections were invalidated by the cancel path.</source>
         <translation>Isäntä-Shell-komento peruutettiin sen jälkeen, kun se oli ilmoittanut tiedostojärjestelmän muutoksesta; peruutuspolku mitätöi kyseiset välimuistissa olleet isäntädiagnostiikkaosiot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24365"/>
+        <location filename="../src/MainWindow.cpp" line="24369"/>
         <source>Chroot shell command was cancelled after it reported a filesystem change; the affected cached diagnostic sections were invalidated by the cancel path.</source>
         <translation>Chroot-Shell-komento peruutettiin sen jälkeen, kun se oli ilmoittanut tiedostojärjestelmän muutoksesta; peruutuspolku mitätöi kyseiset välimuistissa olleet diagnostiikkaosiot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24367"/>
+        <location filename="../src/MainWindow.cpp" line="24371"/>
         <source>Host shell command was cancelled before it reported a filesystem change; cached host diagnostics remain valid.</source>
         <translation>Isäntä Shell -komento peruutettiin ennen tiedostojärjestelmän muutosta; välimuistin isäntädiagnostiikka on edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24368"/>
+        <location filename="../src/MainWindow.cpp" line="24372"/>
         <source>Chroot shell command was cancelled before it reported a filesystem change; cached diagnostics remain valid.</source>
         <translation>Chroot Shell -komento peruutettiin ennen tiedostojärjestelmän muutosta; välimuistidiagnostiikka on edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24421"/>
+        <location filename="../src/MainWindow.cpp" line="24425"/>
         <source>Starting File Copy preview (%1).</source>
         <translation>Käynnistetään tiedostokopion esikatselu (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24495"/>
+        <location filename="../src/MainWindow.cpp" line="24499"/>
         <source>Starting verified File Copy (%1) to %2.</source>
         <translation>Käynnistetään todennettu tiedostokopio (%1) %2: lle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24566"/>
+        <location filename="../src/MainWindow.cpp" line="24570"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
         <translation>Suorita isännän diagnostiikka isännän huollossa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24570"/>
+        <location filename="../src/MainWindow.cpp" line="24574"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
         <translation>Mikään välimuistidiagnostiikka ei kuulu valittuun kohteeseen. Suorita kohteen diagnostiikka ensin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24577"/>
+        <location filename="../src/MainWindow.cpp" line="24581"/>
         <source>Run read-only target diagnostics to populate this table.</source>
         <translation>Suorita vain diagnostiikka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24598"/>
+        <location filename="../src/MainWindow.cpp" line="24602"/>
         <source>No capability evidence cached</source>
         <translation>Ei kyvykkyystodisteita.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24705"/>
+        <location filename="../src/MainWindow.cpp" line="24709"/>
         <source>Host capability evidence refreshed from the cached running-host diagnostics.</source>
         <translation>Isäntävoimakkuustodisteet ovat tuoreita.</translation>
     </message>
@@ -8588,59 +8593,59 @@ Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa
         <translation type="vanished">Korjaamiseen ja kohteeseen liittyvät todisteet ovat tuoreita.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28398"/>
+        <location filename="../src/MainWindow.cpp" line="28402"/>
         <source>Package &apos;%1&apos; was already installed on the running host; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Paketti &quot;%1&quot; asennettiin jo käynnissä olevaan isäntään, eikä pakettimuutoksia tehty. Valmiustodisteet on valmistettu uudelleen, joten saapaskykyrivi heijastaa nykyistä tilaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28399"/>
+        <location filename="../src/MainWindow.cpp" line="28403"/>
         <source>Package &apos;%1&apos; was already installed in the repair target; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Paketti &quot;%1&quot; asennettiin jo korjauskohteeseen; pakettimuutoksia ei tehty. Valmiustodisteet on valmistettu uudelleen, joten saapaskykyrivi heijastaa nykyistä tilaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24738"/>
-        <location filename="../src/MainWindow.cpp" line="24813"/>
-        <location filename="../src/MainWindow.cpp" line="25046"/>
+        <location filename="../src/MainWindow.cpp" line="24742"/>
+        <location filename="../src/MainWindow.cpp" line="24817"/>
+        <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Install</source>
         <translation>Asenna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25068"/>
+        <location filename="../src/MainWindow.cpp" line="25072"/>
         <source>Install %1 into the selected repair target.</source>
         <translation>Asenna %1 valittuun korjauskohteeseen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24732"/>
-        <location filename="../src/MainWindow.cpp" line="24932"/>
+        <location filename="../src/MainWindow.cpp" line="24736"/>
+        <location filename="../src/MainWindow.cpp" line="24936"/>
         <source>Repair target required</source>
         <translation>Tarvittava korjauskohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24736"/>
+        <location filename="../src/MainWindow.cpp" line="24740"/>
         <source>Install into repair target</source>
         <translation>Asenna korjauskohteeseen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24737"/>
+        <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Asenna paketti &apos;%1&apos; valittuun korjauskohteeseen suojatun pakettitaustaosan kautta? Tämä muuttaa korjauskohdetta ja mitätöi välimuistin diagnostiikan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24742"/>
-        <location filename="../src/MainWindow.cpp" line="24817"/>
+        <location filename="../src/MainWindow.cpp" line="24746"/>
+        <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Install %1</source>
         <translation>Asenna %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24753"/>
+        <location filename="../src/MainWindow.cpp" line="24757"/>
         <source>Install %1 into the repair target</source>
         <translation>Asenna %1 korjauskohteeseen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24770"/>
-        <location filename="../src/MainWindow.cpp" line="24783"/>
-        <location filename="../src/MainWindow.cpp" line="24845"/>
-        <location filename="../src/MainWindow.cpp" line="24858"/>
+        <location filename="../src/MainWindow.cpp" line="24774"/>
+        <location filename="../src/MainWindow.cpp" line="24787"/>
+        <location filename="../src/MainWindow.cpp" line="24849"/>
+        <location filename="../src/MainWindow.cpp" line="24862"/>
         <source>Install output
 Package: %1
 %2</source>
@@ -8649,386 +8654,386 @@ Paketti: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24772"/>
-        <location filename="../src/MainWindow.cpp" line="24847"/>
+        <location filename="../src/MainWindow.cpp" line="24776"/>
+        <location filename="../src/MainWindow.cpp" line="24851"/>
         <source>Install failed</source>
         <translation>Asennus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24772"/>
-        <location filename="../src/MainWindow.cpp" line="24847"/>
+        <location filename="../src/MainWindow.cpp" line="24776"/>
+        <location filename="../src/MainWindow.cpp" line="24851"/>
         <source>The guarded package install failed. Review the captured helper output in Logs.</source>
         <translation>Vartioidun paketin asennus epäonnistui. Tarkista kaapattu auttajan tuloste lokeissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25598"/>
+        <location filename="../src/MainWindow.cpp" line="25602"/>
         <source>Running Host diagnostics</source>
         <translation>Suoritetaan isäntädiagnostiikkaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25599"/>
+        <location filename="../src/MainWindow.cpp" line="25603"/>
         <source>Running Host diagnostic</source>
         <translation>Suoritetaan isäntädiagnostiikkaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25602"/>
+        <location filename="../src/MainWindow.cpp" line="25606"/>
         <source>Running Target diagnostics</source>
         <translation>Suoritetaan kohdediagnostiikkaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25603"/>
+        <location filename="../src/MainWindow.cpp" line="25607"/>
         <source>Running Target diagnostic</source>
         <translation>Suoritetaan kohdediagnostiikkaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26646"/>
-        <location filename="../src/MainWindow.cpp" line="26669"/>
-        <location filename="../src/MainWindow.cpp" line="26670"/>
-        <location filename="../src/MainWindow.cpp" line="34881"/>
-        <location filename="../src/MainWindow.cpp" line="34883"/>
-        <location filename="../src/MainWindow.cpp" line="35242"/>
-        <location filename="../src/MainWindow.cpp" line="35255"/>
-        <location filename="../src/MainWindow.cpp" line="37039"/>
-        <location filename="../src/MainWindow.cpp" line="37041"/>
-        <location filename="../src/MainWindow.cpp" line="37070"/>
-        <location filename="../src/MainWindow.cpp" line="37072"/>
-        <location filename="../src/MainWindow.cpp" line="37093"/>
-        <location filename="../src/MainWindow.cpp" line="37095"/>
-        <location filename="../src/MainWindow.cpp" line="37120"/>
-        <location filename="../src/MainWindow.cpp" line="37122"/>
+        <location filename="../src/MainWindow.cpp" line="26650"/>
+        <location filename="../src/MainWindow.cpp" line="26673"/>
+        <location filename="../src/MainWindow.cpp" line="26674"/>
+        <location filename="../src/MainWindow.cpp" line="34885"/>
+        <location filename="../src/MainWindow.cpp" line="34887"/>
+        <location filename="../src/MainWindow.cpp" line="35246"/>
+        <location filename="../src/MainWindow.cpp" line="35259"/>
+        <location filename="../src/MainWindow.cpp" line="37043"/>
+        <location filename="../src/MainWindow.cpp" line="37045"/>
+        <location filename="../src/MainWindow.cpp" line="37074"/>
+        <location filename="../src/MainWindow.cpp" line="37076"/>
+        <location filename="../src/MainWindow.cpp" line="37097"/>
+        <location filename="../src/MainWindow.cpp" line="37099"/>
+        <location filename="../src/MainWindow.cpp" line="37124"/>
+        <location filename="../src/MainWindow.cpp" line="37126"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26751"/>
+        <location filename="../src/MainWindow.cpp" line="26755"/>
         <source>Missing module-build system (%1): install the %2 package from the Boot capabilities table.</source>
         <translation>Puuttuu moduuli-rakentaminen järjestelmä (%1): asenna %2-paketti Boot ominaisuudet taulukon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26782"/>
+        <location filename="../src/MainWindow.cpp" line="26786"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
         <translation>Puuttuu ytimen rakennepuu: asenna vastaava %1-paketti tälle ytimelle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26792"/>
+        <location filename="../src/MainWindow.cpp" line="26796"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
         <translation>Puuttuva %1: asenna %2-paketti Boot-ominaisuustaulusta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30266"/>
+        <location filename="../src/MainWindow.cpp" line="30270"/>
         <source>Clear the action register and cached diagnostics?</source>
         <translation>Tyhjentäkää toimintarekisteri ja välimuisti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30267"/>
+        <location filename="../src/MainWindow.cpp" line="30271"/>
         <source>Cached diagnostics will also be cleared, and repair tools will be disabled until diagnostics are regenerated.</source>
         <translation>Myös välimuistidiagnostiikka tyhjennetään ja korjaustyökalut poistetaan käytöstä, kunnes diagnostiikka uusitaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30292"/>
+        <location filename="../src/MainWindow.cpp" line="30296"/>
         <source>Cached diagnostics cleared; repair tools are disabled until diagnostics are regenerated.</source>
         <translation>Akustinen diagnostiikka selvitetty; korjaustyökalut ovat pois käytöstä kunnes diagnostiikka on uusittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30653"/>
+        <location filename="../src/MainWindow.cpp" line="30657"/>
         <source>Rebuild akmods modules</source>
         <translation>Rakenna akmods-moduulit uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30665"/>
+        <location filename="../src/MainWindow.cpp" line="30669"/>
         <source>Rebuild akmods</source>
         <translation>Uudelleenrakentaminen akmods</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30668"/>
+        <location filename="../src/MainWindow.cpp" line="30672"/>
         <source>Rebuild AKMS</source>
         <translation>Uudelleenrakentaminen AKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34490"/>
-        <location filename="../src/MainWindow.cpp" line="34492"/>
-        <location filename="../src/MainWindow.cpp" line="34497"/>
-        <location filename="../src/MainWindow.cpp" line="34499"/>
-        <location filename="../src/MainWindow.cpp" line="35059"/>
-        <location filename="../src/MainWindow.cpp" line="35069"/>
-        <location filename="../src/MainWindow.cpp" line="35081"/>
-        <location filename="../src/MainWindow.cpp" line="35184"/>
+        <location filename="../src/MainWindow.cpp" line="34494"/>
+        <location filename="../src/MainWindow.cpp" line="34496"/>
+        <location filename="../src/MainWindow.cpp" line="34501"/>
+        <location filename="../src/MainWindow.cpp" line="34503"/>
+        <location filename="../src/MainWindow.cpp" line="35063"/>
+        <location filename="../src/MainWindow.cpp" line="35073"/>
+        <location filename="../src/MainWindow.cpp" line="35085"/>
+        <location filename="../src/MainWindow.cpp" line="35188"/>
         <source>Interactive tool — run individually</source>
         <translation>Interaktiivinen työkalu - suorita erikseen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34671"/>
+        <location filename="../src/MainWindow.cpp" line="34675"/>
         <source>Running kernel: %1.</source>
         <translation>Käynnissä oleva ydin: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34674"/>
+        <location filename="../src/MainWindow.cpp" line="34678"/>
         <source>Newest installed kernel: %1.</source>
         <translation>Uusin asennettu ydin: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34690"/>
+        <location filename="../src/MainWindow.cpp" line="34694"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
         <translation>Versiovaraston viimeisin ydin: %1 (uusi kuin asennettu uusin).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34694"/>
+        <location filename="../src/MainWindow.cpp" line="34698"/>
         <source>No superseded (older) kernels are installed.</source>
         <translation>Korvattuja (vanhoja) siemeniä ei ole asennettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34696"/>
+        <location filename="../src/MainWindow.cpp" line="34700"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
         <translation>Yliarvostetut ytimet, jotka voidaan poistaa: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34709"/>
+        <location filename="../src/MainWindow.cpp" line="34713"/>
         <source>Approximately %1 MB would be restored.</source>
         <translation>Noin %1 MB palautetaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34729"/>
+        <location filename="../src/MainWindow.cpp" line="34733"/>
         <source>Missing headers (latest kernel has no matching headers): %1.</source>
         <translation>Puuttuvat otsikot (viimeisimmässä ytimessä ei ole vastaavia otsikoita): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34737"/>
+        <location filename="../src/MainWindow.cpp" line="34741"/>
         <source>Orphaned kernel components (no owning package): %1.</source>
         <translation>Orvon ytimen komponentit (ei omistuspakettia): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34741"/>
+        <location filename="../src/MainWindow.cpp" line="34745"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
         <translation>Orvon ytimen rakentaa tukea (ydin poissa): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34745"/>
+        <location filename="../src/MainWindow.cpp" line="34749"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
         <translation>Epätäydellinen ytimiä (asennettu paketti ilman levytiedostoja): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34830"/>
+        <location filename="../src/MainWindow.cpp" line="34834"/>
         <source>Remove oldest/superseded kernel(s)</source>
         <translation>Poista vanhin/yliarvioitu ydin(s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34834"/>
+        <location filename="../src/MainWindow.cpp" line="34838"/>
         <source>Remove newest kernel</source>
         <translation>Poista uusin ydin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34838"/>
+        <location filename="../src/MainWindow.cpp" line="34842"/>
         <source>Remove orphaned headers</source>
         <translation>Poista orpojen otsikot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34842"/>
+        <location filename="../src/MainWindow.cpp" line="34846"/>
         <source>Remove orphaned kernel components</source>
         <translation>Poista orvon ytimen komponentit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34850"/>
+        <location filename="../src/MainWindow.cpp" line="34854"/>
         <source>Install missing headers</source>
         <translation>Asenna puuttuvat otsikot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34854"/>
+        <location filename="../src/MainWindow.cpp" line="34858"/>
         <source>Reinstall/complete a kernel</source>
         <translation>Asenna/täydennä ydin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34858"/>
+        <location filename="../src/MainWindow.cpp" line="34862"/>
         <source>Install repository-latest kernel</source>
         <translation>Asenna arkiston viimeisin ydin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34881"/>
+        <location filename="../src/MainWindow.cpp" line="34885"/>
         <source>Kernel repair refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Ytimen korjaus hylätty: suorita %1-diagnoosi ensin (ei välimuistiydinnäyttöä).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34883"/>
+        <location filename="../src/MainWindow.cpp" line="34887"/>
         <source>Kernel repair unavailable</source>
         <translation>Ytimen korjausta ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34883"/>
+        <location filename="../src/MainWindow.cpp" line="34887"/>
         <source>Run the %1 diagnostic before starting kernel repair.</source>
         <translation>Suorita %1-diagnostiikka ennen kuin aloitat ytimen korjaamisen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35017"/>
+        <location filename="../src/MainWindow.cpp" line="35021"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>Tämä kartat suoraan Asetukset → Päivitys asennettu paketteja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35023"/>
+        <location filename="../src/MainWindow.cpp" line="35027"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Rakenna uudelleen out-of-puun ytimen moduulit ytimiä asennettu käynnissä isäntä tai valittu korjausjärjestelmä käyttäen havaittu %1 rakentaa järjestelmä. Auttaja kieltäytyy tästä toimesta, kun havaittua rakennusjärjestelmää ei ole asennettu valittuun järjestelmään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35225"/>
-        <location filename="../src/MainWindow.cpp" line="35234"/>
-        <location filename="../src/MainWindow.cpp" line="35263"/>
+        <location filename="../src/MainWindow.cpp" line="35229"/>
+        <location filename="../src/MainWindow.cpp" line="35238"/>
+        <location filename="../src/MainWindow.cpp" line="35267"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 Tila: ei saatavilla ... %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35257"/>
+        <location filename="../src/MainWindow.cpp" line="35261"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35290"/>
+        <location filename="../src/MainWindow.cpp" line="35294"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>Rakenna %1-ydinmoduulit uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35310"/>
+        <location filename="../src/MainWindow.cpp" line="35314"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Valitse ytimen korjaustoiminto todisteista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10161"/>
+        <location filename="../src/MainWindow.cpp" line="10165"/>
         <source>Mirrors the Settings → Full Repair plan checkbox.</source>
         <translation>Peilaa Asetukset → Koko korjaussuunnitelman valintaruutu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10499"/>
+        <location filename="../src/MainWindow.cpp" line="10503"/>
         <source>Load Btrfs root snapshots read-only.</source>
         <translation>Lataa Btrfs-juurikuvat vain luettavaksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12071"/>
+        <location filename="../src/MainWindow.cpp" line="12075"/>
         <source>Marked for deletion; Save applies it.</source>
         <translation>Merkitty poistettavaksi; Tallenna soveltaa sitä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12596"/>
+        <location filename="../src/MainWindow.cpp" line="12600"/>
         <source>Move the selected boot entry up; not applied until Save.</source>
         <translation>Siirrä valittu käynnistysmerkintä ylös; ei sovelleta ennen Tallenna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12602"/>
+        <location filename="../src/MainWindow.cpp" line="12606"/>
         <source>Move the selected boot entry down; not applied until Save.</source>
         <translation>Siirrä valittua käynnistysmerkintää alaspäin; ei sovelleta ennen Tallenna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12634"/>
+        <location filename="../src/MainWindow.cpp" line="12638"/>
         <source>Read-only; switch to the EFI/UKI view to restore.</source>
         <translation>Lue vain; vaihda EFI/UKI-näkymään palauttaaksesi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16871"/>
+        <location filename="../src/MainWindow.cpp" line="16875"/>
         <source>Authorization request already running.</source>
         <translation>Valtuutuspyyntö on jo käynnissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19280"/>
+        <location filename="../src/MainWindow.cpp" line="19284"/>
         <source>Host maintenance is active; file copy and chroot stay target-only.</source>
         <translation>Isäntähuolto on aktiivinen; tiedostojen kopiointi ja chroot pysyvät vain kohde.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23262"/>
+        <location filename="../src/MainWindow.cpp" line="23266"/>
         <source>Run a guarded rsync dry-run.</source>
         <translation>Tee vartioitu Rsync kuivaajo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31217"/>
+        <location filename="../src/MainWindow.cpp" line="31221"/>
         <source>Entries from this window.</source>
         <translation>Tämän ikkunan merkinnät.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34432"/>
+        <location filename="../src/MainWindow.cpp" line="34436"/>
         <source>Run the selected stages using the cached diagnostics.</source>
         <translation>Suorita valitut vaiheet välimuistin avulla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35057"/>
+        <location filename="../src/MainWindow.cpp" line="35061"/>
         <source>Repair GPU driver</source>
         <translation>Korjaa GPU-ajuri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35278"/>
+        <location filename="../src/MainWindow.cpp" line="35282"/>
         <source>Run the read-only safety preflight.</source>
         <translation>Suorita vain lukeminen ennen lentoa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35280"/>
+        <location filename="../src/MainWindow.cpp" line="35284"/>
         <source>Check and repair the detected file systems.</source>
         <translation>Tarkista ja korjaa havaitut tiedostojärjestelmät.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35282"/>
+        <location filename="../src/MainWindow.cpp" line="35286"/>
         <source>Complete interrupted package configuration.</source>
         <translation>Keskeytä pakettien konfigurointi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35284"/>
+        <location filename="../src/MainWindow.cpp" line="35288"/>
         <source>Repair broken package dependencies.</source>
         <translation>Korjaa rikkinäiset pakettiriippuvuudet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35286"/>
+        <location filename="../src/MainWindow.cpp" line="35290"/>
         <source>Refresh package metadata.</source>
         <translation>Päivitä paketin metatiedot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35288"/>
+        <location filename="../src/MainWindow.cpp" line="35292"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>Simuloi ja käytä turvallista pakettipäivitystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35292"/>
+        <location filename="../src/MainWindow.cpp" line="35296"/>
         <source>Restore the graphical login manager.</source>
         <translation>Palauta graafinen kirjautumishallinta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35300"/>
+        <location filename="../src/MainWindow.cpp" line="35304"/>
         <source>Rebuild initramfs images.</source>
         <translation>Rakenna initramfs-kuvat uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35302"/>
+        <location filename="../src/MainWindow.cpp" line="35306"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>Korjaa EFI / UKI boot polku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35304"/>
+        <location filename="../src/MainWindow.cpp" line="35308"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>Luo GRUB2-konfiguraatio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35304"/>
+        <location filename="../src/MainWindow.cpp" line="35308"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>Uudista GRUB-kokoonpano.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35306"/>
+        <location filename="../src/MainWindow.cpp" line="35310"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>Uudista extlinux-kokoonpano.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35308"/>
+        <location filename="../src/MainWindow.cpp" line="35312"/>
         <source>Reconcile the boot stack.</source>
         <translation>Tutkikaa saappaat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35312"/>
+        <location filename="../src/MainWindow.cpp" line="35316"/>
         <source>No repair workflow is registered.</source>
         <translation>Korjaustyötä ei ole rekisteröity.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35320"/>
+        <location filename="../src/MainWindow.cpp" line="35324"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>Käyttää uudelleen tämän istunnon bootloader korjaus; mapper / cryptab ja initramfs edelleen käynnissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8398"/>
+        <location filename="../src/MainWindow.cpp" line="8402"/>
         <source>The read-only check reported issues.</source>
         <translation>Vain lukutarkastus raportoi ongelmia.</translation>
     </message>
@@ -9078,343 +9083,343 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
         <translation>Valittu juuritiedostojärjestelmä on %1, ei btrfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8413"/>
+        <location filename="../src/MainWindow.cpp" line="8417"/>
         <source>Offline repair modes refuse mounted filesystems; btrfs scrub and zpool scrub are online modes and require a mounted filesystem. btrfs check --repair asks for an extra backup warning before it runs.</source>
         <translation>Offline korjaustilat kieltäytyä asennettu tiedostojärjestelmät; btrfs pesu ja zpool pesu ovat online-tiloja ja vaativat asennettu tiedostojärjestelmä. btrfs tarkistaa -- korjaus pyytää lisävaroitus ennen kuin se toimii.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8427"/>
+        <location filename="../src/MainWindow.cpp" line="8431"/>
         <source>Run Selected Repairs</source>
         <translation>Suorita valitut korjaukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8642"/>
+        <location filename="../src/MainWindow.cpp" line="8646"/>
         <source>Linux recovery and boot-repair utility</source>
         <translation>Linuxin palautus-ja käynnistyskorjausapuohjelma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8645"/>
+        <location filename="../src/MainWindow.cpp" line="8649"/>
         <source>GUARDED REPAIR  •  %1</source>
         <translation>GUARDED KORJAUS • %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8677"/>
         <location filename="../src/MainWindow.cpp" line="8681"/>
+        <location filename="../src/MainWindow.cpp" line="8685"/>
         <source>A Boot Bitch operation is running in the background.</source>
         <translation>Taustalla on Boot Bitch-operaatio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8730"/>
+        <location filename="../src/MainWindow.cpp" line="8734"/>
         <source>Show previous tab</source>
         <translation>Näytä edellinen välilehti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8735"/>
+        <location filename="../src/MainWindow.cpp" line="8739"/>
         <source>Show next tab</source>
         <translation>Näytä seuraava välilehti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8763"/>
-        <location filename="../src/MainWindow.cpp" line="9215"/>
-        <location filename="../src/MainWindow.cpp" line="9265"/>
-        <location filename="../src/MainWindow.cpp" line="9266"/>
+        <location filename="../src/MainWindow.cpp" line="8767"/>
+        <location filename="../src/MainWindow.cpp" line="9219"/>
+        <location filename="../src/MainWindow.cpp" line="9269"/>
+        <location filename="../src/MainWindow.cpp" line="9270"/>
         <source>Systems</source>
         <translation>Järjestelmät</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8764"/>
-        <location filename="../src/MainWindow.cpp" line="9217"/>
-        <location filename="../src/MainWindow.cpp" line="9640"/>
-        <location filename="../src/MainWindow.cpp" line="9642"/>
-        <location filename="../src/MainWindow.cpp" line="13926"/>
-        <location filename="../src/MainWindow.cpp" line="14104"/>
+        <location filename="../src/MainWindow.cpp" line="8768"/>
+        <location filename="../src/MainWindow.cpp" line="9221"/>
+        <location filename="../src/MainWindow.cpp" line="9644"/>
+        <location filename="../src/MainWindow.cpp" line="9646"/>
+        <location filename="../src/MainWindow.cpp" line="13930"/>
+        <location filename="../src/MainWindow.cpp" line="14108"/>
         <source>Diagnostics</source>
         <translation>Diagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8765"/>
-        <location filename="../src/MainWindow.cpp" line="11158"/>
-        <location filename="../src/MainWindow.cpp" line="11160"/>
-        <location filename="../src/MainWindow.cpp" line="11553"/>
-        <location filename="../src/MainWindow.cpp" line="21242"/>
+        <location filename="../src/MainWindow.cpp" line="8769"/>
+        <location filename="../src/MainWindow.cpp" line="11162"/>
+        <location filename="../src/MainWindow.cpp" line="11164"/>
+        <location filename="../src/MainWindow.cpp" line="11557"/>
+        <location filename="../src/MainWindow.cpp" line="21246"/>
         <source>EFI boot entries</source>
         <translation>EFI-käynnistysmerkinnät</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8766"/>
+        <location filename="../src/MainWindow.cpp" line="8770"/>
         <source>Repair</source>
         <comment>tab noun</comment>
         <translation>Korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8767"/>
-        <location filename="../src/MainWindow.cpp" line="10291"/>
-        <location filename="../src/MainWindow.cpp" line="21245"/>
+        <location filename="../src/MainWindow.cpp" line="8771"/>
+        <location filename="../src/MainWindow.cpp" line="10295"/>
+        <location filename="../src/MainWindow.cpp" line="21249"/>
         <source>Snapshots</source>
         <translation>Tilannekuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8768"/>
-        <location filename="../src/MainWindow.cpp" line="13371"/>
-        <location filename="../src/MainWindow.cpp" line="24001"/>
-        <location filename="../src/MainWindow.cpp" line="24045"/>
+        <location filename="../src/MainWindow.cpp" line="8772"/>
+        <location filename="../src/MainWindow.cpp" line="13375"/>
+        <location filename="../src/MainWindow.cpp" line="24005"/>
+        <location filename="../src/MainWindow.cpp" line="24049"/>
         <source>Chroot Shell</source>
         <translation>Chroot-komentotulkki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8769"/>
-        <location filename="../src/MainWindow.cpp" line="13521"/>
+        <location filename="../src/MainWindow.cpp" line="8773"/>
+        <location filename="../src/MainWindow.cpp" line="13525"/>
         <source>File Copy</source>
         <translation>Tiedostokopio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8770"/>
-        <location filename="../src/MainWindow.cpp" line="9219"/>
-        <location filename="../src/MainWindow.cpp" line="13837"/>
+        <location filename="../src/MainWindow.cpp" line="8774"/>
+        <location filename="../src/MainWindow.cpp" line="9223"/>
+        <location filename="../src/MainWindow.cpp" line="13841"/>
         <source>Logs</source>
         <translation>Lokit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8771"/>
-        <location filename="../src/MainWindow.cpp" line="9221"/>
+        <location filename="../src/MainWindow.cpp" line="8775"/>
+        <location filename="../src/MainWindow.cpp" line="9225"/>
         <source>Settings</source>
         <translation>Asetukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8881"/>
+        <location filename="../src/MainWindow.cpp" line="8885"/>
         <source>Ready — guarded repair mode</source>
         <translation>Valmiina</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9188"/>
+        <location filename="../src/MainWindow.cpp" line="9192"/>
         <source>&amp;File</source>
         <translation>&amp;Tiedosto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9189"/>
-        <location filename="../src/MainWindow.cpp" line="9269"/>
+        <location filename="../src/MainWindow.cpp" line="9193"/>
+        <location filename="../src/MainWindow.cpp" line="9273"/>
         <source>Refresh Devices</source>
         <translation>Päivitä laitteet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9195"/>
+        <location filename="../src/MainWindow.cpp" line="9199"/>
         <source>Lock Administrator Session</source>
         <translation>Lukituksen ylläpitäjän istunto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9206"/>
+        <location filename="../src/MainWindow.cpp" line="9210"/>
         <source>Administrator session locked — owned target resources released; the next privileged action will request authorization.</source>
         <translation>Administrator istunto lukittu Omistettu kohderesurssit vapautetaan; seuraava etuoikeutettu toiminta pyytää luvan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9210"/>
+        <location filename="../src/MainWindow.cpp" line="9214"/>
         <source>Quit</source>
         <translation>Lopeta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9214"/>
+        <location filename="../src/MainWindow.cpp" line="9218"/>
         <source>&amp;View</source>
         <translation>-&amp;näkymä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9225"/>
+        <location filename="../src/MainWindow.cpp" line="9229"/>
         <source>Auto-size Device Columns</source>
         <translation>Automaattisesti kootut laitteen sarakkeet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9228"/>
+        <location filename="../src/MainWindow.cpp" line="9232"/>
         <source>Wrap Log Lines</source>
         <translation>Kääri lokirivit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9233"/>
+        <location filename="../src/MainWindow.cpp" line="9237"/>
         <source>&amp;Help</source>
         <translation>- &amp;ohje</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9234"/>
-        <location filename="../src/MainWindow.cpp" line="32809"/>
+        <location filename="../src/MainWindow.cpp" line="9238"/>
+        <location filename="../src/MainWindow.cpp" line="32813"/>
         <source>Using Boot Bitch</source>
         <translation>Boot Bitch:n käyttö</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9237"/>
-        <location filename="../src/MainWindow.cpp" line="32832"/>
+        <location filename="../src/MainWindow.cpp" line="9241"/>
+        <location filename="../src/MainWindow.cpp" line="32836"/>
         <source>About Boot Bitch</source>
         <translation>Tietoja Boot Bitch:stä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9267"/>
+        <location filename="../src/MainWindow.cpp" line="9271"/>
         <source>Select a physical drive; Boot Bitch resolves the most likely Linux system volume automatically. The running host stays protected from ordinary target repairs, with a separate explicit host-maintenance path for its own system.</source>
         <translation>Valitse fyysinen asema; Boot Bitch ratkaisee todennäköisimmän Linux-järjestelmän äänenvoimakkuuden automaattisesti. Juokseva isäntä pysyy suojattuna tavallisilta kohteiden korjauksilta, ja sillä on oma erillinen huoltopolku omaa järjestelmää varten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9270"/>
+        <location filename="../src/MainWindow.cpp" line="9274"/>
         <source>Re-scan connected storage and repair targets.</source>
         <translation>Skannaa uudelleen liitetyt varastointi-ja korjauskohteet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9307"/>
+        <location filename="../src/MainWindow.cpp" line="9311"/>
         <source>Detecting running system…</source>
         <translation>Havaitaan ajojärjestelmä…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9318"/>
+        <location filename="../src/MainWindow.cpp" line="9322"/>
         <source>Detecting protected storage…</source>
         <translation>Suojatun säilytyksen havaitseminen…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9338"/>
+        <location filename="../src/MainWindow.cpp" line="9342"/>
         <source>PROTECTED</source>
         <translation>SUOJATTU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9344"/>
+        <location filename="../src/MainWindow.cpp" line="9348"/>
         <source>The running host remains protected from ordinary repair-target operations.</source>
         <translation>Juokseva isäntä on edelleen suojattu tavallisilta korjauskohteilta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9347"/>
+        <location filename="../src/MainWindow.cpp" line="9351"/>
         <source>Details</source>
         <translation>Yksityiskohdat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9349"/>
+        <location filename="../src/MainWindow.cpp" line="9353"/>
         <source>Show read-only details for the protected running host.</source>
         <translation>Näytä vain luettavia tietoja suojatulle ajoisännälle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9353"/>
-        <location filename="../src/MainWindow.cpp" line="15049"/>
+        <location filename="../src/MainWindow.cpp" line="9357"/>
+        <location filename="../src/MainWindow.cpp" line="15053"/>
         <source>Host Maintenance</source>
         <translation>Huolto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9360"/>
-        <location filename="../src/MainWindow.cpp" line="15262"/>
+        <location filename="../src/MainWindow.cpp" line="9364"/>
+        <location filename="../src/MainWindow.cpp" line="15266"/>
         <source>Make Default</source>
         <translation>Tee oletus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9377"/>
+        <location filename="../src/MainWindow.cpp" line="9381"/>
         <source>Available repair targets</source>
         <translation>Käytettävissä olevat korjaustavoitteet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9378"/>
+        <location filename="../src/MainWindow.cpp" line="9382"/>
         <source>Repair targets</source>
         <translation>Korjaustavoitteet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9379"/>
+        <location filename="../src/MainWindow.cpp" line="9383"/>
         <source>Drives are ranked by visible Linux, EFI, filesystem and encryption evidence. Select the top-level drive; partitions and mapped volumes are informational.</source>
         <translation>Asemat ovat näkyvien Linux-, EFI-, tiedostojärjestelmä- ja salausnäyttöjen rankaisemia. Valitse ylätason asema; osiot ja kartoitetut volyymit ovat informatiivisia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9381"/>
+        <location filename="../src/MainWindow.cpp" line="9385"/>
         <source>Most likely first</source>
         <translation>Todennäköisesti ensin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9399"/>
+        <location filename="../src/MainWindow.cpp" line="9403"/>
         <source>Model / Label</source>
         <translation>Malli / merkki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9399"/>
-        <location filename="../src/MainWindow.cpp" line="10394"/>
-        <location filename="../src/MainWindow.cpp" line="14232"/>
-        <location filename="../src/MainWindow.cpp" line="14300"/>
+        <location filename="../src/MainWindow.cpp" line="9403"/>
+        <location filename="../src/MainWindow.cpp" line="10398"/>
+        <location filename="../src/MainWindow.cpp" line="14236"/>
+        <location filename="../src/MainWindow.cpp" line="14304"/>
         <source>Status</source>
         <translation>Tila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9399"/>
+        <location filename="../src/MainWindow.cpp" line="9403"/>
         <source>Connection</source>
         <translation>Yhteys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9400"/>
+        <location filename="../src/MainWindow.cpp" line="9404"/>
         <source>Size</source>
         <translation>Koko</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9400"/>
+        <location filename="../src/MainWindow.cpp" line="9404"/>
         <source>Filesystem</source>
         <translation>Tiedostojärjestelmä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9444"/>
+        <location filename="../src/MainWindow.cpp" line="9448"/>
         <source>Select Target</source>
         <translation>Valitse kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9448"/>
-        <location filename="../src/MainWindow.cpp" line="14972"/>
-        <location filename="../src/MainWindow.cpp" line="15513"/>
-        <location filename="../src/MainWindow.cpp" line="16785"/>
-        <location filename="../src/MainWindow.cpp" line="19105"/>
+        <location filename="../src/MainWindow.cpp" line="9452"/>
+        <location filename="../src/MainWindow.cpp" line="14976"/>
+        <location filename="../src/MainWindow.cpp" line="15517"/>
+        <location filename="../src/MainWindow.cpp" line="16789"/>
+        <location filename="../src/MainWindow.cpp" line="19109"/>
         <source>Unlock</source>
         <translation>Avaa lukitus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9450"/>
-        <location filename="../src/MainWindow.cpp" line="14974"/>
+        <location filename="../src/MainWindow.cpp" line="9454"/>
+        <location filename="../src/MainWindow.cpp" line="14978"/>
         <source>Select a drive whose detected target is a locked LUKS volume.</source>
         <translation>Valitse asema, jonka havaittu kohde on lukittu LUKS-tilavuus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9471"/>
+        <location filename="../src/MainWindow.cpp" line="9475"/>
         <source>Authorize</source>
         <translation>Hyväksy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9479"/>
-        <location filename="../src/MainWindow.cpp" line="19277"/>
+        <location filename="../src/MainWindow.cpp" line="9483"/>
+        <location filename="../src/MainWindow.cpp" line="19281"/>
         <source>Committed target: none</source>
         <translation>Sitoutunut tavoite: ei ole</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9485"/>
+        <location filename="../src/MainWindow.cpp" line="9489"/>
         <source>Unlock status</source>
         <translation>Avaa lukitustila</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9499"/>
-        <location filename="../src/MainWindow.cpp" line="14977"/>
+        <location filename="../src/MainWindow.cpp" line="9503"/>
+        <location filename="../src/MainWindow.cpp" line="14981"/>
         <source>Select a drive to see unlock status.</source>
         <translation>Valitse asema nähdäksesi avaimen tilan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9500"/>
-        <location filename="../src/MainWindow.cpp" line="15508"/>
-        <location filename="../src/MainWindow.cpp" line="17104"/>
+        <location filename="../src/MainWindow.cpp" line="9504"/>
+        <location filename="../src/MainWindow.cpp" line="15512"/>
+        <location filename="../src/MainWindow.cpp" line="17108"/>
         <source>No unlock operation recorded for this drive in the current session.</source>
         <translation>Asemalle ei tallenneta avaustoimintoa tässä istunnossa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9504"/>
+        <location filename="../src/MainWindow.cpp" line="9508"/>
         <source>Selected drive details</source>
         <translation>Valitut aseman tiedot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9544"/>
+        <location filename="../src/MainWindow.cpp" line="9548"/>
         <source>Drive:</source>
         <translation>Aja:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9545"/>
+        <location filename="../src/MainWindow.cpp" line="9549"/>
         <source>Detected target:</source>
         <translation>Havaittu kohde:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9546"/>
+        <location filename="../src/MainWindow.cpp" line="9550"/>
         <source>Model / label:</source>
         <translation>Malli / etiketti:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4685"/>
-        <location filename="../src/MainWindow.cpp" line="9547"/>
+        <location filename="../src/MainWindow.cpp" line="4689"/>
+        <location filename="../src/MainWindow.cpp" line="9551"/>
         <source>Status:</source>
         <translation>Tila:</translation>
     </message>
@@ -9424,1236 +9429,1236 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
         <translation>Näytönhallinta palautettu: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3648"/>
+        <location filename="../src/MainWindow.cpp" line="3652"/>
         <source>Display manager switched: %1 → %2.</source>
         <translation>Näytönhallinta kytketty: %1 → %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3920"/>
+        <location filename="../src/MainWindow.cpp" line="3924"/>
         <source>REFUSED: &apos;%1&apos; is not a valid kernel version or flavour name; its on-disk components were not cleaned.</source>
         <translation>EVÄTTY: &apos;%1&apos; ei ole kelvollinen kernel-versio tai maku­nimi; sen levyllä olevia komponentteja ei puhdistettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4041"/>
+        <location filename="../src/MainWindow.cpp" line="4045"/>
         <source>Selected component %1 (%2) is already mounted at %3. Read-only image filesystems are not Linux install disks, so the existing mount is never adopted into the repair session.</source>
         <translation>Valittu %1 (%2) on jo asennettu %3:ään. Lue vain kuvatiedostojärjestelmät eivät ole Linux asentaa levyjä, joten olemassa oleva asennus ei ole koskaan hyväksytty korjaus istuntoon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4042"/>
+        <location filename="../src/MainWindow.cpp" line="4046"/>
         <source>Selected component %1 (%2) is already mounted at %3 and carries no /etc/os-release: it is not a Linux install disk. The existing mount is never re-mounted, and the not-a-Linux-install check runs against it.</source>
         <translation>Valittu komponentti %1 (%2) on jo asennettu %3 ja kuljettaa ei /etc/os-release: se ei ole Linux asennuslevy. Nykyasennusta ei ole koskaan asennettu uudelleen, ja ei-a-Linux-asennustarkistus toimii sitä vastaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9548"/>
+        <location filename="../src/MainWindow.cpp" line="9552"/>
         <source>Size:</source>
         <translation>Koko:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9549"/>
+        <location filename="../src/MainWindow.cpp" line="9553"/>
         <source>Connection:</source>
         <translation>Yhteys:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9550"/>
+        <location filename="../src/MainWindow.cpp" line="9554"/>
         <source>Filesystem:</source>
         <translation>Tiedostojärjestelmä:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9551"/>
+        <location filename="../src/MainWindow.cpp" line="9555"/>
         <source>UUID:</source>
         <translation>Hei.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9552"/>
+        <location filename="../src/MainWindow.cpp" line="9556"/>
         <source>Mounts:</source>
         <translation>Liitännät:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9553"/>
+        <location filename="../src/MainWindow.cpp" line="9557"/>
         <source>Protection:</source>
         <translation>Suojaus:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9643"/>
+        <location filename="../src/MainWindow.cpp" line="9647"/>
         <source>Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while Host Maintenance is active. Running Host diagnostics are available only inside the explicit Host Maintenance scope: enter Host Maintenance on the protected running-host card in Systems first. Both scopes provide read-only diagnostics; host EFI/UKI checks inspect the active ESP and firmware entries, while repair-drive checks mount only that system read-only.</source>
         <translation>Diagnostiikka seuraa Systems-sivua: valittu korjausasema, kun isäntähuolto on pois päältä, tai suojattu juoksun isäntä, kun isäntähuolto on aktiivinen. Running Host -diagnostiikka on saatavilla vain nimenomaisen isäntähuollon soveltamisalan sisällä: kirjoita isännän huolto suojattuun juoksu-host -korttiin ensin. Molemmat soveltamisalat tarjoavat vain lukudiagnostiikkaa; isäntä EFI/UKI-tarkastukset tarkastavat aktiiviset ESP-ja firmware-syötteet, kun taas korjaus-asematarkistukset asentavat vain kyseisen järjestelmän.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9652"/>
-        <location filename="../src/MainWindow.cpp" line="9933"/>
-        <location filename="../src/MainWindow.cpp" line="10294"/>
-        <location filename="../src/MainWindow.cpp" line="11184"/>
-        <location filename="../src/MainWindow.cpp" line="13377"/>
-        <location filename="../src/MainWindow.cpp" line="13525"/>
-        <location filename="../src/MainWindow.cpp" line="19219"/>
+        <location filename="../src/MainWindow.cpp" line="9656"/>
+        <location filename="../src/MainWindow.cpp" line="9937"/>
+        <location filename="../src/MainWindow.cpp" line="10298"/>
+        <location filename="../src/MainWindow.cpp" line="11188"/>
+        <location filename="../src/MainWindow.cpp" line="13381"/>
+        <location filename="../src/MainWindow.cpp" line="13529"/>
+        <location filename="../src/MainWindow.cpp" line="19223"/>
         <source>Target: none selected</source>
         <translation>Kohde: ei valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9657"/>
-        <location filename="../src/MainWindow.cpp" line="28664"/>
-        <location filename="../src/MainWindow.cpp" line="28777"/>
-        <location filename="../src/MainWindow.cpp" line="28864"/>
-        <location filename="../src/MainWindow.cpp" line="29693"/>
-        <location filename="../src/MainWindow.cpp" line="29755"/>
+        <location filename="../src/MainWindow.cpp" line="9661"/>
+        <location filename="../src/MainWindow.cpp" line="28668"/>
+        <location filename="../src/MainWindow.cpp" line="28781"/>
+        <location filename="../src/MainWindow.cpp" line="28868"/>
+        <location filename="../src/MainWindow.cpp" line="29697"/>
+        <location filename="../src/MainWindow.cpp" line="29759"/>
         <source>Run All</source>
         <translation>Suorita kaikki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9658"/>
+        <location filename="../src/MainWindow.cpp" line="9662"/>
         <source>Run All — run every available read-only diagnostic for the current scope.</source>
         <translation>Suorita Kaikki ... Suorita kaikki saatavilla olevat luku-vain vianmääritys nykyisen soveltamisalan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9697"/>
+        <location filename="../src/MainWindow.cpp" line="9701"/>
         <source>Target configuration:</source>
         <translation>Kohdeasetukset:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9708"/>
+        <location filename="../src/MainWindow.cpp" line="9712"/>
         <source>Diagnostic checks</source>
         <translation>Diagnostiset tarkastukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9737"/>
+        <location filename="../src/MainWindow.cpp" line="9741"/>
         <source>Selected diagnostic</source>
         <translation>Valittu vianmääritys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9742"/>
-        <location filename="../src/MainWindow.cpp" line="25209"/>
+        <location filename="../src/MainWindow.cpp" line="9746"/>
+        <location filename="../src/MainWindow.cpp" line="25213"/>
         <source>Select a diagnostic</source>
         <translation>Valitse vianmääritys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9754"/>
-        <location filename="../src/MainWindow.cpp" line="25210"/>
+        <location filename="../src/MainWindow.cpp" line="9758"/>
+        <location filename="../src/MainWindow.cpp" line="25214"/>
         <source>Choose a diagnostic from the list.</source>
         <translation>Valitse diagnostiikka luettelosta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9758"/>
-        <location filename="../src/MainWindow.cpp" line="23864"/>
-        <location filename="../src/MainWindow.cpp" line="36190"/>
+        <location filename="../src/MainWindow.cpp" line="9762"/>
+        <location filename="../src/MainWindow.cpp" line="23868"/>
+        <location filename="../src/MainWindow.cpp" line="36194"/>
         <source>Ready</source>
         <translation>Valmis</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9771"/>
+        <location filename="../src/MainWindow.cpp" line="9775"/>
         <source>Results</source>
         <translation>Tulokset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9774"/>
-        <location filename="../src/MainWindow.cpp" line="25212"/>
-        <location filename="../src/MainWindow.cpp" line="25286"/>
-        <location filename="../src/MainWindow.cpp" line="25295"/>
-        <location filename="../src/MainWindow.cpp" line="25334"/>
+        <location filename="../src/MainWindow.cpp" line="9778"/>
+        <location filename="../src/MainWindow.cpp" line="25216"/>
+        <location filename="../src/MainWindow.cpp" line="25290"/>
+        <location filename="../src/MainWindow.cpp" line="25299"/>
+        <location filename="../src/MainWindow.cpp" line="25338"/>
         <source>Run Diagnostic</source>
         <translation>Suorita diagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9782"/>
+        <location filename="../src/MainWindow.cpp" line="9786"/>
         <source>Diagnostic results appear here.</source>
         <translation>Diagnostiset tulokset näkyvät tässä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9819"/>
+        <location filename="../src/MainWindow.cpp" line="9823"/>
         <source>Copy Results</source>
         <translation>Kopioi tulokset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9820"/>
+        <location filename="../src/MainWindow.cpp" line="9824"/>
         <source>Save Results…</source>
         <translation>Tallenna tulokset…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9931"/>
+        <location filename="../src/MainWindow.cpp" line="9935"/>
         <source>Run one repair tool or use the Full Repair plan against the selected repair drive. Choose Host Maintenance on Systems to run the same supported, guarded stages against the protected Running Host. Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (EFI / UKI bootloader, GRUB or extlinux configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance.</source>
         <translation>Suorita yksi korjaustyökalu tai käytä Full Repair suunnitelma vastaan valittu korjausasema. Valitse Host Maintenance on Systems ajaa samat tuetut, vartioidut vaiheet suojattua Juokseva isäntä. Valitse täydellinen korjausvaiheet Asetuksista. Käytössä olevat vaiheet suoritetaan järjestyksessä. Jokainen konfiguroitava vaihe näkyy myös alla yksittäisenä työkaluna; Full Repair-sarake peilaa sen nykyistä asetustilaa. Käynnistystyökalut (EFI / UKI bootloader, GRUB tai extlinux konfiguraatio, boot-stack täsmäytys ja Make Oletus) ovat riippumattomia: suorita ne missä tahansa järjestyksessä, ja myöhemmin toiminta tarkistaa, mitä aikaisempi muutti ja raportoi oman tuloksensa. Aktiivinen laajuus näkyy vieressä Korjaus: valittu korjausasema tai Running Host huolto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9979"/>
-        <location filename="../src/MainWindow.cpp" line="14126"/>
+        <location filename="../src/MainWindow.cpp" line="9983"/>
+        <location filename="../src/MainWindow.cpp" line="14130"/>
         <source>Full Repair plan</source>
         <translation>Täydellinen korjaussuunnitelma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9991"/>
-        <location filename="../src/MainWindow.cpp" line="34357"/>
+        <location filename="../src/MainWindow.cpp" line="9995"/>
+        <location filename="../src/MainWindow.cpp" line="34361"/>
         <source>No stages selected</source>
         <translation>Ei valittuja vaiheita</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9997"/>
+        <location filename="../src/MainWindow.cpp" line="10001"/>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
         <translation>Suorita kaikki diagnostiikat valitun kohteen tai käynnissä isäntä ennen Full Repair. Raportti on pelkkä luettava todiste korjausvaiheiden valitsemisesta ja vahvistamisesta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10013"/>
+        <location filename="../src/MainWindow.cpp" line="10017"/>
         <source>Open Settings to choose which Full Repair stages are part of the plan.</source>
         <translation>Avaa asetukset valita, mitkä Full Repair vaiheet ovat osa suunnitelmaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10022"/>
-        <location filename="../src/MainWindow.cpp" line="37190"/>
+        <location filename="../src/MainWindow.cpp" line="10026"/>
+        <location filename="../src/MainWindow.cpp" line="37194"/>
         <source>Run Full Repair</source>
         <translation>Suorita koko korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10084"/>
+        <location filename="../src/MainWindow.cpp" line="10088"/>
         <source>Individual repair tools</source>
         <translation>Yksittäiset korjaustyökalut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10090"/>
+        <location filename="../src/MainWindow.cpp" line="10094"/>
         <source>Tool</source>
         <translation>Työkalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10090"/>
-        <location filename="../src/MainWindow.cpp" line="37152"/>
-        <location filename="../src/MainWindow.cpp" line="37252"/>
-        <location filename="../src/MainWindow.cpp" line="37266"/>
+        <location filename="../src/MainWindow.cpp" line="10094"/>
+        <location filename="../src/MainWindow.cpp" line="37156"/>
+        <location filename="../src/MainWindow.cpp" line="37256"/>
+        <location filename="../src/MainWindow.cpp" line="37270"/>
         <source>Full Repair</source>
         <translation>Täysi korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10135"/>
-        <location filename="../src/MainWindow.cpp" line="34957"/>
+        <location filename="../src/MainWindow.cpp" line="10139"/>
+        <location filename="../src/MainWindow.cpp" line="34961"/>
         <source>Validate environment</source>
         <translation>Validointiympäristö</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10136"/>
-        <location filename="../src/MainWindow.cpp" line="35141"/>
-        <location filename="../src/MainWindow.cpp" line="37645"/>
-        <location filename="../src/MainWindow.cpp" line="37676"/>
+        <location filename="../src/MainWindow.cpp" line="10140"/>
+        <location filename="../src/MainWindow.cpp" line="35145"/>
+        <location filename="../src/MainWindow.cpp" line="37649"/>
+        <location filename="../src/MainWindow.cpp" line="37680"/>
         <source>File system repair</source>
         <translation>Tiedostojärjestelmän korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10137"/>
-        <location filename="../src/MainWindow.cpp" line="34965"/>
-        <location filename="../src/MainWindow.cpp" line="36860"/>
+        <location filename="../src/MainWindow.cpp" line="10141"/>
+        <location filename="../src/MainWindow.cpp" line="34969"/>
+        <location filename="../src/MainWindow.cpp" line="36864"/>
         <source>Complete package configuration</source>
         <translation>Täydellinen pakettien kokoonpano</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10138"/>
-        <location filename="../src/MainWindow.cpp" line="34972"/>
-        <location filename="../src/MainWindow.cpp" line="36864"/>
+        <location filename="../src/MainWindow.cpp" line="10142"/>
+        <location filename="../src/MainWindow.cpp" line="34976"/>
+        <location filename="../src/MainWindow.cpp" line="36868"/>
         <source>Repair broken dependencies</source>
         <translation>Korjaa rikkinäiset riippuvuudet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10139"/>
-        <location filename="../src/MainWindow.cpp" line="14137"/>
-        <location filename="../src/MainWindow.cpp" line="34263"/>
-        <location filename="../src/MainWindow.cpp" line="34983"/>
-        <location filename="../src/MainWindow.cpp" line="36033"/>
-        <location filename="../src/MainWindow.cpp" line="36868"/>
+        <location filename="../src/MainWindow.cpp" line="10143"/>
+        <location filename="../src/MainWindow.cpp" line="14141"/>
+        <location filename="../src/MainWindow.cpp" line="34267"/>
+        <location filename="../src/MainWindow.cpp" line="34987"/>
+        <location filename="../src/MainWindow.cpp" line="36037"/>
+        <location filename="../src/MainWindow.cpp" line="36872"/>
         <source>Refresh package metadata</source>
         <translation>Päivitä paketin metatiedot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10140"/>
-        <location filename="../src/MainWindow.cpp" line="34264"/>
-        <location filename="../src/MainWindow.cpp" line="34994"/>
-        <location filename="../src/MainWindow.cpp" line="36872"/>
+        <location filename="../src/MainWindow.cpp" line="10144"/>
+        <location filename="../src/MainWindow.cpp" line="34268"/>
+        <location filename="../src/MainWindow.cpp" line="34998"/>
+        <location filename="../src/MainWindow.cpp" line="36876"/>
         <source>Upgrade installed packages</source>
         <translation>Asennettujen pakettien päivittäminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10143"/>
-        <location filename="../src/MainWindow.cpp" line="35083"/>
+        <location filename="../src/MainWindow.cpp" line="10147"/>
+        <location filename="../src/MainWindow.cpp" line="35087"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10149"/>
-        <location filename="../src/MainWindow.cpp" line="35095"/>
+        <location filename="../src/MainWindow.cpp" line="10153"/>
+        <location filename="../src/MainWindow.cpp" line="35099"/>
         <source>EFI / UKI bootloader</source>
         <translation>EFI / UKI-käynnistin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10151"/>
-        <location filename="../src/MainWindow.cpp" line="35134"/>
+        <location filename="../src/MainWindow.cpp" line="10155"/>
+        <location filename="../src/MainWindow.cpp" line="35138"/>
         <source>extlinux configuration</source>
         <translation>extlinux-kokoonpano</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10152"/>
-        <location filename="../src/MainWindow.cpp" line="35152"/>
+        <location filename="../src/MainWindow.cpp" line="10156"/>
+        <location filename="../src/MainWindow.cpp" line="35156"/>
         <source>Boot stack reconciliation</source>
         <translation>Boot pino täsmäytys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10179"/>
+        <location filename="../src/MainWindow.cpp" line="10183"/>
         <source>Selected tool</source>
         <translation>Valittu työkalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10200"/>
-        <location filename="../src/MainWindow.cpp" line="34909"/>
+        <location filename="../src/MainWindow.cpp" line="10204"/>
+        <location filename="../src/MainWindow.cpp" line="34913"/>
         <source>Select a repair tool</source>
         <translation>Valitse korjaustyökalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10203"/>
-        <location filename="../src/MainWindow.cpp" line="34912"/>
+        <location filename="../src/MainWindow.cpp" line="10207"/>
+        <location filename="../src/MainWindow.cpp" line="34916"/>
         <source>Run Tool</source>
         <translation>Suorita työkalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10215"/>
+        <location filename="../src/MainWindow.cpp" line="10219"/>
         <source>Select a tool to review its repair action.</source>
         <translation>Valitse työkalu tarkistaa sen korjaustoiminta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10290"/>
+        <location filename="../src/MainWindow.cpp" line="10294"/>
         <source>Btrfs snapshots</source>
         <translation>Btrfs-kuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10292"/>
+        <location filename="../src/MainWindow.cpp" line="10296"/>
         <source>Inspect Btrfs root snapshots and perform a transactional rollback. Rollback keeps the source snapshot unchanged, preserves the current @ root, promotes a writable copy to @, rebuilds the boot stack and automatically restores the old root if post-switch validation fails. In Host Maintenance the same workflow targets the running host through Snapper @ snapshots and Boot Bitch @rollback-before-* undo points; the running host starts the promoted root only after a reboot.</source>
         <translation>Tutki Btrfs:n juurikuvat ja suorita transaktion palautus. Rollback pitää lähdekuvan ennallaan, säilyttää nykyisen @ rootin, edistää kirjoitettavaa kopiota @: lle, rakentaa käynnistyspinon uudelleen ja palauttaa vanhan juuren automaattisesti, jos kytkin epäonnistuu. Host Maintenancessa sama työnkulku kohdistuu käynnissä olevaan isäntään Snapper @-kuvien ja Boot Bitch @rollback-ennen-* perumispisteiden kautta; käynnissä oleva isäntä aloittaa promoted rootin vasta uudelleenkäynnistyksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9962"/>
-        <location filename="../src/MainWindow.cpp" line="10330"/>
-        <location filename="../src/MainWindow.cpp" line="21396"/>
-        <location filename="../src/MainWindow.cpp" line="22626"/>
-        <location filename="../src/MainWindow.cpp" line="22638"/>
-        <location filename="../src/MainWindow.cpp" line="36784"/>
+        <location filename="../src/MainWindow.cpp" line="9966"/>
+        <location filename="../src/MainWindow.cpp" line="10334"/>
+        <location filename="../src/MainWindow.cpp" line="21400"/>
+        <location filename="../src/MainWindow.cpp" line="22630"/>
+        <location filename="../src/MainWindow.cpp" line="22642"/>
+        <location filename="../src/MainWindow.cpp" line="36788"/>
         <source>Reboot Now</source>
         <translation>Käynnistä nyt uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9964"/>
-        <location filename="../src/MainWindow.cpp" line="10332"/>
-        <location filename="../src/MainWindow.cpp" line="21397"/>
-        <location filename="../src/MainWindow.cpp" line="36785"/>
+        <location filename="../src/MainWindow.cpp" line="9968"/>
+        <location filename="../src/MainWindow.cpp" line="10336"/>
+        <location filename="../src/MainWindow.cpp" line="21401"/>
+        <location filename="../src/MainWindow.cpp" line="36789"/>
         <source>Later</source>
         <translation>Myöhemmin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10346"/>
+        <location filename="../src/MainWindow.cpp" line="10350"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
         <translation>Uudelleenkäynnistysmuistutus piilotettu; käynnissä-host takaisin pysyy lavastettu kunnes isäntä on uudelleenkäynnistetty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10394"/>
+        <location filename="../src/MainWindow.cpp" line="10398"/>
         <source>Snapshot</source>
         <translation>Kuva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10394"/>
+        <location filename="../src/MainWindow.cpp" line="10398"/>
         <source>Created</source>
         <translation>Luotu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10394"/>
+        <location filename="../src/MainWindow.cpp" line="10398"/>
         <source>Type</source>
         <translation>Tyyppi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10394"/>
+        <location filename="../src/MainWindow.cpp" line="10398"/>
         <source>Description</source>
         <translation>Tavaran kuvaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10447"/>
+        <location filename="../src/MainWindow.cpp" line="10451"/>
         <source>Load snapshots to inspect recovery points. Snapshot discovery runs through the guarded read-only helper, so root-owned Snapper metadata does not need to be readable by the desktop user.</source>
         <translation>Lataa valokuvia palautuspisteiden tarkastamiseksi. Snapshot löytö kulkee vartioitu lukuavain apuri, joten root-omistettu Snapper metadata ei tarvitse lukea työpöydän käyttäjä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10459"/>
+        <location filename="../src/MainWindow.cpp" line="10463"/>
         <source>Snapshot inventory</source>
         <translation>Kuvaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10479"/>
+        <location filename="../src/MainWindow.cpp" line="10483"/>
         <source>Load Snapshots</source>
         <translation>Lataa kuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10481"/>
+        <location filename="../src/MainWindow.cpp" line="10485"/>
         <source>Inspect Selected</source>
         <translation>Tutki valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10482"/>
+        <location filename="../src/MainWindow.cpp" line="10486"/>
         <source>Roll Back to Selected</source>
         <translation>Siirrä takaisin valittuun</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10599"/>
+        <location filename="../src/MainWindow.cpp" line="10603"/>
         <source>Boot %1</source>
         <translation>Boot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10600"/>
-        <location filename="../src/MainWindow.cpp" line="10708"/>
+        <location filename="../src/MainWindow.cpp" line="10604"/>
+        <location filename="../src/MainWindow.cpp" line="10712"/>
         <source>Label: %1</source>
         <translation>Merkitys: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10601"/>
+        <location filename="../src/MainWindow.cpp" line="10605"/>
         <source>Loader: %1</source>
         <translation>Loader: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10602"/>
-        <location filename="../src/MainWindow.cpp" line="10654"/>
+        <location filename="../src/MainWindow.cpp" line="10606"/>
+        <location filename="../src/MainWindow.cpp" line="10658"/>
         <source>Class: %1</source>
         <translation>Luokka: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10603"/>
+        <location filename="../src/MainWindow.cpp" line="10607"/>
         <source>Role: %1</source>
         <translation>Rooli: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10604"/>
+        <location filename="../src/MainWindow.cpp" line="10608"/>
         <source>PARTUUID: %1</source>
         <translation>PARTUUID: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10606"/>
+        <location filename="../src/MainWindow.cpp" line="10610"/>
         <source>Drive: %1</source>
         <translation>Aja: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10609"/>
+        <location filename="../src/MainWindow.cpp" line="10613"/>
         <source>Listed in BootOrder: yes</source>
         <translation>Luettelo BootOrder: kyllä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10610"/>
+        <location filename="../src/MainWindow.cpp" line="10614"/>
         <source>Listed in BootOrder: no (omitted by firmware)</source>
         <translation>Luettelo BootOrder: ei (firmware)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10612"/>
+        <location filename="../src/MainWindow.cpp" line="10616"/>
         <source>This entry is currently active (BootCurrent).</source>
         <translation>Tämä merkintä on tällä hetkellä aktiivinen (BootCurrent).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10624"/>
+        <location filename="../src/MainWindow.cpp" line="10628"/>
         <source>GRUB menu</source>
         <translation>GRUB-valikko</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10627"/>
+        <location filename="../src/MainWindow.cpp" line="10631"/>
         <source>Direct (UKI)</source>
         <translation>Suora (UKI)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10630"/>
+        <location filename="../src/MainWindow.cpp" line="10634"/>
         <source>Network</source>
         <translation>Verkko</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10633"/>
+        <location filename="../src/MainWindow.cpp" line="10637"/>
         <source>Fallback</source>
         <translation>Perääntyminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10636"/>
+        <location filename="../src/MainWindow.cpp" line="10640"/>
         <source>Firmware</source>
         <translation>Firmware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10638"/>
+        <location filename="../src/MainWindow.cpp" line="10642"/>
         <source>Other</source>
         <translation>Muut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10653"/>
-        <location filename="../src/MainWindow.cpp" line="10728"/>
+        <location filename="../src/MainWindow.cpp" line="10657"/>
+        <location filename="../src/MainWindow.cpp" line="10732"/>
         <source>Menu entry: %1</source>
         <translation>Valikkomerkintä: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10654"/>
+        <location filename="../src/MainWindow.cpp" line="10658"/>
         <source>(none)</source>
         <translation>(ei yhtään)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10656"/>
+        <location filename="../src/MainWindow.cpp" line="10660"/>
         <source>Menuentry id: %1</source>
         <translation>Valikkotunniste: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10659"/>
+        <location filename="../src/MainWindow.cpp" line="10663"/>
         <source>Source: foreign (detected by os-prober)</source>
         <translation>Lähde: ulkomainen (todettu os-prober:ssä)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10660"/>
+        <location filename="../src/MainWindow.cpp" line="10664"/>
         <source>Source: native</source>
         <translation>Lähde: syntyperäinen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10662"/>
+        <location filename="../src/MainWindow.cpp" line="10666"/>
         <source>This entry is the current GRUB default.</source>
         <translation>Tämä merkintä on nykyinen GRUB-oletus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10668"/>
+        <location filename="../src/MainWindow.cpp" line="10672"/>
         <source>Loads: %1</source>
         <translation>Kuormat: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10685"/>
+        <location filename="../src/MainWindow.cpp" line="10689"/>
         <source>Firmware boot entries on this disk</source>
         <translation>Firmware-käynnistysmerkinnät tällä levyllä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10687"/>
+        <location filename="../src/MainWindow.cpp" line="10691"/>
         <source>Switch to the EFI/UKI entries view and load it to list this disk&apos;s firmware entries.</source>
         <translation>Vaihda EFI/UKI-syötteisiin nähdäksesi ja lataa se luetellaksesi tämän levyn laiteohjelmistot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10695"/>
+        <location filename="../src/MainWindow.cpp" line="10699"/>
         <source>Boot%1 — %2 — %3 (%4)</source>
         <translation>Käynnistys%1 — %2 — %3 (%4)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11188"/>
+        <location filename="../src/MainWindow.cpp" line="11192"/>
         <source>EFI/UKI entries</source>
         <translation>EFI/UKI-merkinnät</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11209"/>
+        <location filename="../src/MainWindow.cpp" line="11213"/>
         <source>Boot</source>
         <translation>Käynnistys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11209"/>
+        <location filename="../src/MainWindow.cpp" line="11213"/>
         <source>Label</source>
         <translation>Merkitys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11209"/>
+        <location filename="../src/MainWindow.cpp" line="11213"/>
         <source>Loader</source>
         <translation>Loader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11209"/>
+        <location filename="../src/MainWindow.cpp" line="11213"/>
         <source>Boots</source>
         <translation>Saappaat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11209"/>
-        <location filename="../src/MainWindow.cpp" line="11360"/>
+        <location filename="../src/MainWindow.cpp" line="11213"/>
+        <location filename="../src/MainWindow.cpp" line="11364"/>
         <source>Class</source>
         <translation>Luokka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11209"/>
+        <location filename="../src/MainWindow.cpp" line="11213"/>
         <source>Drive</source>
         <translation>Aja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11237"/>
+        <location filename="../src/MainWindow.cpp" line="11241"/>
         <source>What booting this firmware entry does.</source>
         <translation>Mitä firmwaren syöttäminen tekee?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11261"/>
+        <location filename="../src/MainWindow.cpp" line="11265"/>
         <source>Select Host Maintenance on the protected running-host card, or a repair target in Systems, to manage firmware boot entries. Load Entries lists the current scope&apos;s UEFI entries read-only.</source>
         <translation>Valitse isännän huolto suojatulla juoksu-host-kortilla tai korjauskohteena Systems, hallita firmware boot merkinnät. Lataa Merkinnät listaa nykyisen soveltamisalan UEFI merkinnät vain lukea.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11272"/>
+        <location filename="../src/MainWindow.cpp" line="11276"/>
         <source>Firmware boot entries</source>
         <translation>Firmware-käynnistysmerkinnät</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11282"/>
+        <location filename="../src/MainWindow.cpp" line="11286"/>
         <source>Load Entries</source>
         <translation>Lataa tietueet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11283"/>
-        <location filename="../src/MainWindow.cpp" line="11435"/>
+        <location filename="../src/MainWindow.cpp" line="11287"/>
+        <location filename="../src/MainWindow.cpp" line="11439"/>
         <source>Move Up</source>
         <translation>Siirrä ylös</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11284"/>
-        <location filename="../src/MainWindow.cpp" line="11436"/>
+        <location filename="../src/MainWindow.cpp" line="11288"/>
+        <location filename="../src/MainWindow.cpp" line="11440"/>
         <source>Move Down</source>
         <translation>Siirrä alas</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10487"/>
-        <location filename="../src/MainWindow.cpp" line="11286"/>
+        <location filename="../src/MainWindow.cpp" line="10491"/>
+        <location filename="../src/MainWindow.cpp" line="11290"/>
         <source>Delete Selected</source>
         <translation>Poista valitut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11287"/>
-        <location filename="../src/MainWindow.cpp" line="13333"/>
+        <location filename="../src/MainWindow.cpp" line="11291"/>
+        <location filename="../src/MainWindow.cpp" line="13337"/>
         <source>EFI-/UKI Restore</source>
         <translation>EFI-/UKI Palauta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11360"/>
+        <location filename="../src/MainWindow.cpp" line="11364"/>
         <source>Menu entry</source>
         <translation>Valikkomerkintä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11360"/>
+        <location filename="../src/MainWindow.cpp" line="11364"/>
         <source>Default</source>
         <translation>Oletus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11429"/>
+        <location filename="../src/MainWindow.cpp" line="11433"/>
         <source>Load Menu</source>
         <translation>Lataa valikko</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11616"/>
+        <location filename="../src/MainWindow.cpp" line="11620"/>
         <source>Select Host Maintenance on the running host, or a repair target in Systems, to manage firmware boot entries.</source>
         <translation>Valitse käyttöisännän isäntähuolto tai järjestelmäkorjauksen kohde, jotta voit hallita firmware-käynnistyksiä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11691"/>
+        <location filename="../src/MainWindow.cpp" line="11695"/>
         <source>Loading firmware boot entries</source>
         <translation>Ladataan firmware-käynnistystiedostoja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11702"/>
-        <location filename="../src/MainWindow.cpp" line="11720"/>
+        <location filename="../src/MainWindow.cpp" line="11706"/>
+        <location filename="../src/MainWindow.cpp" line="11724"/>
         <source>List firmware boot entries</source>
         <translation>Listaa firmware-käynnistysmerkinnät</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11750"/>
+        <location filename="../src/MainWindow.cpp" line="11754"/>
         <source>Firmware boot entries could not be loaded. See Logs for details.</source>
         <translation>Firmware-kansioita ei voitu ladata. Katso lisätietoja lokeista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11790"/>
+        <location filename="../src/MainWindow.cpp" line="11794"/>
         <source>Loaded %1 firmware boot entries.</source>
         <translation>Ladattu %1-ohjelmiston käynnistys.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12086"/>
+        <location filename="../src/MainWindow.cpp" line="12090"/>
         <source>Double-click to rename this boot entry. Blank labels are refused.</source>
         <translation>Tupla-napsauta nimetäksesi tämän saappaan. Tyhjiä etikettejä ei hyväksytä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12475"/>
-        <location filename="../src/MainWindow.cpp" line="12486"/>
+        <location filename="../src/MainWindow.cpp" line="12479"/>
+        <location filename="../src/MainWindow.cpp" line="12490"/>
         <source>Running-host</source>
         <translation>Isäntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12475"/>
-        <location filename="../src/MainWindow.cpp" line="12486"/>
+        <location filename="../src/MainWindow.cpp" line="12479"/>
+        <location filename="../src/MainWindow.cpp" line="12490"/>
         <source>Repair-target</source>
         <translation>Korjaustavoite</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12485"/>
+        <location filename="../src/MainWindow.cpp" line="12489"/>
         <source>%1 firmware entry management is available. Load Entries to list the UEFI entries read-only.</source>
         <translation>%1 firmware entry management on käytettävissä. Lataa tietueet vain lukeaksesi UEFI-tietueet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12509"/>
+        <location filename="../src/MainWindow.cpp" line="12513"/>
         <source>Load the %1 UEFI firmware boot entries read-only.</source>
         <translation>Lataa %1 UEFI firmware-saappaat vain luettavaksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12510"/>
-        <location filename="../src/MainWindow.cpp" line="12517"/>
+        <location filename="../src/MainWindow.cpp" line="12514"/>
+        <location filename="../src/MainWindow.cpp" line="12521"/>
         <source>running host&apos;s</source>
         <translation>isäntien käyttö</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12510"/>
-        <location filename="../src/MainWindow.cpp" line="12517"/>
+        <location filename="../src/MainWindow.cpp" line="12514"/>
+        <location filename="../src/MainWindow.cpp" line="12521"/>
         <source>repair target&apos;s</source>
         <translation>Korjaa kohteen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12597"/>
-        <location filename="../src/MainWindow.cpp" line="12603"/>
-        <location filename="../src/MainWindow.cpp" line="12617"/>
+        <location filename="../src/MainWindow.cpp" line="12601"/>
+        <location filename="../src/MainWindow.cpp" line="12607"/>
+        <location filename="../src/MainWindow.cpp" line="12621"/>
         <source>Select a boot entry row first.</source>
         <translation>Valitse aloitusrivi ensin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13145"/>
+        <location filename="../src/MainWindow.cpp" line="13149"/>
         <source>Boot entry delete unavailable</source>
         <translation>Saapuminen ei ole käytettävissä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13150"/>
+        <location filename="../src/MainWindow.cpp" line="13154"/>
         <source>Select a boot entry to delete first.</source>
         <translation>Valitse ensin poistettava käynnistysmerkintä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13163"/>
+        <location filename="../src/MainWindow.cpp" line="13167"/>
         <source>Boot%1 is the currently active firmware entry (BootCurrent) and cannot be deleted.</source>
         <translation>Boot%1 on tällä hetkellä aktiivinen firmware-merkintä (BootCurrent), eikä sitä voida poistaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13167"/>
-        <location filename="../src/MainWindow.cpp" line="13183"/>
+        <location filename="../src/MainWindow.cpp" line="13171"/>
+        <location filename="../src/MainWindow.cpp" line="13187"/>
         <source>Cannot delete boot entry</source>
         <translation>Ei voi poistaa käynnistysmerkintää</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13177"/>
+        <location filename="../src/MainWindow.cpp" line="13181"/>
         <source>Boot%1 belongs to the running host&apos;s own firmware and cannot be deleted while a repair target is selected.</source>
         <translation>Boot%1 kuuluu käynnissä olevan isännän omiin firmware, eikä sitä voida poistaa korjauskohteen valinnan aikana.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13180"/>
-        <location filename="../src/MainWindow.cpp" line="13242"/>
+        <location filename="../src/MainWindow.cpp" line="13184"/>
+        <location filename="../src/MainWindow.cpp" line="13246"/>
         <source>To manage the running host&apos;s own entries, switch to Host Maintenance first.</source>
         <translation>Voit hallita käynnissä isännän omia merkintöjä, vaihtaa isäntä huolto ensin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13365"/>
-        <location filename="../src/MainWindow.cpp" line="23990"/>
-        <location filename="../src/MainWindow.cpp" line="24204"/>
+        <location filename="../src/MainWindow.cpp" line="13369"/>
+        <location filename="../src/MainWindow.cpp" line="23994"/>
+        <location filename="../src/MainWindow.cpp" line="24208"/>
         <source>Chroot shell</source>
         <translation>Chroot-kuori</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13404"/>
-        <location filename="../src/MainWindow.cpp" line="24019"/>
+        <location filename="../src/MainWindow.cpp" line="13408"/>
+        <location filename="../src/MainWindow.cpp" line="24023"/>
         <source>Run Command</source>
         <translation>Suorita komento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13406"/>
-        <location filename="../src/MainWindow.cpp" line="23943"/>
+        <location filename="../src/MainWindow.cpp" line="13410"/>
+        <location filename="../src/MainWindow.cpp" line="23947"/>
         <source>Execute the command inside the selected repair system as root.</source>
         <translation>Suorita komento valitun korjausjärjestelmän sisällä juurina.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13457"/>
+        <location filename="../src/MainWindow.cpp" line="13461"/>
         <source>Command output will appear here.</source>
         <translation>Komennon tulostus näkyy täällä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13374"/>
-        <location filename="../src/MainWindow.cpp" line="24030"/>
+        <location filename="../src/MainWindow.cpp" line="13378"/>
+        <location filename="../src/MainWindow.cpp" line="24034"/>
         <source>Commands can modify the target system. Review each command before running it.</source>
         <translation>Komento voi muuttaa kohdejärjestelmää. Tarkista jokainen komento ennen sen suorittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13425"/>
+        <location filename="../src/MainWindow.cpp" line="13429"/>
         <source>Clear Output</source>
         <translation>Tyhjennä tuloste</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13519"/>
+        <location filename="../src/MainWindow.cpp" line="13523"/>
         <source>File copy</source>
         <translation>Tiedostokopiointi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13522"/>
+        <location filename="../src/MainWindow.cpp" line="13526"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
         <translation>Kopioi ja varmista tiedostot kumpaan suuntaan tahansa. Korjaaja asentaa uudelleen vain valitun kohdetiedostojärjestelmän lukeman turvallisuustarkastusten jälkeen; Korjaa Host pitää korjauskohde vain lukea. Selaa Target-kansiot lukevat valitun korjauspuun tilapäisten lukutaukojen kautta, kun taas siirrot käyttävät rsync ilman --delete, polun hallinta, omistuksen validointi ja kopion jälkeinen todentaminen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13534"/>
+        <location filename="../src/MainWindow.cpp" line="13538"/>
         <source>Preview Changes</source>
         <translation>Esikatselumuutokset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13535"/>
-        <location filename="../src/MainWindow.cpp" line="24478"/>
+        <location filename="../src/MainWindow.cpp" line="13539"/>
+        <location filename="../src/MainWindow.cpp" line="24482"/>
         <source>Copy and Verify</source>
         <translation>Kopioi ja varmista</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13538"/>
+        <location filename="../src/MainWindow.cpp" line="13542"/>
         <source>Run an rsync dry-run through the guarded helper. No files are changed.</source>
         <translation>Aja Rsync kuivakäynnillä vartijan läpi. Tiedostoja ei ole muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13553"/>
+        <location filename="../src/MainWindow.cpp" line="13557"/>
         <source>Direction:</source>
         <translation>Suunta:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13555"/>
-        <location filename="../src/MainWindow.cpp" line="24422"/>
-        <location filename="../src/MainWindow.cpp" line="24437"/>
+        <location filename="../src/MainWindow.cpp" line="13559"/>
+        <location filename="../src/MainWindow.cpp" line="24426"/>
+        <location filename="../src/MainWindow.cpp" line="24441"/>
         <source>Host → Repair</source>
         <translation>Host → korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13556"/>
-        <location filename="../src/MainWindow.cpp" line="24422"/>
-        <location filename="../src/MainWindow.cpp" line="24437"/>
+        <location filename="../src/MainWindow.cpp" line="13560"/>
+        <location filename="../src/MainWindow.cpp" line="24426"/>
+        <location filename="../src/MainWindow.cpp" line="24441"/>
         <source>Repair → Host</source>
         <translation>Korjaa →-ohjain</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13557"/>
+        <location filename="../src/MainWindow.cpp" line="13561"/>
         <source>Choose which system supplies the source files and which system receives them.</source>
         <translation>Valitse mikä järjestelmä toimittaa lähdetiedostot ja mikä järjestelmä vastaanottaa ne.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13582"/>
-        <location filename="../src/MainWindow.cpp" line="23166"/>
+        <location filename="../src/MainWindow.cpp" line="13586"/>
+        <location filename="../src/MainWindow.cpp" line="23170"/>
         <source>Add Files…</source>
         <translation>Lisää tiedostoja…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13583"/>
-        <location filename="../src/MainWindow.cpp" line="23167"/>
+        <location filename="../src/MainWindow.cpp" line="13587"/>
+        <location filename="../src/MainWindow.cpp" line="23171"/>
         <source>Add Folder…</source>
         <translation>Lisää kansio…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13596"/>
+        <location filename="../src/MainWindow.cpp" line="13600"/>
         <source>Remove</source>
         <translation>Poista</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13597"/>
+        <location filename="../src/MainWindow.cpp" line="13601"/>
         <source>Remove the selected staged source entries from this list.</source>
         <translation>Poista valitut vaiheistetut lähdetiedot tästä luettelosta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13598"/>
-        <location filename="../src/MainWindow.cpp" line="30270"/>
+        <location filename="../src/MainWindow.cpp" line="13602"/>
+        <location filename="../src/MainWindow.cpp" line="30274"/>
         <source>Clear</source>
         <translation>Tyhjennä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13599"/>
+        <location filename="../src/MainWindow.cpp" line="13603"/>
         <source>Clear every staged source entry from this list.</source>
         <translation>Tyhjennä jokainen vaiheistettu lähdemerkintä tästä luettelosta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13634"/>
+        <location filename="../src/MainWindow.cpp" line="13638"/>
         <source>Choose Path…</source>
         <translation>Valitse polku…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13640"/>
+        <location filename="../src/MainWindow.cpp" line="13644"/>
         <source>3. Ownership and copy policy</source>
         <translation>3. Omistus-ja kopiointipolitiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13643"/>
+        <location filename="../src/MainWindow.cpp" line="13647"/>
         <source>Ownership:</source>
         <translation>Omistusoikeus:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13645"/>
+        <location filename="../src/MainWindow.cpp" line="13649"/>
         <source>Smart destination ownership (recommended)</source>
         <translation>Älykäs määränpään omistus (suositeltu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13646"/>
+        <location filename="../src/MainWindow.cpp" line="13650"/>
         <source>Preserve source numeric UID/GID</source>
         <translation>Säilytä lähdenumero UID/GID</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13836"/>
+        <location filename="../src/MainWindow.cpp" line="13840"/>
         <source>Application log</source>
         <translation>Sovellusloki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13838"/>
+        <location filename="../src/MainWindow.cpp" line="13842"/>
         <source>Shows this application&apos;s session activity. Session files are listed on the left; Save a copy when you need to share troubleshooting details.</source>
         <translation>Näyttää sovelluksen istuntotoiminnan. Istuntotiedostot ovat vasemmalla; Tallenna kopio, kun haluat jakaa vianmääritystietoja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13840"/>
+        <location filename="../src/MainWindow.cpp" line="13844"/>
         <source>Save As…</source>
         <translation>Tallenna As…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13841"/>
-        <location filename="../src/MainWindow.cpp" line="30265"/>
+        <location filename="../src/MainWindow.cpp" line="13845"/>
+        <location filename="../src/MainWindow.cpp" line="30269"/>
         <source>Clear Register</source>
         <translation>Tyhjennä rekisteri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13860"/>
+        <location filename="../src/MainWindow.cpp" line="13864"/>
         <source>Session logs</source>
         <translation>Istunnon lokit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13874"/>
+        <location filename="../src/MainWindow.cpp" line="13878"/>
         <source>New Session Log</source>
         <translation>Uuden istunnon loki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13875"/>
-        <location filename="../src/MainWindow.cpp" line="31475"/>
+        <location filename="../src/MainWindow.cpp" line="13879"/>
+        <location filename="../src/MainWindow.cpp" line="31479"/>
         <source>Delete</source>
         <translation>Poista</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12831"/>
+        <location filename="../src/MainWindow.cpp" line="12835"/>
         <source>Delete firmware boot entry</source>
         <translation>Poista laiteohjelmiston käynnistys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13228"/>
+        <location filename="../src/MainWindow.cpp" line="13232"/>
         <source>Boot entry rename unavailable</source>
         <translation>Saapuminen uudelleennimeä ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13239"/>
+        <location filename="../src/MainWindow.cpp" line="13243"/>
         <source>Boot%1 belongs to the running host&apos;s own firmware and cannot be renamed while a repair target is selected.</source>
         <translation>Boot%1 kuuluu käynnissä olevan isännän omaan firmwareon, eikä sitä voida nimetä uudelleen, kun korjauskohde valitaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13251"/>
+        <location filename="../src/MainWindow.cpp" line="13255"/>
         <source>Cannot rename boot entry</source>
         <translation>Käynnistysmerkintää ei voi nimetä uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12861"/>
+        <location filename="../src/MainWindow.cpp" line="12865"/>
         <source>Rename firmware boot entry</source>
         <translation>Nimeä firmware-käynnistys uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13286"/>
+        <location filename="../src/MainWindow.cpp" line="13290"/>
         <source>Boot entry labels cannot be blank; the previous label was kept.</source>
         <translation>Käynnistysmerkintöjen nimet eivät voi olla tyhjiä; edellinen nimi säilytettiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13287"/>
+        <location filename="../src/MainWindow.cpp" line="13291"/>
         <source>Boot entry label</source>
         <translation>Käynnistystulonimi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13287"/>
+        <location filename="../src/MainWindow.cpp" line="13291"/>
         <source>A blank boot entry label is not allowed. The previous label was kept.</source>
         <translation>Tyhjä saapasmerkintä ei ole sallittu. Edellinen merkki säilytettiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13295"/>
+        <location filename="../src/MainWindow.cpp" line="13299"/>
         <source>Boot%1 rename cancelled.</source>
         <translation>Boot%1-nimitys peruttu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13314"/>
+        <location filename="../src/MainWindow.cpp" line="13318"/>
         <source>Restore boot entries unavailable</source>
         <translation>Palauta käynnistyssyötteet ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13334"/>
+        <location filename="../src/MainWindow.cpp" line="13338"/>
         <source>Reinstall the EFI/UKI bootloader and re-create or re-label missing firmware entries</source>
         <translation>Asenna EFI/UKI-käynnistin uudelleen ja luo puuttuvat laiteohjelmistot uudelleen tai merkitse ne uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13343"/>
+        <location filename="../src/MainWindow.cpp" line="13347"/>
         <source>Restore / regenerate boot entries</source>
         <translation>Palauta/uudista käynnistysmerkinnät</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13877"/>
-        <location filename="../src/MainWindow.cpp" line="23470"/>
+        <location filename="../src/MainWindow.cpp" line="13881"/>
+        <location filename="../src/MainWindow.cpp" line="23474"/>
         <source>Refresh</source>
         <translation>Päivitä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13881"/>
-        <location filename="../src/MainWindow.cpp" line="31358"/>
-        <location filename="../src/MainWindow.cpp" line="31369"/>
-        <location filename="../src/MainWindow.cpp" line="31399"/>
-        <location filename="../src/MainWindow.cpp" line="31433"/>
+        <location filename="../src/MainWindow.cpp" line="13885"/>
+        <location filename="../src/MainWindow.cpp" line="31362"/>
+        <location filename="../src/MainWindow.cpp" line="31373"/>
+        <location filename="../src/MainWindow.cpp" line="31403"/>
+        <location filename="../src/MainWindow.cpp" line="31437"/>
         <source>Add Note</source>
         <translation>Lisää huomautus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13882"/>
+        <location filename="../src/MainWindow.cpp" line="13886"/>
         <source>Append a timestamped NOTE entry to the current session log.</source>
         <translation>Lisää aikaleimattu HUOMAUTUSmerkintä istuntolokiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13899"/>
+        <location filename="../src/MainWindow.cpp" line="13903"/>
         <source>Search log:</source>
         <translation>Etsi loki:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13908"/>
+        <location filename="../src/MainWindow.cpp" line="13912"/>
         <source>Filter application log (fuzzy match; use @section, e.g. @errors, for whole diagnostic sections)…</source>
         <translation>Suodatinsovellusloki (pörröinen ottelu; käytä @sektiota, esim. @errorit, kokonaisissa diagnostisissa osissa)…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13925"/>
+        <location filename="../src/MainWindow.cpp" line="13929"/>
         <source>All entries</source>
         <translation>Kaikki merkinnät</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13927"/>
+        <location filename="../src/MainWindow.cpp" line="13931"/>
         <source>Repairs</source>
         <translation>Korjaukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14081"/>
+        <location filename="../src/MainWindow.cpp" line="14085"/>
         <source>Device discovery</source>
         <translation>Laitelöytö</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14083"/>
+        <location filename="../src/MainWindow.cpp" line="14087"/>
         <source>Show devices without an identified Linux installation</source>
         <translation>Näytä laitteet ilman tunnistettua Linux-asennusta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14084"/>
+        <location filename="../src/MainWindow.cpp" line="14088"/>
         <source>Show removable and USB storage</source>
         <translation>Näytä irrotettava ja USB-tallennus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14085"/>
+        <location filename="../src/MainWindow.cpp" line="14089"/>
         <source>Show encrypted devices before unlocking</source>
         <translation>Näytä salatut laitteet ennen avaamista</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14132"/>
+        <location filename="../src/MainWindow.cpp" line="14136"/>
         <source>Repair file system errors (read-only check first)</source>
         <translation>Korjaa tiedostojärjestelmän virheet (lukea vain tarkistaa ensin)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4184"/>
-        <location filename="../src/MainWindow.cpp" line="14135"/>
-        <location filename="../src/MainWindow.cpp" line="34261"/>
-        <location filename="../src/MainWindow.cpp" line="37170"/>
+        <location filename="../src/MainWindow.cpp" line="4188"/>
+        <location filename="../src/MainWindow.cpp" line="14139"/>
+        <location filename="../src/MainWindow.cpp" line="34265"/>
+        <location filename="../src/MainWindow.cpp" line="37174"/>
         <source>Complete interrupted package configuration</source>
         <translation>Keskeytä pakettien asetukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4228"/>
-        <location filename="../src/MainWindow.cpp" line="14136"/>
-        <location filename="../src/MainWindow.cpp" line="34262"/>
-        <location filename="../src/MainWindow.cpp" line="36030"/>
+        <location filename="../src/MainWindow.cpp" line="4232"/>
+        <location filename="../src/MainWindow.cpp" line="14140"/>
+        <location filename="../src/MainWindow.cpp" line="34266"/>
+        <location filename="../src/MainWindow.cpp" line="36034"/>
         <source>Repair broken package dependencies</source>
         <translation>Korjaa rikkinäiset pakettiriippuvuudet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14138"/>
-        <location filename="../src/MainWindow.cpp" line="36036"/>
+        <location filename="../src/MainWindow.cpp" line="14142"/>
+        <location filename="../src/MainWindow.cpp" line="36040"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>Asennettujen pakettien päivittäminen (mukautuva APT-simulaatio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4203"/>
-        <location filename="../src/MainWindow.cpp" line="30658"/>
+        <location filename="../src/MainWindow.cpp" line="4207"/>
+        <location filename="../src/MainWindow.cpp" line="30662"/>
         <source>Rebuild DKMS modules</source>
         <translation>Rakenna DKMS-moduulit uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14141"/>
-        <location filename="../src/MainWindow.cpp" line="36044"/>
+        <location filename="../src/MainWindow.cpp" line="14145"/>
+        <location filename="../src/MainWindow.cpp" line="36048"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Palauta havaittu graafinen kirjautumisen hallinta ja graafinen. kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14140"/>
-        <location filename="../src/MainWindow.cpp" line="34270"/>
-        <location filename="../src/MainWindow.cpp" line="36047"/>
+        <location filename="../src/MainWindow.cpp" line="14144"/>
+        <location filename="../src/MainWindow.cpp" line="34274"/>
+        <location filename="../src/MainWindow.cpp" line="36051"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>Rakenna initramfs uudelleen mapper/cryptab-validoinnin jälkeen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14142"/>
-        <location filename="../src/MainWindow.cpp" line="36024"/>
+        <location filename="../src/MainWindow.cpp" line="14146"/>
+        <location filename="../src/MainWindow.cpp" line="36028"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>Korjaa EFI / UKI boot polku (selitä kohde ESP korjaus)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14143"/>
-        <location filename="../src/MainWindow.cpp" line="34273"/>
-        <location filename="../src/MainWindow.cpp" line="36027"/>
+        <location filename="../src/MainWindow.cpp" line="14147"/>
+        <location filename="../src/MainWindow.cpp" line="34277"/>
+        <location filename="../src/MainWindow.cpp" line="36031"/>
         <source>Update GRUB configuration</source>
         <translation>Päivitä GRUB-asetus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14144"/>
-        <location filename="../src/MainWindow.cpp" line="34274"/>
-        <location filename="../src/MainWindow.cpp" line="36050"/>
+        <location filename="../src/MainWindow.cpp" line="14148"/>
+        <location filename="../src/MainWindow.cpp" line="34278"/>
+        <location filename="../src/MainWindow.cpp" line="36054"/>
         <source>Update extlinux configuration</source>
         <translation>Päivitä extlinux-asetus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14106"/>
+        <location filename="../src/MainWindow.cpp" line="14110"/>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
         <translation>Uudista automaattisesti vain lukudiagnostiikka korjausten tai tavoitemuutosten jälkeen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14379"/>
+        <location filename="../src/MainWindow.cpp" line="14383"/>
         <source>Mandatory safety controls</source>
         <translation>Pakollinen turvavalvonta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14383"/>
+        <location filename="../src/MainWindow.cpp" line="14387"/>
         <source>Protect every physical device backing /, /boot and /boot/efi</source>
         <translation>Suojaa jokaisen fyysisen laitteen tausta /, /boot ja /boot/efi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14384"/>
+        <location filename="../src/MainWindow.cpp" line="14388"/>
         <source>Require explicit confirmation before package installation or repair actions</source>
         <translation>Vaadi nimenomainen vahvistus ennen pakettien asennus-tai korjaustoimia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14385"/>
+        <location filename="../src/MainWindow.cpp" line="14389"/>
         <source>Require mapper/crypttab consistency before initramfs rebuild</source>
         <translation>Vaadi mapper/cryptab johdonmukaisuutta ennen initramfs uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14386"/>
+        <location filename="../src/MainWindow.cpp" line="14390"/>
         <source>Preserve pre-rollback Btrfs root and auto-restore it on validation failure</source>
         <translation>Säilytä pre-rollback Btrfs root ja automaattinen palauttaa sen validointivirhe</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14387"/>
+        <location filename="../src/MainWindow.cpp" line="14391"/>
         <source>Never log LUKS passphrases or authentication secrets</source>
         <translation>Älä koskaan kirjaudu LUKS:n salalauseisiin tai todennussalaisuuksiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14222"/>
+        <location filename="../src/MainWindow.cpp" line="14226"/>
         <source>Distribution:</source>
         <translation>Jakautuminen:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14223"/>
+        <location filename="../src/MainWindow.cpp" line="14227"/>
         <source>Package manager family:</source>
         <translation>Pakettipäällikön perhe:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14224"/>
+        <location filename="../src/MainWindow.cpp" line="14228"/>
         <source>KAuth build support:</source>
         <translation>KAuthin rakennetuki:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14231"/>
-        <location filename="../src/MainWindow.cpp" line="14282"/>
+        <location filename="../src/MainWindow.cpp" line="14235"/>
+        <location filename="../src/MainWindow.cpp" line="14286"/>
         <source>Feature</source>
         <translation>Ominaisuus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14231"/>
-        <location filename="../src/MainWindow.cpp" line="14288"/>
+        <location filename="../src/MainWindow.cpp" line="14235"/>
+        <location filename="../src/MainWindow.cpp" line="14292"/>
         <source>Command</source>
         <translation>Komento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14231"/>
-        <location filename="../src/MainWindow.cpp" line="14297"/>
+        <location filename="../src/MainWindow.cpp" line="14235"/>
+        <location filename="../src/MainWindow.cpp" line="14301"/>
         <source>Scope</source>
         <translation>Soveltamisala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14232"/>
+        <location filename="../src/MainWindow.cpp" line="14236"/>
         <source>Notes</source>
         <translation>Huomautuksia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14365"/>
+        <location filename="../src/MainWindow.cpp" line="14369"/>
         <source>Refresh Capabilities</source>
         <translation>Päivitä valmiudet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14660"/>
+        <location filename="../src/MainWindow.cpp" line="14664"/>
         <source>Scanning block devices…</source>
         <translation>Skannataan lohkolaitteet…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14671"/>
-        <location filename="../src/MainWindow.cpp" line="14672"/>
+        <location filename="../src/MainWindow.cpp" line="14675"/>
+        <location filename="../src/MainWindow.cpp" line="14676"/>
         <source>Device scan failed</source>
         <translation>Laitteen skannaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14713"/>
+        <location filename="../src/MainWindow.cpp" line="14717"/>
         <source>Device scan complete — discovery did not modify storage</source>
         <translation>Laitteen skannaus täydellinen ... löytö ei muuttanut tallennusta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14768"/>
+        <location filename="../src/MainWindow.cpp" line="14772"/>
         <source>Showing %1 of %2 repair candidate disk(s); %3 running-system disk(s) protected</source>
         <translation>Näytetään %1 %2 korjaus ehdokas levykkeet; %3 juoksu-järjestelmä levy [s] suojattu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14838"/>
+        <location filename="../src/MainWindow.cpp" line="14842"/>
         <source>Running system protection unresolved</source>
         <translation>Juoksevan järjestelmän suojaus selvittämätön</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14839"/>
+        <location filename="../src/MainWindow.cpp" line="14843"/>
         <source>No protected physical backing disk was identified</source>
         <translation>Suojattua fyysistä taustalevyä ei tunnistettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14849"/>
+        <location filename="../src/MainWindow.cpp" line="14853"/>
         <source>Current running Linux system</source>
         <translation>Nykyinen Linux-järjestelmä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14853"/>
+        <location filename="../src/MainWindow.cpp" line="14857"/>
         <source>Protected running-system storage</source>
         <translation>Suojattu ajojärjestelmän varastointi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14854"/>
+        <location filename="../src/MainWindow.cpp" line="14858"/>
         <source>Critical mounts: %1</source>
         <translation>Kriittiset kiinnikkeet: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15014"/>
+        <location filename="../src/MainWindow.cpp" line="15018"/>
         <source>Showing protected running-host details</source>
         <translation>Näytetään suojatut ajo-isäntätiedot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15123"/>
+        <location filename="../src/MainWindow.cpp" line="15127"/>
         <source>Host maintenance unavailable</source>
         <translation>Huoltoa ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15180"/>
+        <location filename="../src/MainWindow.cpp" line="15184"/>
         <source>Exit Host Maintenance</source>
         <translation>Poistuminen isäntähuolto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15242"/>
+        <location filename="../src/MainWindow.cpp" line="15246"/>
         <source>Host default unavailable</source>
         <translation>Isännän oletus ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15260"/>
+        <location filename="../src/MainWindow.cpp" line="15264"/>
         <source>Make host the default boot entry</source>
         <translation>Asenna oletuskäynnistys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15261"/>
+        <location filename="../src/MainWindow.cpp" line="15265"/>
         <source>Restore/ensure and select the running host&apos;s default boot entry?</source>
         <translation>Palauttaa / varmistaa ja valitse käynnissä olevan isännän oletuskäynnistys?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15248"/>
-        <location filename="../src/MainWindow.cpp" line="26586"/>
+        <location filename="../src/MainWindow.cpp" line="15252"/>
+        <location filename="../src/MainWindow.cpp" line="26590"/>
         <source>default boot entry</source>
         <translation>Oletuskäynnistys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15249"/>
-        <location filename="../src/MainWindow.cpp" line="26587"/>
+        <location filename="../src/MainWindow.cpp" line="15253"/>
+        <location filename="../src/MainWindow.cpp" line="26591"/>
         <source>%1 default boot entry</source>
         <translation>%1:n oletuskäynnistys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15252"/>
+        <location filename="../src/MainWindow.cpp" line="15256"/>
         <source>Host disk: %1
 Root: %2
 
@@ -10664,7 +10669,7 @@ Juuri: %2
 Boot Bitch tunnistaa isäntä ESP, palauttaa / varmistaa todennetun %3, ja asettaa sen ensin BootSorder. Vara-/hyödyntämisreitti ja kaikki muut firmware-ohjelmistot pysyvät käynnistyskelpoisina eikä niitä koskaan poisteta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15256"/>
+        <location filename="../src/MainWindow.cpp" line="15260"/>
         <source>Host disk: %1
 Root: %2
 
@@ -10675,22 +10680,22 @@ Juuri: %2
 Boot Bitch tunnistaa juoksuisännän käynnistyskokoonpanon, palauttaa/varmistaa vahvistetun %3:n ja valitsee sen oletusarvoksi. Kaikki muut kengät pysyvät käynnistyskelpoisina, eikä niitä koskaan poisteta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15273"/>
+        <location filename="../src/MainWindow.cpp" line="15277"/>
         <source>Make host default boot entry</source>
         <translation>Tee oletuskäynnistys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15368"/>
+        <location filename="../src/MainWindow.cpp" line="15372"/>
         <source>Host default set to %1</source>
         <translation>Aseta oletus %1:ään</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15369"/>
+        <location filename="../src/MainWindow.cpp" line="15373"/>
         <source>Host default verified</source>
         <translation>Oletus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15369"/>
+        <location filename="../src/MainWindow.cpp" line="15373"/>
         <source>%1
 
 Full helper output is available in Logs.</source>
@@ -10699,27 +10704,27 @@ Full helper output is available in Logs.</source>
 Täysi apuri tuloste on saatavilla lokeissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15376"/>
+        <location filename="../src/MainWindow.cpp" line="15380"/>
         <source>Host default not verified: the helper did not name a verified boot entry.</source>
         <translation>Isännän oletus ei todennettu: auttaja ei nimennyt todennettua käynnistysmerkintää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15377"/>
+        <location filename="../src/MainWindow.cpp" line="15381"/>
         <source>Host default not verified</source>
         <translation>Asennuksen oletusarvoa ei tarkistettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15384"/>
+        <location filename="../src/MainWindow.cpp" line="15388"/>
         <source>Host default operation failed: %1</source>
         <translation>Oletustoiminto epäonnistui: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15385"/>
+        <location filename="../src/MainWindow.cpp" line="15389"/>
         <source>Host default operation failed</source>
         <translation>Oletustoiminto epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15385"/>
+        <location filename="../src/MainWindow.cpp" line="15389"/>
         <source>The host default operation failed: %1
 
 Full helper output is available in Logs.</source>
@@ -10728,400 +10733,400 @@ Full helper output is available in Logs.</source>
 Täysi apuri tuloste on saatavilla lokeissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15423"/>
+        <location filename="../src/MainWindow.cpp" line="15427"/>
         <source>Pending inspection</source>
         <translation>Ennen tarkastusta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15446"/>
+        <location filename="../src/MainWindow.cpp" line="15450"/>
         <source>PROTECTED — running system; read-only details only</source>
         <translation>SUOJATTU ajojärjestelmä; ainoastaan luettavat tiedot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15448"/>
+        <location filename="../src/MainWindow.cpp" line="15452"/>
         <source>Live / installer media — not selectable</source>
         <translation>Live / asentaja mediat Ei valittavissa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15450"/>
+        <location filename="../src/MainWindow.cpp" line="15454"/>
         <source>Unlock required before selection</source>
         <translation>Avaa vaaditaan ennen valintaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15451"/>
+        <location filename="../src/MainWindow.cpp" line="15455"/>
         <source>Eligible repair candidate</source>
         <translation>Tukikelpoiset korjausehdokkaat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15480"/>
+        <location filename="../src/MainWindow.cpp" line="15484"/>
         <source>Commit this physical drive as the repair target.</source>
         <translation>Toimita tämä fyysinen asema korjauskohteena.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15483"/>
+        <location filename="../src/MainWindow.cpp" line="15487"/>
         <source>Live / installer media is read-only boot media and cannot be selected as a repair target.</source>
         <translation>Live / asentaja media on luku-avain media, eikä sitä voida valita korjauskohteeksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15485"/>
+        <location filename="../src/MainWindow.cpp" line="15489"/>
         <source>Unlock the encrypted volume first; Select Target becomes available after a Linux filesystem is detected.</source>
         <translation>Avaa salattu äänenvoimakkuus ensin; Valitse kohde tulee saataville sen jälkeen, kun Linux-tiedostojärjestelmä on havaittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15488"/>
+        <location filename="../src/MainWindow.cpp" line="15492"/>
         <source>No selectable repair target was detected on this drive.</source>
         <translation>Asemalla ei havaittu valittua korjauskohdetta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15489"/>
+        <location filename="../src/MainWindow.cpp" line="15493"/>
         <source>The protected running host cannot be selected as a repair target.</source>
         <translation>Suojattua käynnissä olevaa isäntää ei voida valita korjauskohteeksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15505"/>
+        <location filename="../src/MainWindow.cpp" line="15509"/>
         <source>Already unlocked before this Boot Bitch session. No unlock operation was performed here; the visible mapper will be reused and will not be closed by Boot Bitch.</source>
         <translation>Avattu jo ennen Boot Bitch-istuntoa. Täällä ei suoritettu avaustoimintoa; näkyvää karttaa käytetään uudelleen eikä Boot Bitch sulje sitä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15513"/>
+        <location filename="../src/MainWindow.cpp" line="15517"/>
         <source>Already Unlocked</source>
         <translation>Avattu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15523"/>
+        <location filename="../src/MainWindow.cpp" line="15527"/>
         <source>No locked LUKS component is currently visible on this selected drive.</source>
         <translation>Tällä hetkellä valitulla asemalla ei ole lukittua LUKS-komponenttia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15525"/>
+        <location filename="../src/MainWindow.cpp" line="15529"/>
         <source>The protected running host cannot be unlocked or modified by Boot Bitch.</source>
         <translation>Boot Bitch ei voi avata tai muokata suojattua juoksu isäntää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15548"/>
-        <location filename="../src/MainWindow.cpp" line="15588"/>
+        <location filename="../src/MainWindow.cpp" line="15552"/>
+        <location filename="../src/MainWindow.cpp" line="15592"/>
         <source>Target unavailable</source>
         <translation>Kohde ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15548"/>
+        <location filename="../src/MainWindow.cpp" line="15552"/>
         <source>The selected drive is no longer available. Refresh devices and select it again.</source>
         <translation>Valittua asemaa ei ole enää saatavilla. Päivitä laitteet ja valitse se uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15561"/>
+        <location filename="../src/MainWindow.cpp" line="15565"/>
         <source>Protected system</source>
         <translation>Suojattu järjestelmä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15561"/>
+        <location filename="../src/MainWindow.cpp" line="15565"/>
         <source>The running system cannot be selected as a repair target.</source>
         <translation>Ajojärjestelmää ei voi valita korjauskohteeksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15570"/>
+        <location filename="../src/MainWindow.cpp" line="15574"/>
         <source>Live / installer media cannot be selected</source>
         <translation>Live-/asentajamediaa ei voi valita</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15570"/>
+        <location filename="../src/MainWindow.cpp" line="15574"/>
         <source>This drive carries read-only live/installer media. Insert or select a data drive instead; the boot media itself is never a repair target.</source>
         <translation>Tämä asema kuljettaa vain live-/asentajan mediaa. Aseta tai valitse data-asema sen sijaan; itse käynnistyslevy ei ole koskaan korjauskohde.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15584"/>
+        <location filename="../src/MainWindow.cpp" line="15588"/>
         <source>Unlock or select a Linux system first</source>
         <translation>Avaa tai valitse Linux-järjestelmä ensin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15584"/>
+        <location filename="../src/MainWindow.cpp" line="15588"/>
         <source>This encrypted drive has no visible Linux filesystem yet. Use Unlock, refresh devices, and select the target after its Linux root is detected.</source>
         <translation>Tällä salatulla asemalla ei ole vielä näkyvää Linux-tiedostojärjestelmää. Avaa, virkistä laitteita ja valitse kohde sen jälkeen, kun sen Linux root on havaittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15588"/>
+        <location filename="../src/MainWindow.cpp" line="15592"/>
         <source>This drive has no resolvable target component. Refresh devices and select it again.</source>
         <translation>Tämä asema ei ole ratkaistavissa kohdekomponentti. Päivitä laitteet ja valitse se uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15667"/>
+        <location filename="../src/MainWindow.cpp" line="15671"/>
         <source>Repair drive selected: %1</source>
         <translation>Korjausasema valittu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15999"/>
+        <location filename="../src/MainWindow.cpp" line="16003"/>
         <source>Requesting administrator authorization</source>
         <translation>Hallinnoija-valtuutuksen pyytäminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16044"/>
-        <location filename="../src/MainWindow.cpp" line="16260"/>
+        <location filename="../src/MainWindow.cpp" line="16048"/>
+        <location filename="../src/MainWindow.cpp" line="16264"/>
         <source>Administrator authorization active for this Boot Bitch window</source>
         <translation>Tämän Boot Bitch-ikkunan ylläpitäjän valtuutus aktiivinen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16870"/>
+        <location filename="../src/MainWindow.cpp" line="16874"/>
         <source>Requesting administrator authorization…</source>
         <translation>Pyydän valvoja-valtuutusta…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16883"/>
+        <location filename="../src/MainWindow.cpp" line="16887"/>
         <source>Administrator authorization deferred — diagnostics will regenerate after you authorize.</source>
         <translation>Administrator valtuutusta on lykätty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16890"/>
+        <location filename="../src/MainWindow.cpp" line="16894"/>
         <source>Administrator authorization failed — press Authorize to retry.</source>
         <translation>Administrator-valtuutus epäonnistui ...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17469"/>
-        <location filename="../src/MainWindow.cpp" line="18925"/>
+        <location filename="../src/MainWindow.cpp" line="17473"/>
+        <location filename="../src/MainWindow.cpp" line="18929"/>
         <source>another privileged operation</source>
         <translation>toinen etuoikeutettu operaatio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17473"/>
+        <location filename="../src/MainWindow.cpp" line="17477"/>
         <source>superseded by the scope change to %1 and was not queued</source>
         <translation>korvasi soveltamisalan muutos %1 eikä ollut jonossa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17474"/>
+        <location filename="../src/MainWindow.cpp" line="17478"/>
         <source>refused because &apos;%1&apos; is still running and was not queued. Wait for it to finish and retry, or cancel it</source>
         <translation>Kieltäytyi, koska &quot;%1&quot; on yhä käynnissä eikä ollut jonossa. Odota, että se valmistuu ja yrittää uudelleen, tai peruuttaa sen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17475"/>
+        <location filename="../src/MainWindow.cpp" line="17479"/>
         <source>Privileged request &apos;%1&apos; was %2.</source>
         <translation>%1 oli %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17478"/>
+        <location filename="../src/MainWindow.cpp" line="17482"/>
         <source>ERROR: Privileged request &apos;%1&apos; was %2.
 </source>
         <translation>%1 oli %2.
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17643"/>
+        <location filename="../src/MainWindow.cpp" line="17647"/>
         <source>The administrator authorization session could not be established.</source>
         <translation>Hallinnoijan valtuutusistuntoa ei voitu perustaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16131"/>
-        <location filename="../src/MainWindow.cpp" line="16134"/>
-        <location filename="../src/MainWindow.cpp" line="16137"/>
-        <location filename="../src/MainWindow.cpp" line="16447"/>
-        <location filename="../src/MainWindow.cpp" line="16450"/>
-        <location filename="../src/MainWindow.cpp" line="16453"/>
-        <location filename="../src/MainWindow.cpp" line="17666"/>
+        <location filename="../src/MainWindow.cpp" line="16135"/>
+        <location filename="../src/MainWindow.cpp" line="16138"/>
+        <location filename="../src/MainWindow.cpp" line="16141"/>
+        <location filename="../src/MainWindow.cpp" line="16451"/>
+        <location filename="../src/MainWindow.cpp" line="16454"/>
+        <location filename="../src/MainWindow.cpp" line="16457"/>
+        <location filename="../src/MainWindow.cpp" line="17670"/>
         <source>Authorization unavailable</source>
         <translation>Valtuutus puuttuu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17677"/>
+        <location filename="../src/MainWindow.cpp" line="17681"/>
         <source>The privileged helper session is not running; the plan stopped before its request started.</source>
         <translation>Etuoikeutettu auttajan istunto ei ole käynnissä; suunnitelma pysähtyi ennen pyynnön alkua.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17690"/>
+        <location filename="../src/MainWindow.cpp" line="17694"/>
         <source>Using the authorized Boot Bitch administrator session. The GUI itself is still running as your normal user.</source>
         <translation>Käyttämällä valtuutettua Boot Bitch:n ylläpitäjäistuntoa. Itse käyttöliittymä toimii edelleen normaalina käyttäjänä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17847"/>
+        <location filename="../src/MainWindow.cpp" line="17851"/>
         <source>Privileged request &apos;%1&apos; exceeded the %2 safety limit; aborting the request and closing the unresponsive helper session so the UI cannot stay busy indefinitely.</source>
         <translation>Etuoikeutettu pyyntö &apos;%1&apos; ylitti %2:n turvallisuusrajan; pyynnön keskeyttäminen ja vastaamattoman auttajan istunnon sulkeminen, jotta käyttöliittymä ei voi pysyä kiireisenä loputtomiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17850"/>
+        <location filename="../src/MainWindow.cpp" line="17854"/>
         <source>The privileged operation exceeded the %1 safety limit and was aborted. Review the output before retrying.</source>
         <translation>Etuoikeutettu toiminta ylitti %1 turvarajan ja se keskeytettiin. Tarkista tuloste ennen kuin yritän uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18194"/>
+        <location filename="../src/MainWindow.cpp" line="18198"/>
         <source>ERROR: The privileged request exceeded the interactive prompt budget; treating the request as a protocol failure.</source>
         <translation>VIRHE: Etuoikeutettu pyyntö ylitti interaktiivisen nopean budjetin; käsitellään pyyntöä pöytäkirjan epäonnistumisena.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13475"/>
+        <location filename="../src/MainWindow.cpp" line="13479"/>
         <source>Answer (for example: y, n, Y, I, N, Z, or a word)</source>
         <translation>Vastaus (esimerkiksi: y, n, Y, I, N, Z tai sana)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18486"/>
+        <location filename="../src/MainWindow.cpp" line="18490"/>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this Boot Bitch window.</source>
         <translation>Ensisijainen operaatio suoritettu onnistuneesti. Hallitsijan valtuutus pysyy aktiivisena tämän Boot Bitch-ikkunan osalta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18487"/>
+        <location filename="../src/MainWindow.cpp" line="18491"/>
         <source>Privileged operation stopped with an error. Administrator authorization remains active; review the output before closing.</source>
         <translation>Etuoikeutettu operaatio päättyi virheellä. Hallitsijan valtuutus pysyy aktiivisena; tarkista tuloste ennen sulkemista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18549"/>
+        <location filename="../src/MainWindow.cpp" line="18553"/>
         <source>The privileged helper session ended unexpectedly. The next root action will require authorization again.</source>
         <translation>Etuoikeutettu avustajakokous päättyi odottamatta. Seuraava juuritoiminta vaatii jälleen luvan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18701"/>
+        <location filename="../src/MainWindow.cpp" line="18705"/>
         <source>ERROR: Privileged request &apos;%1&apos; exceeded the %2 safety limit; the request was aborted and the unresponsive helper session was closed. The operation may not have completed.</source>
         <translation>VIRHE: Etuoikeutettu pyyntö &quot;%1&quot; ylitti %2 turvallisuusrajan; pyyntö keskeytettiin ja vastaamaton auttaja istunto suljettiin. Operaatiota ei ole saatettu päätökseen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18987"/>
+        <location filename="../src/MainWindow.cpp" line="18991"/>
         <source>Unlock not required</source>
         <translation>Avaa lukitusta ei vaadita</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18988"/>
+        <location filename="../src/MainWindow.cpp" line="18992"/>
         <source>This drive already has an unlocked Linux filesystem. Boot Bitch will reuse the existing mapper.</source>
         <translation>Tällä asemalla on jo lukitsematon Linux-tiedostojärjestelmä. Boot Bitch käyttää olemassa olevaa karttaa uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18989"/>
+        <location filename="../src/MainWindow.cpp" line="18993"/>
         <source>The selected drive does not currently contain a locked LUKS component that needs to be opened.</source>
         <translation>Valittu asema ei tällä hetkellä sisällä lukittua LUKS-komponenttia, joka on avattava.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18996"/>
-        <location filename="../src/MainWindow.cpp" line="19019"/>
+        <location filename="../src/MainWindow.cpp" line="19000"/>
+        <location filename="../src/MainWindow.cpp" line="19023"/>
         <source>Unlock unavailable</source>
         <translation>Avaa lukitusta ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16164"/>
-        <location filename="../src/MainWindow.cpp" line="18996"/>
-        <location filename="../src/MainWindow.cpp" line="36179"/>
-        <location filename="../src/MainWindow.cpp" line="36216"/>
+        <location filename="../src/MainWindow.cpp" line="16168"/>
+        <location filename="../src/MainWindow.cpp" line="19000"/>
+        <location filename="../src/MainWindow.cpp" line="36183"/>
+        <location filename="../src/MainWindow.cpp" line="36220"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>Etuoikeutettua Boot Bitch-apulaista ei löydetty. Rakenna tai asenna tämä lähdepuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19003"/>
+        <location filename="../src/MainWindow.cpp" line="19007"/>
         <source>Unlocking %1</source>
         <translation>Avataan %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19029"/>
+        <location filename="../src/MainWindow.cpp" line="19033"/>
         <source>Unlock LUKS repair target</source>
         <translation>Avaa LUKS-korjauskohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19060"/>
+        <location filename="../src/MainWindow.cpp" line="19064"/>
         <source>LUKS volume:</source>
         <translation>LUKS-tilavuus:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19080"/>
+        <location filename="../src/MainWindow.cpp" line="19084"/>
         <source>Enter the passphrase to unlock this volume.</source>
         <translation>Anna salalause avataksesi tämän äänenvoimakkuuden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19087"/>
+        <location filename="../src/MainWindow.cpp" line="19091"/>
         <source>LUKS passphrase</source>
         <translation>LUKS-salalause</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19092"/>
+        <location filename="../src/MainWindow.cpp" line="19096"/>
         <source>Administrator authorization is already active. The passphrase is sent only to cryptsetup over the privileged helper pipe and is never logged or placed on a command line.</source>
         <translation>Valtuutus on jo voimassa. Salauslause lähetetään vain kryptattavaksi etuoikeutetun auttajaputken päälle eikä sitä koskaan kirjaudu tai sijoiteta komentoriville.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19126"/>
+        <location filename="../src/MainWindow.cpp" line="19130"/>
         <source>Passphrase required</source>
         <translation>Vaadittu salauslause</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19126"/>
+        <location filename="../src/MainWindow.cpp" line="19130"/>
         <source>An empty passphrase was not submitted. Enter the LUKS passphrase or choose Cancel.</source>
         <translation>Tyhjää salalausetta ei esitetty. Anna LUKS-salalause tai valitse Peruuta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19138"/>
+        <location filename="../src/MainWindow.cpp" line="19142"/>
         <source>Unlock LUKS target</source>
         <translation>Avaa LUKS-kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19167"/>
+        <location filename="../src/MainWindow.cpp" line="19171"/>
         <source>Passphrase not accepted</source>
         <translation>Tunnuslausetta ei hyväksytä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19168"/>
+        <location filename="../src/MainWindow.cpp" line="19172"/>
         <source>The LUKS passphrase was not accepted.</source>
         <translation>LUKS-salalausetta ei hyväksytty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19169"/>
+        <location filename="../src/MainWindow.cpp" line="19173"/>
         <source>Try again? Administrator authorization remains active, so only the disk passphrase will be requested again.</source>
         <translation>Yritä uudelleen? Hallitsijan valtuutus pysyy aktiivisena, joten vain levyn salalause pyydetään uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19208"/>
+        <location filename="../src/MainWindow.cpp" line="19212"/>
         <source>Encrypted target unlocked — select or reselect the repair target</source>
         <translation>Salattu kohde lukittu Valitse tai valitse uudelleen korjauskohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19223"/>
-        <location filename="../src/MainWindow.cpp" line="19275"/>
+        <location filename="../src/MainWindow.cpp" line="19227"/>
+        <location filename="../src/MainWindow.cpp" line="19279"/>
         <source>Host maintenance: %1</source>
         <translation>Huolto: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19228"/>
+        <location filename="../src/MainWindow.cpp" line="19232"/>
         <source>Target: %1</source>
         <translation>Kohde: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19229"/>
+        <location filename="../src/MainWindow.cpp" line="19233"/>
         <source>Selected physical repair drive: %1</source>
         <translation>Valittu fyysinen korjausasema: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19278"/>
+        <location filename="../src/MainWindow.cpp" line="19282"/>
         <source>Committed target: %1</source>
         <translation>Kohde: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19367"/>
+        <location filename="../src/MainWindow.cpp" line="19371"/>
         <source>✓ SELECTED TARGET  •  %1</source>
         <translation>✓ VALITTU TAVOITE • %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19455"/>
+        <location filename="../src/MainWindow.cpp" line="19459"/>
         <source>The running host root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>Juoksevan isäntäjuurta ei ole Btrfs, joten Btrfs-kuvia ei ole saatavilla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19456"/>
+        <location filename="../src/MainWindow.cpp" line="19460"/>
         <source>The selected Linux root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>Valittu Linux root ei ole Btrfs, joten Btrfs-kuvia ei ole saatavilla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10501"/>
-        <location filename="../src/MainWindow.cpp" line="19470"/>
+        <location filename="../src/MainWindow.cpp" line="10505"/>
+        <location filename="../src/MainWindow.cpp" line="19474"/>
         <source>Inspect the selected snapshot read-only.</source>
         <translation>Tarkasta vain valittu kuvakuva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3909"/>
+        <location filename="../src/MainWindow.cpp" line="3913"/>
         <source>Kernel %1 is still fully installed (the removal removed nothing); leaving it intact for a clean reinstall or removal.</source>
         <translation>kernel %1 on edelleen täysin asennettu (poistaminen poistettu mitään); jättäen sen koskemattomana puhtaan asentamisen tai poistamisen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3912"/>
+        <location filename="../src/MainWindow.cpp" line="3916"/>
         <source>FAIL: kernel removal exited %1</source>
         <translation>FAIL: kernel:n poisto poistui %1:stä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11245"/>
+        <location filename="../src/MainWindow.cpp" line="11249"/>
         <source>Select an entry to enable actions; double-click Label to rename.</source>
         <translation>Valitse syöte, jonka avulla toiminnot voidaan ottaa käyttöön; kaksoisnapsauta Etikettiä nimetä uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11295"/>
-        <location filename="../src/MainWindow.cpp" line="12631"/>
+        <location filename="../src/MainWindow.cpp" line="11299"/>
+        <location filename="../src/MainWindow.cpp" line="12635"/>
         <source>Re-create or re-label missing UKI/fallback/WebFAI/iPXE entries.</source>
         <translation>Luo uudelleen tai uudelleen puuttuvat UKI/fallback/WebFAI/iPXE-merkinnät.</translation>
     </message>
@@ -11130,101 +11135,101 @@ Täysi apuri tuloste on saatavilla lokeissa.</translation>
         <translation type="vanished">Luotu käynnistysvalikko tiedostojärjestyksessä; luku vain.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12608"/>
+        <location filename="../src/MainWindow.cpp" line="12612"/>
         <source>Apply pending reorder, delete and rename changes.</source>
         <translation>Käytä odottavaa uudelleentilausta, poista ja nimeä muutokset uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12616"/>
+        <location filename="../src/MainWindow.cpp" line="12620"/>
         <source>Mark the selected entry for deletion; Save applies it.</source>
         <translation>Merkitse valittu merkintä poistettavaksi; Tallenna soveltaa sitä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13396"/>
-        <location filename="../src/MainWindow.cpp" line="24012"/>
+        <location filename="../src/MainWindow.cpp" line="13400"/>
+        <location filename="../src/MainWindow.cpp" line="24016"/>
         <source>Command to run, for example: refresh package metadata</source>
         <translation>Suoritettava komento, esimerkiksi: päivittäkää pakettien metatiedot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13397"/>
-        <location filename="../src/MainWindow.cpp" line="24013"/>
+        <location filename="../src/MainWindow.cpp" line="13401"/>
+        <location filename="../src/MainWindow.cpp" line="24017"/>
         <source>Command to run, for example: %1</source>
         <translation>Suoritettava komento, esimerkiksi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17057"/>
+        <location filename="../src/MainWindow.cpp" line="17061"/>
         <source>Cancel operation</source>
         <translation>Peruuta toiminta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17058"/>
+        <location filename="../src/MainWindow.cpp" line="17062"/>
         <source>Cancel the running operation? Changes already applied cannot be undone.</source>
         <translation>Peruutatko operaation? Jo tehtyjä muutoksia ei voida perua.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17064"/>
+        <location filename="../src/MainWindow.cpp" line="17068"/>
         <source>Stopping the running operation…</source>
         <translation>Käynnin pysäyttäminen…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17477"/>
+        <location filename="../src/MainWindow.cpp" line="17481"/>
         <source>ERROR: Privileged request &apos;%1&apos; was %2.</source>
         <translation>%1 oli %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18137"/>
+        <location filename="../src/MainWindow.cpp" line="18141"/>
         <source>Protocol note: a PROMPT record exceeded the 16384-byte payload bound and was dropped; the helper was answered with an empty ANSWER record.</source>
         <translation>Protokolla huomautus: PROMPT-ennätys ylitti 16384-tavuisen kuorman ja se pudotettiin; auttajaan vastattiin tyhjällä ANSWER-levyllä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18483"/>
-        <location filename="../src/MainWindow.cpp" line="18828"/>
+        <location filename="../src/MainWindow.cpp" line="18487"/>
+        <location filename="../src/MainWindow.cpp" line="18832"/>
         <source>The privileged operation was stopped at your request before any stage reported a change. Review the output before closing; cached diagnostics remain valid.</source>
         <translation>Etuoikeutettu operaatio lopetettiin pyynnöstäsi ennen kuin mikään vaihe ilmoitti muutoksesta. Tarkista lähtö ennen sulkemista; välimuistidiagnostiikka pysyy voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18743"/>
+        <location filename="../src/MainWindow.cpp" line="18747"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted before any stage reported a change, so cached diagnostics remain valid.</source>
         <translation>Etuoikeutettu operaatio &quot;%1&quot; pysäytettiin pyynnöstänne. Se keskeytettiin ennen kuin mikään vaihe ilmoitti muutoksen, joten välimuistin diagnostiikka pysyy voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18937"/>
+        <location filename="../src/MainWindow.cpp" line="18941"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; is waiting for the running &apos;%1&apos; to finish and will start as soon as it does.</source>
         <translation>Etuoikeutettu pyyntö &quot;Unlock LUKS kohde&quot; odottaa käynnissä &apos;%1&apos; loppuun ja alkaa heti kun se tapahtuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18946"/>
+        <location filename="../src/MainWindow.cpp" line="18950"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; waited for the running &apos;%1&apos; but it did not finish in time; the request was refused.</source>
         <translation>Etuoikeutettu pyyntö &apos;Unlock LUKS kohde&apos; odotti käynnissä &apos;%1&apos; mutta se ei päättynyt ajoissa; pyyntö hylättiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18949"/>
+        <location filename="../src/MainWindow.cpp" line="18953"/>
         <source>Unlock refused: another privileged operation is still running.</source>
         <translation>Lukittamattomuus evätty: toinen etuoikeutettu operaatio on edelleen käynnissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19471"/>
+        <location filename="../src/MainWindow.cpp" line="19475"/>
         <source>Select a snapshot row first.</source>
         <translation>Valitse ensin kuvakaappausrivi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19480"/>
-        <location filename="../src/MainWindow.cpp" line="19493"/>
+        <location filename="../src/MainWindow.cpp" line="19484"/>
+        <location filename="../src/MainWindow.cpp" line="19497"/>
         <source>Select a valid Linux root snapshot first.</source>
         <translation>Valitse ensin kelvollinen Linuxin juurikuva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19715"/>
+        <location filename="../src/MainWindow.cpp" line="19719"/>
         <source>Btrfs snapshot preload for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>Btrfs-kuvakuvan esilatausta %1:lle lykätään siihen asti, kunnes käynnissä oleva etuoikeutettu toiminto päättyy; pyyntö ei ollut jonossa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19730"/>
+        <location filename="../src/MainWindow.cpp" line="19734"/>
         <source>Loading Btrfs snapshots in the background…</source>
         <translation>Btrfs-kuvien lataaminen taustalla…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19806"/>
+        <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Btrfs snapshot inventory is not applicable: the running host root filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the running host was not modified.</source>
@@ -11233,7 +11238,7 @@ No snapshot was loaded and the running host was not modified.</source>
 Kuvaa ei ladattu eikä isäntää muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19807"/>
+        <location filename="../src/MainWindow.cpp" line="19811"/>
         <source>Btrfs snapshot inventory is not applicable: the selected target filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the target was not modified.</source>
@@ -11242,47 +11247,47 @@ No snapshot was loaded and the target was not modified.</source>
 Kuvaa ei ladattu eikä kohdetta muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19831"/>
+        <location filename="../src/MainWindow.cpp" line="19835"/>
         <source>Snapshot inventory unavailable</source>
         <translation>Snapshot-inventaariota ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19860"/>
+        <location filename="../src/MainWindow.cpp" line="19864"/>
         <source>Btrfs snapshot inventory for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>Btrfs-kuvan inventointia %1:lle lykätään, kunnes juoksun etuoikeutettu toiminta päättyy; pyyntö ei ollut jonossa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19866"/>
+        <location filename="../src/MainWindow.cpp" line="19870"/>
         <source>Loading Btrfs snapshots after the running operation finishes…</source>
         <translation>Btrfs-kuvien lataaminen suorituksen jälkeen päättyy…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19884"/>
+        <location filename="../src/MainWindow.cpp" line="19888"/>
         <source>Loading running-host Btrfs snapshots</source>
         <translation>Ladataan juoksuisäntä Btrfs-kuvia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19885"/>
+        <location filename="../src/MainWindow.cpp" line="19889"/>
         <source>Loading Btrfs snapshots</source>
         <translation>Ladataan Btrfs-kuvia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19904"/>
+        <location filename="../src/MainWindow.cpp" line="19908"/>
         <source>Load running-host Btrfs snapshots</source>
         <translation>Kuorma ajo-ohjaamo Btrfs kuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19905"/>
+        <location filename="../src/MainWindow.cpp" line="19909"/>
         <source>Load Btrfs snapshots</source>
         <translation>Lataa Btrfs-kuvia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19977"/>
+        <location filename="../src/MainWindow.cpp" line="19981"/>
         <source>Snapshot inventory failed. See Logs for details.</source>
         <translation>Kuvan inventaario epäonnistui. Katso lisätietoja lokeista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20069"/>
+        <location filename="../src/MainWindow.cpp" line="20073"/>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -11291,7 +11296,7 @@ No snapshot or host file was modified.</source>
 Katsausta tai isäntätiedostoa ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20071"/>
+        <location filename="../src/MainWindow.cpp" line="20075"/>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -11300,37 +11305,37 @@ No snapshot or target file was modified.</source>
 Katsausta tai kohdetiedostoa ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20076"/>
+        <location filename="../src/MainWindow.cpp" line="20080"/>
         <source>No Snapper-style Btrfs root snapshots or Boot Bitch rollback backups were found on the running host. The scan was read-only.</source>
         <translation>Suoritusisännästä ei löytynyt Snapper-tyylisiä Btrfs-juurikuvia tai Boot Bitch-kääntövarmuuksia. Skannaus oli vain luettava.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20077"/>
+        <location filename="../src/MainWindow.cpp" line="20081"/>
         <source>No Snapper-style Btrfs root snapshots were found on the selected target. The scan was read-only.</source>
         <translation>Valitusta kohteesta ei löytynyt Snapper-tyylisiä Btrfs-juurikuvia. Skannaus oli vain luettava.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20415"/>
+        <location filename="../src/MainWindow.cpp" line="20419"/>
         <source>Inspecting running-host snapshot %1</source>
         <translation>Tarkastaa juoksu-isäntä kuva %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20416"/>
+        <location filename="../src/MainWindow.cpp" line="20420"/>
         <source>Inspecting snapshot %1</source>
         <translation>Tarkkailukuva %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20424"/>
+        <location filename="../src/MainWindow.cpp" line="20428"/>
         <source>Inspect running-host Btrfs snapshot %1</source>
         <translation>Tarkasta juoksu-isäntä Btrfs kuva %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20425"/>
+        <location filename="../src/MainWindow.cpp" line="20429"/>
         <source>Inspect Btrfs snapshot %1</source>
         <translation>Tutki Btrfs-kuva %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20403"/>
+        <location filename="../src/MainWindow.cpp" line="20407"/>
         <source>Captured: %1
 
 %2</source>
@@ -11339,86 +11344,86 @@ Katsausta tai kohdetiedostoa ei muutettu.</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20699"/>
+        <location filename="../src/MainWindow.cpp" line="20703"/>
         <source>Rolling back snapshot %1</source>
         <translation>Takakuvakuva %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20723"/>
+        <location filename="../src/MainWindow.cpp" line="20727"/>
         <source>Preflight snapshot rollback %1</source>
         <translation>%1:n lentoa edeltävä kuvakaappaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20738"/>
+        <location filename="../src/MainWindow.cpp" line="20742"/>
         <source>Rollback preflight failed</source>
         <translation>Peruuttaminen ennen lentoa epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20755"/>
+        <location filename="../src/MainWindow.cpp" line="20759"/>
         <source>Roll back to Btrfs snapshot %1</source>
         <translation>Palaa Btrfs-kuvaan %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20920"/>
+        <location filename="../src/MainWindow.cpp" line="20924"/>
         <source>Snapshot rollback failed</source>
         <translation>Snapshot-käännös epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20920"/>
+        <location filename="../src/MainWindow.cpp" line="20924"/>
         <source>The rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved @ automatically when post-switch validation fails.</source>
         <translation>Se ei onnistunut. Älä käynnistä uudelleen ennen kuin olet tarkistanut Snapshots lähtö ja lokit. Auttaja yrittää palauttaa säilynyt @ automaattisesti, kun post-kytkin validointi epäonnistuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20935"/>
+        <location filename="../src/MainWindow.cpp" line="20939"/>
         <source>Running-host snapshot rollback is only available in Host Maintenance.</source>
         <translation>Running-host-kuvan rollback on saatavilla vain isäntä huolto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20952"/>
-        <location filename="../src/MainWindow.cpp" line="20961"/>
+        <location filename="../src/MainWindow.cpp" line="20956"/>
+        <location filename="../src/MainWindow.cpp" line="20965"/>
         <source>Running-host snapshot rollback is unavailable.</source>
         <translation>Hyökkäyskuva ei ole käytettävissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20955"/>
+        <location filename="../src/MainWindow.cpp" line="20959"/>
         <source>Running-host snapshot rollback has unknown capability evidence.</source>
         <translation>Hyökkäyskuvassa on tuntemattomia kykyjä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20962"/>
-        <location filename="../src/MainWindow.cpp" line="21099"/>
+        <location filename="../src/MainWindow.cpp" line="20966"/>
+        <location filename="../src/MainWindow.cpp" line="21103"/>
         <source>Run running-host diagnostics in Host Maintenance first.</source>
         <translation>Suorita isännän diagnostiikka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20965"/>
+        <location filename="../src/MainWindow.cpp" line="20969"/>
         <source>Running-host snapshot rollback is available.</source>
         <translation>Running-host kuvakaappaus on saatavilla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20692"/>
-        <location filename="../src/MainWindow.cpp" line="21261"/>
+        <location filename="../src/MainWindow.cpp" line="20696"/>
+        <location filename="../src/MainWindow.cpp" line="21265"/>
         <source>Rollback already staged</source>
         <translation>Perääntyminen on jo järjestetty</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21262"/>
+        <location filename="../src/MainWindow.cpp" line="21266"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
         <translation>%1:n juoksuhyökkäys on jo lavastettu ja vaikuttaa seuraavaan uudelleenkäynnistykseen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21264"/>
+        <location filename="../src/MainWindow.cpp" line="21268"/>
         <source>an earlier snapshot</source>
         <translation>aiempi tilannekatsaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21265"/>
-        <location filename="../src/MainWindow.cpp" line="22470"/>
+        <location filename="../src/MainWindow.cpp" line="21269"/>
+        <location filename="../src/MainWindow.cpp" line="22474"/>
         <source>snapshot %1</source>
         <translation>tilannekuva %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21266"/>
+        <location filename="../src/MainWindow.cpp" line="21270"/>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
@@ -11427,42 +11432,42 @@ Continue only if you intend to replace the staged rollback.</source>
 Jatka vain, jos aiot korvata lavastetun varauksen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21269"/>
+        <location filename="../src/MainWindow.cpp" line="21273"/>
         <source>Replace Staged Rollback</source>
         <translation>Korvaa vaiheittainen palautus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21276"/>
+        <location filename="../src/MainWindow.cpp" line="21280"/>
         <source>Rolling back running-host snapshot %1</source>
         <translation>Vierivä takaisin käynnissä-host kuva %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21299"/>
+        <location filename="../src/MainWindow.cpp" line="21303"/>
         <source>Preflight running-host rollback %1</source>
         <translation>%1:n lentoa edeltävä varalento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21314"/>
+        <location filename="../src/MainWindow.cpp" line="21318"/>
         <source>Host rollback preflight failed</source>
         <translation>Isännän paluu ennen lentoa epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21331"/>
+        <location filename="../src/MainWindow.cpp" line="21335"/>
         <source>Roll back the running host to snapshot %1</source>
         <translation>Siirrä käynnissä oleva isäntä takaisin %1-kuvaan</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21391"/>
+        <location filename="../src/MainWindow.cpp" line="21395"/>
         <source>Running-host rollback staged</source>
         <translation>Running-host-retket</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21392"/>
+        <location filename="../src/MainWindow.cpp" line="21396"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
         <translation>Snapshot %1 on lavastettu juoksuisännän seuraavaksi juureksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21393"/>
+        <location filename="../src/MainWindow.cpp" line="21397"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
@@ -11471,13 +11476,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa työskentelyä ja uudelleenkäynnistä manuaalisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21503"/>
-        <location filename="../src/MainWindow.cpp" line="21505"/>
+        <location filename="../src/MainWindow.cpp" line="21507"/>
+        <location filename="../src/MainWindow.cpp" line="21509"/>
         <source>Host rollback failed</source>
         <translation>Isännän palautus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21503"/>
+        <location filename="../src/MainWindow.cpp" line="21507"/>
         <source>The running-host rollback did not complete and automatic recovery could not be proven. DO NOT REBOOT. Review the Snapshots output and Logs, and repair the boot stack from another system before rebooting.
 
 The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -11486,20 +11491,20 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
 Auttimen lähtö kuljettaa HOST ROLLBACK RECOVERY ja kaikki CRITICAL lines sanatarkasti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21505"/>
+        <location filename="../src/MainWindow.cpp" line="21509"/>
         <source>The running-host rollback did not complete. The helper reports the preserved @ was restored automatically; do not reboot until you review the Snapshots output and Logs.</source>
         <translation>Running-host takaisin ei valmistunut. Auttaja raportoi säilyneen @:n palautuneen automaattisesti; älä käynnistä uudelleen ennen kuin tarkistat Snapshots-lähdön ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22619"/>
-        <location filename="../src/MainWindow.cpp" line="22620"/>
-        <location filename="../src/MainWindow.cpp" line="22633"/>
-        <location filename="../src/MainWindow.cpp" line="22634"/>
+        <location filename="../src/MainWindow.cpp" line="22623"/>
+        <location filename="../src/MainWindow.cpp" line="22624"/>
+        <location filename="../src/MainWindow.cpp" line="22637"/>
+        <location filename="../src/MainWindow.cpp" line="22638"/>
         <source>Reboot the running host now?</source>
         <translation>Käynnistätkö juontajan uudelleen?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22635"/>
+        <location filename="../src/MainWindow.cpp" line="22639"/>
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
@@ -11508,138 +11513,138 @@ The host reboots only after this separate confirmation.</source>
 Isäntä käynnistyy vasta tämän erillisen vahvistuksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22657"/>
+        <location filename="../src/MainWindow.cpp" line="22661"/>
         <source>Rebooting running host</source>
         <translation>Käynnistetään uudelleen käynnissä oleva isäntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22662"/>
+        <location filename="../src/MainWindow.cpp" line="22666"/>
         <source>Reboot the running host</source>
         <translation>Käynnistä käynnissä oleva isäntä uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22670"/>
+        <location filename="../src/MainWindow.cpp" line="22674"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
         <translation>Suoritus-host uudelleenkäynnistys suunniteltu; isäntä käynnistää uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22678"/>
-        <location filename="../src/MainWindow.cpp" line="22687"/>
+        <location filename="../src/MainWindow.cpp" line="22682"/>
+        <location filename="../src/MainWindow.cpp" line="22691"/>
         <source>Host reboot not scheduled</source>
         <translation>Uudelleenkäynnistystä ei ole suunniteltu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22679"/>
+        <location filename="../src/MainWindow.cpp" line="22683"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
         <translation>Juokseva isäntä ei suunnitellut uudelleenkäynnistystä. Lavastettu peruutus ja sen muistutus ovat edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23139"/>
+        <location filename="../src/MainWindow.cpp" line="23143"/>
         <source>Repair → Host file copy</source>
         <translation>Korjaus → Kopioi tiedosto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23140"/>
+        <location filename="../src/MainWindow.cpp" line="23144"/>
         <source>Host → Repair file copy</source>
         <translation>Host → Korjaustiedoston kopio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23144"/>
+        <location filename="../src/MainWindow.cpp" line="23148"/>
         <source>1. Select source paths from repaired system</source>
         <translation>1. Valitse lähdepolut korjatusta järjestelmästä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23145"/>
+        <location filename="../src/MainWindow.cpp" line="23149"/>
         <source>2. Choose destination on this host</source>
         <translation>2. Valitse kohde tässä isäntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23146"/>
+        <location filename="../src/MainWindow.cpp" line="23150"/>
         <source>Add File Path…</source>
         <translation>Lisää tiedostopolku…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23147"/>
+        <location filename="../src/MainWindow.cpp" line="23151"/>
         <source>Add Folder Path…</source>
         <translation>Lisää kansiopolku…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23149"/>
-        <location filename="../src/MainWindow.cpp" line="23228"/>
+        <location filename="../src/MainWindow.cpp" line="23153"/>
+        <location filename="../src/MainWindow.cpp" line="23232"/>
         <source>Enter an absolute folder path as it appears inside the repaired system.</source>
         <translation>Anna absoluuttinen kansiopolku sellaisena kuin se näkyy korjatussa järjestelmässä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23160"/>
+        <location filename="../src/MainWindow.cpp" line="23164"/>
         <source>Choose a host destination folder</source>
         <translation>Valitse kohdekansio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13588"/>
-        <location filename="../src/MainWindow.cpp" line="23161"/>
+        <location filename="../src/MainWindow.cpp" line="13592"/>
+        <location filename="../src/MainWindow.cpp" line="23165"/>
         <source>Browse…</source>
         <translation>Selaa…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23164"/>
+        <location filename="../src/MainWindow.cpp" line="23168"/>
         <source>1. Select source files or folders from this host</source>
         <translation>1. Valitse lähdetiedostot tai kansiot tästä isäntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23165"/>
+        <location filename="../src/MainWindow.cpp" line="23169"/>
         <source>2. Choose destination in repaired system</source>
         <translation>2. Valitse kohde korjatussa järjestelmässä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23168"/>
-        <location filename="../src/MainWindow.cpp" line="23225"/>
+        <location filename="../src/MainWindow.cpp" line="23172"/>
+        <location filename="../src/MainWindow.cpp" line="23229"/>
         <source>Choose one or more source files from the running host.</source>
         <translation>Valitse yksi tai useampi lähdekooditiedosto käynnissä olevasta isäntästä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23169"/>
-        <location filename="../src/MainWindow.cpp" line="23229"/>
+        <location filename="../src/MainWindow.cpp" line="23173"/>
+        <location filename="../src/MainWindow.cpp" line="23233"/>
         <source>Choose a source folder from the running host.</source>
         <translation>Valitse lähdekansio käynnissä olevasta isännästä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23174"/>
+        <location filename="../src/MainWindow.cpp" line="23178"/>
         <source>Select a repair target first</source>
         <translation>Valitse korjauskohde ensin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23175"/>
+        <location filename="../src/MainWindow.cpp" line="23179"/>
         <source>Choose an absolute destination path inside the repaired system</source>
         <translation>Valitse korjattuun järjestelmään absoluuttinen kohdepolku</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23176"/>
+        <location filename="../src/MainWindow.cpp" line="23180"/>
         <source>Browse Target Folders…</source>
         <translation>Selaa kohdekansioita…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23283"/>
+        <location filename="../src/MainWindow.cpp" line="23287"/>
         <source>Choose host destination folder</source>
         <translation>Valitse kohdekansio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23297"/>
-        <location filename="../src/MainWindow.cpp" line="23683"/>
+        <location filename="../src/MainWindow.cpp" line="23301"/>
+        <location filename="../src/MainWindow.cpp" line="23687"/>
         <source>Select a repair target</source>
         <translation>Valitse korjauskohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23297"/>
+        <location filename="../src/MainWindow.cpp" line="23301"/>
         <source>Select the repair drive in Systems before choosing a destination inside it.</source>
         <translation>Valitse järjestelmän korjausasema ennen kohdetta sen sisällä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23307"/>
+        <location filename="../src/MainWindow.cpp" line="23311"/>
         <source>Select repair-system destination</source>
         <translation>Valitse korjausjärjestelmän kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23321"/>
+        <location filename="../src/MainWindow.cpp" line="23325"/>
         <source>Choose a destination folder inside the repaired system</source>
         <translation>Valitse kohdekansio korjatun järjestelmän sisällä</translation>
     </message>
@@ -11648,23 +11653,23 @@ Isäntä käynnistyy vasta tämän erillisen vahvistuksen jälkeen.</translation
         <translation type="vanished">Selaa valitun korjatun järjestelmän kansioita tilapäisten lukulaitteiden avulla. Mitään ei kirjoiteta selailun aikana, ja vartioitu kopio validoi valitun polun uudelleen ennen kirjoittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23344"/>
+        <location filename="../src/MainWindow.cpp" line="23348"/>
         <source>Absolute path inside repaired system (for example /home/user/Recovered)</source>
         <translation>Absoluuttinen polku korjatun järjestelmän sisällä (esim. /koti/käyttäjä/peritty)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23346"/>
+        <location filename="../src/MainWindow.cpp" line="23350"/>
         <source>Browse repair folders…</source>
         <translation>Selaa korjauskansioita…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23418"/>
-        <location filename="../src/MainWindow.cpp" line="23608"/>
+        <location filename="../src/MainWindow.cpp" line="23422"/>
+        <location filename="../src/MainWindow.cpp" line="23612"/>
         <source>Browse repaired-system folders</source>
         <translation>Selaa korjattuja järjestelmäkansioita</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23433"/>
+        <location filename="../src/MainWindow.cpp" line="23437"/>
         <source>Choose a folder from the repaired system</source>
         <translation>Valitse kansio korjatusta järjestelmästä</translation>
     </message>
@@ -11673,37 +11678,37 @@ Isäntä käynnistyy vasta tämän erillisen vahvistuksen jälkeen.</translation
         <translation type="vanished">Valittu korjaustiedostojärjestelmä on asennettu vain luettavaksi nykyisen kansion listalle. Asennus poistetaan pyynnön jälkeen; isäntätiedostojärjestelmää ei koskaan käytetä kansiopuuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23468"/>
+        <location filename="../src/MainWindow.cpp" line="23472"/>
         <source>Up</source>
         <translation>Ylös</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23469"/>
+        <location filename="../src/MainWindow.cpp" line="23473"/>
         <source>Open Selected</source>
         <translation>Avaa valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23471"/>
+        <location filename="../src/MainWindow.cpp" line="23475"/>
         <source>Show the parent folder in the repaired system.</source>
         <translation>Näytä kantakansio korjatussa järjestelmässä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23472"/>
+        <location filename="../src/MainWindow.cpp" line="23476"/>
         <source>Open the selected repaired-system folder.</source>
         <translation>Avaa valittu korjattu järjestelmäkansio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23473"/>
+        <location filename="../src/MainWindow.cpp" line="23477"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
         <translation>Lataa tämä korjattu järjestelmäkansio uudelleen vain uuden lukuliitoksen läpi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23480"/>
+        <location filename="../src/MainWindow.cpp" line="23484"/>
         <source>Read-only target view; no files are modified.</source>
         <translation>Lue vain kohdenäkymä; tiedostoja ei muuteta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23487"/>
+        <location filename="../src/MainWindow.cpp" line="23491"/>
         <source>Choose This Folder</source>
         <translation>Valitse tämä kansio</translation>
     </message>
@@ -11712,195 +11717,195 @@ Isäntä käynnistyy vasta tämän erillisen vahvistuksen jälkeen.</translation
         <translation type="vanished">Virheellinen korjausjärjestelmän polku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23540"/>
-        <location filename="../src/MainWindow.cpp" line="23650"/>
+        <location filename="../src/MainWindow.cpp" line="23544"/>
+        <location filename="../src/MainWindow.cpp" line="23654"/>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
         <translation>Korjatun järjestelmän kansiota ei voitu lukea. Tarkista lokeista apuohjelman virhe.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23526"/>
-        <location filename="../src/MainWindow.cpp" line="23549"/>
+        <location filename="../src/MainWindow.cpp" line="23530"/>
+        <location filename="../src/MainWindow.cpp" line="23553"/>
         <source>Current repaired-system folder: %1</source>
         <translation>Nykyinen korjattu järjestelmäkansio: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23541"/>
+        <location filename="../src/MainWindow.cpp" line="23545"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
         <translation>Read-ainoa kohdenäkymä; %1 alikansioita löytyi. Mitään ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23381"/>
-        <location filename="../src/MainWindow.cpp" line="23721"/>
-        <location filename="../src/MainWindow.cpp" line="23771"/>
+        <location filename="../src/MainWindow.cpp" line="23385"/>
+        <location filename="../src/MainWindow.cpp" line="23725"/>
+        <location filename="../src/MainWindow.cpp" line="23775"/>
         <source>Invalid repair path</source>
         <translation>Virheellinen korjauspolku</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23381"/>
-        <location filename="../src/MainWindow.cpp" line="23721"/>
-        <location filename="../src/MainWindow.cpp" line="23771"/>
+        <location filename="../src/MainWindow.cpp" line="23385"/>
+        <location filename="../src/MainWindow.cpp" line="23725"/>
+        <location filename="../src/MainWindow.cpp" line="23775"/>
         <source>Use an absolute path inside the repaired system. Parent-directory escape paths are not accepted.</source>
         <translation>Käytä absoluuttista polkua korjatun järjestelmän sisällä. Vanhempainhakemiston pakoteitä ei hyväksytä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23711"/>
+        <location filename="../src/MainWindow.cpp" line="23715"/>
         <source>Repair-system source file</source>
         <translation>Korjausjärjestelmän lähdetiedosto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23712"/>
+        <location filename="../src/MainWindow.cpp" line="23716"/>
         <source>Enter an absolute file path inside the repaired system:</source>
         <translation>Anna absoluuttinen tiedostopolku korjattuun järjestelmään:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23735"/>
+        <location filename="../src/MainWindow.cpp" line="23739"/>
         <source>Select host files</source>
         <translation>Valitse isäntätiedostot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23761"/>
+        <location filename="../src/MainWindow.cpp" line="23765"/>
         <source>Repair-system source folder</source>
         <translation>Korjausjärjestelmän lähdekansio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23762"/>
+        <location filename="../src/MainWindow.cpp" line="23766"/>
         <source>Enter an absolute folder path inside the repaired system:</source>
         <translation>Anna korjattuun järjestelmään absoluuttinen kansiopolku:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23785"/>
+        <location filename="../src/MainWindow.cpp" line="23789"/>
         <source>Select host folder</source>
         <translation>Valitse kansio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23837"/>
+        <location filename="../src/MainWindow.cpp" line="23841"/>
         <source>Add at least one source file or folder.</source>
         <translation>Lisää vähintään yksi lähdekooditiedosto tai kansio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23841"/>
+        <location filename="../src/MainWindow.cpp" line="23845"/>
         <source>Choose a destination folder.</source>
         <translation>Valitse kohdekansio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23845"/>
+        <location filename="../src/MainWindow.cpp" line="23849"/>
         <source>rsync is required for verified File Copy.</source>
         <translation>rsync vaaditaan todennettu tiedostokopio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23854"/>
+        <location filename="../src/MainWindow.cpp" line="23858"/>
         <source>Repair → Host requires an existing, non-symlink host destination folder.</source>
         <translation>Korjaus → Isäntä vaatii olemassa olevan, ei-symlin isäntäkohdekansion.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23859"/>
+        <location filename="../src/MainWindow.cpp" line="23863"/>
         <source>Host → Repair requires a specific absolute path inside the repaired system.</source>
         <translation>Host → Korjaus vaatii tietyn absoluuttisen polun korjattuun järjestelmään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23942"/>
-        <location filename="../src/MainWindow.cpp" line="24048"/>
+        <location filename="../src/MainWindow.cpp" line="23946"/>
+        <location filename="../src/MainWindow.cpp" line="24052"/>
         <source>Execute a command on the running host as root.</source>
         <translation>Suorita komento käynnissä isännälle juurina.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23990"/>
-        <location filename="../src/MainWindow.cpp" line="24204"/>
+        <location filename="../src/MainWindow.cpp" line="23994"/>
+        <location filename="../src/MainWindow.cpp" line="24208"/>
         <source>Host shell</source>
         <translation>Komentotulkki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24019"/>
+        <location filename="../src/MainWindow.cpp" line="24023"/>
         <source>Run on Host</source>
         <translation>Suorita isäntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24029"/>
+        <location filename="../src/MainWindow.cpp" line="24033"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
         <translation>Komento voi muuttaa käynnissä olevaa isäntää. Tarkista jokainen komento ennen sen suorittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24044"/>
+        <location filename="../src/MainWindow.cpp" line="24048"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24045"/>
+        <location filename="../src/MainWindow.cpp" line="24049"/>
         <source>Host Shell</source>
         <translation>Isäntäkuori</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8780"/>
-        <location filename="../src/MainWindow.cpp" line="24049"/>
+        <location filename="../src/MainWindow.cpp" line="8784"/>
+        <location filename="../src/MainWindow.cpp" line="24053"/>
         <source>Execute a command inside the selected repair system as root.</source>
         <translation>Suorita komento valitun korjausjärjestelmän sisällä juurina.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10141"/>
-        <location filename="../src/MainWindow.cpp" line="34897"/>
-        <location filename="../src/MainWindow.cpp" line="35177"/>
+        <location filename="../src/MainWindow.cpp" line="10145"/>
+        <location filename="../src/MainWindow.cpp" line="34901"/>
+        <location filename="../src/MainWindow.cpp" line="35181"/>
         <source>Kernel repair</source>
         <translation>Ytimen korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24089"/>
+        <location filename="../src/MainWindow.cpp" line="24093"/>
         <source>• %1: %2 changed from &apos;%3&apos; to &apos;%4&apos;</source>
         <translation>• %1: %2 vaihdettu &apos;%3&apos;:stä &apos;%4&apos;:ksi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24154"/>
+        <location filename="../src/MainWindow.cpp" line="24158"/>
         <source>A diagnostic or repair is still running; wait a moment and retry the command.</source>
         <translation>Diagnostiikka tai korjaus on vielä käynnissä; odota hetki ja yritä komentoa uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24160"/>
+        <location filename="../src/MainWindow.cpp" line="24164"/>
         <source>Host shell unavailable</source>
         <translation>Komentotulkkia ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24161"/>
+        <location filename="../src/MainWindow.cpp" line="24165"/>
         <source>Chroot shell unavailable</source>
         <translation>Chroot-kuori ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24176"/>
+        <location filename="../src/MainWindow.cpp" line="24180"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
         <translation>Juoksu-isäntä-identiteetti on selvittämätön; mitään komentoa ei lähetetty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24177"/>
+        <location filename="../src/MainWindow.cpp" line="24181"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
         <translation>Korjaa kohde on epätäydellinen; Chroot-komentoa ei lähetetty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24200"/>
+        <location filename="../src/MainWindow.cpp" line="24204"/>
         <source>Running host shell command</source>
         <translation>Suoritetaan isäntäkomentoa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24201"/>
+        <location filename="../src/MainWindow.cpp" line="24205"/>
         <source>Running chroot shell command</source>
         <translation>Suoritetaan chroot-komentoa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24294"/>
+        <location filename="../src/MainWindow.cpp" line="24298"/>
         <source>the affected repository</source>
         <translation>kyseinen tietokanta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24307"/>
+        <location filename="../src/MainWindow.cpp" line="24311"/>
         <source>Repository metadata changed</source>
         <translation>Versiovaraston metatiedot muuttuneet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24308"/>
+        <location filename="../src/MainWindow.cpp" line="24312"/>
         <source>The repository changed its release metadata:
 %1</source>
         <translation>Arkisto muutti julkaisumetadataa:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24302"/>
+        <location filename="../src/MainWindow.cpp" line="24306"/>
         <source>The package manager refused the change. Allowing it re-runs the command once with Acquire::AllowReleaseInfoChange=true; the change is accepted for this retry only. Signature, key and package verification remain enforced.
 
 Retry command:
@@ -11911,63 +11916,63 @@ Uudelleenkomento:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24310"/>
+        <location filename="../src/MainWindow.cpp" line="24314"/>
         <source>Allow and Retry</source>
         <translation>Salli ja yritä uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24326"/>
+        <location filename="../src/MainWindow.cpp" line="24330"/>
         <source>Host shell response incomplete</source>
         <translation>Komentotulkin vastaus epätäydellinen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24326"/>
+        <location filename="../src/MainWindow.cpp" line="24330"/>
         <source>Chroot shell response incomplete</source>
         <translation>Chroot-kuoren vaste epätäydellinen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24326"/>
+        <location filename="../src/MainWindow.cpp" line="24330"/>
         <source>The privileged helper did not return a complete response for this command. The request was treated as failed; review the output and Logs before retrying.</source>
         <translation>Etuoikeutettu apulainen ei palauttanut täydellistä vastausta tähän komentoon. Pyyntöä käsiteltiin epäonnistuneena; tarkista tuloste ja lokit ennen uudelleentarkastelua.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24404"/>
-        <location filename="../src/MainWindow.cpp" line="24431"/>
+        <location filename="../src/MainWindow.cpp" line="24408"/>
+        <location filename="../src/MainWindow.cpp" line="24435"/>
         <source>File Copy unavailable</source>
         <translation>Tiedostokopiota ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24413"/>
+        <location filename="../src/MainWindow.cpp" line="24417"/>
         <source>Previewing file copy</source>
         <translation>Esikatselen tiedostokopiota</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24424"/>
+        <location filename="../src/MainWindow.cpp" line="24428"/>
         <source>Preview File Copy</source>
         <translation>Esikatselutiedoston kopiointi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24438"/>
+        <location filename="../src/MainWindow.cpp" line="24442"/>
         <source>Smart destination ownership</source>
         <translation>Älykäs määränpään omistus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24461"/>
+        <location filename="../src/MainWindow.cpp" line="24465"/>
         <source>… %1 more item(s)</source>
         <translation>… %1 lisää kohdetta [s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24475"/>
+        <location filename="../src/MainWindow.cpp" line="24479"/>
         <source>Confirm File Copy</source>
         <translation>Vahvista tiedostokopio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24476"/>
+        <location filename="../src/MainWindow.cpp" line="24480"/>
         <source>%1 — copy and verify %2 source item(s)?</source>
         <translation>%1 ... Kopioi ja varmista %2-lähdetieto[s]?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24464"/>
+        <location filename="../src/MainWindow.cpp" line="24468"/>
         <source>Destination: %1
 Ownership: %2
 
@@ -11984,7 +11989,7 @@ Lähteet:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24467"/>
+        <location filename="../src/MainWindow.cpp" line="24471"/>
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
@@ -11993,7 +11998,7 @@ Lähteet:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24469"/>
+        <location filename="../src/MainWindow.cpp" line="24473"/>
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
@@ -12002,7 +12007,7 @@ Lähteet:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24471"/>
+        <location filename="../src/MainWindow.cpp" line="24475"/>
         <source>SENSITIVE TARGET PATH: this destination can change boot or operating-system files.
 
 </source>
@@ -12011,245 +12016,245 @@ Lähteet:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24474"/>
+        <location filename="../src/MainWindow.cpp" line="24478"/>
         <source>rsync does not use --delete, so unrelated destination files remain. A second checksum/metadata pass and SHA-256 verification of regular files run after the copy.</source>
         <translation>rsync ei käytä --delete, joten etuyhteydetön kohde tiedostot pysyvät. Toinen tarkistussumma/metadatapassi ja SHA-256-tarkistus säännöllisistä tiedostoista suoritetaan kopion jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24482"/>
+        <location filename="../src/MainWindow.cpp" line="24486"/>
         <source>Copying files</source>
         <translation>Kopioidaan tiedostoja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24497"/>
+        <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>File Copy — %1</source>
         <translation>Tiedoston kopiointi %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24543"/>
+        <location filename="../src/MainWindow.cpp" line="24547"/>
         <source>Available — KF6 KAuth linked</source>
         <translation>Saatavilla KF6 KAuth linked</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24545"/>
+        <location filename="../src/MainWindow.cpp" line="24549"/>
         <source>Not compiled — optional integration unavailable</source>
         <translation>Ei ole laadittua valinnaista integrointia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24527"/>
+        <location filename="../src/MainWindow.cpp" line="24531"/>
         <source>Available</source>
         <translation>Saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24532"/>
+        <location filename="../src/MainWindow.cpp" line="24536"/>
         <source>Missing</source>
         <translation>Puuttuu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25167"/>
+        <location filename="../src/MainWindow.cpp" line="25171"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Running Isännän diagnostiikka vaatii ylläpitoa. Valitse Enter Isäntä Kunnossapito suojattu juoksu-host-kortti Systems ensin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25264"/>
+        <location filename="../src/MainWindow.cpp" line="25268"/>
         <source>Individual diagnostics have changed. Please re-run all diagnostics.</source>
         <translation>Yksittäiset diagnoosit ovat muuttuneet. Tarkista kaikki diagnostiikat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25285"/>
+        <location filename="../src/MainWindow.cpp" line="25289"/>
         <source>Select a repair target in Systems.</source>
         <translation>Valitse korjauskohde järjestelmistä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25313"/>
+        <location filename="../src/MainWindow.cpp" line="25317"/>
         <source>Cached: %1 result</source>
         <translation>Välimuisti: %1:n tulos</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25317"/>
+        <location filename="../src/MainWindow.cpp" line="25321"/>
         <source>Cached: %1 — protected running-host result.</source>
         <translation>Välimuisti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25333"/>
+        <location filename="../src/MainWindow.cpp" line="25337"/>
         <source>Re-run Diagnostic</source>
         <translation>Uudelleenajodiagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25307"/>
+        <location filename="../src/MainWindow.cpp" line="25311"/>
         <source>Please re-run this diagnostic after the last repair or target configuration change.</source>
         <translation>Suorita tämä vianmääritys uudelleen viimeisen korjaus-tai kohdeasetusmuutoksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25321"/>
+        <location filename="../src/MainWindow.cpp" line="25325"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
         <translation>Saatavana vain luettu korjausjärjestelmän tarkastus; järjestelmänvalvojan valtuutus on jo käytössä tässä Boot Bitch-ikkunassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25322"/>
+        <location filename="../src/MainWindow.cpp" line="25326"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
         <translation>Saatavana vain lukea valitun korjaus-järjestelmän tarkastus; ensimmäinen juuri toiminto pyytää ylläpitäjän valtuutus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25308"/>
+        <location filename="../src/MainWindow.cpp" line="25312"/>
         <source>Please re-run this diagnostic after the last repair action.</source>
         <translation>Suorita tämä vianmääritys uudelleen viimeisen korjaustoimen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25324"/>
+        <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>Available — protected running host</source>
         <translation>Saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25659"/>
+        <location filename="../src/MainWindow.cpp" line="25663"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
         <translation>Käynnistetään %1-diagnostiikka &quot;%2&quot; %3:llä (%4).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25670"/>
+        <location filename="../src/MainWindow.cpp" line="25674"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
         <translation>Lue vain %1-diagnostiikka &apos;%2&apos; %3.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4681"/>
-        <location filename="../src/MainWindow.cpp" line="25672"/>
+        <location filename="../src/MainWindow.cpp" line="4685"/>
+        <location filename="../src/MainWindow.cpp" line="25676"/>
         <source>completed</source>
         <translation>valmis</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4683"/>
-        <location filename="../src/MainWindow.cpp" line="25672"/>
+        <location filename="../src/MainWindow.cpp" line="4687"/>
+        <location filename="../src/MainWindow.cpp" line="25676"/>
         <source>failed</source>
         <translation>epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25710"/>
-        <location filename="../src/MainWindow.cpp" line="25796"/>
+        <location filename="../src/MainWindow.cpp" line="25714"/>
+        <location filename="../src/MainWindow.cpp" line="25800"/>
         <source>%1 finished with exit code 0 (success).</source>
         <translation>%1 päättyi lähtökoodiin 0 (menestys).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25725"/>
-        <location filename="../src/MainWindow.cpp" line="25848"/>
+        <location filename="../src/MainWindow.cpp" line="25729"/>
+        <location filename="../src/MainWindow.cpp" line="25852"/>
         <source>Target diagnostic unavailable</source>
         <translation>Kohdediagnoosi ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25750"/>
+        <location filename="../src/MainWindow.cpp" line="25754"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
         <translation>Hylättiin pelkkä lukukohdediagnostiikka &quot;%1,&quot; koska aktiivinen korjauskohde muuttui pyynnön ollessa käynnissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25812"/>
-        <location filename="../src/MainWindow.cpp" line="25847"/>
+        <location filename="../src/MainWindow.cpp" line="25816"/>
+        <location filename="../src/MainWindow.cpp" line="25851"/>
         <source>Host diagnostic unavailable</source>
         <translation>Isäntädiagnostiikka ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26287"/>
+        <location filename="../src/MainWindow.cpp" line="26291"/>
         <source>No repair target is ready for diagnostics.</source>
         <translation>Mikään korjauskohde ei ole valmis diagnostiikkaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26290"/>
+        <location filename="../src/MainWindow.cpp" line="26294"/>
         <source>The selected repair target is ready for diagnostics.</source>
         <translation>Valittu korjauskohde on valmis diagnostiikkaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26295"/>
+        <location filename="../src/MainWindow.cpp" line="26299"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Running Isännän diagnostiikka vaatii ylläpitoa. Valitse ensin suojatun juoksu-host-kortin isäntähuolto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26301"/>
+        <location filename="../src/MainWindow.cpp" line="26305"/>
         <source>The running host is not resolved for diagnostics.</source>
         <translation>Juoksevaa isäntää ei ole selvitetty diagnostiikkaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26304"/>
+        <location filename="../src/MainWindow.cpp" line="26308"/>
         <source>The running host is ready for diagnostics.</source>
         <translation>Juokseva isäntä on valmis diagnostiikkaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26319"/>
+        <location filename="../src/MainWindow.cpp" line="26323"/>
         <source>Target diagnostics were invalidated by a repair or target change.</source>
         <translation>Kohdediagnoosi mitätöitiin korjauksella tai kohteen muutoksella.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26323"/>
+        <location filename="../src/MainWindow.cpp" line="26327"/>
         <source>Target diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Kohteen diagnostiset osat mitätöitiin korjaustoimi ja odotetaan uudistumista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26327"/>
+        <location filename="../src/MainWindow.cpp" line="26331"/>
         <source>No cached diagnostics belong to the selected target.</source>
         <translation>Mikään välimuistidiagnostiikka ei kuulu valittuun kohteeseen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26331"/>
+        <location filename="../src/MainWindow.cpp" line="26335"/>
         <source>No cached diagnostics exist for the selected target.</source>
         <translation>Valitulle kohteelle ei ole välimuistidiagnostiikkaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26338"/>
+        <location filename="../src/MainWindow.cpp" line="26342"/>
         <source>Running-host diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Korjaaminen mitätöitiin ja odotetaan regeneraatiota.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26342"/>
+        <location filename="../src/MainWindow.cpp" line="26346"/>
         <source>No cached running-host diagnostics exist.</source>
         <translation>Mitään välimuistia ei ole.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26399"/>
+        <location filename="../src/MainWindow.cpp" line="26403"/>
         <source>Automatic diagnostics regeneration is disabled in Settings.</source>
         <translation>Automaattinen diagnostiikan regenerointi ei ole käytössä Asetuksissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26402"/>
+        <location filename="../src/MainWindow.cpp" line="26406"/>
         <source>A diagnostic or repair operation is already in progress.</source>
         <translation>Diagnostinen tai korjaus on jo käynnissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26419"/>
-        <location filename="../src/MainWindow.cpp" line="29865"/>
-        <location filename="../src/MainWindow.cpp" line="29867"/>
-        <location filename="../src/MainWindow.cpp" line="30019"/>
+        <location filename="../src/MainWindow.cpp" line="26423"/>
+        <location filename="../src/MainWindow.cpp" line="29869"/>
+        <location filename="../src/MainWindow.cpp" line="29871"/>
+        <location filename="../src/MainWindow.cpp" line="30023"/>
         <source>Current-scope diagnostic evidence is fresh.</source>
         <translation>Tämänhetkinen diagnostinen näyttö on tuore.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26444"/>
+        <location filename="../src/MainWindow.cpp" line="26448"/>
         <source>Unknown repair tool: %1.</source>
         <translation>Tuntematon korjaustyökalu: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26448"/>
-        <location filename="../src/MainWindow.cpp" line="26654"/>
-        <location filename="../src/MainWindow.cpp" line="36159"/>
+        <location filename="../src/MainWindow.cpp" line="26452"/>
+        <location filename="../src/MainWindow.cpp" line="26658"/>
+        <location filename="../src/MainWindow.cpp" line="36163"/>
         <source>Select a repair target in Systems first.</source>
         <translation>Valitse ensin järjestelmän korjauskohde.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20988"/>
-        <location filename="../src/MainWindow.cpp" line="21066"/>
-        <location filename="../src/MainWindow.cpp" line="26451"/>
-        <location filename="../src/MainWindow.cpp" line="26483"/>
+        <location filename="../src/MainWindow.cpp" line="20992"/>
+        <location filename="../src/MainWindow.cpp" line="21070"/>
+        <location filename="../src/MainWindow.cpp" line="26455"/>
+        <location filename="../src/MainWindow.cpp" line="26487"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
         <translation>Diagnostiset todisteet kuuluvat eri kohteeseen. Suorita valitun kohteen diagnostiikka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23998"/>
+        <location filename="../src/MainWindow.cpp" line="24002"/>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Suorita käynnissä olevan isännän käsky juurina (suota ei tarvita). Komennot suoritetaan suoraan aktiivisessa järjestelmässä. Kun komento kysyy kysymyksen, se näkyy tulostusikkunassa ja vastaat siihen tulosteen alapuolella olevalla vastausrivillä; komento keskeytetään (tai vastaus jätetään tyhjäksi). Ei-interaktiiviset liput, kuten apt-get-y-päivitys, ovat edelleen suositeltavia valvomattomille ajoille. Tulosta säilytetään tässä ikkunassa ja sovelluslokissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25069"/>
+        <location filename="../src/MainWindow.cpp" line="25073"/>
         <source>Install %1 on the running host.</source>
         <translation>Asenna %1 käynnissä isäntä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24811"/>
+        <location filename="../src/MainWindow.cpp" line="24815"/>
         <source>Install on the running host</source>
         <translation>Asenna käynnissä olevaan isäntään</translation>
     </message>
@@ -12269,48 +12274,48 @@ Lähteet:
         <translation>Juokseva juuri-osamäärä on %1, ei nimetty huipputason juuri-osavolyymi; rollback nimeää uudelleen ylätason juuri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3656"/>
+        <location filename="../src/MainWindow.cpp" line="3660"/>
         <source>This transaction downloads approximately %1.</source>
         <translation>Tämä tapahtuma lataa noin %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3657"/>
+        <location filename="../src/MainWindow.cpp" line="3661"/>
         <source>The requested package &apos;%1&apos; is no longer available at the recorded version; the reinstall was re-resolved to the currently installed version of &apos;%2&apos;.</source>
         <translation>Pyydetty paketti &quot;%1&quot; ei ole enää saatavilla tallennetussa versiossa; reinstall ratkaistiin uudelleen tällä hetkellä asennettuun versioon &quot;%2.&quot;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14091"/>
+        <location filename="../src/MainWindow.cpp" line="14095"/>
         <source>Show squashfs loop devices</source>
         <translation>Näytä squashfs-silmukkalaitteet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14092"/>
+        <location filename="../src/MainWindow.cpp" line="14096"/>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
         <translation>Kun pois, piilottaa vain lukea squashfs säiliön tilavuus (snap-tyyli), joka ei voi olla Linux asentaa kohteita.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15487"/>
+        <location filename="../src/MainWindow.cpp" line="15491"/>
         <source>Read-only squashfs container volumes (snap-style) are not Linux install targets; enable Show squashfs loop devices in Settings to inspect this volume.</source>
         <translation>Vain luku -squashfs-säiliötaltiot (snap-tyyli) eivät ole Linux-asennuskohteita; ota käyttöön Näytä squashfs-silmukkalaitteet asetuksissa tämän taltion tarkastamiseksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15578"/>
+        <location filename="../src/MainWindow.cpp" line="15582"/>
         <source>Squashfs container cannot be selected</source>
         <translation>squashfs-säiliötä ei voi valita</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15578"/>
+        <location filename="../src/MainWindow.cpp" line="15582"/>
         <source>This loop device carries a read-only squashfs container volume (snap-style) and is not a Linux install target. Enable “Show squashfs loop devices” in Settings to inspect it.</source>
         <translation>Tämä silmukkalaite sisältää vain luku -squashfs-säiliötaltion (snap-tyyli), eikä se ole Linux-asennuskohde. Ota asetuksissa käyttöön Näytä squashfs-silmukkalaitteet sen tarkastamiseksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20815"/>
+        <location filename="../src/MainWindow.cpp" line="20819"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
         <translation>Snapshot Randback lavastettiin. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10382"/>
-        <location filename="../src/MainWindow.cpp" line="20825"/>
+        <location filename="../src/MainWindow.cpp" line="10386"/>
+        <location filename="../src/MainWindow.cpp" line="20829"/>
         <source>Snapshot rollback staged</source>
         <translation>Snapshot-retket</translation>
     </message>
@@ -12387,54 +12392,54 @@ Lähteet:
         <translation>Aseta kohteen seuraavan saappaan oletus edelliseen ytimeen %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11395"/>
+        <location filename="../src/MainWindow.cpp" line="11399"/>
         <source>✓ marks the current GRUB default: the grubenv saved_entry under GRUB_DEFAULT=saved, the entry GRUB_DEFAULT names, or the first menu entry.</source>
         <translation>✓ merkitsee nykyisen GRUB-oletuksen: grubenv-tallennetun entry-tiedoston GRUB DEFAULT=saved-koodilla, merkintä GRUB DEFAULT-nimet tai ensimmäinen valikkomerkintä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12564"/>
-        <location filename="../src/MainWindow.cpp" line="12578"/>
+        <location filename="../src/MainWindow.cpp" line="12568"/>
+        <location filename="../src/MainWindow.cpp" line="12582"/>
         <source>This entry is generated inside a conditional block and cannot be reordered.</source>
         <translation>Tämä merkintä luodaan ehdollisen lohkon sisällä eikä sitä voi tilata uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21601"/>
-        <location filename="../src/MainWindow.cpp" line="21614"/>
+        <location filename="../src/MainWindow.cpp" line="21605"/>
+        <location filename="../src/MainWindow.cpp" line="21618"/>
         <source>Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Manuaalinen kuvakuva luotu: %1 ...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21603"/>
+        <location filename="../src/MainWindow.cpp" line="21607"/>
         <source>The manual snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>Manuaalinen kuvakuva luotiin; kuva-inventaario ladataan uudelleen taustalla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21627"/>
+        <location filename="../src/MainWindow.cpp" line="21631"/>
         <source>Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Snapshot luomus ohitettu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21660"/>
+        <location filename="../src/MainWindow.cpp" line="21664"/>
         <source>Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Snapshot-luonti peruttiin: %1 ... luonti pysäytettiin pyynnöstäsi mutaation alkamisen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21666"/>
+        <location filename="../src/MainWindow.cpp" line="21670"/>
         <source>Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot luomus peruutettu: %1 ... luomus peruttiin ennen mitään muutosta; mitään ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21677"/>
+        <location filename="../src/MainWindow.cpp" line="21681"/>
         <source>Manual snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Manuaalinen kuvanluonti epäonnistui: %1 ... luonti ei valmistunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21682"/>
+        <location filename="../src/MainWindow.cpp" line="21686"/>
         <source>The manual snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>Manuaalinen kuvanluonti ei valmistunut. Tarkista lokit tuloksen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21831"/>
+        <location filename="../src/MainWindow.cpp" line="21835"/>
         <source>Snapshot deletion complete: %1
 
 %2</source>
@@ -12443,30 +12448,30 @@ Lähteet:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21842"/>
-        <location filename="../src/MainWindow.cpp" line="21890"/>
+        <location filename="../src/MainWindow.cpp" line="21846"/>
+        <location filename="../src/MainWindow.cpp" line="21894"/>
         <source>The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Jäljelle jäävää kuvaa ei voitu tunnistaa uudelleen ladatusta varastosta; valitse yksi kuvakeluettelosta ja valitse Inspect Valittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21843"/>
-        <location filename="../src/MainWindow.cpp" line="21891"/>
+        <location filename="../src/MainWindow.cpp" line="21847"/>
+        <location filename="../src/MainWindow.cpp" line="21895"/>
         <source>The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Jäljelle jäävän valokuvan automaattinen tarkastus ei valmistunut; valitse yksi kuvakeluettelosta ja valitse Inspect Valittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21844"/>
-        <location filename="../src/MainWindow.cpp" line="21892"/>
+        <location filename="../src/MainWindow.cpp" line="21848"/>
+        <location filename="../src/MainWindow.cpp" line="21896"/>
         <source>No snapshots remain in the store; there is no snapshot to inspect.</source>
         <translation>Kaupassa ei ole valokuvia. Tarkastettavaa valokuvaa ei ole.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21855"/>
+        <location filename="../src/MainWindow.cpp" line="21859"/>
         <source>Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Snapshot poisto ohitettu: %1 ... vahvistus hylättiin tai vanheni; mikään ei muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21876"/>
+        <location filename="../src/MainWindow.cpp" line="21880"/>
         <source>Snapshot deletion partially completed: %1
 
 %2</source>
@@ -12475,92 +12480,92 @@ Lähteet:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21910"/>
+        <location filename="../src/MainWindow.cpp" line="21914"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was stopped at your request after the first deletion; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Snapshot poisto peruuntui: %1 ... Poistaminen pysäytettiin pyynnöstäsi ensimmäisen poiston jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21916"/>
+        <location filename="../src/MainWindow.cpp" line="21920"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot definition peruuntui: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21931"/>
+        <location filename="../src/MainWindow.cpp" line="21935"/>
         <source>Snapshot deletion failed: %1 — the deletion did not complete.</source>
         <translation>Snapshot poisto epäonnistui: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21946"/>
+        <location filename="../src/MainWindow.cpp" line="21950"/>
         <source>The snapshot deletion did not complete. Review the Logs for the outcome.</source>
         <translation>Kuvan poisto ei päättynyt. Tarkista lokit tuloksen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21958"/>
+        <location filename="../src/MainWindow.cpp" line="21962"/>
         <source>the Num Lock early-boot repair</source>
         <translation>Num Lock varhainen saappaan korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21961"/>
+        <location filename="../src/MainWindow.cpp" line="21965"/>
         <source>the display manager switch</source>
         <translation>näytönhallintakytkin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21964"/>
+        <location filename="../src/MainWindow.cpp" line="21968"/>
         <source>the input-device repair</source>
         <translation>syöttölaitteen korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21967"/>
+        <location filename="../src/MainWindow.cpp" line="21971"/>
         <source>the network repair</source>
         <translation>verkon korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21970"/>
+        <location filename="../src/MainWindow.cpp" line="21974"/>
         <source>the kernel repair</source>
         <translation>ytimen korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21973"/>
+        <location filename="../src/MainWindow.cpp" line="21977"/>
         <source>the firmware boot-entry change</source>
         <translation>firmware-käyttöliittymän muutos</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21976"/>
+        <location filename="../src/MainWindow.cpp" line="21980"/>
         <source>the running-host rollback</source>
         <translation>ajo-isännän kääntyminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22420"/>
+        <location filename="../src/MainWindow.cpp" line="22424"/>
         <source>The %1 repair took effect at boot %2; the reboot reminder was cleared.</source>
         <translation>%1:n korjaus tuli voimaan %2:ssä; uudelleenkäynnistysmuistutus oli tyhjennetty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22290"/>
-        <location filename="../src/MainWindow.cpp" line="22474"/>
-        <location filename="../src/MainWindow.cpp" line="22616"/>
+        <location filename="../src/MainWindow.cpp" line="22294"/>
+        <location filename="../src/MainWindow.cpp" line="22478"/>
+        <location filename="../src/MainWindow.cpp" line="22620"/>
         <source>Reboot required for %1: %2</source>
         <translation>%1:n vaatima uudelleenkäynnistys: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20057"/>
+        <location filename="../src/MainWindow.cpp" line="20061"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
         <translation>Ladatut %1-kuvat [s] + %2-varmistus [s] vain %3:ssä. Valitse rivi ja valitse Inspect Valittu, tai kaksoisnapsauta riviä, jotta tilannekuvakohtainen validointi.
 
 Katsausta tai isäntätiedostoa ei muutettu.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="20059"/>
-        <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
-
-No snapshot or target file was modified.</source>
-        <translation>Ladatut %1-kuvat [s] + %2-varmistus [s] vain %3:ssä. Valitse rivi ja valitse Inspect Valittu, tai kaksoisnapsauta riviä, jotta tilannekuvakohtainen validointi.
-
-Katsausta tai kohdetiedostoa ei muutettu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20063"/>
+        <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
+
+No snapshot or target file was modified.</source>
+        <translation>Ladatut %1-kuvat [s] + %2-varmistus [s] vain %3:ssä. Valitse rivi ja valitse Inspect Valittu, tai kaksoisnapsauta riviä, jotta tilannekuvakohtainen validointi.
+
+Katsausta tai kohdetiedostoa ei muutettu.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="20067"/>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -12569,7 +12574,7 @@ No snapshot or host file was modified.</source>
 Katsausta tai isäntätiedostoa ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20065"/>
+        <location filename="../src/MainWindow.cpp" line="20069"/>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -12578,57 +12583,57 @@ No snapshot or target file was modified.</source>
 Katsausta tai kohdetiedostoa ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20082"/>
+        <location filename="../src/MainWindow.cpp" line="20086"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.</source>
         <translation>Ladatut %1-kuvat [s] + %2-kääntövarmistus [s] vain luettavaksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20083"/>
+        <location filename="../src/MainWindow.cpp" line="20087"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Ladattu %1-kuvake(s) + %2-kääntö varmuuskopiointi [s] vain luettavaksi valitulle korjauskohteelle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20087"/>
+        <location filename="../src/MainWindow.cpp" line="20091"/>
         <source>Loaded %1 rollback backup(s) read-only.</source>
         <translation>Ladattu %1:n varmuuskopio [s] vain luettavaksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20088"/>
+        <location filename="../src/MainWindow.cpp" line="20092"/>
         <source>Loaded %1 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Ladattu %1:n varajärjestelmän [s] luku vain valitulle korjauskohteelle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22469"/>
+        <location filename="../src/MainWindow.cpp" line="22473"/>
         <source>the rolled-back snapshot</source>
         <translation>peruutettu tilannekuva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22471"/>
+        <location filename="../src/MainWindow.cpp" line="22475"/>
         <source>Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.</source>
         <translation>Uudelleenkäynnistys vaaditaan — käynnissä oleva isäntä käynnistää %1 seuraavan uudelleenkäynnistyksen jälkeen. Nykyinen juuri säilytetään @rollback-before-*-kumoamispisteenä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22505"/>
+        <location filename="../src/MainWindow.cpp" line="22509"/>
         <source>Reboots the running host after a separate confirmation; all users are signed out.</source>
         <translation>Käynnistää käynnissä olevan isännän uudelleen erillisen vahvistuksen jälkeen; kaikki käyttäjät kirjataan ulos.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22506"/>
+        <location filename="../src/MainWindow.cpp" line="22510"/>
         <source>Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.</source>
         <translation>Piilottaa uudelleenkäynnistysmuistutuksen, kunnes isäntähuoltoon siirrytään uudelleen; valmistellut korjaukset pysyvät voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22507"/>
+        <location filename="../src/MainWindow.cpp" line="22511"/>
         <source>Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.</source>
         <translation>Peruuttaa käynnissä olevan isännän odottavan palautuksen ikkunassa annetun vahvistuksen jälkeen; säilytetty palautusta edeltävä juuri palautetaan oletusjuureksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22578"/>
+        <location filename="../src/MainWindow.cpp" line="22582"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
         <translation>Snapshot Randback lavastettu korjauskohde aloittaa kuvan %1, kun se saappaat. Edellinen juuri on säilynyt aikaleimattuna peruutuksen perumispisteenä; käynnistä kohde uudelleen normaalisti, kun se on valmis (elvytys isäntä ei koskaan käynnistä sitä uudelleen).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22621"/>
+        <location filename="../src/MainWindow.cpp" line="22625"/>
         <source>The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.
 
 The following repairs are pending:
@@ -12643,48 +12648,48 @@ Seuraavat korjaukset ovat vireillä:
 Isäntä käynnistyy vasta tämän erillisen vahvistuksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22682"/>
+        <location filename="../src/MainWindow.cpp" line="22686"/>
         <source>Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.</source>
         <translation>Running-host uudelleenkäynnistys ei ollut suunniteltu; vireillä korjaukset ja niiden muistutus pysyvät voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22688"/>
+        <location filename="../src/MainWindow.cpp" line="22692"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
         <translation>Juokseva isäntä ei suunnitellut uudelleenkäynnistystä. Korjaukset ja niiden muistutus ovat edelleen voimassa. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22708"/>
+        <location filename="../src/MainWindow.cpp" line="22712"/>
         <source>Cancelling the staged running-host rollback</source>
         <translation>Perutaan lavastettu juoksu-isäntä takaisin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22710"/>
+        <location filename="../src/MainWindow.cpp" line="22714"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Pyydän lavastettua juoksu-host rockbackia olemaan lavastamatta: säilynyt rollback-juurta palautetaan oletuksena juuri ja boot-pino on uudelleensovitettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22729"/>
+        <location filename="../src/MainWindow.cpp" line="22733"/>
         <source>Cancel the staged running-host rollback</source>
         <translation>Peruuta lavastettu juoksevan isännän varasuunnitelma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22800"/>
+        <location filename="../src/MainWindow.cpp" line="22804"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
         <translation>Lavastettu ajo-host rollback oli lavastamaton: säilynyt pre-rollback root on oletus juuri uudelleen, uudelleenkäynnistys muistutus tyhjennettiin ja tilannekuva varasto ladattiin uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22802"/>
+        <location filename="../src/MainWindow.cpp" line="22806"/>
         <source>Staged running-host rollback cancelled; the next reboot starts the original root.</source>
         <translation>Lavastettu juoksu-host takaisin; seuraava uudelleenkäynnistys aloittaa alkuperäisen juuren.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22803"/>
-        <location filename="../src/MainWindow.cpp" line="22999"/>
+        <location filename="../src/MainWindow.cpp" line="22807"/>
+        <location filename="../src/MainWindow.cpp" line="23003"/>
         <source>Staged rollback cancelled</source>
         <translation>Peruttu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22804"/>
+        <location filename="../src/MainWindow.cpp" line="22808"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -12693,44 +12698,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Säilytetty pre-rollback juuri palautettiin oletusjuuri ja sen boot pino läpäisi täsmäytys; seuraava uudelleenkäynnistys alkaa ALKUPERÄINEN juuri. Lavastettu kuvan juuri pysyy levyllä aikaleimatulla nimellä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22834"/>
+        <location filename="../src/MainWindow.cpp" line="22838"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Running-hostin peruutuksen peruutuksesta kieltäydyttiin vahvistuskeholla; vaiheittainen peruutus on edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22851"/>
-        <location filename="../src/MainWindow.cpp" line="23044"/>
+        <location filename="../src/MainWindow.cpp" line="22855"/>
+        <location filename="../src/MainWindow.cpp" line="23048"/>
         <source>No staged rollback detected</source>
         <translation>Vaiheistettua peruutusta ei havaittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22870"/>
+        <location filename="../src/MainWindow.cpp" line="22874"/>
         <source>The running-host rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Run-host-peruuttaminen pysäytettiin pyynnöstäsi mutaation alkamisen jälkeen; tilannekuvaluettelo ladattiin uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22873"/>
+        <location filename="../src/MainWindow.cpp" line="22877"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Run-hostin peruutus pysäytettiin pyynnöstäsi ennen muutoksia; vaiheittainen peruutus pysyy voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22876"/>
+        <location filename="../src/MainWindow.cpp" line="22880"/>
         <source>Running-host rollback cancel stopped at your request.</source>
         <translation>Running-host peruutus keskeytyi pyynnöstäsi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22892"/>
+        <location filename="../src/MainWindow.cpp" line="22896"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
         <translation>Lavastettua juoksu-host-kääntöä ei voitu peruuttaa; tilannekuva-inventaario ladattiin uudelleen. Tarkista toiminnan tuotos ennen seuraavaa korjausta tai uudelleenkäynnistystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22894"/>
-        <location filename="../src/MainWindow.cpp" line="23087"/>
+        <location filename="../src/MainWindow.cpp" line="22898"/>
+        <location filename="../src/MainWindow.cpp" line="23091"/>
         <source>Rollback cancel failed</source>
         <translation>Peruutus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22896"/>
+        <location filename="../src/MainWindow.cpp" line="22900"/>
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12739,37 +12744,37 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Auttimen lähtö kuljettaa HOST ROLLBACK CANCEL RECOVERY ja kaikki CRITICAL linjat sanatarkasti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22897"/>
+        <location filename="../src/MainWindow.cpp" line="22901"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Lavastettua juoksu-hyökkäystä ei voitu peruuttaa. Avustaja raportoi, että lavastettua juuria edistettiin automaattisesti uudelleen; vaiheittaista paluuta jatketaan. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22917"/>
+        <location filename="../src/MainWindow.cpp" line="22921"/>
         <source>Cancelling the staged target rollback</source>
         <translation>Perutaan lavastettu kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22919"/>
+        <location filename="../src/MainWindow.cpp" line="22923"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Pyydän vaiheistettua korjaus-kohde-rollback olla lavastamaton: säilynyt pre-rollback juuri palautetaan oletusjuuri ja boot pino on uudelleen sovitettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22938"/>
+        <location filename="../src/MainWindow.cpp" line="22942"/>
         <source>Cancel the staged target rollback</source>
         <translation>Peru vaiheistettu kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22996"/>
+        <location filename="../src/MainWindow.cpp" line="23000"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
         <translation>Lavastettu korjaus-kohde rollback oli lavastettu: säilynyt pre-rollback root on oletus juuri uudelleen ja tilannekuva varasto ladattiin uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22998"/>
+        <location filename="../src/MainWindow.cpp" line="23002"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
         <translation>Lavastettu maalin palautus peruttiin; kohde aloittaa alkuperäisen juuren seuraavalla kerralla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23000"/>
+        <location filename="../src/MainWindow.cpp" line="23004"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -12778,17 +12783,17 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Säilytetty pre-rollback root palautettiin oletuksena juuri ja sen boot pino läpäisi täsmäytys; korjauskohde aloittaa ALKUPERÄINEN juuri seuraavan kerran se käynnistyy. Lavastettu kuvan juuri pysyy levyllä aikaleimatulla nimellä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23017"/>
+        <location filename="../src/MainWindow.cpp" line="23021"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
         <translation>Lavastettu korjaus-kohde rockback oli jo lavastamaton: palautettu alkuperäinen juuri on btrfs oletus juuri uudelleen. Mikään ei muuttunut ja lavastettu lippu tyhjennettiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23019"/>
+        <location filename="../src/MainWindow.cpp" line="23023"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
         <translation>Lavastamaton kohde oli jo lavastamaton.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23021"/>
+        <location filename="../src/MainWindow.cpp" line="23025"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
@@ -12797,17 +12802,17 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
 Mikään ei odottanut eikä mikään muuttunut. Vanha lavastettu lippu oli tyhjä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23030"/>
+        <location filename="../src/MainWindow.cpp" line="23034"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Korjaamisen ja tavoitteen palauttamisen peruutuksesta luovuttiin vahvistuskehotuksella; vaiheittainen peruuttaminen on edelleen voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23042"/>
+        <location filename="../src/MainWindow.cpp" line="23046"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
         <translation>Auttaja ei löytänyt ratkaistavissa korjaus-kohde takaisin; umpikujaan lavastettu banneri oli tyhjennetty. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23045"/>
+        <location filename="../src/MainWindow.cpp" line="23049"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
@@ -12816,27 +12821,27 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 Mikään ei muuttunut ja lavastettu lippu tyhjennettiin. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23063"/>
+        <location filename="../src/MainWindow.cpp" line="23067"/>
         <source>The repair-target rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Korjaa-kohde peruuttaa pysäytettiin pyynnöstäsi mutaation alkamisen jälkeen; tilannekuva varasto ladattiin uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23066"/>
+        <location filename="../src/MainWindow.cpp" line="23070"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Korjaa-kohde peruuttaa pysäytettiin pyynnöstäsi ennen muutoksia; vaiheittainen peruutus pysyy voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23069"/>
+        <location filename="../src/MainWindow.cpp" line="23073"/>
         <source>Target rollback cancel stopped at your request.</source>
         <translation>Kohde peruutettiin pyynnöstäsi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23085"/>
+        <location filename="../src/MainWindow.cpp" line="23089"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
         <translation>Ladattua korjaus-kohde-kääntöä ei voitu peruuttaa; tilannekuva-inventaario ladattiin uudelleen. Tarkista operaatiotulosteet ennen seuraavaa korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23089"/>
+        <location filename="../src/MainWindow.cpp" line="23093"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12845,1061 +12850,1061 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
 Auttimen lähtö kuljettaa ROLLEBACK CANCEL RECOVERY ja kaikki CRITICAL linjat sanatarkasti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23090"/>
+        <location filename="../src/MainWindow.cpp" line="23094"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Lavastettua korjauskohdetta ei voitu peruuttaa. Avustaja raportoi, että lavastettua juuria edistettiin automaattisesti uudelleen; vaiheittaista paluuta jatketaan. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23331"/>
+        <location filename="../src/MainWindow.cpp" line="23335"/>
         <source>Browse the repaired system&apos;s folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.</source>
         <translation>Selaa korjatun järjestelmän kansioita tilapäisten vain luku -liitosten kautta. Selaus ei kirjoita mitään, ja jokainen kopio tarkistaa valitun polun uudelleen ennen kirjoittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23347"/>
+        <location filename="../src/MainWindow.cpp" line="23351"/>
         <source>Open a read-only folder view; the mount is released when the browser closes.</source>
         <translation>Avaa vain luku -tilassa oleva kansionäkymä; liitäntä vapautetaan, kun selain sulkeutuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23443"/>
+        <location filename="../src/MainWindow.cpp" line="23447"/>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
         <translation>Valittu korjaustiedostojärjestelmä on liitetty vain luku -tilassa koko selausistunnon ajaksi. Liitäntä vapautetaan, kun selain sulkeutuu; isäntätiedostojärjestelmää ei koskaan käytetä kansiopuuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24244"/>
+        <location filename="../src/MainWindow.cpp" line="24248"/>
         <source>[exit %1 — declined; nothing was changed]</source>
         <translation>[Exit %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24245"/>
+        <location filename="../src/MainWindow.cpp" line="24249"/>
         <source>[exit %1 — failed; nothing was changed]</source>
         <translation>[Exit %1 ... epäonnistui; mikään ei muuttunut]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24247"/>
+        <location filename="../src/MainWindow.cpp" line="24251"/>
         <source>[declined; nothing was changed]</source>
         <translation>[decald; mikään ei muuttunut]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24248"/>
+        <location filename="../src/MainWindow.cpp" line="24252"/>
         <source>[failed; nothing was changed]</source>
         <translation>[epäonnistui; mikään ei muuttunut]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24271"/>
+        <location filename="../src/MainWindow.cpp" line="24275"/>
         <source>%1 command was declined at an interactive prompt; nothing was changed: %2</source>
         <translation>%1-komentoa ei muutettu interaktiivisesti; mitään ei muutettu: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24706"/>
+        <location filename="../src/MainWindow.cpp" line="24710"/>
         <source>Target capability evidence refreshed from the cached target diagnostics.</source>
         <translation>Kohteen ominaisuustodisteet päivitettiin välimuistissa olevista kohteen diagnostiikkatiedoista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24812"/>
+        <location filename="../src/MainWindow.cpp" line="24816"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
         <translation>Asenna paketti &quot;%1&quot; käynnissä isäntä kautta vartioitu paketti taustaosa? Tämä muuttaa käynnissä isäntä ja mitätöi välimuistin käynnissä-host diagnostiikkaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24828"/>
+        <location filename="../src/MainWindow.cpp" line="24832"/>
         <source>Install %1 on the running host</source>
         <translation>Asenna %1 käynnissä olevaan isäntään</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25049"/>
+        <location filename="../src/MainWindow.cpp" line="25053"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.</source>
         <translation>Luo ensimmäinen Snapper-kuvakuvakonfiguraatio ja ensimmäinen valokuva valitulle korjauskohteelle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25050"/>
+        <location filename="../src/MainWindow.cpp" line="25054"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot on the running host.</source>
         <translation>Luo ensimmäinen Snapper-kuvakuvakonfiguraatio ja ensimmäinen kuva käynnissä olevasta isäntästä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25056"/>
+        <location filename="../src/MainWindow.cpp" line="25060"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Asenna puuttuvat Snapper ehdot korjauskohteeseen, sitten luoda alkukuvan asetukset ja ensimmäinen kuva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25057"/>
+        <location filename="../src/MainWindow.cpp" line="25061"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Asenna puuttuvat Snapper ehdot käynnissä isäntä, sitten luoda alkuperäisen tilannekuvan asetukset ja ensimmäinen tilannekuva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25062"/>
+        <location filename="../src/MainWindow.cpp" line="25066"/>
         <source>Install %1 on the running host (the recovery environment that runs the filesystem check tools).</source>
         <translation>Asenna %1 juoksuisännälle (tiedostojärjestelmän tarkistustyökaluja käyttävä palautusympäristö).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25340"/>
+        <location filename="../src/MainWindow.cpp" line="25344"/>
         <source>Run diagnostic — %1</source>
         <translation>Suorita diagnostiikka ... %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25656"/>
-        <location filename="../src/MainWindow.cpp" line="25668"/>
+        <location filename="../src/MainWindow.cpp" line="25660"/>
+        <location filename="../src/MainWindow.cpp" line="25672"/>
         <source>target</source>
         <translation>kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26235"/>
-        <location filename="../src/MainWindow.cpp" line="27914"/>
-        <location filename="../src/MainWindow.cpp" line="28202"/>
+        <location filename="../src/MainWindow.cpp" line="26239"/>
+        <location filename="../src/MainWindow.cpp" line="27918"/>
+        <location filename="../src/MainWindow.cpp" line="28206"/>
         <source>Display walk-through: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Näytä läpivienti: vaikuttaa diagnostiset osat regeneroitu paikallaan (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26239"/>
-        <location filename="../src/MainWindow.cpp" line="27916"/>
-        <location filename="../src/MainWindow.cpp" line="28204"/>
+        <location filename="../src/MainWindow.cpp" line="26243"/>
+        <location filename="../src/MainWindow.cpp" line="27920"/>
+        <location filename="../src/MainWindow.cpp" line="28208"/>
         <source>Interactive repair session: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Interaktiivinen korjaus istunto: vaikuttaa diagnostiset osat regeneroitu paikallaan (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26459"/>
+        <location filename="../src/MainWindow.cpp" line="26463"/>
         <source>Target state changed after the last diagnostic or repair action. Please regenerate diagnostics before starting another repair.</source>
         <translation>Kohdetila muuttui viimeisen vianmäärityksen tai korjaustoimen jälkeen. Korjaa diagnostiikka ennen uuden korjauksen aloittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26463"/>
-        <location filename="../src/MainWindow.cpp" line="26502"/>
+        <location filename="../src/MainWindow.cpp" line="26467"/>
+        <location filename="../src/MainWindow.cpp" line="26506"/>
         <source>Repair tool %1 is available in the selected scope&apos;s cached diagnostics.</source>
         <translation>Korjaamotyökalu %1 on saatavilla valitun sovelluksen välimuistidiagnostiikassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26554"/>
+        <location filename="../src/MainWindow.cpp" line="26558"/>
         <source>Unrecognised running-host default-entry capability evidence: %1. Run running-host diagnostics again, and update Boot Bitch if the helper format changed.</source>
         <translation>Tunnistamaton juoksu-isäntä-oletus-sisääntulokykyä osoittava näyttö: %1. Suorita juoksu-isäntä-diagnostiikka uudelleen ja päivitä Boot Bitch, jos auttajamuoto on muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26560"/>
+        <location filename="../src/MainWindow.cpp" line="26564"/>
         <source>The running host&apos;s verified default boot entry can be restored or promoted.</source>
         <translation>Juoksevan isäntän todennettu oletuskäynnistys voidaan palauttaa tai edistää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26566"/>
+        <location filename="../src/MainWindow.cpp" line="26570"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
         <translation>Välimuistin juoksu-host diagnostiikka ei päätä, onko isäntä oletus syöte voidaan palauttaa. Uudista juoksu-isäntä-diagnostiikka isäntä huolto, ja päivittää Boot Bitch jos auttaja muodossa muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26567"/>
+        <location filename="../src/MainWindow.cpp" line="26571"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
         <translation>- Ei ole. Suorita vain luku-asentajan diagnostiikka isännän kunnossapidossa ennen Make Oletuksen käyttöä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26612"/>
+        <location filename="../src/MainWindow.cpp" line="26616"/>
         <source>A background refresh that follows the completed diagnostics is still finishing; this repair unlocks automatically in a moment.</source>
         <translation>Taustapäivitys, joka seuraa valmistunut diagnostiikka on vielä viimeistely; tämä korjaus aukeaa automaattisesti hetkessä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26626"/>
-        <location filename="../src/MainWindow.cpp" line="35235"/>
+        <location filename="../src/MainWindow.cpp" line="26630"/>
+        <location filename="../src/MainWindow.cpp" line="35239"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>Diagnostinen ajo on edelleen käynnissä tämän soveltamisalan; tämä korjaus aukeaa automaattisesti, kun ajo päättyy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26646"/>
+        <location filename="../src/MainWindow.cpp" line="26650"/>
         <source>Run the %1 diagnostic for the protected running host before starting this maintenance action.</source>
         <translation>Suorita %1-diagnostiikka suojatulle juoksuisännälle ennen tämän huoltotoimen aloittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26649"/>
+        <location filename="../src/MainWindow.cpp" line="26653"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
         <translation>Vaaditaan vain ajo-ohjaindiagnostiikka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26658"/>
+        <location filename="../src/MainWindow.cpp" line="26662"/>
         <source>Run the selected target diagnostic before starting this repair.</source>
         <translation>Suorita valittu kohdediagnostiikka ennen tämän korjauksen aloittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26669"/>
+        <location filename="../src/MainWindow.cpp" line="26673"/>
         <source>Target state changed after the last diagnostic or repair action. Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Kohdetila muuttui viimeisen vianmäärityksen tai korjaustoimen jälkeen. Suorita %1-diagnostiikka tälle kohteelle ennen tämän korjauksen aloittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26670"/>
+        <location filename="../src/MainWindow.cpp" line="26674"/>
         <source>Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Suorita %1-diagnostiikka tälle kohteelle ennen tämän korjauksen aloittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26673"/>
+        <location filename="../src/MainWindow.cpp" line="26677"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
         <translation>Vaadittu luku vain diagnostinen näyttö on välimuistissa tätä korjaustyökalua.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27395"/>
+        <location filename="../src/MainWindow.cpp" line="27399"/>
         <source>package metadata refreshed — changes were applied</source>
         <translation>package metadatan päivittämiä muutoksia sovellettiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27396"/>
+        <location filename="../src/MainWindow.cpp" line="27400"/>
         <source>package metadata already current — no changes</source>
         <translation>paketti metatiedot jo nykyinen ... ei muutoksia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27397"/>
+        <location filename="../src/MainWindow.cpp" line="27401"/>
         <source>package metadata refresh failed</source>
         <translation>pakettimetadatan päivitys epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27398"/>
+        <location filename="../src/MainWindow.cpp" line="27402"/>
         <source>package metadata refresh not checked</source>
         <translation>pakettimetadatan päivitystä ei ole tarkistettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27399"/>
+        <location filename="../src/MainWindow.cpp" line="27403"/>
         <source>package metadata refresh did not run</source>
         <translation>paketti metadatan päivitystä ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27401"/>
+        <location filename="../src/MainWindow.cpp" line="27405"/>
         <source>package configuration completed — changes were applied</source>
         <translation>pakettien konfigurointi valmistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27402"/>
+        <location filename="../src/MainWindow.cpp" line="27406"/>
         <source>nothing to configure</source>
         <translation>ei mitään konfiguroitavaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27403"/>
+        <location filename="../src/MainWindow.cpp" line="27407"/>
         <source>package configuration failed</source>
         <translation>pakettien konfigurointi epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27404"/>
+        <location filename="../src/MainWindow.cpp" line="27408"/>
         <source>package configuration not checked</source>
         <translation>pakettien kokoonpanoa ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27405"/>
+        <location filename="../src/MainWindow.cpp" line="27409"/>
         <source>package configuration did not run</source>
         <translation>pakettien konfigurointia ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27407"/>
+        <location filename="../src/MainWindow.cpp" line="27411"/>
         <source>broken dependencies repaired — changes were applied</source>
         <translation>rikkinäisiä riippuvuuksia korjattiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27408"/>
+        <location filename="../src/MainWindow.cpp" line="27412"/>
         <source>no broken dependencies</source>
         <translation>ei rikkoutuneita riippuvuuksia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27409"/>
+        <location filename="../src/MainWindow.cpp" line="27413"/>
         <source>broken dependency repair failed</source>
         <translation>rikki riippuvuus korjaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27410"/>
+        <location filename="../src/MainWindow.cpp" line="27414"/>
         <source>broken dependency repair not checked</source>
         <translation>rikki riippuvuus korjausta ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27411"/>
+        <location filename="../src/MainWindow.cpp" line="27415"/>
         <source>broken dependency repair did not run</source>
         <translation>rikki riippuvuus korjaus ei toiminut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27413"/>
+        <location filename="../src/MainWindow.cpp" line="27417"/>
         <source>packages upgraded — changes were applied</source>
         <translation>Paketteja paranneltu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27414"/>
+        <location filename="../src/MainWindow.cpp" line="27418"/>
         <source>no packages to upgrade</source>
         <translation>ei päivitettäviä paketteja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27415"/>
+        <location filename="../src/MainWindow.cpp" line="27419"/>
         <source>package upgrade failed</source>
         <translation>pakettipäivitys epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27416"/>
+        <location filename="../src/MainWindow.cpp" line="27420"/>
         <source>package upgrade not checked</source>
         <translation>pakettipäivitystä ei valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27417"/>
+        <location filename="../src/MainWindow.cpp" line="27421"/>
         <source>package upgrade did not run</source>
         <translation>pakettipäivitystä ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27419"/>
+        <location filename="../src/MainWindow.cpp" line="27423"/>
         <source>DKMS modules rebuilt — changes were applied</source>
         <translation>DKMS-moduuleja rakennettiin uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27420"/>
+        <location filename="../src/MainWindow.cpp" line="27424"/>
         <source>DKMS modules already current — no changes</source>
         <translation>DKMS-moduulit eivät muutu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27421"/>
+        <location filename="../src/MainWindow.cpp" line="27425"/>
         <source>DKMS rebuild failed</source>
         <translation>DKMS:n jälleenrakennus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27422"/>
+        <location filename="../src/MainWindow.cpp" line="27426"/>
         <source>DKMS rebuild not checked</source>
         <translation>DKMS-korjausta ei tarkistettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27423"/>
+        <location filename="../src/MainWindow.cpp" line="27427"/>
         <source>DKMS rebuild did not run</source>
         <translation>DKMS:n jälleenrakennusta ei toteutettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27425"/>
+        <location filename="../src/MainWindow.cpp" line="27429"/>
         <source>display manager repaired — changes were applied</source>
         <translation>Näytönhallinta korjattuja muutoksia sovellettiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27426"/>
+        <location filename="../src/MainWindow.cpp" line="27430"/>
         <source>display manager already correct — no changes</source>
         <translation>Näytä hallinta jo korjata ... ei muutoksia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27427"/>
+        <location filename="../src/MainWindow.cpp" line="27431"/>
         <source>display manager repair failed</source>
         <translation>näytönhallinan korjaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27428"/>
+        <location filename="../src/MainWindow.cpp" line="27432"/>
         <source>display manager repair not checked</source>
         <translation>näytönhallinan korjausta ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27429"/>
+        <location filename="../src/MainWindow.cpp" line="27433"/>
         <source>display manager repair did not run</source>
         <translation>näytönhallinan korjausta ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27431"/>
+        <location filename="../src/MainWindow.cpp" line="27435"/>
         <source>initramfs rebuilt — images regenerated</source>
         <translation>initramfs regeneroitu kuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27432"/>
+        <location filename="../src/MainWindow.cpp" line="27436"/>
         <source>initramfs already current — no changes</source>
         <translation>initramfs jo nykyisellään ei muutoksia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27433"/>
+        <location filename="../src/MainWindow.cpp" line="27437"/>
         <source>initramfs rebuild failed</source>
         <translation>initramfs-korjaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27434"/>
+        <location filename="../src/MainWindow.cpp" line="27438"/>
         <source>initramfs rebuild not checked</source>
         <translation>initramfs-korjausta ei tarkistettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27435"/>
+        <location filename="../src/MainWindow.cpp" line="27439"/>
         <source>initramfs rebuild did not run</source>
         <translation>initramfs:n korjaus ei onnistunut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27437"/>
+        <location filename="../src/MainWindow.cpp" line="27441"/>
         <source>EFI boot path repaired — changes were applied</source>
         <translation>EFI:n käynnistyspolku korjattiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27438"/>
+        <location filename="../src/MainWindow.cpp" line="27442"/>
         <source>EFI boot path already correct — no changes</source>
         <translation>EFI-käynnistyspolku ei muutoksia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27439"/>
+        <location filename="../src/MainWindow.cpp" line="27443"/>
         <source>EFI boot path repair failed</source>
         <translation>EFI-käynnistyspolun korjaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27440"/>
+        <location filename="../src/MainWindow.cpp" line="27444"/>
         <source>EFI boot path repair not checked</source>
         <translation>EFI-käynnistyspolun korjausta ei tarkistettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27441"/>
+        <location filename="../src/MainWindow.cpp" line="27445"/>
         <source>EFI boot path repair did not run</source>
         <translation>EFI-käynnistyspolun korjaus ei toiminut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27443"/>
+        <location filename="../src/MainWindow.cpp" line="27447"/>
         <source>GRUB configuration regenerated — changes were applied</source>
         <translation>GRUB-asetusten regeneroituja muutoksia sovellettiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27444"/>
+        <location filename="../src/MainWindow.cpp" line="27448"/>
         <source>GRUB configuration already current — no changes</source>
         <translation>GRUB: n asetus on jo voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27445"/>
+        <location filename="../src/MainWindow.cpp" line="27449"/>
         <source>GRUB regeneration failed</source>
         <translation>GRUB regeneraatio epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27446"/>
+        <location filename="../src/MainWindow.cpp" line="27450"/>
         <source>GRUB regeneration not checked</source>
         <translation>GRUB regenerointia ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27447"/>
+        <location filename="../src/MainWindow.cpp" line="27451"/>
         <source>GRUB regeneration did not run</source>
         <translation>GRUB:n regenerointia ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27449"/>
+        <location filename="../src/MainWindow.cpp" line="27453"/>
         <source>extlinux configuration regenerated — changes were applied</source>
         <translation>extlinux-asetusten regeneroituja muutoksia sovellettiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27450"/>
+        <location filename="../src/MainWindow.cpp" line="27454"/>
         <source>extlinux configuration already current — no changes</source>
         <translation>extlinux: n asetus on jo voimassa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27451"/>
+        <location filename="../src/MainWindow.cpp" line="27455"/>
         <source>extlinux regeneration failed</source>
         <translation>extlinux regeneraatio epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27452"/>
+        <location filename="../src/MainWindow.cpp" line="27456"/>
         <source>extlinux regeneration not checked</source>
         <translation>extlinux regenerointia ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27453"/>
+        <location filename="../src/MainWindow.cpp" line="27457"/>
         <source>extlinux regeneration did not run</source>
         <translation>extlinux:n regenerointia ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27455"/>
+        <location filename="../src/MainWindow.cpp" line="27459"/>
         <source>file system repaired — changes were applied</source>
         <translation>tiedostojärjestelmän korjatut muutokset tehtiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27456"/>
+        <location filename="../src/MainWindow.cpp" line="27460"/>
         <source>no file system errors found — no changes</source>
         <translation>tiedostojärjestelmän virheitä ei löytynyt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27457"/>
+        <location filename="../src/MainWindow.cpp" line="27461"/>
         <source>file system repair failed</source>
         <translation>tiedostojärjestelmän korjaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27458"/>
+        <location filename="../src/MainWindow.cpp" line="27462"/>
         <source>not all filesystems were checked</source>
         <translation>kaikkia tiedostojärjestelmiä ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27459"/>
+        <location filename="../src/MainWindow.cpp" line="27463"/>
         <source>file system repair did not run</source>
         <translation>tiedostojärjestelmän korjausta ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27461"/>
+        <location filename="../src/MainWindow.cpp" line="27465"/>
         <source>boot stack reconciled — changes were applied</source>
         <translation>boot pino täsmäämään ... muutokset tehtiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27462"/>
+        <location filename="../src/MainWindow.cpp" line="27466"/>
         <source>boot stack already current — no changes</source>
         <translation>boot pino jo nykyinen ... ei muutoksia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27463"/>
+        <location filename="../src/MainWindow.cpp" line="27467"/>
         <source>boot stack repair failed</source>
         <translation>Käynnistyspinon korjaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27464"/>
+        <location filename="../src/MainWindow.cpp" line="27468"/>
         <source>boot stack not checked</source>
         <translation>boot pinoa ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27465"/>
+        <location filename="../src/MainWindow.cpp" line="27469"/>
         <source>boot stack repair did not run</source>
         <translation>boot pino korjaus ei toiminut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27467"/>
+        <location filename="../src/MainWindow.cpp" line="27471"/>
         <source>validation completed — changes were applied</source>
         <translation>Validointia on muutettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27468"/>
+        <location filename="../src/MainWindow.cpp" line="27472"/>
         <source>validation is read-only — no changes</source>
         <translation>Validointi on vain luettavaa .</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27469"/>
+        <location filename="../src/MainWindow.cpp" line="27473"/>
         <source>validation failed</source>
         <translation>Validointi epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27470"/>
+        <location filename="../src/MainWindow.cpp" line="27474"/>
         <source>validation not checked</source>
         <translation>validointia ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27471"/>
+        <location filename="../src/MainWindow.cpp" line="27475"/>
         <source>validation did not run</source>
         <translation>validointia ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27473"/>
+        <location filename="../src/MainWindow.cpp" line="27477"/>
         <source>host boot default updated — changes were applied</source>
         <translation>Käynnistyksen oletus päivitettiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27474"/>
+        <location filename="../src/MainWindow.cpp" line="27478"/>
         <source>host boot default already correct — no changes</source>
         <translation>isäntäkäynnistyksen oletus korjasi jo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27475"/>
+        <location filename="../src/MainWindow.cpp" line="27479"/>
         <source>host boot default update failed</source>
         <translation>Käynnistän oletuspäivitys epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27476"/>
+        <location filename="../src/MainWindow.cpp" line="27480"/>
         <source>host boot default not checked</source>
         <translation>isäntäkäynnistyksen oletus ei valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27477"/>
+        <location filename="../src/MainWindow.cpp" line="27481"/>
         <source>host boot default update did not run</source>
         <translation>Käynnistyksen oletuspäivitys ei toiminut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27479"/>
+        <location filename="../src/MainWindow.cpp" line="27483"/>
         <source>firmware boot order updated — changes were applied</source>
         <translation>firmware boot order updated</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27480"/>
+        <location filename="../src/MainWindow.cpp" line="27484"/>
         <source>firmware boot order already current — no changes</source>
         <translation>firmware boot-tilaus on jo käynnissä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27481"/>
+        <location filename="../src/MainWindow.cpp" line="27485"/>
         <source>firmware boot order update failed</source>
         <translation>firmware-käynnistystilauksen päivitys epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27482"/>
+        <location filename="../src/MainWindow.cpp" line="27486"/>
         <source>firmware boot order not checked</source>
         <translation>firmware-käynnistystilaus ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27483"/>
+        <location filename="../src/MainWindow.cpp" line="27487"/>
         <source>firmware boot order update did not run</source>
         <translation>firmware-käynnistystilauksen päivitystä ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27485"/>
+        <location filename="../src/MainWindow.cpp" line="27489"/>
         <source>firmware boot entry deleted — changes were applied</source>
         <translation>firmware boot -merkintä poistettuja muutoksia sovellettiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27486"/>
+        <location filename="../src/MainWindow.cpp" line="27490"/>
         <source>firmware boot entry was already absent — no changes</source>
         <translation>firmware boot-merkintä oli jo poissa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27487"/>
+        <location filename="../src/MainWindow.cpp" line="27491"/>
         <source>firmware boot entry delete failed</source>
         <translation>firmware-käynnistyslopun poisto epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27488"/>
-        <location filename="../src/MainWindow.cpp" line="27494"/>
+        <location filename="../src/MainWindow.cpp" line="27492"/>
+        <location filename="../src/MainWindow.cpp" line="27498"/>
         <source>firmware boot entry not checked</source>
         <translation>firmware boot -merkintää ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27489"/>
+        <location filename="../src/MainWindow.cpp" line="27493"/>
         <source>firmware boot entry delete did not run</source>
         <translation>firmware-käynnistyslopun poisto ei toiminut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27491"/>
+        <location filename="../src/MainWindow.cpp" line="27495"/>
         <source>firmware boot entry renamed — changes were applied</source>
         <translation>firmware boot-maininnan nimeksi muutettiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27492"/>
+        <location filename="../src/MainWindow.cpp" line="27496"/>
         <source>firmware boot entry label already correct — no changes</source>
         <translation>firmware boot entry - etiketti jo oikea</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27493"/>
+        <location filename="../src/MainWindow.cpp" line="27497"/>
         <source>firmware boot entry rename failed</source>
         <translation>firmware-käynnistysmerkinnän uudelleennimi epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27495"/>
+        <location filename="../src/MainWindow.cpp" line="27499"/>
         <source>firmware boot entry rename did not run</source>
         <translation>firmware-käynnistyksen uudelleennimi ei toiminut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27497"/>
+        <location filename="../src/MainWindow.cpp" line="27501"/>
         <source>repair successful — changes were applied</source>
         <translation>Korjaavia muutoksia sovellettiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27498"/>
+        <location filename="../src/MainWindow.cpp" line="27502"/>
         <source>no repair needed — no changes were detected</source>
         <translation>korjausta ei tarvittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27499"/>
+        <location filename="../src/MainWindow.cpp" line="27503"/>
         <source>repair failed</source>
         <translation>korjaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27500"/>
+        <location filename="../src/MainWindow.cpp" line="27504"/>
         <source>not checked — no repair was attempted</source>
         <translation>ei tarkastettua.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27501"/>
+        <location filename="../src/MainWindow.cpp" line="27505"/>
         <source>repair did not run</source>
         <translation>korjausta ei suoritettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27513"/>
+        <location filename="../src/MainWindow.cpp" line="27517"/>
         <source>%1 modules rebuilt — changes were applied</source>
         <translation>%1- moduleja rakennettiin uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27514"/>
+        <location filename="../src/MainWindow.cpp" line="27518"/>
         <source>%1 modules already current — no changes</source>
         <translation>%1- modulit ovat jo käynnissä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27515"/>
+        <location filename="../src/MainWindow.cpp" line="27519"/>
         <source>%1 rebuild failed</source>
         <translation>%1-korjaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27516"/>
+        <location filename="../src/MainWindow.cpp" line="27520"/>
         <source>%1 rebuild not checked</source>
         <translation>%1-korjausta ei tarkastettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27517"/>
+        <location filename="../src/MainWindow.cpp" line="27521"/>
         <source>%1 rebuild did not run</source>
         <translation>%1:n uudelleenrakentaminen ei onnistunut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27573"/>
-        <location filename="../src/MainWindow.cpp" line="27627"/>
+        <location filename="../src/MainWindow.cpp" line="27577"/>
+        <location filename="../src/MainWindow.cpp" line="27631"/>
         <source>aborted — stopped at your request</source>
         <translation>Keskeytetty</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27589"/>
+        <location filename="../src/MainWindow.cpp" line="27593"/>
         <source>the privileged helper reported a failure</source>
         <translation>etuoikeutettu auttaja ilmoitti epäonnistumisesta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27612"/>
-        <location filename="../src/MainWindow.cpp" line="27697"/>
-        <location filename="../src/MainWindow.cpp" line="27712"/>
-        <location filename="../src/MainWindow.cpp" line="27726"/>
+        <location filename="../src/MainWindow.cpp" line="27616"/>
+        <location filename="../src/MainWindow.cpp" line="27701"/>
+        <location filename="../src/MainWindow.cpp" line="27716"/>
+        <location filename="../src/MainWindow.cpp" line="27730"/>
         <source>unknown</source>
         <translation>tuntematon</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27685"/>
+        <location filename="../src/MainWindow.cpp" line="27689"/>
         <source>✓ %1 successful · ✗ %2 failed · ▪ %3 no repair needed</source>
         <translation>✓ %1 onnistui · ✗ %2 epäonnistui · ▪ %3 korjausta ei tarvita</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27701"/>
-        <location filename="../src/MainWindow.cpp" line="27716"/>
-        <location filename="../src/MainWindow.cpp" line="27730"/>
+        <location filename="../src/MainWindow.cpp" line="27705"/>
+        <location filename="../src/MainWindow.cpp" line="27720"/>
+        <location filename="../src/MainWindow.cpp" line="27734"/>
         <source>see the %1 stage line</source>
         <translation>Katso %1-lavalinja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27702"/>
-        <location filename="../src/MainWindow.cpp" line="27717"/>
-        <location filename="../src/MainWindow.cpp" line="27731"/>
+        <location filename="../src/MainWindow.cpp" line="27706"/>
+        <location filename="../src/MainWindow.cpp" line="27721"/>
+        <location filename="../src/MainWindow.cpp" line="27735"/>
         <source>see the stage lines for %1</source>
         <translation>katso %1:n näyttämölinjat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27703"/>
+        <location filename="../src/MainWindow.cpp" line="27707"/>
         <source> · ▪ %1 not checked — %2</source>
         <translation> · ▪ %1 ei tarkistettu — %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27718"/>
+        <location filename="../src/MainWindow.cpp" line="27722"/>
         <source> · ▪ %1 not run — %2</source>
         <translation>· ▪ %1 ei suorita %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27736"/>
+        <location filename="../src/MainWindow.cpp" line="27740"/>
         <source> — review the failed stages in Logs.</source>
         <translation> — tarkista epäonnistuneet vaiheet Lokeista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27742"/>
+        <location filename="../src/MainWindow.cpp" line="27746"/>
         <source> — the plan was stopped at your request.</source>
         <translation>Suunnitelma lopetettiin pyynnöstäsi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27744"/>
+        <location filename="../src/MainWindow.cpp" line="27748"/>
         <source> — the plan stopped before any stage completed.</source>
         <translation>Suunnitelma päättyi ennen minkään vaiheen päättymistä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27746"/>
+        <location filename="../src/MainWindow.cpp" line="27750"/>
         <source> — no changes were applied; some checks were skipped.</source>
         <translation>Muutoksia ei tehty; joitakin tarkastuksia ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27748"/>
+        <location filename="../src/MainWindow.cpp" line="27752"/>
         <source> — no repair was needed; cached diagnostics remain valid.</source>
         <translation> — korjausta ei tarvittu; välimuistissa olevat diagnoosit pysyvät voimassa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27750"/>
+        <location filename="../src/MainWindow.cpp" line="27754"/>
         <source> — changes were applied.</source>
         <translation>Muutosta on sovellettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27942"/>
+        <location filename="../src/MainWindow.cpp" line="27946"/>
         <source>repair failed after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>korjaus epäonnistui muokkauksen jälkeen. Uusi diagnostiikka ennen seuraavaa korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27944"/>
-        <location filename="../src/MainWindow.cpp" line="37373"/>
+        <location filename="../src/MainWindow.cpp" line="27948"/>
+        <location filename="../src/MainWindow.cpp" line="37377"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>valittua järjestelmää muutettiin korjaustoimilla. Uusi diagnostiikka ennen seuraavaa korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27946"/>
-        <location filename="../src/MainWindow.cpp" line="28311"/>
-        <location filename="../src/MainWindow.cpp" line="28375"/>
-        <location filename="../src/MainWindow.cpp" line="37374"/>
+        <location filename="../src/MainWindow.cpp" line="27950"/>
+        <location filename="../src/MainWindow.cpp" line="28315"/>
+        <location filename="../src/MainWindow.cpp" line="28379"/>
+        <location filename="../src/MainWindow.cpp" line="37378"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>valittua järjestelmää muutettiin korjaustoimilla. State välimuistin diagnostiset osat: %1. Ne uusitaan automaattisesti ennen seuraavaa korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27948"/>
+        <location filename="../src/MainWindow.cpp" line="27952"/>
         <source>capability evidence re-probed after a package install that made no package changes. Stale cached diagnostic sections: %1. They will be regenerated automatically.</source>
         <translation>kykytodisteet uusittu paketti asentaa, joka ei tehnyt pakettimuutoksia. State välimuistin diagnostiset osat: %1. Ne regeneroidaan automaattisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28440"/>
+        <location filename="../src/MainWindow.cpp" line="28444"/>
         <source>selected system was modified by a shell command. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>valittua järjestelmää muokattiin Shell-komennolla. Vanhentuneet välimuistissa olevat diagnostiikkaosiot: %1. Ne luodaan automaattisesti uudelleen ennen seuraavaa korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28523"/>
+        <location filename="../src/MainWindow.cpp" line="28527"/>
         <source>Automatic running-host diagnostics regeneration skipped: Host Maintenance is not active.</source>
         <translation>Automaattinen juoksu-host-diagnostiikka regeneraatio ohitettu: isäntä huolto ei ole aktiivinen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28552"/>
+        <location filename="../src/MainWindow.cpp" line="28556"/>
         <source>Regenerating target diagnostics</source>
         <translation>Regeneroidaan kohdediagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28553"/>
+        <location filename="../src/MainWindow.cpp" line="28557"/>
         <source>Regenerating running-host diagnostics</source>
         <translation>Regeneroiva ajo-ohjaindiagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28567"/>
-        <location filename="../src/MainWindow.cpp" line="29504"/>
+        <location filename="../src/MainWindow.cpp" line="28571"/>
+        <location filename="../src/MainWindow.cpp" line="29508"/>
         <source>Running…</source>
         <translation>Running…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18076"/>
-        <location filename="../src/MainWindow.cpp" line="28569"/>
-        <location filename="../src/MainWindow.cpp" line="29586"/>
+        <location filename="../src/MainWindow.cpp" line="18080"/>
+        <location filename="../src/MainWindow.cpp" line="28573"/>
+        <location filename="../src/MainWindow.cpp" line="29590"/>
         <source>Running Target diagnostics…</source>
         <translation>Suoritetaan kohdediagnostiikkaa…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18075"/>
-        <location filename="../src/MainWindow.cpp" line="28569"/>
-        <location filename="../src/MainWindow.cpp" line="29586"/>
+        <location filename="../src/MainWindow.cpp" line="18079"/>
+        <location filename="../src/MainWindow.cpp" line="28573"/>
+        <location filename="../src/MainWindow.cpp" line="29590"/>
         <source>Running Host diagnostics…</source>
         <translation>Running Host diagnostiikka…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28652"/>
-        <location filename="../src/MainWindow.cpp" line="28769"/>
-        <location filename="../src/MainWindow.cpp" line="29003"/>
-        <location filename="../src/MainWindow.cpp" line="29680"/>
+        <location filename="../src/MainWindow.cpp" line="28656"/>
+        <location filename="../src/MainWindow.cpp" line="28773"/>
+        <location filename="../src/MainWindow.cpp" line="29007"/>
+        <location filename="../src/MainWindow.cpp" line="29684"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
         <translation>Hylättiin %1-diagnostiikka, koska aktiivinen sovellusalue muuttui pyynnön ollessa käynnissä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28661"/>
-        <location filename="../src/MainWindow.cpp" line="28774"/>
-        <location filename="../src/MainWindow.cpp" line="29008"/>
-        <location filename="../src/MainWindow.cpp" line="29690"/>
+        <location filename="../src/MainWindow.cpp" line="28665"/>
+        <location filename="../src/MainWindow.cpp" line="28778"/>
+        <location filename="../src/MainWindow.cpp" line="29012"/>
+        <location filename="../src/MainWindow.cpp" line="29694"/>
         <source>scope changed during diagnostics</source>
         <translation>diagnostiikan aikana muuttunut soveltamisala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28682"/>
-        <location filename="../src/MainWindow.cpp" line="28796"/>
+        <location filename="../src/MainWindow.cpp" line="28686"/>
+        <location filename="../src/MainWindow.cpp" line="28800"/>
         <source>Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Käyttäjän tekemä diagnostiikka; tämän soveltamisalan välimuistissa olevat todisteet mitätöitiin. Tee diagnostiikka uudelleen ennen korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28693"/>
+        <location filename="../src/MainWindow.cpp" line="28697"/>
         <source>The multi-section diagnostics regeneration failed; the requested sections stay stale.</source>
         <translation>Moniosainen diagnostiikka regeneraatio epäonnistui; vaaditut osiot pysyvät jumissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28725"/>
-        <location filename="../src/MainWindow.cpp" line="28856"/>
-        <location filename="../src/MainWindow.cpp" line="29194"/>
+        <location filename="../src/MainWindow.cpp" line="28729"/>
+        <location filename="../src/MainWindow.cpp" line="28860"/>
+        <location filename="../src/MainWindow.cpp" line="29198"/>
         <source>%1 diagnostic run: %2</source>
         <translation>%1-diagnostiikka: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12776"/>
-        <location filename="../src/MainWindow.cpp" line="13079"/>
-        <location filename="../src/MainWindow.cpp" line="28653"/>
-        <location filename="../src/MainWindow.cpp" line="28726"/>
-        <location filename="../src/MainWindow.cpp" line="28770"/>
-        <location filename="../src/MainWindow.cpp" line="28857"/>
-        <location filename="../src/MainWindow.cpp" line="28962"/>
-        <location filename="../src/MainWindow.cpp" line="29004"/>
-        <location filename="../src/MainWindow.cpp" line="29194"/>
-        <location filename="../src/MainWindow.cpp" line="29681"/>
-        <location filename="../src/MainWindow.cpp" line="29728"/>
-        <location filename="../src/MainWindow.cpp" line="29940"/>
+        <location filename="../src/MainWindow.cpp" line="12780"/>
+        <location filename="../src/MainWindow.cpp" line="13083"/>
+        <location filename="../src/MainWindow.cpp" line="28657"/>
+        <location filename="../src/MainWindow.cpp" line="28730"/>
+        <location filename="../src/MainWindow.cpp" line="28774"/>
+        <location filename="../src/MainWindow.cpp" line="28861"/>
+        <location filename="../src/MainWindow.cpp" line="28966"/>
+        <location filename="../src/MainWindow.cpp" line="29008"/>
+        <location filename="../src/MainWindow.cpp" line="29198"/>
+        <location filename="../src/MainWindow.cpp" line="29685"/>
+        <location filename="../src/MainWindow.cpp" line="29732"/>
+        <location filename="../src/MainWindow.cpp" line="29944"/>
         <source>Target</source>
         <translation>Kohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8652"/>
+        <location filename="../src/MainWindow.cpp" line="8656"/>
         <source>Ordinary repairs need a non-host target; the host uses its own maintenance mode.</source>
         <translation>Tavalliset korjaukset edellyttävät muuta kuin isäntäkohdetta; isäntä käyttää omaa huoltotilaansa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9197"/>
+        <location filename="../src/MainWindow.cpp" line="9201"/>
         <source>End the privileged session and close Boot Bitch-owned LUKS mappings.</source>
         <translation>Päätä etuoikeutettu istunto ja sulje Boot Bitch-omistettu LUKS kuvat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9362"/>
+        <location filename="../src/MainWindow.cpp" line="9366"/>
         <source>Restore the host&apos;s default boot entry and make it default.</source>
         <translation>Palauta isännän oletuskäynnistysmerkintä ja tee siitä oletus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9481"/>
+        <location filename="../src/MainWindow.cpp" line="9485"/>
         <source>No repair target committed; rows are inspection-only until Select Target.</source>
         <translation>Korjaa kohdetta ei ole tehty; rivit ovat vain tarkastus, kunnes Valitse kohde.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9554"/>
-        <location filename="../src/MainWindow.cpp" line="15435"/>
+        <location filename="../src/MainWindow.cpp" line="9558"/>
+        <location filename="../src/MainWindow.cpp" line="15439"/>
         <source>Best component visible before privileged probing.</source>
         <translation>Paras komponentti näkyvissä ennen etuoikeutettua etsintää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9691"/>
+        <location filename="../src/MainWindow.cpp" line="9695"/>
         <source>Read or edit the selected target configuration file.</source>
         <translation>Lue tai muokkaa valittua kohdeasetustiedostoa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9821"/>
+        <location filename="../src/MainWindow.cpp" line="9825"/>
         <source>Copy the diagnostic results to the clipboard.</source>
         <translation>Kopioi vianmääritystulokset leikepöydälle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9822"/>
+        <location filename="../src/MainWindow.cpp" line="9826"/>
         <source>Save the diagnostic results to a file.</source>
         <translation>Tallenna diagnostiset tulokset tiedostoon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9963"/>
-        <location filename="../src/MainWindow.cpp" line="10331"/>
+        <location filename="../src/MainWindow.cpp" line="9967"/>
+        <location filename="../src/MainWindow.cpp" line="10335"/>
         <source>Reboot the host after confirmation; all users are signed out.</source>
         <translation>Käynnistä isäntä uudelleen vahvistuksen jälkeen; kaikki käyttäjät ovat kirjautuneet ulos.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10333"/>
+        <location filename="../src/MainWindow.cpp" line="10337"/>
         <source>Hide the reminder until Host Maintenance is re-entered.</source>
         <translation>Piilota muistutus, kunnes isäntähuolto palaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10502"/>
+        <location filename="../src/MainWindow.cpp" line="10506"/>
         <source>Run a read-only rollback preflight, then promote a writable copy to @.</source>
         <translation>Suorita lukuavainrollback ennen lentoa, sitten promote kirjoitettava kopio @.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10710"/>
-        <location filename="../src/MainWindow.cpp" line="10730"/>
+        <location filename="../src/MainWindow.cpp" line="10714"/>
+        <location filename="../src/MainWindow.cpp" line="10734"/>
         <source>Kernel: %1</source>
         <translation>Ytimen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10713"/>
-        <location filename="../src/MainWindow.cpp" line="10733"/>
+        <location filename="../src/MainWindow.cpp" line="10717"/>
+        <location filename="../src/MainWindow.cpp" line="10737"/>
         <source>Initramfs: %1</source>
         <translation>Initramfs: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10716"/>
+        <location filename="../src/MainWindow.cpp" line="10720"/>
         <source>This entry is the current extlinux default.</source>
         <translation>Tämä merkintä on nykyinen extlinux-oletus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11189"/>
-        <location filename="../src/MainWindow.cpp" line="11421"/>
-        <location filename="../src/MainWindow.cpp" line="11552"/>
+        <location filename="../src/MainWindow.cpp" line="11193"/>
+        <location filename="../src/MainWindow.cpp" line="11425"/>
+        <location filename="../src/MainWindow.cpp" line="11556"/>
         <source>Boot menu</source>
         <translation>Käynnistysvalikko</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11191"/>
+        <location filename="../src/MainWindow.cpp" line="11195"/>
         <source>Switch between the UEFI/UKI firmware entries and the read-only boot menu.</source>
         <translation>Vaihda UEFI/UKI-ohjelmistosyötteiden ja vain luettavan käynnistysvalikon välillä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11285"/>
-        <location filename="../src/MainWindow.cpp" line="11437"/>
-        <location filename="../src/MainWindow.cpp" line="12778"/>
-        <location filename="../src/MainWindow.cpp" line="13081"/>
+        <location filename="../src/MainWindow.cpp" line="11289"/>
+        <location filename="../src/MainWindow.cpp" line="11441"/>
+        <location filename="../src/MainWindow.cpp" line="12782"/>
+        <location filename="../src/MainWindow.cpp" line="13085"/>
         <source>Save</source>
         <translation>Tallenna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11411"/>
+        <location filename="../src/MainWindow.cpp" line="11415"/>
         <source>Switch the view selector to Boot menu to list the current scope&apos;s boot menu read-only.</source>
         <translation>Vaihda näkymän valitsija Boot-valikkoon luetellaksesi nykyisen komennon käynnistysvalikon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11781"/>
+        <location filename="../src/MainWindow.cpp" line="11785"/>
         <source>No UEFI firmware boot entries were found — this system is BIOS/legacy or lacks efibootmgr, so there is no firmware boot order to manage.</source>
         <translation>Ei UEFI firmware boot-merkintöjä löytyi ... tämä järjestelmä on BIOS/legacy tai puuttuu efibootmgr, joten ei ole firmware boot-järjestyksessä hallita.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11824"/>
+        <location filename="../src/MainWindow.cpp" line="11828"/>
         <source>Loading boot menu</source>
         <translation>Ladataan aloitusvalikkoa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11842"/>
-        <location filename="../src/MainWindow.cpp" line="11862"/>
-        <location filename="../src/MainWindow.cpp" line="11923"/>
-        <location filename="../src/MainWindow.cpp" line="11957"/>
+        <location filename="../src/MainWindow.cpp" line="11846"/>
+        <location filename="../src/MainWindow.cpp" line="11866"/>
+        <location filename="../src/MainWindow.cpp" line="11927"/>
+        <location filename="../src/MainWindow.cpp" line="11961"/>
         <source>List boot menu</source>
         <translation>Listan käynnistysvalikko</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11884"/>
+        <location filename="../src/MainWindow.cpp" line="11888"/>
         <source>The boot menu could not be loaded. See Logs for details.</source>
         <translation>Alkuvalikkoa ei voitu ladata. Katso lisätietoja lokeista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11997"/>
+        <location filename="../src/MainWindow.cpp" line="12001"/>
         <source>No boot menu entries were found.</source>
         <translation>Alkuvalikkoa ei löytynyt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11947"/>
-        <location filename="../src/MainWindow.cpp" line="11979"/>
-        <location filename="../src/MainWindow.cpp" line="12017"/>
+        <location filename="../src/MainWindow.cpp" line="11951"/>
+        <location filename="../src/MainWindow.cpp" line="11983"/>
+        <location filename="../src/MainWindow.cpp" line="12021"/>
         <source>Loaded %1 boot menu entries.</source>
         <translation>Ladattu %1- käynnistysvalikko.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12081"/>
+        <location filename="../src/MainWindow.cpp" line="12085"/>
         <source>Renamed to &quot;%1&quot; — Save applies it.</source>
         <translation>Nimetty &quot;%1&quot;:ksi Tallenna soveltaa sitä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12448"/>
+        <location filename="../src/MainWindow.cpp" line="12452"/>
         <source>Boot menu on %1</source>
         <translation>Käynnistysvalikko %1: llä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12470"/>
+        <location filename="../src/MainWindow.cpp" line="12474"/>
         <source>%1 boot menu entries loaded read-only.</source>
         <translation>%1- käynnistysvalikko ladattu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12473"/>
+        <location filename="../src/MainWindow.cpp" line="12477"/>
         <source>%1 boot menu viewing is available. Load Menu to list the boot menu read-only.</source>
         <translation>%1-valikon katselu on saatavilla. Lataa valikko luetellaksesi vain aloitusvalikon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12483"/>
+        <location filename="../src/MainWindow.cpp" line="12487"/>
         <source>%1 firmware boot entries loaded. Reorder rows, edit labels or mark an entry for deletion, then Save to apply all changes.</source>
         <translation>%1-ohjelmiston käynnistysmerkinnät ladattu. Tilaa rivit uudelleen, muokkaa tarroja tai merkitse poistomerkintä, sitten Tallenna kaikkien muutosten soveltaminen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12516"/>
+        <location filename="../src/MainWindow.cpp" line="12520"/>
         <source>Load the %1 boot menu read-only.</source>
         <translation>Lataa %1-käynnistysvalikko.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12610"/>
+        <location filename="../src/MainWindow.cpp" line="12614"/>
         <source>No pending firmware boot entry changes. Reorder rows, edit labels or mark an entry for deletion first.</source>
         <translation>Firmaohjelmiston käynnistys ei muutu. Tilaa rivit uudelleen, muokkaa tarroja tai merkitse ensin poistomerkintä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12699"/>
+        <location filename="../src/MainWindow.cpp" line="12703"/>
         <source>Save firmware boot entry changes unavailable</source>
         <translation>Tallenna firmware boot entry muutoksia ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12703"/>
+        <location filename="../src/MainWindow.cpp" line="12707"/>
         <source>Load boot entries before saving changes.</source>
         <translation>Lataa käynnistysmerkinnät ennen muutosten tallentamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12717"/>
+        <location filename="../src/MainWindow.cpp" line="12721"/>
         <source>No pending firmware boot entry changes to save.</source>
         <translation>Ei odottavia firmwaren käynnistysmuutoksia tallennettavaksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12759"/>
+        <location filename="../src/MainWindow.cpp" line="12763"/>
         <source>Reorder firmware boot order to: %1</source>
         <translation>Tilaa firmware-käynnistystilaus uudelleen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12763"/>
+        <location filename="../src/MainWindow.cpp" line="12767"/>
         <source>Delete Boot%1 (%2)</source>
         <translation>Poista Boot%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12769"/>
+        <location filename="../src/MainWindow.cpp" line="12773"/>
         <source>Rename Boot%1 (%2) to &quot;%3&quot;</source>
         <translation>Nimeä Boot%1 (%2) uudelleen &quot;%3&quot;:ksi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12774"/>
+        <location filename="../src/MainWindow.cpp" line="12778"/>
         <source>Save firmware boot entry changes</source>
         <translation>Tallenna firmware-käynnistysmuutokset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12773"/>
+        <location filename="../src/MainWindow.cpp" line="12777"/>
         <source>Apply all pending firmware boot entry changes?</source>
         <translation>Toteuttaa kaikki vireillä olevat firmware-käynnistysmuutokset?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12775"/>
+        <location filename="../src/MainWindow.cpp" line="12779"/>
         <source>%1 disk: %2
 Root: %3
 
@@ -13914,59 +13919,59 @@ Juuri: %3
 Jokainen muutos kulkee todennetun auttaja, joka tarkistaa tietueen uudelleen, kirjoittaa sen, lukee sen takaisin ja palauttaa edellisen tilan mahdolliset eroavuudet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12776"/>
-        <location filename="../src/MainWindow.cpp" line="13079"/>
-        <location filename="../src/MainWindow.cpp" line="14208"/>
-        <location filename="../src/MainWindow.cpp" line="28653"/>
-        <location filename="../src/MainWindow.cpp" line="28726"/>
-        <location filename="../src/MainWindow.cpp" line="28770"/>
-        <location filename="../src/MainWindow.cpp" line="28857"/>
-        <location filename="../src/MainWindow.cpp" line="28962"/>
-        <location filename="../src/MainWindow.cpp" line="29004"/>
-        <location filename="../src/MainWindow.cpp" line="29194"/>
-        <location filename="../src/MainWindow.cpp" line="29681"/>
-        <location filename="../src/MainWindow.cpp" line="29728"/>
-        <location filename="../src/MainWindow.cpp" line="29940"/>
+        <location filename="../src/MainWindow.cpp" line="12780"/>
+        <location filename="../src/MainWindow.cpp" line="13083"/>
+        <location filename="../src/MainWindow.cpp" line="14212"/>
+        <location filename="../src/MainWindow.cpp" line="28657"/>
+        <location filename="../src/MainWindow.cpp" line="28730"/>
+        <location filename="../src/MainWindow.cpp" line="28774"/>
+        <location filename="../src/MainWindow.cpp" line="28861"/>
+        <location filename="../src/MainWindow.cpp" line="28966"/>
+        <location filename="../src/MainWindow.cpp" line="29008"/>
+        <location filename="../src/MainWindow.cpp" line="29198"/>
+        <location filename="../src/MainWindow.cpp" line="29685"/>
+        <location filename="../src/MainWindow.cpp" line="29732"/>
+        <location filename="../src/MainWindow.cpp" line="29944"/>
         <source>Host</source>
         <translation>Isäntä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12797"/>
+        <location filename="../src/MainWindow.cpp" line="12801"/>
         <source>Save firmware boot order</source>
         <translation>Tallenna firmware-käynnistystilaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12819"/>
+        <location filename="../src/MainWindow.cpp" line="12823"/>
         <source>reorder: %1</source>
         <translation>uudelleenjärjestäminen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12848"/>
+        <location filename="../src/MainWindow.cpp" line="12852"/>
         <source>delete Boot%1: %2</source>
         <translation>Poista Boot%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12878"/>
+        <location filename="../src/MainWindow.cpp" line="12882"/>
         <source>rename Boot%1: %2</source>
         <translation>Boot%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12908"/>
+        <location filename="../src/MainWindow.cpp" line="12912"/>
         <source>Firmware boot entry changes saved.</source>
         <translation>Firmware-käynnistyksen muutokset tallennettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12933"/>
+        <location filename="../src/MainWindow.cpp" line="12937"/>
         <source>Firmware boot entry changes failed: %1</source>
         <translation>Firmware-käynnistystietojen muutokset epäonnistuivat: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12935"/>
+        <location filename="../src/MainWindow.cpp" line="12939"/>
         <source>Firmware boot entry changes failed</source>
         <translation>Firmwaren käynnistysmuutos epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12935"/>
+        <location filename="../src/MainWindow.cpp" line="12939"/>
         <source>One or more firmware boot entry changes failed:
 %1
 
@@ -13977,957 +13982,957 @@ Pending changes were kept so you can retry. Full helper output is available in L
 Odotettaessa muutoksia pidettiin, jotta voit yrittää uudelleen. Täysi apuri tuloste on saatavilla lokeissa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13194"/>
+        <location filename="../src/MainWindow.cpp" line="13198"/>
         <source>Deletion of Boot%1 cancelled.</source>
         <translation>Boot%1:n poisto peruttu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13201"/>
+        <location filename="../src/MainWindow.cpp" line="13205"/>
         <source>Boot%1 marked for deletion — press Save to apply.</source>
         <translation>Boot%1 merkitty poistettavaksi paina Tallenna käyttää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13262"/>
+        <location filename="../src/MainWindow.cpp" line="13266"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
         <translation>Boot%1 uudelleennimeä vaiheistettu paina Tallenna soveltaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13427"/>
+        <location filename="../src/MainWindow.cpp" line="13431"/>
         <source>Clear the command output window.</source>
         <translation>Tyhjennä komennon lähtöikkuna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13539"/>
-        <location filename="../src/MainWindow.cpp" line="23263"/>
+        <location filename="../src/MainWindow.cpp" line="13543"/>
+        <location filename="../src/MainWindow.cpp" line="23267"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
         <translation>Kopioi lavastetut kohteet ja varmista ne; samannimiset kohteet korvataan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13648"/>
+        <location filename="../src/MainWindow.cpp" line="13652"/>
         <source>Smart mode validates UID/GID mapping and falls back to the destination owner.</source>
         <translation>Älytila validoi UID/GID-kartoituksen ja palaa määränpään omistajalle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13842"/>
+        <location filename="../src/MainWindow.cpp" line="13846"/>
         <source>Save the application log to a file.</source>
         <translation>Tallenna sovellusloki tiedostoon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13843"/>
+        <location filename="../src/MainWindow.cpp" line="13847"/>
         <source>Clear the on-screen action register.</source>
         <translation>Tyhjennä näytön toimintarekisteri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13878"/>
+        <location filename="../src/MainWindow.cpp" line="13882"/>
         <source>Start a new session log file.</source>
         <translation>Käynnistä uusi istuntolokitiedosto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13879"/>
+        <location filename="../src/MainWindow.cpp" line="13883"/>
         <source>Delete the selected session log.</source>
         <translation>Poista valittu istuntoloki.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13880"/>
+        <location filename="../src/MainWindow.cpp" line="13884"/>
         <source>Refresh the session log list.</source>
         <translation>Päivitä istuntolokiluettelo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13910"/>
+        <location filename="../src/MainWindow.cpp" line="13914"/>
         <source>Fuzzy filter; a term starting with @ selects a whole diagnostic section.</source>
         <translation>Fuzzy suodatin; termi alkaen @ valitsee koko diagnostinen osio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13936"/>
+        <location filename="../src/MainWindow.cpp" line="13940"/>
         <source>Filter the log by entry kind.</source>
         <translation>Suodata loki maahantulon lajikohtaisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14133"/>
+        <location filename="../src/MainWindow.cpp" line="14137"/>
         <source>Read-only check of root, /boot, ESP and /home, then per-device repair.</source>
         <translation>Lue vain juuri, /boot, ESP ja / kotiin, sitten per-laite korjaus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14107"/>
+        <location filename="../src/MainWindow.cpp" line="14111"/>
         <source>Regenerate cached diagnostics after repairs or target changes.</source>
         <translation>Uudista välimuistidiagnostiikka korjausten tai kohdemuutosten jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14367"/>
+        <location filename="../src/MainWindow.cpp" line="14371"/>
         <source>Re-probe the available repair capabilities.</source>
         <translation>Suorita uudelleen käytettävissä olevat korjausominaisuudet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8062"/>
+        <location filename="../src/MainWindow.cpp" line="8066"/>
         <source>Number of the action (0 = Abort)</source>
         <translation>Toimenpiteen määrä (0 = Keskeytys)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19378"/>
+        <location filename="../src/MainWindow.cpp" line="19382"/>
         <source>Committed repair target: %1</source>
         <translation>Sitoutunut korjaus tavoite: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19463"/>
+        <location filename="../src/MainWindow.cpp" line="19467"/>
         <source>List host root snapshots read-only.</source>
         <translation>Listaa juurikuvat vain luettavaksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19464"/>
+        <location filename="../src/MainWindow.cpp" line="19468"/>
         <source>List root snapshots read-only.</source>
         <translation>Lue vain juurikuvat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19498"/>
+        <location filename="../src/MainWindow.cpp" line="19502"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the boot stack.</source>
         <translation>Validoidaan varasuunnitelma, edistetään kirjoitettava kopio @, ja sovittaa boot pino.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19499"/>
+        <location filename="../src/MainWindow.cpp" line="19503"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the bootloader.</source>
         <translation>Validoida varasuunnitelma, mainostaa kirjoitettava kopio @, ja sovittaa bootloader.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20260"/>
+        <location filename="../src/MainWindow.cpp" line="20264"/>
         <source>Snapshot #%1 · %2</source>
         <translation>Snapshot #%1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23148"/>
-        <location filename="../src/MainWindow.cpp" line="23224"/>
+        <location filename="../src/MainWindow.cpp" line="23152"/>
+        <location filename="../src/MainWindow.cpp" line="23228"/>
         <source>Absolute path inside the repaired system, e.g. /home/user/document.txt.</source>
         <translation>Absoluuttinen polku korjattuun järjestelmään, esim. /home/user/document.txt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23177"/>
-        <location filename="../src/MainWindow.cpp" line="23243"/>
+        <location filename="../src/MainWindow.cpp" line="23181"/>
+        <location filename="../src/MainWindow.cpp" line="23247"/>
         <source>Browse read-only and choose an absolute destination path.</source>
         <translation>Selaa vain lukea ja valitse ehdoton kohde polku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23938"/>
+        <location filename="../src/MainWindow.cpp" line="23942"/>
         <source>Commands stay disabled until diagnostics generation completes.</source>
         <translation>Komennot pysyvät poissa käytöstä, kunnes diagnostiikka on valmis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26589"/>
+        <location filename="../src/MainWindow.cpp" line="26593"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
         <translation>Palauta isännän %1 ja aseta se ensin BootOrder:ään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26590"/>
+        <location filename="../src/MainWindow.cpp" line="26594"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
         <translation>Palauta isännän %1 ja tee siitä oletus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28911"/>
+        <location filename="../src/MainWindow.cpp" line="28915"/>
         <source>A privileged operation is already running; the diagnostic was not started. Try again when it finishes.</source>
         <translation>Etuoikeutettu operaatio on jo käynnissä; diagnoosia ei aloitettu. Yritä uudelleen, kun se loppuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28927"/>
-        <location filename="../src/MainWindow.cpp" line="29454"/>
+        <location filename="../src/MainWindow.cpp" line="28931"/>
+        <location filename="../src/MainWindow.cpp" line="29458"/>
         <source>Host diagnostic refused: %1</source>
         <translation>Isännän vianmääritys hylätty: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24807"/>
-        <location filename="../src/MainWindow.cpp" line="24890"/>
-        <location filename="../src/MainWindow.cpp" line="28931"/>
-        <location filename="../src/MainWindow.cpp" line="29458"/>
+        <location filename="../src/MainWindow.cpp" line="24811"/>
+        <location filename="../src/MainWindow.cpp" line="24894"/>
+        <location filename="../src/MainWindow.cpp" line="28935"/>
+        <location filename="../src/MainWindow.cpp" line="29462"/>
         <source>Host Maintenance required</source>
         <translation>Huolto vaaditaan</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29211"/>
-        <location filename="../src/MainWindow.cpp" line="29468"/>
+        <location filename="../src/MainWindow.cpp" line="29215"/>
+        <location filename="../src/MainWindow.cpp" line="29472"/>
         <source>No repair target selected</source>
         <translation>Korjaa kohdetta ei ole valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29218"/>
+        <location filename="../src/MainWindow.cpp" line="29222"/>
         <source>Read target configuration</source>
         <translation>Lue kohteen asetukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29222"/>
+        <location filename="../src/MainWindow.cpp" line="29226"/>
         <source>Configuration unavailable</source>
         <translation>Asetukset eivät ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29233"/>
+        <location filename="../src/MainWindow.cpp" line="29237"/>
         <source>Edit target %1</source>
         <translation>Muokkaa kohdetta %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29236"/>
+        <location filename="../src/MainWindow.cpp" line="29240"/>
         <source>Edit this target file through the guarded administrator helper. A successful save invalidates cached diagnostics; rerun diagnostics before repair. Generated files such as /boot/grub/grub.cfg may be replaced by the next bootloader update.</source>
         <translation>Muokkaa tätä kohdetiedostoa vartioidun järjestelmänvalvojan avulla. Onnistunut säästää mitätöi välimuistin diagnostiikka; uudelleen diagnostiikka ennen korjausta. Luodut tiedostot, kuten /boot/grub/grub.cfg, voidaan korvata seuraavalla bootloader-päivityksellä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29252"/>
+        <location filename="../src/MainWindow.cpp" line="29256"/>
         <source>Save Target File</source>
         <translation>Tallenna kohdetiedosto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29256"/>
-        <location filename="../src/MainWindow.cpp" line="29295"/>
+        <location filename="../src/MainWindow.cpp" line="29260"/>
+        <location filename="../src/MainWindow.cpp" line="29299"/>
         <source>Write target configuration</source>
         <translation>Kirjoita kohdeasetukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29257"/>
+        <location filename="../src/MainWindow.cpp" line="29261"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Kirjoittaa muokatun sisällön %1? Tämä muuttaa korjauskohdetta ja mitätöi välimuistin diagnostiikan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29268"/>
+        <location filename="../src/MainWindow.cpp" line="29272"/>
         <source>Configuration write refused</source>
         <translation>Asetusten kirjoittaminen hylättiin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29268"/>
+        <location filename="../src/MainWindow.cpp" line="29272"/>
         <source>The edited content contains NUL bytes; the guarded write refuses it.</source>
         <translation>Editoitu sisältö sisältää NUL tavuja; vartioitu kirjoitus kieltäytyy siitä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29273"/>
+        <location filename="../src/MainWindow.cpp" line="29277"/>
         <source>File too large</source>
         <translation>Tiedosto liian suuri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29273"/>
+        <location filename="../src/MainWindow.cpp" line="29277"/>
         <source>The edited file is larger than 1 MiB; the guarded write refuses it. Edit the file from a console instead.</source>
         <translation>Editoitu tiedosto on suurempi kuin 1 MiB; vartioitu kirjoitus kieltäytyy siitä. Muokkaa tiedostoa konsolista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29278"/>
+        <location filename="../src/MainWindow.cpp" line="29282"/>
         <source>Configuration write unavailable</source>
         <translation>Asetuksen kirjoitusta ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29278"/>
+        <location filename="../src/MainWindow.cpp" line="29282"/>
         <source>The edited content could not be written to a private temporary file in the application log directory; the write was not started.</source>
         <translation>Muokkattua sisältöä ei voitu kirjoittaa sovelluslokihakemistossa olevaan väliaikaiseen tiedostoon; kirjoitusta ei aloitettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29306"/>
+        <location filename="../src/MainWindow.cpp" line="29310"/>
         <source>Configuration write failed</source>
         <translation>Asetuksen kirjoitus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29314"/>
+        <location filename="../src/MainWindow.cpp" line="29318"/>
         <source>target configuration edited: %1. Regenerate diagnostics before the next repair.</source>
         <translation>kohdeasetus muokattu: %1. Uusi diagnostiikka ennen seuraavaa korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29327"/>
+        <location filename="../src/MainWindow.cpp" line="29331"/>
         <source>Configuration saved</source>
         <translation>Asetukset tallennettu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29435"/>
+        <location filename="../src/MainWindow.cpp" line="29439"/>
         <source>The full diagnostic report is already running; results appear when it completes.</source>
         <translation>Koko diagnostinen raportti on jo käynnissä; tulokset näkyvät, kun se valmistuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29439"/>
+        <location filename="../src/MainWindow.cpp" line="29443"/>
         <source>Full diagnostics will run after the current diagnostic finishes.</source>
         <translation>Täydellinen diagnostiikka suoritetaan nykyisten diagnostisten viimeistelyjen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29468"/>
+        <location filename="../src/MainWindow.cpp" line="29472"/>
         <source>Select a repair target in Systems, or enter Host Maintenance for running-host diagnostics.</source>
         <translation>Valitse järjestelmäkorjauksen kohde tai syötä isännän diagnostiikkaa varten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29730"/>
+        <location filename="../src/MainWindow.cpp" line="29734"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
         <translation>Aloitetaan kaikki saatavilla olevat luku-vain diagnostiikat (%1-laajuus).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29751"/>
+        <location filename="../src/MainWindow.cpp" line="29755"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
         <translation>Kaikki saatavilla olevat vain diagnostiset yhteenvetoja luotu ja välimuistissa diagnostinen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29752"/>
+        <location filename="../src/MainWindow.cpp" line="29756"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
         <translation>Suorita Kaikki diagnostiikka epäonnistui; epäonnistui ulostulo ei välimuistissa kuin onnistunut diagnostinen tiedot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29901"/>
+        <location filename="../src/MainWindow.cpp" line="29905"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
         <translation>Automaattinen luku-vain diagnostiikan regeneraatio lykätään kunnes käynnissä etuoikeutettu toiminta päättyy (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29931"/>
+        <location filename="../src/MainWindow.cpp" line="29935"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
         <translation>Automaattinen diagnostiikka regeneraatio on vireillä, kunnes järjestelmänvalvojan valtuutus on käytössä (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29939"/>
+        <location filename="../src/MainWindow.cpp" line="29943"/>
         <source>%1 diagnostics queued — waiting for administrator authorization…</source>
         <translation>%1 diagnostiikka jonossa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29956"/>
+        <location filename="../src/MainWindow.cpp" line="29960"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
         <translation>Automaattinen diagnostiikka regeneraatio %1:n jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30036"/>
+        <location filename="../src/MainWindow.cpp" line="30040"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
         <translation>Automaattisesti regeneroiva luku-vain diagnostiikka (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30037"/>
+        <location filename="../src/MainWindow.cpp" line="30041"/>
         <source>stale evidence</source>
         <translation>Vanhat todisteet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30040"/>
+        <location filename="../src/MainWindow.cpp" line="30044"/>
         <source>Regenerating read-only diagnostics…</source>
         <translation>Regenerointi vain lukudiagnostiikka…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30078"/>
+        <location filename="../src/MainWindow.cpp" line="30082"/>
         <source>Read-only diagnostics regenerated automatically.</source>
         <translation>Vain lukudiagnostiikka regeneroitu automaattisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30079"/>
+        <location filename="../src/MainWindow.cpp" line="30083"/>
         <source>Automatic diagnostics regeneration did not complete; repair actions remain disabled until diagnostics are regenerated.</source>
         <translation>Automaattinen diagnostiikan regenerointi ei valmistunut; korjaustoimet pysyvät poissa käytöstä kunnes diagnostiikka on uusittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30083"/>
+        <location filename="../src/MainWindow.cpp" line="30087"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
         <translation>Automaattinen lukudiagnostiikka regeneraatio valmis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30084"/>
+        <location filename="../src/MainWindow.cpp" line="30088"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
         <translation>Automaattinen lukudiagnostiikan regeneraatio epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30195"/>
+        <location filename="../src/MainWindow.cpp" line="30199"/>
         <source>Diagnostic results copied</source>
         <translation>Diagnostiset tulokset kopioitu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30196"/>
+        <location filename="../src/MainWindow.cpp" line="30200"/>
         <source>Diagnostic results copied to the clipboard.</source>
         <translation>Diagnostiset tulokset kopioitu leikepöydälle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30220"/>
+        <location filename="../src/MainWindow.cpp" line="30224"/>
         <source>Unable to save diagnostics</source>
         <translation>Diagnostiikkaa ei voitu tallentaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30226"/>
+        <location filename="../src/MainWindow.cpp" line="30230"/>
         <source>Diagnostics saved to %1</source>
         <translation>%1: lle tallennetut diagnostiikat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30235"/>
+        <location filename="../src/MainWindow.cpp" line="30239"/>
         <source>Save application log</source>
         <translation>Tallenna sovellusloki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30244"/>
+        <location filename="../src/MainWindow.cpp" line="30248"/>
         <source>Unable to save log</source>
         <translation>Lokia ei voitu tallentaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30252"/>
+        <location filename="../src/MainWindow.cpp" line="30256"/>
         <source>Log saved to %1</source>
         <translation>Loki tallennettu %1: lle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30291"/>
+        <location filename="../src/MainWindow.cpp" line="30295"/>
         <source>Action register cleared. No persistent target logs were modified.</source>
         <translation>Toimintarekisteri tarkastettu. Pysyviä kohdelokeja ei muutettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30357"/>
-        <location filename="../src/MainWindow.cpp" line="31212"/>
+        <location filename="../src/MainWindow.cpp" line="30361"/>
+        <location filename="../src/MainWindow.cpp" line="31216"/>
         <source> · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30385"/>
+        <location filename="../src/MainWindow.cpp" line="30389"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31138"/>
+        <location filename="../src/MainWindow.cpp" line="31142"/>
         <source>Session log %1 generated %2</source>
         <translation>Istunnon loki %1 luotu %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31204"/>
+        <location filename="../src/MainWindow.cpp" line="31208"/>
         <source>Current session</source>
         <translation>Nykyinen istunto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31208"/>
+        <location filename="../src/MainWindow.cpp" line="31212"/>
         <source>Current session — not started</source>
         <translation>Nykyinen istunto ei alkanut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27588"/>
-        <location filename="../src/MainWindow.cpp" line="27597"/>
-        <location filename="../src/MainWindow.cpp" line="27602"/>
-        <location filename="../src/MainWindow.cpp" line="31210"/>
+        <location filename="../src/MainWindow.cpp" line="27592"/>
+        <location filename="../src/MainWindow.cpp" line="27601"/>
+        <location filename="../src/MainWindow.cpp" line="27606"/>
+        <location filename="../src/MainWindow.cpp" line="31214"/>
         <source> — %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22659"/>
+        <location filename="../src/MainWindow.cpp" line="22663"/>
         <source>Requesting an explicit running-host reboot.</source>
         <translation>Pyydän välitöntä juoksu-isännän uudelleenkäynnistystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27733"/>
+        <location filename="../src/MainWindow.cpp" line="27737"/>
         <source>%1 aborted — %2</source>
         <translation>%1 keskeytti %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31277"/>
+        <location filename="../src/MainWindow.cpp" line="31281"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
         <translation>Katselen aiemman istunnon loki %1 ... luotu %2... Lue vain</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31302"/>
+        <location filename="../src/MainWindow.cpp" line="31306"/>
         <source>Started a new session log; earlier files remain available in the session list.</source>
         <translation>Aloitti uuden istuntolokin; aikaisemmat tiedostot pysyvät saatavilla istuntoluettelossa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31378"/>
+        <location filename="../src/MainWindow.cpp" line="31382"/>
         <source>Note:</source>
         <translation>Huom:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31417"/>
-        <location filename="../src/MainWindow.cpp" line="31430"/>
+        <location filename="../src/MainWindow.cpp" line="31421"/>
+        <location filename="../src/MainWindow.cpp" line="31434"/>
         <source>NOTE: %1</source>
         <translation>HUOM: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31473"/>
-        <location filename="../src/MainWindow.cpp" line="31510"/>
-        <location filename="../src/MainWindow.cpp" line="31534"/>
+        <location filename="../src/MainWindow.cpp" line="31477"/>
+        <location filename="../src/MainWindow.cpp" line="31514"/>
+        <location filename="../src/MainWindow.cpp" line="31538"/>
         <source>Delete session log</source>
         <translation>Poista istuntoloki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31474"/>
+        <location filename="../src/MainWindow.cpp" line="31478"/>
         <source>Delete %1 permanently? This cannot be undone.</source>
         <translation>Poista %1 pysyvästi? Tätä ei voi perua.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31536"/>
+        <location filename="../src/MainWindow.cpp" line="31540"/>
         <source>Unable to delete %1.</source>
         <translation>%1:ää ei voitu poistaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31540"/>
+        <location filename="../src/MainWindow.cpp" line="31544"/>
         <source>Deleted prior session log %1.</source>
         <translation>Poistettu aiemman istunnon loki %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31593"/>
-        <location filename="../src/MainWindow.cpp" line="31654"/>
+        <location filename="../src/MainWindow.cpp" line="31597"/>
+        <location filename="../src/MainWindow.cpp" line="31658"/>
         <source>Session log retention removed %1 older file(s); at most 20 files / 10 MB are kept.</source>
         <translation>Istuntolokin säilyttäminen poistettu %1 vanhempi tiedostot; enintään 20 tiedostoa / 10 MB pidetään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32444"/>
+        <location filename="../src/MainWindow.cpp" line="32448"/>
         <source>(no matching entries for this filter)</source>
         <translation>(ei täsmääviä merkintöjä tälle suodattimelle)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32541"/>
+        <location filename="../src/MainWindow.cpp" line="32545"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
         <translation>Root-komponentti ei hyväksytty: ratkaistu komponentti %1 tukee suojattua ajojärjestelmää ja pitää %2:n sitoutuneena komponentina.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32551"/>
+        <location filename="../src/MainWindow.cpp" line="32555"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
         <translation>Root-komponenttien varasuunnitelma hylätty: ratkaistua komponenttia %1 ei ole todistettavasti samalla ylimmän tason laitteella kuin %2:ää, vaan %2:ää pidetään sitoutuneena komponenttina.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32560"/>
+        <location filename="../src/MainWindow.cpp" line="32564"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
         <translation>Kohde juurikomponentti vahvistettu etuoikeutettu näyttö: %1 (oli %2). Sitoutunut kohde käyttää nyt ratkaistua osaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32810"/>
+        <location filename="../src/MainWindow.cpp" line="32814"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
         <translation>Boot Bitch:n on oltava erilaisessa Linux-käyttöympäristössä kuin korjattavassa järjestelmässä. Käytä Linux live USB tai toinen Linux asennus eri fyysisellä asemalla. Juokseva isäntä on suojattu tavalliselta korjauskohteen valinnalta, mutta se voidaan nimenomaisesti valita isännän kunnossapidon kautta vartioituun diagnostiikkaan ja tuettuihin huoltovaiheisiin. Diagnostiikka seuraa Systems-sivua: valittu korjausasema, kun isäntähuolto on pois päältä, tai suojattu juoksu isäntä, kun se on aktiivinen. Ensimmäinen juuritoiminta pyytää järjestelmänvalvojan valtuutusta kerran tähän Boot Bitch-ikkunaan; Tiedosto → Lock Administrator istunto päättyy, että auttaja istunto välittömästi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32825"/>
+        <location filename="../src/MainWindow.cpp" line="32829"/>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Boot Bitch %1 &lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32826"/>
+        <location filename="../src/MainWindow.cpp" line="32830"/>
         <source>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Kehikko:&lt;/b&gt; KapteeniMorgan12&lt;/p&gt;&lt;p&gt;Alkuperäinen Qt 6 Linux-hyödyke-ja käynnistyskorjausapuohjelma.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32828"/>
+        <location filename="../src/MainWindow.cpp" line="32832"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Varattu korjaustila: &lt;/b&gt; lukuavain vianmääritys voi tarkastaa joko suojatun ohjauslaitteen tai erikseen valitun korjausaseman. Debian/Ubuntu-perheen korjaukset voidaan suorittaa etuoikeutetun auttajan kautta vahvistuksen jälkeen; isäntähuolto mahdollistaa samat tuetut vaiheet natiivisti aktiivisessa järjestelmässä sen jälkeen, kun isäntähenkilöllisyys ja käynnistysmomentti on toistettu. &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32829"/>
+        <location filename="../src/MainWindow.cpp" line="32833"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Arch-perhejärjestelmät paljastavat taustaprofiloinnin ja suojatun paketin, initramfs:n, GRUB:n ja tavanomaisten EFI:n korjaukset, kun niiden tapahtumakohtaiset esilennot ovat ohi. Fedora/RPM-perhejärjestelmät paljastavat suojatut dnf-pakettitapahtumat, dracut initramfs rakentaa uudelleen, GRUB2:n konfiguraatio ja käynnistyskoodin korjaus sekä järjestelmän GDM-näyttöpolku samasta luotainnäytöstä; muut RPM-perhejärjestelmät pysyvät diagnostiikkaan vain kunnes niiden tapahtumatausta on toteutettu. &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32830"/>
+        <location filename="../src/MainWindow.cpp" line="32834"/>
         <source>&lt;p&gt;The first privileged action authorizes one narrow helper session for the current Boot Bitch window while the Qt GUI remains unprivileged. It can be ended at any time from File → Lock Administrator Session.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ensimmäinen etuoikeutettu toiminto mahdollistaa yhden kapean auttajan istunnon nykyiseen Boot Bitch-ikkunaan, kun Qt-käyttöliittymä on edelleen vailla etuoikeutta. Se voidaan lopettaa milloin tahansa tiedoston → Lock Administrator Session. &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32831"/>
+        <location filename="../src/MainWindow.cpp" line="32835"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
         <translation>&lt;p&gt;LUKS-kohteen lukija, todennettu kaksisuuntainen tiedostokopio, luku-/korjausdiagnostiikka, tapahtumakohtainen Btrfs-kuvakaappausrockback, offline-graafinen kirjautumisten palautus, jakelu-aware EFI/UKI-korjaus ja boot-stack täsmäytys ovat käytössä suojatun apurin kautta. Snapshot-käännös säilyttää edellisen @:n ja palauttaa sen automaattisesti, jos kriittinen kytkinten jälkeinen täsmäytys epäonnistuu. &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34271"/>
-        <location filename="../src/MainWindow.cpp" line="37137"/>
+        <location filename="../src/MainWindow.cpp" line="34275"/>
+        <location filename="../src/MainWindow.cpp" line="37141"/>
         <source>Restore detected graphical login manager</source>
         <translation>Palauta havaittu graafinen kirjautumishallinta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34272"/>
+        <location filename="../src/MainWindow.cpp" line="34276"/>
         <source>Reinstall EFI bootloader</source>
         <translation>Asenna EFI-käynnistin uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34286"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="34290"/>
+        <location filename="../src/MainWindow.cpp" line="36089"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>Asenna Alpine GRUB EFI -kuormaaja uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34288"/>
-        <location filename="../src/MainWindow.cpp" line="36088"/>
+        <location filename="../src/MainWindow.cpp" line="34292"/>
+        <location filename="../src/MainWindow.cpp" line="36092"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Uudista Alpine GRUB -kokoonpano</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34298"/>
-        <location filename="../src/MainWindow.cpp" line="36058"/>
+        <location filename="../src/MainWindow.cpp" line="34302"/>
+        <location filename="../src/MainWindow.cpp" line="36062"/>
         <source>Update GRUB2 configuration</source>
         <translation>Päivitä GRUB2-asetus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34300"/>
-        <location filename="../src/MainWindow.cpp" line="36061"/>
+        <location filename="../src/MainWindow.cpp" line="34304"/>
+        <location filename="../src/MainWindow.cpp" line="36065"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>Asenna GRUB2-käynnistin uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34307"/>
-        <location filename="../src/MainWindow.cpp" line="36132"/>
+        <location filename="../src/MainWindow.cpp" line="34311"/>
+        <location filename="../src/MainWindow.cpp" line="36136"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>Uudelleenrakentaminen initramfs (dracut)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34350"/>
+        <location filename="../src/MainWindow.cpp" line="34354"/>
         <source>%1. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34352"/>
+        <location filename="../src/MainWindow.cpp" line="34356"/>
         <source>Execution order %1: %2</source>
         <translation>Teloitusmääräys %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34365"/>
+        <location filename="../src/MainWindow.cpp" line="34369"/>
         <source>1 stage selected</source>
         <translation>1 vaihe valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34366"/>
+        <location filename="../src/MainWindow.cpp" line="34370"/>
         <source>%1 stages selected</source>
         <translation>%1-vaiheet valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34410"/>
+        <location filename="../src/MainWindow.cpp" line="34414"/>
         <source>No selected stages are available. %1</source>
         <translation>Valittuja vaiheita ei ole saatavilla. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34417"/>
+        <location filename="../src/MainWindow.cpp" line="34421"/>
         <source> Please regenerate diagnostics before starting another repair.</source>
         <translation>Korjaa diagnostiikka ennen uuden korjauksen aloittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34420"/>
+        <location filename="../src/MainWindow.cpp" line="34424"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
         <translation>Valmiina: valittuihin vaiheisiin on saatavilla välimuistia vain lukudiagnostiikkaa varten. Tarkista ne Diagnostiikassa tai lokissa ennen vahvistamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34426"/>
-        <location filename="../src/MainWindow.cpp" line="37152"/>
+        <location filename="../src/MainWindow.cpp" line="34430"/>
+        <location filename="../src/MainWindow.cpp" line="37156"/>
         <source>No Full Repair stages are selected.</source>
         <translation>Täydellistä korjausvaihetta ei ole valittu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34455"/>
+        <location filename="../src/MainWindow.cpp" line="34459"/>
         <source>Disabled in Settings</source>
         <translation>Ei käytössä asetuksissa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34462"/>
+        <location filename="../src/MainWindow.cpp" line="34466"/>
         <source>Enabled in Settings</source>
         <translation>Käytössä asetuksissa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34463"/>
+        <location filename="../src/MainWindow.cpp" line="34467"/>
         <source>Disabled in Settings — enable it to include this stage</source>
         <translation>Ei käytössä Asetuksissa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34467"/>
+        <location filename="../src/MainWindow.cpp" line="34471"/>
         <source>Always preflight</source>
         <translation>Aina ennen lentoa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34509"/>
-        <location filename="../src/MainWindow.cpp" line="34511"/>
+        <location filename="../src/MainWindow.cpp" line="34513"/>
+        <location filename="../src/MainWindow.cpp" line="34515"/>
         <source>Manual recovery tool</source>
         <translation>Manuaalinen talteenottotyökalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34516"/>
+        <location filename="../src/MainWindow.cpp" line="34520"/>
         <source>Unavailable: %1</source>
         <translation>Ei saatavilla: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34733"/>
+        <location filename="../src/MainWindow.cpp" line="34737"/>
         <source>Orphaned headers (no matching kernel): %1.</source>
         <translation>Orvot otsikot (ei vastaavaa ydintä): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34910"/>
+        <location filename="../src/MainWindow.cpp" line="34914"/>
         <source>Select a tool to review its workflow.</source>
         <translation>Valitse työkalu tarkistaa sen työnkulku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34958"/>
+        <location filename="../src/MainWindow.cpp" line="34962"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>Tarkista käynnissä isäntä tai valittu korjausjärjestelmän liittimet, tiedostojärjestelmän metatiedot, käynnistystiedostot, mapper johdonmukaisuus ja riippuvuus valmius ennen mitään korjausta. Tämä on riippumaton lentoa edeltävä turvallisuusvaihe eikä valinnainen täyskorjausvaihe.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34961"/>
+        <location filename="../src/MainWindow.cpp" line="34965"/>
         <source>Validate</source>
         <translation>Validointi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34963"/>
+        <location filename="../src/MainWindow.cpp" line="34967"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>Täysi korjaus: automaattinen turvallisuus ennen lentoa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34966"/>
+        <location filename="../src/MainWindow.cpp" line="34970"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>Täydellinen keskeytynyt dpkg paketti kokoonpano käynnissä isäntä tai valittu korjausjärjestelmä. Tämä on sama vaihe ohjataan Asetukset → Full Repair Plan → Complete keskeytynyt pakettien kokoonpano, mutta se voidaan myös ajaa itsenäisesti täällä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34968"/>
+        <location filename="../src/MainWindow.cpp" line="34972"/>
         <source>Complete Configuration</source>
         <translation>Täydellinen asetukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34970"/>
-        <location filename="../src/MainWindow.cpp" line="34981"/>
-        <location filename="../src/MainWindow.cpp" line="34992"/>
-        <location filename="../src/MainWindow.cpp" line="35020"/>
-        <location filename="../src/MainWindow.cpp" line="35027"/>
-        <location filename="../src/MainWindow.cpp" line="35049"/>
-        <location filename="../src/MainWindow.cpp" line="35092"/>
-        <location filename="../src/MainWindow.cpp" line="35117"/>
-        <location filename="../src/MainWindow.cpp" line="35132"/>
-        <location filename="../src/MainWindow.cpp" line="35139"/>
-        <location filename="../src/MainWindow.cpp" line="35150"/>
+        <location filename="../src/MainWindow.cpp" line="34974"/>
+        <location filename="../src/MainWindow.cpp" line="34985"/>
+        <location filename="../src/MainWindow.cpp" line="34996"/>
+        <location filename="../src/MainWindow.cpp" line="35024"/>
+        <location filename="../src/MainWindow.cpp" line="35031"/>
+        <location filename="../src/MainWindow.cpp" line="35053"/>
+        <location filename="../src/MainWindow.cpp" line="35096"/>
+        <location filename="../src/MainWindow.cpp" line="35121"/>
+        <location filename="../src/MainWindow.cpp" line="35136"/>
+        <location filename="../src/MainWindow.cpp" line="35143"/>
+        <location filename="../src/MainWindow.cpp" line="35154"/>
         <source>Full Repair plan: %1</source>
         <translation>Koko korjaussuunnitelma: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34973"/>
+        <location filename="../src/MainWindow.cpp" line="34977"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>Korjaa pakettiriippuvuus käynnissä isäntä tai valittu korjausjärjestelmä jälkeen pakollinen turvallisuus ennen lentoa. Debian/Ubuntu käyttää APT:tä; Arch käyttää yhtä hiekkalaatikkoa edeltävää täyttä pacman-tapahtumaa; Alpine käyttää apk-korjausta ensin simulaatiolla. Tämä kartoittaa suoraan Asetukset → Korjaus rikki pakettiriippuvuudet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34976"/>
+        <location filename="../src/MainWindow.cpp" line="34980"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora/RPM palauttaa puuttuvat tai korruptoituneet pakettitiedostot yhden simuloidun dnf:n avulla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34979"/>
+        <location filename="../src/MainWindow.cpp" line="34983"/>
         <source>Repair Dependencies</source>
         <translation>Korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34984"/>
+        <location filename="../src/MainWindow.cpp" line="34988"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Päivitä Debian/Ubuntu APT -metadata käynnissä olevassa isäntä- tai valitussa korjausjärjestelmässä ilman asennettujen pakettien päivittämistä. Arch ja Alpine kieltäytyvät tarkoituksella osittaisesta metatietotapahtumasta; niiden vartioitu päivitys päivittää itse pakettiindeksin. Tämä kartoittaa suoraan Asetukset → Päivitä paketin metatiedot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34987"/>
+        <location filename="../src/MainWindow.cpp" line="34991"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora käyttää dnf makecachea erillisenä metatietona.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34990"/>
+        <location filename="../src/MainWindow.cpp" line="34994"/>
         <source>Refresh Metadata</source>
         <translation>Päivitä metatiedot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35018"/>
+        <location filename="../src/MainWindow.cpp" line="35022"/>
         <source>Simulate and Upgrade</source>
         <translation>Simuloi ja paranna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30670"/>
+        <location filename="../src/MainWindow.cpp" line="30674"/>
         <source>Rebuild DKMS</source>
         <translation>Uudelleenrakentaminen DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35047"/>
+        <location filename="../src/MainWindow.cpp" line="35051"/>
         <source>Restore Graphical Login</source>
         <translation>Palauta graafinen kirjautuminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35084"/>
+        <location filename="../src/MainWindow.cpp" line="35088"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>Rakenna initramfs-kuvat uudelleen käynnissä olevaan isäntään tai valittuun korjausjärjestelmään vasta kun mapper-ja cryptab-yhteensopivuustarkistus on läpäissyt. Apuri käyttää update-initramfs:ää Debian/Ubuntussa, tapahtumakohtaisia mkinitcpio-kokeita Archilla ja mkinitfs-kokeita Alpinella.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35090"/>
+        <location filename="../src/MainWindow.cpp" line="35094"/>
         <source>Rebuild Initramfs</source>
         <translation>Initramfsin uudelleenrakentaminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35115"/>
+        <location filename="../src/MainWindow.cpp" line="35119"/>
         <source>Repair EFI / UKI</source>
         <translation>Korjaus EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35120"/>
+        <location filename="../src/MainWindow.cpp" line="35124"/>
         <source>GRUB2 configuration</source>
         <translation>GRUB2-konfiguraatio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35124"/>
+        <location filename="../src/MainWindow.cpp" line="35128"/>
         <source>Regenerate GRUB2</source>
         <translation>Regeneroi GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35127"/>
+        <location filename="../src/MainWindow.cpp" line="35131"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Uudista ajon isäntä tai valitun korjausjärjestelmän GRUB-valikko/konfiguraatio pakollisen lentoa edeltävän turvallisuuslennon jälkeen. Debian/Ubuntu käyttää update-grub:ää; Arch and Alpine use grub-mkconfig:ää, jossa on erillinen koetuloste, sisäänpääsyä säilyttävä suoja ja varauloskäynti, kun edellinen valikkomerkintä katoaa. Tämä ei asenna EFI-kuormaajatiedostoja uudelleen; käytä EFI / UKI-käynnistintä, kun firmware-kuormaaja itse tarvitsee korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35129"/>
+        <location filename="../src/MainWindow.cpp" line="35133"/>
         <source>Regenerate GRUB</source>
         <translation>Regeneroi GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35135"/>
+        <location filename="../src/MainWindow.cpp" line="35139"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>Uudista käyttöisännän tai valitun korjausjärjestelmän extlinux-käynnistinkokoonpano pakollisen turvalennon jälkeen. Havaittu syslinux/extlinux backend käyttää update-extlinux sisääntulosuojalla ja boot-artifact-varmistuksella; olemassa olevia käynnistysmerkintöjä ei koskaan pudoteta. Tämä uusii vain konfiguraation eikä asenna uudelleen bootloader-tiedostoja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35137"/>
+        <location filename="../src/MainWindow.cpp" line="35141"/>
         <source>Regenerate extlinux</source>
         <translation>Regeneroi extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35148"/>
+        <location filename="../src/MainWindow.cpp" line="35152"/>
         <source>Check File Systems</source>
         <translation>Tarkista tiedostojärjestelmät</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35165"/>
+        <location filename="../src/MainWindow.cpp" line="35169"/>
         <source>Reconcile Boot Stack</source>
         <translation>Reconcile Boot Stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35167"/>
-        <location filename="../src/MainWindow.cpp" line="35175"/>
+        <location filename="../src/MainWindow.cpp" line="35171"/>
+        <location filename="../src/MainWindow.cpp" line="35179"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>Koko korjaussuunnitelma: Manuaalinen palautustyökalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35182"/>
+        <location filename="../src/MainWindow.cpp" line="35186"/>
         <source>Repair kernels</source>
         <translation>Korjaamon siemenet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35186"/>
+        <location filename="../src/MainWindow.cpp" line="35190"/>
         <source>Unknown repair tool</source>
         <translation>Tuntematon korjaustyökalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35187"/>
+        <location filename="../src/MainWindow.cpp" line="35191"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>Tätä kohtaa varten ei ole rekisteröity korjaustyötä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24530"/>
-        <location filename="../src/MainWindow.cpp" line="35188"/>
+        <location filename="../src/MainWindow.cpp" line="24534"/>
+        <location filename="../src/MainWindow.cpp" line="35192"/>
         <source>Unavailable</source>
         <translation>Ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35190"/>
+        <location filename="../src/MainWindow.cpp" line="35194"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Täydellinen korjaussuunnitelma: ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35214"/>
+        <location filename="../src/MainWindow.cpp" line="35218"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Uudelleenkäyttö: bootloader korjaus tästä istunnosta käytetään uudelleen (kaksinkertainen bootloader jälleenrakentaminen ja GRUB regeneration ohitetaan).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35991"/>
+        <location filename="../src/MainWindow.cpp" line="35995"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>Tämä vaihe on pois päältä oletuksena: valitse se tästä sisällyttää sen Full Repair.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36068"/>
+        <location filename="../src/MainWindow.cpp" line="36072"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>Korjaa rikkinäiset pakettiriippuvuudet (kaikki havaitut pakettipäälliköt)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36071"/>
+        <location filename="../src/MainWindow.cpp" line="36075"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>Asennettujen pakettien päivittäminen (kaikki havaitut pakettien hallinnoijat)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36078"/>
+        <location filename="../src/MainWindow.cpp" line="36082"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>Korjaa Alpine paketteja (apk fix)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36081"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>Päivitä Alpine paketteja (apk päivitys)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36097"/>
+        <location filename="../src/MainWindow.cpp" line="36101"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>Korjaa Arch-paketin riippuvuudet (täydellinen pacman-tapahtuma)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36100"/>
+        <location filename="../src/MainWindow.cpp" line="36104"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>Päivitä Arch-paketit (täydellinen pacman-tapahtuma)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36108"/>
+        <location filename="../src/MainWindow.cpp" line="36112"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>Korjaa Fedora-paketit (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36111"/>
+        <location filename="../src/MainWindow.cpp" line="36115"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>Päivitä paketin metatiedot (dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36114"/>
+        <location filename="../src/MainWindow.cpp" line="36118"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Päivitä Fedora paketteja (dnf päivitys)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36119"/>
+        <location filename="../src/MainWindow.cpp" line="36123"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Palauta havaittu graafinen kirjautumisohjelma (OpenRC juoksutaso)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36127"/>
+        <location filename="../src/MainWindow.cpp" line="36131"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>Palauta havaittu graafinen kirjautumishallinta (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36136"/>
+        <location filename="../src/MainWindow.cpp" line="36140"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>Rakenna initramfs uudelleen (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36140"/>
+        <location filename="../src/MainWindow.cpp" line="36144"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>Uudelleenrakentaminen initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36145"/>
-        <location filename="../src/MainWindow.cpp" line="36905"/>
+        <location filename="../src/MainWindow.cpp" line="36149"/>
+        <location filename="../src/MainWindow.cpp" line="36909"/>
         <source>Regenerate extlinux configuration</source>
         <translation>Luo extlinux-asetus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36166"/>
+        <location filename="../src/MainWindow.cpp" line="36170"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>Juokseva isäntä on suojattu eikä sitä voi korjata itsestään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36170"/>
+        <location filename="../src/MainWindow.cpp" line="36174"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>Valittu Linux root on edelleen LUKS-salattu. Avaa se ensin, virkistä laitteet, valitse sitten kartoitettu tiedostojärjestelmä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36174"/>
+        <location filename="../src/MainWindow.cpp" line="36178"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>Valitussa kohteessa ei ole löytynyt asennettavissa olevaa Linuxin juuritiedostojärjestelmää.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36185"/>
+        <location filename="../src/MainWindow.cpp" line="36189"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>Pkexec/Polkit on annettava korjausten käyttöön.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36205"/>
+        <location filename="../src/MainWindow.cpp" line="36209"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>Juoksevaa isäntälevyä ja juurikomponenttia ei voitu ratkaista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36212"/>
+        <location filename="../src/MainWindow.cpp" line="36216"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>Valittua isäntätunnusta ei ole enää merkitty suojatuksi ajojärjestelmäksi. Päivitä laitteita ennen kuin yrität uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36222"/>
+        <location filename="../src/MainWindow.cpp" line="36226"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>Pkexec/Polkit on annettava käyttöön isäntähuolto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36227"/>
+        <location filename="../src/MainWindow.cpp" line="36231"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>Juokseva isäntä on valmiina vartioituun huoltoon.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36235"/>
+        <location filename="../src/MainWindow.cpp" line="36239"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>Valitse ensin suojatun juoksu-host-kortin isäntähuolto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36245"/>
+        <location filename="../src/MainWindow.cpp" line="36249"/>
         <source>Confirm changes to the running host</source>
         <translation>Vahvista muutokset käynnissä olevaan isäntään</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36246"/>
+        <location filename="../src/MainWindow.cpp" line="36250"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -14944,12 +14949,12 @@ Seuraavat suojatut muutokset tapahtuvat natiivisti aktiivisessa järjestelmäss�
 Auttaja tarkistaa itsenäisesti, että valitut levyn taustat /, /boot ja /boot/efi, ja soveltaa samaa pakettia, mapper, EFI/NVRAM ja GRUB säilytyssuojat käytetään korjauskohteisiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36254"/>
+        <location filename="../src/MainWindow.cpp" line="36258"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>Vahvista muutokset valittuun korjausjärjestelmään</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36255"/>
+        <location filename="../src/MainWindow.cpp" line="36259"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -14966,78 +14971,78 @@ Seuraavat tavoitejärjestelmän muutokset tehdään:
 Juokseva isäntä tarkastetaan itsenäisesti uudelleen ja etuoikeutettu avustaja kieltäytyy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36252"/>
-        <location filename="../src/MainWindow.cpp" line="36261"/>
+        <location filename="../src/MainWindow.cpp" line="36256"/>
+        <location filename="../src/MainWindow.cpp" line="36265"/>
         <source>Run Repair</source>
         <translation>Suorita korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36279"/>
+        <location filename="../src/MainWindow.cpp" line="36283"/>
         <source>Repair unavailable</source>
         <translation>Korjausta ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36687"/>
+        <location filename="../src/MainWindow.cpp" line="36691"/>
         <source>%1 failed</source>
         <translation>%1 epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36687"/>
+        <location filename="../src/MainWindow.cpp" line="36691"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>Korjaaminen epäonnistui. Tarkista kaapattu auttaja lähtö lokeissa vika vaiheessa ja sen syy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36807"/>
+        <location filename="../src/MainWindow.cpp" line="36811"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>Tiedostojärjestelmän tarkistus ja korjaus on jo käynnissä. Odota, että se päättyy ennen kuin aloitat toisen korjauksen; tämä pyyntö ei ollut jonossa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36811"/>
+        <location filename="../src/MainWindow.cpp" line="36815"/>
         <source>File system repair in progress</source>
         <translation>Tiedostojärjestelmän korjaus käynnissä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36829"/>
-        <location filename="../src/MainWindow.cpp" line="37159"/>
+        <location filename="../src/MainWindow.cpp" line="36833"/>
+        <location filename="../src/MainWindow.cpp" line="37163"/>
         <source>Repair diagnostics required</source>
         <translation>Tarvittava korjausdiagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13325"/>
-        <location filename="../src/MainWindow.cpp" line="36833"/>
-        <location filename="../src/MainWindow.cpp" line="36978"/>
+        <location filename="../src/MainWindow.cpp" line="13329"/>
+        <location filename="../src/MainWindow.cpp" line="36837"/>
+        <location filename="../src/MainWindow.cpp" line="36982"/>
         <source>Repair tool unavailable</source>
         <translation>Korjaustyökalua ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8378"/>
+        <location filename="../src/MainWindow.cpp" line="8382"/>
         <source>Device: %1 · File system: %2 · Mount: %3 · Check tool: %4</source>
         <translation>Laite: %1 · Tiedostojärjestelmä: %2 · Mount: %3 · Tarkista työkalu: %4</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9355"/>
-        <location filename="../src/MainWindow.cpp" line="15050"/>
+        <location filename="../src/MainWindow.cpp" line="9359"/>
+        <location filename="../src/MainWindow.cpp" line="15054"/>
         <source>Host Maintenance — run guarded repair stages against the running system.</source>
         <translation>Isäntä Huolto Aja vartioidut korjausvaiheet vastaan ajojärjestelmä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9382"/>
+        <location filename="../src/MainWindow.cpp" line="9386"/>
         <source>Click a column header to sort by it; click again to reverse the order.</source>
         <translation>Napsauta sarakkeen otsikkoa lajitellaksesi sen; klikkaa uudelleen peruuttaaksesi tilauksen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9473"/>
+        <location filename="../src/MainWindow.cpp" line="9477"/>
         <source>Establish the privileged helper session for the current scope now.</source>
         <translation>Auttajaistunto on järjestettävä nyt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9775"/>
-        <location filename="../src/MainWindow.cpp" line="25195"/>
+        <location filename="../src/MainWindow.cpp" line="9779"/>
+        <location filename="../src/MainWindow.cpp" line="25199"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
         <translation>Suorita valittu luku vain vianmääritys nykyisen soveltamisalan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10736"/>
+        <location filename="../src/MainWindow.cpp" line="10740"/>
         <source>This entry is the current GRUB legacy default.</source>
         <translation>Tämä merkintä on nykyinen GRUB perintö oletus.</translation>
     </message>
@@ -15088,57 +15093,57 @@ Käynnistysvalikko (vain luku):
 Käytä yllä olevaa näkymän valitsinta vaihtaaksesi UEFI/UKI-ohjelmistosyötteiden ja käynnistysvalikon välillä. Käynnistysvalikko listaa järjestelmän bootloaderin ytimiä/OS-syötteitä juuri niin kuin ne näkyvät sen kokoonpanossa, tiedostojärjestyksessä, ja nykyinen oletusmerkintä on merkitty ✓:llä. GRUB-järjestelmissä tämä on GRUB-valikko (grub.cfg); BIOS/extlinux-järjestelmissä se on extlinux/syslinux-valikko (/boot/extlinux.conf tai syslinux.cfg); Debian Etch (GRUB-perintö 0.97), se on valikko.lst-valikko (/boot/grub/menu.lst). Tämä näkymä on tiukasti lukea vain ... Se ei koskaan uusi tai muokata bootloader asetukset.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11992"/>
+        <location filename="../src/MainWindow.cpp" line="11996"/>
         <source>No boot menu configuration was found on this drive. The system may have no GRUB, extlinux/syslinux or GRUB legacy boot menu, or its configuration lives elsewhere.</source>
         <translation>Asemasta ei löytynyt käynnistysvalikon asetuksia. Järjestelmässä ei saa olla GRUB:ää, extlinux:ää/syslinux:ää tai GRUB:n perinteistä käynnistysvalikkoa tai sen kokoonpano elää muualla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14936"/>
+        <location filename="../src/MainWindow.cpp" line="14940"/>
         <source>Inspect this partition/volume. %1</source>
         <translation>Tarkista tämä osio/tilavuus. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14941"/>
+        <location filename="../src/MainWindow.cpp" line="14945"/>
         <source>Select this physical drive as the repair target. %1</source>
         <translation>Valitse tämä fyysinen asema korjauskohteeksi. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15181"/>
+        <location filename="../src/MainWindow.cpp" line="15185"/>
         <source>Exit Host Maintenance — return to ordinary repair-target mode.</source>
         <translation>Poistu isäntä huolto ... palata tavalliseen korjaus-kohdetilaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15517"/>
+        <location filename="../src/MainWindow.cpp" line="15521"/>
         <source>Unlock %1 via cryptsetup through the privileged helper; the passphrase is never logged.</source>
         <translation>Avaa %1 salausjärjestelmän kautta etuoikeutetun auttimen kautta; salauslausetta ei koskaan kirjata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15520"/>
+        <location filename="../src/MainWindow.cpp" line="15524"/>
         <source>An unlocked Linux filesystem is already visible; Boot Bitch reuses the existing mapper.</source>
         <translation>Avaamaton Linux-tiedostojärjestelmä on jo näkyvissä; Boot Bitch käyttää olemassa olevaa karttaa uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19225"/>
+        <location filename="../src/MainWindow.cpp" line="19229"/>
         <source>Running host selected for guarded maintenance: %1 · Root component: %2</source>
         <translation>%1 · Juurikomponentti: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19232"/>
+        <location filename="../src/MainWindow.cpp" line="19236"/>
         <source> · Automatically detected system component: %1</source>
         <translation>· Automaattisesti havaittu järjestelmän komponentti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19254"/>
+        <location filename="../src/MainWindow.cpp" line="19258"/>
         <source>Running host selected for the Host Shell: %1 · Root component: %2</source>
         <translation>Isäntä Shell: %1 · Juurikomponentti: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19282"/>
+        <location filename="../src/MainWindow.cpp" line="19286"/>
         <source>Row selection is inspection only; press Select Target to commit a repair drive.</source>
         <translation>Rivivalinta on vain tarkastus; paina Valitse Target korjataksesi aseman.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19283"/>
+        <location filename="../src/MainWindow.cpp" line="19287"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
         <translation>Sitoutunut korjaus tavoite: Korjaus, Diagnostiikka, Snapshots ja Tiedosto Kopioi tämän aseman kunnes Valitse Target valitsee toisen. %1</translation>
     </message>
@@ -15147,332 +15152,332 @@ Käytä yllä olevaa näkymän valitsinta vaihtaaksesi UEFI/UKI-ohjelmistosyött
         <translation type="vanished">Avaa vain lukukansion näkymä; kohde ei ole asennettu jokaisen listauksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25316"/>
+        <location filename="../src/MainWindow.cpp" line="25320"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
         <translation>Cached %1 tulos; käytä Re-run tuoreita tietoja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29026"/>
+        <location filename="../src/MainWindow.cpp" line="29030"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Käyttäjä peruutti vianmäärityksen; osittainen tulos hylättiin ja tätä mahdollisuutta koskevat välimuistit mitätöitiin. Tee diagnostiikka uudelleen ennen korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29030"/>
+        <location filename="../src/MainWindow.cpp" line="29034"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and this diagnostic&apos;s cached section was invalidated. Run it again before any repair.</source>
         <translation>Käyttäjä peruutti vianmäärityksen; osittainen tulos hylättiin ja tämän diagnostisen välimuistin osa mitätöitiin. Tee se uudestaan ennen korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34998"/>
+        <location filename="../src/MainWindow.cpp" line="35002"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>Simuloi pakettitapahtuma ensin, tarkista ehdotetut poistot ja käytä turvallista päivitystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35001"/>
+        <location filename="../src/MainWindow.cpp" line="35005"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Debian/Ubuntu valitsee apt-tilan (päivitys tai täyspäivitys) simuloinnin palautteen perusteella.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35004"/>
+        <location filename="../src/MainWindow.cpp" line="35008"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>Havaittu apk backend suorittaa myös oman suojatun päivitystapahtuman.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35008"/>
+        <location filename="../src/MainWindow.cpp" line="35012"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Arch suorittaa yhden täyden pacman-tapahtuman hiekkalaatikoidun latauksen esitarkistuksen jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35011"/>
+        <location filename="../src/MainWindow.cpp" line="35015"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Alpine ajaa yhden suojatun apk päivityksen jälkeen simuloinnin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35014"/>
+        <location filename="../src/MainWindow.cpp" line="35018"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora suorittaa yhden vartioidun dnf-päivitystapahtuman sellaisen simuloinnin jälkeen, jossa ei ole poistoja eikä alennuksia ja jonka allekirjoitukset on tarkistettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35037"/>
+        <location filename="../src/MainWindow.cpp" line="35041"/>
         <source>The detected backend is GDM (Fedora naming); its configuration lives in /etc/gdm/custom.conf.</source>
         <translation>Havaittu taustaosa on GDM (Fedora nameing); sen kokoonpano elää /etc/gdm/custom.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35040"/>
+        <location filename="../src/MainWindow.cpp" line="35044"/>
         <source>The detected backend is GDM3; its configuration lives in /etc/gdm3/daemon.conf.</source>
         <translation>Havaittu taustaosa on GDM3; sen kokoonpano elää /etc/gdm3/daemon.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35043"/>
-        <location filename="../src/MainWindow.cpp" line="35111"/>
+        <location filename="../src/MainWindow.cpp" line="35047"/>
+        <location filename="../src/MainWindow.cpp" line="35115"/>
         <source>The detected backend is %1.</source>
         <translation>Havaittu taustaosa on %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35087"/>
+        <location filename="../src/MainWindow.cpp" line="35091"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>Havaittu dracut backend paria jokainen asennettu kernel sen /boot vmlinuz ja initramfs kuva, tarkastaa kokeilu rakentaa lsinitrd, ja varmuuskopioi jokaisen kuvan niin epäonnistunut todentaminen palauttaa sen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35096"/>
+        <location filename="../src/MainWindow.cpp" line="35100"/>
         <source>Repair the running host or selected repair system&apos;s boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving every other ESP&apos;s firmware entries and BootOrder.</source>
         <translation>Korjaa juoksuisännän tai valitun korjausjärjestelmän käynnistyspolku havaitulla taustaosalla varustetulla asentajalla tai myyjän rakentajalla, palauta yksi todennettu oletuslataajan merkintä ja säilytä kaikki muut ESP:n laiteohjelmistomerkinnät ja BootOrder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35099"/>
+        <location filename="../src/MainWindow.cpp" line="35103"/>
         <source>The detected vendor UKI layout (for example the TUXEDO TUX.EFI builder) is rebuilt or re-registered through its official builder.</source>
         <translation>Havaittu myyjä UKI asettelu (esimerkiksi TUXEDO TUX.EFI rakentaja) rakennetaan uudelleen tai rekisteröidään uudelleen virallisen rakentajansa kautta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35102"/>
+        <location filename="../src/MainWindow.cpp" line="35106"/>
         <source>The detected Fedora GRUB2/BLS backend repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Havaittu Fedora GRUB2/BLS backend korjaa käynnistyskoodin BIOS-asettelussa jättäen /boot/grub2/GRUB.cfg ja BLS-merkinnät ehjinä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35105"/>
+        <location filename="../src/MainWindow.cpp" line="35109"/>
         <source>The detected syslinux/extlinux layout is repaired through its configuration and boot code, never through EFI.</source>
         <translation>Havaittu syslinux/extlinux-asettelu korjataan sen kokoonpanon ja käynnistyskoodin kautta, ei koskaan EFI:n kautta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35108"/>
+        <location filename="../src/MainWindow.cpp" line="35112"/>
         <source>The detected GRUB EFI layout uses a guarded grub-install on the validated ESP and restores one verified vendor-loader firmware entry if the installer only writes files.</source>
         <translation>Havaittu GRUB EFI asettelu käyttää vartioitua grub-install validoidussa ESP:ssä ja palauttaa yhden todennetun myyjä-loader-ohjelmiston merkinnän, jos asentaja kirjoittaa vain tiedostoja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35160"/>
+        <location filename="../src/MainWindow.cpp" line="35164"/>
         <source>On a Fedora BIOS target this validates mapper/crypttab, rebuilds the dracut initramfs images and regenerates the GRUB2 configuration (config-only; the guarded bootloader reinstall stays in the GRUB stage).</source>
         <translation>Fedora BIOS -kohteessa tämä validoi mapper/crypttabin, rakentaa dracut-initramfs-vedokset uudelleen ja luo GRUB2-kokoonpanon uudelleen (vain kokoonpano; suojattu käynnistyslataimen uudelleenasennus jää GRUB-vaiheeseen).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35986"/>
+        <location filename="../src/MainWindow.cpp" line="35990"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>Säästetty valintasi säilytetään ja tarkistetaan uudelleen diagnostiikan jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36838"/>
+        <location filename="../src/MainWindow.cpp" line="36842"/>
         <source>Validate running host</source>
         <translation>Validoidaan käynnissä oleva palvelin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36843"/>
+        <location filename="../src/MainWindow.cpp" line="36847"/>
         <source>Validate repair target</source>
         <translation>Validoidaan korjauskohde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36857"/>
-        <location filename="../src/MainWindow.cpp" line="37166"/>
-        <location filename="../src/MainWindow.cpp" line="37580"/>
+        <location filename="../src/MainWindow.cpp" line="36861"/>
+        <location filename="../src/MainWindow.cpp" line="37170"/>
+        <location filename="../src/MainWindow.cpp" line="37584"/>
         <source>running host</source>
         <translation>käynnissä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36858"/>
-        <location filename="../src/MainWindow.cpp" line="37167"/>
-        <location filename="../src/MainWindow.cpp" line="37581"/>
+        <location filename="../src/MainWindow.cpp" line="36862"/>
+        <location filename="../src/MainWindow.cpp" line="37171"/>
+        <location filename="../src/MainWindow.cpp" line="37585"/>
         <source>selected repair system</source>
         <translation>valittu korjausjärjestelmä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36862"/>
+        <location filename="../src/MainWindow.cpp" line="36866"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>Täydellinen keskeytyspakettien kokoonpano %1: ssä dpkg: llä -- configure -a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36866"/>
+        <location filename="../src/MainWindow.cpp" line="36870"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>Korjaa rikkinäiset APT-pakettiriippuvuudet %1:ssä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36870"/>
+        <location filename="../src/MainWindow.cpp" line="36874"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>Päivitä APT-paketin metatiedot %1:ssä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36874"/>
+        <location filename="../src/MainWindow.cpp" line="36878"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>Suorita jakelukohtainen tapahtuma ennen lentoa, valitse turvallinen päivitys %1:lle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36888"/>
+        <location filename="../src/MainWindow.cpp" line="36892"/>
         <source>Rebuild initramfs</source>
         <translation>Rakenna initramfs uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36890"/>
+        <location filename="../src/MainWindow.cpp" line="36894"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Kokeile rakentaa ja sitten rakentaa kaikki initramfs kuvia %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36892"/>
+        <location filename="../src/MainWindow.cpp" line="36896"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>Korjaus EFI / UKI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36896"/>
-        <location filename="../src/MainWindow.cpp" line="36920"/>
+        <location filename="../src/MainWindow.cpp" line="36900"/>
+        <location filename="../src/MainWindow.cpp" line="36924"/>
         <source>detected bootloader</source>
         <translation>havaittu bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36898"/>
+        <location filename="../src/MainWindow.cpp" line="36902"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>Korjaa %1 %2-käynnistyspolku vartioidun asentajan tai myyjän rakentajan kautta, säilyttäen kaikki muut saappaan merkinnät</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36899"/>
+        <location filename="../src/MainWindow.cpp" line="36903"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Palauta yksi todennettu oletuslataajan merkintä, kun suojattu asentaja vain kirjoitti tiedostoja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4215"/>
-        <location filename="../src/MainWindow.cpp" line="36901"/>
+        <location filename="../src/MainWindow.cpp" line="4219"/>
+        <location filename="../src/MainWindow.cpp" line="36905"/>
         <source>Regenerate GRUB configuration</source>
         <translation>Luo GRUB-asetus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28963"/>
-        <location filename="../src/MainWindow.cpp" line="28971"/>
+        <location filename="../src/MainWindow.cpp" line="28967"/>
+        <location filename="../src/MainWindow.cpp" line="28975"/>
         <source>Running %1 diagnostic: %2</source>
         <translation>%1-diagnostiikka: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29479"/>
+        <location filename="../src/MainWindow.cpp" line="29483"/>
         <source>Regenerating Host diagnostics automatically</source>
         <translation>Regeneroidaan isäntädiagnostiikka automaattisesti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29480"/>
+        <location filename="../src/MainWindow.cpp" line="29484"/>
         <source>Regenerating Target diagnostics automatically</source>
         <translation>Regenerointi Target diagnostiikka automaattisesti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29482"/>
+        <location filename="../src/MainWindow.cpp" line="29486"/>
         <source>Running all Host diagnostics</source>
         <translation>Suoritetaan kaikki isäntädiagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29483"/>
+        <location filename="../src/MainWindow.cpp" line="29487"/>
         <source>Running all Target diagnostics</source>
         <translation>Suoritetaan kaikki kohdediagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28636"/>
-        <location filename="../src/MainWindow.cpp" line="30028"/>
+        <location filename="../src/MainWindow.cpp" line="28640"/>
+        <location filename="../src/MainWindow.cpp" line="30032"/>
         <source>Regenerating Host diagnostics</source>
         <translation>Regenerointi isännän diagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24310"/>
+        <location filename="../src/MainWindow.cpp" line="24314"/>
         <source>No</source>
         <translation>Ei</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28635"/>
-        <location filename="../src/MainWindow.cpp" line="30029"/>
+        <location filename="../src/MainWindow.cpp" line="28639"/>
+        <location filename="../src/MainWindow.cpp" line="30033"/>
         <source>Regenerating Target diagnostics</source>
         <translation>Regenerointi Kohdediagnostiikka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29258"/>
+        <location filename="../src/MainWindow.cpp" line="29262"/>
         <source>Write</source>
         <translation>Kirjoita</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29779"/>
+        <location filename="../src/MainWindow.cpp" line="29783"/>
         <source>automatic diagnostics regeneration enabled</source>
         <translation>Automaattinen vianmääritys regeneraatio käytössä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29782"/>
+        <location filename="../src/MainWindow.cpp" line="29786"/>
         <source>running-host maintenance deselected</source>
         <translation>valittu ajo-ohjaamo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29785"/>
+        <location filename="../src/MainWindow.cpp" line="29789"/>
         <source>running-host maintenance selected</source>
         <translation>juoksu-isäntä huolto valittu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29788"/>
+        <location filename="../src/MainWindow.cpp" line="29792"/>
         <source>running-host default boot entry changed</source>
         <translation>juoksu-isännän oletus käynnistysmuutos</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29791"/>
+        <location filename="../src/MainWindow.cpp" line="29795"/>
         <source>repair target selection changed</source>
         <translation>korjauskohteen valinta muuttunut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29794"/>
+        <location filename="../src/MainWindow.cpp" line="29798"/>
         <source>diagnostic cancelled by the user</source>
         <translation>käyttäjän tekemä vianmääritys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29797"/>
+        <location filename="../src/MainWindow.cpp" line="29801"/>
         <source>snapshot rollback completed</source>
         <translation>kuvakaappauksen tyhjennys valmis</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29800"/>
+        <location filename="../src/MainWindow.cpp" line="29804"/>
         <source>snapshot rollback failed</source>
         <translation>kuvakaappaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29803"/>
+        <location filename="../src/MainWindow.cpp" line="29807"/>
         <source>target diagnostic identity changed</source>
         <translation>kohdediagnoositunniste muuttunut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29806"/>
+        <location filename="../src/MainWindow.cpp" line="29810"/>
         <source>target configuration edited</source>
         <translation>kohdeasetukset muokattu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29809"/>
+        <location filename="../src/MainWindow.cpp" line="29813"/>
         <source>administrator authorization became active</source>
         <translation>hallinnoijan valtuutus aktivoitui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29812"/>
+        <location filename="../src/MainWindow.cpp" line="29816"/>
         <source>Full Repair plan completed</source>
         <translation>Täydellinen korjaussuunnitelma valmis</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29815"/>
+        <location filename="../src/MainWindow.cpp" line="29819"/>
         <source>a package install that made no package changes (capability evidence re-probe)</source>
         <translation>paketti, joka ei ole tehnyt pakettimuutoksia (tiivistettävyysnäyttö uudelleen)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31259"/>
+        <location filename="../src/MainWindow.cpp" line="31263"/>
         <source>ERROR: cannot read the session log %1</source>
         <translation>VIROR: istuntolokia %1 ei voi lukea</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31359"/>
+        <location filename="../src/MainWindow.cpp" line="31363"/>
         <source>The selected log entry is not a valid session log; the note was not written.</source>
         <translation>Valittu lokikirja ei ole voimassa oleva istuntoloki; viestiä ei kirjoitettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31384"/>
+        <location filename="../src/MainWindow.cpp" line="31388"/>
         <source>This note will be appended to the selected session log %1.</source>
         <translation>Tämä liite liitetään valittuun istuntolokiin %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31393"/>
+        <location filename="../src/MainWindow.cpp" line="31397"/>
         <source>Enter the note text</source>
         <translation>Anna muistiinpanoteksti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31434"/>
+        <location filename="../src/MainWindow.cpp" line="31438"/>
         <source>The selected session log %1 is not writable; the note was not added.</source>
         <translation>Valittua istuntolokia %1 ei ole kirjoitettava; viestiä ei ole lisätty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31444"/>
+        <location filename="../src/MainWindow.cpp" line="31448"/>
         <source>NOTE appended to prior session log %1: %2</source>
         <translation>%1: %2:n liite</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31537"/>
+        <location filename="../src/MainWindow.cpp" line="31541"/>
         <source>Unable to delete %1.
 
 %2</source>
@@ -15481,93 +15486,93 @@ Käytä yllä olevaa näkymän valitsinta vaihtaaksesi UEFI/UKI-ohjelmistosyött
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31627"/>
+        <location filename="../src/MainWindow.cpp" line="31631"/>
         <source>Session log retention</source>
         <translation>Istunnon lokin säilyttäminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34359"/>
+        <location filename="../src/MainWindow.cpp" line="34363"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
         <translation>Ei Full Repair vaiheita valittu . Käytä Configure Plan tai asetukset.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34409"/>
+        <location filename="../src/MainWindow.cpp" line="34413"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
         <translation>Korjausvaiheita ei ole valittu. Käytä Configure Plan valita vaiheet Full Repair suoritetaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34686"/>
+        <location filename="../src/MainWindow.cpp" line="34690"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
         <translation>Versiovaraston viimeisin ydin: %1 (uusi kuin asennettu uusin; %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35067"/>
+        <location filename="../src/MainWindow.cpp" line="35071"/>
         <source>Repair input devices</source>
         <translation>Korjaa syöttölaitteet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35079"/>
+        <location filename="../src/MainWindow.cpp" line="35083"/>
         <source>Repair network</source>
         <translation>Korjausverkko</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35113"/>
+        <location filename="../src/MainWindow.cpp" line="35117"/>
         <source>A failed install restores the ESP backup; decoded entries keep their distribution/vendor label and drive model, and unrelated entries on other disks are never removed.</source>
         <translation>Epäonnistunut asennus palauttaa ESP:n varmuuskopion; dekoodatut merkinnät säilyttävät jakelu-/vendor-etikettinsä ja -ajomallinsa, eikä muita levyjä ole koskaan poistettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35121"/>
+        <location filename="../src/MainWindow.cpp" line="35125"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Uudista juoksuisäntä tai valitun korjausjärjestelmän GRUB2-asetukset (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg säilytetyillä BLS-merkinnöillä) pakollisen lentoa edeltävän lennon jälkeen käyttäen sisäänpääsynestosuojaa ja rollbackia, joten valikkoa tai BLS-merkintää ei menetetä. Kun MBR-tai BIOS-saappaan osio on rikki, sama vaihe suorittaa vartioidun grub2-asennuksen --kohde=i386-PC-saappaankoodin uudelleenasennuksen varmuuskopiolla ja rollbackilla; se ei koskaan kirjoita firmware NVRAM:ää tai asenna EFI-kuormaajatiedostoja uudelleen .</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35178"/>
+        <location filename="../src/MainWindow.cpp" line="35182"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>Tarkista asennetun ytimen varasto ja valitse yksi konkreettinen ytimen korjaustoiminto: poista vanhin/ylin tai uusin ydin, poista orvot otsikot/komponentit/rakentamistuki, asenna puuttuvat otsikot, asenna uudelleen keskeneräinen ydin tai asenna arkiston viimeisin ydin. Mitään ei poisteta tai muuteta ennen kuin valitset toimen ja vahvistat sen. Juokseva ydin on aina suojattu, ja loput ytimien initramfs-kuvat ja bootloader-asetukset regeneroidaan poiston jälkeen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35294"/>
+        <location filename="../src/MainWindow.cpp" line="35298"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>Valitse näytön GPU-ohjaimen korjaustoiminto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35296"/>
+        <location filename="../src/MainWindow.cpp" line="35300"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>Valitse syöttölaitteen korjaustoiminto todisteista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35298"/>
+        <location filename="../src/MainWindow.cpp" line="35302"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>Valitse verkon korjaustoiminto todisteista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36347"/>
+        <location filename="../src/MainWindow.cpp" line="36351"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>Etuoikeutetun toiminnan aloittaminen: %1 %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36377"/>
+        <location filename="../src/MainWindow.cpp" line="36381"/>
         <source>Running Host repair: %1…</source>
         <translation>Running Isäntä korjaus: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36378"/>
+        <location filename="../src/MainWindow.cpp" line="36382"/>
         <source>Running Target repair: %1…</source>
         <translation>Running Target korjaus: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17336"/>
+        <location filename="../src/MainWindow.cpp" line="17340"/>
         <source>a stage reported a change before the stop; its changes may already be applied</source>
         <translation>vaihe, josta ilmoitettiin muutos ennen pysähdystä; sen muutoksia voidaan jo soveltaa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17337"/>
-        <location filename="../src/MainWindow.cpp" line="17344"/>
+        <location filename="../src/MainWindow.cpp" line="17341"/>
+        <location filename="../src/MainWindow.cpp" line="17348"/>
         <source>no changes were made</source>
         <translation>muutoksia ei tehty</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20825"/>
+        <location filename="../src/MainWindow.cpp" line="20829"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
@@ -15576,115 +15581,115 @@ The previous root was retained as a timestamped rollback undo point and the boot
 Edellinen juuri säilytettiin aikaleimattuna peruutuksen mitätöintipisteenä ja boot pino läpäisi täsmäyksen. Edistetty root tulee voimaan, kun korjaustavoite seuraavat saappaat ... uudelleenkäynnistää kohteen normaalisti, kun se on valmis (elvytys isäntä ei koskaan käynnistä sitä uudelleen).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21704"/>
         <location filename="../src/MainWindow.cpp" line="21708"/>
-        <location filename="../src/MainWindow.cpp" line="21741"/>
+        <location filename="../src/MainWindow.cpp" line="21712"/>
+        <location filename="../src/MainWindow.cpp" line="21745"/>
         <source>Snapshot deletion unavailable</source>
         <translation>Snapshot poisto ei ole käytettävissä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21742"/>
+        <location filename="../src/MainWindow.cpp" line="21746"/>
         <source>Select one or more snapshots first; rollback undo points cannot be deleted.</source>
         <translation>Valitse ensin yksi tai useampia valokuvia; peruutusta ei voida poistaa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21748"/>
+        <location filename="../src/MainWindow.cpp" line="21752"/>
         <source>Deleting running-host snapshots</source>
         <translation>Juoksevien isäntäkuvien poistaminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21749"/>
+        <location filename="../src/MainWindow.cpp" line="21753"/>
         <source>Deleting snapshots</source>
         <translation>Kuvakuvien poistaminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21756"/>
+        <location filename="../src/MainWindow.cpp" line="21760"/>
         <source>Deleting %1 running-host Btrfs snapshot(s): %2.</source>
         <translation>%1:n juoksu-isäntä btrfs-kuvakaappaukset: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21758"/>
+        <location filename="../src/MainWindow.cpp" line="21762"/>
         <source>Deleting %1 Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>Poistaa %1 btrfs tilannekuvat) korjauskohteeseen: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21762"/>
+        <location filename="../src/MainWindow.cpp" line="21766"/>
         <source>Delete running-host Btrfs snapshots</source>
         <translation>Poista ajo-isäntä btrfs kuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21763"/>
+        <location filename="../src/MainWindow.cpp" line="21767"/>
         <source>Delete Btrfs snapshots</source>
         <translation>Poista btrfs-kuvat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21812"/>
+        <location filename="../src/MainWindow.cpp" line="21816"/>
         <source>%1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21816"/>
+        <location filename="../src/MainWindow.cpp" line="21820"/>
         <source>Deleted: %1 · Already gone: %2 · Failed: %3</source>
         <translation>Poistettu: %1 · Jo mennyt: %2 · epäonnistui: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21834"/>
+        <location filename="../src/MainWindow.cpp" line="21838"/>
         <source>The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>Kuvan poisto valmis (%1); valokuvan inventaario ladataan uudelleen taustalla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21857"/>
+        <location filename="../src/MainWindow.cpp" line="21861"/>
         <source>The snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Kuvan poisto torjuttiin vahvistuskeholla; mikään ei muuttunut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21867"/>
+        <location filename="../src/MainWindow.cpp" line="21871"/>
         <source>Failed: %1</source>
         <translation>Epäonnistui: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21881"/>
+        <location filename="../src/MainWindow.cpp" line="21885"/>
         <source>The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>Kuvan poisto osittain valmis: %1. Tarkista per-id tulokset Snapshots yksityiskohtia paneeli ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21883"/>
+        <location filename="../src/MainWindow.cpp" line="21887"/>
         <source>Snapshot deletion partially completed: %1</source>
         <translation>Kuvan poisto osittain valmis: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21943"/>
+        <location filename="../src/MainWindow.cpp" line="21947"/>
         <source>The snapshot deletion failed.</source>
         <translation>Kuvan poisto epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21945"/>
+        <location filename="../src/MainWindow.cpp" line="21949"/>
         <source>Snapshot deletion failed</source>
         <translation>Kuvan poisto epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22466"/>
+        <location filename="../src/MainWindow.cpp" line="22470"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Lavastettu palautus on jo käännetty. Juokseva juuri on btrfs oletusjuuri, joten mitään ei ole vireillä. Peruuta tämä vanha muistutus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22821"/>
+        <location filename="../src/MainWindow.cpp" line="22825"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>Lavastettu juoksu-host rockback oli jo lavastettu: käynnissä juuri on btrfs oletus juuri uudelleen. Mikään ei muuttunut ja vanha uudelleenkäynnistysmuistutus oli selvä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22823"/>
+        <location filename="../src/MainWindow.cpp" line="22827"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
         <translation>Hyökkäys oli jo lavastettu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22824"/>
-        <location filename="../src/MainWindow.cpp" line="23020"/>
+        <location filename="../src/MainWindow.cpp" line="22828"/>
+        <location filename="../src/MainWindow.cpp" line="23024"/>
         <source>Staged rollback already un-staged</source>
         <translation>Lavastamaton uudelleenjärjestely</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22825"/>
+        <location filename="../src/MainWindow.cpp" line="22829"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
@@ -15693,12 +15698,12 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
 Mitään ei ollut vireillä eikä mitään muutettu. Vanhentunut uudelleenkäynnistysmuistutus ja sen banneri poistettiin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22849"/>
+        <location filename="../src/MainWindow.cpp" line="22853"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
         <translation>Auttaja ei löytänyt mitään ratkaistavissa juokseva-host rockback; vanha reboot muistutus ja sen banner oli tyhjennetty. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22852"/>
+        <location filename="../src/MainWindow.cpp" line="22856"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
@@ -15707,42 +15712,42 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 Mikään ei muuttunut, ja vanha uudelleenkäynnistys muistutus ja sen banderolli oli tyhjennetty. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34681"/>
+        <location filename="../src/MainWindow.cpp" line="34685"/>
         <source>Kernel build compiler: %1.</source>
         <translation>Ytimen koostaja: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34723"/>
+        <location filename="../src/MainWindow.cpp" line="34727"/>
         <source>%1 (headers not installable: %2)</source>
         <translation>%1 (otsikkoa ei voi asentaa: %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35033"/>
+        <location filename="../src/MainWindow.cpp" line="35037"/>
         <source>Walk an evidence-driven interactive session to repair the graphical login: restore the default graphical login manager (derived from the installed desktop packages&apos; own dependency evidence, never a hardcoded map) or switch to another installed or installable manager behind a confirmation that names the switch, each step re-verified in this window. When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.</source>
         <translation>Kävele näyttöön perustuva interaktiivinen istunto korjata graafinen kirjautuminen: palauttaa oletus graafinen kirjautuminen manager (johdettu asennettu työpöydän paketit oma riippuvuus näyttö, koskaan kovakoodattu kartta) tai vaihtaa toiseen asennettu tai asennettu manager takana vahvistus, että nimeät kytkin, jokainen askel uudelleen tässä ikkunassa. Kun saapas odottaa levy-lukituskehoa, konsolin reititys korjataan myös (konsoli=tty0 liitetään viimeiseksi, sarjakonsoli pysyy) joten pikaviesti pysyy näkyvällä näytöllä; apuri ei koskaan aloita graafista istuntoa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35045"/>
+        <location filename="../src/MainWindow.cpp" line="35049"/>
         <source>With OpenRC the walk-through restores the manager&apos;s default runlevel symlink without starting it.</source>
         <translation>openrc:n avulla läpikäynti palauttaa managerin oletusjuoksutason symlinkin käynnistymättä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35170"/>
+        <location filename="../src/MainWindow.cpp" line="35174"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>Lisää boot-bitch Num Lock -moduuli havaittuun initramfs:ään ja rakenna initrd-kuvat uudelleen, joten Num Lock on päällä varhaisimmasta käynnistyspisteestä alkaen: drive-decryption-kehotus (jos sellainen on olemassa), sitten graafinen kirjautuminen ja konsolin sisäänkirjautuminen perivät tilan. Muutos tulee voimaan seuraavassa kentässä; työpöydän oma Num Lock asetus ei koskaan muutu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35173"/>
+        <location filename="../src/MainWindow.cpp" line="35177"/>
         <source>Enable Num Lock</source>
         <translation>Ota käyttöön Num Lock</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36447"/>
+        <location filename="../src/MainWindow.cpp" line="36451"/>
         <source>Repair output</source>
         <translation>Korjausteho</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36704"/>
+        <location filename="../src/MainWindow.cpp" line="36708"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Tiedostokopio ei muuttanut vianmääritykseen liittyvää tiedostojärjestelmää; välimuistidiagnostiikka on edelleen käytettävissä.</translation>
     </message>
@@ -15763,300 +15768,300 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa työskentelyä ja uudelleenkäynnistä manuaalisesti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36809"/>
+        <location filename="../src/MainWindow.cpp" line="36813"/>
         <source>%1 refused: %2</source>
         <translation>%1 evätty: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36878"/>
+        <location filename="../src/MainWindow.cpp" line="36882"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>Rakenna uudelleen out-of-puun ytimen moduulit %1 käyttäen havaittua %2 rakennusjärjestelmä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36903"/>
+        <location filename="../src/MainWindow.cpp" line="36907"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>Trial generate and then regenerate the %1 GRUB configuration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36907"/>
+        <location filename="../src/MainWindow.cpp" line="36911"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>Uudista %1 extlinux -käynnistyslaitteen konfiguraatio sisääntulosuojalla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36909"/>
+        <location filename="../src/MainWindow.cpp" line="36913"/>
         <source>Reconcile boot stack</source>
         <translation>Reconcile boot pino</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36922"/>
+        <location filename="../src/MainWindow.cpp" line="36926"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>Validoidaan mapper/cryptab %1:ää vastaan</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36923"/>
+        <location filename="../src/MainWindow.cpp" line="36927"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>Trial-rakentaminen ja jälleenrakentaminen initramfs asennettuja ytimiä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36924"/>
+        <location filename="../src/MainWindow.cpp" line="36928"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>Korjaa havaittu %1- käynnistyspolku, poista vain kaksoisoletuskohteet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36925"/>
+        <location filename="../src/MainWindow.cpp" line="36929"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Uusia havaittujen bootloader-asetusten asetukset</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36927"/>
+        <location filename="../src/MainWindow.cpp" line="36931"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Uudelleenkäytä tätä %1:tä varten valmiiksi saatettua bootloader-korjausta: jätä väliin kaksoiskomponenttikäynnistys ja GRUB:n uudistaminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36974"/>
+        <location filename="../src/MainWindow.cpp" line="36978"/>
         <source>Enable Num Lock early boot</source>
         <translation>Ota käyttöön Num Lock - käynnistys</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36978"/>
+        <location filename="../src/MainWindow.cpp" line="36982"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>Valitulle työkalulle ei ole rekisteröity korjaustöitä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36985"/>
+        <location filename="../src/MainWindow.cpp" line="36989"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>%1:n (%2 tavujen) välimuistissa olevien diagnostisten todisteiden käyttö.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36989"/>
-        <location filename="../src/MainWindow.cpp" line="37188"/>
+        <location filename="../src/MainWindow.cpp" line="36993"/>
+        <location filename="../src/MainWindow.cpp" line="37192"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>Lue vain diagnostiikka valmis; tarkista kaikki todisteet lokit ennen vahvistamista korjaus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37039"/>
+        <location filename="../src/MainWindow.cpp" line="37043"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>GPU-kuljettajan korjaus hylätty: suorita %1-diagnostiikka ensin (ei välimuistinäyttöä).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37041"/>
+        <location filename="../src/MainWindow.cpp" line="37045"/>
         <source>GPU driver repair unavailable</source>
         <translation>GPU-ohjaimen korjausta ei saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37041"/>
+        <location filename="../src/MainWindow.cpp" line="37045"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>Suorita %1-diagnostiikka ennen GPU-ajurin korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37070"/>
+        <location filename="../src/MainWindow.cpp" line="37074"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>Syöttölaitteen korjaus hylätty: suorita ensin %1-diagnoosi (ei välimuistinäyttöä).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37072"/>
+        <location filename="../src/MainWindow.cpp" line="37076"/>
         <source>Input device repair unavailable</source>
         <translation>Syöttölaitteen korjausta ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37072"/>
+        <location filename="../src/MainWindow.cpp" line="37076"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>Suorita %1-diagnostiikka ennen tulolaitteen korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37093"/>
+        <location filename="../src/MainWindow.cpp" line="37097"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>Verkkokorjaus hylätty: suorita %1-diagnoosi ensin (ei välimuistin verkkotodisteita).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37095"/>
+        <location filename="../src/MainWindow.cpp" line="37099"/>
         <source>Network repair unavailable</source>
         <translation>Verkkokorjausta ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37095"/>
+        <location filename="../src/MainWindow.cpp" line="37099"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>Suorita %1-diagnostiikka ennen verkkokorjauksen aloittamista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37120"/>
+        <location filename="../src/MainWindow.cpp" line="37124"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>Graafinen kirjautumiskorjaus hylätty: suorita ensin %1-diagnoosi (ei välimuistinäyttöä).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37122"/>
+        <location filename="../src/MainWindow.cpp" line="37126"/>
         <source>Graphical login repair unavailable</source>
         <translation>Graafinen kirjautumiskorjaus ei ole käytettävissä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37122"/>
+        <location filename="../src/MainWindow.cpp" line="37126"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>Suorita %1-diagnostiikka ennen kuin aloitat graafisen kirjautumiskorjauksen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37169"/>
+        <location filename="../src/MainWindow.cpp" line="37173"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>Suorita vain lukutiedostojärjestelmän tarkistus ja korjaa valitut laitteet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37171"/>
+        <location filename="../src/MainWindow.cpp" line="37175"/>
         <source>Repair broken APT dependencies</source>
         <translation>Korjaa rikkinäiset APT-riippuvuudet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37172"/>
+        <location filename="../src/MainWindow.cpp" line="37176"/>
         <source>Refresh APT package metadata</source>
         <translation>Päivitä APT-paketin metatiedot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37173"/>
+        <location filename="../src/MainWindow.cpp" line="37177"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>Simuloi APT ensin, valitse sitten turvallinen päivitys/täydellinen/dist-upgrade tapahtuma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37175"/>
+        <location filename="../src/MainWindow.cpp" line="37179"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>Palauta havaittu näytönhallinta ja graafinen. kohde aloittamatta GUI sisällä Chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37176"/>
+        <location filename="../src/MainWindow.cpp" line="37180"/>
         <source>Rebuild all initramfs images</source>
         <translation>Rakenna kaikki initramfs-kuvat uudelleen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37177"/>
+        <location filename="../src/MainWindow.cpp" line="37181"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>Korjaa %1 EFI / UKI boot polku käyttämällä validoitua ESP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37178"/>
+        <location filename="../src/MainWindow.cpp" line="37182"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>Uudista %1 GRUB -kokoonpano</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37179"/>
+        <location filename="../src/MainWindow.cpp" line="37183"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>Uusi %1 extlinux -kokoonpano</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37185"/>
+        <location filename="../src/MainWindow.cpp" line="37189"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Käyttämällä välimuistissa vain diagnostisia todisteita Full Repair (%1 tavuja).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37274"/>
+        <location filename="../src/MainWindow.cpp" line="37278"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>Koko korjaussuunnitelma on käynnissä. Luku-vain tiedostojärjestelmä tarkistaa pre-stage toimii ensin, sitten valitut korjausvaiheet; kunkin vaiheen lähtövirrat täällä, kun se valmistuu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37506"/>
+        <location filename="../src/MainWindow.cpp" line="37510"/>
         <source>File system check unavailable</source>
         <translation>Tiedostojärjestelmän tarkistus ei ole käytettävissä</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37521"/>
+        <location filename="../src/MainWindow.cpp" line="37525"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>Käynnistetään vain luettavan tiedostojärjestelmän tarkistus (Full Repair pre-stage) %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37523"/>
+        <location filename="../src/MainWindow.cpp" line="37527"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>Käynnistäminen manuaalinen luku-vain tiedostojärjestelmän tarkistus (yksinään, ei osa Full Repair Plan) %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37532"/>
+        <location filename="../src/MainWindow.cpp" line="37536"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>Tarkista tiedostojärjestelmät (koko korjausta edeltävä vaihe)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37533"/>
+        <location filename="../src/MainWindow.cpp" line="37537"/>
         <source>Check File Systems (manual)</source>
         <translation>Tarkista tiedostojärjestelmät (manual)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37540"/>
+        <location filename="../src/MainWindow.cpp" line="37544"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>Etuoikeutettu apuri ei palauttanut tiedostojärjestelmän tarkistustulosta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37542"/>
+        <location filename="../src/MainWindow.cpp" line="37546"/>
         <source>File system check output
 %1</source>
         <translation>Tiedostojärjestelmän tarkistustuloste
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37547"/>
+        <location filename="../src/MainWindow.cpp" line="37551"/>
         <source>File system check failed</source>
         <translation>Tiedostojärjestelmän tarkistus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37547"/>
+        <location filename="../src/MainWindow.cpp" line="37551"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>Vain lukutiedostojen tarkistus epäonnistui. Tarkista kaapattu auttajan tuloste lokeissa syystä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37563"/>
+        <location filename="../src/MainWindow.cpp" line="37567"/>
         <source>File system repair unavailable</source>
         <translation>Tiedostojärjestelmän korjausta ei ole saatavilla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37576"/>
+        <location filename="../src/MainWindow.cpp" line="37580"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>Tiedostojärjestelmien tarkistaminen ja korjaaminen (Full Repair)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37577"/>
+        <location filename="../src/MainWindow.cpp" line="37581"/>
         <source>Checking and repairing file systems</source>
         <translation>Tiedostojärjestelmien tarkastaminen ja korjaaminen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37627"/>
+        <location filename="../src/MainWindow.cpp" line="37631"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>%1:n asennettu tiedostojärjestelmä [s] ohitettiin, koska niiden tarkistustyökalut ovat offline-vain</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37631"/>
+        <location filename="../src/MainWindow.cpp" line="37635"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>%1-tiedostojärjestelmät [s] eivät ole tuettuja tai niillä ei ole asennettua tarkistustyökalua</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37635"/>
+        <location filename="../src/MainWindow.cpp" line="37639"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>Tiedostojärjestelmän virheitä ei havaittu %1-juurta, /boot-, ESP-tai /home-tiedostojärjestelmissä. Korjauksia ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37637"/>
+        <location filename="../src/MainWindow.cpp" line="37641"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>%1:n juurissa, /bootissa, ESP:ssä tai /home-tiedostojärjestelmissä ei havaittu korjattavia tiedostojärjestelmän virheitä, mutta %2:ssä. Korjauksia ei tehty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37669"/>
+        <location filename="../src/MainWindow.cpp" line="37673"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>Lue vain tarkistus löysi ongelmia %1 asennettu tiedostojärjestelmä [s], joilla ei ole turvallista korjaustilaa tästä ympäristöstä. Avaa tiedostojärjestelmä ja tarkista uudelleen tai korjaa se elävästä järjestelmästä, joka ei käytä sitä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37690"/>
+        <location filename="../src/MainWindow.cpp" line="37694"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>Tiedostojärjestelmän korjaus peruttiin ennen korjausta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37702"/>
+        <location filename="../src/MainWindow.cpp" line="37706"/>
         <source>Run %1 repair on %2</source>
         <translation>Suorita %1 korjaus %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37723"/>
+        <location filename="../src/MainWindow.cpp" line="37727"/>
         <source>Dangerous Btrfs repair</source>
         <translation>Vaarallinen Btrfs korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37724"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs-tarkistus --korjaus on viimeinen resort-työkalu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37725"/>
+        <location filename="../src/MainWindow.cpp" line="37729"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -16067,49 +16072,49 @@ Suorita btrfs-tarkistus -- korjaus:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37729"/>
+        <location filename="../src/MainWindow.cpp" line="37733"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>Suorita vaarallinen Btrfs korjaus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37731"/>
+        <location filename="../src/MainWindow.cpp" line="37735"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>btrfs check --repair peruutettiin lisävaaran vahvistuksessa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37766"/>
+        <location filename="../src/MainWindow.cpp" line="37770"/>
         <source>File system repair (%1)</source>
         <translation>Tiedostojärjestelmän korjaus (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37767"/>
+        <location filename="../src/MainWindow.cpp" line="37771"/>
         <source>File system repair (%1, manual)</source>
         <translation>Tiedostojärjestelmän korjaus (%1, manuaalinen)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37771"/>
+        <location filename="../src/MainWindow.cpp" line="37775"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>Etuoikeutettu auttaja ei palannut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37773"/>
+        <location filename="../src/MainWindow.cpp" line="37777"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>Tiedostojärjestelmän korjaustuloste %1:lle (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37808"/>
+        <location filename="../src/MainWindow.cpp" line="37812"/>
         <source>File system repair failed</source>
         <translation>Tiedostojärjestelmän korjaus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37808"/>
+        <location filename="../src/MainWindow.cpp" line="37812"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>Yksi tai useampi tiedostojärjestelmän korjaus epäonnistui. Tarkista kaapattu auttajan lähtö lokeissa vikalaitteen ja sen syyn vuoksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38035"/>
+        <location filename="../src/MainWindow.cpp" line="38039"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>Laitepatruunat automaattisesti. Vedä otsikkoja hienosäätimeen.</translation>
     </message>

@@ -3113,6 +3113,10 @@ The wlgreet configuration carries no fixed post-login command; wlgreet shows the
 # GUI passes the raw helper tokens through (display-only, never a gate).
 The detected desktop session (%1) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start).
 The configured greeter command was a bare wlgreet client with no compositor (%1) — it cannot show a login screen; the greeter was reconfigured through the guarded write.
+# F4 (the round-83c design note): the X11-session fallback key — the
+# helper-side msg surface the Qt3 frontend renders raw (the round-104 D2
+# family).
+The detected desktop session is the GNOME Wayland session, which cannot run under greetd; the greetd post-login session command falls back to the detected X11 session of the same desktop (%1), so the login lands in that session (offline — applies at the next login).
 # Round 60 (Finding 1): the broken-dpkg-state keys — the helper-side msg
 # surface the Qt3 frontend renders raw (the round-104 D2 family).
 The %1 removal completed: the packages are provably absent. The target's unrelated half-configured package(s) %2 still need the Fix Broken Packages repair; they did not block the removal.
