@@ -3531,9 +3531,15 @@ PASSWD
 # ---------------------------------------------------------------------------
 f6b_root="$(mktemp -d "${TMPDIR:-/tmp}/f6b-walk.XXXXXX")"
 f6b_top="$(mktemp -d "${TMPDIR:-/tmp}/f6b-top.XXXXXX")"
+# The chown transport capture: the apply records its intended ownership here
+# (one line per invocation).  It lives OUTSIDE $f6b_root so the re-created
+# fixture tree stays clean and the backup-store byte-identity check (3c)
+# never sees it; f6b_setup_root truncates it per scenario.
+f6b_chown_log="${f6b_root}.chown.log"
 cleanup_f6b()
 {
     rm -rf -- "$f6b_root" "$f6b_top"
+    rm -f -- "$f6b_chown_log"
 }
 trap 'cleanup_f6_census; cleanup_f6_verdict; cleanup_f6b' EXIT
 f6b_setup_root()
@@ -3541,6 +3547,7 @@ f6b_setup_root()
     local variant="$1"   # plain | with-skel
     rm -rf -- "$f6b_root"
     mkdir -p "$f6b_root/etc" "$f6b_root/home" "$f6b_root/var/log"
+    : > "$f6b_chown_log"
     [[ "$variant" == with-skel ]] && {
         mkdir -p "$f6b_root/etc/skel"
         printf 'skel bashrc\n' > "$f6b_root/etc/skel/.bashrc"
@@ -3592,6 +3599,16 @@ f6b_prologue()
     F6B_FSTYPE="$fstype"
     lsblk() { printf '%s\n' "$F6B_FSTYPE"; }
     mountpoint() { return 0; }
+    # The ownership transport stand-in: the abuild builder (uid 1001) cannot
+    # execute the real chown(2) to the passwd-derived uid (EPERM), so the
+    # walk-through captures the intended invocation instead of the syscall.
+    # The fixture asserts the captured VALUES below (the stub, never the
+    # check, absorbs the unprivileged-runner limitation).
+    chown()
+    {
+        printf '%s\n' "$*" >> "$f6b_chown_log"
+        return 0
+    }
     snapshot_resolve_home_scope()
     {
         SNAPSHOT_HOME_NAME="@home"
@@ -3646,10 +3663,12 @@ grep -Fq 'msg:accounts-recreated' <<<"$f6b_walk_out" \
     || { echo 'FAIL: F6 re-create did not copy the skel content' >&2; exit 1; }
 [[ "$(stat -c '%a' "$f6b_root/home/user")" == 750 ]] \
     || { echo 'FAIL: F6 re-create top-level home mode is not 0750' >&2; exit 1; }
-[[ "$(stat -c '%u:%g' "$f6b_root/home/user")" == '1000:1000' ]] \
-    || { echo 'FAIL: F6 re-create did not apply the numeric uid:gid ownership' >&2; exit 1; }
-[[ "$(stat -c '%u:%g' "$f6b_root/home/user/.bashrc")" == '1000:1000' ]] \
-    || { echo 'FAIL: F6 re-create did not apply the numeric ownership to the copied files' >&2; exit 1; }
+# The ownership VALUES are pinned from the chown transport capture: the
+# recursive call must pass the passwd-derived numeric uid:gid exactly to the
+# re-created home tree (the directory AND the copied skel files — one
+# recursive chown covers both).
+grep -Fqx -- "-R 1000:1000 $f6b_root/home/user" "$f6b_chown_log" \
+    || { echo 'FAIL: F6 re-create did not pass the numeric uid:gid ownership' >&2; cat "$f6b_chown_log" >&2; exit 1; }
 
 # (3b) The skel-missing honest state: the CONFIRM names the empty creation,
 # the home is still created empty with 0750 (the .Xauthority/pam fix).
@@ -3684,8 +3703,11 @@ grep -Fq 'msg:accounts-recovered-from-backup' <<<"$f6b_walk_out" \
     || { echo 'FAIL: F6 backup restore outcome line missing' >&2; printf '%s\n' "$f6b_walk_out" >&2; exit 1; }
 [[ -f "$f6b_root/home/user/.bashrc" && "$(cat "$f6b_root/home/user/.bashrc")" == 'backup content' ]] \
     || { echo 'FAIL: F6 backup restore did not copy the source tree' >&2; exit 1; }
-[[ "$(stat -c '%u:%g' "$f6b_root/home/user/.bashrc")" == '1000:1000' ]] \
-    || { echo 'FAIL: F6 backup restore did not correct the ownership' >&2; exit 1; }
+# The corrected-ownership VALUE is pinned from the chown transport capture
+# (the recursive call must pass the passwd-derived numeric uid:gid to the
+# restored home tree).
+grep -Fqx -- "-R 1000:1000 $f6b_root/home/user" "$f6b_chown_log" \
+    || { echo 'FAIL: F6 backup restore did not pass the corrected numeric ownership' >&2; cat "$f6b_chown_log" >&2; exit 1; }
 [[ -f "$f6b_root/home/example/sibling.txt" && "$(cat "$f6b_root/home/example/sibling.txt")" == 'keep me' ]] \
     || { echo 'FAIL: F6 backup restore touched a sibling /home entry' >&2; exit 1; }
 f6b_src_after="$(find "$f6b_top" -type f -printf '%P %s\n' | LC_ALL=C sort)"

@@ -799,7 +799,7 @@ void testStageMapping()
           "initramfs maps to initramfs");
     check(legacy::repairToolKeyForStage("fs-inspect") == "fs-inspect",
           "unknown stages pass through");
-    check(legacy::capabilityKeys().size() == 18, "17 capability keys");
+    check(legacy::capabilityKeys().size() == 18, "18 capability keys");
 }
 
 // Round 30: the shared repair->diagnostic map loader executed against the REAL

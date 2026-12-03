@@ -2008,6 +2008,55 @@ output="$(diagnostic_kernel || true)"
 grep -q '^Kernel repository latest: unavailable$' <<<"$output" \
     || fail 'offline repo-latest must be unavailable'
 
+# ---- H1/H2 fixture dpkg stub (the Alpine check() shape) ----------------------
+# Alpine carries no dpkg binary, so dkms_incompat_prior_kernel_candidate's
+# `dpkg --compare-versions` fails (rc 127) and the prior-candidate derivation
+# silently empties.  The H1/H2 block therefore runs with a minimal
+# compare-versions stub over the block's own version vocabulary (kernel
+# tokens: 6.14.0-12-generic / 7.0.0-38-generic ...): the leading dotted
+# numeric groups are compared numerically, dpkg-style (a missing group
+# compares as 0), and any invocation outside that shape fails closed with
+# 127 so the honest-absence semantics are never weakened.  Scoped to the
+# H1/H2 block — unset right after it, so every other block keeps the real
+# environment exactly as before.
+fixture_cmpver_groups()
+{
+    local token="$1" group
+    local -a groups=()
+    token="${token%%[!0-9.]*}"
+    [[ -n "$token" ]] || return 1
+    IFS='.' read -r -a groups <<<"$token"
+    for group in "${groups[@]}"; do
+        [[ "$group" =~ ^[0-9]+$ ]] || return 1
+    done
+    FIXTURE_CMPVER_GROUPS=("${groups[@]}")
+    return 0
+}
+dpkg()
+{
+    local op="" i=0 an=0 bn=0 cmp=0
+    local -a ag=() bg=()
+    [[ "${1:-}" == --compare-versions ]] || return 127
+    op="${3:-}"
+    case "$op" in lt|le|eq|ne|gt|ge) ;; *) return 127 ;; esac
+    fixture_cmpver_groups "${2:-}" && ag=("${FIXTURE_CMPVER_GROUPS[@]}") || return 127
+    fixture_cmpver_groups "${4:-}" && bg=("${FIXTURE_CMPVER_GROUPS[@]}") || return 127
+    for (( i = 0; i < ${#ag[@]} || i < ${#bg[@]}; i++ )); do
+        an="${ag[$i]:-0}"
+        bn="${bg[$i]:-0}"
+        if (( 10#$an < 10#$bn )); then cmp=-1; break; fi
+        if (( 10#$an > 10#$bn )); then cmp=1; break; fi
+    done
+    case "$op" in
+        lt) (( cmp < 0 )) ;;
+        le) (( cmp <= 0 )) ;;
+        eq) (( cmp == 0 )) ;;
+        ne) (( cmp != 0 )) ;;
+        gt) (( cmp > 0 )) ;;
+        ge) (( cmp >= 0 )) ;;
+    esac
+}
+
 # ---- Ubuntu signed/unsigned versioned-metapackage shape (0.2.33 H1) --------
 # The installed set carries NO unversioned image meta (linux-image-generic is
 # not installed): the fallback picks the vmlinuz-owning UNsigned image and the
@@ -2103,6 +2152,9 @@ PACKAGES
 evidence_cache_invalidate
 cand="$(dkms_incompat_prior_kernel_candidate '7.0.0-38-generic' '7.0' 2>/dev/null || true)"
 [[ -z "$cand" ]] || fail "no older stanza must resolve no candidate (honest absence), got: $cand"
+# End of the H1/H2 scope: drop the fixture dpkg stub so every later block
+# keeps the real environment exactly as before this block.
+unset -f dpkg fixture_cmpver_groups
 
 # ---- orphaned headers detection --------------------------------------------
 write_tuxedo_fixture
@@ -5236,6 +5288,56 @@ grep -Fq 'dpkg --force-confdef --force-confold --purge boot-bitch-fixture-nonexi
 TARGET_ROOT="$fake_root"
 unset -f dpkg
 
+# ---- F2/F3 fixture dpkg stub (the Alpine check() shape) ----------------------
+# Same class as the H1/H2 stub above: Alpine carries no dpkg binary, and the
+# F2/F3 kernel-menu drills reach the helper's `dpkg --compare-versions`
+# (dkms_incompat_prior_kernel_installed_version — the prior-kernel-installed
+# proof behind the F3 hazard annotation), which would fail (rc 127) and
+# silently drop the annotation.  This stub is the identical compare-versions
+# implementation over the blocks' own version vocabulary (kernel tokens:
+# 7.3.4+tux.1.1-txos-amd64 / 7.2.12+deb14-amd64 ...): the leading dotted
+# numeric groups are compared numerically, dpkg-style (a missing group
+# compares as 0), and any invocation outside that shape fails closed with
+# 127 so the honest-absence semantics are never weakened.  Scoped to the
+# F2/F3 blocks (the end of this contract) — unset before the final PASS line.
+fixture_cmpver_groups()
+{
+    local token="$1" group
+    local -a groups=()
+    token="${token%%[!0-9.]*}"
+    [[ -n "$token" ]] || return 1
+    IFS='.' read -r -a groups <<<"$token"
+    for group in "${groups[@]}"; do
+        [[ "$group" =~ ^[0-9]+$ ]] || return 1
+    done
+    FIXTURE_CMPVER_GROUPS=("${groups[@]}")
+    return 0
+}
+dpkg()
+{
+    local op="" i=0 an=0 bn=0 cmp=0
+    local -a ag=() bg=()
+    [[ "${1:-}" == --compare-versions ]] || return 127
+    op="${3:-}"
+    case "$op" in lt|le|eq|ne|gt|ge) ;; *) return 127 ;; esac
+    fixture_cmpver_groups "${2:-}" && ag=("${FIXTURE_CMPVER_GROUPS[@]}") || return 127
+    fixture_cmpver_groups "${4:-}" && bg=("${FIXTURE_CMPVER_GROUPS[@]}") || return 127
+    for (( i = 0; i < ${#ag[@]} || i < ${#bg[@]}; i++ )); do
+        an="${ag[$i]:-0}"
+        bn="${bg[$i]:-0}"
+        if (( 10#$an < 10#$bn )); then cmp=-1; break; fi
+        if (( 10#$an > 10#$bn )); then cmp=1; break; fi
+    done
+    case "$op" in
+        lt) (( cmp < 0 )) ;;
+        le) (( cmp <= 0 )) ;;
+        eq) (( cmp == 0 )) ;;
+        ne) (( cmp != 0 )) ;;
+        gt) (( cmp > 0 )) ;;
+        ge) (( cmp >= 0 )) ;;
+    esac
+}
+
 # ============================================================================
 # F2 — the preventive dkms-compatibility guard (the round-72 ruling's
 # proactive counterpart).  The warning is a PURE LOOKUP over the existing
@@ -5778,5 +5880,8 @@ grep -q 'hazard: a future apt upgrade' "$F3_NF_FILE" \
     && fail 'a state without the installed prior kernel must stay silent (the F2 install-row annotation owns the pre-fallback hazard)'
 BOOT_BITCH_SESSION_PROTOCOL=0
 KERNEL_BASELINE_B64=""
+# End of the F2/F3 scope: drop the fixture dpkg stub (the contract's last
+# block) — nothing after this point runs under the harness environment.
+unset -f dpkg fixture_cmpver_groups
 
 echo 'kernels-cleanup-contract: PASS'
