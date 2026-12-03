@@ -579,8 +579,12 @@ set_tests_properties(boot-bitch-backend-profile-contract
 # (boot-bitch-ui-tests).  Under ctest --parallel both would race the shared
 # QSettings store (initTestCase clears it), so the two cases share a resource
 # lock: they may run in parallel with everything else, never with each other.
+# TIMEOUT 300 is the ctest-level wall bound (the wall-time-bound rule): it
+# matches QtTest's own 5-minute per-function watchdog and never triggers on a
+# healthy run (the whole suite runs in ~10-15 s), but ctest kills a hung test
+# instead of lingering (the D-C17 parallel-pool stall rode exactly that gap).
 set_tests_properties(boot-bitch-ui-read-only
-    PROPERTIES LABELS "ui" RESOURCE_LOCK bootbitch-qsettings)
+    PROPERTIES LABELS "ui" RESOURCE_LOCK bootbitch-qsettings TIMEOUT 300)
 set_tests_properties(boot-bitch-boot-menu-parsers
     PROPERTIES LABELS "fast" RESOURCE_LOCK bootbitch-qsettings)
 set_tests_properties(boot-bitch-packaging-profile-contract

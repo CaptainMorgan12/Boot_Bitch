@@ -632,11 +632,13 @@ void MainWindowUiTest::promptInputEnterSendsAnswerAndCancelFocusStillCancels()
 
         // The deferred interaction: the runSelectedRepairTool call below
         // blocks inside the request's nested prompt loop, so the typing runs
-        // from a poll timer once the prompt input arms.
+        // from a poll timer once the prompt input arms.  No widget context on
+        // the connection: driver timers must keep ticking inside nested modal
+        // exec loops (the round-47 rule).
         QTimer *promptDriver = new QTimer(&window);
         promptDriver->setInterval(20);
         bool promptSawFocus = false;
-        QObject::connect(promptDriver, &QTimer::timeout, &window,
+        QObject::connect(promptDriver, &QTimer::timeout,
                          [promptDriver, &window, &promptSawFocus] {
             QLineEdit *input = qobject_cast<QLineEdit *>(window.m_activePromptInput.data());
             if (!input || !input->isEnabled()) {
@@ -657,11 +659,53 @@ void MainWindowUiTest::promptInputEnterSendsAnswerAndCancelFocusStillCancels()
         });
         promptDriver->start();
 
+        // Fail-fast bound (§0/§16 of the traps doc): the prompt exchange must
+        // complete within the deadline.  A wedge must fail the slot loudly
+        // naming the wait, never ride the QtTest 5-minute watchdog — the
+        // D-C17 stall shape (a settling machine widened a dialog's
+        // show()->exec-arming window and the one-click dialog drivers left
+        // the nested loop stuck until the watchdog killed the function).
+        bool promptExchangeStalled = false;
+        QString promptStallDetail;
+        QTimer *promptBackstop = new QTimer(&window);
+        promptBackstop->setSingleShot(true);
+        promptBackstop->setInterval(15000);
+        QObject::connect(promptBackstop, &QTimer::timeout, [promptBackstop, &window,
+                                                            &promptExchangeStalled, &promptStallDetail] {
+            promptExchangeStalled = true;
+            QLineEdit *input = qobject_cast<QLineEdit *>(window.m_activePromptInput.data());
+            promptStallDetail = QStringLiteral(
+                "the prompt exchange did not complete within 15 s (input armed=%1, enabled=%2)")
+                .arg(input != nullptr)
+                .arg(input ? input->isEnabled() : false);
+            // Unwind the nested request wait so the assertions below fail
+            // fast instead of hanging: send the record-level cancel the
+            // production confirm path would write (the fake session reads it
+            // as its answer and finishes the request), and dismiss any
+            // visible modal dialog when the session is already gone.
+            if (window.m_privilegedSession
+                && window.m_privilegedSession->state() == QProcess::Running
+                && !window.m_privilegedRequestId.isEmpty()) {
+                window.m_privilegedSession->write(
+                    "CANCEL\t" + window.m_privilegedRequestId + "\t\n");
+            }
+            for (QWidget *top : QApplication::topLevelWidgets()) {
+                auto *dialog = qobject_cast<QDialog *>(top);
+                if (dialog && dialog->isVisible()) {
+                    dialog->reject();
+                }
+            }
+            promptBackstop->deleteLater();
+        });
+        promptBackstop->start();
+
         QTreeWidgetItem *item = repairItem(window, QStringLiteral("gpu"));
         QVERIFY(item);
         window.m_repairToolTree->setCurrentItem(item);
         window.runSelectedRepairTool();
 
+        QVERIFY2(!promptExchangeStalled,
+                 qPrintable(QStringLiteral("the prompt exchange stalled: %1").arg(promptStallDetail)));
         QVERIFY2(promptSawFocus,
                  "the armed prompt input must hold the focus (the round-41 regression)");
 
@@ -711,17 +755,21 @@ void MainWindowUiTest::promptInputEnterSendsAnswerAndCancelFocusStillCancels()
         acceptNextMessageBox(&window, QMessageBox::Yes);
         acceptNextUniformOkDialog(&window);
 
+        // Same driver discipline as Part 1: no widget context on the
+        // connection, and the cancel click is deferred out of the tick (the
+        // round-47 rule: a click whose handler opens the cancel-confirmation
+        // exec must not block the tick's signal emission).
         QTimer *cancelDriver = new QTimer(&window);
         cancelDriver->setInterval(20);
         bool cancelButtonArmed = false;
-        QObject::connect(cancelDriver, &QTimer::timeout, &window,
+        QObject::connect(cancelDriver, &QTimer::timeout,
                          [cancelDriver, &window, &cancelButtonArmed] {
             QLineEdit *input = qobject_cast<QLineEdit *>(window.m_activePromptInput.data());
             if (!input || !input->isEnabled()) {
                 return;
             }
             cancelDriver->stop();
-            QPushButton *cancel = nullptr;
+            QPointer<QPushButton> cancel;
             for (QWidget *top : QApplication::topLevelWidgets()) {
                 cancel = top->findChild<QPushButton *>(QStringLiteral("repairProgressCancelButton"));
                 if (cancel) {
@@ -730,18 +778,54 @@ void MainWindowUiTest::promptInputEnterSendsAnswerAndCancelFocusStillCancels()
             }
             cancelButtonArmed = cancel && cancel->isEnabled();
             if (cancelButtonArmed) {
-                cancel->setFocus();
-                cancel->click();
+                QTimer::singleShot(0, [cancel] {
+                    if (cancel) {
+                        cancel->setFocus();
+                        cancel->click();
+                    }
+                });
             }
             cancelDriver->deleteLater();
         });
         cancelDriver->start();
+
+        // Fail-fast bound, same contract as Part 1's backstop.
+        bool cancelExchangeStalled = false;
+        QString cancelStallDetail;
+        QTimer *cancelBackstop = new QTimer(&window);
+        cancelBackstop->setSingleShot(true);
+        cancelBackstop->setInterval(15000);
+        QObject::connect(cancelBackstop, &QTimer::timeout, [cancelBackstop, &window,
+                                                            &cancelExchangeStalled, &cancelStallDetail] {
+            cancelExchangeStalled = true;
+            QLineEdit *input = qobject_cast<QLineEdit *>(window.m_activePromptInput.data());
+            cancelStallDetail = QStringLiteral(
+                "the cancel exchange did not complete within 15 s (input armed=%1, enabled=%2)")
+                .arg(input != nullptr)
+                .arg(input ? input->isEnabled() : false);
+            if (window.m_privilegedSession
+                && window.m_privilegedSession->state() == QProcess::Running
+                && !window.m_privilegedRequestId.isEmpty()) {
+                window.m_privilegedSession->write(
+                    "CANCEL\t" + window.m_privilegedRequestId + "\t\n");
+            }
+            for (QWidget *top : QApplication::topLevelWidgets()) {
+                auto *dialog = qobject_cast<QDialog *>(top);
+                if (dialog && dialog->isVisible()) {
+                    dialog->reject();
+                }
+            }
+            cancelBackstop->deleteLater();
+        });
+        cancelBackstop->start();
 
         QTreeWidgetItem *item = repairItem(window, QStringLiteral("gpu"));
         QVERIFY(item);
         window.m_repairToolTree->setCurrentItem(item);
         window.runSelectedRepairTool();
 
+        QVERIFY2(!cancelExchangeStalled,
+                 qPrintable(QStringLiteral("the cancel exchange stalled: %1").arg(cancelStallDetail)));
         QVERIFY2(cancelButtonArmed,
                  "the Cancel button must be armed while a CONFIRM prompt waits (round 153.4)");
         QVERIFY2(window.m_activePromptInput.data() == nullptr

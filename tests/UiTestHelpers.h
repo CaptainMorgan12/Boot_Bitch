@@ -327,6 +327,8 @@ inline QStringList capturedHelperArguments(const QString &capturePath)
 //   promptafterdone - DONE followed by a stray PROMPT; never expects an answer
 //   promptslow - a delayed prompt and a short post-answer delay before DONE
 //   bigout - one ~2.3 MiB OUT payload followed by DONE
+//   repairprompt - consumes the full request record-by-record (any shape),
+//     emits one CONFIRM PROMPT, reads one ANSWER record, then DONE 0
 // The process is parented to the window so MainWindow owns its lifetime.
 inline QProcess *startFakePrivilegedSession(MainWindow &window, const QString &capturePath,
                                      const QString &mode)
@@ -334,6 +336,30 @@ inline QProcess *startFakePrivilegedSession(MainWindow &window, const QString &c
     auto *session = new QProcess(&window);
     const QString script = QStringLiteral(
         "capture=\"%1\"\n"
+        // The repairprompt mode consumes the request records itself (any
+        // request shape) BEFORE the shared `head -n 6` prefix below runs, so
+        // its PROMPT/ANSWER exchange never depends on how many records the
+        // request carries or on `head`'s pipe-buffer consumption.  The
+        // records are read with plain reads (no `read -t`: /bin/sh is dash
+        // here, which rejects the -t option), one line per record until the
+        // END record, exactly like the production broker's input pump.
+        "case \"%2\" in\n"
+        "  repairprompt)\n"
+        "    IFS= read -r begin || exit 9\n"
+        "    printf '%s\\n' \"$begin\" >> \"$capture\"\n"
+        "    id=$(printf '%s' \"$begin\" | cut -f2)\n"
+        "    while IFS= read -r line; do\n"
+        "      printf '%s\\n' \"$line\" >> \"$capture\"\n"
+        "      case \"$line\" in END*) break ;; esac\n"
+        "    done\n"
+        "    promptb64=$(printf 'Continue? [y/N] ' | base64 | tr -d '\\n')\n"
+        "    printf 'PROMPT\\t%s\\t%s\\n' \"$id\" \"$promptb64\"\n"
+        "    IFS= read -r answer || exit 9\n"
+        "    printf '%s\\n' \"$answer\" >> \"$capture\"\n"
+        "    printf 'DONE\\t%s\\t0\\n' \"$id\"\n"
+        "    exit 0\n"
+        "    ;;\n"
+        "esac\n"
         "head -n 6 > \"$capture\"\n"
         "id=$(head -n 1 \"$capture\" | cut -f2)\n"
         "case \"%2\" in\n"
@@ -345,13 +371,6 @@ inline QProcess *startFakePrivilegedSession(MainWindow &window, const QString &c
         "printf 'DONE\\t%s\\t1\\n' \"$id\"; exit 1 ;;\n"
         "  aptupgrade) printf 'OUT\\t%s\\t[12:00:00] apt upgrade is disabled by this distribution; running '\\''apt full-upgrade'\\'' instead\\n' \"$id\"; "
         "printf 'OUT\\t%s\\tmock full-upgrade completed\\n' \"$id\"; printf 'DONE\\t%s\\t0\\n' \"$id\"; exit 0 ;;\n"
-        "  repairprompt) while IFS= read -r -t 2 line || [ -n \"$line\" ]; do printf '%s\\n' \"$line\" >> \"$capture\"; "
-        "case \"$line\" in END*) break ;; esac; done; "
-        "id=$(head -n 1 \"$capture\" | cut -f2); "
-        "promptb64=$(printf 'Continue? [y/N] ' | base64 | tr -d '\\n'); "
-        "printf 'PROMPT\\t%s\\t%s\\n' \"$id\" \"$promptb64\"; "
-        "IFS= read -r answer; printf '%s\\n' \"$answer\" >> \"$capture\"; "
-        "printf 'DONE\\t%s\\t0\\n' \"$id\"; exit 0 ;;\n"
         "  shellprompt) promptb64=$(printf 'Continue? [Y/n] ' | base64 | tr -d '\\n'); "
         "printf 'OUT\\t%s\\tContinue? [Y/n] \\n' \"$id\"; "
         "printf 'PROMPT\\t%s\\t%s\\n' \"$id\" \"$promptb64\"; "
@@ -676,17 +695,34 @@ inline void acceptNextMessageBox(QObject *context, QMessageBox::StandardButton b
 {
     QTimer *poll = new QTimer(context);
     poll->setInterval(5);
-    QObject::connect(poll, &QTimer::timeout, context, [poll, button] {
+    // The round-11 arming-order self-heal (§1 of the traps doc): QDialog::exec()
+    // shows the dialog BEFORE arming its exec loop, so a single synthetic click
+    // can land in that window — done() then hides the box with a null loop and
+    // exec() runs forever with no way to close it.  The driver therefore holds
+    // a QPointer to the box it detected and re-clicks it once per tick while
+    // the pointer stays non-null; a pre-arm click is healed by the next tick's
+    // click inside the armed loop, and the driver stops when the box is gone.
+    // (D-C17: the parallel-pool prompt-slot stall was exactly this window,
+    // widened by the settling machine, with the old one-click-then-stop shape.)
+    // No widget context on the connection: driver timers must keep ticking
+    // inside nested modal exec loops (the round-47 rule).
+    QPointer<QMessageBox> boxGuard;
+    QPointer<QDialog> dialogGuard;
+    bool seen = false;
+    QObject::connect(poll, &QTimer::timeout, [poll, button, boxGuard, dialogGuard, seen]() mutable {
         for (QWidget *top : QApplication::topLevelWidgets()) {
-            auto *box = qobject_cast<QMessageBox *>(top);
-            if (box) {
-                poll->stop();
+            if (auto *box = qobject_cast<QMessageBox *>(top)) {
+                if (!box->isVisible()) {
+                    continue;
+                }
+                boxGuard = box;
+                dialogGuard.clear();
+                seen = true;
                 if (QAbstractButton *target = box->button(button)) {
                     target->click();
                 } else {
                     box->done(button);
                 }
-                poll->deleteLater();
                 return;
             }
             // Round 54 (M1/M2): the uniform confirm dialogs are plain QDialogs
@@ -695,6 +731,12 @@ inline void acceptNextMessageBox(QObject *context, QMessageBox::StandardButton b
             // buttons so the existing acceptNextMessageBox() call sites keep
             // working.
             if (top->objectName() == QStringLiteral("uniformConfirmDialog")) {
+                if (!top->isVisible()) {
+                    continue;
+                }
+                dialogGuard = qobject_cast<QDialog *>(top);
+                boxGuard.clear();
+                seen = true;
                 QPushButton *target = top->findChild<QPushButton *>(
                     (button == QMessageBox::Yes || button == QMessageBox::Ok
                      || button == QMessageBox::Retry || button == QMessageBox::Save)
@@ -703,25 +745,63 @@ inline void acceptNextMessageBox(QObject *context, QMessageBox::StandardButton b
                 if (!target) {
                     continue;
                 }
-                poll->stop();
                 target->click();
-                poll->deleteLater();
                 return;
             }
             // Round 54b (OK-only icon audit): the single-button notices are
             // uniform QDialogs as well; any standard button maps onto the
             // sole OK button.
             if (top->objectName() == QStringLiteral("uniformOkDialog")) {
+                if (!top->isVisible()) {
+                    continue;
+                }
+                dialogGuard = qobject_cast<QDialog *>(top);
+                boxGuard.clear();
+                seen = true;
                 QPushButton *target = top->findChild<QPushButton *>(
                     QStringLiteral("uniformOkButton"));
                 if (!target) {
                     continue;
                 }
-                poll->stop();
                 target->click();
-                poll->deleteLater();
                 return;
             }
+        }
+        // Re-click the previously detected box while it still exists: if the
+        // first click landed pre-arm, the box hides but its exec loop keeps
+        // running, and the next tick's click lands inside the armed loop and
+        // exits it.  The driver stops once the box is destroyed (the handler
+        // returned and the loop ended) — but only when a box was actually
+        // seen: the poll is armed before the dialog exists and must keep
+        // waiting for it in the meantime.
+        bool reClicked = false;
+        if (boxGuard) {
+            if (QAbstractButton *target = boxGuard->button(button)) {
+                target->click();
+            } else {
+                boxGuard->done(button);
+            }
+            reClicked = true;
+        } else if (dialogGuard) {
+            QPushButton *target = nullptr;
+            if (dialogGuard->objectName() == QStringLiteral("uniformOkDialog")) {
+                target = dialogGuard->findChild<QPushButton *>(
+                    QStringLiteral("uniformOkButton"));
+            } else {
+                target = dialogGuard->findChild<QPushButton *>(
+                    (button == QMessageBox::Yes || button == QMessageBox::Ok
+                     || button == QMessageBox::Retry || button == QMessageBox::Save)
+                        ? QStringLiteral("uniformConfirmActionButton")
+                        : QStringLiteral("uniformConfirmCancelButton"));
+            }
+            if (target) {
+                target->click();
+                reClicked = true;
+            }
+        }
+        if (seen && !reClicked) {
+            poll->stop();
+            poll->deleteLater();
         }
     });
     poll->start();
@@ -739,20 +819,39 @@ inline void acceptNextUniformOkDialog(QObject *context)
 {
     QTimer *poll = new QTimer(context);
     poll->setInterval(5);
-    QObject::connect(poll, &QTimer::timeout, context, [poll] {
+    // Same round-11 arming-order self-heal as acceptNextMessageBox() (see the
+    // comment there): click once per tick while a QPointer to the dialog stays
+    // non-null, so a pre-arm click cannot leave the dialog's exec loop stuck.
+    QPointer<QDialog> dialogGuard;
+    bool seen = false;
+    QObject::connect(poll, &QTimer::timeout, [poll, dialogGuard, seen]() mutable {
         for (QWidget *top : QApplication::topLevelWidgets()) {
-            if (top->objectName() != QStringLiteral("uniformOkDialog")) {
+            if (top->objectName() != QStringLiteral("uniformOkDialog")
+                || !top->isVisible()) {
                 continue;
             }
+            dialogGuard = qobject_cast<QDialog *>(top);
+            seen = true;
             QPushButton *target = top->findChild<QPushButton *>(
                 QStringLiteral("uniformOkButton"));
             if (!target) {
                 continue;
             }
-            poll->stop();
             target->click();
-            poll->deleteLater();
             return;
+        }
+        if (dialogGuard) {
+            if (QPushButton *target = dialogGuard->findChild<QPushButton *>(
+                    QStringLiteral("uniformOkButton"))) {
+                target->click();
+                return;
+            }
+        }
+        // Stop only once a dialog was seen and then disappeared; the poll is
+        // armed before the dialog exists and must keep waiting until then.
+        if (seen) {
+            poll->stop();
+            poll->deleteLater();
         }
     });
     poll->start();
@@ -762,74 +861,157 @@ inline void acceptNextMessageBoxByText(QObject *context, const QString &text)
 {
     QTimer *poll = new QTimer(context);
     poll->setInterval(5);
-    QObject::connect(poll, &QTimer::timeout, context, [poll, text] {
+    // Same round-11 arming-order self-heal as acceptNextMessageBox() (see the
+    // comment there): click once per tick while a QPointer to the detected
+    // box stays non-null, so a pre-arm click cannot leave the dialog's exec
+    // loop stuck; stop only once the box is gone.  No widget context on the
+    // connection (the round-47 rule).
+    QPointer<QMessageBox> boxGuard;
+    QPointer<QDialog> dialogGuard;
+    QPointer<QAbstractButton> buttonGuard;
+    bool seen = false;
+    bool missingButton = false;
+    QObject::connect(poll, &QTimer::timeout,
+                     [poll, text, boxGuard, dialogGuard, buttonGuard, seen, missingButton]() mutable {
         for (QWidget *top : QApplication::topLevelWidgets()) {
-            auto *box = qobject_cast<QMessageBox *>(top);
-            if (box && box->isVisible()) {
-                poll->stop();
+            if (auto *box = qobject_cast<QMessageBox *>(top)) {
+                if (!box->isVisible()) {
+                    continue;
+                }
+                boxGuard = box;
+                dialogGuard.clear();
+                buttonGuard.clear();
+                seen = true;
+                QAbstractButton *match = nullptr;
                 for (QAbstractButton *candidate : box->buttons()) {
                     if (candidate->text() == text) {
-                        candidate->click();
-                        poll->deleteLater();
-                        return;
+                        match = candidate;
+                        break;
                     }
                 }
-                // The named button is absent: dismiss rather than hang the test.
-                box->reject();
-                poll->deleteLater();
+                if (match) {
+                    missingButton = false;
+                    match->click();
+                } else {
+                    // The named button is absent: dismiss rather than hang the test.
+                    missingButton = true;
+                    box->reject();
+                }
                 return;
             }
             // Round 54 (M1/M2): the uniform confirm dialogs are plain QDialogs
             // (see acceptNextMessageBox); match the button by its text.
             if (top->objectName() == QStringLiteral("uniformConfirmDialog")
                 && top->isVisible()) {
-                poll->stop();
+                boxGuard.clear();
+                dialogGuard = qobject_cast<QDialog *>(top);
+                seen = true;
+                QPushButton *match = nullptr;
+                QPushButton *cancel = nullptr;
                 for (const QByteArray &name : {QByteArrayLiteral("uniformConfirmActionButton"),
                                                QByteArrayLiteral("uniformConfirmCancelButton")}) {
-                    if (QPushButton *candidate = top->findChild<QPushButton *>(name)) {
-                        if (candidate->text() == text) {
-                            candidate->click();
-                            poll->deleteLater();
-                            return;
-                        }
+                    QPushButton *candidate = top->findChild<QPushButton *>(name);
+                    if (!candidate) {
+                        continue;
+                    }
+                    if (name == QByteArrayLiteral("uniformConfirmCancelButton")) {
+                        cancel = candidate;
+                    }
+                    if (candidate->text() == text) {
+                        match = candidate;
                     }
                 }
-                // The named button is absent: dismiss rather than hang the test.
-                if (auto *cancel = top->findChild<QPushButton *>(
-                        QStringLiteral("uniformConfirmCancelButton"))) {
+                if (match) {
+                    buttonGuard = match;
+                    missingButton = false;
+                    match->click();
+                } else if (cancel) {
+                    // The named button is absent: dismiss rather than hang the test.
+                    buttonGuard = cancel;
+                    missingButton = true;
                     cancel->click();
                 }
-                poll->deleteLater();
                 return;
             }
+        }
+        // Re-click the previously detected box while it still exists: if the
+        // first click landed pre-arm, the box hides but its exec loop keeps
+        // running, and the next tick's click lands inside the armed loop and
+        // exits it.
+        bool reClicked = false;
+        if (boxGuard) {
+            if (missingButton) {
+                boxGuard->reject();
+            } else {
+                for (QAbstractButton *candidate : boxGuard->buttons()) {
+                    if (candidate->text() == text) {
+                        candidate->click();
+                        break;
+                    }
+                }
+            }
+            reClicked = true;
+        } else if (dialogGuard && buttonGuard) {
+            buttonGuard->click();
+            reClicked = true;
+        }
+        // Stop only once a box was seen and then disappeared; the poll is
+        // armed before the dialog exists and must keep waiting until then.
+        if (seen && !reClicked) {
+            poll->stop();
+            poll->deleteLater();
         }
     });
     poll->start();
 }
 
 // Dismisses a sequence of modal message boxes with the same standard button.
-// Each visible box is clicked once; the visibility check keeps the first click
-// from being counted twice while the box is still closing.
+// The round-11 pattern applied to the sequence: each NEW visible box consumes
+// one of the count slots and is clicked once per tick while it stays alive (a
+// pre-arm click is healed by the next tick's re-click inside the armed loop);
+// the poll stops once every box in the sequence is gone.  No widget context on
+// the connection (the round-47 rule).
 inline void acceptNextMessageBoxes(QObject *context, int count, QMessageBox::StandardButton button)
 {
     QTimer *poll = new QTimer(context);
     poll->setInterval(5);
-    QObject::connect(poll, &QTimer::timeout, context, [poll, count, button]() mutable {
+    QPointer<QMessageBox> boxGuard;
+    int remaining = count;
+    QObject::connect(poll, &QTimer::timeout, [poll, button, boxGuard, remaining]() mutable {
         for (QWidget *top : QApplication::topLevelWidgets()) {
             auto *box = qobject_cast<QMessageBox *>(top);
             if (!box || !box->isVisible()) {
                 continue;
+            }
+            if (boxGuard != box) {
+                // A new box in the sequence consumes one slot, counted once
+                // per box (never per tick, so a slowly closing box cannot
+                // swallow the slots of the boxes that follow it).
+                if (remaining > 0) {
+                    --remaining;
+                }
+                boxGuard = box;
             }
             if (QAbstractButton *target = box->button(button)) {
                 target->click();
             } else {
                 box->done(button);
             }
-            if (--count <= 0) {
-                poll->stop();
-                poll->deleteLater();
+            return;
+        }
+        // No visible box this tick: re-click the tracked box while it exists
+        // (the arming-order heal — a pre-arm click hid it but its loop runs).
+        if (boxGuard) {
+            if (QAbstractButton *target = boxGuard->button(button)) {
+                target->click();
+            } else {
+                boxGuard->done(button);
             }
             return;
+        }
+        if (remaining <= 0) {
+            poll->stop();
+            poll->deleteLater();
         }
     });
     poll->start();
