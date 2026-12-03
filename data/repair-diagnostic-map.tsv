@@ -219,6 +219,17 @@ shell:no-op	-	-
 snapshot-load	-	-
 snapshot-inspect	-	-
 snapshot-rollback	-	all
+# F5 B2 (P5, plan-home-scope-snapshots §4): the HOME snapshot rollback swaps
+# home subvolumes ONLY — the btrfs section's subvolume list changes, the
+# usage numbers change and the free-space-dependent capability evidence can
+# flip, but NO package/boot/kernel/grub/uki state is touched (the boot-chain
+# reconciliation is root-only, N/A by construction).  The root rollback's
+# `all` is deliberately NOT reused: the round-195 rule forbids the blanket
+# set when a derived set exists.  The action key is the home rollback's own
+# (the helper publishes the pre-apply change status on it, so a cancel/
+# failure mid-apply carries the scoped set; the GUI's success completion
+# applies the same set at the marker).
+snapshot-rollback-home	-	btrfs usage capabilities
 # Round 220 (ITEM 2): the snapshot-delete batch (single + multi-select).  A
 # deletion removes Btrfs subvolumes from the snapshot store (the btrfs
 # section's subvolume list changes), frees disk space (the usage evidence)

@@ -702,6 +702,9 @@ private:
     bool manualHomeSnapshotCreateAvailable(QString *reason = nullptr) const;
     // Running-host rollback flow and its persisted reboot-required state.
     void rollbackHostSnapshot(const QString &snapshotId);
+    // F5 B2 (P5): the home snapshot rollback flow (the plan/confirm surface,
+    // the scoped invalidation and the home staged presentation).
+    void rollbackHomeSelectedSnapshot(const QString &snapshotId);
     void setHostRebootRequired(const QString &snapshotId, const QString &undoPoint = QString());
     void clearHostRebootRequired();
     void updateHostRebootBanner();
@@ -1781,6 +1784,10 @@ private:
     // hostScope selects the host/target stale-sections set; the regeneration
     // reason is the existing "snapshot rollback completed".
     void invalidateRollbackSuccessDiagnostics(bool hostScope);
+    // F5 B2 (P5): the home rollback's scoped invalidation (btrfs usage
+    // capabilities); scheduleRegeneration carries the round-134 host
+    // no-auto-regen semantics.
+    void invalidateHomeRollbackSuccessDiagnostics(bool hostScope, bool scheduleRegeneration);
     // Round 120 (ITEM 3): the capability-table Install completion — shared by
     // the success terminal (fired on BOTH verdicts via
     // terminalHookOnProvenNoOp) and the post-close completion (which skips

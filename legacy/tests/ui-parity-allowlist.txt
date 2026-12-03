@@ -2144,7 +2144,6 @@ Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Se
 Home
 Root
 Filter the snapshot list by store scope: the Btrfs root store (including its rollback backups) or the separate /home store.
-Home snapshot actions are not available in this version; the Home view is read-only.
 Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.
 Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only for the selected repair target.
 Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.
@@ -3408,7 +3407,6 @@ Home snapshot deletion skipped: %1 — the confirmation was declined or expired;
 # [feature]
 Home snapshot rollback has unknown capability evidence.
 # [feature]
-Home snapshot rollback is not available in this version; the Home view supports inspect, create and delete.
 # [feature]
 Inspect /home Btrfs snapshot %1
 # [feature]
@@ -3453,3 +3451,54 @@ The manual /home snapshot creation failed.
 The manual /home snapshot was created; the snapshot inventory is reloaded in the background.
 # [feature]
 The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.
+# F5 B2 (P5): the home rollback surface — the plan/confirm flow, the scoped
+# completion outcomes, the home-rollback msg keys and the home reason
+# localizations.  Etch has no Btrfs snapshot surface at all (the round-68
+# evaluation, §7 of the F5 plan); the [helper] reason rows render verbatim.
+CRITICAL: could not move the failed home rollback candidate aside; refusing to promote the preserved home subvolume.
+CRITICAL: could not move the nested .snapshots child back into the preserved home subvolume.
+CRITICAL: the fstab /home entry no longer resolves by the preserved home subvolume name after the home rollback restore.
+CRITICAL: the home subvolume name was never detected; refusing to restore the preserved home subvolume.
+HOME ROLLBACK RECOVERY: restoring the preserved pre-rollback /home subvolume.
+HOME SNAPSHOT ROLLBACK COMPLETE
+HOME SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.
+Home rollback backups are recovery artifacts; use Roll Back to restore one, never Inspect.
+Home rollback preflight failed
+Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+Home snapshot %1 is staged as the running host's /home for the next reboot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
+Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.
+Home snapshot %1 rollback preflight failed; no data was changed.
+Home snapshot %1 rollback was cancelled before any change; nothing was modified.
+Home snapshot %1 rollback was declined at the confirmation prompt; nothing was changed.
+Home snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded.
+Home snapshot rollback
+Home snapshot rollback cancelled
+Home snapshot rollback cancelled. Review the output, then close this window.
+Home snapshot rollback failed
+Home snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.
+Home snapshot rollback staged
+Home snapshot rollback staged. Review the output, then close this window.
+Home snapshot rollback stopped at your request.
+Migrating nested %1/.snapshots child subvolume (the home snapshot store) into the promoted home subvolume.
+PASS: the original /home subvolume was restored. Failed rollback candidate retained as %1.
+Preflight /home rollback %1
+Preparing read-only /home rollback plan for home snapshot %1.
+Promoted home subvolume: %1 (subvolume ID %2); the running system keeps the previous /home until reboot.
+Roll back /home to snapshot %1
+Rolling back /home to snapshot %1
+Selected home snapshot: %1
+Starting Btrfs /home rollback to home snapshot %1.
+The /home rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved /home subvolume automatically when the post-switch validation fails.
+The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.
+The /home rollback preflight failed; no data was changed. Review the output, then close this window.
+The /home rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.
+The /home rollback was stopped at your request before any change was made. Nothing was modified; the home snapshot inventory and the cached diagnostics remain valid.
+The home snapshot rollback did not complete successfully. Review the output, then close this window.
+The rollback source home snapshot will remain unchanged.
+The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.\n\nReview the Logs for the outcome.
+Validate a /home rollback plan and swap the repair target's /home subvolume to the selected home snapshot. The boot stack and the root are never touched.
+Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.
+no btrfs /home fstab entry resolves in this scope; the promoted home would not mount at /home on the next boot
+the /home fstab entry (or the kernel command line) pins subvolid=; a name-preserving home rollback cannot change an id binding
+the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.
+the /home snapshot rollback

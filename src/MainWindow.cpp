@@ -3250,6 +3250,9 @@ const ReasonSpec kReasonSpecs[] = {
     { "no-snapper-root-config", QT_TRANSLATE_NOOP("MainWindow", "No Snapper root configuration manages / with FSTYPE=btrfs.") },
     { "no-snapper-home-config", QT_TRANSLATE_NOOP("MainWindow", "no Snapper home configuration manages /home with FSTYPE=btrfs in this scope") },
     { "no-home-snapshot-store", QT_TRANSLATE_NOOP("MainWindow", "The /home snapshot store does not exist; the home Snapper configuration has no snapshot store.") },
+    // F5 B2 (P5): the home rollback's fail-closed reason keys.
+    { "home-subvolid-pinned", QT_TRANSLATE_NOOP("MainWindow", "the /home fstab entry (or the kernel command line) pins subvolid=; a name-preserving home rollback cannot change an id binding") },
+    { "home-fstab-entry-missing", QT_TRANSLATE_NOOP("MainWindow", "no btrfs /home fstab entry resolves in this scope; the promoted home would not mount at /home on the next boot") },
     { "no-snapshot-store", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no resolvable snapshot store (@.snapshots/.snapshots).") },
     { "no-supported-filesystem-type", QT_TRANSLATE_NOOP("MainWindow", "The selected scope has no supported file system type for a read-only check.") },
     { "no-top-level-root", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.") },
@@ -4044,6 +4047,21 @@ const MsgSpec kMsgSpecs[] = {
     // Round 150 (ITEM 4, the target-side /home opt-in)
     { "snapshot-home-rollback-optin", QT_TRANSLATE_NOOP("MainWindow", "/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).") },
     { "snapshot-home-rollback-retained", QT_TRANSLATE_NOOP("MainWindow", "/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.") },
+    // F5 B2 (P5): the home rollback transaction outcomes (the root rollback
+    // family's home twins — the boot stack and the root are N/A by
+    // construction).
+    { "home-rollback-selected", QT_TRANSLATE_NOOP("MainWindow", "Selected home snapshot: %1") },
+    { "home-rollback-source-unchanged", QT_TRANSLATE_NOOP("MainWindow", "The rollback source home snapshot will remain unchanged.") },
+    { "home-rollback-complete", QT_TRANSLATE_NOOP("MainWindow", "HOME SNAPSHOT ROLLBACK COMPLETE") },
+    { "home-rollback-declined", QT_TRANSLATE_NOOP("MainWindow", "HOME SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.") },
+    { "home-rollback-promoted", QT_TRANSLATE_NOOP("MainWindow", "Promoted home subvolume: %1 (subvolume ID %2); the running system keeps the previous /home until reboot.") },
+    { "home-rollback-migrating-snapshots", QT_TRANSLATE_NOOP("MainWindow", "Migrating nested %1/.snapshots child subvolume (the home snapshot store) into the promoted home subvolume.") },
+    { "home-rollback-recovery", QT_TRANSLATE_NOOP("MainWindow", "HOME ROLLBACK RECOVERY: restoring the preserved pre-rollback /home subvolume.") },
+    { "home-rollback-original-restored", QT_TRANSLATE_NOOP("MainWindow", "PASS: the original /home subvolume was restored. Failed rollback candidate retained as %1.") },
+    { "home-rollback-name-unknown", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: the home subvolume name was never detected; refusing to restore the preserved home subvolume.") },
+    { "home-rollback-cannot-move-candidate", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: could not move the failed home rollback candidate aside; refusing to promote the preserved home subvolume.") },
+    { "home-rollback-cannot-move-snapshots", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: could not move the nested .snapshots child back into the preserved home subvolume.") },
+    { "home-rollback-fstab-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: the fstab /home entry no longer resolves by the preserved home subvolume name after the home rollback restore.") },
     { "snapshot-home-preserving", QT_TRANSLATE_NOOP("MainWindow", "Preserving the separate /home subvolume %1 as the undo point %2.") },
     { "snapshot-home-swapped", QT_TRANSLATE_NOOP("MainWindow", "The /home subvolume %1 now rolls back with the promoted root (full-restore opt-in).") },
     { "root-component", QT_TRANSLATE_NOOP("MainWindow", "Root component: %1 (%2)") },
@@ -19510,32 +19528,70 @@ void MainWindow::updateSnapshotControls()
 
     // F5 B1 (P3+P4, D9): the Home scope carries the chunk-B action set —
     // inspect, create and delete are gated per action on the home capability
-    // evidence (the chunk-A read-only placeholder is replaced).  Rollback
-    // keeps the honest not-in-this-version hint until the home-rollback
-    // chunk (B2).  The D9 fail-closed shape mirrors the root gating: the
-    // create/delete buttons consume the home capability lines (never the
-    // root lines — the two stores carry independent states), and the inspect
-    // button gates on a selected HOME row.
+    // evidence.  F5 B2 (P5): the rollback joins — the D9 fail-closed home
+    // capability gate + a selected VISIBLE home row (a numeric home snapshot
+    // or a home rollback undo backup).  The two stores carry independent
+    // states, so the home gates consume the home capability lines, never the
+    // root lines.
     if (m_snapshotScopeCombo->currentData().toString() == QStringLiteral("home")) {
-        m_snapshotRollbackButton->setEnabled(false);
-        m_snapshotRollbackButton->setToolTip(tr("Home snapshot rollback is not available in this version; the Home view supports inspect, create and delete."));
+        bool homeRollbackCandidate = false;
+        QString homeRollbackReason;
+        if (ready) {
+            QString capabilityReason;
+            if (!homeSnapshotRollbackAvailable(&capabilityReason)) {
+                homeRollbackReason = capabilityReason;
+            } else {
+                const int row = m_snapshotTable->currentRow();
+                const QTableWidgetItem *idItem = row >= 0 ? m_snapshotTable->item(row, 0) : nullptr;
+                if (idItem
+                    && idItem->data(Qt::UserRole + 2).toString() == QStringLiteral("home")
+                    && !m_snapshotTable->isRowHidden(row)) {
+                    homeRollbackCandidate = true;
+                } else {
+                    homeRollbackReason = homeScopeDisabledReason(tr("Select a home snapshot row first."));
+                }
+            }
+        } else {
+            homeRollbackReason = reason;
+        }
+        m_snapshotRollbackButton->setEnabled(homeRollbackCandidate);
+        m_snapshotRollbackButton->setToolTip(homeRollbackCandidate
+            ? (hostScope
+                ? tr("Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.")
+                : tr("Validate a /home rollback plan and swap the repair target's /home subvolume to the selected home snapshot. The boot stack and the root are never touched."))
+            : homeRollbackReason);
 
-        // Inspect: a selected HOME row only.  The row's scope tag gates the
-        // dispatch — a home row is inspected through `--scope home`, never
-        // through the root verb (the same numeric id exists in BOTH stores).
+        // Inspect: a selected HOME row with a NUMERIC id only — a home undo
+        // backup row is a recovery artifact restored through Roll Back, never
+        // inspected (the helper refuses non-numeric home ids fail-closed).
+        // The row's scope tag gates the dispatch — a home row is inspected
+        // through `--scope home`, never through the root verb (the same
+        // numeric id exists in BOTH stores).
         bool homeRowSelected = false;
+        bool homeUndoSelected = false;
         if (ready && !m_snapshotTable->selectedItems().isEmpty()) {
             const int row = m_snapshotTable->currentRow();
             const QTableWidgetItem *idItem = row >= 0 ? m_snapshotTable->item(row, 0) : nullptr;
-            homeRowSelected = idItem
+            if (idItem
                 && idItem->data(Qt::UserRole + 2).toString() == QStringLiteral("home")
-                && !m_snapshotTable->isRowHidden(row);
+                && !m_snapshotTable->isRowHidden(row)) {
+                const QString id = idItem->data(Qt::UserRole).toString();
+                bool numeric = false;
+                id.toULongLong(&numeric);
+                if (numeric) {
+                    homeRowSelected = true;
+                } else {
+                    homeUndoSelected = true;
+                }
+            }
         }
         m_snapshotInspectButton->setEnabled(homeRowSelected);
         m_snapshotInspectButton->setToolTip(homeRowSelected
             ? tr("Inspect the selected home snapshot read-only.")
             : (!ready ? reason
-                       : homeScopeDisabledReason(tr("Select a home snapshot row first."))));
+                       : (homeUndoSelected
+                           ? tr("Home rollback backups are recovery artifacts; use Roll Back to restore one, never Inspect.")
+                           : homeScopeDisabledReason(tr("Select a home snapshot row first.")))));
 
         // Create: the D9 home create-gate (the manualSnapshotCreateAvailable
         // twin on the home capability lines).
@@ -21003,6 +21059,15 @@ void MainWindow::rollbackSelectedSnapshot()
         return;
     }
 
+    // F5 B2 (P5): a HOME-scope row routes through the home rollback — the
+    // home config's own semantics, never the root transaction (the same
+    // numeric id exists in BOTH stores).
+    const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
+    if (idItem && idItem->data(Qt::UserRole + 2).toString() == QStringLiteral("home")) {
+        rollbackHomeSelectedSnapshot(snapshotId);
+        return;
+    }
+
     // Host Maintenance runs the running-host name-preserving transaction; the
     // target branch below stays byte-compatible with the offline flow.
     if (m_hostMaintenanceMode) {
@@ -21250,6 +21315,178 @@ void MainWindow::rollbackSelectedSnapshot()
     finalizeSnapshotRollbackDialog(planDialog, tr(
         "The snapshot rollback did not complete successfully. Review the output, then close this window."));
     runOkDialog(this, tr("Snapshot rollback failed"), tr("The rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved @ automatically when post-switch validation fails."), QString(), QMessageBox::Critical);
+}
+
+// F5 B2 (P5): the HOME snapshot rollback flow — the rollbackSelectedSnapshot
+// twin with the home plan/confirm surface.  ONE plan-owned dialog carries
+// the read-only home plan, the in-window CONFIRM and the transaction; the
+// helper re-runs the complete plan (PLAN_OK=1) before the prompt.  The home
+// transaction swaps ONLY the /home subvolume (the boot stack and the root
+// are never touched), so the success invalidation is the scoped set
+// {btrfs, usage, capabilities} — never the root rollback's complete set —
+// and the HOST success keeps the round-134 no-auto-regen semantics (the
+// running session serves the current /home until reboot) while the
+// cancel/failure-with-change paths schedule the regeneration like the
+// round-135 host family.
+void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
+{
+    if (!m_snapshotTable || !m_snapshotDetails) {
+        return;
+    }
+
+    BusyOperationScope busy(this, tr("Rolling back /home to snapshot %1").arg(snapshotId));
+
+    // Round 134 (ITEM R1/R2): ONE plan-owned dialog carries the whole flow —
+    // the read-only plan, the in-window CONFIRM prompt and the transaction.
+    auto *planDialog = new RepairProgressDialog(tr("Home snapshot rollback"), this);
+    planDialog->setObjectName(QStringLiteral("homeSnapshotRollbackProgressDialog"));
+    planDialog->setAttribute(Qt::WA_DeleteOnClose);
+    planDialog->setModal(true);
+    planDialog->setStatusText(tr(
+        "The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed."));
+    planDialog->setCloseAllowed(false);
+    planDialog->show();
+    planDialog->raise();
+    planDialog->activateWindow();
+    QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+
+    const QString helper = snapshotHelperCommand();
+    const QString disk = snapshotDiskPath();
+    const QString component = snapshotComponentPath();
+
+    bool planSucceeded = false;
+    appendLog(tr("Preparing read-only /home rollback plan for home snapshot %1.").arg(snapshotId),
+              QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    const QString plan = runPrivilegedRequest(
+        tr("Preflight /home rollback %1").arg(snapshotId),
+        {helper, disk, component, QStringLiteral("plan"),
+         QStringLiteral("--scope"), QStringLiteral("home"), snapshotId},
+        QByteArray(),
+        &planSucceeded,
+        true,
+        LogEntryKind::Snapshot,
+        QString(),
+        planDialog);
+
+    if (!planSucceeded || !plan.contains(QStringLiteral("PLAN_OK=1"))) {
+        appendLog(tr("Home snapshot %1 rollback preflight failed; no data was changed.").arg(snapshotId),
+                  QStringLiteral("ERROR"), LogEntryKind::Snapshot);
+        finalizeSnapshotRollbackDialog(planDialog, tr(
+            "The /home rollback preflight failed; no data was changed. Review the output, then close this window."));
+        runOkDialog(this, tr("Home rollback preflight failed"), tr("The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.\n\nReview the Logs for the outcome."));
+        return;
+    }
+
+    bool succeeded = false;
+    appendLog(tr("Starting Btrfs /home rollback to home snapshot %1.")
+                  .arg(snapshotId),
+              QStringLiteral("WARNING"), LogEntryKind::Snapshot);
+    // The rollback streams into the same plan popup; the helper re-runs the
+    // complete read-only plan (PLAN_OK=1) and then emits the CONFIRM prompt,
+    // which the prompt machinery renders inside this popup.
+    const QString output = runPrivilegedRequest(
+        tr("Roll back /home to snapshot %1").arg(snapshotId),
+        {helper, disk, component, QStringLiteral("rollback"),
+         QStringLiteral("--scope"), QStringLiteral("home"), snapshotId},
+        QByteArray(),
+        &succeeded,
+        true,
+        LogEntryKind::Snapshot,
+        QString(),
+        planDialog);
+
+    if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_RESULT=SUCCESS"))) {
+        // F5 B2 (P5): the scoped invalidation at the success marker — the
+        // home transaction swaps home subvolumes ONLY: the btrfs subvolume
+        // list, the usage numbers and the free-space-dependent capability
+        // evidence can change, but no package/boot/kernel/grub/uki state is
+        // touched (the snapshot-rollback-home map row's derived set).  The
+        // HOST scope keeps the round-134 no-auto-regen semantics.
+        invalidateHomeRollbackSuccessDiagnostics(/*hostScope=*/m_hostMaintenanceMode,
+                                                 /*scheduleRegeneration=*/!m_hostMaintenanceMode);
+        // Round 135 (X3): the home store rode the swap (the promoted home
+        // carries the migrated store), so the inventory reloads for the
+        // current scope without leaving and re-entering it.
+        ++m_snapshotScopeGeneration;
+        updateSnapshotControls();
+        updateTabVisibility();
+        scheduleSnapshotPreload();
+        finalizeSnapshotRollbackDialog(planDialog, tr(
+            "Home snapshot rollback staged. Review the output, then close this window."));
+        if (m_hostMaintenanceMode) {
+            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the running host's /home for the next reboot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.").arg(snapshotId), QString(), QMessageBox::Information);
+        } else {
+            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).").arg(snapshotId), QString(), QMessageBox::Information);
+        }
+        return;
+    }
+
+    if (output.contains(QStringLiteral("HOME_ROLLBACK_RESULT=DECLINED"))) {
+        // Round 134 (ITEM R1): the honest skipped/aborted outcome — the
+        // CONFIRM was declined or expired BEFORE any mutation, so nothing
+        // changed, nothing is invalidated and no failure dialog is shown
+        // (the round-97 rule).
+        appendLog(tr("Home snapshot %1 rollback was declined at the confirmation prompt; nothing was changed.").arg(snapshotId),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        finalizeSnapshotRollbackDialog(planDialog, tr(
+            "Home snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue."));
+        return;
+    }
+
+    if (m_lastPrivilegedRequestUserCancelled) {
+        // Round 135 (X1/X2): the conditional rule on the home transaction's
+        // own mutation evidence — the pre-apply change status on the
+        // snapshot-rollback-home key plus TARGET_WRITE_INTENT.
+        const bool anyHomeRollbackChange = repairTranscriptHasChangedStatus(output)
+            || output.contains(QStringLiteral("TARGET_WRITE_INTENT=1"));
+        if (anyHomeRollbackChange) {
+            invalidateHomeRollbackSuccessDiagnostics(/*hostScope=*/m_hostMaintenanceMode,
+                                                     /*scheduleRegeneration=*/true);
+            ++m_snapshotScopeGeneration;
+            updateSnapshotControls();
+            updateTabVisibility();
+            scheduleSnapshotPreload();
+            appendLog(tr("Home snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded.").arg(snapshotId),
+                      QStringLiteral("WARNING"), LogEntryKind::Snapshot);
+        } else {
+            appendLog(tr("Home snapshot %1 rollback was cancelled before any change; nothing was modified.").arg(snapshotId),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+            updateSnapshotControls();
+        }
+        finalizeSnapshotRollbackDialog(planDialog, tr(
+            "Home snapshot rollback cancelled. Review the output, then close this window."));
+        statusBar()->showMessage(tr("Home snapshot rollback stopped at your request."), 8000);
+        runOkDialog(this, tr("Home snapshot rollback cancelled"),
+                    anyHomeRollbackChange
+                        ? tr("The /home rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.")
+                        : tr("The /home rollback was stopped at your request before any change was made. Nothing was modified; the home snapshot inventory and the cached diagnostics remain valid."),
+                    QString(), QMessageBox::Information);
+        return;
+    }
+
+    // The failure completion: the SCOPED set when the transcript carries the
+    // pre-apply change evidence (a mid-transaction failure — the automatic
+    // preserved-home restore may still have moved subvolumes), NOTHING when
+    // no change was reported (the round-194 no-change rule — the failure
+    // happened before any mutation, so the cached evidence stays fresh).
+    const bool anyHomeRollbackChange = repairTranscriptHasChangedStatus(output)
+        || output.contains(QStringLiteral("TARGET_WRITE_INTENT=1"));
+    if (anyHomeRollbackChange) {
+        invalidateHomeRollbackSuccessDiagnostics(/*hostScope=*/m_hostMaintenanceMode,
+                                                 /*scheduleRegeneration=*/true);
+        ++m_snapshotScopeGeneration;
+        updateSnapshotControls();
+        updateTabVisibility();
+        scheduleSnapshotPreload();
+    }
+    appendLog(anyHomeRollbackChange
+                  ? QStringLiteral("STALE DIAGNOSTICS: ")
+                      + tr("the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.")
+                  : tr("Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.").arg(snapshotId),
+              anyHomeRollbackChange ? QStringLiteral("ERROR") : QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    finalizeSnapshotRollbackDialog(planDialog, tr(
+        "The home snapshot rollback did not complete successfully. Review the output, then close this window."));
+    runOkDialog(this, tr("Home snapshot rollback failed"), tr("The /home rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved /home subvolume automatically when the post-switch validation fails."), QString(), QMessageBox::Critical);
 }
 
 // Running-host rollback capability from the cached running-host capability
@@ -22564,6 +22801,9 @@ QString MainWindow::rebootRepairLabel(const QString &key) const
     }
     if (key == QStringLiteral("rollback")) {
         return tr("the running-host rollback");
+    }
+    if (key == QStringLiteral("home-rollback")) {
+        return tr("the /home snapshot rollback");
     }
     return key;
 }
@@ -27645,6 +27885,15 @@ QStringList MainWindow::cancelledRepairAffectedSectionsForArguments(const QStrin
         && arguments.size() > 3 && arguments.at(3) == QStringLiteral("create")) {
         return cancelledRepairAffectedSections(QStringLiteral("snapshots-create"));
     }
+    // F5 B2 (P5): a cancelled home rollback maps through its scoped row
+    // (btrfs usage capabilities — the home transaction never touches the
+    // boot stack; the round-220 delete branch's twin).
+    if ((verb == QStringLiteral("snapshots") || verb == QStringLiteral("host-snapshots"))
+        && arguments.size() > 6 && arguments.at(3) == QStringLiteral("rollback")
+        && arguments.at(4) == QStringLiteral("--scope")
+        && arguments.at(5) == QStringLiteral("home")) {
+        return cancelledRepairAffectedSections(QStringLiteral("snapshot-rollback-home"));
+    }
     if (verb != QStringLiteral("repair") && verb != QStringLiteral("host-repair")) {
         return {QStringLiteral("all")};
     }
@@ -28968,6 +29217,34 @@ void MainWindow::invalidateRollbackSuccessDiagnostics(bool hostScope)
                               .arg(QStringLiteral("boot-evidence, usage, btrfs")),
                     QStringLiteral("INFO"), LogEntryKind::Snapshot);
     scheduleEvidenceRefresh(QStringLiteral("snapshot rollback completed"));
+}
+
+// F5 B2 (P5): the HOME rollback's scoped invalidation — the home transaction
+// swaps home subvolumes ONLY (the btrfs subvolume list, the usage numbers
+// and the free-space-dependent capability evidence), so the set is
+// {btrfs, usage, capabilities} — never the root rollback's
+// boot-evidence-inclusive set and never the complete set (the
+// snapshot-rollback-home map row).  The scheduleRegeneration flag carries
+// the round-134 host semantics: a host success drops the stale evidence
+// WITHOUT the auto-regeneration (the running session serves the current
+// /home until reboot), while the target success and every
+// cancel/failure-with-change path schedule it.
+void MainWindow::invalidateHomeRollbackSuccessDiagnostics(bool hostScope,
+                                                          bool scheduleRegeneration)
+{
+    markDiagnosticSectionsStale(hostScope,
+                                {QStringLiteral("btrfs"), QStringLiteral("usage"),
+                                 QStringLiteral("capabilities")});
+    updateFullRepairSummary();
+    updateDiagnosticDetails();
+    appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
+                    QStringLiteral("STALE DIAGNOSTICS: ")
+                        + tr("selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.")
+                              .arg(QStringLiteral("usage, btrfs")),
+                    QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    if (scheduleRegeneration) {
+        scheduleEvidenceRefresh(QStringLiteral("home snapshot rollback completed"));
+    }
 }
 
 // Round 120 (ITEM 3): the capability-table Install completion — shared by the

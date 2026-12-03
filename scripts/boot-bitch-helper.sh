@@ -1130,9 +1130,9 @@ Usage:
   $PROGRAM_NAME config-write <target-disk> <root-device> <config-key> --content-file <path> --content-owner <uid>
   $PROGRAM_NAME config-write <target-disk> <root-device> <config-key> <content>   (deprecated argv transport)
   $PROGRAM_NAME snapshots    <target-disk> <root-device> <list|inspect|plan|rollback|create|delete|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
-                           (list/inspect/create/delete accept an optional --scope root|home selector)
+                           (list/inspect/plan/rollback/create/delete accept an optional --scope root|home selector)
   $PROGRAM_NAME host-snapshots <host-disk> <root-device> <list|inspect|plan|rollback|create|delete|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
-                           (list/inspect/create/delete accept an optional --scope root|home selector)
+                           (list/inspect/plan/rollback/create/delete accept an optional --scope root|home selector)
   $PROGRAM_NAME repair       <target-disk> <root-device> <stage> [stage ...]
   $PROGRAM_NAME host-repair  <host-disk> <root-device> <stage> [stage ...]
   $PROGRAM_NAME install-target-package <target-disk> <root-device> <package> [package ...]
@@ -43492,24 +43492,45 @@ snapshot_home_store_names()
 # gate + the full ladder (steps 1–3) with the agreement rule — steps 2/3 must
 # agree with the store on disk.  Target scope (the list runs with the root
 # unmounted, §1.5): ladder step 1 alone — the home-shaped store on the
-# mounted top level.  Sets SNAPSHOT_HOME_NAME + SNAPSHOT_HOME_STATE and
-# returns 0 when the home scope resolved (an empty store is still a resolved
-# scope); 1 otherwise (the state names the honest reason).
+# mounted top level.  F5 B2 (P5): a target verb that MOUNTED the root (the
+# home plan/rollback — and the create/delete verbs, which mount it too) runs
+# the config gate + the fstab cross-check exactly like the host scope (the
+# §1.5 plan/rollback-time detection); a mounted root with NO home config is
+# the honest missing state, never the shape-path guess.  Sets
+# SNAPSHOT_HOME_NAME + SNAPSHOT_HOME_STATE and returns 0 when the home scope
+# resolved (an empty store is still a resolved scope); 1 otherwise (the state
+# names the honest reason).
 snapshot_resolve_home_scope()
 {
-    local fstab_name="" mount_name="" store_list name shape_name=""
+    local fstab_name="" mount_name="" store_list name shape_name="" full_ladder=0
     SNAPSHOT_HOME_NAME=""
     SNAPSHOT_HOME_STATE="none"
 
     store_list="$(snapshot_home_store_names 2>/dev/null || true)"
 
     if (( RUNNING_HOST_MODE == 1 )); then
+        full_ladder=1
+    elif [[ -n "${TARGET_ROOT:-}" && -e "${TARGET_ROOT}/etc/snapper/configs/home" ]]; then
+        # F5 B2 (P5): the mounted-root target scope — the config exists, so
+        # the full ladder applies (the gate + the fstab cross-check).
+        full_ladder=1
+    elif [[ -n "${TARGET_ROOT:-}" ]]; then
+        # F5 B2 (P5): the root is mounted and NO home config exists — the
+        # honest missing state (never the shape-path guess for a
+        # mounted-root verb).
+        SNAPSHOT_HOME_STATE="no-snapper-home-config"
+        return 1
+    fi
+
+    if (( full_ladder == 1 )); then
         if ! home_snapshot_snapper_config_ok; then
             SNAPSHOT_HOME_STATE="no-snapper-home-config"
             return 1
         fi
         fstab_name="$(snapshot_home_name_from_fstab 2>/dev/null || true)"
-        mount_name="$(snapshot_home_name_from_live_mount 2>/dev/null || true)"
+        if (( RUNNING_HOST_MODE == 1 )); then
+            mount_name="$(snapshot_home_name_from_live_mount 2>/dev/null || true)"
+        fi
     fi
 
     # The shape-based store candidate (ladder step 1, the standalone form).
@@ -43548,6 +43569,117 @@ snapshot_resolve_home_scope()
         SNAPSHOT_HOME_STATE="home-config-name-unknown"
     fi
     return 1
+}
+
+# ---------------------------------------------------------------------------
+# F5 B2 (P5): the home-subvolid pin + the /home fstab-entry gates.
+# A name-preserving home rollback renames the top-level /home subvolume; a
+# subvolid= binding on the /home fstab entry cannot be changed by the rename
+# (the next boot would keep mounting the PRESERVED subvolume by id), and a
+# missing /home entry would leave the promoted home unmounted at the next
+# boot (the plan §8 fail-closed gate).  The file-scoped cores below are
+# fixture-drivable; the scope wrappers resolve the scope's own fstab.
+# ---------------------------------------------------------------------------
+
+# The /home btrfs fstab entry's `subvol=` name (unescaped, no leading slash).
+# Prints nothing and returns 1 when the entry is missing or carries no
+# subvol= option.
+home_fstab_entry_subvol_of_file()
+{
+    local fstab="$1"
+    [[ -r "$fstab" ]] || return 1
+    awk '
+        /^[[:space:]]*#/ { next }
+        NF >= 4 && $2 == "/home" && $3 == "btrfs" {
+            n = split($4, parts, ",")
+            for (i = 1; i <= n; i++) {
+                if (parts[i] ~ /^subvol=/) {
+                    sub(/^subvol=/, "", parts[i]); sub(/^\//, "", parts[i])
+                    print parts[i]; exit
+                }
+            }
+            exit
+        }
+    ' "$fstab"
+}
+
+# True (0) when the /home fstab entry pins subvolid= (the host_snapshot_
+# subvolid_pinned awk shape, scoped to the /home line).
+home_fstab_entry_pins_subvolid_of_file()
+{
+    local fstab="$1"
+    [[ -r "$fstab" ]] || return 1
+    awk '
+        /^[[:space:]]*#/ { next }
+        NF >= 4 && $2 == "/home" && $4 ~ /(^|,)subvolid=/ { found=1 }
+        END { exit(found ? 0 : 1) }
+    ' "$fstab"
+}
+
+# The scope's fstab for the /home-entry checks: the live host fstab, the
+# mounted target root's copy, or the live root subvolume's copy read through
+# the mounted top level (the capability-probe context — the target probe runs
+# with the root unmounted).
+home_scope_fstab()
+{
+    if (( RUNNING_HOST_MODE == 1 )); then
+        printf '%s\n' "/etc/fstab"
+        return 0
+    fi
+    if [[ -n "${TARGET_ROOT:-}" && -r "$TARGET_ROOT/etc/fstab" ]]; then
+        printf '%s\n' "$TARGET_ROOT/etc/fstab"
+        return 0
+    fi
+    if [[ -n "${SNAPSHOT_TOP:-}" && -n "${SNAPSHOT_ROOT_NAME:-}" \
+        && -r "$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}/etc/fstab" ]]; then
+        printf '%s\n' "$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}/etc/fstab"
+        return 0
+    fi
+    return 1
+}
+
+# F5 B2 (P5): the home-subvolid pin refusal — the host_snapshot_subvolid_pinned
+# twin on the scope's /home entry.  The kernel-command-line arm (host scope)
+# is the conservative twin shape (a rootflags subvolid= pin refuses the home
+# rollback too — the rename family never runs on an id-pinned scope).
+home_snapshot_subvolid_pinned()
+{
+    local fstab
+    if (( RUNNING_HOST_MODE == 1 )); then
+        if [[ -r /proc/cmdline ]] \
+            && grep -Eq '(^|[[:space:]])rootflags=[^[:space:]]*subvolid=' /proc/cmdline; then
+            return 0
+        fi
+    fi
+    fstab="$(home_scope_fstab 2>/dev/null || true)"
+    [[ -n "$fstab" ]] || return 1
+    home_fstab_entry_pins_subvolid_of_file "$fstab"
+}
+
+# F5 B2 (P5): the scope's btrfs /home fstab entry's subvol= name (the
+# post-promote/restore re-verification + the §8 missing-entry gate).
+snapshot_home_fstab_subvol()
+{
+    local fstab
+    fstab="$(home_scope_fstab 2>/dev/null || true)"
+    [[ -n "$fstab" ]] || return 1
+    home_fstab_entry_subvol_of_file "$fstab"
+}
+
+# F5 B2 (D8): true when $1 is the HOME-anchored preserved undo-point name of
+# the detected home subvolume named $2 — exactly
+# <home_name>-rollback-before-<stamp> (the round-176 shape gate; the
+# @-era no-dash form never matches here — that shape is ROOT-only).  A root
+# undo never reads as a home undo and vice versa (the round-223 anchored
+# family).
+snapshot_undo_name_belongs_to_home()
+{
+    local name="${1:-}" home_name="${2:-}"
+    [[ -n "$name" && -n "$home_name" ]] || return 1
+    snapshot_root_name_usable "$home_name" || return 1
+    snapshot_undo_point_name_usable "$name" || return 1
+    [[ "$name" == "${home_name}-rollback-before-"* ]] || return 1
+    return 0
 }
 
 # Enumerate numeric Snapper/Btrfs snapshot directories below the ROOT-SCOPE
@@ -43720,9 +43852,17 @@ list_snapshots()
 # resolution accepts as the rollback reference.  Read-only.  Round 176
 # (ITEM 2): shared by the host list and the target list so the GUI's
 # snapshot table renders the undo rows identically in both scopes.
+# F5 B2 (D8): the classification ladder — a name with the DETECTED HOME
+# name's prefix (the round-150 /home-opt-in undo, e.g. @home-rollback-
+# before-<stamp>) tags scope=home (a legitimate HOME rollback target
+# through the home resolver), the root-name prefix or the @-era shape
+# stays the root undo-point, and anything else fails closed to root (the
+# historical presentation).  The home undo carries the honest "Home
+# rollback backup" status, never the root-validation wording.
 list_rollback_undo_points()
 {
-    local name path created ro_prop status rel
+    local name path created ro_prop status rel scope_tag desc home_name=""
+    [[ -n "${SNAPSHOT_HOME_NAME:-}" ]] && home_name="$SNAPSHOT_HOME_NAME"
 
     while IFS= read -r path; do
         [[ -n "$path" ]] || continue
@@ -43732,7 +43872,19 @@ list_rollback_undo_points()
             | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
         [[ -n "$created" ]] || created="$(stat -c '%y' "$path" 2>/dev/null | cut -d. -f1 || true)"
         ro_prop="$(btrfs property get -ts "$path" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
-        if snapshot_root_valid "$path"; then
+        # F5 B2 (D8): the home-name prefix wins the classification; every
+        # other shape stays the historical undo-point scope (fail closed to
+        # root).
+        scope_tag="undo-point"
+        desc="Boot Bitch pre-rollback root (undo point)"
+        if [[ -n "$home_name" ]] \
+            && snapshot_undo_name_belongs_to_home "$name" "$home_name"; then
+            scope_tag="home"
+            desc="Boot Bitch pre-rollback /home (undo point)"
+        fi
+        if [[ "$scope_tag" == "home" ]]; then
+            status="Home rollback backup (undo point)${ro_prop:+; ro=$ro_prop}"
+        elif snapshot_root_valid "$path"; then
             status="Linux root snapshot; Boot Bitch rollback backup (undo point)${ro_prop:+; ro=$ro_prop}"
         else
             status="Incomplete rollback backup${ro_prop:+; ro=$ro_prop}"
@@ -43742,10 +43894,10 @@ list_rollback_undo_points()
             "$name" \
             "$(snapshot_b64 "$created")" \
             "$(snapshot_b64 "rollback-backup")" \
-            "$(snapshot_b64 "Boot Bitch pre-rollback root (undo point)")" \
+            "$(snapshot_b64 "$desc")" \
             "$(snapshot_b64 "$status")" \
             "$(snapshot_b64 "$rel")" \
-            "$(snapshot_b64 "undo-point")"
+            "$(snapshot_b64 "$scope_tag")"
     done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d \
         \( -name '@rollback-before-*' -o -name '*-rollback-before-*' \) 2>/dev/null | sort)
 }
@@ -44310,17 +44462,33 @@ inspect_snapshot()
 # snapshot_find_path twin for the HOME store.  A numeric id exists in BOTH
 # stores (id 7 root + id 7 home — the common shape), so the ROOT resolver's
 # id-first match must never resolve a home row; only a row tagged scope=home
-# resolves here (fail closed).  The home undo-point resolution joins in the
-# home-rollback chunk (B2).
+# resolves here (fail closed).  F5 B2 (P5): the home undo-point resolution
+# joins the round-175 name branch — the anchored shape gate PLUS the
+# HOME-NAME prefix check (an @rollback-before-* ROOT undo is never a home
+# target and vice versa), then the existence + subvolume checks.  Fail
+# closed — nothing is ever guessed.
 snapshot_find_home_path()
 {
-    local requested="$1" id candidate scope
-    [[ "$requested" =~ ^[0-9]+$ ]] || return 1
-    while IFS=$'\t' read -r id candidate scope; do
-        [[ "$id" == "$requested" && "$scope" == "home" ]] || continue
+    local requested="$1" id candidate scope name
+    if [[ "$requested" =~ ^[0-9]+$ ]]; then
+        while IFS=$'\t' read -r id candidate scope; do
+            [[ "$id" == "$requested" && "$scope" == "home" ]] || continue
+            printf '%s\n' "$candidate"
+            return 0
+        done < <(snapshot_paths)
+        return 1
+    fi
+    # F5 B2 (P5): the home undo-point name branch (the round-175 twin with
+    # the home semantic check the root resolver does not need).
+    if snapshot_undo_point_name_usable "$requested" \
+        && [[ -n "${SNAPSHOT_HOME_NAME:-}" ]] \
+        && snapshot_undo_name_belongs_to_home "$requested" "${SNAPSHOT_HOME_NAME}"; then
+        candidate="$SNAPSHOT_TOP/$requested"
+        [[ -d "$candidate" ]] || return 1
+        btrfs subvolume show "$candidate" >/dev/null 2>&1 || return 1
         printf '%s\n' "$candidate"
         return 0
-    done < <(snapshot_paths)
+    fi
     return 1
 }
 
@@ -45888,6 +46056,323 @@ rollback_snapshot()
     log "ROLLBACK_RESULT=SUCCESS" | tee -a "$SESSION_LOG"
 }
 
+# ---------------------------------------------------------------------------
+# F5 B2 (P5): the HOME snapshot rollback — the round-143 name-agnostic
+# preserve/promote/restore machinery parameterized by the DETECTED
+# SNAPSHOT_HOME_NAME (fail-closed, never guessed).  The transaction swaps
+# ONLY the /home subvolume: preserve the current home under
+# <home>-rollback-before-<stamp> (the @-era no-dash form stays ROOT-only —
+# for @home the shape is @home-rollback-before-*), promote a writable copy
+# of the selected home snapshot to the home name, migrate the nested
+# <home>/.snapshots child (the home snapshot store) into the promoted home
+# (the round-147 ITEM 5b twin — the candidate carries an empty .snapshots
+# shadow), verify, and auto-restore the preserved home on any critical
+# failure.  NO boot-chain reconciliation, no initramfs/GRUB/UKI step, no
+# /boot capture — those are root-only and are N/A by construction (named in
+# the plan).  The ROOT subvolume is never touched.
+# ---------------------------------------------------------------------------
+
+# The shared plan body (the plan verbs and the rollback verbs' re-emission
+# both print it; PLAN_OK=1 closes it).
+home_snapshot_rollback_plan_body()
+{
+    local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc=""
+    if [[ "$requested" =~ ^[0-9]+$ ]]; then
+        info="$(snapshot_info_file "$snap" || true)"
+        type="$(snapshot_xml_value "$info" type || true)"
+        desc="$(snapshot_xml_value "$info" description || true)"
+    else
+        type="rollback-backup"
+    fi
+    created="$(btrfs subvolume show "$snap" 2>/dev/null \
+        | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+    rel="${snap#"$SNAPSHOT_TOP"/}"
+
+    echo "========================================"
+    echo "HOME BTRFS ROLLBACK PLAN"
+    echo "========================================"
+    if (( RUNNING_HOST_MODE == 1 )); then
+        echo "Host disk: $TARGET_DISK"
+    else
+        echo "Target disk: $TARGET_DISK"
+    fi
+    echo "Btrfs filesystem: $ROOT_DEVICE"
+    echo "Current home subvolume: $home_name"
+    echo
+    echo "Selected home snapshot: $requested"
+    echo "Path: $rel"
+    [[ -n "$created" ]] && echo "Created: $created"
+    echo "Snapper type: $type"
+    [[ -n "$desc" ]] && echo "Description: $desc"
+    echo
+    echo "Coverage (home-only rollback):"
+    echo "  the boot stack is NOT touched (home-only rollback): no initramfs/GRUB/UKI"
+    echo "  rebuild and no /boot capture run — those steps are root-only and are"
+    echo "  N/A by construction."
+    echo "  the root subvolume is NOT touched: only the /home subvolume is swapped."
+    echo
+    echo "Home rollback transaction:"
+    echo "  1. Keep the selected home snapshot unchanged."
+    echo "  2. Create a writable candidate copy of the selected home snapshot."
+    echo "  3. Preserve the current ${home_name} under a timestamped ${home_name}-rollback-before-* name (the automatic undo point)."
+    echo "  4. Promote the candidate to ${home_name}."
+    echo "  5. Migrate the nested ${home_name}/.snapshots child (the home snapshot store) into the promoted ${home_name}."
+    echo "  6. Verify the promoted home subvolume and the fstab /home entry."
+    echo "  7. If a critical step fails, restore the preserved ${home_name} automatically."
+    echo
+    echo "No source home snapshot will be deleted. The previous ${home_name} remains preserved after a successful home rollback."
+    if (( RUNNING_HOST_MODE == 1 )); then
+        echo "The running host keeps serving the current /home until the next reboot."
+        echo "A reboot is required and is never performed automatically."
+    fi
+    echo "PLAN_OK=1"
+}
+
+# The shared home-plan preflights + the body (target scope).  The root is
+# MOUNTED (prepare_target ro) — the config gate, the fstab cross-check, the
+# pin check and the §8 missing-entry gate all need it (§1.5).
+home_snapshot_rollback_plan_target()
+{
+    local requested="$1" snap home_name fstype info type
+    CURRENT_STAGE="plan target home rollback"
+    prepare_target ro
+
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    [[ "$fstype" == "btrfs" ]] \
+        || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Home snapshot rollback requires a Btrfs repair root."
+    need btrfs
+    mount_snapshot_top
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing the home rollback."
+    home_name="$SNAPSHOT_HOME_NAME"
+    # The root name drives the post-detach fstab re-verification (the fstab
+    # read goes through the mounted top level once TARGET_ROOT is cleared);
+    # snapshot_paths' internal detection runs inside a process substitution
+    # and never reaches this shell — detect it here (§1.5, the
+    # plan/rollback-time full detection).
+    snapshot_detect_target_root_name 2>/dev/null || true
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+    home_snapshot_subvolid_pinned \
+        && fail "$(reason home-subvolid-pinned). A name-preserving home rollback cannot change a subvolid= binding."
+    # The §8 fail-closed gates: without the btrfs /home fstab entry the
+    # promoted home would not mount at /home on the next boot, and an entry
+    # naming a different subvolume contradicts the detected home store.
+    [[ -n "$(snapshot_home_fstab_subvol 2>/dev/null || true)" ]] \
+        || fail "$(reason home-fstab-entry-missing). No btrfs /home fstab entry resolves on the selected root device; refusing the home rollback."
+    [[ "$(snapshot_home_fstab_subvol 2>/dev/null || true)" == "$home_name" ]] \
+        || fail "$(reason home-config-name-unknown). The fstab /home entry names a different subvolume than the detected home store; refusing the home rollback."
+    snap="$(snapshot_find_home_path "$requested" || true)"
+    [[ -n "$snap" ]] || fail "Snapshot $requested was not found in the home store on the selected Btrfs filesystem."
+    if [[ "$requested" =~ ^[0-9]+$ ]]; then
+        info="$(snapshot_info_file "$snap" || true)"
+        [[ -n "$info" ]] \
+            || fail "Home snapshot $requested has no Snapper info.xml metadata; non-Snapper Btrfs snapshots are not supported as home rollback targets."
+        type="$(snapshot_xml_value "$info" type || true)"
+        case "$type" in
+            single|pre|post) ;;
+            *) fail "Home snapshot $requested is a Snapper '$type' snapshot; only single, pre and post home snapshots can be promoted to $home_name." ;;
+        esac
+    fi
+    home_snapshot_rollback_plan_body "$requested" "$snap" "$home_name"
+}
+
+# Recovery for a failed TARGET home rollback: detach the target mounts except
+# the Btrfs top, move the migrated home store back into the preserved home,
+# tombstone the failed candidate, restore the preserved home name and
+# re-verify the fstab /home entry.  The ROOT's own auto-restore is untouched
+# (a home rollback failure never touches the root).  Every swap-step failure
+# routes through here (the round-150 extended-restore pattern).
+snapshot_restore_preserved_home()
+{
+    local top="$1" backup_name="$2" failed_name="$3"
+    local home_name="${SNAPSHOT_HOME_NAME:-}"
+    msg_log home-rollback-recovery
+    snapshot_root_name_usable "$home_name" \
+        || { msg_log home-rollback-name-unknown; return 1; }
+
+    if ! snapshot_unmount_target_keep_top; then
+        msg_log rollback-cannot-detach
+        return 1
+    fi
+    if ! mount -o remount,rw "$top" 2>/dev/null; then
+        msg_log rollback-cannot-remount
+        return 1
+    fi
+
+    if [[ ! -d "$top/$backup_name" ]]; then
+        msg_log rollback-preserved-missing "$backup_name"
+        return 1
+    fi
+    # The migrated store moves BACK into the preserved home (the round-147
+    # inverse) before the name moves.
+    if btrfs subvolume show "$top/$home_name/.snapshots" >/dev/null 2>&1; then
+        if [[ -d "$top/$backup_name/.snapshots" ]]; then
+            rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
+        fi
+        if ! mv -- "$top/$home_name/.snapshots" "$top/$backup_name/.snapshots"; then
+            msg_log home-rollback-cannot-move-snapshots
+            return 1
+        fi
+    fi
+    if [[ -e "$top/$home_name" ]]; then
+        if ! mv -- "$top/$home_name" "$top/$failed_name"; then
+            msg_log home-rollback-cannot-move-candidate
+            return 1
+        fi
+    fi
+    mv -- "$top/$backup_name" "$top/$home_name" || return 1
+
+    # Re-verify the fstab /home entry still resolves by the preserved name
+    # (the name never changed — the proof is the honest post-restore state).
+    [[ "$(snapshot_home_fstab_subvol 2>/dev/null || true)" == "$home_name" ]] || {
+        msg_log home-rollback-fstab-verify-failed
+        return 1
+    }
+    msg_log home-rollback-original-restored "$failed_name"
+    return 0
+}
+
+# Execute the TARGET home rollback: the complete plan re-emission (PLAN_OK=1),
+# the round-134 CONFIRM, then preserve/promote/migrate/verify with the
+# automatic preserved-home restore on any critical failure.
+home_rollback_snapshot_target()
+{
+    local requested="$1" snap home_name stamp candidate_name backup_name failed_name candidate_path
+    local promoted_id snap_id ro_prop nested=0
+
+    CURRENT_STAGE="roll back target home snapshot"
+    # The complete read-only preflight + plan run again here; the helper never
+    # trusts the GUI's earlier plan request.  PLAN_OK=1 is printed again as
+    # evidence.
+    home_snapshot_rollback_plan_target "$requested"
+    CURRENT_STAGE="roll back target home snapshot"
+    home_name="$SNAPSHOT_HOME_NAME"
+    snap="$(snapshot_find_home_path "$requested" || true)"
+    [[ -n "$snap" ]] || fail "Snapshot $requested was not found in the home store on the selected Btrfs filesystem."
+
+    msg_log home-rollback-selected "$requested"
+
+    # Round 134 (ITEM R1): the CONFIRM prompt arrives after the plan is
+    # displayed and BEFORE any mutation.  A decline/expiry emits the honest
+    # skipped/aborted outcome and never touches the target.
+    if ! confirm_home_snapshot_rollback; then
+        log "HOME_ROLLBACK_RESULT=DECLINED" | tee -a "$SESSION_LOG"
+        msg_log home-rollback-declined
+        return 0
+    fi
+
+    # This is the exact point where the home rollback crosses from read-only
+    # planning to a modifying transaction.
+    TARGET_WRITE_INTENT=1
+    # Round 194/195 (the pre-apply change evidence): a cancel/failure mid-apply
+    # must still carry the home transaction's change so the GUI's scoped set
+    # (btrfs usage capabilities) applies, never the blanket set.
+    repair_change_status_force snapshot-rollback-home changed
+
+    stamp="$(date +%Y%m%d-%H%M%S)"
+    candidate_name="${home_name}-rollback-new-$stamp"
+    backup_name="${home_name}-rollback-before-$stamp"
+    failed_name="${home_name}-rollback-failed-$stamp"
+    candidate_path="$SNAPSHOT_TOP/$candidate_name"
+    for path in "$candidate_path" "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$failed_name"; do
+        [[ ! -e "$path" ]] || fail "Home rollback staging path already exists: ${path#"$SNAPSHOT_TOP"/}"
+    done
+
+    mount -o remount,rw "$SNAPSHOT_TOP"
+    msg_log rollback-creating-candidate "$candidate_name"
+    btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    if ! btrfs subvolume show "$candidate_path" >/dev/null 2>&1; then
+        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        fail "The writable home rollback candidate failed the Btrfs subvolume check; /home was not changed."
+    fi
+
+    # Detach every target mount except the Btrfs top (the mounted /home
+    # included — the name switch must never run against a busy subvolume).
+    snapshot_unmount_target_keep_top || {
+        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        fail "Could not cleanly detach the target; /home was not changed."
+    }
+    if ! mount -o remount,rw "$SNAPSHOT_TOP" 2>/dev/null; then
+        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        fail "Could not remount the Btrfs top level writable; /home was not changed."
+    fi
+
+    if btrfs subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
+        nested=1
+    fi
+
+    # Preserve the current home subvolume (the automatic undo point).
+    msg_log snapshot-home-preserving "$home_name" "$backup_name"
+    mv -- "$SNAPSHOT_TOP/$home_name" "$SNAPSHOT_TOP/$backup_name" || {
+        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        fail "Could not preserve the current $home_name subvolume; home rollback was not performed."
+    }
+    if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$home_name"; then
+        if mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$home_name" 2>/dev/null; then
+            fail "Could not promote the home rollback candidate to $home_name; the original $home_name was restored."
+        fi
+        fail "Could not promote the home rollback candidate or restore the original $home_name. Do not reboot."
+    fi
+
+    # The store migration (the round-147 ITEM 5b twin): the candidate carries
+    # an empty .snapshots shadow (nested subvolumes never recurse); the live
+    # store rides the preserved home and must migrate into the promoted home
+    # or the next boot loses the home snapshot store.
+    if (( nested == 1 )); then
+        msg_log home-rollback-migrating-snapshots "$home_name"
+        if [[ -d "$SNAPSHOT_TOP/$home_name/.snapshots" && ! -L "$SNAPSHOT_TOP/$home_name/.snapshots" ]]; then
+            if ! rmdir -- "$SNAPSHOT_TOP/$home_name/.snapshots" 2>/dev/null; then
+                snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+                fail "The promoted $home_name contains a non-empty .snapshots directory; cannot migrate the home snapshot store. Original /home restoration was attempted."
+            fi
+        elif [[ -e "$SNAPSHOT_TOP/$home_name/.snapshots" ]]; then
+            snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+            fail "The promoted $home_name contains an unexpected .snapshots entry; cannot migrate the home snapshot store. Original /home restoration was attempted."
+        fi
+        if ! mv -- "$SNAPSHOT_TOP/$backup_name/.snapshots" "$SNAPSHOT_TOP/$home_name/.snapshots"; then
+            snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+            fail "Could not migrate the nested $home_name/.snapshots child subvolume. Original /home restoration was attempted."
+        fi
+    fi
+
+    # The bounded post-promote verification: the promoted subvolume exists at
+    # the home path, is a DISTINCT writable subvolume (subvolid differs from
+    # the snapshot's, ro=false) and the fstab /home entry still resolves by
+    # the preserved name.
+    promoted_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$home_name" 2>/dev/null || true)"
+    snap_id="$(btrfs_subvol_id "$snap" 2>/dev/null || true)"
+    if [[ ! "$promoted_id" =~ ^[0-9]+$ || -z "$snap_id" || "$promoted_id" == "$snap_id" ]]; then
+        snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        fail "The promoted $home_name is not a distinct subvolume from the selected home snapshot. Original /home restoration was attempted."
+    fi
+    ro_prop="$(btrfs property get -ts "$SNAPSHOT_TOP/$home_name" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
+    [[ "$ro_prop" == "false" ]] || {
+        snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        fail "The promoted $home_name is not writable (ro=$ro_prop). Original /home restoration was attempted."
+    }
+    [[ "$(snapshot_home_fstab_subvol 2>/dev/null || true)" == "$home_name" ]] || {
+        snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        fail "The fstab /home entry no longer resolves by the preserved home name. Original /home restoration was attempted."
+    }
+
+    sync
+    msg_log separator
+    msg_log home-rollback-complete
+    msg_log home-rollback-promoted "$home_name" "$promoted_id"
+    msg_log snapshot-previous-root "$backup_name"
+    msg_log home-rollback-source-unchanged
+    # Round 227 (the home twin): the staged HOME source record — the home
+    # delete guard's single source of truth (a replacement home rollback
+    # re-records; no home un-stage exists this round, D7-deferred).
+    if [[ "$requested" =~ ^[0-9]+$ ]]; then
+        snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" home \
+            || msg_log snapshot-staged-source-record-failed
+    fi
+    log "HOME_ROLLBACK_RESULT=SUCCESS" | tee -a "$SESSION_LOG"
+}
+
 # Round 146 (ITEM 2): the guarded MANUAL snapshot creation.  Creates ONE
 # single-type Snapper snapshot ("Boot Bitch manual snapshot") on the scope's
 # own Btrfs root through the scope's own snapper — the repair target's snapper
@@ -46273,25 +46758,33 @@ host_home_store_path()
 # until the next rollback re-records.
 # ---------------------------------------------------------------------------
 
-# The per-disk record path (the disk-lock sanitizer convention).
+# The per-disk record path (the disk-lock sanitizer convention).  F5 B2
+# (P5): the optional $2 suffix scopes the record — `home` keys the HOME
+# rollback's staged source (a separate store; the same numeric id is a
+# different snapshot, so the home record never collides with the root one).
 snapshot_staged_source_record_file()
 {
-    local canonical="$1" sanitized
+    local canonical="$1" suffix="${2:-}" sanitized
     [[ -n "${STATE_ROOT:-}" && -n "$canonical" ]] || return 1
     sanitized="${canonical//[!A-Za-z0-9._-]/_}"
     [[ -n "$sanitized" ]] || return 1
-    printf '%s\n' "$STATE_ROOT/staged-rollback-source.$sanitized"
+    case "$suffix" in
+        ""|root) printf '%s\n' "$STATE_ROOT/staged-rollback-source.$sanitized" ;;
+        home) printf '%s\n' "$STATE_ROOT/staged-rollback-source.$sanitized.home" ;;
+        *) return 1 ;;
+    esac
 }
 
 # Record the staged source snapshot id (atomic tmp+mv; never a half-written
 # record).  Non-numeric sources (a rollback requested by an undo-point NAME)
 # have no deletable numeric source id — nothing is recorded, and the undo row
-# is already protected by the snapshot-delete-invalid-id refusal.
+# is already protected by the snapshot-delete-invalid-id refusal.  F5 B2
+# (P5): the optional $3 suffix scopes the record (root | home).
 snapshot_staged_source_record()
 {
-    local canonical="$1" id="$2" file tmp
+    local canonical="$1" id="$2" suffix="${3:-}" file tmp
     [[ "$id" =~ ^[0-9]+$ ]] || return 1
-    file="$(snapshot_staged_source_record_file "$canonical")" || return 1
+    file="$(snapshot_staged_source_record_file "$canonical" "$suffix")" || return 1
     mkdir -p -- "$STATE_ROOT" 2>/dev/null || return 1
     [[ -d "$STATE_ROOT" ]] || return 1
     tmp="${file}.$$"
@@ -46310,10 +46803,11 @@ snapshot_staged_source_record()
 # Clear the staged source record (the un-stage consumed the staged state).
 # Always succeeds: an unresolvable record path means there is nothing to
 # clear (the conservative outcome — a stale record persists — is safe).
+# F5 B2 (P5): the optional $2 suffix scopes the record (root | home).
 snapshot_staged_source_clear()
 {
-    local canonical="$1" file
-    file="$(snapshot_staged_source_record_file "$canonical")" || return 0
+    local canonical="$1" suffix="${2:-}" file
+    file="$(snapshot_staged_source_record_file "$canonical" "$suffix")" || return 0
     rm -f -- "$file" 2>/dev/null || true
     return 0
 }
@@ -46324,11 +46818,12 @@ snapshot_staged_source_clear()
 # returns 2 when the state EXISTS but the id cannot be resolved — the
 # ambiguity, which the caller REPORTS honestly (the unresolvable staged source
 # cannot be proven to be part of the batch, so no id is refused on it; the
-# guard never blocks unrelated deletes on an unresolvable record).
+# guard never blocks unrelated deletes on an unresolvable record).  F5 B2
+# (P5): the optional $2 suffix scopes the record (root | home).
 snapshot_staged_source_resolve()
 {
-    local canonical="$1" file id
-    file="$(snapshot_staged_source_record_file "$canonical")" || return 1
+    local canonical="$1" suffix="${2:-}" file id
+    file="$(snapshot_staged_source_record_file "$canonical" "$suffix")" || return 1
     [[ -f "$file" ]] || return 1
     id="$(head -n1 -- "$file" 2>/dev/null || true)"
     id="${id%%[[:space:]]*}"
@@ -46368,12 +46863,16 @@ snapshot_delete_batch()
     # will be deleted" contract); an EXISTING but unresolvable record is the
     # ambiguity — reported honestly, never used to block unrelated ids (the
     # refusal applies only to the proven staged id); no record means the
-    # delete behaves exactly as before round 227.  F5 B1: the guard protects
-    # the ROOT store's staged source only — a HOME batch is a different store
-    # (the same numeric id is a different snapshot), and the home rollback's
-    # own staged record joins in the home-rollback chunk (B2).
-    if [[ -n "${STATE_ROOT:-}" && -n "$canonical" && "$config" == "root" ]]; then
-        staged_id="$(snapshot_staged_source_resolve "$canonical")" || staged_rc=$?
+    # delete behaves exactly as before round 227.  F5 B2 (P5): the guard is
+    # SCOPE-KEYED — a HOME batch resolves the home rollback's own staged
+    # record (the same numeric id is a different snapshot in each store, so
+    # the root record never protects a home id and vice versa).
+    if [[ -n "${STATE_ROOT:-}" && -n "$canonical" ]]; then
+        if [[ "$config" == "home" ]]; then
+            staged_id="$(snapshot_staged_source_resolve "$canonical" home)" || staged_rc=$?
+        else
+            staged_id="$(snapshot_staged_source_resolve "$canonical")" || staged_rc=$?
+        fi
     fi
     if (( staged_rc == 2 )); then
         msg_log snapshot-delete-staged-ambiguous
@@ -46592,7 +47091,7 @@ delete_snapshot_target_home()
             || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
     done
 
-    snapshot_delete_batch "$TARGET_ROOT/home" "the selected repair target /home store" "" home "$@"
+    snapshot_delete_batch "$TARGET_ROOT/home" "the selected repair target /home store" "$ROOT_CANONICAL" home "$@"
 }
 
 # Host scope: delete the named snapshots on the running host natively.
@@ -46668,7 +47167,7 @@ delete_snapshot_host_home()
             || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
     done
 
-    snapshot_delete_batch "${home_store%/.snapshots}" "the running host /home store" "" home "$@"
+    snapshot_delete_batch "${home_store%/.snapshots}" "the running host /home store" "$ROOT_CANONICAL" home "$@"
 }
 
 # snapshots dispatch: list|inspect|plan|rollback against the mounted top-level
@@ -46683,7 +47182,9 @@ run_snapshots()
     # F5 B1 (D4): the optional `--scope root|home` argument on the
     # inspect/create/delete verbs routes them through the named store's own
     # semantics (missing = root, the byte-unchanged historical behavior).
-    # plan/rollback gain the flag in the home-rollback chunk (B2).
+    # F5 B2 (P5): plan/rollback carry the flag too — the home scope routes
+    # through the home rollback (the home config's own semantics; the
+    # boot-chain reconciliation is root-only and N/A by construction).
     local snapshot_action_scope=""
     need base64
     need tr
@@ -46741,7 +47242,17 @@ run_snapshots()
             fi
             ;;
         plan|rollback)
-            [[ $# -eq 2 ]] || fail "snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
+            # F5 B2 (P5): plan/rollback gain the --scope flag — the home
+            # rollback routes through the home config's own semantics.
+            if [[ $# -eq 4 && "$2" == "--scope" ]]; then
+                case "$3" in
+                    root|home) snapshot_action_scope="$3" ;;
+                    *) fail "snapshots $action --scope expects root or home." ;;
+                esac
+                requested="$4"
+            else
+                [[ $# -eq 2 ]] || fail "snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
+            fi
             ;;
         cancel)
             # Round 222 (plan §1 item 16): the GUI passes its staged record
@@ -46779,6 +47290,19 @@ run_snapshots()
         else
             shift
             delete_snapshot_target "$@"
+        fi
+        return 0
+    fi
+    # F5 B2 (P5): the home plan/rollback verbs MOUNT the root (the config
+    # gate + the fstab cross-check + the /home entry gates need it — §1.5),
+    # so they run their own full prepare through the home-verb body like the
+    # home create/delete verbs, before the snapshots-only preamble below.
+    if [[ "$action" == "plan" || "$action" == "rollback" ]] \
+        && [[ "$snapshot_action_scope" == "home" ]]; then
+        if [[ "$action" == "plan" ]]; then
+            home_snapshot_rollback_plan_target "$requested"
+        else
+            home_rollback_snapshot_target "$requested"
         fi
         return 0
     fi
@@ -47137,10 +47661,12 @@ target_snapshot_rollback_evidence()
 # resolvable home scope on the mounted top level, the home store); the
 # round-146 create/delete gating split is mirrored — a rollback-only refusal
 # never blocks the home create/delete verbs, whose runtime preflights stay
-# authoritative.  The home-subvolid pin check joins with the home-rollback
-# chunk (B2).  Like target_snapshot_rollback_unavailable_reason the probe
-# runs in the CALLER's shell (the top-level mount must be recorded by this
-# shell); the reason returns through TARGET_HOME_SNAPSHOT_ROLLBACK_REASON.
+# authoritative.  F5 B2 (P5): the home-subvolid pin check + the §8
+# missing-/home-entry gate joined the probe (the fstab read goes through the
+# mounted top level — the live root subvolume's copy).  Like
+# target_snapshot_rollback_unavailable_reason the probe runs in the CALLER's
+# shell (the top-level mount must be recorded by this shell); the reason
+# returns through TARGET_HOME_SNAPSHOT_ROLLBACK_REASON.
 target_home_snapshot_rollback_unavailable_reason()
 {
     local fstype
@@ -47172,6 +47698,20 @@ target_home_snapshot_rollback_unavailable_reason()
     fi
     [[ -d "$SNAPSHOT_TOP/${SNAPSHOT_HOME_NAME}/.snapshots" ]] || {
         TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-home-snapshot-store)"
+        return 1
+    }
+    # F5 B2 (P5): the home-subvolid pin check — the /home fstab entry (the
+    # live root's copy, read through the mounted top level) must not pin
+    # subvolid= (a name-preserving rename cannot change an id binding).
+    snapshot_detect_target_root_name 2>/dev/null || true
+    if home_snapshot_subvolid_pinned; then
+        TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-subvolid-pinned)"
+        return 1
+    fi
+    # The §8 fail-closed gate: without the fstab /home entry the promoted
+    # home would not mount at /home on the next boot.
+    [[ -n "$(snapshot_home_fstab_subvol 2>/dev/null || true)" ]] || {
+        TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-fstab-entry-missing)"
         return 1
     }
     return 0
@@ -47289,10 +47829,11 @@ host_snapshot_rollback_unavailable_reason()
 # The host reads everything live: Btrfs root, the snapper/btrfs tools, the
 # home config gate, the full home-name detection ladder and the live home
 # store.  The round-146 create/delete gating split is mirrored (a
-# rollback-only refusal never blocks the home create/delete verbs); the
-# home-subvolid pin check joins with the home-rollback chunk (B2).  Returns
-# 0 (available) with no output, or 1 with the exact missing prerequisite on
-# stdout (the host_snapshot_rollback_unavailable_reason contract).
+# rollback-only refusal never blocks the home create/delete verbs); F5 B2
+# (P5): the home-subvolid pin check + the §8 missing-/home-entry gate
+# joined the probe.  Returns 0 (available) with no output, or 1 with the
+# exact missing prerequisite on stdout (the host_snapshot_rollback_
+# unavailable_reason contract).
 host_home_snapshot_rollback_unavailable_reason()
 {
     local fstype
@@ -47314,6 +47855,14 @@ host_home_snapshot_rollback_unavailable_reason()
     fi
     host_home_store_path >/dev/null 2>&1 \
         || { reason no-home-snapshot-store; return 1; }
+    # F5 B2 (P5): the home-subvolid pin check + the §8 missing-entry gate
+    # (the live host fstab).
+    if home_snapshot_subvolid_pinned; then
+        reason home-subvolid-pinned
+        return 1
+    fi
+    [[ -n "$(snapshot_home_fstab_subvol 2>/dev/null || true)" ]] \
+        || { reason home-fstab-entry-missing; return 1; }
     if pgrep -x snapper >/dev/null 2>&1; then
         reason snapper-running
         return 1
@@ -48183,6 +48732,227 @@ host_rollback_snapshot()
     repair_change_status snapshots changed
 }
 
+# ---------------------------------------------------------------------------
+# F5 B2 (P5): the RUNNING-HOST home rollback — the target home transaction's
+# live twin (the round-143 host root rollback pattern): the same
+# preserve/promote/migrate/verify steps on the mounted top level, NO scratch
+# chroot and NO boot-stack reconcile.  The running session keeps serving the
+# OLD (preserved) /home subvolume until the next reboot — the accepted class
+# the host root rollback shares; the plan/CONFIRM name it and the completion
+# carries the reboot-required line.
+# ---------------------------------------------------------------------------
+
+# The shared home-plan preflights + the body (running-host scope).  The host
+# reads everything live: the config gate, the full ladder, the health gates,
+# the pin check and the §8 missing-entry gate.
+host_home_snapshot_rollback_plan()
+{
+    local requested="$1" snap home_name info type
+    [[ "$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)" == "btrfs" ]] \
+        || fail "Host home snapshot rollback requires a Btrfs running host root."
+    need btrfs
+    command -v snapper >/dev/null 2>&1 \
+        || fail "snapper is not installed on the running host; Snapper is the required home snapshot producer."
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing the host home rollback."
+    home_name="$SNAPSHOT_HOME_NAME"
+    snap="$(snapshot_find_home_path "$requested" || true)"
+    [[ -n "$snap" ]] || fail "Snapshot $requested was not found in the home store on the running host's Btrfs filesystem."
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "Another snapper command is running; refusing a concurrent Snapper transaction."
+    fi
+    ( host_package_manager_gate ) >/dev/null 2>&1 \
+        || fail "A package manager or package-manager lock is active; refusing a concurrent host home rollback."
+    home_snapshot_subvolid_pinned \
+        && fail "$(reason home-subvolid-pinned). A name-preserving home rollback cannot change a subvolid= binding."
+    [[ -n "$(snapshot_home_fstab_subvol 2>/dev/null || true)" ]] \
+        || fail "$(reason home-fstab-entry-missing). No btrfs /home fstab entry resolves on the running host; refusing the home rollback."
+    [[ "$(snapshot_home_fstab_subvol 2>/dev/null || true)" == "$home_name" ]] \
+        || fail "$(reason home-config-name-unknown). The fstab /home entry names a different subvolume than the detected home store; refusing the home rollback."
+    if [[ "$requested" =~ ^[0-9]+$ ]]; then
+        info="$(snapshot_info_file "$snap" || true)"
+        [[ -n "$info" ]] \
+            || fail "Home snapshot $requested has no Snapper info.xml metadata; non-Snapper snapshots are not supported as home rollback targets."
+        type="$(snapshot_xml_value "$info" type || true)"
+        case "$type" in
+            single|pre|post) ;;
+            *) fail "Home snapshot $requested is a Snapper '$type' snapshot; only single, pre and post home snapshots can be promoted to $home_name." ;;
+        esac
+    fi
+    home_snapshot_rollback_plan_body "$requested" "$snap" "$home_name"
+}
+
+# Recovery for a failed RUNNING-HOST home rollback: the target restore's live
+# twin — no scratch mounts exist (the home transaction never mounts a chroot),
+# so the restore runs the moves + the store inverse + the fstab re-verify
+# directly on the mounted top level.
+host_snapshot_restore_preserved_home()
+{
+    local top="$1" backup_name="$2" failed_name="$3"
+    local home_name="${SNAPSHOT_HOME_NAME:-}"
+    msg_log home-rollback-recovery
+    snapshot_root_name_usable "$home_name" \
+        || { msg_log home-rollback-name-unknown; return 1; }
+    if ! mount -o remount,rw "$top" 2>/dev/null; then
+        msg_log rollback-cannot-remount
+        return 1
+    fi
+    if [[ ! -d "$top/$backup_name" ]]; then
+        msg_log rollback-preserved-missing "$backup_name"
+        return 1
+    fi
+    if btrfs subvolume show "$top/$home_name/.snapshots" >/dev/null 2>&1; then
+        if [[ -d "$top/$backup_name/.snapshots" ]]; then
+            rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
+        fi
+        if ! mv -- "$top/$home_name/.snapshots" "$top/$backup_name/.snapshots"; then
+            msg_log home-rollback-cannot-move-snapshots
+            return 1
+        fi
+    fi
+    if [[ -e "$top/$home_name" ]]; then
+        if ! mv -- "$top/$home_name" "$top/$failed_name"; then
+            msg_log home-rollback-cannot-move-candidate
+            return 1
+        fi
+    fi
+    mv -- "$top/$backup_name" "$top/$home_name" || return 1
+    [[ "$(snapshot_home_fstab_subvol 2>/dev/null || true)" == "$home_name" ]] || {
+        msg_log home-rollback-fstab-verify-failed
+        return 1
+    }
+    msg_log home-rollback-original-restored "$failed_name"
+    return 0
+}
+
+# Execute the RUNNING-HOST home rollback: the complete plan re-emission
+# (PLAN_OK=1), the round-134 CONFIRM, then preserve/promote/migrate/verify
+# with the automatic preserved-home restore on any critical failure.  The
+# host is never rebooted here.
+host_home_rollback_snapshot()
+{
+    local requested="$1" snap home_name stamp candidate_name backup_name failed_name candidate_path
+    local promoted_id snap_id ro_prop nested=0
+
+    # The complete read-only preflight + plan run again here; the helper never
+    # trusts the GUI's earlier plan request.  PLAN_OK=1 is printed again as
+    # evidence.
+    host_home_snapshot_rollback_plan "$requested"
+    home_name="$SNAPSHOT_HOME_NAME"
+    snap="$(snapshot_find_home_path "$requested" || true)"
+    [[ -n "$snap" ]] || fail "Snapshot $requested was not found in the home store on the running host's Btrfs filesystem."
+
+    msg_log home-rollback-selected "$requested"
+    msg_log home-rollback-source-unchanged
+
+    # Round 134 (ITEM R1): the CONFIRM prompt arrives after the plan is
+    # displayed and BEFORE any mutation.  A decline/expiry emits the honest
+    # skipped/aborted outcome and never touches the running host.
+    if ! confirm_home_snapshot_rollback; then
+        printf 'HOME_ROLLBACK_RESULT=DECLINED\n'
+        msg_log home-rollback-declined
+        return 0
+    fi
+
+    # Firmware-variable writes stay intercepted for the complete transaction
+    # (the round-143 host pattern — the home transaction writes no firmware,
+    # but the guard keeps the isolation uniform).
+    prepare_host_command_guard
+
+    # This is the exact point where the host home rollback crosses from
+    # read-only planning to a modifying transaction.
+    TARGET_WRITE_INTENT=1
+    repair_change_status_force snapshot-rollback-home changed
+    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
+
+    stamp="$(date +%Y%m%d-%H%M%S)"
+    candidate_name="${home_name}-rollback-new-$stamp"
+    backup_name="${home_name}-rollback-before-$stamp"
+    failed_name="${home_name}-rollback-failed-$stamp"
+    candidate_path="$SNAPSHOT_TOP/$candidate_name"
+    for path in "$candidate_path" "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$failed_name"; do
+        [[ ! -e "$path" ]] || fail "Host home rollback staging path already exists: ${path#"$SNAPSHOT_TOP"/}"
+    done
+
+    msg_log rollback-creating-candidate "$candidate_name"
+    btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    if ! btrfs subvolume show "$candidate_path" >/dev/null 2>&1; then
+        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        fail "The writable host home rollback candidate failed the Btrfs subvolume check; /home was not changed."
+    fi
+
+    if btrfs subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
+        nested=1
+    fi
+
+    # Preserve the current home subvolume (the running /home mount keeps
+    # serving it until the next reboot — the accepted class).
+    msg_log snapshot-home-preserving "$home_name" "$backup_name"
+    mv -- "$SNAPSHOT_TOP/$home_name" "$SNAPSHOT_TOP/$backup_name" || {
+        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        fail "Could not preserve the current $home_name subvolume; host home rollback was not performed."
+    }
+    if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$home_name"; then
+        if mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$home_name" 2>/dev/null; then
+            fail "Could not promote the host home rollback candidate to $home_name; the original $home_name was restored."
+        fi
+        fail "Could not promote the host home rollback candidate or restore the original $home_name. Do not reboot."
+    fi
+
+    # The store migration (the round-147 ITEM 5b twin, the target home
+    # transaction's).
+    if (( nested == 1 )); then
+        msg_log home-rollback-migrating-snapshots "$home_name"
+        if [[ -d "$SNAPSHOT_TOP/$home_name/.snapshots" && ! -L "$SNAPSHOT_TOP/$home_name/.snapshots" ]]; then
+            if ! rmdir -- "$SNAPSHOT_TOP/$home_name/.snapshots" 2>/dev/null; then
+                host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+                fail "The promoted $home_name contains a non-empty .snapshots directory; cannot migrate the home snapshot store. Original /home restoration was attempted."
+            fi
+        elif [[ -e "$SNAPSHOT_TOP/$home_name/.snapshots" ]]; then
+            host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+            fail "The promoted $home_name contains an unexpected .snapshots entry; cannot migrate the home snapshot store. Original /home restoration was attempted."
+        fi
+        if ! mv -- "$SNAPSHOT_TOP/$backup_name/.snapshots" "$SNAPSHOT_TOP/$home_name/.snapshots"; then
+            host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+            fail "Could not migrate the nested $home_name/.snapshots child subvolume. Original /home restoration was attempted."
+        fi
+    fi
+
+    # The bounded post-promote verification (the target home transaction's).
+    promoted_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$home_name" 2>/dev/null || true)"
+    snap_id="$(btrfs_subvol_id "$snap" 2>/dev/null || true)"
+    if [[ ! "$promoted_id" =~ ^[0-9]+$ || -z "$snap_id" || "$promoted_id" == "$snap_id" ]]; then
+        host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        fail "The promoted $home_name is not a distinct subvolume from the selected home snapshot. Original /home restoration was attempted."
+    fi
+    ro_prop="$(btrfs property get -ts "$SNAPSHOT_TOP/$home_name" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
+    [[ "$ro_prop" == "false" ]] || {
+        host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        fail "The promoted $home_name is not writable (ro=$ro_prop). Original /home restoration was attempted."
+    }
+    [[ "$(snapshot_home_fstab_subvol 2>/dev/null || true)" == "$home_name" ]] || {
+        host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        fail "The fstab /home entry no longer resolves by the preserved home name. Original /home restoration was attempted."
+    }
+
+    sync
+    msg_log separator
+    msg_log home-rollback-complete
+    msg_log home-rollback-promoted "$home_name" "$promoted_id"
+    msg_log snapshot-previous-root "$backup_name"
+    # Round 227 (the home twin): the staged HOME source record (the home
+    # delete guard; a replacement home rollback re-records; no home un-stage
+    # exists this round, D7-deferred).
+    if [[ "$requested" =~ ^[0-9]+$ ]]; then
+        snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" home \
+            || msg_log snapshot-staged-source-record-failed
+    fi
+    printf 'HOME_ROLLBACK_REBOOT_REQUIRED=1\n'
+    repair_reboot_required_emit home-rollback "the rolled-back /home snapshot becomes the running /home"
+    printf 'HOME_ROLLBACK_RESULT=SUCCESS\n'
+    repair_change_status snapshots changed
+}
+
 # Round 185 (ITEM 1): the automatic restore-BACK for a FAILED un-stage — the
 # deliberate-cancel mirror of the auto-restore contract.  When the preserved
 # root restore (host_snapshot_restore_preserved_root in cancel mode) fails,
@@ -48465,7 +49235,9 @@ run_host_snapshots()
     # F5 B1 (D4): the optional `--scope root|home` argument on the
     # inspect/create/delete verbs routes them through the named store's own
     # semantics (missing = root, the byte-unchanged historical behavior).
-    # plan/rollback gain the flag in the home-rollback chunk (B2).
+    # F5 B2 (P5): plan/rollback carry the flag too — the home scope routes
+    # through the host home rollback (the home config's own semantics; the
+    # boot-chain reconciliation is root-only and N/A by construction).
     local snapshot_action_scope=""
     need base64
     need tr
@@ -48520,7 +49292,17 @@ run_host_snapshots()
             fi
             ;;
         plan|rollback)
-            [[ $# -eq 2 ]] || fail "host-snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
+            # F5 B2 (P5): plan/rollback gain the --scope flag — the home
+            # rollback routes through the home config's own semantics.
+            if [[ $# -eq 4 && "$2" == "--scope" ]]; then
+                case "$3" in
+                    root|home) snapshot_action_scope="$3" ;;
+                    *) fail "host-snapshots $action --scope expects root or home." ;;
+                esac
+                requested="$4"
+            else
+                [[ $# -eq 2 ]] || fail "host-snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
+            fi
             ;;
         cancel)
             # Round 189 (the robust cancel): the GUI passes its persisted
@@ -48600,8 +49382,22 @@ run_host_snapshots()
                 host_inspect_snapshot "$requested"
             fi
             ;;
-        plan) host_snapshot_rollback_plan "$requested" ;;
-        rollback) host_rollback_snapshot "$requested" ;;
+        plan)
+            # F5 B2 (P5): the home scope routes through the host home plan.
+            if [[ "$snapshot_action_scope" == "home" ]]; then
+                host_home_snapshot_rollback_plan "$requested"
+            else
+                host_snapshot_rollback_plan "$requested"
+            fi
+            ;;
+        rollback)
+            # F5 B2 (P5): the home scope routes through the host home rollback.
+            if [[ "$snapshot_action_scope" == "home" ]]; then
+                host_home_rollback_snapshot "$requested"
+            else
+                host_rollback_snapshot "$requested"
+            fi
+            ;;
         cancel) host_rollback_cancel "$requested" ;;
     esac
 }
@@ -49312,6 +50108,35 @@ confirm_snapshot_rollback()
         prompt_text+="/home is RETAINED BY DESIGN: the rollback restores the operating system, never the user's files."$'\n'
     fi
     prompt_text+="Answer: type y or yes to proceed with this rollback; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave the current root unchanged."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# F5 B2 (P5): the home rollback CONFIRM — the confirm_snapshot_rollback twin
+# naming the home scope, the root-untouched/boot-stack-N/A coverage and the
+# running-host reboot note.  Only an explicit y/Y/yes proceeds; a
+# decline/expiry emits the honest skipped/aborted outcome (no mutation ever
+# runs).  With no active answer channel the rollback proceeds WITHOUT a
+# prompt (the CLI verb is itself the explicit intent; the read-only
+# preflights remain the gate there).
+confirm_home_snapshot_rollback()
+{
+    local prompt_text scope="the selected repair target"
+    shell_interactive_ready || return 0
+    (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
+    prompt_text="CONFIRM HOME SNAPSHOT ROLLBACK"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="The home rollback plan above is about to be APPLIED for real: the active /home subvolume (${SNAPSHOT_HOME_NAME:-unknown}) will be replaced by a writable copy of the selected home snapshot and the current /home subvolume is preserved as an undo point."$'\n'
+    prompt_text+="The boot stack is NOT touched (home-only rollback) and the root subvolume is NOT touched: only /home is swapped."$'\n'
+    if (( RUNNING_HOST_MODE == 1 )); then
+        prompt_text+="The running session keeps serving the CURRENT /home until the next reboot — a reboot is required and is never performed automatically."$'\n'
+    fi
+    prompt_text+="Answer: type y or yes to proceed with this home rollback; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave /home unchanged."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
         return 1
     fi

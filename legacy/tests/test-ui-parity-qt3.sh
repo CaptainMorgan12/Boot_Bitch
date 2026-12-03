@@ -232,14 +232,14 @@ MAP_FILE="$ROOT_DIR/data/repair-diagnostic-map.tsv"
 # (1) Golden full-file checksum: a map edit must deliberately re-baseline this
 # contract (the "checksum/content assertion" lock).
 MAP_SHA="$(sha256sum "$MAP_FILE" | awk '{print $1}')"
-[[ "$MAP_SHA" == '2f5ab2f92c76fbc5623522d748c041229fac92153df31e0271364af1dd1ad222' ]] \
+[[ "$MAP_SHA" == 'd23433bfea3e283f652b25039959c87b4abc2c7d34c83a69b900bf35cd300b0a' ]] \
     || fail "repair-diagnostic-map.tsv sha256 $MAP_SHA != the golden checksum (a map change must update the parity contract)"
 
 # (2) Golden data-row content: every row key in the locked order (the row
 # content is asserted row-by-row below so a drift names the exact row).
 MAP_ROWS="$(grep -vE '^#|^[[:space:]]*$' "$MAP_FILE")"
 [[ -n "$MAP_ROWS" ]] || fail "repair-diagnostic-map.tsv carries no data rows"
-GOLDEN_ROW_COUNT=79
+GOLDEN_ROW_COUNT=80
 [[ "$(printf '%s\n' "$MAP_ROWS" | wc -l)" -eq "$GOLDEN_ROW_COUNT" ]] \
     || fail "repair-diagnostic-map.tsv row count changed (expected $GOLDEN_ROW_COUNT)"
 
@@ -313,6 +313,7 @@ shell:no-op	-	-
 snapshot-load	-	-
 snapshot-inspect	-	-
 snapshot-rollback	-	all
+snapshot-rollback-home	-	btrfs usage capabilities
 snapshot-delete	-	btrfs usage capabilities
 snapshots-create	-	btrfs usage capabilities
 file-copy	-	all

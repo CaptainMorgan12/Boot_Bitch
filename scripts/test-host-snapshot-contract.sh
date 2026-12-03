@@ -61,6 +61,31 @@ grep -Fq 'snapper --no-dbus -c "$config" delete "$id"' "$HELPER"
 snapshot_find_body="$(sed -n '/^snapshot_find_path()/,/^}/p' "$HELPER")"
 grep -Fq '[[ "$scope" == "home" ]] && continue' <<<"$snapshot_find_body" \
     || { echo 'FAIL: snapshot_find_path does not skip home rows' >&2; exit 1; }
+# F5 B2 (P5): the home rollback machinery + the D8 classification ladder +
+# the pin/fstab gates must exist in the helper.
+grep -q '^home_snapshot_rollback_plan_target()' "$HELPER"
+grep -q '^host_home_snapshot_rollback_plan()' "$HELPER"
+grep -q '^home_rollback_snapshot_target()' "$HELPER"
+grep -q '^host_home_rollback_snapshot()' "$HELPER"
+grep -q '^snapshot_restore_preserved_home()' "$HELPER"
+grep -q '^host_snapshot_restore_preserved_home()' "$HELPER"
+grep -q '^confirm_home_snapshot_rollback()' "$HELPER"
+grep -q '^home_snapshot_subvolid_pinned()' "$HELPER"
+grep -q '^snapshot_home_fstab_subvol()' "$HELPER"
+grep -q '^snapshot_undo_name_belongs_to_home()' "$HELPER"
+grep -q '^home_snapshot_rollback_plan_body()' "$HELPER"
+grep -q '^home_fstab_entry_subvol_of_file()' "$HELPER"
+grep -q '^home_fstab_entry_pins_subvolid_of_file()' "$HELPER"
+grep -Fq 'HOME_ROLLBACK_RESULT=SUCCESS' "$HELPER"
+grep -Fq 'HOME_ROLLBACK_RESULT=DECLINED' "$HELPER"
+grep -Fq 'HOME_ROLLBACK_REBOOT_REQUIRED=1' "$HELPER"
+grep -Fq 'repair_change_status_force snapshot-rollback-home changed' "$HELPER"
+grep -Fq 'repair_reboot_required_emit home-rollback' "$HELPER"
+grep -Fq 'the boot stack is NOT touched (home-only rollback)' "$HELPER"
+grep -Fq 'the root subvolume is NOT touched' "$HELPER"
+grep -Fq 'Home rollback backup (undo point)' "$HELPER"
+grep -Fq 'snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" home' "$HELPER"
+grep -Fq 'snapshot_staged_source_resolve "$canonical" home' "$HELPER"
 
 # Host-only capability lines never become a Repair tool key; the storage-stack
 # markers are scope-neutral and must be present for every scope.
@@ -141,7 +166,7 @@ case "${1:-}" in
         esac
         ;;
     property)
-        printf 'ro=false\n'
+        printf '%s\n' "${FAKE_RO_PROP:-ro=false}"
         ;;
 esac
 exit 0
@@ -260,6 +285,16 @@ host_home_store_path() {
     [[ -n "\${FAKE_NO_RUNNING_HOME_STORE:-}" ]] && return 1
     printf '%s\n' "$sandbox/home"/.snapshots
     return 0
+}
+# F5 B2 (P5): the home plan/rollback gate seams — the pin check and the
+# /home fstab entry resolve from the host's LIVE /proc/cmdline and /etc/fstab
+# in the real bodies, which the contract must never depend on.  The file-
+# scoped cores (home_fstab_entry_*_of_file) are driven behaviorally against
+# fixture files below; the scope wrappers are stubbed for the flow fixtures.
+home_snapshot_subvolid_pinned() { return "\${FAKE_HOME_SUBVOLID_RC:-1}"; }
+snapshot_home_fstab_subvol() {
+    [[ -n "\${FAKE_HOME_FSTAB_SUBVOL:-}" ]] && printf '%s\n' "\$FAKE_HOME_FSTAB_SUBVOL"
+    return "\${FAKE_HOME_FSTAB_SUBVOL_RC:-1}"
 }
 host_snapshot_running_path() { printf '%s\n' "\${FAKE_RUNNING_PATH:-@}"; }
 host_snapshot_subvolid_pinned() { return "\${FAKE_SUBVOLID_RC:-1}"; }
@@ -925,9 +960,10 @@ grep -Fq 'Only numeric Snapper snapshot ids' <<<"$home_inspect_nonnum" \
     || { echo 'FAIL: the non-numeric home inspect was not refused' >&2; printf '%s\n' "$home_inspect_nonnum" >&2; exit 1; }
 
 # 2e-4 (D9, host): the home capability probe fails closed with the honest
-# reasons and reports available only with the full ladder resolved.
+# reasons and reports available only with the full ladder resolved (F5 B2:
+# the pin check + the §8 /home-entry gate joined the probe).
 build_home_host_fixture
-home_probe_avail="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; host_home_snapshot_rollback_unavailable_reason && printf "AVAILABLE\n"')"
+home_probe_avail="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_FSTAB_SUBVOL=@home; host_home_snapshot_rollback_unavailable_reason && printf "AVAILABLE\n"')"
 grep -Fq 'AVAILABLE' <<<"$home_probe_avail" \
     || { echo 'FAIL: the host home probe did not report available' >&2; printf '%s\n' "$home_probe_avail" >&2; exit 1; }
 if grep -q '^reason:' <<<"$home_probe_avail"; then
@@ -947,6 +983,16 @@ build_home_host_fixture
 home_probe_nostore="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
 grep -Fq 'reason:no-home-snapshot-store' <<<"$home_probe_nostore" \
     || { echo 'FAIL: the missing-store host home probe reason is missing' >&2; printf '%s\n' "$home_probe_nostore" >&2; exit 1; }
+# F5 B2 (P5): the pin failure + the §8 missing-entry gate (the honest
+# rollback-only refusals the create/delete verbs never consume).
+build_home_host_fixture
+home_probe_pinned="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_SUBVOLID_RC=0; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+grep -Fq 'reason:home-subvolid-pinned' <<<"$home_probe_pinned" \
+    || { echo 'FAIL: the pinned host home probe reason is missing' >&2; printf '%s\n' "$home_probe_pinned" >&2; exit 1; }
+build_home_host_fixture
+home_probe_nofstab="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_FSTAB_SUBVOL_RC=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+grep -Fq 'reason:home-fstab-entry-missing' <<<"$home_probe_nofstab" \
+    || { echo 'FAIL: the missing-/home-entry host home probe reason is missing' >&2; printf '%s\n' "$home_probe_nofstab" >&2; exit 1; }
 
 # ---------------------------------------------------------------------------
 # 2f. F5 B1 (P4): the HOME create/delete verbs.  The verbs run the home
@@ -1066,6 +1112,219 @@ grep -Fq 'SNAPSHOT_DELETE_OUTCOME=99:unchanged|already-gone' <<<"$home_delete_go
     || { echo 'FAIL: the already-gone per-id outcome is missing' >&2; printf '%s\n' "$home_delete_gone" >&2; exit 1; }
 grep -Fq 'Repair change status snapshot-delete: unchanged|reason:already-gone' <<<"$home_delete_gone" \
     || { echo 'FAIL: the already-gone home batch lacks the honest unchanged status' >&2; printf '%s\n' "$home_delete_gone" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 2g. F5 B2 (P5): the HOME rollback (host scope).  The plan/confirm/execute
+#     runs the round-143 preserve/promote/restore machinery parameterized by
+#     the DETECTED home name: the <home>-rollback-* staging, the store
+#     migration, the bounded post-promote verification, NO boot-chain
+#     reconciliation (named N/A in the plan), the decline marker, the
+#     pre-apply change evidence, the reboot-required line and the honest
+#     refusals.  The D8 re-classification + the home undo resolution + the
+#     staged home source guard join the same section.
+# ---------------------------------------------------------------------------
+home_rollback_env='FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_FSTAB_SUBVOL=@home'
+
+home_plan_refuse() {
+    local label="$1" code="$2" needle="$3" output
+    build_home_host_fixture
+    if output="$(run_harness "$code" 2>&1)"; then
+        echo "FAIL: $label was accepted" >&2
+        printf '%s\n' "$output" >&2
+        exit 1
+    fi
+    grep -Fq "$needle" <<<"$output" \
+        || { echo "FAIL: $label refusal reason is missing '$needle'" >&2; printf '%s\n' "$output" >&2; exit 1; }
+    if grep -Fq 'PLAN_OK=1' <<<"$output"; then
+        echo "FAIL: $label emitted PLAN_OK=1 on refusal" >&2
+        exit 1
+    fi
+}
+
+# 2g-1: the refusal matrix (the honest home reasons + the pin + the §8 gate).
+home_plan_refuse 'home plan without config' \
+    'FAKE_HOME_CONFIG_RC=1; run_host_snapshots plan --scope home 2' \
+    'reason:no-snapper-home-config'
+home_plan_refuse 'home plan with unknown name' \
+    "rm -rf \"$sandbox/top/@home\"; FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; run_host_snapshots plan --scope home 2" \
+    'reason:home-config-name-unknown'
+home_plan_refuse 'home plan with concurrent snapper' \
+    "$home_rollback_env; FAKE_SNAPPER_PROC_RC=0; run_host_snapshots plan --scope home 2" \
+    'concurrent Snapper transaction'
+home_plan_refuse 'home plan with package lock' \
+    "$home_rollback_env; FAKE_PKG_GATE_RC=1; run_host_snapshots plan --scope home 2" \
+    'package manager'
+home_plan_refuse 'home plan with the subvolid pin' \
+    "$home_rollback_env; FAKE_HOME_SUBVOLID_RC=0; run_host_snapshots plan --scope home 2" \
+    'reason:home-subvolid-pinned'
+home_plan_refuse 'home plan without the /home fstab entry' \
+    'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_FSTAB_SUBVOL_RC=1; run_host_snapshots plan --scope home 2' \
+    'reason:home-fstab-entry-missing'
+home_plan_refuse 'home plan with a contradicting fstab name' \
+    "$home_rollback_env; FAKE_HOME_FSTAB_SUBVOL=home; run_host_snapshots plan --scope home 2" \
+    'reason:home-config-name-unknown'
+
+# 2g-1b (round 5 A/B): flag-off routes the ROOT plan, which must NEVER
+# resolve the home row (the same-id cross-store hazard); flag-on routes the
+# home plan (2g-2 below proves the flag-on body).
+build_home_host_fixture
+if root_plan="$(run_harness "$home_rollback_env; run_host_snapshots plan 2" 2>&1)"; then
+    echo 'FAIL: the flag-off root plan resolved the home row (same-id cross-store hazard)' >&2
+    printf '%s\n' "$root_plan" >&2
+    exit 1
+fi
+grep -Fq 'was not found' <<<"$root_plan" \
+    || { echo 'FAIL: the root plan refusal is missing' >&2; printf '%s\n' "$root_plan" >&2; exit 1; }
+
+# 2g-2: the plan shape — the from→to lines, the N/A coverage lines and the
+# running-host reboot note.
+build_home_host_fixture
+home_plan="$(run_harness "$home_rollback_env; run_host_snapshots plan --scope home 2")"
+grep -Fq 'PLAN_OK=1' <<<"$home_plan" \
+    || { echo 'FAIL: the host home plan did not pass' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
+grep -Fq 'Current home subvolume: @home' <<<"$home_plan" \
+    || { echo 'FAIL: the home plan does not name the current home subvolume' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
+grep -Fq 'the boot stack is NOT touched (home-only rollback)' <<<"$home_plan" \
+    || { echo 'FAIL: the home plan does not name the N/A boot-chain reconciliation' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
+grep -Fq 'the root subvolume is NOT touched' <<<"$home_plan" \
+    || { echo 'FAIL: the home plan does not name the untouched root' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
+grep -Fq 'A reboot is required and is never performed automatically.' <<<"$home_plan" \
+    || { echo 'FAIL: the host home plan lacks the reboot note' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
+grep -Fq 'Preserve the current @home under a timestamped @home-rollback-before-*' <<<"$home_plan" \
+    || { echo 'FAIL: the home plan does not name the preserve step' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
+
+# 2g-3: the transaction success — the preserve/promote/migrate/verify moves,
+# the HOME marker (never a ROOT marker), the pre-apply change evidence, the
+# reboot-required lines and the staged home source record.
+build_home_host_fixture
+home_rollback="$(run_harness "$home_rollback_env; run_host_snapshots rollback --scope home 2")"
+grep -Fq 'HOME_ROLLBACK_RESULT=SUCCESS' <<<"$home_rollback" \
+    || { echo 'FAIL: the host home rollback did not succeed' >&2; printf '%s\n' "$home_rollback" >&2; exit 1; }
+if grep -Fq ' ROLLBACK_RESULT=SUCCESS' <<<"$home_rollback"; then
+    echo 'FAIL: the home rollback emitted the ROOT result marker' >&2
+    exit 1
+fi
+if grep -Fq ' HOST_ROLLBACK_RESULT=SUCCESS' <<<"$home_rollback"; then
+    echo 'FAIL: the home rollback emitted the HOST ROOT result marker' >&2
+    exit 1
+fi
+grep -Fq 'HOME_ROLLBACK_REBOOT_REQUIRED=1' <<<"$home_rollback" \
+    || { echo 'FAIL: the host home rollback lacks the reboot-required line' >&2; printf '%s\n' "$home_rollback" >&2; exit 1; }
+grep -Fq 'Repair change status snapshot-rollback-home: changed' <<<"$home_rollback" \
+    || { echo 'FAIL: the home rollback lacks the pre-apply change evidence' >&2; printf '%s\n' "$home_rollback" >&2; exit 1; }
+grep -Fq 'Repair reboot required: home-rollback|' <<<"$home_rollback" \
+    || { echo 'FAIL: the host home rollback lacks the home-rollback reboot-required marker' >&2; printf '%s\n' "$home_rollback" >&2; exit 1; }
+# The moves: the preserved undo + the promoted home + the migrated store.
+if ! find "$sandbox/top" -maxdepth 1 -type d -name '@home-rollback-before-*' | grep -q .; then
+    echo 'FAIL: the host home rollback did not preserve the home subvolume' >&2
+    exit 1
+fi
+[[ -f "$sandbox/top/@home/.snapshots/2/info.xml" ]] \
+    || { echo 'FAIL: the host home rollback did not migrate the store into the promoted home' >&2; exit 1; }
+[[ "$(cat "$sandbox/state/staged-rollback-source._dev_test-root.home" 2>/dev/null || true)" == "2" ]] \
+    || { echo 'FAIL: the host home rollback did not record the staged home source' >&2; exit 1; }
+# The root store stays untouched.
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the host home rollback disturbed the root store' >&2; exit 1; }
+
+# 2g-4: the decline — HOME_ROLLBACK_RESULT=DECLINED, nothing moved.
+build_home_host_fixture
+home_decline="$(run_harness "$home_rollback_env; confirm_home_snapshot_rollback() { return 1; }; run_host_snapshots rollback --scope home 2")"
+grep -Fq 'HOME_ROLLBACK_RESULT=DECLINED' <<<"$home_decline" \
+    || { echo 'FAIL: the host home rollback decline was not reported' >&2; printf '%s\n' "$home_decline" >&2; exit 1; }
+if find "$sandbox/top" -maxdepth 1 -name '@home-rollback-*' | grep -q .; then
+    echo 'FAIL: the host home rollback decline still moved the home subvolume' >&2
+    exit 1
+fi
+
+# 2g-5: the auto-restore A/B — a failing post-promote verification (ro=true)
+# routes through the preserved-home restore — FAILED, the undo restored, the
+# candidate tombstoned, never a SUCCESS.
+build_home_host_fixture
+home_failed="$(run_harness "$home_rollback_env; export FAKE_RO_PROP=ro=true; run_host_snapshots rollback --scope home 2" 2>&1 || true)"
+if grep -Fq 'HOME_ROLLBACK_RESULT=SUCCESS' <<<"$home_failed"; then
+    echo 'FAIL: the failing host home rollback reported SUCCESS' >&2
+    printf '%s\n' "$home_failed" >&2
+    exit 1
+fi
+grep -Fq 'Original /home restoration was attempted.' <<<"$home_failed" \
+    || { echo 'FAIL: the failing host home rollback lacks the auto-restore evidence' >&2; printf '%s\n' "$home_failed" >&2; exit 1; }
+[[ -f "$sandbox/top/@home/.snapshots/2/info.xml" ]] \
+    || { echo 'FAIL: the host auto-restore did not move the store back into the restored home' >&2; exit 1; }
+if ! find "$sandbox/top" -maxdepth 1 -type d -name '@home-rollback-failed-*' | grep -q .; then
+    echo 'FAIL: the host auto-restore did not tombstone the failed candidate' >&2
+    exit 1
+fi
+
+# 2g-6 (D8): the classification ladder — a home undo tags scope=home with the
+# home status; a root undo keeps the undo-point scope; the home undo resolves
+# ONLY through the home resolver (flag-off refuses it as an invalid root).
+build_home_host_fixture
+mkdir -p "$sandbox/top/@rollback-before-20261203-101010" \
+         "$sandbox/top/@home-rollback-before-20261203-101010"
+d8_list="$(run_harness "$home_rollback_env; run_host_snapshots list")"
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="@home-rollback-before-20261203-101010" && $NF=="aG9tZQ=="' <<<"$d8_list" | grep -q .; then
+    echo 'FAIL: the D8 ladder did not tag the home undo with scope=home' >&2
+    printf '%s\n' "$d8_list" >&2
+    exit 1
+fi
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="@rollback-before-20261203-101010" && $NF=="dW5kby1wb2ludA=="' <<<"$d8_list" | grep -q .; then
+    echo 'FAIL: the D8 ladder moved the root undo out of the undo-point scope' >&2
+    printf '%s\n' "$d8_list" >&2
+    exit 1
+fi
+home_undo_status="$(awk -F'\t' '$1=="SNAPSHOT" && $2=="@home-rollback-before-20261203-101010" {print $6; exit}' <<<"$d8_list")"
+if [[ "$(printf '%s' "$home_undo_status" | base64 -d 2>/dev/null || true)" != "Home rollback backup (undo point)"* ]]; then
+    echo 'FAIL: the home undo does not carry the honest home status' >&2
+    printf '%s\n' "$d8_list" >&2
+    exit 1
+fi
+# The home undo is a legitimate HOME rollback target (type rollback-backup).
+build_home_host_fixture
+mkdir -p "$sandbox/top/@home-rollback-before-20261203-101010"
+home_undo_plan="$(run_harness "$home_rollback_env; run_host_snapshots plan --scope home @home-rollback-before-20261203-101010")"
+grep -Fq 'PLAN_OK=1' <<<"$home_undo_plan" \
+    || { echo 'FAIL: the home undo did not resolve as a home rollback target' >&2; printf '%s\n' "$home_undo_plan" >&2; exit 1; }
+grep -Fq 'Snapper type: rollback-backup' <<<"$home_undo_plan" \
+    || { echo 'FAIL: the home undo plan does not name the rollback-backup type' >&2; printf '%s\n' "$home_undo_plan" >&2; exit 1; }
+# Flag-off: the ROOT plan accepts the undo shape but refuses the root validity
+# (a home undo is never a root target).
+build_home_host_fixture
+mkdir -p "$sandbox/top/@home-rollback-before-20261203-101010"
+if home_undo_root="$(run_harness "$home_rollback_env; run_host_snapshots plan @home-rollback-before-20261203-101010" 2>&1)"; then
+    echo 'FAIL: the flag-off root plan accepted the home undo as a root target' >&2
+    printf '%s\n' "$home_undo_root" >&2
+    exit 1
+fi
+grep -Fq 'not a valid Linux root' <<<"$home_undo_root" \
+    || { echo 'FAIL: the flag-off root plan refusal is missing' >&2; printf '%s\n' "$home_undo_root" >&2; exit 1; }
+
+# 2g-7: the staged home source delete guard — after a successful home
+# rollback, the home delete refuses the staged source id (the ROOT batch is
+# unaffected: the same id is a different store).
+build_home_host_fixture
+run_harness "$home_rollback_env; run_host_snapshots rollback --scope home 2" >/dev/null
+home_delete_guard="$(run_harness "$home_rollback_env; run_host_command_isolated() { shift 4; snapper \"\$@\"; }; run_host_snapshots delete --scope home 2" 2>&1 || true)"
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=2:failed|reason:snapshot-delete-staged' <<<"$home_delete_guard" \
+    || { echo 'FAIL: the home delete did not refuse the staged home source' >&2; printf '%s\n' "$home_delete_guard" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_RESULT_HOME=FAILED' <<<"$home_delete_guard" \
+    || { echo 'FAIL: the home delete staged-source refusal lacks the batch verdict' >&2; printf '%s\n' "$home_delete_guard" >&2; exit 1; }
+
+# 2g-8: the file-scoped pin/fstab cores A/B (the round-5 behavioral shape —
+# the real awk arms against fixture fstab files).
+scratch_fstab="$sandbox/fstab-fixture"
+printf '/dev/test-root /home btrfs subvol=@home,compress=zstd 0 0\n' > "$scratch_fstab"
+home_subvol="$(run_harness "home_fstab_entry_subvol_of_file '$scratch_fstab'")"
+[[ "$home_subvol" == "@home" ]] \
+    || { echo "FAIL: the /home subvol extraction returned '$home_subvol'" >&2; exit 1; }
+run_harness "home_fstab_entry_pins_subvolid_of_file '$scratch_fstab'" \
+    && { echo 'FAIL: the unpinned /home entry read as pinned' >&2; exit 1; }
+printf '/dev/test-root /home btrfs subvol=@home,subvolid=301 0 0\n' > "$scratch_fstab"
+run_harness "home_fstab_entry_pins_subvolid_of_file '$scratch_fstab'" \
+    || { echo 'FAIL: the subvolid-pinned /home entry read as unpinned' >&2; exit 1; }
+printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$scratch_fstab"
+[[ -z "$(run_harness "home_fstab_entry_subvol_of_file '$scratch_fstab'" || true)" ]] \
+    || { echo 'FAIL: a missing /home entry resolved a subvolume name' >&2; exit 1; }
 
 # ---------------------------------------------------------------------------
 # 3. Plan succeeds only after every check and creates nothing.
@@ -1703,6 +1962,56 @@ mount_snapshot_top() {
     return 0
 }
 
+# F5 B2 (P5): the mounted-root prepare_target seam — the home plan/rollback
+# verbs mount the ROOT for the config gate + the fstab cross-check (§1.5);
+# the stub binds TARGET_ROOT to the fixture root subvolume and sets up the
+# session like the real prepare does.
+prepare_target() {
+    TARGET_DISK=/dev/test-disk
+    ROOT_CANONICAL=/dev/test-root
+    ROOT_DEVICE=/dev/test-root
+    TARGET_ROOT="$SANDBOX/top/@"
+    TARGET_SUBVOL="@"
+    SNAPSHOT_TOP="$SANDBOX/top"
+    SESSION_DIR="$SANDBOX/session"
+    SESSION_LOG="$SANDBOX/session/session.log"
+    mkdir -p "$TARGET_ROOT" "$SNAPSHOT_TOP" "$SESSION_DIR"
+    : > "$SESSION_LOG"
+    return 0
+}
+
+# F5 B2 (P5): the fstab-name resolver seam (the real body resolves the
+# device source through readlink/blkid — never against the contract host);
+# the REAL config gate (a pure file read of the fixture config) and the REAL
+# pin/fstab-subvol bodies (fixture-file reads) stay behavioral.
+snapshot_home_name_from_fstab() {
+    [[ -n "${FAKE_HOME_FSTAB:-}" ]] && printf '%s\n' "$FAKE_HOME_FSTAB"
+    return "${FAKE_HOME_FSTAB_RC:-1}"
+}
+
+# F5 B2 (P5): the per-path subvolume-id seam (the real body reads the live
+# btrfs, which the contract must never depend on).
+btrfs_subvol_id() {
+    case "${1:-}" in
+        "$SANDBOX/top/@home/.snapshots/2/snapshot") printf '302\n' ;;
+        "$SANDBOX/top/@home") printf '301\n' ;;
+        "$SANDBOX/top/@") printf '256\n' ;;
+        *) printf '200\n' ;;
+    esac
+    return 0
+}
+
+# F5 B2 (P5): the detach seam (the real body unmounts the recorded target
+# mounts; the fixture tree is plain directories).
+snapshot_unmount_target_keep_top() {
+    TARGET_ROOT=""
+    TARGET_DATA_MOUNTS=()
+    return 0
+}
+# F5 B2 (P5): the concurrent-snapper gate seam (the real pgrep must never
+# decide against the contract host's live processes).
+pgrep() { return "${FAKE_SNAPPER_PROC_RC:-1}"; }
+
 # --- snapshot rollback helpers (validated elsewhere) ------------------------
 validate_snapshot_fstab_for_rollback() { return "${FAKE_FSTAB_RC:-0}"; }
 validate_snapshot_crypttab_for_rollback() { return 0; }
@@ -1768,7 +2077,7 @@ rm -rf "$sandbox/top"
 mkdir -p "$sandbox/top/@/etc" "$sandbox/top/@/.snapshots/1/snapshot/etc" \
          "$sandbox/top/@home/.snapshots/2/snapshot/etc"
 printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/etc/os-release"
-printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@/etc/fstab"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$sandbox/top/@/etc/fstab"
 printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/.snapshots/1/snapshot/etc/os-release"
 printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@/.snapshots/1/snapshot/etc/fstab"
 cat > "$sandbox/top/@/.snapshots/1/info.xml" <<'XML'
@@ -1813,6 +2122,141 @@ target_home_probe_none="$(run_target_snapshot_harness "$target_code
 target_home_snapshot_rollback_unavailable_reason && printf 'AVAILABLE\n' || printf 'REASON %s\n' \"\$TARGET_HOME_SNAPSHOT_ROLLBACK_REASON\"")"
 grep -Fq 'REASON reason:no-home-snapshot-store' <<<"$target_home_probe_none" \
     || { echo 'FAIL: the store-less target home probe reason is missing' >&2; printf '%s\n' "$target_home_probe_none" >&2; exit 1; }
+
+# F5 B2 (P5): the target home probe's pin + §8-entry gates (the fstab read
+# goes through the mounted top level — the live root subvolume's copy).
+rm -rf "$sandbox/top"
+mkdir -p "$sandbox/top/@/etc" "$sandbox/top/@home/.snapshots/2/snapshot"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/etc/os-release"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n/dev/test-root /home btrfs subvol=@home,subvolid=301 0 0\n' > "$sandbox/top/@/etc/fstab"
+target_home_probe_pinned="$(run_target_snapshot_harness "$target_code
+target_home_snapshot_rollback_unavailable_reason && printf 'AVAILABLE\n' || printf 'REASON %s\n' \"\$TARGET_HOME_SNAPSHOT_ROLLBACK_REASON\"")"
+grep -Fq 'REASON reason:home-subvolid-pinned' <<<"$target_home_probe_pinned" \
+    || { echo 'FAIL: the pinned target home probe reason is missing' >&2; printf '%s\n' "$target_home_probe_pinned" >&2; exit 1; }
+rm -rf "$sandbox/top"
+mkdir -p "$sandbox/top/@/etc" "$sandbox/top/@home/.snapshots/2/snapshot"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/etc/os-release"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@/etc/fstab"
+target_home_probe_nofstab="$(run_target_snapshot_harness "$target_code
+target_home_snapshot_rollback_unavailable_reason && printf 'AVAILABLE\n' || printf 'REASON %s\n' \"\$TARGET_HOME_SNAPSHOT_ROLLBACK_REASON\"")"
+grep -Fq 'REASON reason:home-fstab-entry-missing' <<<"$target_home_probe_nofstab" \
+    || { echo 'FAIL: the missing-/home-entry target home probe reason is missing' >&2; printf '%s\n' "$target_home_probe_nofstab" >&2; exit 1; }
+
+# 2e-6 (target): the HOME plan/rollback verbs — the mounted-root full ladder
+# (the REAL config gate + the fixture fstab), the plan shape, the decline,
+# the preserve/promote/migrate/verify transaction with the HOME marker, the
+# auto-restore on a failing verification and the pre-apply change evidence.
+build_target_home_fixture() {
+    rm -rf "$sandbox/top"
+    mkdir -p "$sandbox/top/@/etc/snapper/configs" \
+        "$sandbox/top/@home/.snapshots/2/snapshot/etc"
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$sandbox/top/@/etc/fstab"
+    cat > "$sandbox/top/@/etc/snapper/configs/home" <<'CFG'
+SUBVOLUME="/home"
+FSTYPE="btrfs"
+CFG
+    cat > "$sandbox/top/@home/.snapshots/2/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>home store snapshot (home scope)</description>
+</snapshot>
+XML
+    mkdir -p "$sandbox/session-dir/mount"
+}
+
+target_home_env="FAKE_HOME_FSTAB=@home"
+
+# The plan (the real config gate + the fixture fstab bodies) + the A/B.
+build_target_home_fixture
+target_home_plan="$(run_target_snapshot_harness "$target_code
+$target_home_env; run_snapshots plan --scope home 2")"
+grep -Fq 'PLAN_OK=1' <<<"$target_home_plan" \
+    || { echo 'FAIL: the target home plan did not pass' >&2; printf '%s\n' "$target_home_plan" >&2; exit 1; }
+grep -Fq 'the boot stack is NOT touched (home-only rollback)' <<<"$target_home_plan" \
+    || { echo 'FAIL: the target home plan does not name the N/A boot-chain reconciliation' >&2; printf '%s\n' "$target_home_plan" >&2; exit 1; }
+grep -Fq 'the root subvolume is NOT touched' <<<"$target_home_plan" \
+    || { echo 'FAIL: the target home plan does not name the untouched root' >&2; printf '%s\n' "$target_home_plan" >&2; exit 1; }
+if grep -Fq 'reboot is required' <<<"$target_home_plan"; then
+    echo 'FAIL: the target home plan emitted the host-only reboot note' >&2
+    exit 1
+fi
+# The real config gate fails closed (the fixture config removed).
+build_target_home_fixture
+rm -f -- "$sandbox/top/@/etc/snapper/configs/home"
+target_home_plan_noconfig="$(run_target_snapshot_harness "$target_code
+$target_home_env; run_snapshots plan --scope home 2" 2>&1 || true)"
+grep -Fq 'reason:no-snapper-home-config' <<<"$target_home_plan_noconfig" \
+    || { echo 'FAIL: the no-config target home plan did not name the honest reason' >&2; printf '%s\n' "$target_home_plan_noconfig" >&2; exit 1; }
+# The A/B (round 5): flag-off routes the ROOT plan, which must never resolve
+# the home row.
+build_target_home_fixture
+if target_root_plan="$(run_target_snapshot_harness "$target_code
+run_snapshots plan 2" 2>&1)"; then
+    echo 'FAIL: the flag-off target root plan resolved the home row (same-id cross-store hazard)' >&2
+    printf '%s\n' "$target_root_plan" >&2
+    exit 1
+fi
+grep -Fq 'was not found' <<<"$target_root_plan" \
+    || { echo 'FAIL: the target root plan refusal is missing' >&2; printf '%s\n' "$target_root_plan" >&2; exit 1; }
+
+# The transaction: the decline, then the success with the HOME marker + the
+# moves + the pre-apply change evidence.
+build_target_home_fixture
+target_home_decline="$(run_target_snapshot_harness "$target_code
+$target_home_env; confirm_home_snapshot_rollback() { return 1; }; run_snapshots rollback --scope home 2")"
+grep -Fq 'HOME_ROLLBACK_RESULT=DECLINED' <<<"$target_home_decline" \
+    || { echo 'FAIL: the target home rollback decline was not reported' >&2; printf '%s\n' "$target_home_decline" >&2; exit 1; }
+if find "$sandbox/top" -maxdepth 1 -name '@home-rollback-*' | grep -q .; then
+    echo 'FAIL: the target home rollback decline still moved the home subvolume' >&2
+    exit 1
+fi
+build_target_home_fixture
+target_home_rollback="$(run_target_snapshot_harness "$target_code
+$target_home_env; run_snapshots rollback --scope home 2")"
+grep -Fq 'HOME_ROLLBACK_RESULT=SUCCESS' <<<"$target_home_rollback" \
+    || { echo 'FAIL: the target home rollback did not succeed' >&2; printf '%s\n' "$target_home_rollback" >&2; exit 1; }
+if grep -Fq ' ROLLBACK_RESULT=SUCCESS' <<<"$target_home_rollback"; then
+    echo 'FAIL: the target home rollback emitted the ROOT result marker' >&2
+    exit 1
+fi
+grep -Fq 'Repair change status snapshot-rollback-home: changed' <<<"$target_home_rollback" \
+    || { echo 'FAIL: the target home rollback lacks the pre-apply change evidence' >&2; printf '%s\n' "$target_home_rollback" >&2; exit 1; }
+if grep -Fq 'Repair reboot required: home-rollback|' <<<"$target_home_rollback"; then
+    echo 'FAIL: the target home rollback emitted the host-only reboot-required marker' >&2
+    exit 1
+fi
+# The moves: the preserved undo + the promoted home + the migrated store.
+if ! find "$sandbox/top" -maxdepth 1 -type d -name '@home-rollback-before-*' | grep -q .; then
+    echo 'FAIL: the target home rollback did not preserve the home subvolume' >&2
+    exit 1
+fi
+[[ -f "$sandbox/top/@home/.snapshots/2/info.xml" ]] \
+    || { echo 'FAIL: the target home rollback did not migrate the store into the promoted home' >&2; exit 1; }
+# The staged home source record (the home delete guard's key).
+[[ "$(cat "$sandbox/state/staged-rollback-source._dev_test-root.home" 2>/dev/null || true)" == "2" ]] \
+    || { echo 'FAIL: the target home rollback did not record the staged home source' >&2; exit 1; }
+
+# The auto-restore A/B: a failing post-promote verification (ro=true) routes
+# through the preserved-home restore — FAILED, the undo restored, the
+# candidate tombstoned, never a SUCCESS.
+build_target_home_fixture
+target_home_failed="$(run_target_snapshot_harness "$target_code
+$target_home_env; export FAKE_RO_PROP=ro=true; run_snapshots rollback --scope home 2" 2>&1 || true)"
+if grep -Fq 'HOME_ROLLBACK_RESULT=SUCCESS' <<<"$target_home_failed"; then
+    echo 'FAIL: the failing target home rollback reported SUCCESS' >&2
+    printf '%s\n' "$target_home_failed" >&2
+    exit 1
+fi
+grep -Fq 'Original /home restoration was attempted.' <<<"$target_home_failed" \
+    || { echo 'FAIL: the failing target home rollback lacks the auto-restore evidence' >&2; printf '%s\n' "$target_home_failed" >&2; exit 1; }
+[[ -f "$sandbox/top/@home/.snapshots/2/info.xml" ]] \
+    || { echo 'FAIL: the auto-restore did not move the store back into the restored home' >&2; exit 1; }
+if ! find "$sandbox/top" -maxdepth 1 -type d -name '@home-rollback-failed-*' | grep -q .; then
+    echo 'FAIL: the auto-restore did not tombstone the failed candidate' >&2
+    exit 1
+fi
 
 # 10a. list succeeds and reports the intact snapshot without the hard failure.
 build_damaged_target_fixture
