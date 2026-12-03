@@ -187,6 +187,11 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # F2 (the preventive dkms-compatibility guard): array [@] expansions
 # 1234 -> 1236 (the two index-expansion loops the warning lookup and the
 # level-1 state line added in the helper). No other audited count changed.
+# F6 chunk A (plan-missing-home-repair §7): the `accounts` capability key
+# joins diagnostic_repair_capabilities with the per-key reason-assignment
+# pair — reasons accesses 51 -> 53, legacy_assoc_set 82 -> 84 (the same two
+# sites the new key contributes, exactly like every existing key). No other
+# audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -207,7 +212,7 @@ for rule in \
     'assoc accesses: removed_seen +4' \
     'assoc accesses: current_by_id +3' \
     'assoc accesses: order_index +5' \
-    'assoc accesses: reasons +51' \
+    'assoc accesses: reasons +53' \
     'assoc accesses: seen +10' \
     'assoc accesses: seen_namespaces +2' \
     'assoc accesses: emitted +4' \
@@ -256,7 +261,7 @@ for rule in \
     'shim calls: legacy_assoc_get_num +2' \
     'shim calls: legacy_assoc_keys +4' \
     'shim calls: legacy_assoc_has +2' \
-    'shim calls: legacy_assoc_set +82' \
+    'shim calls: legacy_assoc_set +84' \
     'shim calls: legacy_assoc_unset +0' \
     'prelude \(legacy/compat.sh\) ' \
     'overlay \(legacy/overlay.sh\) ' \

@@ -600,9 +600,10 @@ grep -q 'Repair change status validate: unchanged|reason:validation-read-only' "
     || fail "validate did not emit its change status"
 
 run_target_diagnostic all > "$FIXTURE/diagnose.txt" 2>&1
-[[ "$(grep -c '^Repair tool ' "$FIXTURE/diagnose.txt")" -eq 18 ]] \
-    || fail "diagnose all did not emit exactly 18 Repair tool lines"
-for key in validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels numlock; do
+# F6 chunk A: the mirrored helper's `accounts` key joins the line set (19).
+[[ "$(grep -c '^Repair tool ' "$FIXTURE/diagnose.txt")" -eq 19 ]] \
+    || fail "diagnose all did not emit exactly 19 Repair tool lines"
+for key in validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels numlock accounts; do
     grep -q "^Repair tool ${key}: " "$FIXTURE/diagnose.txt" || fail "diagnose is missing Repair tool $key"
 done
 grep -q '^Repair tool efi: unavailable|reason:legacy-bios-no-efi$' \

@@ -1152,7 +1152,7 @@ verify_transform_counts()
     check_count 'legacy_assoc_get_num' 'legacy_assoc_get_num ' 2
     check_count 'legacy_assoc_keys' 'legacy_assoc_keys ' 4
     check_count 'legacy_assoc_has' 'legacy_assoc_has ' 2
-    check_count 'legacy_assoc_set' 'legacy_assoc_set ' 82
+    check_count 'legacy_assoc_set' 'legacy_assoc_set ' 84
     check_count 'legacy_assoc_unset' 'legacy_assoc_unset ' 0
     return "$rc"
 }

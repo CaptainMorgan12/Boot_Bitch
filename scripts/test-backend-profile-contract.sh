@@ -409,8 +409,8 @@ cap_assert_lines()
     local output
     output="$(cat)"
     [[ "$(sed -n '1p' <<<"$output")" == 'Repair capability probes (read-only, selected target):' ]]
-    [[ "$(grep -c '^Repair tool ' <<<"$output")" -eq 15 ]]
-    [[ "$(grep -c '^Repair capability evidence [a-z]*: ' <<<"$output")" -eq 15 ]]
+    [[ "$(grep -c '^Repair tool ' <<<"$output")" -eq 16 ]]
+    [[ "$(grep -c '^Repair capability evidence [a-z]*: ' <<<"$output")" -eq 16 ]]
     grep -Fqx 'Repair capability evidence (read-only):' <<<"$output"
     local -a keys=(validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels)
     local idx
@@ -568,7 +568,7 @@ individual_report="$(TARGET_ROOT="$cap_root" TARGET_OS_ID=arch TARGET_OS_LIKE=""
     || { echo 'FAIL: individual diagnostic did not emit exactly one capability preamble' >&2; exit 1; }
 [[ "$(grep -c '^Repair capability evidence (read-only):$' <<<"$individual_report")" -eq 1 ]] \
     || { echo 'FAIL: individual diagnostic did not emit exactly one capability evidence header' >&2; exit 1; }
-[[ "$(grep -c '^Repair tool ' <<<"$individual_report")" -eq 18 ]] \
+[[ "$(grep -c '^Repair tool ' <<<"$individual_report")" -eq 19 ]] \
     || { echo 'FAIL: individual diagnostic lost capability key lines' >&2; exit 1; }
 for ind_ev_key in validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels numlock; do
     [[ "$(grep -c "^Repair capability evidence $ind_ev_key: " <<<"$individual_report")" -eq 1 ]] \
@@ -620,7 +620,7 @@ assert_combined_report()
         || { echo "FAIL: $label combined report emitted duplicate capability preambles" >&2; exit 1; }
     [[ "$(grep -c '^Repair capability evidence (read-only):$' <<<"$combined_report")" -eq 1 ]] \
         || { echo "FAIL: $label combined report emitted duplicate capability evidence headers" >&2; exit 1; }
-    [[ "$(grep -c '^Repair tool ' <<<"$combined_report")" -eq 18 ]] \
+    [[ "$(grep -c '^Repair tool ' <<<"$combined_report")" -eq 19 ]] \
         || { echo "FAIL: $label combined report lost capability key lines" >&2; exit 1; }
     local ev_key
     for ev_key in validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels; do

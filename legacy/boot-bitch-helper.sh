@@ -26372,6 +26372,464 @@ diagnostic_title()
     esac
 }
 
+# ---------------------------------------------------------------------------
+# F6 chunk A (plan-missing-home-repair §1-§2, DESIGN APPROVED 2026-12-03): the
+# account-present/home-absent census + the four-rung forensic-accountability
+# ladder, run at DIAGNOSTIC time inside the environment section (the §1.2
+# evidence pattern: one probe point, never two — the repair parses the CACHED
+# lines and fails closed when they are absent; an older diagnostic shows no
+# menu).  Everything here is strictly read-only:
+#   - the census reads the scope's own /etc/passwd (the §1.1 filter: uid in
+#     the USER range >= 1000 and < 65534, a login shell not ending in
+#     nologin/false, a home field under /home);
+#   - rung 1 REUSES the already-mounted $SNAPSHOT_TOP (the capability
+#     preamble mounted it — nothing new is ever mounted here) and classifies
+#     the top-level subvolume names with the shipped anchored gates
+#     (snapshot_rollback_staging_name_usable — the round-189 gate, its first
+#     diagnostic-time consumer; this is the deliberate named call site) plus
+#     the F5 D8 home classification (snapshot_undo_name_belongs_to_home);
+#   - rung 2 SCANS the scope's own /var/log/boot-bitch-session.log against
+#     the real emission vocabulary (the write-intent append discipline
+#     mirrored: a bounded read, the symlink refusal, the path containment —
+#     the scan is NEVER a mutation of the log);
+#   - rung 3 reads the Btrfs birth evidence, the /home residue names and the
+#     home-store backup-existence facts (one bounded directory test per
+#     candidate store snapshot — the §3.3 existence facts, read-only);
+#   - rung 4 quotes the journal corroboration (.Xauthority/pam lines) when
+#     present — corroboration only, NEVER gating (§1.3).
+# Every rung reports the three-state honest outcome (found/none/unavailable
+# with the named reason); `none` is evidence, `unavailable` is NOT.  The
+# verdict classes derive exactly per the §2.5 truth table: a home-scope
+# rollback artifact (rung 1) or a /home-touching session block (rung 2)
+# implicates Boot Bitch (`bb-rollback-implicated`); a read rung that shows
+# nothing over ALL read rungs asserts `no-bb-evidence`; an unreadable
+# central rung (1 or 2) is the honest `history-unavailable` — the tool
+# asserts NOTHING about the missing home's cause there.  The machine-stable
+# emission (§2.4):
+#
+#   User account summary: <total>|<with-home>|<missing-home>
+#   User account summary: unavailable|reason:accounts-no-passwd
+#   User account summary: unavailable|reason:accounts-home-unresolvable
+#   Missing user home: <user>|<uid>|<home>|<verdict>
+#   Missing home forensic verdict: <verdict>|<detail-b64>
+#
+# with <verdict> in bb-rollback-implicated|no-bb-evidence|history-unavailable
+# and the detail carrying the per-rung lines (readable, machine-ordered):
+#   Rollback trail: <found|none|unavailable(…)>[; home rollback artifacts: …]
+#   Boot Bitch history: <n> session block(s)[, /home action found in block …]
+#   Filesystem residue: <detail>|none
+#   Backup sources: <list>|none
+#   Journal: <quote>|none|unavailable(…)
+#
+# The capability key `accounts` (diagnostic_repair_capabilities) carries the
+# same read-only gate: available whenever the scope's passwd is readable AND
+# /home resolves through the mounted layout (the round-4 rule — an fstab-
+# referenced /home that is not mounted would make the census misread the
+# empty mountpoint); the reasons name the exact missing prerequisite.
+# ---------------------------------------------------------------------------
+
+# True when the scope's /home resolves through the MOUNTED layout (the
+# round-4 rule).  A scope whose fstab references a separate /home (a Btrfs
+# subvolume or a separate filesystem on the selected disk) must carry it
+# mounted — the diagnostic prepare mounts those entries, so a missing mount
+# here means the mount FAILED (or the entry points at an unselected disk)
+# and the census would read the empty mountpoint.  A scope with NO fstab
+# /home entry resolves /home as a plain root-filesystem directory: its
+# absence is the honest missing state, never a refusal.
+accounts_scope_home_resolvable()
+{
+    local entry=""
+    if [[ -s "$TARGET_ROOT/etc/fstab" ]]; then
+        entry="$(fstab_entry_for_mountpoint /home 2>/dev/null || true)"
+    fi
+    if [[ -n "$entry" ]]; then
+        mountpoint -q "$TARGET_ROOT/home" 2>/dev/null || return 1
+    fi
+    return 0
+}
+
+# The `accounts` capability gate (the round-141 probe-based-reason rule):
+# available whenever the evidence the repair consumes exists — the scope's
+# /etc/passwd is readable and /home resolves through the mounted layout.
+accounts_unavailable_reason()
+{
+    if [[ ! -r "$TARGET_ROOT/etc/passwd" ]]; then
+        printf '%s' "$(reason accounts-no-passwd)"
+        return 1
+    fi
+    if ! accounts_scope_home_resolvable; then
+        printf '%s' "$(reason accounts-home-unresolvable)"
+        return 1
+    fi
+    return 0
+}
+
+# The §1.1 census filter for one passwd record: uid in the USER range
+# (>= 1000, < 65534 — the arithmetic runs only on the regex-validated
+# numeric uid), a non-empty login shell not ending in nologin/false, and a
+# home field under /home.  The class boundary (§1.1): only a MISSING path
+# fires F6 — an existing home of any kind (empty, stale, wrong owner) is a
+# different symptom class and counts as with-home here (report-only).
+accounts_census_record_included()
+{
+    local uid="$1" shell="$2" home="$3"
+    [[ "$uid" =~ ^[0-9]+$ ]] || return 1
+    (( uid >= 1000 && uid < 65534 )) || return 1
+    case "$shell" in
+        ""|*nologin|*false) return 1 ;;
+    esac
+    [[ "$home" == /home/* && "$home" != "/home/" ]] || return 1
+    return 0
+}
+
+# True when $1 is a /home-scoped Boot Bitch rollback artifact on the mounted
+# top level: the DETECTED home name's anchored staging family (the F5 D8
+# classification via snapshot_undo_name_belongs_to_home for the undo kind +
+# the anchored failed/new kinds), or — when the home name did not resolve —
+# the on-disk @home/home naming shapes (the F5 D6 fail-open store-path
+# attribution; never a guessed name).
+accounts_home_rollback_artifact()
+{
+    local name="${1:-}" home_name="${SNAPSHOT_HOME_NAME:-}"
+    [[ -n "$name" ]] || return 1
+    if [[ -n "$home_name" ]]; then
+        snapshot_undo_name_belongs_to_home "$name" "$home_name" && return 0
+        case "$name" in
+            "${home_name}-rollback-failed-"*|"${home_name}-rollback-new-"*) return 0 ;;
+        esac
+        return 1
+    fi
+    case "$name" in
+        @home-rollback-before-*|@home-rollback-failed-*|@home-rollback-new-*|home-rollback-before-*|home-rollback-failed-*|home-rollback-new-*) return 0 ;;
+    esac
+    return 1
+}
+
+# Rung 1 — the rollback/preserve/undo-point trail.  Reads the ALREADY-MOUNTED
+# Btrfs top level (never mounts anything) and classifies every top-level
+# subvolume name through the shipped anchored gates: a Boot Bitch rollback
+# artifact of the /home scope implicates the home swap (found); a root-scope
+# artifact is context only (a root rollback retains /home by design and never
+# explains THIS home); foreign siblings (timeshift-btrfs, @opt, the plain
+# @home subvolume) never match the anchored gate.  A non-Btrfs scope reports
+# the honest unavailable(non-Btrfs scope) — never a false "no evidence".
+accounts_rung1_rollback_trail()
+{
+    local fstype line p
+    ACCOUNTS_RUNG1_STATE="none"
+    ACCOUNTS_RUNG1_NAMES=""
+    ACCOUNTS_RUNG1_CONTEXT=""
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    if [[ "$fstype" != "btrfs" ]]; then
+        ACCOUNTS_RUNG1_STATE="unavailable(non-Btrfs scope)"
+        return 0
+    fi
+    command -v btrfs >/dev/null 2>&1 || {
+        ACCOUNTS_RUNG1_STATE="unavailable(btrfs-progs missing)"
+        return 0
+    }
+    if [[ -z "${SNAPSHOT_TOP:-}" ]] || ! mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null; then
+        ACCOUNTS_RUNG1_STATE="unavailable(snapshot top level not mounted)"
+        return 0
+    fi
+    while IFS= read -r line; do
+        [[ -n "$line" ]] || continue
+        p="$(sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p' <<<"$line")"
+        [[ -n "$p" ]] || continue
+        # The deliberate named call site for the round-189 anchored staging
+        # gate (design wall 1): evidence-only recognition, never a mutation.
+        snapshot_rollback_staging_name_usable "$p" || continue
+        if accounts_home_rollback_artifact "$p"; then
+            ACCOUNTS_RUNG1_STATE="found"
+            ACCOUNTS_RUNG1_NAMES+="${ACCOUNTS_RUNG1_NAMES:+, }$p"
+        else
+            ACCOUNTS_RUNG1_CONTEXT+="${ACCOUNTS_RUNG1_CONTEXT:+, }$p"
+        fi
+    done < <(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
+    return 0
+}
+
+# True when one session-log line carries the /home-touching vocabulary
+# (derived from the REAL helper emission sites at implementation time —
+# never hand-invented): the keyed msg lines of the round-150 target /home
+# opt-in and the F5 home rollback, the home rollback's change status, the
+# home-rollback verb invocation shape, and the round-149/150 belt-and-braces
+# shape (a write-intent block that also mentions /home).
+accounts_rung2_line_flags_home()
+{
+    local line="$1"
+    case "$line" in
+        *"msg:snapshot-home-preserving"*|*"msg:snapshot-home-swapped"*) return 0 ;;
+        *"msg:snapshot-home-rollback-optin"*|*"msg:snapshot-home-rollback-retained"*) return 0 ;;
+        *"Repair change status snapshot-rollback-home: changed"*) return 0 ;;
+        *"--scope home"*) return 0 ;;
+    esac
+    return 1
+}
+
+# Rung 2 — the Boot Bitch session/repair history.  A bounded read (at most
+# the last 2 MiB, the append-ordered suffix) of the scope's own
+# /var/log/boot-bitch-session.log, parsed per `===== Boot Bitch session
+# <stamp> =====` block; a block carrying the /home-touching vocabulary above
+# (or TARGET_WRITE_INTENT together with a /home mention — the round-149/150
+# shape) is flagged with its stamp.  The write-intent append discipline is
+# mirrored: the file must not be a symlink and the read is the ONLY access —
+# this scan NEVER appends or mutates the log.  The running host scope reads
+# the host's own log (TARGET_ROOT=/ — the same append target).
+accounts_rung2_session_history()
+{
+    local log_path="$TARGET_ROOT/var/log/boot-bitch-session.log"
+    local line current_stamp="" block_count=0 flagged=0 write_intent=0 home_mention=0
+    ACCOUNTS_RUNG2_STATE="none"
+    ACCOUNTS_RUNG2_COUNT=0
+    ACCOUNTS_RUNG2_STAMPS=""
+    if [[ ! -e "$log_path" ]]; then
+        ACCOUNTS_RUNG2_STATE="unavailable(no session log yet)"
+        return 0
+    fi
+    if [[ -L "$log_path" ]]; then
+        ACCOUNTS_RUNG2_STATE="unavailable(session log is a symlink)"
+        return 0
+    fi
+    [[ -r "$log_path" ]] || {
+        ACCOUNTS_RUNG2_STATE="unavailable(session log unreadable)"
+        return 0
+    }
+    ACCOUNTS_RUNG2_CONTENT="$(tail -c 2097152 -- "$log_path" 2>/dev/null || true)"
+    while IFS= read -r line; do
+        if [[ "$line" == "===== Boot Bitch session "* ]]; then
+            if [[ -n "$current_stamp" ]]; then
+                block_count=$((block_count + 1))
+                if (( flagged == 1 )); then
+                    ACCOUNTS_RUNG2_STATE="found"
+                    ACCOUNTS_RUNG2_STAMPS+="${ACCOUNTS_RUNG2_STAMPS:+, }$current_stamp"
+                fi
+            fi
+            current_stamp="$(sed -n 's/^===== Boot Bitch session \(.*\) =====$/\1/p' <<<"$line")"
+            flagged=0
+            write_intent=0
+            home_mention=0
+            continue
+        fi
+        [[ -n "$current_stamp" ]] || continue
+        accounts_rung2_line_flags_home "$line" && flagged=1
+        [[ "$line" == *"TARGET_WRITE_INTENT"* ]] && write_intent=1
+        [[ "$line" == *"/home"* ]] && home_mention=1
+        (( write_intent == 1 && home_mention == 1 )) && flagged=1
+    done <<<"$ACCOUNTS_RUNG2_CONTENT"
+    if [[ -n "$current_stamp" ]]; then
+        block_count=$((block_count + 1))
+        if (( flagged == 1 )); then
+            ACCOUNTS_RUNG2_STATE="found"
+            ACCOUNTS_RUNG2_STAMPS+="${ACCOUNTS_RUNG2_STAMPS:+, }$current_stamp"
+        fi
+    fi
+    ACCOUNTS_RUNG2_COUNT="$block_count"
+    return 0
+}
+
+# Rung 3 — the filesystem residue (read-only, per scope): the Btrfs birth
+# evidence (the home/root subvolume creation times — the on-disk facts, no
+# interpretation), the /home residue shapes (a renamed <user>.bak/<user>~
+# remnant, any depth-1 /home entry naming the account, a lost+found content
+# mentioning the account, a .Trash presence) and the §3.3 backup-existence
+# facts (which home-store snapshots and which home undo points CONTAIN
+# /home/<user> — one bounded directory test per candidate, the store's
+# snapshot dirs only).  Everything found lands in the detail; a clean read
+# reports the honest none.
+accounts_rung3_filesystem_residue()
+{
+    local user="$1" uid="$2" home="$3"
+    local home_name="${SNAPSHOT_HOME_NAME:-}" name snap entry detail="" backup=""
+    ACCOUNTS_RUNG3_DETAIL=""
+    ACCOUNTS_BACKUP_SOURCES=""
+    # Birth evidence (Btrfs + a mounted top level only).
+    if [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] && mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null \
+        && command -v btrfs >/dev/null 2>&1; then
+        if btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1; then
+            detail+="${detail:+; }home subvolume $home_name created $(btrfs subvolume show "$SNAPSHOT_TOP/$home_name" 2>/dev/null \
+                | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+        fi
+        if [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] \
+            && btrfs subvolume show "$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}" >/dev/null 2>&1; then
+            detail+="${detail:+; }root subvolume ${SNAPSHOT_ROOT_NAME} created $(btrfs subvolume show "$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}" 2>/dev/null \
+                | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+        fi
+    fi
+    # The /home residue shapes (bounded: one depth-1 listing of /home).
+    for entry in "$TARGET_ROOT/home"/*; do
+        [[ -e "$entry" ]] || continue
+        name="${entry##*/}"
+        case "$name" in
+            "$user") continue ;;
+        esac
+        if [[ "$name" == "$user.bak" || "$name" == "$user~" || "$name" == *"$user"* ]]; then
+            detail+="${detail:+; }residue ${name}"
+        fi
+        case "$name" in
+            lost+found)
+                if [[ -d "$entry" ]] \
+                    && find "$entry" -mindepth 1 -maxdepth 3 -name "*$user*" -print -quit 2>/dev/null | grep -q .; then
+                    detail+="${detail:+; }lost+found content mentions $user"
+                fi
+                ;;
+            .Trash|.Trash-*)
+                detail+="${detail:+; }${name} present"
+                ;;
+        esac
+    done
+    # The §3.3 backup-existence facts (Btrfs + resolved home scope only).
+    if [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] && mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null; then
+        for snap in "$SNAPSHOT_TOP/$home_name/.snapshots"/*/snapshot; do
+            [[ -d "$snap" ]] || continue
+            if [[ -d "$snap/home/$user" ]]; then
+                backup+="${backup:+; }home snapshot $(basename -- "$(dirname -- "$snap")")"
+            fi
+        done
+        for name in $ACCOUNTS_RUNG1_NAMES; do
+            [[ -n "$name" ]] || continue
+            if [[ -d "$SNAPSHOT_TOP/$name/home/$user" ]]; then
+                backup+="${backup:+; }undo point $name"
+            fi
+        done
+    fi
+    ACCOUNTS_RUNG3_DETAIL="$detail"
+    ACCOUNTS_BACKUP_SOURCES="$backup"
+    return 0
+}
+
+# Rung 4 — the login-failure evidence (corroboration ONLY, never gating —
+# §1.3): a bounded read of the scope's own boot journal for the
+# .Xauthority/pam failure lines naming this account.  A never-booted target
+# has no journal evidence by construction — the honest unavailable, never a
+# false "none".
+accounts_rung4_journal_corroboration()
+{
+    local user="$1" home="$2" out
+    ACCOUNTS_RUNG4_STATE="none"
+    ACCOUNTS_RUNG4_QUOTE=""
+    command -v journalctl >/dev/null 2>&1 || {
+        ACCOUNTS_RUNG4_STATE="unavailable(no journalctl)"
+        return 0
+    }
+    target_journal_evidence_present || {
+        ACCOUNTS_RUNG4_STATE="unavailable(no journal evidence)"
+        return 0
+    }
+    journal_cancel_requested && {
+        ACCOUNTS_RUNG4_STATE="unavailable(cancelled)"
+        return 0
+    }
+    # The bounded journalctl capture; grep -m bounds the match, and the
+    # `|| true` keeps the SIGPIPE'd producer from dying the assignment under
+    # `set -o pipefail` (the round-201 silent-death class).
+    out="$(journalctl --root="$TARGET_ROOT" -b 0 -o cat --no-pager -n 3000 2>/dev/null \
+        | grep -m 2 -e "Failed to open X authority $home/.Xauthority" -e "authentication failure" \
+        || true)"
+    [[ -n "$out" ]] && {
+        ACCOUNTS_RUNG4_STATE="found"
+        ACCOUNTS_RUNG4_QUOTE="$(head -n 1 <<<"$out" | cut -c1-160)"
+    }
+    return 0
+}
+
+# The §2.5 verdict-class derivation (exact truth table): a home-scope
+# rollback artifact (rung 1) or a /home-touching session block (rung 2)
+# implicates Boot Bitch; an unreadable central rung is the honest
+# history-unavailable (the tool asserts nothing); only every-read-rung-clean
+# asserts no-bb-evidence.
+accounts_missing_home_verdict()
+{
+    if [[ "$ACCOUNTS_RUNG1_STATE" == found || "$ACCOUNTS_RUNG2_STATE" == found ]]; then
+        printf 'bb-rollback-implicated'
+        return 0
+    fi
+    if [[ "$ACCOUNTS_RUNG1_STATE" == unavailable* || "$ACCOUNTS_RUNG2_STATE" == unavailable* ]]; then
+        printf 'history-unavailable'
+        return 0
+    fi
+    printf 'no-bb-evidence'
+    return 0
+}
+
+# The machine-ordered per-rung detail text of §2.4 (readable; the emission
+# carries it base64-encoded as a single machine token).
+accounts_missing_home_detail()
+{
+    local out=""
+    out="Rollback trail: ${ACCOUNTS_RUNG1_STATE}"
+    [[ -n "$ACCOUNTS_RUNG1_NAMES" ]] && out+="; home rollback artifacts: ${ACCOUNTS_RUNG1_NAMES}"
+    [[ -n "$ACCOUNTS_RUNG1_CONTEXT" ]] && out+="; root-scope rollback artifacts: ${ACCOUNTS_RUNG1_CONTEXT}"
+    if [[ "$ACCOUNTS_RUNG2_STATE" == unavailable* ]]; then
+        out+=$'\n'"Boot Bitch history: ${ACCOUNTS_RUNG2_STATE}"
+    else
+        out+=$'\n'"Boot Bitch history: ${ACCOUNTS_RUNG2_COUNT} session block(s)"
+        [[ "$ACCOUNTS_RUNG2_STATE" == found ]] && out+=", /home action found in block ${ACCOUNTS_RUNG2_STAMPS}"
+    fi
+    out+=$'\n'"Filesystem residue: ${ACCOUNTS_RUNG3_DETAIL:-none}"
+    out+=$'\n'"Backup sources: ${ACCOUNTS_BACKUP_SOURCES:-none}"
+    case "$ACCOUNTS_RUNG4_STATE" in
+        found) out+=$'\n'"Journal: ${ACCOUNTS_RUNG4_QUOTE}" ;;
+        none)  out+=$'\n'"Journal: none" ;;
+        *)     out+=$'\n'"Journal: ${ACCOUNTS_RUNG4_STATE}" ;;
+    esac
+    printf '%s' "$out"
+}
+
+# The account-present/home-absent census + the per-account forensic verdict
+# emission (§1.2/§2.4).  Rungs 1 and 2 are account-independent and run ONCE;
+# rungs 3/4 and the verdict derive per missing account.  Read-only: the
+# environment section's existing discipline — no mount, no write.
+accounts_missing_home_census()
+{
+    local line user uid shell home total=0 with_home=0 missing=0
+    local missing_out="" verdict detail b64
+    ACCOUNTS_RUNG1_STATE=""
+    ACCOUNTS_RUNG1_NAMES=""
+    ACCOUNTS_RUNG1_CONTEXT=""
+    ACCOUNTS_RUNG2_STATE=""
+    ACCOUNTS_RUNG2_COUNT=0
+    ACCOUNTS_RUNG2_STAMPS=""
+    ACCOUNTS_RUNG2_CONTENT=""
+    ACCOUNTS_RUNG3_DETAIL=""
+    ACCOUNTS_BACKUP_SOURCES=""
+    ACCOUNTS_RUNG4_STATE=""
+    ACCOUNTS_RUNG4_QUOTE=""
+    if ! reason="$(accounts_unavailable_reason)"; then
+        printf 'User account summary: unavailable|%s\n' "$reason"
+        return 0
+    fi
+    while IFS=: read -r user _ uid _ _ home shell _; do
+        [[ -n "$user" ]] || continue
+        accounts_census_record_included "$uid" "$shell" "$home" || continue
+        total=$((total + 1))
+        if [[ -e "$TARGET_ROOT$home" || -L "$TARGET_ROOT$home" ]]; then
+            with_home=$((with_home + 1))
+        else
+            missing=$((missing + 1))
+            missing_out+="${missing_out:+$'\n'}${user}|${uid}|${home}"
+        fi
+    done < "$TARGET_ROOT/etc/passwd"
+    printf 'User account summary: %s|%s|%s\n' "$total" "$with_home" "$missing"
+    [[ -n "$missing_out" ]] || return 0
+    accounts_rung1_rollback_trail
+    accounts_rung2_session_history
+    while IFS='|' read -r user uid home; do
+        accounts_rung3_filesystem_residue "$user" "$uid" "$home"
+        accounts_rung4_journal_corroboration "$user" "$home"
+        verdict="$(accounts_missing_home_verdict)"
+        detail="$(accounts_missing_home_detail)"
+        printf 'Missing user home: %s|%s|%s|%s\n' "$user" "$uid" "$home" "$verdict"
+        if command -v base64 >/dev/null 2>&1; then
+            b64="$(printf '%s' "$detail" | base64 | tr -d '\n')"
+            printf 'Missing home forensic verdict: %s|%s\n' "$verdict" "$b64"
+        else
+            printf 'Missing home forensic verdict: %s|detail-encoding-unavailable\n' "$verdict"
+        fi
+    done <<<"$missing_out"
+    return 0
+}
+
 diagnostic_environment()
 {
     local fstype scope_label="target"
@@ -26391,6 +26849,11 @@ diagnostic_environment()
     printf '/boot: %s\n' "$([[ -d "$TARGET_ROOT/boot" ]] && echo present || echo missing)"
     printf '/boot/efi: %s\n' "$([[ -d "$TARGET_ROOT/boot/efi" ]] && echo present || echo missing)"
     printf '/efi: %s\n' "$([[ -d "$TARGET_ROOT/efi" ]] && echo present || echo missing)"
+    # F6 chunk A (plan-missing-home-repair §1.2): the account census + the
+    # forensic-accountability verdict lines — read-only machine-stable
+    # evidence the repair parses from the cached section (fail closed when
+    # the line family is absent).
+    accounts_missing_home_census || true
 }
 
 diagnostic_backend_profile()
@@ -27566,6 +28029,13 @@ repair_capability_evidence_modern()
     case "$key" in
         validate)
             printf 'read-only preflight always available'
+            ;;
+        accounts)
+            if [[ -r "$TARGET_ROOT/etc/passwd" ]]; then
+                printf 'passwd readable; account census available'
+            else
+                printf '/etc/passwd missing or unreadable'
+            fi
             ;;
         dpkg)
             if target_dpkg_ready; then
@@ -29417,7 +29887,7 @@ diagnostic_repair_capabilities_modern()
     BOOT_BITCH_CAPABILITY_REPORT_ACTIVE=1
     BOOT_BITCH_CAPABILITY_REPORT_PROFILED=0
     profile_target_backends
-    local -a keys=(validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels numlock)
+    local -a keys=(validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels numlock accounts)
     local -a reasons=() reasons_keys=()
 
     for key in "${keys[@]:-}"; do
@@ -29453,6 +29923,12 @@ diagnostic_repair_capabilities_modern()
     # in the phase-4 mechanisms); a missing DM knob is NEVER an
     # unavailability (the stage reports not-applicable for that).
     if reason="$(numlock_unavailable_reason)"; then legacy_assoc_set reasons "numlock" "available"; else legacy_assoc_set reasons "numlock" "$reason"; fi
+    # F6 chunk A (plan-missing-home-repair §1.2, D1): the `accounts`
+    # capability — available whenever the scope's /etc/passwd is readable
+    # and /home resolves through the mounted layout (the census's own
+    # read-only evidence); the reasons name the exact missing prerequisite
+    # (the round-141 probe-based-reason rule).
+    if reason="$(accounts_unavailable_reason)"; then legacy_assoc_set reasons "accounts" "available"; else legacy_assoc_set reasons "accounts" "$reason"; fi
 
     # File system repair is backend-independent: the selected scope's root,
     # /boot, ESP and /home filesystems are inspected with the host's

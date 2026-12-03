@@ -2433,7 +2433,8 @@ static const RepairTopicSpec repairTopicSpecs[] = {
     {"grub", "GRUB"},
     {"extlinux", "extlinux"},
     {"bootstack", "boot stack|boot-stack"},
-    {"kernels", "Kernel repair|Repair kernels|kernel repair"}
+    {"kernels", "Kernel repair|Repair kernels|kernel repair"},
+    {"accounts", "User accounts / missing home repair|missing home"}
 };
 
 // Single mapping for the Logs section filters: every diagnostic section key
@@ -2446,7 +2447,7 @@ struct LogSectionFilterSpec {
 };
 
 static const LogSectionFilterSpec logSectionFilterSpecs[] = {
-    {"environment", "dpkg fixbroken aptupdate upgrade"},
+    {"environment", "dpkg fixbroken aptupdate upgrade accounts"},
     {"backend", "dpkg fixbroken aptupdate upgrade"},
     {"package", "dpkg fixbroken aptupdate upgrade"},
     {"boot", "bootstack grub extlinux efi"},
@@ -3018,6 +3019,10 @@ struct ReasonSpec
 };
 
 const ReasonSpec kReasonSpecs[] = {
+    // F6 chunk A (plan-missing-home-repair §1.2): the `accounts` capability
+    // reasons — the probe-based named prerequisites of the account census.
+    { "accounts-no-passwd", QT_TRANSLATE_NOOP("MainWindow", "The selected scope's /etc/passwd is missing or unreadable, so the account census cannot run.") },
+    { "accounts-home-unresolvable", QT_TRANSLATE_NOOP("MainWindow", "The selected scope's /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.") },
     { "akmods-no-build-tree", QT_TRANSLATE_NOOP("MainWindow", "akmods preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.") },
     { "akmods-no-changes", QT_TRANSLATE_NOOP("MainWindow", "akmods found no packages to rebuild; the kernel module state is unchanged.") },
     { "akms-no-build-tree", QT_TRANSLATE_NOOP("MainWindow", "akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.") },
@@ -10182,7 +10187,8 @@ QWidget *MainWindow::buildRepairPage()
         {"efi", tr("EFI / UKI bootloader"), "drive-removable-media"},
         {"grub", tr("GRUB configuration"), "grub"},
         {"extlinux", tr("extlinux configuration"), "grub"},
-        {"bootstack", tr("Boot stack reconciliation"), "system-run"}
+        {"bootstack", tr("Boot stack reconciliation"), "system-run"},
+        {"accounts", tr("User accounts / missing home repair"), "folder-open"}
     };
 
     for (const ToolSpec &spec : tools) {
@@ -27270,7 +27276,8 @@ bool MainWindow::repairToolAvailable(const QString &key, QString *reason) const
         QStringLiteral("input-devices"), QStringLiteral("network"),
         QStringLiteral("initramfs"),
         QStringLiteral("efi"), QStringLiteral("grub"), QStringLiteral("extlinux"),
-        QStringLiteral("bootstack"), QStringLiteral("kernels"), QStringLiteral("numlock")
+        QStringLiteral("bootstack"), QStringLiteral("kernels"), QStringLiteral("numlock"),
+        QStringLiteral("accounts")
     };
     if (!keys.contains(key)) {
         return reject(tr("Unknown repair tool: %1.").arg(key));
@@ -36042,6 +36049,18 @@ void MainWindow::updateRepairToolDetails()
         buttonText = tr("Enable Num Lock");
         iconName = QStringLiteral("input-keyboard");
         planText = tr("Full Repair plan: Manual recovery tool");
+    } else if (key == QStringLiteral("accounts")) {
+        // F6 chunk A (plan-missing-home-repair §5 P2): the evidence surface
+        // only — the re-create/backup walk-through is the later phase, so the
+        // detail names the evidence-first workflow (the description stays
+        // within the conciseness contract).
+        title = tr("User accounts / missing home repair");
+        description = tr(
+            "Review the account census and the forensic scan from the cached environment evidence: which accounts are missing their home directory, and what the rollback trail, the Boot Bitch session history, the filesystem residue and the journal corroboration say about how it went missing. "
+            "The forensic verdict states honestly whether any Boot Bitch rollback or agent action is evidenced; the re-create from the skeleton template (or a proven backup source) follows in a later update once the evidence is reviewed.");
+        buttonText = tr("Review Evidence");
+        iconName = QStringLiteral("folder-open");
+        planText = tr("Interactive tool — run individually");
     } else if (key == QStringLiteral("kernels")) {
         title = tr("Kernel repair");
         description = tr(
@@ -36177,6 +36196,8 @@ void MainWindow::updateRepairToolDetails()
         buttonTooltip = tr("Reconcile the boot stack.");
     } else if (key == QStringLiteral("kernels")) {
         buttonTooltip = tr("Choose a kernel repair action from the evidence.");
+    } else if (key == QStringLiteral("accounts")) {
+        buttonTooltip = tr("Review the missing-home evidence from the cached diagnostics.");
     } else {
         buttonTooltip = tr("No repair workflow is registered.");
     }

@@ -3502,3 +3502,13 @@ no btrfs /home fstab entry resolves in this scope; the promoted home would not m
 the /home fstab entry (or the kernel command line) pins subvolid=; a name-preserving home rollback cannot change an id binding
 the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.
 the /home snapshot rollback
+# --- F6 chunk A (plan-missing-home-repair §7): the accounts evidence
+# surface.  The two reason-key localisations are [helper] bucket (the
+# legacy GUI shows the ported helper's reason tokens verbatim — the
+# round-33 raw-render acceptance); the repair-tool description is
+# [feature] (the 21st repair-tool key is the named follow-up — the Etch
+# row renders the evidence as a diagnostic only and carries its own
+# legacy-honest description). ---
+Review the account census and the forensic scan from the cached environment evidence: which accounts are missing their home directory, and what the rollback trail, the Boot Bitch session history, the filesystem residue and the journal corroboration say about how it went missing. The forensic verdict states honestly whether any Boot Bitch rollback or agent action is evidenced; the re-create from the skeleton template (or a proven backup source) follows in a later update once the evidence is reviewed.
+The selected scope's /etc/passwd is missing or unreadable, so the account census cannot run.
+The selected scope's /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.

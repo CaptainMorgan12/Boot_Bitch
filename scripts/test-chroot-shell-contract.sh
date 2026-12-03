@@ -3255,4 +3255,266 @@ EOF
         || { echo 'FAIL: post-selection promotion/final-verification/action ordering is wrong' >&2; cat "$calls" >&2; exit 1; }
 ) || exit 1
 
+# ---------------------------------------------------------------------------
+# F6 chunk A (plan-missing-home-repair §7, fixture extension 1): the account
+# census A/B shapes — the §1.1 filter (uid range, login shell, /home prefix)
+# driven through the REAL accounts_missing_home_census body (the round-5
+# behavioral rule: flag-on vs flag-off shapes, never a grep-only assertion).
+# ---------------------------------------------------------------------------
+f6_census_root="$(mktemp -d "${TMPDIR:-/tmp}/f6-census.XXXXXX")"
+cleanup_f6_census()
+{
+    rm -rf -- "$f6_census_root"
+}
+trap cleanup_f6_census EXIT
+write_f6_passwd()
+{
+    local variant="$1"
+    cat > "$f6_census_root/etc/passwd"
+    if [[ "$variant" == with-missing ]]; then
+        :
+    fi
+}
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    mkdir -p "$f6_census_root/etc" "$f6_census_root/home/example"
+    # The discriminating passwd shapes (hygiene-safe generic home names):
+    # `user` (missing home) and `example` (present home) pass every §1.1
+    # filter; lowuid is excluded by the uid range, nologinuser/falseuser/
+    # emptyshell by the login shell (their home fields use the generic
+    # /home/user placeholder), offhome by the /home prefix, nobody by both
+    # the uid range and its shell.
+    cat > "$f6_census_root/etc/passwd" <<'PASSWD'
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+user:x:1000:1000:user:/home/user:/bin/bash
+example:x:1001:1001:example:/home/example:/bin/bash
+lowuid:x:999:999:lowuid:/home/user:/bin/bash
+nologinuser:x:1002:1002:nologin user:/home/user:/usr/sbin/nologin
+falseuser:x:1003:1003:false user:/home/user:/bin/false
+offhome:x:1004:1004:off:/var/lib/offhome:/bin/bash
+emptyshell:x:1005:1005:es:/home/user:
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+PASSWD
+    RUNNING_HOST_MODE=0
+    TARGET_ROOT="$f6_census_root"
+    ROOT_CANONICAL=/dev/fixture-disk
+    SNAPSHOT_TOP=""
+    SNAPSHOT_HOME_NAME=""
+    lsblk() { printf 'ext4\n'; }
+    census_out="$(accounts_missing_home_census)"
+    summary="$(grep -E '^User account summary: ' <<<"$census_out" | head -n1)"
+    [[ "$summary" == 'User account summary: 2|1|1' ]] \
+        || { echo 'FAIL: F6 census did not classify the discriminating passwd shapes (uid range/shell/home prefix)' >&2
+             printf '%s\n' "$summary" >&2; exit 1; }
+    missing_lines="$(grep -E '^Missing user home: ' <<<"$census_out" || true)"
+    [[ "$missing_lines" == "Missing user home: user|1000|/home/user|history-unavailable" ]] \
+        || { echo 'FAIL: F6 census missing-home line set is wrong' >&2
+             printf '%s\n' "$missing_lines" >&2; exit 1; }
+    if grep -E '^Missing user home: ' <<<"$census_out" | grep -Eq 'lowuid|nologinuser|falseuser|offhome|emptyshell|nobody'; then
+        echo 'FAIL: F6 census admitted a system/nologin/false/non-home/empty-shell account' >&2
+        exit 1
+    fi
+
+    # The flag-off shape: no missing homes -> no Missing lines, the honest
+    # zero summary.
+    mkdir -p "$f6_census_root/home/user"
+    census_out="$(accounts_missing_home_census)"
+    summary="$(grep -E '^User account summary: ' <<<"$census_out" | head -n1)"
+    [[ "$summary" == 'User account summary: 2|2|0' ]] \
+        || { echo 'FAIL: F6 census with-home shape is wrong' >&2; printf '%s\n' "$summary" >&2; exit 1; }
+    if grep -qE '^Missing user home: ' <<<"$census_out"; then
+        echo 'FAIL: F6 census emitted a missing-home line with no missing home' >&2
+        exit 1
+    fi
+) || exit 1
+
+# ---------------------------------------------------------------------------
+# F6 chunk A (fixture extension 2): the missing-home + forensic verdict
+# emission per class (bb-rollback-implicated via rung 1 and via rung 2,
+# no-bb-evidence, history-unavailable on the non-Btrfs fixture) + the
+# session-log scan read-only proof (the write-intent append discipline:
+# assert no mutation).
+# ---------------------------------------------------------------------------
+f6_verdict_root="$(mktemp -d "${TMPDIR:-/tmp}/f6-verdict.XXXXXX")"
+f6_top_root="$(mktemp -d "${TMPDIR:-/tmp}/f6-top.XXXXXX")"
+cleanup_f6_verdict()
+{
+    rm -rf -- "$f6_verdict_root" "$f6_top_root"
+}
+trap cleanup_f6_verdict EXIT
+run_f6_verdict_case()
+{
+    local label="$1" fstype="$2" top_content="$3" home_name="$4" log_content="$5"
+    local root="$f6_verdict_root/$label" top="$f6_top_root/$label"
+    local out summary missing_line verdict detail f6_case_fstype="$fstype"
+    mkdir -p "$root/etc" "$root/home" "$root/var/log" "$top/@home/.snapshots/7/snapshot/home/user"
+    [[ -n "$top_content" ]] && mkdir -p "$top/$top_content/home/user"
+    cat > "$root/etc/passwd" <<'PASSWD'
+root:x:0:0:root:/root:/bin/bash
+user:x:1000:1000:user:/home/user:/bin/bash
+PASSWD
+    if [[ -n "$log_content" ]]; then
+        printf '%s\n' "$log_content" > "$root/var/log/boot-bitch-session.log"
+    fi
+    (
+        reset_helper_state
+        trap - EXIT INT TERM HUP
+        RUNNING_HOST_MODE=0
+        TARGET_ROOT="$root"
+        ROOT_CANONICAL=/dev/fixture-disk
+        SNAPSHOT_TOP="$top"
+        SNAPSHOT_HOME_NAME="$home_name"
+        # The fixture fstype travels in its own name — a stub variable that
+        # collides with a helper local (e.g. `fstype`) resolves dynamically
+        # to the CALLING function's empty local and silently probes the
+        # wrong shape (the fixture-environment trap class, §51 item 6).
+        lsblk() { printf '%s\n' "$f6_case_fstype"; }
+        mountpoint() { return 0; }
+        btrfs()
+        {
+            case "${1:-}" in
+                subvolume)
+                    case "${2:-}" in
+                        list)
+                            [[ -n "$top_content" ]] && printf 'ID 999 gen 1 top level 5 path %s\n' "$top_content"
+                            printf 'ID 256 gen 1 top level 5 path @\nID 257 gen 1 top level 5 path @home\nID 258 gen 1 top level 5 path timeshift-btrfs\n'
+                            ;;
+                        show) printf 'Creation time:\t\t2026-01-01 00:00:00 +0100\n' ;;
+                    esac
+                    ;;
+            esac
+        }
+        out="$(accounts_missing_home_census)"
+        printf '%s' "$out"
+    )
+}
+# (a) rung 1: the home-scope undo point implicates the rollback.
+out="$(run_f6_verdict_case rung1 btrfs '@home-rollback-before-20261203-101010' '@home' '')"
+missing_line="$(grep -E '^Missing user home: ' <<<"$out" | head -n1)"
+verdict_line="$(grep -E '^Missing home forensic verdict: ' <<<"$out" | head -n1)"
+[[ "$missing_line" == "Missing user home: user|1000|/home/user|bb-rollback-implicated" ]] \
+    || { echo 'FAIL: F6 rung-1 undo point did not implicate the rollback' >&2; printf '%s\n' "$missing_line" >&2; exit 1; }
+detail="$(cut -d'|' -f2 <<<"$verdict_line" | base64 -d 2>/dev/null || true)"
+grep -Fqx 'Rollback trail: found; home rollback artifacts: @home-rollback-before-20261203-101010' <<<"$detail" \
+    || { echo 'FAIL: F6 rung-1 detail did not name the home rollback artifact (three-state honesty)' >&2; printf '%s\n' "$detail" >&2; exit 1; }
+grep -Fxq 'Backup sources: home snapshot 7; undo point @home-rollback-before-20261203-101010' <<<"$detail" \
+    || { echo 'FAIL: F6 rung-3 backup-existence facts did not list the proven sources' >&2; printf '%s\n' "$detail" >&2; exit 1; }
+if grep -Fq 'timeshift-btrfs' <<<"$detail"; then
+    echo 'FAIL: F6 rung-1 admitted a foreign sibling (timeshift-btrfs)' >&2
+    exit 1
+fi
+# (b) rung 2: the /home-touching session block implicates; the benign block
+# stays clean (the same scan, the flag-off control).
+out="$(run_f6_verdict_case rung2 btrfs '' '@home' $'===== Boot Bitch session 2026-12-03T10:00:00+01:00 =====\n[10:00:01] msg:snapshot-home-swapped|param:@home')"
+missing_line="$(grep -E '^Missing user home: ' <<<"$out" | head -n1)"
+verdict_line="$(grep -E '^Missing home forensic verdict: ' <<<"$out" | head -n1)"
+[[ "$missing_line" == "Missing user home: user|1000|/home/user|bb-rollback-implicated" ]] \
+    || { echo 'FAIL: F6 rung-2 /home vocabulary did not implicate the session' >&2; printf '%s\n' "$missing_line" >&2; exit 1; }
+detail="$(cut -d'|' -f2 <<<"$verdict_line" | base64 -d 2>/dev/null || true)"
+grep -Eq '^Boot Bitch history: 1 session block\(s\), /home action found in block 2026-12-03T10:00:00\+01:00$' <<<"$detail" \
+    || { echo 'FAIL: F6 rung-2 detail did not quote the flagged block stamp' >&2; printf '%s\n' "$detail" >&2; exit 1; }
+# (c) no-bb-evidence: every available rung read, none implicates.
+out="$(run_f6_verdict_case clean btrfs '' '@home' '===== Boot Bitch session 2026-12-03T10:00:00+01:00 =====')"
+missing_line="$(grep -E '^Missing user home: ' <<<"$out" | head -n1)"
+verdict_line="$(grep -E '^Missing home forensic verdict: ' <<<"$out" | head -n1)"
+[[ "$missing_line" == "Missing user home: user|1000|/home/user|no-bb-evidence" ]] \
+    || { echo 'FAIL: F6 clean reads did not derive no-bb-evidence' >&2; printf '%s\n' "$missing_line" >&2; exit 1; }
+detail="$(cut -d'|' -f2 <<<"$verdict_line" | base64 -d 2>/dev/null || true)"
+grep -Fqx 'Rollback trail: none' <<<"$detail" \
+    && grep -Fqx 'Boot Bitch history: 1 session block(s)' <<<"$detail" \
+    || { echo 'FAIL: F6 no-bb-evidence detail lost the per-rung none states' >&2; printf '%s\n' "$detail" >&2; exit 1; }
+# (d) history-unavailable: the non-Btrfs fixture + no session log — nothing
+# is asserted about the cause.
+out="$(run_f6_verdict_case history ext4 '' '' '')"
+missing_line="$(grep -E '^Missing user home: ' <<<"$out" | head -n1)"
+verdict_line="$(grep -E '^Missing home forensic verdict: ' <<<"$out" | head -n1)"
+[[ "$missing_line" == "Missing user home: user|1000|/home/user|history-unavailable" ]] \
+    || { echo 'FAIL: F6 unreadable central rungs did not derive history-unavailable' >&2; printf '%s\n' "$missing_line" >&2; exit 1; }
+detail="$(cut -d'|' -f2 <<<"$verdict_line" | base64 -d 2>/dev/null || true)"
+grep -Fqx 'Rollback trail: unavailable(non-Btrfs scope)' <<<"$detail" \
+    && grep -Fqx 'Boot Bitch history: unavailable(no session log yet)' <<<"$detail" \
+    || { echo 'FAIL: F6 history-unavailable detail did not name the unavailable sources' >&2; printf '%s\n' "$detail" >&2; exit 1; }
+# (e) the session-log scan is READ-ONLY (the write-intent append discipline):
+# the census must never mutate the scope's own log.
+f6_log_root="$(mktemp -d "${TMPDIR:-/tmp}/f6-rolog.XXXXXX")"
+mkdir -p "$f6_log_root/etc" "$f6_log_root/home" "$f6_log_root/var/log"
+cat > "$f6_log_root/etc/passwd" <<'PASSWD'
+root:x:0:0:root:/root:/bin/bash
+user:x:1000:1000:user:/home/user:/bin/bash
+PASSWD
+printf '%s\n' '===== Boot Bitch session 2026-12-03T10:00:00+01:00 =====' '[10:00:01] msg:snapshot-home-swapped|param:@home' \
+    > "$f6_log_root/var/log/boot-bitch-session.log"
+f6_log_before="$(sha256sum "$f6_log_root/var/log/boot-bitch-session.log")"
+f6_log_stat_before="$(stat -c '%i %Y %a' "$f6_log_root/var/log/boot-bitch-session.log")"
+f6_tree_before="$(find "$f6_log_root" -printf '%P %y\n' | LC_ALL=C sort)"
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    RUNNING_HOST_MODE=0
+    TARGET_ROOT="$f6_log_root"
+    ROOT_CANONICAL=/dev/fixture-disk
+    SNAPSHOT_TOP=""
+    SNAPSHOT_HOME_NAME=""
+    lsblk() { printf 'ext4\n'; }
+    accounts_missing_home_census >/dev/null
+)
+f6_log_after="$(sha256sum "$f6_log_root/var/log/boot-bitch-session.log")"
+f6_log_stat_after="$(stat -c '%i %Y %a' "$f6_log_root/var/log/boot-bitch-session.log")"
+f6_tree_after="$(find "$f6_log_root" -printf '%P %y\n' | LC_ALL=C sort)"
+[[ "$f6_log_before" == "$f6_log_after" && "$f6_log_stat_before" == "$f6_log_stat_after" \
+    && "$f6_tree_before" == "$f6_tree_after" ]] \
+    || { echo 'FAIL: F6 session-log scan mutated the scope (the write-intent append discipline broke)' >&2; exit 1; }
+rm -rf -- "$f6_log_root"
+
+# ---------------------------------------------------------------------------
+# F6 chunk A (fixture extension 2 tail): the environment-section wiring A/B —
+# the REAL diagnostic_environment emits the census + verdict lines, and the
+# accounts capability gate refuses with the honest named reasons.
+# ---------------------------------------------------------------------------
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    mkdir -p "$f6_census_root/etc"
+    rm -rf -- "$f6_census_root/home"
+    mkdir -p "$f6_census_root/home"
+    cat > "$f6_census_root/etc/passwd" <<'PASSWD'
+root:x:0:0:root:/root:/bin/bash
+user:x:1000:1000:user:/home/user:/bin/bash
+PASSWD
+    RUNNING_HOST_MODE=0
+    TARGET_ROOT="$f6_census_root"
+    ROOT_DEVICE=/dev/fixture-disk
+    ROOT_CANONICAL=/dev/fixture-disk
+    TARGET_DISK=/dev/fixture-disk
+    SNAPSHOT_TOP=""
+    SNAPSHOT_HOME_NAME=""
+    lsblk() { printf 'ext4\n'; }
+    env_out="$(diagnostic_environment || true)"
+    grep -Fq 'User account summary: 1|0|1' <<<"$env_out" \
+        && grep -Fq 'Missing user home: user|1000|/home/user|' <<<"$env_out" \
+        && grep -Fq 'Missing home forensic verdict: ' <<<"$env_out" \
+        || { echo 'FAIL: the environment section does not emit the F6 census + verdict lines' >&2; exit 1; }
+
+    # The capability gate: available on readable passwd without a fstab /home
+    # entry; accounts-no-passwd when the passwd is gone; the named
+    # accounts-home-unresolvable refusal when the fstab-referenced /home is
+    # not mounted (the round-4 layout-class honesty).
+    accounts_unavailable_reason \
+        || { echo 'FAIL: F6 accounts capability refused a readable passwd with no /home fstab entry' >&2; exit 1; }
+    mv "$f6_census_root/etc/passwd" "$f6_census_root/etc/passwd.hidden"
+    reason_out="$(accounts_unavailable_reason || true)"
+    [[ "$reason_out" == "reason:accounts-no-passwd" ]] \
+        || { echo 'FAIL: F6 accounts capability did not name accounts-no-passwd' >&2; exit 1; }
+    mv "$f6_census_root/etc/passwd.hidden" "$f6_census_root/etc/passwd"
+    printf 'UUID=fixture /home ext4 defaults 0 0\n' > "$f6_census_root/etc/fstab"
+    mountpoint() { return 1; }
+    reason_out="$(accounts_unavailable_reason || true)"
+    [[ "$reason_out" == "reason:accounts-home-unresolvable" ]] \
+        || { echo 'FAIL: F6 accounts capability did not name accounts-home-unresolvable for an unmounted fstab /home' >&2
+             printf '%s\n' "$reason_out" >&2; exit 1; }
+    rm -f -- "$f6_census_root/etc/fstab"
+) || exit 1
+
 echo "PASS: chroot shell helper contract is wired and ordinary commands are accepted."

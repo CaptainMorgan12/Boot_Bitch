@@ -1046,6 +1046,25 @@ const ToolSpec toolSpecs[] = {
       QT_TRANSLATE_NOOP("LegacyMainWindow",
       "Run the guarded boot-stack reconciliation? The helper runs the mapper/crypttab validation, the initramfs rebuild and the GRUB-legacy regeneration in one pass with every component preflight and backup."),
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Reconcile the boot stack.") },
+    // F6 chunk A (plan-missing-home-repair §7): the 21st key joins the
+    // legacy toolSpecs so the round-57 repair-tool order parity stays
+    // green; the WALK-THROUGH and the localized presentation are the named
+    // follow-up (the row runs through the existing display-only refusal:
+    // the capability state first, then the honest frontend-omission
+    // wording — never a re-create action on Etch).
+    { "accounts", "",
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "User accounts / missing home repair"),
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "Review Evidence"),
+      QT_TRANSLATE_NOOP("LegacyMainWindow",
+      "Review the account census and the four-rung forensic scan from the "
+      "cached environment evidence: which accounts are missing their home "
+      "directory and what the rollback trail, the Boot Bitch session "
+      "history, the filesystem residue and the journal corroboration say "
+      "about how it went missing. This legacy frontend renders the evidence "
+      "as a diagnostic only; the re-create walk-through is a modern-GUI "
+      "action."),
+      "", QT_TRANSLATE_NOOP("LegacyMainWindow", "Interactive tool - run individually"), false, false, false, 0,
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "Review the missing-home evidence from the cached diagnostics.") },
 
 };
 const int toolSpecCount = sizeof(toolSpecs) / sizeof(toolSpecs[0]);

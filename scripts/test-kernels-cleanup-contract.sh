@@ -65,7 +65,7 @@ for fn in apt_installed_kernel_packages apt_installed_kernel_support_packages ap
 done
 
 # The 17 capability keys are registered; kernels gates through the reasons array.
-grep -q 'local -a keys=(validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels numlock)' "$HELPER" \
+grep -q 'local -a keys=(validate filesystem dpkg fixbroken aptupdate upgrade dkms display gpu input-devices network initramfs efi grub extlinux bootstack kernels numlock accounts)' "$HELPER" \
     || fail 'the keys array does not carry the kernels capability key'
 grep -q 'reasons\[kernels\]="available"' "$HELPER" \
     || fail 'diagnostic_repair_capabilities does not gate kernels through the reasons array'
