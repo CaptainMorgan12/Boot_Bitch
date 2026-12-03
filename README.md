@@ -162,16 +162,11 @@ These anonymized screenshots show Boot Bitch running in a disposable recovery VM
 The changes in this release are listed below. See the [0.2.33 release notes](docs/release-notes-0.2.33.md).
 
 - Reboot evidence: repairs that only take effect at the next reboot report it
-  truthfully, with a persistent Repair-tab reminder and Reboot Now / Later
-  buttons.  Kernel care: the Ubuntu derivation and bare-vmlinuz pairing fixes,
-  live absence proofs for removals, and a preventive compatibility guard that
-  warns and confirms before a kernel install that would break a module.
+  truthfully, with a persistent Repair-tab reminder.  Kernel care: live absence
+  proofs and a preventive compatibility guard before kernel installs.
   Snapshots: a Scope selector adds home-scope listing, inspection, creation,
-  deletion and rollback beside the root scope.  Accounts: a new repair finds
-  missing user homes, traces how they went missing through a forensic ladder,
-  and re-creates them backup-first only after that accounting.  Display and
-  speed: a proven X11 fallback for greetd, single-pass cached probes, and the
-  Alpine checkpoint reuse.  See the [0.2.33 release notes](docs/release-notes-0.2.33.md).
+  deletion and rollback.  Accounts: a new repair finds missing homes and
+  re-creates them backup-first after tracing how they went missing.
 
 ## Earlier releases
 
