@@ -163,7 +163,9 @@ private:
 // read-only helper protocol into these rows and populateSnapshotTable()
 // renders them into the Snapshots inventory. The type is shared with the UI
 // tests so the production row population and its numeric/date sort keys can be
-// exercised without a privileged helper.
+// exercised without a privileged helper.  F5 P1: the scope is the helper's
+// additive 8th column (root|home|undo-point); an empty scope means root (the
+// untagged historical record).
 struct SnapshotInventoryRow {
     QString id;
     QString created;
@@ -171,6 +173,7 @@ struct SnapshotInventoryRow {
     QString description;
     QString status;
     QString relativePath;
+    QString scope;
 };
 
 // One parsed firmware boot entry from the helper's `efi-list` TAB-separated
@@ -642,6 +645,7 @@ private:
     // ---- Snapshots, shell and File Copy --------------------------------------
 
     void updateSnapshotControls();
+    void updateSnapshotScopeDetails();
     void clearSnapshotResults();
     void scheduleSnapshotPreload();
     void probeSnapshotStorePresence();
@@ -2193,6 +2197,18 @@ private:
     QPushButton *m_snapshotCreateButton = nullptr;
     QPushButton *m_snapshotDeleteButton = nullptr;
     QComboBox *m_snapshotFilterCombo = nullptr;
+    // F5 P1: the Scope dropdown (Root / Home, ROOT the default).  Both items
+    // are always present (D5) — the Home view renders the honest missing
+    // state instead of hiding the item.  The filter composes (AND) with the
+    // type filter and is row-visibility ONLY (the round-146 invariant).
+    QComboBox *m_snapshotScopeCombo = nullptr;
+    // F5 P1: the helper's honest home-scope state from the last inventory
+    // (SNAPSHOT_HOME_INVENTORY_STATE=): "ok", "reason:no-snapper-home-config",
+    // "reason:home-config-name-unknown", or "none"/empty when the helper
+    // reported nothing (an older helper, or a target whose config cannot be
+    // read).
+    QString m_snapshotHomeState;
+    bool m_snapshotHomeStorePresent = false;
     bool m_snapshotPreloadScheduled = false;
     // Btrfs inventory dedupe. m_snapshotScopeGeneration is bumped on every
     // target/scope change (see updateSnapshotControls()); a completed

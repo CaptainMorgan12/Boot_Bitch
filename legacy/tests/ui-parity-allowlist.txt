@@ -1307,6 +1307,12 @@ Simulation exit code for '%1': %2
 Simulation exit code for '--fix-broken install': %1
 Snapshot inventory complete: %1 snapshot(s) found.
 Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.
+# F5 P1: the home-carrying inventory keys + the honest home-state reasons
+# (helper OUTPUT localisations — the legacy GUI shows them verbatim).
+Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.
+Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.
+no Snapper home configuration manages /home with FSTYPE=btrfs in this scope
+the Snapper home configuration could not be resolved to a usable home subvolume name
 Snapshot inventory skipped: %1 is not Btrfs.
 Source items: %1
 Source snapshot retained unchanged.
@@ -2132,6 +2138,24 @@ Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and 
 Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.
 Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.\n\nNo snapshot or host file was modified.
 Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.\n\nNo snapshot or target file was modified.
+# F5 P1: the home-scope strings — the modern Scope dropdown (Root/Home), the
+# home-class summary lines and the honest Home-view states.  Etch has no
+# Btrfs snapshot surface at all (the round-68 evaluation, §7 of the F5 plan).
+Home
+Root
+Filter the snapshot list by store scope: the Btrfs root store (including its rollback backups) or the separate /home store.
+Home snapshot actions are not available in this version; the Home view is read-only.
+Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.
+Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only for the selected repair target.
+Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.
+Loaded %1 snapshot(s) + %2 home snapshot(s) read-only for the selected repair target.
+Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.
+Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.
+Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.
+Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.
+No home snapshots are listed: %1 The scan was read-only.
+No home snapshots were found on the running host. The scan was read-only.
+No home snapshots were found on the selected target. The scan was read-only.
 # round 73 (A1): the deferred snapshot-load resolution lines — the legacy GUI
 # has no snapshot inventory preload/queued-load machinery (Btrfs snapshots are
 # a greyed modern-only feature there), so the queued state cannot occur.

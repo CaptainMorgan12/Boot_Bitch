@@ -2709,7 +2709,9 @@ Usage:
   $PROGRAM_NAME config-write <target-disk> <root-device> <config-key> --content-file <path> --content-owner <uid>
   $PROGRAM_NAME config-write <target-disk> <root-device> <config-key> <content>   (deprecated argv transport)
   $PROGRAM_NAME snapshots    <target-disk> <root-device> <list|inspect|plan|rollback|create|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
+                           (list accepts an optional --scope root|home selector)
   $PROGRAM_NAME host-snapshots <host-disk> <root-device> <list|inspect|plan|rollback|create|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
+                           (list accepts an optional --scope root|home selector)
   $PROGRAM_NAME repair       <target-disk> <root-device> <stage> [stage ...]
   $PROGRAM_NAME host-repair  <host-disk> <root-device> <stage> [stage ...]
   $PROGRAM_NAME install-target-package <target-disk> <root-device> <package> [package ...]
@@ -44962,29 +44964,254 @@ snapshot_store_path()
     printf '%s\n' "${found#"$SNAPSHOT_TOP"/}"
 }
 
+# ---------------------------------------------------------------------------
+# F5 (plan-home-scope-snapshots §1, P1): the /home snapshot scope.
+# The home snapper configuration's snapshots live in the home subvolume's own
+# nested <home-name>/.snapshots store — a SEPARATE rollback scope from the
+# root store.  The list verbs enumerate it read-only with a scope tag
+# (root|home|undo-point) so the GUI's Home view can render it; the home
+# actions route through the home config's own semantics (chunk B).
+#
+# SNAPSHOT_HOME_NAME — the DETECTED home subvolume name (one top-level path
+# component), detected fail-closed, never guessed (constraint 2): the store
+# path on the mounted top level (ladder step 1), the scope's own btrfs /home
+# fstab entry `subvol=` on the ROOT device (step 2) and the live /home mount
+# option (step 3, host scope).  Steps 1 and 2 must AGREE when both resolve.
+# SNAPSHOT_HOME_STATE — the honest inventory state the list output reports:
+#   ok (the home store was enumerated — zero rows is the honest empty store),
+#   no-snapper-home-config (no home snapper configuration exists),
+#   home-config-name-unknown (the config exists but no usable name resolved
+#   or a store contradicts the fstab),
+#   none (the target list cannot read the config — the root is not mounted —
+#   and no home-shaped store exists; the honest "nothing found" state).
+SNAPSHOT_HOME_NAME=""
+SNAPSHOT_HOME_STATE=""
+# F5 P1 (D4): the optional `--scope root|home` argument on the list verbs
+# narrows the emitted rows; empty = every tagged row (the historical shape).
+SNAPSHOT_LIST_SCOPE=""
+
+# The home Snapper configuration gate (the host_snapshot_snapper_config_ok
+# twin): /etc/snapper/configs/home managing /home on Btrfs.  The host scope
+# reads the live file; the target scope reads the MOUNTED root's copy (the
+# plan/rollback verbs mount the root — the target LIST runs with the root
+# unmounted and never consults this gate, §1.5).
+home_snapshot_snapper_config_ok()
+{
+    local cfg
+    if (( RUNNING_HOST_MODE == 1 )); then
+        cfg="/etc/snapper/configs/home"
+    else
+        cfg="${TARGET_ROOT:-}/etc/snapper/configs/home"
+    fi
+    [[ -f "$cfg" ]] || return 1
+    grep -Eq '^[[:space:]]*SUBVOLUME[[:space:]]*=[[:space:]]*"/home"' "$cfg" || return 1
+    grep -Eq '^[[:space:]]*FSTYPE[[:space:]]*=[[:space:]]*"btrfs"' "$cfg" || return 1
+    return 0
+}
+
+# Ladder step 2 (plan §1.2): the scope's own btrfs /home fstab entry's
+# `subvol=` on the ROOT device (host: the live /etc/fstab; target: the
+# mounted root's fstab — the round-150 snapshot_separate_home_subvol resolver
+# shape).  Prints the usable name or nothing.
+snapshot_home_name_from_fstab()
+{
+    local fstab spec mp fstype options name resolved
+    if (( RUNNING_HOST_MODE == 1 )); then
+        fstab="/etc/fstab"
+    else
+        fstab="${TARGET_ROOT:-}/etc/fstab"
+    fi
+    [[ -r "$fstab" ]] || return 1
+    while read -r spec mp fstype options _rest; do
+        [[ -n "$spec" && "${spec:0:1}" != "#" ]] || continue
+        mp="$(fstab_unescape "$mp")"
+        [[ "$mp" == "/home" ]] || continue
+        [[ "$fstype" == "btrfs" ]] || continue
+        options="$(fstab_unescape "$options")"
+        name="$(awk '
+            {
+                n = split($0, parts, ",")
+                for (i = 1; i <= n; i++) {
+                    if (parts[i] ~ /^subvol=/) {
+                        sub(/^subvol=/, "", parts[i]); sub(/^\//, "", parts[i])
+                        print parts[i]; exit
+                    }
+                }
+                exit
+            }' <<<"$options")"
+        [[ -n "$name" ]] || continue
+        snapshot_root_name_usable "$name" || continue
+        [[ "$name" == "${SNAPSHOT_ROOT_NAME:-}" ]] && continue
+        # The entry must live on the ROOT device (a /home on another btrfs
+        # device is a different store, never this scope's home inventory).
+        resolved="$(resolve_fstab_source "$spec" 2>/dev/null || true)"
+        [[ -n "$resolved" ]] && is_block_device "$resolved" || continue
+        resolved="$(canonical_block "$resolved" 2>/dev/null || true)"
+        [[ -n "$resolved" && -n "${ROOT_CANONICAL:-}" && "$resolved" == "$ROOT_CANONICAL" ]] || continue
+        printf '%s\n' "$name"
+        return 0
+    done < "$fstab"
+    return 1
+}
+
+# Ladder step 3 (plan §1.2): the live /home mount's `subvol=` option (host
+# scope only — the current_btrfs_subvol-style resolution, never a findmnt-free
+# guess).  Prints the usable name or nothing.
+snapshot_home_name_from_live_mount()
+{
+    (( RUNNING_HOST_MODE == 1 )) || return 1
+    local opts name
+    opts="$(findmnt -rn -o OPTIONS --target /home 2>/dev/null | head -n1 || true)"
+    [[ -n "$opts" ]] || return 1
+    name="$(awk '
+        {
+            n = split($0, parts, ",")
+            for (i = 1; i <= n; i++) {
+                if (parts[i] ~ /^subvol=/) {
+                    sub(/^subvol=/, "", parts[i]); sub(/^\//, "", parts[i])
+                    print parts[i]; exit
+                }
+            }
+            exit
+        }' <<<"$opts")"
+    [[ -n "$name" ]] || return 1
+    snapshot_root_name_usable "$name" || return 1
+    # A /home without its own subvolume mount resolves the ROOT's subvol
+    # option here; that is not a home subvolume name.
+    [[ "$name" == "${SNAPSHOT_ROOT_NAME:-}" ]] && return 1
+    printf '%s\n' "$name"
+}
+
+# The standalone home-name shape (ladder step 1, plan §1.2): the on-disk
+# naming shapes the layouts use for the /home subvolume — the @-layout
+# `@home` and the anaconda `home`.  Only these two are attributable from the
+# store path alone (the target list and the damaged fail-open case); every
+# other layout's name is resolved through the fstab/live-mount steps (host
+# scope) and is never guessed from the path.
+snapshot_home_name_is_home_shape()
+{
+    local name="${1:-}"
+    case "$name" in
+        home|@home) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# Ladder step 1 (plan §1.2): the home store's own path names the home
+# subvolume — enumerate every `<name>/.snapshots` / `<name>/@.snapshots`
+# store on the mounted top level whose parent is a usable single-component
+# name (the round-142 readdir lesson: derive from the FOUND store, never a
+# name lookup).  Prints one candidate name per line.
+snapshot_home_store_names()
+{
+    local base rel name
+    [[ -n "${SNAPSHOT_TOP:-}" ]] || return 1
+    while IFS= read -r base; do
+        [[ -d "$base" ]] || continue
+        rel="${base#"$SNAPSHOT_TOP"/}"
+        [[ "$rel" == */.snapshots || "$rel" == */@.snapshots ]] || continue
+        name="${rel%/*.snapshots}"
+        [[ "$name" == "${name#*/}" ]] || continue
+        snapshot_root_name_usable "$name" || continue
+        # The root's own nested store is the root scope, never a home
+        # candidate.
+        [[ -n "${SNAPSHOT_ROOT_NAME:-}" && "$name" == "${SNAPSHOT_ROOT_NAME}" ]] && continue
+        printf '%s\n' "$name"
+    done < <(find "$SNAPSHOT_TOP" -mindepth 2 -maxdepth 3 -type d \
+        \( -name '@.snapshots' -o -name '.snapshots' \) -print 2>/dev/null | sort -u)
+}
+
+# F5 P1: resolve the home scope for the list verbs.  Host scope: the config
+# gate + the full ladder (steps 1–3) with the agreement rule — steps 2/3 must
+# agree with the store on disk.  Target scope (the list runs with the root
+# unmounted, §1.5): ladder step 1 alone — the home-shaped store on the
+# mounted top level.  Sets SNAPSHOT_HOME_NAME + SNAPSHOT_HOME_STATE and
+# returns 0 when the home scope resolved (an empty store is still a resolved
+# scope); 1 otherwise (the state names the honest reason).
+snapshot_resolve_home_scope()
+{
+    local fstab_name="" mount_name="" store_list name shape_name=""
+    SNAPSHOT_HOME_NAME=""
+    SNAPSHOT_HOME_STATE="none"
+
+    store_list="$(snapshot_home_store_names 2>/dev/null || true)"
+
+    if (( RUNNING_HOST_MODE == 1 )); then
+        if ! home_snapshot_snapper_config_ok; then
+            SNAPSHOT_HOME_STATE="no-snapper-home-config"
+            return 1
+        fi
+        fstab_name="$(snapshot_home_name_from_fstab 2>/dev/null || true)"
+        mount_name="$(snapshot_home_name_from_live_mount 2>/dev/null || true)"
+    fi
+
+    # The shape-based store candidate (ladder step 1, the standalone form).
+    while IFS= read -r name; do
+        [[ -n "$name" ]] || continue
+        if snapshot_home_name_is_home_shape "$name"; then
+            shape_name="$name"
+            break
+        fi
+    done <<<"$store_list"
+
+    if [[ -n "$fstab_name" || -n "$mount_name" ]]; then
+        # Steps 2/3 resolved a name: it must agree with the on-disk store.
+        local resolved_name="${fstab_name:-$mount_name}"
+        snapshot_root_name_usable "$resolved_name" \
+            || { SNAPSHOT_HOME_STATE="home-config-name-unknown"; return 1; }
+        # A store that exists under a name the fstab contradicts is the
+        # fail-closed contradiction, never a tie-break.
+        if [[ -n "$store_list" ]] && ! grep -Fxq "$resolved_name" <<<"$store_list"; then
+            SNAPSHOT_HOME_STATE="home-config-name-unknown"
+            return 1
+        fi
+        SNAPSHOT_HOME_NAME="$resolved_name"
+        SNAPSHOT_HOME_STATE="ok"
+        return 0
+    fi
+
+    # Steps 2/3 unresolved: the standalone store-path derivation (the target
+    # list scope and the damaged fail-open case).
+    if [[ -n "$shape_name" ]]; then
+        SNAPSHOT_HOME_NAME="$shape_name"
+        SNAPSHOT_HOME_STATE="ok"
+        return 0
+    fi
+    if (( RUNNING_HOST_MODE == 1 )); then
+        SNAPSHOT_HOME_STATE="home-config-name-unknown"
+    fi
+    return 1
+}
+
 # Enumerate numeric Snapper/Btrfs snapshot directories below the ROOT-SCOPE
-# @.snapshots/.snapshots store(s), printing "<id>\t<absolute path>" in id
-# order.  Round 147 (ITEM 3): the enumeration is filtered to the stores that
+# @.snapshots/.snapshots store(s), printing "<id>\t<absolute path>\t<scope>" in
+# id order.  Round 147 (ITEM 3): the enumeration is filtered to the stores that
 # belong to the ROOT scope — the top-level .snapshots/@.snapshots store and
 # the detected root subvolume's own nested <root>/.snapshots store.  A
 # different subvolume's store (e.g. @home/.snapshots — the /home subvolume's
 # own Snapper configuration) is a DIFFERENT rollback scope: its snapshots are
-# snapshots of /home, never boot-rollback targets, so they are never listed
-# here and a root-list row never shows the "Incomplete/non-root snapshot"
-# validation for a foreign store.  Round 152.3 (the chained replacement
-# rollback): in the STAGED state the detection resolves the PROMOTED root
-# name (see host_snapshot_detect_root_name), so the migrated store inside the
-# promoted root IS the $root_name/.snapshots match — the catalogue stays
-# listed after a successful rollback — and the foreign-store exclusion is
-# unchanged (a staged list never admits @home/.snapshots or any other
-# non-root store).  When the root name cannot be detected
+# snapshots of /home, never boot-rollback targets, so a root-list row never
+# shows the "Incomplete/non-root snapshot" validation for a foreign store.
+# F5 P1: the RESOLVED home store joins the enumeration with the scope=home
+# tag (the round-176 skip narrows to stores that are neither root nor home);
+# the home rows carry the honest "Home snapshot" status, never the root
+# validation wording.  Round 152.3 (the chained replacement rollback): in the
+# STAGED state the detection resolves the PROMOTED root name (see
+# host_snapshot_detect_root_name), so the migrated store inside the promoted
+# root IS the $root_name/.snapshots match — the catalogue stays listed after
+# a successful rollback — and the foreign-store exclusion is unchanged (a
+# staged list never admits a store that is neither root nor the resolved home
+# store).  When the root name cannot be detected
 # (the damaged-target recovery case — no reachable /etc/os-release AND no
 # default-subvolume binding), the filter fails open to the pre-round-147
-# enumeration so the recovery list still shows every store; the plan/rollback
-# then resolves the root name from the selected snapshot's fstab as before.
+# enumeration so the recovery list still shows every store; F5 P1 (D6) tags
+# those rows from their store paths (the home-shaped store is the home
+# scope, anything else keeps the historical root presentation) and the
+# plan/rollback then resolves the root name from the selected snapshot's
+# fstab as before.
 snapshot_paths()
 {
-    local base id snap root_name="" rel
+    local base id snap root_name="" home_name="" rel scope="" entry
     local -a bases=()
 
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] && root_name="$SNAPSHOT_ROOT_NAME"
@@ -44996,35 +45223,66 @@ snapshot_paths()
         fi
         root_name="${SNAPSHOT_ROOT_NAME:-}"
     fi
+    # F5 P1: the home admission arm uses the DETECTED home name; the list
+    # callers resolve it before calling into the enumeration (the command
+    # substitution would hide a here-set global).
+    [[ -n "${SNAPSHOT_HOME_NAME:-}" ]] && home_name="$SNAPSHOT_HOME_NAME"
 
     while IFS= read -r base; do
         [[ -d "$base" ]] || continue
+        scope=""
         if [[ -n "$root_name" ]]; then
             rel="${base#"$SNAPSHOT_TOP"/}"
             case "$rel" in
                 ".snapshots"|"@.snapshots"|"$root_name/.snapshots")
+                    scope="root"
                     ;;
                 *)
-                    # A foreign store (another subvolume's .snapshots): skip.
-                    continue
+                    if [[ -n "$home_name" && "$rel" == "$home_name/.snapshots" ]]; then
+                        # F5 P1: the resolved home store is a separate rollback
+                        # scope, enumerated read-only with its own tag.
+                        scope="home"
+                    else
+                        # F5 P1: the round-176 skip NARROWS — a store that is
+                        # neither the root store nor the resolved home store
+                        # (e.g. @opt/.snapshots) stays a foreign store.
+                        continue
+                    fi
                     ;;
             esac
+        else
+            # Round 147 fail-open (the damaged-target recovery case): every
+            # store is listed.  F5 P1 (D6): the scope tag derives from the
+            # store path (on-disk evidence) — the home-shaped store is the
+            # home scope, anything else keeps the historical root
+            # presentation.
+            rel="${base#"$SNAPSHOT_TOP"/}"
+            if snapshot_home_name_is_home_shape "${rel%/*.snapshots}"; then
+                scope="home"
+            else
+                scope="root"
+            fi
         fi
-        bases+=("$base")
+        bases+=("$base"$'\t'"$scope")
     done < <(
         find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 3 -type d \
             \( -name '@.snapshots' -o -name '.snapshots' \) -print 2>/dev/null | sort -u
     )
 
-    for base in "${bases[@]:-}"; do
+    for entry in "${bases[@]:-}"; do
+        IFS=$'\t' read -r base scope <<<"$entry"
         for snap in "$base"/*/snapshot; do
             [[ -d "$snap" ]] || continue
             id="$(basename -- "$(dirname -- "$snap")")"
             [[ "$id" =~ ^[0-9]+$ ]] || continue
             btrfs subvolume show "$snap" >/dev/null 2>&1 || continue
-            printf '%s\t%s\n' "$id" "$snap"
+            printf '%s\t%s\t%s\n' "$id" "$snap" "$scope"
         done
-    done | sort -n -k1,1 -u
+    # F5 P1: the sort key gains the scope so a numeric id that exists in BOTH
+    # stores (id 7 root + id 7 home — the common shape) keeps both rows; the
+    # same-id-same-scope collapse is the historical dedupe (unchanged for the
+    # root-only inventory).
+    done | sort -k1,1n -k3,3 -u
 }
 
 snapshot_info_file()
@@ -45051,10 +45309,11 @@ list_snapshots()
     # The optional active subvolume id marks the snapshot the running system is
     # currently executing from (or that is the Btrfs default) so host scope
     # never offers it as a rollback target.
-    local active_id="${1:-}" id snap info created type desc status ro_prop rel
+    local active_id="${1:-}" id snap scope info created type desc status ro_prop rel
 
-    while IFS=$'\t' read -r id snap; do
+    while IFS=$'\t' read -r id snap scope; do
         [[ -n "$id" && -n "$snap" ]] || continue
+        scope="${scope:-root}"
         info="$(snapshot_info_file "$snap" || true)"
         created="$(btrfs subvolume show "$snap" 2>/dev/null \
             | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
@@ -45062,7 +45321,12 @@ list_snapshots()
         type="$(snapshot_xml_value "$info" type || true)"
         desc="$(snapshot_xml_value "$info" description || true)"
         ro_prop="$(btrfs property get -ts "$snap" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
-        if [[ -n "$active_id" && "$(btrfs_subvol_id "$snap" 2>/dev/null || true)" == "$active_id" ]]; then
+        if [[ "$scope" == "home" ]]; then
+            # F5 P1: a home-store row is a home snapshot — never the root
+            # validation wording (a home snapshot carries no /etc/os-release
+            # by construction; "Incomplete/non-root" would lie about it).
+            status="Home snapshot${ro_prop:+; ro=$ro_prop}"
+        elif [[ -n "$active_id" && "$(btrfs_subvol_id "$snap" 2>/dev/null || true)" == "$active_id" ]]; then
             status="Active root snapshot (currently running)"
         elif [[ -f "$snap/etc/os-release" ]]; then
             status="Linux root snapshot${ro_prop:+; ro=$ro_prop}"
@@ -45070,13 +45334,14 @@ list_snapshots()
             status="Incomplete/non-root snapshot${ro_prop:+; ro=$ro_prop}"
         fi
         rel="${snap#"$SNAPSHOT_TOP"/}"
-        printf 'SNAPSHOT\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+        printf 'SNAPSHOT\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
             "$id" \
             "$(snapshot_b64 "$created")" \
             "$(snapshot_b64 "$type")" \
             "$(snapshot_b64 "$desc")" \
             "$(snapshot_b64 "$status")" \
-            "$(snapshot_b64 "$rel")"
+            "$(snapshot_b64 "$rel")" \
+            "$(snapshot_b64 "$scope")"
     done < <(snapshot_paths)
 }
 
@@ -45106,13 +45371,14 @@ list_rollback_undo_points()
             status="Incomplete rollback backup${ro_prop:+; ro=$ro_prop}"
         fi
         rel="${path#"$SNAPSHOT_TOP"/}"
-        printf 'SNAPSHOT\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+        printf 'SNAPSHOT\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
             "$name" \
             "$(snapshot_b64 "$created")" \
             "$(snapshot_b64 "rollback-backup")" \
             "$(snapshot_b64 "Boot Bitch pre-rollback root (undo point)")" \
             "$(snapshot_b64 "$status")" \
-            "$(snapshot_b64 "$rel")"
+            "$(snapshot_b64 "$rel")" \
+            "$(snapshot_b64 "undo-point")"
     done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d \
         \( -name '@rollback-before-*' -o -name '*-rollback-before-*' \) 2>/dev/null | sort)
 }
@@ -45123,16 +45389,48 @@ list_rollback_undo_points()
 # Round 176 (ITEM 2).
 target_list_snapshots()
 {
-    local output undo_output snap_count undo_count
+    local output undo_output root_count home_count undo_count scope_rows
+
+    # F5 P1: resolve the home scope BEFORE the enumeration (the command
+    # substitution below would hide a here-set global).
+    snapshot_resolve_home_scope || true
 
     output="$(list_snapshots)"
-    printf '%s\n' "$output"
     undo_output="$(list_rollback_undo_points)"
-    if [[ -n "$undo_output" ]]; then
-        printf '%s\n' "$undo_output"
-    fi
-    snap_count="$(grep -c '^SNAPSHOT' <<<"$output" || true)"
-    undo_count="$(grep -c '^SNAPSHOT' <<<"$undo_output" || true)"
+
+    # F5 P1 (D4): the optional `--scope root|home` list argument narrows the
+    # emitted rows (root keeps the undo points and any untagged row); a
+    # missing flag emits every tagged row — the GUI's single plain request
+    # carries the whole inventory and filters locally.
+    scope_rows="$(printf '%s\n%s\n' "$output" "$undo_output")"
+    case "${SNAPSHOT_LIST_SCOPE:-}" in
+        root)
+            scope_rows="$(printf '%s\n' "$scope_rows" \
+                | awk -F'\t' '$1!="SNAPSHOT" || $8!="aG9tZQ=="')"
+            ;;
+        home)
+            scope_rows="$(printf '%s\n' "$scope_rows" \
+                | awk -F'\t' '$1!="SNAPSHOT" || $8=="aG9tZQ=="')"
+            ;;
+    esac
+    printf '%s\n' "$scope_rows"
+
+    # F5 P1: the per-scope counts from the scope column (the base64 tags:
+    # root=cm9vdA== home=aG9tZQ== undo-point=dW5kby1wb2ludA==).  An untagged
+    # (pre-F5) row counts as root — the historical presentation.
+    root_count="$(printf '%s\n' "$scope_rows" | awk -F'\t' '$1=="SNAPSHOT" && $8!="aG9tZQ==" && $8!="dW5kby1wb2ludA==" {n++} END {print n+0}')"
+    home_count="$(printf '%s\n' "$scope_rows" | awk -F'\t' '$1=="SNAPSHOT" && $8=="aG9tZQ==" {n++} END {print n+0}')"
+    undo_count="$(printf '%s\n' "$scope_rows" | awk -F'\t' '$1=="SNAPSHOT" && $8=="dW5kby1wb2ludA==" {n++} END {print n+0}')"
+
+    # F5 P1: the honest home-scope state (the GUI's Home view renders it; the
+    # "none" state — no home store found on a target whose config cannot be
+    # read — emits nothing and the GUI keeps its honest not-found wording).
+    case "${SNAPSHOT_HOME_STATE:-none}" in
+        ok) printf 'SNAPSHOT_HOME_INVENTORY_STATE=ok\n' ;;
+        no-snapper-home-config) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:no-snapper-home-config\n' ;;
+        home-config-name-unknown) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:home-config-name-unknown\n' ;;
+    esac
+
     # Round 31 (U6): the completion summary splits per class — the Snapper
     # root snapshots and the Boot Bitch rollback undo points are separate
     # stores, so the merged count read as a discrepancy against the store's
@@ -45140,10 +45438,18 @@ target_list_snapshots()
     # carries rollback backups the split key reports BOTH classes (an
     # undo-only store reads "0 snapshot(s) + N rollback backup(s)"), the
     # snapshot-only and empty shapes keep the historical key.
-    if (( undo_count > 0 )); then
-        msg_log snapshot-inventory-complete-split "$snap_count" "$undo_count"
+    # F5 P1 (D3): a home-carrying inventory emits the home keys (the U6 keys
+    # stay byte-unchanged for the home-free shape).
+    if (( home_count > 0 )); then
+        if (( undo_count > 0 )); then
+            msg_log snapshot-inventory-complete-split-home "$root_count" "$home_count" "$undo_count"
+        else
+            msg_log snapshot-inventory-complete-home "$root_count" "$home_count"
+        fi
+    elif (( undo_count > 0 )); then
+        msg_log snapshot-inventory-complete-split "$root_count" "$undo_count"
     else
-        msg_log snapshot-inventory-complete "$snap_count"
+        msg_log snapshot-inventory-complete "$root_count"
     fi
 }
 
@@ -45218,7 +45524,7 @@ snapshot_find_path()
 {
     local requested="$1" id candidate
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
-        while IFS=$'\t' read -r id candidate; do
+        while IFS=$'\t' read -r id candidate _scope; do
             [[ "$id" == "$requested" ]] || continue
             printf '%s\n' "$candidate"
             return 0
@@ -47701,8 +48007,19 @@ run_snapshots_modern()
     need sed
     need stat
     case "$action" in
-        list|staged-state)
-            [[ $# -eq 1 ]] || fail "snapshots $action does not accept a snapshot id."
+        list)
+            SNAPSHOT_LIST_SCOPE=""
+            if (( $# > 1 )); then
+                [[ $# -eq 3 && "$2" == "--scope" ]] \
+                    || fail "snapshots list accepts at most one optional '--scope root|home' argument."
+                case "$3" in
+                    root|home) SNAPSHOT_LIST_SCOPE="$3" ;;
+                    *) fail "snapshots list --scope expects root or home." ;;
+                esac
+            fi
+            ;;
+        staged-state)
+            [[ $# -eq 1 ]] || fail "snapshots staged-state does not accept extra arguments."
             ;;
         inspect|plan|rollback)
             [[ $# -eq 2 ]] || fail "snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."
@@ -48198,24 +48515,65 @@ host_reboot_unavailable_reason()
 # marked and never offered as a rollback target.  Read-only.
 host_list_snapshots()
 {
-    local active_id output undo_output snap_count undo_count
+    local active_id output undo_output root_count home_count undo_count scope_rows
 
     active_id="$(btrfs_subvol_id / 2>/dev/null || true)"
+
+    # F5 P1: resolve the home scope BEFORE the enumeration (the command
+    # substitution below would hide a here-set global).
+    snapshot_resolve_home_scope || true
+
     output="$(list_snapshots "$active_id")"
-    printf '%s\n' "$output"
     undo_output="$(list_rollback_undo_points)"
-    if [[ -n "$undo_output" ]]; then
-        printf '%s\n' "$undo_output"
-    fi
-    snap_count="$(grep -c '^SNAPSHOT' <<<"$output" || true)"
-    undo_count="$(grep -c '^SNAPSHOT' <<<"$undo_output" || true)"
+
+    # F5 P1 (D4): the optional `--scope root|home` list argument narrows the
+    # emitted rows (root keeps the undo points and any untagged row); a
+    # missing flag emits every tagged row — the GUI's single plain request
+    # carries the whole inventory and filters locally.
+    scope_rows="$(printf '%s\n%s\n' "$output" "$undo_output")"
+    case "${SNAPSHOT_LIST_SCOPE:-}" in
+        root)
+            scope_rows="$(printf '%s\n' "$scope_rows" \
+                | awk -F'\t' '$1!="SNAPSHOT" || $8!="aG9tZQ=="')"
+            ;;
+        home)
+            scope_rows="$(printf '%s\n' "$scope_rows" \
+                | awk -F'\t' '$1!="SNAPSHOT" || $8=="aG9tZQ=="')"
+            ;;
+    esac
+    printf '%s\n' "$scope_rows"
+
+    # F5 P1: the per-scope counts from the scope column (the base64 tags:
+    # root=cm9vdA== home=aG9tZQ== undo-point=dW5kby1wb2ludA==).  An untagged
+    # (pre-F5) row counts as root — the historical presentation.
+    root_count="$(printf '%s\n' "$scope_rows" | awk -F'\t' '$1=="SNAPSHOT" && $8!="aG9tZQ==" && $8!="dW5kby1wb2ludA==" {n++} END {print n+0}')"
+    home_count="$(printf '%s\n' "$scope_rows" | awk -F'\t' '$1=="SNAPSHOT" && $8=="aG9tZQ==" {n++} END {print n+0}')"
+    undo_count="$(printf '%s\n' "$scope_rows" | awk -F'\t' '$1=="SNAPSHOT" && $8=="dW5kby1wb2ludA==" {n++} END {print n+0}')"
+
+    # F5 P1: the honest home-scope state (the GUI's Home view renders it).
+    case "${SNAPSHOT_HOME_STATE:-none}" in
+        ok) printf 'SNAPSHOT_HOME_INVENTORY_STATE=ok\n' ;;
+        no-snapper-home-config) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:no-snapper-home-config\n' ;;
+        home-config-name-unknown) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:home-config-name-unknown\n' ;;
+    esac
+
     # Round 31 (U6): the per-class split (the target list's twin).
-    if (( undo_count > 0 )); then
-        msg_log snapshot-inventory-complete-split "$snap_count" "$undo_count"
-        printf 'Host snapshot inventory: %s root snapshot(s) + %s rollback backup(s)\n' "$snap_count" "$undo_count"
+    # F5 P1 (D3): a home-carrying inventory emits the home keys (the U6 keys
+    # stay byte-unchanged for the home-free shape).
+    if (( home_count > 0 )); then
+        if (( undo_count > 0 )); then
+            msg_log snapshot-inventory-complete-split-home "$root_count" "$home_count" "$undo_count"
+            printf 'Host snapshot inventory: %s root snapshot(s) + %s home snapshot(s) + %s rollback backup(s)\n' "$root_count" "$home_count" "$undo_count"
+        else
+            msg_log snapshot-inventory-complete-home "$root_count" "$home_count"
+            printf 'Host snapshot inventory: %s root snapshot(s) + %s home snapshot(s)\n' "$root_count" "$home_count"
+        fi
+    elif (( undo_count > 0 )); then
+        msg_log snapshot-inventory-complete-split "$root_count" "$undo_count"
+        printf 'Host snapshot inventory: %s root snapshot(s) + %s rollback backup(s)\n' "$root_count" "$undo_count"
     else
-        msg_log snapshot-inventory-complete "$snap_count"
-        printf 'Host snapshot inventory: %s root snapshot(s)\n' "$snap_count"
+        msg_log snapshot-inventory-complete "$root_count"
+        printf 'Host snapshot inventory: %s root snapshot(s)\n' "$root_count"
     fi
 }
 
@@ -49242,7 +49600,15 @@ run_host_snapshots_modern()
     need stat
     case "$action" in
         list)
-            [[ $# -eq 1 ]] || fail "host-snapshots list does not accept a snapshot id."
+            SNAPSHOT_LIST_SCOPE=""
+            if (( $# > 1 )); then
+                [[ $# -eq 3 && "$2" == "--scope" ]] \
+                    || fail "host-snapshots list accepts at most one optional '--scope root|home' argument."
+                case "$3" in
+                    root|home) SNAPSHOT_LIST_SCOPE="$3" ;;
+                    *) fail "host-snapshots list --scope expects root or home." ;;
+                esac
+            fi
             ;;
         inspect|plan|rollback)
             [[ $# -eq 2 ]] || fail "host-snapshots $action requires exactly one snapshot id or a <root>-rollback-before-<stamp> undo-point name."

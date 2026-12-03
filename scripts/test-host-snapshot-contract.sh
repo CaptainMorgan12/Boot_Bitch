@@ -190,6 +190,18 @@ snapshot_separate_boot_device() {
     return 1
 }
 host_snapshot_snapper_config_ok() { return "\${FAKE_SNAPPER_CONFIG_RC:-0}"; }
+# F5 P1: the home-scope detection seams.  The real bodies read the live
+# /etc/snapper/configs/home, /etc/fstab and findmnt — the contract fixture
+# pins them (the store-path ladder step runs for real against the fixture).
+home_snapshot_snapper_config_ok() { return "\${FAKE_HOME_CONFIG_RC:-0}"; }
+snapshot_home_name_from_fstab() {
+    [[ -n "\${FAKE_HOME_FSTAB:-}" ]] && printf '%s\n' "\$FAKE_HOME_FSTAB"
+    return "\${FAKE_HOME_FSTAB_RC:-1}"
+}
+snapshot_home_name_from_live_mount() {
+    [[ -n "\${FAKE_HOME_MOUNT:-}" ]] && printf '%s\n' "\$FAKE_HOME_MOUNT"
+    return "\${FAKE_HOME_MOUNT_RC:-1}"
+}
 host_snapshot_running_path() { printf '%s\n' "\${FAKE_RUNNING_PATH:-@}"; }
 host_snapshot_subvolid_pinned() { return "\${FAKE_SUBVOLID_RC:-1}"; }
 host_snapshot_has_separate_boot() { return "\${FAKE_BOOT_RC:-1}"; }
@@ -418,14 +430,65 @@ if grep -Fq 'reason:separate-boot' <<<"$sep_boot_too_large"; then
 fi
 
 # ---------------------------------------------------------------------------
-# 2b. Round 147 (ITEM 3): the ROOT-scope store filter.  The host list
-#     enumerates ONLY the root-scope stores (the top-level .snapshots /
-#     @.snapshots store and the detected root's own nested @/.snapshots); a
-#     foreign subvolume's own store (@home/.snapshots — the /home subvolume's
-#     Snapper configuration) is a different rollback scope and its snapshots
-#     are never listed, so a root-list row never shows the
-#     "Incomplete/non-root snapshot" validation for a foreign store.
+# 2b. Round 147 (ITEM 3) + F5 P1: the ROOT-scope store filter and the home
+#     admission.  The host list enumerates the root-scope stores (the
+#     top-level .snapshots / @.snapshots store and the detected root's own
+#     nested @/.snapshots) AND — F5 — the resolved home store (@home/.snapshots,
+#     the /home subvolume's own Snapper configuration) with the scope=home
+#     tag.  A store that is NEITHER the root store NOR the resolved home
+#     store (@opt/.snapshots) is a foreign rollback scope and stays skipped,
+#     so a root-list row never shows the "Incomplete/non-root snapshot"
+#     validation for a foreign store and a home row carries the honest
+#     "Home snapshot" status.
 # ---------------------------------------------------------------------------
+build_nested_fixture
+mkdir -p "$sandbox/top/@home/.snapshots/2/snapshot/etc" \
+         "$sandbox/top/@opt/.snapshots/3/snapshot/etc"
+cat > "$sandbox/top/@home/.snapshots/2/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>home store snapshot (home scope)</description>
+</snapshot>
+XML
+cat > "$sandbox/top/@opt/.snapshots/3/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>opt store snapshot (foreign scope)</description>
+</snapshot>
+XML
+filtered_host_list="$(run_harness 'run_host_snapshots list')"
+grep -Fq $'SNAPSHOT\t1\t' <<<"$filtered_host_list" \
+    || { echo 'FAIL: the host list dropped the root-store snapshot 1' >&2; printf '%s\n' "$filtered_host_list" >&2; exit 1; }
+# F5 P1: the additive scope column — the root row carries scope=root and the
+# home row scope=home (the base64 tags).
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="1" && $NF=="cm9vdA=="' <<<"$filtered_host_list" | grep -q .; then
+    echo 'FAIL: the host list root row 1 lacks the scope=root tag' >&2
+    printf '%s\n' "$filtered_host_list" >&2
+    exit 1
+fi
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="2" && $NF=="aG9tZQ=="' <<<"$filtered_host_list" | grep -q .; then
+    echo 'FAIL: the host list did not list the @home/.snapshots store with the scope=home tag' >&2
+    printf '%s\n' "$filtered_host_list" >&2
+    exit 1
+fi
+if grep -Fq $'SNAPSHOT\t3\t' <<<"$filtered_host_list"; then
+    echo 'FAIL: the host list listed a @opt/.snapshots (residual foreign-store) snapshot' >&2
+    printf '%s\n' "$filtered_host_list" >&2
+    exit 1
+fi
+grep -Fq 'SNAPSHOT_HOME_INVENTORY_STATE=ok' <<<"$filtered_host_list" \
+    || { echo 'FAIL: the host list did not report the ok home-store state' >&2; printf '%s\n' "$filtered_host_list" >&2; exit 1; }
+if grep -Fq 'Incomplete/non-root snapshot' <<<"$filtered_host_list"; then
+    echo 'FAIL: the filtered host list still carries a foreign-store incomplete validation' >&2
+    printf '%s\n' "$filtered_host_list" >&2
+    exit 1
+fi
+
+# F5 P1 (D5): the honest no-config state.  Without a home configuration the
+# home name never resolves, so the @home store stays SKIPPED (the historical
+# round-147/176 shape) and the state line names the honest reason.
 build_nested_fixture
 mkdir -p "$sandbox/top/@home/.snapshots/2/snapshot/etc"
 cat > "$sandbox/top/@home/.snapshots/2/info.xml" <<'XML'
@@ -435,17 +498,85 @@ cat > "$sandbox/top/@home/.snapshots/2/info.xml" <<'XML'
   <description>home store snapshot (foreign scope)</description>
 </snapshot>
 XML
-filtered_host_list="$(run_harness 'run_host_snapshots list')"
-grep -Fq $'SNAPSHOT\t1\t' <<<"$filtered_host_list" \
-    || { echo 'FAIL: the host list dropped the root-store snapshot 1' >&2; printf '%s\n' "$filtered_host_list" >&2; exit 1; }
-if grep -Fq $'SNAPSHOT\t2\t' <<<"$filtered_host_list"; then
-    echo 'FAIL: the host list listed a @home/.snapshots (foreign-store) snapshot' >&2
-    printf '%s\n' "$filtered_host_list" >&2
+no_home_config_list="$(run_harness 'FAKE_HOME_CONFIG_RC=1; run_host_snapshots list')"
+grep -Fq 'SNAPSHOT_HOME_INVENTORY_STATE=reason:no-snapper-home-config' <<<"$no_home_config_list" \
+    || { echo 'FAIL: the no-home-config list did not report the honest no-snapper-home-config state' >&2; printf '%s\n' "$no_home_config_list" >&2; exit 1; }
+if grep -Fq $'SNAPSHOT\t2\t' <<<"$no_home_config_list"; then
+    echo 'FAIL: the no-home-config list listed the @home store (the name never resolved)' >&2
+    printf '%s\n' "$no_home_config_list" >&2
     exit 1
 fi
-if grep -Fq 'Incomplete/non-root snapshot' <<<"$filtered_host_list"; then
-    echo 'FAIL: the filtered host list still carries a foreign-store incomplete validation' >&2
-    printf '%s\n' "$filtered_host_list" >&2
+
+# F5 P1 (D5): the honest name-unknown state.  A home config that resolves no
+# usable name (no fstab/live-mount name, no home-shaped store) reports
+# home-config-name-unknown.
+build_nested_fixture
+home_name_unknown_list="$(run_harness 'FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; run_host_snapshots list')"
+grep -Fq 'SNAPSHOT_HOME_INVENTORY_STATE=reason:home-config-name-unknown' <<<"$home_name_unknown_list" \
+    || { echo 'FAIL: the unresolved-name list did not report the honest home-config-name-unknown state' >&2; printf '%s\n' "$home_name_unknown_list" >&2; exit 1; }
+
+# F5 P1: the fstab/store contradiction fails closed.  The fstab names @home
+# while the only non-root store lives under a different name — never a
+# tie-break, never a guessed admission.
+build_nested_fixture
+mkdir -p "$sandbox/top/@opt/.snapshots/3/snapshot/etc"
+cat > "$sandbox/top/@opt/.snapshots/3/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>opt store snapshot (foreign scope)</description>
+</snapshot>
+XML
+contradict_list="$(run_harness 'FAKE_HOME_FSTAB="@home"; run_host_snapshots list')"
+grep -Fq 'SNAPSHOT_HOME_INVENTORY_STATE=reason:home-config-name-unknown' <<<"$contradict_list" \
+    || { echo 'FAIL: the contradictory fstab/store list did not report the honest home-config-name-unknown state' >&2; printf '%s\n' "$contradict_list" >&2; exit 1; }
+if grep -Fq $'SNAPSHOT\t3\t' <<<"$contradict_list"; then
+    echo 'FAIL: the contradictory-state list admitted the @opt store' >&2
+    printf '%s\n' "$contradict_list" >&2
+    exit 1
+fi
+
+# F5 P1 (D4, the round-5 A/B): the --scope flag on the real list body.
+# Flag-on (--scope home) narrows to the home rows; flag-off lists every
+# tagged row; --scope root keeps the root rows + the undo points; an
+# invalid scope value fails.
+build_nested_fixture
+mkdir -p "$sandbox/top/@home/.snapshots/2/snapshot/etc"
+cat > "$sandbox/top/@home/.snapshots/2/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>home store snapshot (home scope)</description>
+</snapshot>
+XML
+mkdir -p "$sandbox/top/@rollback-before-20260920-120000/etc"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@rollback-before-20260920-120000/etc/os-release"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@rollback-before-20260920-120000/etc/fstab"
+scope_home_list="$(run_harness 'run_host_snapshots list --scope home')"
+awk -F'\t' '$1=="SNAPSHOT"' <<<"$scope_home_list" | grep -q . \
+    || { echo 'FAIL: --scope home listed no rows' >&2; printf '%s\n' "$scope_home_list" >&2; exit 1; }
+if awk -F'\t' '$1=="SNAPSHOT" && $8!="aG9tZQ=="' <<<"$scope_home_list" | grep -q .; then
+    echo 'FAIL: --scope home emitted non-home rows' >&2
+    printf '%s\n' "$scope_home_list" >&2
+    exit 1
+fi
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="2" && $NF=="aG9tZQ=="' <<<"$scope_home_list" | grep -q .; then
+    echo 'FAIL: --scope home did not list the home row 2' >&2; printf '%s\n' "$scope_home_list" >&2; exit 1
+fi
+scope_root_list="$(run_harness 'run_host_snapshots list --scope root')"
+if awk -F'\t' '$1=="SNAPSHOT" && $8=="aG9tZQ=="' <<<"$scope_root_list" | grep -q .; then
+    echo 'FAIL: --scope root emitted home rows' >&2
+    printf '%s\n' "$scope_root_list" >&2
+    exit 1
+fi
+grep -Fq $'SNAPSHOT\t@rollback-before-20260920-120000\t' <<<"$scope_root_list" \
+    || { echo 'FAIL: --scope root dropped the rollback undo point' >&2; printf '%s\n' "$scope_root_list" >&2; exit 1; }
+scope_all_list="$(run_harness 'run_host_snapshots list')"
+grep -Fq $'SNAPSHOT\t1\t' <<<"$scope_all_list" \
+    && grep -Fq $'SNAPSHOT\t2\t' <<<"$scope_all_list" \
+    || { echo 'FAIL: the flag-off list did not carry the root AND home rows' >&2; printf '%s\n' "$scope_all_list" >&2; exit 1; }
+if run_harness 'run_host_snapshots list --scope var' >/dev/null 2>&1; then
+    echo 'FAIL: an invalid --scope value was accepted' >&2
     exit 1
 fi
 
@@ -512,8 +643,10 @@ ID 256 gen 90 top level 5 path @/.snapshots
 ID 101 gen 91 top level 5 path @/.snapshots/1/snapshot
 ID 102 gen 92 top level 5 path @/.snapshots/2/snapshot'
 
-# 2c-1: the staged list shows the migrated store's catalogue and never the
-# foreign store (the round-147 exclusion must hold in the staged state).
+# 2c-1: the staged list shows the migrated store's catalogue; F5 P1: the
+# home store stays listed + tagged in the STAGED state (the home detection
+# resolves against the fixture's on-disk @home store, the round-176 skip
+# narrowed — only a genuinely foreign store stays skipped).
 build_staged_fixture
 staged_list_code="$(staged_env '@rollback-before-20260920-120000' \
     'ID 295 gen 1 top level 5 path @' "$staged_subvol_list")run_host_snapshots list"
@@ -522,8 +655,8 @@ grep -Fq $'SNAPSHOT\t1\t' <<<"$staged_list" \
     || { echo 'FAIL: the staged host list dropped the migrated store snapshot 1' >&2; printf '%s\n' "$staged_list" >&2; exit 1; }
 grep -Fq $'SNAPSHOT\t2\t' <<<"$staged_list" \
     || { echo 'FAIL: the staged host list dropped the migrated store snapshot 2' >&2; printf '%s\n' "$staged_list" >&2; exit 1; }
-if grep -Fq $'SNAPSHOT\t9\t' <<<"$staged_list"; then
-    echo 'FAIL: the staged host list admitted the @home/.snapshots foreign store' >&2
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="9" && $NF=="aG9tZQ=="' <<<"$staged_list" | grep -q .; then
+    echo 'FAIL: the staged host list did not keep the @home/.snapshots store with the scope=home tag' >&2
     printf '%s\n' "$staged_list" >&2
     exit 1
 fi
@@ -1357,8 +1490,20 @@ grep -Fq $'SNAPSHOT\t1\t' <<<"$damaged_list" \
     || { echo 'FAIL: damaged-target snapshot list did not report snapshot 1' >&2; printf '%s\n' "$damaged_list" >&2; exit 1; }
 # The damaged root name is undetectable, so the filter fails open: the
 # foreign-store snapshot stays visible for the recovery selection.
+# F5 P1 (D6): the fail-open rows are tagged from their store paths — the
+# @home store is the home scope, the root store stays root.
 grep -Fq $'SNAPSHOT\t7\t' <<<"$damaged_list" \
     || { echo 'FAIL: the damaged-target fail-open list dropped the foreign-store snapshot 7' >&2; printf '%s\n' "$damaged_list" >&2; exit 1; }
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="7" && $NF=="aG9tZQ=="' <<<"$damaged_list" | grep -q .; then
+    echo 'FAIL: the damaged-target fail-open list did not tag the @home store row with scope=home' >&2
+    printf '%s\n' "$damaged_list" >&2
+    exit 1
+fi
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="1" && $NF=="cm9vdA=="' <<<"$damaged_list" | grep -q .; then
+    echo 'FAIL: the damaged-target fail-open list did not tag the root store row with scope=root' >&2
+    printf '%s\n' "$damaged_list" >&2
+    exit 1
+fi
 if grep -Fq 'does not contain /etc/os-release' <<<"$damaged_list"; then
     echo 'FAIL: damaged-target snapshot list hit the /etc/os-release hard failure' >&2
     printf '%s\n' "$damaged_list" >&2
@@ -1416,13 +1561,16 @@ grep -Fq 'DEFAULT_DONE' <<<"$default_probe" \
 grep -Fq 'msg:protected-host-check-pass' <<<"$default_probe" \
     || { echo 'FAIL: prepare_target_snapshots_only default lost the safety preamble' >&2; printf '%s\n' "$default_probe" >&2; exit 1; }
 
-# 10e. Round 147 (ITEM 3): the ROOT-scope store filter on the target list.  A
-#     healthy @ root with its nested @/.snapshots store lists only that
-#     store; the @home/.snapshots store (the /home subvolume's own Snapper
-#     configuration) is a different rollback scope and is never listed.
+# 10e. Round 147 (ITEM 3) + F5 P1: the ROOT-scope store filter on the target
+#     list.  A healthy @ root with its nested @/.snapshots store lists that
+#     store (scope=root) AND — F5 — the home-shaped @home/.snapshots store
+#     (scope=home, the ladder step-1 store-path derivation: the target list
+#     runs with the root unmounted).  A store that is neither (@opt/.snapshots)
+#     stays skipped.
 rm -rf "$sandbox/top"
 mkdir -p "$sandbox/top/@/etc" "$sandbox/top/@/.snapshots/1/snapshot/etc" \
-         "$sandbox/top/@home/.snapshots/2/snapshot/etc"
+         "$sandbox/top/@home/.snapshots/2/snapshot/etc" \
+         "$sandbox/top/@opt/.snapshots/3/snapshot/etc"
 printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/etc/os-release"
 printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@/etc/fstab"
 printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/.snapshots/1/snapshot/etc/os-release"
@@ -1438,18 +1586,37 @@ cat > "$sandbox/top/@home/.snapshots/2/info.xml" <<'XML'
 <?xml version="1.0"?>
 <snapshot>
   <type>single</type>
-  <description>home store snapshot (foreign scope)</description>
+  <description>home store snapshot (home scope)</description>
+</snapshot>
+XML
+cat > "$sandbox/top/@opt/.snapshots/3/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>opt store snapshot (foreign scope)</description>
 </snapshot>
 XML
 target_filtered="$(run_target_snapshot_harness "$target_code
 run_snapshots list")"
 grep -Fq $'SNAPSHOT\t1\t' <<<"$target_filtered" \
     || { echo 'FAIL: the target list dropped the root-store snapshot 1' >&2; printf '%s\n' "$target_filtered" >&2; exit 1; }
-if grep -Fq $'SNAPSHOT\t2\t' <<<"$target_filtered"; then
-    echo 'FAIL: the target list listed a @home/.snapshots (foreign-store) snapshot' >&2
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="1" && $NF=="cm9vdA=="' <<<"$target_filtered" | grep -q .; then
+    echo 'FAIL: the target list root row 1 lacks the scope=root tag' >&2
     printf '%s\n' "$target_filtered" >&2
     exit 1
 fi
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="2" && $NF=="aG9tZQ=="' <<<"$target_filtered" | grep -q .; then
+    echo 'FAIL: the target list did not list the @home/.snapshots store with the scope=home tag' >&2
+    printf '%s\n' "$target_filtered" >&2
+    exit 1
+fi
+if grep -Fq $'SNAPSHOT\t3\t' <<<"$target_filtered"; then
+    echo 'FAIL: the target list listed a @opt/.snapshots (residual foreign-store) snapshot' >&2
+    printf '%s\n' "$target_filtered" >&2
+    exit 1
+fi
+grep -Fq 'SNAPSHOT_HOME_INVENTORY_STATE=ok' <<<"$target_filtered" \
+    || { echo 'FAIL: the target list did not report the ok home-store state' >&2; printf '%s\n' "$target_filtered" >&2; exit 1; }
 
 # ---------------------------------------------------------------------------
 # 10f. Round 147 (ITEM 5b): the TARGET rollback migrates a nested

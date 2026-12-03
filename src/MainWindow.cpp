@@ -3128,6 +3128,11 @@ const ReasonSpec kReasonSpecs[] = {
     { "headers-package-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The matching header package for kernel %1 is not available from any enabled repository (the kernel's source repository may be disabled).") },
     { "host-default-already-correct", QT_TRANSLATE_NOOP("MainWindow", "BootOrder, labels and registrations already correct.") },
     { "host-esp-unresolved", QT_TRANSLATE_NOOP("MainWindow", "The running host EFI System Partition could not be resolved.") },
+    // F5 P1: the honest home-scope state — the config exists but the home
+    // subvolume name could not be resolved (or a store contradicts the
+    // fstab); the clause renders inside the Home view's "No home snapshots
+    // are listed: %1" line.
+    { "home-config-name-unknown", QT_TRANSLATE_NOOP("MainWindow", "the Snapper home configuration could not be resolved to a usable home subvolume name") },
     { "incomplete-dpkg", QT_TRANSLATE_NOOP("MainWindow", "The target dpkg database or executable is incomplete.") },
     { "initramfs-identical", QT_TRANSLATE_NOOP("MainWindow", "Rebuilt initramfs images are byte-identical.") },
     { "install-package-no-op", QT_TRANSLATE_NOOP("MainWindow", "The package is already installed; no changes were made.") },
@@ -3243,6 +3248,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "no-resolvable-scope-filesystems", QT_TRANSLATE_NOOP("MainWindow", "The selected scope's root, /boot, ESP and /home filesystems could not be resolved.") },
     { "no-service-manager", QT_TRANSLATE_NOOP("MainWindow", "No supported service manager (systemd or OpenRC) was detected in the target.") },
     { "no-snapper-root-config", QT_TRANSLATE_NOOP("MainWindow", "No Snapper root configuration manages / with FSTYPE=btrfs.") },
+    { "no-snapper-home-config", QT_TRANSLATE_NOOP("MainWindow", "no Snapper home configuration manages /home with FSTYPE=btrfs in this scope") },
     { "no-snapshot-store", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no resolvable snapshot store (@.snapshots/.snapshots).") },
     { "no-supported-filesystem-type", QT_TRANSLATE_NOOP("MainWindow", "The selected scope has no supported file system type for a read-only check.") },
     { "no-top-level-root", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.") },
@@ -4075,6 +4081,10 @@ const MsgSpec kMsgSpecs[] = {
     { "snapshot-default-points-promoted", QT_TRANSLATE_NOOP("MainWindow", "Btrfs default subvolume now points to the promoted @.") },
     { "snapshot-inventory-complete", QT_TRANSLATE_NOOP("MainWindow", "Snapshot inventory complete: %1 snapshot(s) found.") },
     { "snapshot-inventory-complete-split", QT_TRANSLATE_NOOP("MainWindow", "Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.") },
+    // F5 P1 (D3): the home-carrying inventory keys — the U6 keys above stay
+    // byte-unchanged for the home-free shape.
+    { "snapshot-inventory-complete-home", QT_TRANSLATE_NOOP("MainWindow", "Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.") },
+    { "snapshot-inventory-complete-split-home", QT_TRANSLATE_NOOP("MainWindow", "Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.") },
     { "snapshot-inventory-skipped", QT_TRANSLATE_NOOP("MainWindow", "Snapshot inventory skipped: %1 is not Btrfs.") },
     { "snapshot-previous-root", QT_TRANSLATE_NOOP("MainWindow", "Previous root retained as: %1") },
     { "snapshot-rollback-complete", QT_TRANSLATE_NOOP("MainWindow", "SNAPSHOT ROLLBACK COMPLETE") },
@@ -10540,6 +10550,26 @@ QWidget *MainWindow::buildSnapshotsPage()
                 applySnapshotFilter();
                 updateSnapshotControls();
             });
+    // F5 P1 (plan §2.1, D5): the Scope dropdown (Root / Home) beside the
+    // Type filter.  ROOT is the default; BOTH items are always present so
+    // the Home view always names its honest state (never a silently
+    // disappearing item).  The scope filter composes (AND) with the type
+    // filter and stays row-visibility-only (the round-146 invariant); the
+    // combo handler performs the controls refresh and the Home-scope
+    // details-pane state.
+    auto *snapshotScopeLabel = new QLabel(tr("Scope:"));
+    snapshotScopeLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    m_snapshotScopeCombo = new DisciplinedMinimumComboBox;
+    m_snapshotScopeCombo->addItem(tr("Root"), QStringLiteral("root"));
+    m_snapshotScopeCombo->addItem(tr("Home"), QStringLiteral("home"));
+    m_snapshotScopeCombo->setCurrentIndex(0);
+    m_snapshotScopeCombo->setToolTip(tr("Filter the snapshot list by store scope: the Btrfs root store (including its rollback backups) or the separate /home store."));
+    connect(m_snapshotScopeCombo, &QComboBox::currentIndexChanged,
+            this, [this] {
+                applySnapshotFilter();
+                updateSnapshotControls();
+                updateSnapshotScopeDetails();
+            });
     snapshotBoxLayout->addLayout(m_snapshotButtonLayout);
     // Round 214 (plan §1 item 1): the staged progressive wrap — the items in
     // their priority order with the wrap stage table {0, 2, 3, 4}: the
@@ -10554,13 +10584,18 @@ QWidget *MainWindow::buildSnapshotsPage()
     // {0, 2, 3, 4, 5} — combo group, then Delete, then Rollback, then
     // Inspect (trailing-first wrap order), and the hugged-item index (the
     // filter label) moves from 4 to 5.
+    // F5 P1: the Scope group (label + combo) joins the trailing items; the
+    // measured stage table at the 480-px floor becomes {0, 4, 5, 6, 7} —
+    // both filter groups drop together first, then Delete, Rollback and
+    // Inspect (trailing-first), the hugged item is the Scope label (7).
     new StagedButtonRowReflow(snapshotBox, snapshotBoxLayout,
                               m_snapshotButtonLayout,
                               {m_snapshotLoadButton, m_snapshotCreateButton,
                                m_snapshotInspectButton, m_snapshotRollbackButton,
                                m_snapshotDeleteButton,
-                               snapshotFilterLabel, m_snapshotFilterCombo},
-                              {0, 2, 3, 4, 5}, 5);
+                               snapshotFilterLabel, m_snapshotFilterCombo,
+                               snapshotScopeLabel, m_snapshotScopeCombo},
+                              {0, 4, 5, 6, 7}, 7);
 
     m_snapshotSplitter = new QSplitter(Qt::Vertical);
     m_snapshotSplitter->setObjectName(QStringLiteral("snapshotSplitter"));
@@ -19412,6 +19447,10 @@ void MainWindow::clearSnapshotResults()
     m_snapshotResultIdentity = snapshotScopeIdentity();
     m_snapshotInventoryCount = 0;
     m_snapshotStorePresent = false;
+    // F5 P1: the home-scope state and the home-store term belong to the
+    // inventory they were loaded with — a scope change clears them too.
+    m_snapshotHomeState = QStringLiteral("none");
+    m_snapshotHomeStorePresent = false;
     if (m_snapshotTable) {
         m_snapshotTable->setRowCount(0);
     }
@@ -19434,7 +19473,7 @@ void MainWindow::updateSnapshotControls()
 {
     if (!m_snapshotLoadButton || !m_snapshotInspectButton || !m_snapshotRollbackButton
         || !m_snapshotCreateButton || !m_snapshotDeleteButton
-        || !m_snapshotFilterCombo || !m_snapshotTable) {
+        || !m_snapshotFilterCombo || !m_snapshotScopeCombo || !m_snapshotTable) {
         return;
     }
 
@@ -19467,6 +19506,24 @@ void MainWindow::updateSnapshotControls()
             ? tr("List host root snapshots read-only.")
             : tr("List root snapshots read-only."))
         : reason);
+
+    // F5 P1: the Home scope renders READ-ONLY this version — the chunk-B
+    // actions (inspect/create/delete/rollback) refuse with the honest hint
+    // whenever the Home view is active.  Load Snapshots stays enabled (one
+    // load carries both stores; the scope filter is row visibility only).
+    if (m_snapshotScopeCombo->currentData().toString() == QStringLiteral("home")) {
+        const QString homeReadOnly =
+            tr("Home snapshot actions are not available in this version; the Home view is read-only.");
+        m_snapshotInspectButton->setEnabled(false);
+        m_snapshotInspectButton->setToolTip(homeReadOnly);
+        m_snapshotRollbackButton->setEnabled(false);
+        m_snapshotRollbackButton->setToolTip(homeReadOnly);
+        m_snapshotCreateButton->setEnabled(false);
+        m_snapshotCreateButton->setToolTip(homeReadOnly);
+        m_snapshotDeleteButton->setEnabled(false);
+        m_snapshotDeleteButton->setToolTip(homeReadOnly);
+        return;
+    }
 
     const bool rowSelected = ready && !m_snapshotTable->selectedItems().isEmpty();
     m_snapshotInspectButton->setEnabled(rowSelected);
@@ -20011,6 +20068,22 @@ void MainWindow::loadSnapshots(bool background)
 
     QList<SnapshotInventoryRow> rows;
     const QStringList lines = output.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    // F5 P1: the helper's honest home-scope state line.  "ok" = the home
+    // store was enumerated (zero rows is the honest empty store); a
+    // "reason:…" token is the fail-closed missing/unknown state; an absent
+    // line (an older helper, or a target whose config cannot be read) keeps
+    // the neutral "none" — the Home view then shows the honest not-found
+    // wording, never a guessed reason.
+    m_snapshotHomeState = QStringLiteral("none");
+    const QString homeStateMarker = QStringLiteral("SNAPSHOT_HOME_INVENTORY_STATE=");
+    for (const QString &line : lines) {
+        if (line.startsWith(homeStateMarker)) {
+            m_snapshotHomeState = line.mid(homeStateMarker.size()).trimmed();
+            break;
+        }
+    }
+    m_snapshotHomeStorePresent = m_snapshotHomeState == QStringLiteral("ok");
+
     for (const QString &line : lines) {
         if (!line.startsWith(QStringLiteral("SNAPSHOT\t"))) {
             continue;
@@ -20027,6 +20100,14 @@ void MainWindow::loadSnapshots(bool background)
         snapshot.description = decode(fields.at(4));
         snapshot.status = decode(fields.at(5));
         snapshot.relativePath = decode(fields.at(6));
+        // F5 P1 (D1): the additive 8th scope column; an untagged (pre-F5)
+        // row defaults to root, and an unrecognized tag fails closed to the
+        // historical root presentation.
+        snapshot.scope = fields.size() >= 8 ? decode(fields.at(7)) : QString();
+        if (snapshot.scope != QStringLiteral("home")
+            && snapshot.scope != QStringLiteral("undo-point")) {
+            snapshot.scope = QStringLiteral("root");
+        }
         rows.append(snapshot);
     }
 
@@ -20042,26 +20123,50 @@ void MainWindow::loadSnapshots(bool background)
     // read as a discrepancy against the store's own snapshot count (the
     // 6 = 3 + 3 TUXEDO case), so the summary names both classes whenever
     // the inventory mixes them.
+    // F5 P1 (D3): the per-class counting derives from the SCOPE column
+    // (undo = undo-point, home = home) with the type check as the belt; the
+    // U6 wording and numbers stay byte-unchanged for the home-free shape.
+    int rootCount = 0;
+    int homeCount = 0;
     int rollbackCount = 0;
     for (const SnapshotInventoryRow &snapshot : rows) {
-        if (snapshot.type == QStringLiteral("rollback-backup")) {
+        if (snapshot.scope == QStringLiteral("undo-point")
+            || snapshot.type == QStringLiteral("rollback-backup")) {
             ++rollbackCount;
+        } else if (snapshot.scope == QStringLiteral("home")) {
+            ++homeCount;
+        } else {
+            ++rootCount;
         }
     }
-    const int snapshotCount = count - rollbackCount;
     // The tab visibility keys on the completed inventory, so a scope whose
     // rollback is guarded away still shows its snapshots (and the Rollback
-    // button carries the specific refusal reason).
+    // button carries the specific refusal reason).  F5 P1: a scope with
+    // ONLY a home store lights the tab through the home-store term.
     updateTabVisibility();
     if (m_snapshotDetails) {
         const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
         if (count > 0) {
-            if (rollbackCount > 0 && snapshotCount > 0) {
+            if (homeCount > 0) {
+                if (rollbackCount > 0) {
+                    m_snapshotDetails->setPlainText(hostScope
+                        ? tr("Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.")
+                              .arg(rootCount).arg(homeCount).arg(rollbackCount).arg(stamp)
+                        : tr("Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.")
+                              .arg(rootCount).arg(homeCount).arg(rollbackCount).arg(stamp));
+                } else {
+                    m_snapshotDetails->setPlainText(hostScope
+                        ? tr("Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.")
+                              .arg(rootCount).arg(homeCount).arg(stamp)
+                        : tr("Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.")
+                              .arg(rootCount).arg(homeCount).arg(stamp));
+                }
+            } else if (rollbackCount > 0 && rootCount > 0) {
                 m_snapshotDetails->setPlainText(hostScope
                     ? tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.")
-                          .arg(snapshotCount).arg(rollbackCount).arg(stamp)
+                          .arg(rootCount).arg(rollbackCount).arg(stamp)
                     : tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.")
-                          .arg(snapshotCount).arg(rollbackCount).arg(stamp));
+                          .arg(rootCount).arg(rollbackCount).arg(stamp));
             } else if (rollbackCount > 0) {
                 m_snapshotDetails->setPlainText(hostScope
                     ? tr("Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.\n\nNo snapshot or host file was modified.")
@@ -20071,9 +20176,9 @@ void MainWindow::loadSnapshots(bool background)
             } else {
                 m_snapshotDetails->setPlainText(hostScope
                     ? tr("Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or host file was modified.")
-                          .arg(count).arg(stamp)
+                          .arg(rootCount).arg(stamp)
                     : tr("Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.\n\nNo snapshot or target file was modified.")
-                          .arg(count).arg(stamp));
+                          .arg(rootCount).arg(stamp));
             }
         } else {
             m_snapshotDetails->setPlainText(hostScope
@@ -20081,10 +20186,22 @@ void MainWindow::loadSnapshots(bool background)
                 : tr("No Snapper-style Btrfs root snapshots were found on the selected target. The scan was read-only."));
         }
     }
-    if (rollbackCount > 0 && snapshotCount > 0) {
+    if (homeCount > 0) {
+        if (rollbackCount > 0) {
+            appendLog(hostScope
+                          ? tr("Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.").arg(rootCount).arg(homeCount).arg(rollbackCount)
+                          : tr("Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only for the selected repair target.").arg(rootCount).arg(homeCount).arg(rollbackCount),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        } else {
+            appendLog(hostScope
+                          ? tr("Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.").arg(rootCount).arg(homeCount)
+                          : tr("Loaded %1 snapshot(s) + %2 home snapshot(s) read-only for the selected repair target.").arg(rootCount).arg(homeCount),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        }
+    } else if (rollbackCount > 0 && rootCount > 0) {
         appendLog(hostScope
-                      ? tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.").arg(snapshotCount).arg(rollbackCount)
-                      : tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.").arg(snapshotCount).arg(rollbackCount),
+                      ? tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.").arg(rootCount).arg(rollbackCount)
+                      : tr("Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.").arg(rootCount).arg(rollbackCount),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
     } else if (rollbackCount > 0) {
         appendLog(hostScope
@@ -20093,11 +20210,14 @@ void MainWindow::loadSnapshots(bool background)
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
     } else {
         appendLog(hostScope
-                      ? tr("Loaded %1 running-host Btrfs snapshot(s) read-only.").arg(count)
-                      : tr("Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.").arg(count),
+                      ? tr("Loaded %1 running-host Btrfs snapshot(s) read-only.").arg(rootCount)
+                      : tr("Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.").arg(rootCount),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
     }
     updateSnapshotControls();
+    // F5 P1: the Home-scope details-pane state follows the (possibly
+    // home-active) filter after every completed load.
+    updateSnapshotScopeDetails();
     // Round 228 (ITEM 2): the staged state must survive an app restart — the
     // target banner + Cancel are session-scoped GUI state while the staging
     // itself is on disk.  Re-resolve it through the helper's read-only
@@ -20247,6 +20367,11 @@ void MainWindow::populateSnapshotTable(const QList<SnapshotInventoryRow> &rows)
         auto *idItem = new SortableTableItem(snapshot.id, numericSortKey(snapshot.id));
         idItem->setData(Qt::UserRole, snapshot.id);
         idItem->setData(Qt::UserRole + 1, snapshot.relativePath);
+        // F5 P1: the per-row scope tag — applySnapshotFilter() composes it
+        // (AND) with the type filter and the action gates read it.
+        idItem->setData(Qt::UserRole + 2,
+                        snapshot.scope.isEmpty() ? QStringLiteral("root")
+                                                 : snapshot.scope);
         m_snapshotTable->setItem(row, 0, idItem);
         m_snapshotTable->setItem(row, 1, new SortableTableItem(
             snapshot.created, QVariant::fromValue(snapshotCreatedDateTime(snapshot.created))));
@@ -20309,17 +20434,29 @@ void MainWindow::populateSnapshotTable(const QList<SnapshotInventoryRow> &rows)
 // while the scope identity is not yet recorded, so it must never re-enter
 // updateSnapshotControls() (which clears an identity-mismatched table); the
 // combo handler performs the controls refresh separately.
+// F5 P1: the Scope filter composes (AND) with the type filter — Root shows
+// {root, undo-point} (the undo points stay root-scope artifacts), Home shows
+// {home}.  Still row visibility only, still never re-entering the controls.
 void MainWindow::applySnapshotFilter()
 {
-    if (!m_snapshotTable || !m_snapshotFilterCombo) {
+    if (!m_snapshotTable || !m_snapshotFilterCombo || !m_snapshotScopeCombo) {
         return;
     }
     const QString filter = m_snapshotFilterCombo->currentData().toString();
+    const QString scope = m_snapshotScopeCombo->currentData().toString();
     for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
         const QTableWidgetItem *typeItem = m_snapshotTable->item(row, 2);
         const QString type = typeItem ? typeItem->data(Qt::UserRole).toString() : QString();
-        const bool visible = filter == QStringLiteral("all") || type == filter;
-        m_snapshotTable->setRowHidden(row, !visible);
+        const bool typeVisible = filter == QStringLiteral("all") || type == filter;
+        const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
+        const QString rowScope = idItem
+            ? idItem->data(Qt::UserRole + 2).toString()
+            : QStringLiteral("root");
+        const bool scopeVisible = scope == QStringLiteral("home")
+            ? rowScope == QStringLiteral("home")
+            : (rowScope == QStringLiteral("root")
+               || rowScope == QStringLiteral("undo-point"));
+        m_snapshotTable->setRowHidden(row, !(typeVisible && scopeVisible));
     }
     // Hidden rows keep their selection model entry; drop a selection that no
     // longer points at a visible snapshot.
@@ -20328,6 +20465,44 @@ void MainWindow::applySnapshotFilter()
         m_snapshotTable->clearSelection();
         m_snapshotTable->setCurrentCell(-1, -1);
     }
+}
+
+// F5 P1 (plan §2.3): the honest Home-scope details-pane states.  The Root
+// scope keeps the load summary the completion wrote; the Home scope renders
+// the honest per-scope state whenever no home rows are listed — the
+// fail-closed reason (no-snapper-home-config / home-config-name-unknown) or
+// the honest not-found wording (an empty store, or a target whose config the
+// list cannot read).  With home rows present the load summary already names
+// the home class, so the pane stays as the load left it.
+void MainWindow::updateSnapshotScopeDetails()
+{
+    if (!m_snapshotDetails || !m_snapshotScopeCombo
+        || m_snapshotScopeCombo->currentData().toString() != QStringLiteral("home")) {
+        return;
+    }
+    bool anyHomeRow = false;
+    if (m_snapshotTable) {
+        for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
+            const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
+            if (idItem
+                && idItem->data(Qt::UserRole + 2).toString() == QStringLiteral("home")) {
+                anyHomeRow = true;
+                break;
+            }
+        }
+    }
+    if (anyHomeRow) {
+        return;
+    }
+    if (m_snapshotHomeState == QStringLiteral("reason:no-snapper-home-config")
+        || m_snapshotHomeState == QStringLiteral("reason:home-config-name-unknown")) {
+        m_snapshotDetails->setPlainText(tr("No home snapshots are listed: %1 The scan was read-only.")
+                                            .arg(localizedReason(m_snapshotHomeState)));
+        return;
+    }
+    m_snapshotDetails->setPlainText(m_hostMaintenanceMode
+        ? tr("No home snapshots were found on the running host. The scan was read-only.")
+        : tr("No home snapshots were found on the selected target. The scan was read-only."));
 }
 
 void MainWindow::resizeSnapshotRows()
@@ -20374,6 +20549,18 @@ void MainWindow::inspectSelectedSnapshot()
 
     const QString snapshotId = m_snapshotTable->item(row, 0)->data(Qt::UserRole).toString();
     if (snapshotId.isEmpty()) {
+        return;
+    }
+
+    // F5 P1: the Home view renders read-only this version — the double-click
+    // inspect never dispatches a root-scope inspect request for a home row
+    // (the same numeric id exists in BOTH stores; routing it through the
+    // root verb would inspect the wrong store).
+    const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
+    if (idItem && idItem->data(Qt::UserRole + 2).toString() == QStringLiteral("home")) {
+        if (m_snapshotDetails) {
+            m_snapshotDetails->setPlainText(tr("Home snapshot actions are not available in this version; the Home view is read-only."));
+        }
         return;
     }
 
@@ -20491,6 +20678,14 @@ void MainWindow::selectLatestVisibleSnapshotAndInspect()
     }
     const QTableWidgetItem *idItem = m_snapshotTable->item(firstVisible, 0);
     if (!idItem) {
+        return;
+    }
+    // F5 P1: the Home view renders read-only — the automatic inspect never
+    // dispatches a root-scope inspect request for a home row (the same
+    // numeric id exists in BOTH stores; routing it through the root verb
+    // would inspect the wrong store).  The Home-scope details stay as the
+    // load left them.
+    if (idItem->data(Qt::UserRole + 2).toString() == QStringLiteral("home")) {
         return;
     }
     const QString snapshotId = idItem->data(Qt::UserRole).toString();
@@ -21115,7 +21310,11 @@ bool MainWindow::snapshotsTabVisible() const
     // rollback ACTION keeps its own guard (snapshotRollbackAvailable) with
     // its specific reason — a scope whose rollback is refused still shows a
     // discovered inventory and the exact refusal on the Rollback button.
+    // F5 P1 (plan §2.2): a scope with ONLY a home store lights the tab
+    // through the home-store term (the Home view is then reachable while
+    // the Root view shows the honest empty store).
     return m_snapshotStorePresent || m_snapshotInventoryCount > 0
+        || m_snapshotHomeStorePresent
         || snapshotScopeCapable();
 }
 
