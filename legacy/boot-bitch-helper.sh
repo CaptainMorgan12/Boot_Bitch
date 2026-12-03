@@ -56639,6 +56639,63 @@ dkms_incompat_prior_kernel_available()
     [[ -n "$cand" ]]
 }
 
+# F2 (the preventive dkms-compatibility guard): the repository-latest install
+# WARNING predicate.  For the install target version R (the
+# KERNEL_REPO_LATEST the `Install repository-latest kernel` action installs),
+# prints one `<mod> <ver>\t<bound>` line per installed DKMS module whose
+# declared compatibility ceiling does NOT admit R — every positive
+# module-vs-kernel incompatibility entry (round 64) whose LIVE make.log
+# ceiling (dkms_incompat_bound_for_kernel, round 69) fails the series-aware
+# compare (dkms_kernel_within_bound, round 72).  Prints nothing when no entry
+# warns: a within-bound install target, or the honest absence — an entry
+# whose make.log declares no ceiling cannot warn (never a guess, the
+# round-30/32 semantics).  Composed ONLY of the existing derivation calls —
+# the warning never re-derives the incompatibility.
+dkms_incompat_repo_latest_warning()
+{
+    local r="$1" i bound
+    [[ -n "$r" ]] || return 0
+    for i in "${!KERNEL_MODULE_INCOMPAT_KVER[@]}"; do
+        bound="$(dkms_incompat_bound_for_kernel "${KERNEL_MODULE_INCOMPAT_KVER[$i]}" 2>/dev/null || true)"
+        [[ -n "$bound" ]] || continue
+        if ! dkms_kernel_within_bound "$r" "$bound" 2>/dev/null; then
+            printf '%s\t%s\n' "${KERNEL_MODULE_INCOMPAT[$i]}" "$bound"
+        fi
+    done
+}
+
+# F2: the warning-prose tail shared by the global-label annotation and the
+# pre-install CONFIRM (the design §3 wording catalogue).  $1 = `annotation` |
+# `confirm` — the design pins a distinct single-module wording per surface;
+# $2 = the install target version (named by the annotation).  Consumes the
+# lookup lines on stdin and prints the count-aware clause: the design's exact
+# single-module shape and the comma-joined multi-module variant.  Prints
+# nothing for an empty lookup.
+dkms_incompat_repo_latest_warning_text()
+{
+    local mode="$1" r="$2" mod_list="" bound_list="" line mod_ver bound count=0
+    while IFS=$'\t' read -r mod_ver bound; do
+        [[ -n "$mod_ver" && -n "$bound" ]] || continue
+        count=$((count + 1))
+        mod_list="${mod_list:+$mod_list, }$mod_ver"
+        bound_list="${bound_list:+$bound_list, }kernel $bound"
+    done
+    (( count > 0 )) || return 0
+    if (( count == 1 )); then
+        if [[ "$mode" == confirm ]]; then
+            printf 'The installed DKMS module(s) %s declare %s as their highest compatible version — after the install the module build fails against this kernel.  Resolve it through the per-kernel remedies (install the prior compatible kernel, or update the module package) or decline.' "$mod_list" "$bound_list"
+        else
+            printf 'the installed DKMS module %s declares %s as its highest compatible version — installing %s would break its build; the per-kernel remedies above offer the non-destructive resolutions' "$mod_list" "$bound_list" "$r"
+        fi
+    else
+        if [[ "$mode" == confirm ]]; then
+            printf 'The installed DKMS module(s) %s declare %s as their highest compatible versions — after the install the module builds fail against this kernel.  Resolve it through the per-kernel remedies (install the prior compatible kernel, or update the module package) or decline.' "$mod_list" "$bound_list"
+        else
+            printf 'the installed DKMS modules %s declare %s as their highest compatible versions — installing %s would break their builds; the per-kernel remedies above offer the non-destructive resolutions' "$mod_list" "$bound_list" "$r"
+        fi
+    fi
+}
+
 # Round 76 (the already-installed truth — the user's wording finding): the
 # kernel versions the incompatible module's dkms tree PROVES it was BUILT for
 # (the per-kernel `installed` status entries — the strongest compatibility
@@ -59837,7 +59894,8 @@ kernel_interactive_menu()
     }
 
     local idx answer choice repo_latest repo_latest_not_installable="" menu="" ki kv prev_menu="" dispatched=0 no_progress_streak=0 local_note=""
-    local repo_latest_not_installable_reason="" repo_latest_state=""
+    local repo_latest_not_installable_reason="" repo_latest_state="" repo_latest_label=""
+    local warning_lines="" incompat_i incompat_bound
     local -a global_labels=() global_stages=()
     local -a kern_versions=() kern_states=() kern_action_lists=()
     local -a kern_refusal_notes=()
@@ -59909,7 +59967,17 @@ kernel_interactive_menu()
             case "${TARGET_PACKAGE_MANAGER:-}" in
                 apt/dpkg)
                     if [[ "$repo_latest_state" == installable ]]; then
-                        global_labels+=("Install repository-latest kernel")
+                        repo_latest_label="Install repository-latest kernel"
+                        # F2 (D1): the warning annotation rides the level-1
+                        # global label — fires ONLY when the repo-latest
+                        # provably exceeds an installed DKMS module's declared
+                        # ceiling (the apt/dpkg branch only; the rpm/pacman
+                        # branches stay unwarned, the design §1).
+                        if warning_lines="$(dkms_incompat_repo_latest_warning "$repo_latest" 2>/dev/null || true)" \
+                            && [[ -n "$warning_lines" ]]; then
+                            repo_latest_label+=" (warning: $(printf '%s\n' "$warning_lines" | dkms_incompat_repo_latest_warning_text annotation "$repo_latest"))"
+                        fi
+                        global_labels+=("$repo_latest_label")
                         global_stages+=("install-repo-latest")
                     else
                         repo_latest_not_installable="1"
@@ -60036,6 +60104,19 @@ kernel_interactive_menu()
         if ((${#KERNEL_PARTIAL[@]} > 0)); then
             menu+="incomplete kernel(s): ${KERNEL_PARTIAL[*]}"$'\n'
         fi
+        # F2 (D8): the module-vs-kernel incompatibility state lines (the
+        # Found-block grounding for the warning) — one line per positive
+        # incompatibility entry, naming the kernel and the LIVE make.log
+        # ceiling (round 69; `bound unknown` when the make.log declares
+        # none — the honest-absence shape).
+        for incompat_i in "${!KERNEL_MODULE_INCOMPAT_KVER[@]}"; do
+            incompat_bound="$(dkms_incompat_bound_for_kernel "${KERNEL_MODULE_INCOMPAT_KVER[$incompat_i]}" 2>/dev/null || true)"
+            if [[ -n "$incompat_bound" ]]; then
+                menu+="module-vs-kernel incompatibility: ${KERNEL_MODULE_INCOMPAT[$incompat_i]} (kernel ${KERNEL_MODULE_INCOMPAT_KVER[$incompat_i]}, highest compatible $incompat_bound)"$'\n'
+            else
+                menu+="module-vs-kernel incompatibility: ${KERNEL_MODULE_INCOMPAT[$incompat_i]} (kernel ${KERNEL_MODULE_INCOMPAT_KVER[$incompat_i]}, bound unknown)"$'\n'
+            fi
+        done
         if [[ -n "$KERNEL_REPO_LATEST" && "$KERNEL_REPO_LATEST" != "$KERNEL_LATEST" ]]; then
             if [[ -n "$repo_latest_not_installable" ]]; then
                 if [[ -n "$repo_latest_not_installable_reason" ]]; then
@@ -61233,6 +61314,13 @@ repair_kernel_install_repo_latest()
     # repository-latest kernel restores a bootable module tree.
     if [[ "${TARGET_PACKAGE_MANAGER:-}" == pacman ]]; then
         msg_log kernel-install-repo-latest "linux linux-headers"
+        # F2 (D9, the round-195 §3.6 rule): the pre-apply change evidence —
+        # a cancel mid-install of the repo-latest kernel still carries the
+        # kernels:install-repo-latest change in the transcript
+        # (guarded_pacman_install_packages publishes it before the real
+        # apply; pacman has no simulation-proven no-op before the apply, so
+        # the arm fires unconditionally — the round-194 pacman shape).
+        PACKAGE_INSTALL_PRE_APPLY_KEY="kernels:install-repo-latest"
         if ! guarded_pacman_install_packages linux linux-headers; then
             # A proven no-op (already-installed packages) must report unchanged,
             # never changed: no package changed and no initramfs/bootloader
@@ -61265,6 +61353,12 @@ repair_kernel_install_repo_latest()
     # repository-latest kernel is bootable and buildable after the install.
     if [[ "${TARGET_PACKAGE_MANAGER:-}" == rpm ]]; then
         msg_log kernel-install-repo-latest "kernel-$KERNEL_REPO_LATEST kernel-devel-$KERNEL_REPO_LATEST"
+        # F2 (D9, the round-195 §3.6 rule): the pre-apply change evidence —
+        # a cancel mid-install of the repo-latest kernel still carries the
+        # kernels:install-repo-latest change in the transcript
+        # (guarded_rpm_install_packages publishes it before the real apply;
+        # a simulation-proven no-op skips it, the round-195 rpm shape).
+        PACKAGE_INSTALL_PRE_APPLY_KEY="kernels:install-repo-latest"
         if ! guarded_rpm_install_packages "kernel-$KERNEL_REPO_LATEST" "kernel-devel-$KERNEL_REPO_LATEST"; then
             # A proven no-op (already-installed packages) must report unchanged,
             # never changed: no package changed and no initramfs/bootloader
@@ -61286,7 +61380,32 @@ repair_kernel_install_repo_latest()
         return 0
     fi
     local image_pkg="linux-image-$KERNEL_REPO_LATEST"
+    # F2 (D2/D7): the hazard CONFIRM — fires ONLY in the warning condition
+    # (the repo-latest provably exceeds an installed DKMS module's declared
+    # ceiling), names the module(s) + the bound (the design §3 wording), and
+    # a decline returns the per-action unchanged verdict (no new machine
+    # token) while the menu re-prompts.  It sits at the top of the apt/dpkg
+    # branch so it also covers the direct-CLI dispatch; without an
+    # interactive channel the CONFIRM proceeds (the round-134 no-channel
+    # rule — the verb is itself the explicit intent).
+    local warning_lines="" warn_mods="" warn_line
+    warning_lines="$(dkms_incompat_repo_latest_warning "$KERNEL_REPO_LATEST" 2>/dev/null || true)"
+    if [[ -n "$warning_lines" ]]; then
+        while IFS= read -r warn_line; do
+            warn_mods="${warn_mods:+$warn_mods, }${warn_line%%$'\t'*}"
+        done <<<"$warning_lines"
+        if ! dkms_incompat_remedy_confirm "Install the repository-latest kernel $KERNEL_REPO_LATEST?  $(printf '%s\n' "$warning_lines" | dkms_incompat_repo_latest_warning_text confirm "$KERNEL_REPO_LATEST")"; then
+            msg_log kernel-install-repo-latest-declined-incompat "$warn_mods"
+            repair_change_status "kernels:install-repo-latest" "unchanged|$(reason user-declined)"
+            return 0
+        fi
+    fi
     msg_log kernel-install-repo-latest "$image_pkg"
+    # F2 (D9, the round-195 §3.6 rule): the pre-apply change evidence — a
+    # cancel mid-install of the repo-latest kernel still carries the
+    # kernels:install-repo-latest change in the transcript
+    # (safe_apt_install_packages publishes it before the real apply).
+    PACKAGE_INSTALL_PRE_APPLY_KEY="kernels:install-repo-latest"
     safe_apt_install_packages "$(msg install-repository-latest-kernel)" "Install the repository-latest kernel" no "$image_pkg"
     # A proven no-op (apt's "already the newest version / 0 newly installed"
     # summary, which also occurs when the repo-latest package is present but its

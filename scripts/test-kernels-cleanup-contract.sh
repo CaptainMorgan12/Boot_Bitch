@@ -37,6 +37,7 @@ for fn in apt_installed_kernel_packages apt_installed_kernel_support_packages ap
     kernel_package_is_removal_candidate kernel_newest_is_removable apt_kernel_repo_latest \
     apt_image_installability apt_image_installable diagnostic_kernel \
     apt_kernel_available_image_versions dkms_incompat_prior_kernel_candidate \
+    dkms_incompat_repo_latest_warning dkms_incompat_repo_latest_warning_text \
     diagnostic_kernel_inventory \
     kernels_unavailable_reason apt_kernel_removal_is_safe apt_kernel_protected_set_present \
     apt_kernel_cleanup_stage apt_kernel_zombie_cleanup apt_install_missing_latest_headers \
@@ -3615,8 +3616,10 @@ grep -qF 'verified: kernel none is installed and working (running kernel 7.2.8-a
 # kernel has no module tree).
 PACMAN_REPO_LATEST_LOG="$sandbox/pacman-repo-latest.log"
 PACMAN_FOLLOWON_LOG="$sandbox/pacman-repo-latest-followon.log"
+PACMAN_REPO_LATEST_PREAPPLY_FILE="$sandbox/pacman-repo-latest-preapply.txt"
 : > "$PACMAN_REPO_LATEST_LOG"
 : > "$PACMAN_FOLLOWON_LOG"
+: > "$PACMAN_REPO_LATEST_PREAPPLY_FILE"
 RUNNING_HOST_MODE=0
 TARGET_PACKAGE_MANAGER=pacman
 TARGET_BOOTLOADER_BACKEND=grub
@@ -3637,6 +3640,8 @@ kernel_inventory_collect() {
 pacman_kernel_repo_latest() { printf '%s\n' '7.2.9-arch1-1'; }
 guarded_pacman_install_packages() {
     printf '%s\n' "$*" >> "$PACMAN_REPO_LATEST_LOG"
+    # F2 (D9 extension): capture the pre-apply change-evidence arm.
+    printf '%s\n' "${PACKAGE_INSTALL_PRE_APPLY_KEY:-}" > "$PACMAN_REPO_LATEST_PREAPPLY_FILE"
     return 0
 }
 adaptive_initramfs_repair() { printf 'initramfs\n' >> "$PACMAN_FOLLOWON_LOG"; }
@@ -3651,6 +3656,8 @@ grep -qx 'linux linux-headers' "$PACMAN_REPO_LATEST_LOG" \
     || fail "pacman install-repo-latest must install linux + linux-headers, got: $(tr '\n' ',' < "$PACMAN_REPO_LATEST_LOG")"
 [[ "$(cat "$PACMAN_FOLLOWON_LOG")" == $'initramfs\ngrub' ]] \
     || fail "pacman install-repo-latest follow-on order wrong: $(tr '\n' ',' < "$PACMAN_FOLLOWON_LOG")"
+[[ "$(cat "$PACMAN_REPO_LATEST_PREAPPLY_FILE")" == 'kernels:install-repo-latest' ]] \
+    || fail "D9 must arm PACKAGE_INSTALL_PRE_APPLY_KEY before the pacman repo-latest install, got: $(cat "$PACMAN_REPO_LATEST_PREAPPLY_FILE")"
 
 # ---- kernels gate: empty inventory + known repo-latest stays available -------
 # A stale running kernel (a pacman -Syu upgrade pruned the still-booted
@@ -3685,8 +3692,10 @@ fi
 # initramfs + bootloader regen (Fedora BIOS uses GRUB2) and reports changed.
 RPM_REPO_LATEST_LOG="$sandbox/rpm-repo-latest.log"
 RPM_FOLLOWON_LOG="$sandbox/rpm-repo-latest-followon.log"
+RPM_REPO_LATEST_PREAPPLY_FILE="$sandbox/rpm-repo-latest-preapply.txt"
 : > "$RPM_REPO_LATEST_LOG"
 : > "$RPM_FOLLOWON_LOG"
+: > "$RPM_REPO_LATEST_PREAPPLY_FILE"
 RUNNING_HOST_MODE=0
 TARGET_PACKAGE_MANAGER=rpm
 TARGET_BOOTLOADER_BACKEND=grub
@@ -3707,6 +3716,8 @@ kernel_inventory_collect() {
 rpm_kernel_repo_latest() { printf '%s\n' '6.8.2-300.fc44.x86_64'; }
 guarded_rpm_install_packages() {
     printf '%s\n' "$*" >> "$RPM_REPO_LATEST_LOG"
+    # F2 (D9 extension): capture the pre-apply change-evidence arm.
+    printf '%s\n' "${PACKAGE_INSTALL_PRE_APPLY_KEY:-}" > "$RPM_REPO_LATEST_PREAPPLY_FILE"
     return 0
 }
 adaptive_initramfs_repair() { printf 'initramfs\n' >> "$RPM_FOLLOWON_LOG"; }
@@ -3723,6 +3734,8 @@ grep -qx 'kernel kernel-devel' "$RPM_REPO_LATEST_LOG" \
     && fail "rpm install-repo-latest must never install the unversioned kernel: $(tr '\n' ',' < "$RPM_REPO_LATEST_LOG")"
 [[ "$(cat "$RPM_FOLLOWON_LOG")" == $'initramfs\ngrub' ]] \
     || fail "rpm install-repo-latest follow-on order wrong: $(tr '\n' ',' < "$RPM_FOLLOWON_LOG")"
+[[ "$(cat "$RPM_REPO_LATEST_PREAPPLY_FILE")" == 'kernels:install-repo-latest' ]] \
+    || fail "D9 must arm PACKAGE_INSTALL_PRE_APPLY_KEY before the rpm repo-latest install, got: $(cat "$RPM_REPO_LATEST_PREAPPLY_FILE")"
 
 
 # ===========================================================================
@@ -5221,5 +5234,244 @@ grep -Fq 'dpkg --force-confdef --force-confold --purge boot-bitch-fixture-nonexi
     || fail "the HOST-mode purge keeps its scoped behavior (dpkg --purge with the never-prompt pair) (got: $(cat "$sandbox/purge-calls.log"))"
 TARGET_ROOT="$fake_root"
 unset -f dpkg
+
+# ============================================================================
+# F2 — the preventive dkms-compatibility guard (the round-72 ruling's
+# proactive counterpart).  The warning is a PURE LOOKUP over the existing
+# incompatibility derivation: `dkms_incompat_for_kernel` (the round-64
+# entries) + `dkms_incompat_bound_for_kernel` (the LIVE make.log ceiling,
+# round 69) + `dkms_kernel_within_bound` (the series-aware compare, round
+# 72).  It fires ONLY when the repository-latest install target provably
+# exceeds a module's declared ceiling; a within-bound target and the
+# honest absence (no declared ceiling) stay silent.  The round-72 remedy
+# set is untouched — no new action, no removal re-wired.
+# ============================================================================
+
+# The synthetic make.log ceiling fixture (the zfs round-69/72 shape the
+# design probe drives): the module's own build log declares the ceiling.
+write_f2_makelog() { # $1=mod $2=ver $3=ceiling-or-empty
+    mkdir -p "$fake_root/var/lib/dkms/$1/$2/build"
+    {
+        printf 'DKMS make.log for %s/%s for kernel 7.3.4+tux.1.1-txos-amd64 (x86_64)\n' "$1" "$2"
+        printf 'configure: error: the kernel interfaces were not detected.\n'
+        if [[ -n "$3" ]]; then
+            printf 'Highest compatible kernel version: %s\n' "$3"
+        fi
+    } > "$fake_root/var/lib/dkms/$1/$2/build/make.log"
+}
+
+# ---- F2-1: the warning lookup — present / within-bound / honest absence ----
+write_tuxedo_fixture
+write_f2_makelog zfs 2.4.4 7.2
+KERNEL_MODULE_INCOMPAT=("zfs 2.4.4")
+KERNEL_MODULE_INCOMPAT_KVER=("7.3.4+tux.1.1-txos-amd64")
+KERNEL_MODULE_INCOMPAT_PKGS=("zfs-dkms")
+warn_out="$(dkms_incompat_repo_latest_warning '7.3.4+tux.1.1-txos-amd64' 2>/dev/null || true)"
+[[ "$warn_out" == $'zfs 2.4.4\t7.2' ]] \
+    || fail "the repo-latest beyond the declared ceiling must warn (mod<ver><TAB>bound), got: $warn_out"
+[[ -z "$(dkms_incompat_repo_latest_warning '7.2.12+deb14-amd64' 2>/dev/null || true)" ]] \
+    || fail 'a within-ceiling install target must stay silent (the series-aware compare)'
+[[ -z "$(dkms_incompat_repo_latest_warning '7.1.8.2-tuxedo-amd64' 2>/dev/null || true)" ]] \
+    || fail 'an older-series install target must stay silent'
+# The honest absence: an entry whose make.log declares NO ceiling cannot warn.
+write_f2_makelog othermod 1.0 ''
+KERNEL_MODULE_INCOMPAT=("othermod 1.0")
+KERNEL_MODULE_INCOMPAT_KVER=("7.3.4+tux.1.1-txos-amd64")
+KERNEL_MODULE_INCOMPAT_PKGS=("othermod")
+[[ -z "$(dkms_incompat_repo_latest_warning '7.3.4+tux.1.1-txos-amd64' 2>/dev/null || true)" ]] \
+    || fail 'an entry with no declared ceiling must never warn (honest absence)'
+# No entries at all -> nothing (never a guess).
+KERNEL_MODULE_INCOMPAT=(); KERNEL_MODULE_INCOMPAT_KVER=(); KERNEL_MODULE_INCOMPAT_PKGS=()
+[[ -z "$(dkms_incompat_repo_latest_warning '7.3.4+tux.1.1-txos-amd64' 2>/dev/null || true)" ]] \
+    || fail 'an empty incompatibility set must never warn'
+# Multiple modules comma-joined (one entry per failing kernel — the round-64
+# evidence shape; the bound lookup is kver-keyed).
+write_f2_makelog zfs 2.4.4 7.2
+write_f2_makelog nvidia-current-open 560.0 6.11
+KERNEL_MODULE_INCOMPAT=("zfs 2.4.4" "nvidia-current-open 560.0")
+KERNEL_MODULE_INCOMPAT_KVER=("7.3.4+tux.1.1-txos-amd64" "7.2.13+tux.1.1-txos-amd64")
+KERNEL_MODULE_INCOMPAT_PKGS=("zfs-dkms" "nvidia-kernel-source")
+warn_multi="$(dkms_incompat_repo_latest_warning '7.3.4+tux.1.1-txos-amd64' 2>/dev/null || true)"
+[[ "$warn_multi" == $'zfs 2.4.4\t7.2\nnvidia-current-open 560.0\t6.11' ]] \
+    || fail "two out-of-ceiling modules must both warn, got: $warn_multi"
+ann_multi="$(printf '%s\n' "$warn_multi" | dkms_incompat_repo_latest_warning_text annotation '7.3.4+tux.1.1-txos-amd64')"
+[[ "$ann_multi" == 'the installed DKMS modules zfs 2.4.4, nvidia-current-open 560.0 declare kernel 7.2, kernel 6.11 as their highest compatible versions — installing 7.3.4+tux.1.1-txos-amd64 would break their builds; the per-kernel remedies above offer the non-destructive resolutions' ]] \
+    || fail "the multi-module annotation must be comma-joined, got: $ann_multi"
+# One module within (a 7.3 ceiling admits the 7.3.4 target), one beyond:
+# only the beyond-module warns.
+write_f2_makelog nvidia-current-open 560.0 7.3
+warn_mixed="$(dkms_incompat_repo_latest_warning '7.3.4+tux.1.1-txos-amd64' 2>/dev/null || true)"
+[[ "$warn_mixed" == $'zfs 2.4.4\t7.2' ]] \
+    || fail "only the out-of-ceiling entry must warn, got: $warn_mixed"
+
+# ---- F2-2: the annotation + state line + CONFIRM decline via the menu -------
+# The cached baseline carries the positive incompatibility evidence (the
+# round-42 pattern — the entry comes from the diagnostic, never a live
+# guess); the bound is read LIVE from the fixture make.log (the round-69
+# by-design live read).  The repository indexes carry a repo-latest stanza
+# beyond the module's 7.2 ceiling.  The record sequence — level-1 MENU
+# answer, the ONE extra CONFIRM answer, the re-prompted MENU — is exactly
+# the shape the legacy --menu-answer-file consumers must supply (the
+# design §7 answer-file extra record).
+write_tuxedo_fixture
+write_f2_makelog zfs 2.4.4 7.2
+mkdir -p "$fake_root/var/lib/apt/lists"
+cat > "$fake_root/var/lib/apt/lists/tuxedo_Packages" <<'PACKAGES'
+Package: linux-image-tuxedo
+Version: 7.3.4.2
+Depends: linux-image-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+
+PACKAGES
+evidence_cache_invalidate
+dpkg_path_owner_map_clear
+recollect_kernel_inventory
+[[ "$(apt_kernel_repo_latest || true)" == '7.3.4+tux.1.1-txos-amd64' ]] \
+    || fail "the fixture repo-latest must resolve 7.3.4+tux.1.1-txos-amd64, got: $(apt_kernel_repo_latest || true)"
+baseline_text="$(diagnostic_kernel_inventory || true)"
+baseline_text+=$'\n'"Kernel module build incompatibility: zfs 2.4.4 kernel=7.3.4+tux.1.1-txos-amd64 packages=zfs-dkms"
+KERNEL_BASELINE_B64="$(printf '%s' "$baseline_text" | base64 | tr -d '\n')"
+BOOT_BITCH_SESSION_PROTOCOL=1
+BOOT_BITCH_SESSION_REQUEST=7
+F2_MENU_FILE="$sandbox/f2-menu.txt"
+F2_PROMPT_COUNT_FILE="$sandbox/f2-prompt-count.txt"
+: > "$F2_MENU_FILE"
+printf '0' > "$F2_PROMPT_COUNT_FILE"
+helper_menu_prompt() {
+    local n=0
+    n="$(cat "$F2_PROMPT_COUNT_FILE" 2>/dev/null || true)"
+    n=$((n + 1))
+    printf '%s' "$n" > "$F2_PROMPT_COUNT_FILE"
+    printf 'PROMPT#%s args=%s\n%s\n' "$n" "$#" "$1" >> "$F2_MENU_FILE"
+    case "$n" in
+        1) HELPER_MENU_ANSWER="4" ;;   # the install-repo-latest global action
+        2) HELPER_MENU_ANSWER="n" ;;   # decline the hazard CONFIRM
+        *) HELPER_MENU_ANSWER="0" ;;   # abort the re-prompted menu
+    esac
+    return 0
+}
+kernel_repo_latest_installability() { printf 'installable\n'; return 0; }
+kernel_interactive_menu >"$sandbox/f2-status.txt" 2>&1 || true
+# The D8 state line names the entry, the kernel and the LIVE ceiling.
+grep -q '^module-vs-kernel incompatibility: zfs 2.4.4 (kernel 7.3.4+tux.1.1-txos-amd64, highest compatible 7.2)$' "$F2_MENU_FILE" \
+    || fail 'the level-1 menu must carry the module-vs-kernel incompatibility state line with the bound'
+# The D1 annotation rides the global label (the design §3.2 wording).
+grep -q 'Install repository-latest kernel (warning: the installed DKMS module zfs 2.4.4 declares kernel 7.2 as its highest compatible version — installing 7.3.4+tux.1.1-txos-amd64 would break its build; the per-kernel remedies above offer the non-destructive resolutions)' "$F2_MENU_FILE" \
+    || fail 'the warning annotation must ride the install-repo-latest global label'
+# The hazard CONFIRM fires on the dispatch (the design §3.3 wording, the
+# shared CONFIRM PACKAGE CHANGE header).
+grep -q 'CONFIRM PACKAGE CHANGE' "$F2_MENU_FILE" \
+    || fail 'the warning path must fire the CONFIRM PACKAGE CHANGE header'
+grep -q 'Install the repository-latest kernel 7.3.4+tux.1.1-txos-amd64?  The installed DKMS module(s) zfs 2.4.4 declare kernel 7.2 as their highest compatible version — after the install the module build fails against this kernel.  Resolve it through the per-kernel remedies (install the prior compatible kernel, or update the module package) or decline.' "$F2_MENU_FILE" \
+    || fail 'the hazard CONFIRM must name the module, the ceiling and the remedies'
+# The decline ends in the per-action unchanged verdict + the menu re-prompt
+# (record 3) — the ONE-extra-CONFIRM-record shape the legacy answer-file
+# consumers supply.
+[[ "$(cat "$F2_PROMPT_COUNT_FILE")" -eq 3 ]] \
+    || fail "the decline path must re-prompt the menu (3 records), got: $(cat "$F2_PROMPT_COUNT_FILE")"
+grep -q '^Repair change status kernels:install-repo-latest: unchanged|reason:user-declined$' "$sandbox/f2-status.txt" \
+    || fail 'the declined hazard CONFIRM must report unchanged|reason:user-declined'
+grep -q 'msg:kernel-install-repo-latest-declined-incompat|param:zfs 2.4.4' "$sandbox/f2-status.txt" \
+    || fail 'the decline must emit the D7 outcome msg key with the module param'
+BOOT_BITCH_SESSION_PROTOCOL=0
+KERNEL_BASELINE_B64=""
+
+# ---- F2-3: within-bound target — no annotation, no CONFIRM, accept + D9 ----
+# The repo-latest resolves WITHIN the module's 7.2 ceiling: the label stays
+# plain, NO CONFIRM fires, and the accepted install arms the D9 pre-apply
+# change evidence before safe_apt_install_packages.
+write_tuxedo_fixture
+write_f2_makelog zfs 2.4.4 7.2
+mkdir -p "$fake_root/var/lib/apt/lists"
+cat > "$fake_root/var/lib/apt/lists/tuxedo_Packages" <<'PACKAGES'
+Package: linux-image-tuxedo
+Version: 7.2.12+deb14.1
+Depends: linux-image-7.2.12+deb14-amd64 (= 7.2.12+deb14-1)
+
+PACKAGES
+evidence_cache_invalidate
+dpkg_path_owner_map_clear
+recollect_kernel_inventory
+[[ "$(apt_kernel_repo_latest || true)" == '7.2.12+deb14-amd64' ]] \
+    || fail "the within-bound fixture repo-latest must resolve 7.2.12+deb14-amd64, got: $(apt_kernel_repo_latest || true)"
+baseline_text="$(diagnostic_kernel_inventory || true)"
+baseline_text+=$'\n'"Kernel module build incompatibility: zfs 2.4.4 kernel=7.3.4+tux.1.1-txos-amd64 packages=zfs-dkms"
+KERNEL_BASELINE_B64="$(printf '%s' "$baseline_text" | base64 | tr -d '\n')"
+BOOT_BITCH_SESSION_PROTOCOL=1
+BOOT_BITCH_SESSION_REQUEST=7
+F2_WB_FILE="$sandbox/f2-within-bound-menu.txt"
+F2_WB_COUNT_FILE="$sandbox/f2-within-bound-count.txt"
+F2_PREAPPLY_FILE="$sandbox/f2-preapply.txt"
+: > "$F2_WB_FILE"; : > "$F2_PREAPPLY_FILE"
+printf '0' > "$F2_WB_COUNT_FILE"
+helper_menu_prompt() {
+    local n=0
+    n="$(cat "$F2_WB_COUNT_FILE" 2>/dev/null || true)"
+    n=$((n + 1))
+    printf '%s' "$n" > "$F2_WB_COUNT_FILE"
+    printf 'PROMPT#%s args=%s\n%s\n' "$n" "$#" "$1" >> "$F2_WB_FILE"
+    case "$n" in
+        1) HELPER_MENU_ANSWER="4" ;;   # install-repo-latest
+        *) HELPER_MENU_ANSWER="0" ;;
+    esac
+    return 0
+}
+kernel_repo_latest_installability() { printf 'installable\n'; return 0; }
+safe_apt_install_packages() { printf '%s\n' "${PACKAGE_INSTALL_PRE_APPLY_KEY:-}" > "$F2_PREAPPLY_FILE"; }
+kernel_interactive_menu >"$sandbox/f2-within-bound-status.txt" 2>&1 || true
+grep -q 'Install repository-latest kernel$' "$F2_WB_FILE" \
+    || fail 'a within-ceiling install target must keep the plain (unwarned) global label'
+grep -q 'Install repository-latest kernel (warning:' "$F2_WB_FILE" \
+    && fail 'a within-ceiling install target must never carry the warning annotation'
+grep -q 'CONFIRM PACKAGE CHANGE' "$F2_WB_FILE" \
+    && fail 'a within-ceiling install must never fire the hazard CONFIRM'
+[[ "$(cat "$F2_WB_COUNT_FILE")" -eq 2 ]] \
+    || fail "the within-bound accept path must not add a CONFIRM record (2 records), got: $(cat "$F2_WB_COUNT_FILE")"
+grep -q '^Repair change status kernels:install-repo-latest: changed$' "$sandbox/f2-within-bound-status.txt" \
+    || fail 'the accepted within-bound install must report changed'
+[[ "$(cat "$F2_PREAPPLY_FILE")" == 'kernels:install-repo-latest' ]] \
+    || fail "D9 must arm PACKAGE_INSTALL_PRE_APPLY_KEY before safe_apt_install_packages, got: $(cat "$F2_PREAPPLY_FILE")"
+BOOT_BITCH_SESSION_PROTOCOL=0
+KERNEL_BASELINE_B64=""
+
+# ---- F2-4: the D7 decline outcome on the direct-CLI path (D2) --------------
+# repair_kernel_install_repo_latest is also dispatched directly (the verb
+# path), so the hazard CONFIRM sits INSIDE the function: the direct call
+# with a beyond-ceiling repo-latest prompts, declines with the keyed
+# outcome, and never reaches the install.
+write_tuxedo_fixture
+write_f2_makelog zfs 2.4.4 7.2
+mkdir -p "$fake_root/var/lib/apt/lists"
+cat > "$fake_root/var/lib/apt/lists/tuxedo_Packages" <<'PACKAGES'
+Package: linux-image-tuxedo
+Version: 7.3.4.2
+Depends: linux-image-7.3.4+tux.1.1-txos-amd64 (= 7.3.4+tux.1.1-1)
+
+PACKAGES
+evidence_cache_invalidate
+dpkg_path_owner_map_clear
+recollect_kernel_inventory
+baseline_text="$(diagnostic_kernel_inventory || true)"
+baseline_text+=$'\n'"Kernel module build incompatibility: zfs 2.4.4 kernel=7.3.4+tux.1.1-txos-amd64 packages=zfs-dkms"
+KERNEL_BASELINE_B64="$(printf '%s' "$baseline_text" | base64 | tr -d '\n')"
+BOOT_BITCH_SESSION_PROTOCOL=1
+BOOT_BITCH_SESSION_REQUEST=7
+F2_DIRECT_FILE="$sandbox/f2-direct-prompt.txt"
+: > "$F2_DIRECT_FILE"
+: > "$sandbox/f2-direct-install-marker"
+helper_menu_prompt() { printf '%s\n' "$1" >> "$F2_DIRECT_FILE"; HELPER_MENU_ANSWER="n"; return 0; }
+safe_apt_install_packages() { printf 'ran\n' >> "$sandbox/f2-direct-install-marker"; }
+REPAIR_CHANGE_STATUS_COLLECT=0
+REPAIR_CHANGE_STATUS_COLLECTED=()
+status_line="$(repair_kernel_install_repo_latest 2>/dev/null || true)"
+grep -q 'CONFIRM PACKAGE CHANGE' "$F2_DIRECT_FILE" \
+    || fail 'the direct-CLI install-repo-latest must fire the hazard CONFIRM'
+grep -q '^Repair change status kernels:install-repo-latest: unchanged|reason:user-declined$' <<<"$status_line" \
+    || fail "the direct-CLI decline must report unchanged|reason:user-declined, got: $status_line"
+grep -q 'msg:kernel-install-repo-latest-declined-incompat|param:zfs 2.4.4' <<<"$status_line" \
+    || fail 'the direct-CLI decline must emit the D7 outcome msg key'
+[[ ! -s "$sandbox/f2-direct-install-marker" ]] \
+    || fail 'a declined hazard CONFIRM must never reach the package install'
+BOOT_BITCH_SESSION_PROTOCOL=0
+KERNEL_BASELINE_B64=""
 
 echo 'kernels-cleanup-contract: PASS'

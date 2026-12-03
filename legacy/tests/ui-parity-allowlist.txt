@@ -3172,6 +3172,11 @@ The package change is blocked: the half-configured package(s) %1 fail their post
 The prior compatible kernel was installed and the module update is monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %1) on the next diagnostic.
 The prior repository kernel %1 (a version the module still supports) was installed; select it from the boot menu on the next reboot (the automatic next-boot default switch was unavailable: %2).
 The prior-kernel install for module %1 was declined; nothing was changed.
+# F2 (the preventive dkms-compatibility guard, D7): the new
+# kernel-install-repo-latest-declined-incompat msg key — the legacy GUI shows
+# the helper's msg: line verbatim, never as its own label (the round-33
+# accepted asymmetry).
+The repository-latest kernel install was declined: the installed DKMS module %1 declares a lower highest-compatible kernel version.
 The rebuild re-run after the remedy still fails.
 Update the incompatible module %1
 Kernel %1 was removed; sweeping its on-disk residue (the module-directory leftovers the package manager left behind).

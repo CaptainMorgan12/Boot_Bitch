@@ -3420,6 +3420,7 @@ const MsgSpec kMsgSpecs[] = {
         { "module-prior-kernel-boot-default-unchanged", QT_TRANSLATE_NOOP("MainWindow", "The target's next-boot default already names the prior kernel %1 (grubenv saved_entry=%2); nothing was written.") },
         { "set-prior-kernel-grub-default", QT_TRANSLATE_NOOP("MainWindow", "Set the target's next-boot default to the prior kernel %1") },
         { "module-prior-kernel-declined", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for module %1 was declined; nothing was changed.") },
+        { "kernel-install-repo-latest-declined-incompat", QT_TRANSLATE_NOOP("MainWindow", "The repository-latest kernel install was declined: the installed DKMS module %1 declares a lower highest-compatible kernel version.") },
         { "module-prior-kernel-guidance", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed: boot it temporarily until the module %2's compatible version lands (the tool re-checks the repositories on the next diagnostic).") },
         { "module-prior-kernel-monitoring", QT_TRANSLATE_NOOP("MainWindow", "Boot the prior kernel now; the module %1 update stays monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %2) on the next diagnostic.") },
         { "module-prior-kernel-unavailable-outcome", QT_TRANSLATE_NOOP("MainWindow", "No prior repository kernel the module %1 still supports is available (installed kernel %2; the module's declared ceiling is kernel %3); nothing was changed.") },

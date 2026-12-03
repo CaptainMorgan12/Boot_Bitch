@@ -184,6 +184,9 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # (1229 -> 1234; the host_roots exclusion loop + the root_candidates
 # collection/decision loops in legacy/overlay.sh). No other audited count
 # changed.
+# F2 (the preventive dkms-compatibility guard): array [@] expansions
+# 1234 -> 1236 (the two index-expansion loops the warning lookup and the
+# level-1 state line added in the helper). No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -213,7 +216,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1234' \
+    'array \[@\] expansions \(all forms\) +1236' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
