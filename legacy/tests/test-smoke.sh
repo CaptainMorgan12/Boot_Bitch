@@ -1025,6 +1025,28 @@ legacy_blkid_value_path() {
         *) return 0 ;;
     esac
 }
+# B6/A9-08 fixture environment: the find shim above fabricates the
+# /dev/mapper candidates, but a fresh-boot recovery host with no DM devices
+# (the Alpine BIOS rig) has no /dev/mapper directory, so the probe's
+# `readlink -f -- "$entry"` canonicalization fails for every candidate (the
+# parent path is missing) and the honest production fail-closed guard emits
+# no UNLOCKED_ROOT - a fixture environment assumption, not a probe defect
+# (the probe stays byte-identical; its production fail-closed behavior on a
+# mapper-less host is exactly the empty result this shim unblocks in the
+# fixture).  Model the Etch reality the fixture represents - there
+# /dev/mapper entries are real block nodes, so readlink -f resolves each
+# candidate to itself - test-side only: the fabricated candidates resolve
+# identically, every real path still goes to the real readlink, and the
+# shim is removed at the end of the unlock-root block.
+readlink() {
+    case "$*" in
+        '-f -- /dev/mapper/etch-root'|'-f -- /dev/mapper/etch-var'|'-f -- /dev/mapper/etch-home'|'-f -- /dev/mapper/hostvg-root'|'-f -- /dev/mapper/luks-etchroot')
+            printf '%s\n' "${*##* }"
+            return 0
+            ;;
+    esac
+    command readlink "$@"
+}
 mkdir -p "$FIXTURE/lvm-bin" "$FIXTURE/lvm-notools"
 cat > "$FIXTURE/lvm-bin/pvs" <<'EOF'
 #!/bin/sh
@@ -1188,6 +1210,9 @@ printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT_UNRESOLVED=.*etch-root.*h
 printf '%s\n' "$fallback_out" | grep -q 'UNLOCKED_ROOT=' \
     && fail "zero-LV fallback still emits the silent pick: $fallback_out"
 pass "legacy unlock root probe (VG-scoped; foreign LVs excluded; unscoped fallback names the ambiguity honestly)"
+# The unlock-root readlink fixture shim was block-scoped: restore the real
+# readlink for the remaining sections.
+unset -f readlink
 
 # --- B6/A9-05: noload kept on the first ro mount, stripped only on retry ----
 # Etch's util-linux 2.12r can reject `ro,noload` on ext3; the filter must keep
