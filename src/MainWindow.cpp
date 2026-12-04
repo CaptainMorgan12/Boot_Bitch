@@ -20967,11 +20967,28 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
         const bool reloaded = !m_snapshotInventoryInFlight
             && m_snapshotLoadedGeneration >= m_snapshotScopeGeneration;
         const bool gateFree = !m_privilegedOperationActive;
-        if (!reloaded || !gateFree) {
-            // The bounded wait: the reload is fast and the single-request
-            // gate is only ever briefly held by the deferred regeneration.
-            // Give up honestly after the deadline — the concise outcome
-            // plus a one-line note.
+        // The create completion's DONE-record success terminal invalidated
+        // the capability sections and scheduled the scoped regeneration (the
+        // snapshots-create map row).  The completion must CONSUME that
+        // pending regeneration before its final evaluation: selecting the
+        // new row while the regeneration is still scheduled or in flight
+        // would evaluate the controls against the invalidated cache and land
+        // the honest-but-stale "run diagnostics first" disabled hint (the
+        // full-repair-then-create race the user saw).  The fail-closed gate
+        // is unchanged — this only WAITS for the fresh evidence, never
+        // guesses it.  The delete completion (resolveLatestRemaining) keeps
+        // its exact pre-existing poll behaviour.
+        const bool regenConsumed = resolveLatestRemaining
+            || (!m_evidenceRefreshInProgress
+                && !m_scopeChangeRefreshPending
+                && !m_evidenceRefreshPending
+                && !(m_evidenceRefreshTimer && m_evidenceRefreshTimer->isActive()));
+        if (!reloaded || !gateFree || !regenConsumed) {
+            // The bounded wait: the reload is fast, the single-request
+            // gate is only ever briefly held by the deferred regeneration,
+            // and the create path additionally waits out its own scheduled
+            // capability regeneration.  Give up honestly after the
+            // deadline — the concise outcome plus a one-line note.
             if (m_snapshotAutoInspectTicks > 200) { // 50 ms * 200 = 10 s
                 cancelSnapshotAutoInspect();
                 m_snapshotDetails->setPlainText(outcomeText
@@ -21009,6 +21026,7 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
         // through `--scope home`, never the root verb.
         QString resolvedId;
         QString resolvedScope;
+        int resolvedRowIndex = -1;
         quint64 newest = 0;
         for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
             if (m_snapshotTable->isRowHidden(row)) {
@@ -21032,12 +21050,26 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
                 newest = number;
                 resolvedId = idItem->data(Qt::UserRole).toString();
                 resolvedScope = idItem->data(Qt::UserRole + 2).toString();
+                resolvedRowIndex = row;
             }
         }
         if (resolvedId.isEmpty()) {
             m_snapshotDetails->setPlainText(outcomeText
                 + QStringLiteral("\n\n") + unresolvedNote);
             return;
+        }
+        // The round-12b intent: the CREATE completion selects the new
+        // snapshot's row once the reloaded inventory backs it — the row is
+        // resolved FROM the reloaded table, never faked.  The selection
+        // signal re-evaluates the controls; because the readiness gate
+        // above consumed the pending capability regeneration, that
+        // evaluation sees the fresh evidence and the Roll Back button
+        // lands enabled.  A miss still fails honestly above with no
+        // selection, and the delete completion keeps its exact behaviour.
+        if (!resolveLatestRemaining && resolvedRowIndex >= 0) {
+            m_snapshotTable->selectRow(resolvedRowIndex);
+            m_snapshotTable->setCurrentCell(resolvedRowIndex, 0);
+            m_snapshotTable->scrollToItem(m_snapshotTable->item(resolvedRowIndex, 0));
         }
         // The read-only inspect through the shared verb; the pane renders
         // the PURE details on success.  A failed or line-less inspect keeps
