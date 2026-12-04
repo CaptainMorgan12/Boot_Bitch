@@ -126,3 +126,19 @@ b06a0f026416abd949da9888fbcaf4fc1b6c2fff737cc7a89823145dc12030b5  ./README-0.2.2
 074546efbced75cd6dded2b01176a4f9f08e2519843d4ba25d445b9f66a718dc  ./README-0.2.29.section
 1cbadaa6cf3fb9a160c0491e15472b472f03e4e61375568c98739ff581b49313  ./README-0.2.30.section
 439e5e09333b837b36de3aa3955801ca4cba86c4198426a6c74c96d4bd56fe9c  ./README-0.2.31.section
+#
+#   - 0.2.33 README/CHANGELOG sections, docs/release-notes-0.2.33.md and the
+#     Development/release-0.2.33 capture (SHA256SUMS + release notes): frozen
+#     after publishing v0.2.33 (the recipe §5.3 follow-up, 2026-12-04). The
+#     README section is frozen in its post-publish refined shape: the
+#     maintainer's ruling (the README mirrors the CHANGELOG's current-release
+#     per-area bullets verbatim — six bullets, the 70-word cap per bullet)
+#     replaced the publish-time lean single bullet before the freeze, so the
+#     frozen bytes are the refined ones. The tag v0.2.33 points at commit
+#     421e617 (Development/release-0.2.33/PUBLISHED.md).
+#
+a8238048c32af181a99506acbe89a160fb7e133e860060e2e86ddc5be9411d92  ./captures/release-0.2.33/SHA256SUMS
+366457d572f8b91b95c8c20c226cb9d4a60c763d8e271671bcca9b7dcd13e74c  ./captures/release-0.2.33/release-notes-0.2.33.md
+ed13f56476241d32218381f58ad7f63f712b8c52fd4ffbffef6a96c2ebd724df  ./CHANGELOG-0.2.33.section
+366457d572f8b91b95c8c20c226cb9d4a60c763d8e271671bcca9b7dcd13e74c  ./docs/release-notes-0.2.33.md
+eaebc164649ff6ffd09d4b20eeb0c85d3017426c32a14923ed9ec41257109b2d  ./README-0.2.33.section

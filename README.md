@@ -161,12 +161,12 @@ These anonymized screenshots show Boot Bitch running in a disposable recovery VM
 
 The changes in this release are listed below. See the [0.2.33 release notes](docs/release-notes-0.2.33.md).
 
-- Reboot evidence: repairs that only take effect at the next reboot report it
-  truthfully, with a persistent Repair-tab reminder.  Kernel care: live absence
-  proofs and a preventive compatibility guard before kernel installs.
-  Snapshots: a Scope selector adds home-scope listing, inspection, creation,
-  deletion and rollback.  Accounts: a new repair finds missing homes and
-  re-creates them backup-first after tracing how they went missing.
+- Reboot evidence: every repair that only takes effect at the next reboot reports it truthfully; the Repair tab carries a persistent reminder with Reboot Now and Later buttons, and a display-manager change reversed before the reboot clears the reminder automatically.
+- Kernel care: the Ubuntu kernel derivation and the bare-vmlinuz pairing are fixed, kernel removals complete with a live absence proof through the target's own package database, and the module-versus-kernel compatibility guard warns and confirms before a repository-latest kernel install that would break a module, with the prior-kernel remedy annotated against a later upgrade re-breaking it.
+- Display and snapshots: the graphical-login repair gains a proven X11 fallback for greetd installations, the reboot banner reflows inline with its buttons at every window width, and the Snapshots tab gains a Scope selector with home-scope listing, inspection, creation, deletion and rollback beside the root scope.
+- Accounts: a new repair finds users whose home directory is missing, traces how it went missing through a forensic ladder (rollback trail, session history, filesystem residue), and re-creates it backup-first only after that accounting.
+- Speed and reliability: boot-menu parsers, firmware reads and backend probes run in single passes with per-request caches; the Alpine EFI checkpoint leg reuses the verified build instead of rebuilding it; the progress-dialog stall is root-caused and fixed; the deploy portability cleanup completes across all seven test systems.
+- Fixes: the test-suite portability gaps on Alpine (the fixture chown and dpkg assumptions), the reversed display-manager restore stale reminder, the per-class snapshot count discrepancy, and the greetd landing refusal where a proven X11 session exists.
 
 ## Earlier releases
 
