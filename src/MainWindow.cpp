@@ -2179,21 +2179,24 @@ private:
 };
 
 // The Snapshots-tab host reboot banner reflows like the other responsive
-// rows: the wrapped label + Reboot Now + Later share row 0; the Cancel
-// button joins row 0 while the single-row form can fit (the measured fit
-// rule below) and otherwise wraps to its own RIGHT-ANCHORED row below
-// Later (the round-219 per-row-container shape: [stretch][Cancel]).
-// The fit test measures BOTH sides — the three buttons' FULL size hints
-// AND the label's comfortable minimum share (the repair banner's label
-// share at the 480-px floor, the reference) — against the frame's inner
-// width, so the wrap fires EARLIER than the absolute fit minimum and the
-// label never falls into the narrow-column squeezed wrap.  The wrap is
-// STAGED (the StagedButtonRowReflow pattern): stage 1 drops only Cancel;
-// at the 480-px floor — where even [label][Reboot Now][Later] cannot give
-// the label its comfortable share — stage 2 drops Later beside Cancel on
-// the right-anchored row below, so the label's row count absorbs the
-// added row (the label-wrap vs button-reflow trade; the scroll content
-// height never grows — the label stays the only vertical variable).
+// rows: the wrapped label + Reboot Now share row 0, and Later + Cancel
+// share ONE right-anchored row below (the round-219 per-row-container
+// shape: [stretch][Later][Cancel]).  Exactly two rows at any width —
+// never a third (the user's ruling; the middle Cancel-alone stage of the
+// earlier design is removed) — and the all-inline form (the label + all
+// three buttons on the single tight row) stays while the measured fit
+// holds.  The fit test measures BOTH sides — the three buttons' FULL size
+// hints AND the label's comfortable share — against the frame's inner
+// width, so the reflow fires EARLIER than the absolute fit minimum and
+// the label never falls into the narrow-column squeezed wrap.  In the
+// reflowed form the label is WIDTH-CAPPED at the comfort share: the
+// uncapped label wrapped "…Das aktuelle Root" mid-phrase (the user's
+// TUXEDO finding); the cap makes the German rollback sentence break on
+// whole phrases at every reflowed width — the user's shape,
+// "Snapshot 2357. Das aktuelle" completes one line and "Root wird als …"
+// starts the next — and row 1 carries a measured BREATHING margin so the
+// button row does not hug the label line (the user: visual breathing
+// room between the rows; the all-inline stage keeps the tight form).
 // The re-placement runs on Resize/LayoutRequest/Show through the frame's
 // event filter (the T3.1 pattern); the state is monotone across a width
 // sweep.  Row 1 is hidden whenever it is unused, so the frame hugs the
@@ -2202,12 +2205,23 @@ private:
 class RebootBannerReflow final : public QObject
 {
 public:
-    // The label's comfortable minimum share on the single row: the Repair
-    // banner's measured label share at the 480-px floor (de catalog,
-    // scale 1.0 — measured 163 px, rounded).  A wrapped label squeezed
-    // below this reads 2-3 words per line; the staged wrap guarantees at
-    // least this share at every width.
-    static constexpr int kRebootBannerLabelComfortShare = 160;
+    // The label's comfortable share: the floor in the fit test AND the
+    // wrap-width cap in the reflowed form.  Measured on the de-catalog
+    // drill (scale 1.0): at this width the rollback sentence wraps on
+    // whole phrases — the user's TUXEDO shape, "Snapshot 2357. Das
+    // aktuelle" completes one line and "Root …" starts the next — and
+    // the reflowed banner keeps the pre-round line count (the scroll
+    // budget).  The measured 5-line shape window is [220, 236) px, so
+    // the value sits mid-window for font-metric tolerance; the cap is
+    // scale-robust: the font and the cap both scale with DPI, so the
+    // per-line phrase break holds across scales.
+    static constexpr int kRebootBannerLabelComfortShare = 228;
+
+    // The breathing-room margin between the label row and the reflowed
+    // button row (the user: the button row must not hug the label line).
+    // Applied only in the reflowed form, on top of the grid's own row
+    // spacing (8 px) — the all-inline stage keeps the tight single row.
+    static constexpr int kRebootBannerRowGap = 6;
 
     RebootBannerReflow(QWidget *host, QGridLayout *grid, QWidget *label,
                        const QList<QWidget *> &rowButtons, QWidget *wrapButton)
@@ -2284,10 +2298,12 @@ private:
         return sum;
     }
 
-    // The measured fit requirement for a stage: the wider of the two rows'
-    // needs, where the label's row-0 share is the comfortable constant
-    // (its own hint is the bounded natural width and would never allow a
-    // single row to wrap) and the buttons keep their FULL hints.
+    // The measured fit requirement for a stage: the label's row-0 share
+    // is the comfortable constant (its own hint is the bounded natural
+    // width and would never allow a single row to wrap) and the buttons
+    // keep their FULL hints.  Stage 0 = the all-inline row; stage 1 =
+    // the reflowed two-row form (label + Reboot Now on row 0, the ONE
+    // right-anchored Later + Cancel row below).
     int requirement(int stage) const
     {
         if (!m_label || m_rowButtons.size() < 2) {
@@ -2300,14 +2316,9 @@ private:
         case 0:
             return spacing + kRebootBannerLabelComfortShare
                 + hintSum({nowButton, laterButton, m_wrapButton});
-        case 1:
-            return qMax(spacing + kRebootBannerLabelComfortShare
-                            + hintSum({nowButton, laterButton}),
-                        hintSum({m_wrapButton}));
         default:
-            return qMax(spacing + kRebootBannerLabelComfortShare
-                            + hintSum({nowButton}),
-                        hintSum({laterButton, m_wrapButton}));
+            return spacing + kRebootBannerLabelComfortShare
+                + hintSum({nowButton});
         }
     }
 
@@ -2318,18 +2329,13 @@ private:
             const QMargins margins = m_grid->contentsMargins();
             available -= qMax(0, margins.left()) + qMax(0, margins.right());
         }
-        // The stages: 0 = single row, 1 = Cancel alone below Later,
-        // 2 = Later + Cancel below (the 480-px floor).  The requirements
-        // are monotone decreasing, so the first fitting stage wins and the
-        // fallback is the last (smallest) stage — the best-split rule.
-        int fallback = 0;
-        for (int stage = 0; stage <= 2; ++stage) {
-            if (requirement(stage) + 8 <= available) {
-                return stage;
-            }
-            fallback = stage;
-        }
-        return fallback;
+        // The stages: 0 = the single all-inline row, 1 = the reflowed
+        // two-row form (label + Reboot Now on row 0, Later + Cancel on
+        // the one right-anchored row below — never a third row).  The
+        // requirements are monotone decreasing, so the first fitting
+        // stage wins and the fallback is the reflowed form — the
+        // best-split rule.
+        return requirement(0) + 8 <= available ? 0 : 1;
     }
 
     // Empties one row container's layout: the widgets are only removed
@@ -2359,41 +2365,45 @@ private:
         m_stage = stage;
         clearRow(m_row0Layout);
         clearRow(m_row1Layout);
-        // Row 0 always: [label(stretch)][Reboot Now][Later?] — the label
-        // absorbs the row's slack so the text wraps there (the stretch
-        // item, no alignment — the T3.3 fill rule), the buttons keep
-        // their full hints, vertically centered against the label.
-        m_row0Layout->addWidget(m_label, 1);
         auto addCentered = [this](QHBoxLayout *row, QWidget *widget) {
             if (widget) {
                 row->addWidget(widget, 0, Qt::AlignVCenter);
             }
         };
-        addCentered(m_row0Layout, m_rowButtons.at(0));
-        // A hidden row container collapses in the grid (no reserved row).
+        // A hidden row container collapses in the grid (no reserved row);
+        // the breathing margin exists only in the reflowed form.
         m_row1->setVisible(stage > 0);
-        switch (stage) {
-        case 0:
-            // The single row: Later + Cancel join the label row.
+        m_row1Layout->setContentsMargins(
+            0, stage > 0 ? kRebootBannerRowGap : 0, 0, 0);
+        if (stage == 0) {
+            // The tight single row: the label absorbs the row's slack so
+            // the text wraps there (the stretch item, no alignment — the
+            // T3.3 fill rule), Reboot Now + Later + Cancel keep their
+            // full hints beside it, vertically centered against the
+            // label.
+            m_label->setMinimumWidth(0);
+            m_label->setMaximumWidth(QWIDGETSIZE_MAX);
+            m_row0Layout->addWidget(m_label, 1);
+            addCentered(m_row0Layout, m_rowButtons.at(0));
             addCentered(m_row0Layout, m_rowButtons.at(1));
             addCentered(m_row0Layout, m_wrapButton);
-            break;
-        case 1:
-            // Cancel alone on its own right-anchored row below Later.
-            addCentered(m_row0Layout, m_rowButtons.at(1));
-            m_row1Layout->addStretch(1);
-            addCentered(m_row1Layout, m_wrapButton);
-            break;
-        default:
-            // The 480-px floor: Later joins Cancel on the right-anchored
-            // row below (the pinned-right pattern — the trailing Cancel
-            // hugs the frame's inner right edge), so the label keeps its
-            // comfortable share and its row count absorbs the added row.
-            m_row1Layout->addStretch(1);
-            addCentered(m_row1Layout, m_rowButtons.at(1));
-            addCentered(m_row1Layout, m_wrapButton);
-            break;
+            return;
         }
+        // The reflowed two-row form (exactly two rows — never a third):
+        // row 0 = the label pinned to its comfort share (the measured
+        // natural-phrase wrap width; the trailing stretch absorbs the
+        // row's slack) + Reboot Now right after it; row 1 = Later +
+        // Cancel on the ONE right-anchored row below (the pinned-right
+        // pattern — the trailing Cancel hugs the frame's inner right
+        // edge), under the breathing margin.
+        m_label->setMinimumWidth(kRebootBannerLabelComfortShare);
+        m_label->setMaximumWidth(kRebootBannerLabelComfortShare);
+        m_row0Layout->addWidget(m_label, 0);
+        addCentered(m_row0Layout, m_rowButtons.at(0));
+        m_row0Layout->addStretch(1);
+        m_row1Layout->addStretch(1);
+        addCentered(m_row1Layout, m_rowButtons.at(1));
+        addCentered(m_row1Layout, m_wrapButton);
     }
 
     QWidget *m_host = nullptr;
