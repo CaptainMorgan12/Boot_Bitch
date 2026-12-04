@@ -9779,7 +9779,7 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
         <location filename="../src/MainWindow.cpp" line="30595"/>
         <location filename="../src/MainWindow.cpp" line="30657"/>
         <source>Run All</source>
-        <translation>Tutti</translation>
+        <translation>Esegui tutto</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9722"/>
@@ -9832,7 +9832,7 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Eseguire diagnostica</translation>
+        <translation>Diagnostica</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -10010,7 +10010,7 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Riavvia ora</translation>
+        <translation>Riavvia</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10456,7 +10456,7 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Copia e verifica</translation>
+        <translation>Copia</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10558,7 +10558,7 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Salva con nome…</translation>
+        <translation>Salva…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -15770,7 +15770,7 @@ L&apos;ospite in esecuzione è ricontrollato in modo indipendente e rifiutato da
         <location filename="../src/MainWindow.cpp" line="37170"/>
         <location filename="../src/MainWindow.cpp" line="37179"/>
         <source>Run Repair</source>
-        <translation>Eseguire la riparazione</translation>
+        <translation>Riparazione</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37197"/>

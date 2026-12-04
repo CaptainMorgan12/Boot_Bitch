@@ -9645,7 +9645,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="9411"/>
         <source>Details</source>
-        <translation>Einzelheiten</translation>
+        <translation>Details</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9413"/>
@@ -9662,7 +9662,7 @@ Paket: %1
         <location filename="../src/MainWindow.cpp" line="9424"/>
         <location filename="../src/MainWindow.cpp" line="15352"/>
         <source>Make Default</source>
-        <translation>Als Standard festlegen</translation>
+        <translation>Als Standard</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9441"/>
@@ -9919,7 +9919,7 @@ Paket: %1
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Diagnose ausführen</translation>
+        <translation>Diagnose</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -15827,7 +15827,7 @@ Der laufende Host wird unabhängig überprüft und vom privilegierten Helfer abg
         <location filename="../src/MainWindow.cpp" line="37170"/>
         <location filename="../src/MainWindow.cpp" line="37179"/>
         <source>Run Repair</source>
-        <translation>Reparatur ausführen</translation>
+        <translation>Reparatur</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37197"/>

@@ -9367,7 +9367,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>Spustit vybrané opravy</translation>
+        <translation>Vybrané opravy</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -9575,7 +9575,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9424"/>
         <location filename="../src/MainWindow.cpp" line="15352"/>
         <source>Make Default</source>
-        <translation>Vytvořit výchozí</translation>
+        <translation>Jako výchozí</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9441"/>
@@ -9832,7 +9832,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Spustit diagnostiku</translation>
+        <translation>Diagnostika</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -10456,7 +10456,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Kopírovat a ověřovat</translation>
+        <translation>Kopírovat</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10558,7 +10558,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Uložit jako…</translation>
+        <translation>Uložit…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>

@@ -9919,7 +9919,7 @@ Paquete: %1
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Ejecutar diagnóstico</translation>
+        <translation>Diagnóstico</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -10097,7 +10097,7 @@ Paquete: %1
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Reiniciar ahora</translation>
+        <translation>Reiniciar</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10543,7 +10543,7 @@ Paquete: %1
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Copiar y verificar</translation>
+        <translation>Copiar</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10645,7 +10645,7 @@ Paquete: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Guardar como…</translation>
+        <translation>Guardar…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -15827,7 +15827,7 @@ El anfitrión en marcha es re-controlado independientemente y rechazado por el a
         <location filename="../src/MainWindow.cpp" line="37170"/>
         <location filename="../src/MainWindow.cpp" line="37179"/>
         <source>Run Repair</source>
-        <translation>Ejecutar la reparación</translation>
+        <translation>Reparación</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37197"/>

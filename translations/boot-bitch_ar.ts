@@ -9367,7 +9367,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>إجراء إصلاحات مختارة</translation>
+        <translation>الإصلاحات المختارة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -9779,7 +9779,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="30595"/>
         <location filename="../src/MainWindow.cpp" line="30657"/>
         <source>Run All</source>
-        <translation>اركضوا</translation>
+        <translation>تشغيل الكل</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9722"/>
@@ -9832,7 +9832,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>تشغيل التشخيص</translation>
+        <translation>التشخيص</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -9880,7 +9880,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>تشغيل إصلاح كامل</translation>
+        <translation>الإصلاح الكامل</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -10456,7 +10456,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>النسخ والتصديق</translation>
+        <translation>نسخ</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10558,7 +10558,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Save As…</translation>
+        <translation>حفظ…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>

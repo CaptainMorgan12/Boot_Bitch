@@ -9367,7 +9367,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>Execută reparațiile selectate</translation>
+        <translation>Reparațiile selectate</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -9832,7 +9832,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Rulează diagnosticul</translation>
+        <translation>Diagnostic</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -10010,7 +10010,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Repornește acum</translation>
+        <translation>Repornește</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10456,7 +10456,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Copiază și verifică</translation>
+        <translation>Copiază</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10558,7 +10558,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Salvează As…</translation>
+        <translation>Salvează…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -15770,7 +15770,7 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
         <location filename="../src/MainWindow.cpp" line="37170"/>
         <location filename="../src/MainWindow.cpp" line="37179"/>
         <source>Run Repair</source>
-        <translation>Execută reparații</translation>
+        <translation>Reparație</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37197"/>

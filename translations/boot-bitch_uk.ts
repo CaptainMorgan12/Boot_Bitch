@@ -9558,7 +9558,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9411"/>
         <source>Details</source>
-        <translation>Детальніше</translation>
+        <translation>Деталі</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9413"/>
@@ -10456,7 +10456,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Копіювати та перевірити</translation>
+        <translation>Копіювати</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10558,7 +10558,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Зберегти як…</translation>
+        <translation>Зберегти…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>

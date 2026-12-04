@@ -9411,7 +9411,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>Kør markerede gentagelser</translation>
+        <translation>Valgte reparationer</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -9619,7 +9619,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9424"/>
         <location filename="../src/MainWindow.cpp" line="15352"/>
         <source>Make Default</source>
-        <translation>Lav standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9441"/>
@@ -9876,7 +9876,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Kør diagnostisk</translation>
+        <translation>Kjør diagnose</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -9924,7 +9924,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Kør fuld reparation</translation>
+        <translation>Fuld reparation</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -10029,7 +10029,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Kør værktøj</translation>
+        <translation>Kør</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -10054,7 +10054,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Genstart nu</translation>
+        <translation>Genstart</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10500,7 +10500,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Kopiér og verificer</translation>
+        <translation>Kopiér</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10602,7 +10602,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Gem som…</translation>
+        <translation>Gem…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>

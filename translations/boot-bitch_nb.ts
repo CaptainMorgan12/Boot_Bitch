@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>Kjør valgte reparasjoner</translation>
+        <translation>Valgte reparasjoner</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -7358,7 +7358,7 @@
         <location filename="../src/MainWindow.cpp" line="9424"/>
         <location filename="../src/MainWindow.cpp" line="15352"/>
         <source>Make Default</source>
-        <translation>Gjør standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9426"/>
@@ -7636,7 +7636,7 @@
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Kjør diagnostisk</translation>
+        <translation>Kjør diagnose</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9839"/>
@@ -7711,7 +7711,7 @@
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Kjør full reparasjon</translation>
+        <translation>Full reparasjon</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10089"/>
@@ -7859,7 +7859,7 @@
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Kjøreverktøy</translation>
+        <translation>Kjør</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -9592,7 +9592,7 @@ I ventetiden ble endringer holdt slik at du kan prøve igjen. Full hjelpeutgang 
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Kopier og verifiser</translation>
+        <translation>Kopier</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -9723,7 +9723,7 @@ I ventetiden ble endringer holdt slik at du kan prøve igjen. Full hjelpeutgang 
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Lagre som…</translation>
+        <translation>Lagre…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>

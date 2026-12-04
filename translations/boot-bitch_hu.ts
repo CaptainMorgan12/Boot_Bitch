@@ -8464,7 +8464,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="19260"/>
         <source>Try Again</source>
-        <translation>Próbálja újra!</translation>
+        <translation>Próbálja újra</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19267"/>
@@ -9779,7 +9779,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="30595"/>
         <location filename="../src/MainWindow.cpp" line="30657"/>
         <source>Run All</source>
-        <translation>Futtatás</translation>
+        <translation>Összes futtatása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9722"/>
@@ -9832,7 +9832,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Diagnosztikai futtatás</translation>
+        <translation>Diagnosztika</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -10068,7 +10068,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10547"/>
         <source>Roll Back to Selected</source>
-        <translation>Roll Back to Selected</translation>
+        <translation>Kijelölt visszaállítása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10689"/>
@@ -10456,7 +10456,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Másolás és ellenőrzés</translation>
+        <translation>Másolás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10558,7 +10558,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Mentés másként…</translation>
+        <translation>Mentés…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -15765,7 +15765,7 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
         <location filename="../src/MainWindow.cpp" line="37170"/>
         <location filename="../src/MainWindow.cpp" line="37179"/>
         <source>Run Repair</source>
-        <translation>Javítás futtatása</translation>
+        <translation>Javítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37197"/>

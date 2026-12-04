@@ -9411,7 +9411,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>Kör valda reparationer</translation>
+        <translation>Valda reparationer</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -9619,7 +9619,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9424"/>
         <location filename="../src/MainWindow.cpp" line="15352"/>
         <source>Make Default</source>
-        <translation>Gör standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9441"/>
@@ -9876,7 +9876,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Kör Diagnostic</translation>
+        <translation>Kör diagnostik</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -9924,7 +9924,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Kör full reparation</translation>
+        <translation>Fullständig reparation</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -10029,7 +10029,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Kör verktyg</translation>
+        <translation>Kör</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -10054,7 +10054,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Starta om nu</translation>
+        <translation>Starta om</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10457,7 +10457,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13494"/>
         <location filename="../src/MainWindow.cpp" line="24881"/>
         <source>Run Command</source>
-        <translation>Run Command</translation>
+        <translation>Kör kommando</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13496"/>
@@ -10500,7 +10500,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Kopiera och verifiera</translation>
+        <translation>Kopiera</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10602,7 +10602,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Spara som…</translation>
+        <translation>Spara…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>

@@ -9662,7 +9662,7 @@ Paquet: %1
         <location filename="../src/MainWindow.cpp" line="9424"/>
         <location filename="../src/MainWindow.cpp" line="15352"/>
         <source>Make Default</source>
-        <translation>Définir par défaut</translation>
+        <translation>Par défaut</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9441"/>
@@ -9919,7 +9919,7 @@ Paquet: %1
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Exécuter un diagnostic</translation>
+        <translation>Diagnostic</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -10543,7 +10543,7 @@ Paquet: %1
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Copier et vérifier</translation>
+        <translation>Copier</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10645,7 +10645,7 @@ Paquet: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Enregistrer sous…</translation>
+        <translation>Enregistrer…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -15827,7 +15827,7 @@ L&apos;hôte en course est revérifié et refusé par l&apos;assistant privilég
         <location filename="../src/MainWindow.cpp" line="37170"/>
         <location filename="../src/MainWindow.cpp" line="37179"/>
         <source>Run Repair</source>
-        <translation>Exécuter la réparation</translation>
+        <translation>Réparation</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37197"/>

@@ -9367,7 +9367,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>Run Seçilmiş Onarımlar</translation>
+        <translation>Seçilmiş Onarımlar</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -9779,7 +9779,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="30595"/>
         <location filename="../src/MainWindow.cpp" line="30657"/>
         <source>Run All</source>
-        <translation>Run All Run</translation>
+        <translation>Tümünü Çalıştır</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9722"/>
@@ -9832,7 +9832,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Tanılama çalıştır</translation>
+        <translation>Tanılama</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -9880,7 +9880,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Run Full Repair</translation>
+        <translation>Tam Onarım</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -10413,7 +10413,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13494"/>
         <location filename="../src/MainWindow.cpp" line="24881"/>
         <source>Run Command</source>
-        <translation>Run Komutanlığı</translation>
+        <translation>Komut Çalıştır</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13496"/>
@@ -10450,13 +10450,13 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13624"/>
         <source>Preview Changes</source>
-        <translation>Preview Changes</translation>
+        <translation>Değişiklikleri Önizle</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13625"/>
         <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Copy and Verify</source>
-        <translation>Kopyalama ve Doğrulama</translation>
+        <translation>Kopyala</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13628"/>
@@ -10558,7 +10558,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Save As…</translation>
+        <translation>Kaydet…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -15770,7 +15770,7 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
         <location filename="../src/MainWindow.cpp" line="37170"/>
         <location filename="../src/MainWindow.cpp" line="37179"/>
         <source>Run Repair</source>
-        <translation>Run Repair</translation>
+        <translation>Onarımı Çalıştır</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37197"/>

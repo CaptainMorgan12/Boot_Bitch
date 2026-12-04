@@ -34,7 +34,6 @@ Boots	Bootverhalten	Démarrage	Arranque
 Drive	Laufwerk	Lecteur	Disco
 Save	Speichern	Enregistrer	Guardar
 Load Entries	Einträge laden	Charger les entrées	Cargar entradas
-Run All	Alle ausführen	Tout exécuter	Ejecutar todo
 Close	Schließen	Fermer	Cerrar
 Cancel	Abbrechen	Annuler	Cancelar
 Remove	Entfernen	Supprimer	Quitar
@@ -57,19 +56,21 @@ Write	Schreiben	Écrire	Escribir
 Repair Missing Homes	Fehlende Homes reparieren	Réparer les dossiers personnels manquants	Reparar carpetas personales faltantes
 
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
+Run All	Alle ausführen	Tout exécuter	Ejecutar todo		모두 실행	تشغيل الكل					Összes futtatása	Esegui tutto								Запустить все		Tümünü Çalıştır
+Run Repair	Reparatur	Réparation	Reparación		수리 실행						Javítás	Riparazione			Reparatie		Naprawa	Reparação	Reparație			Onarımı Çalıştır	修复
 Create Snapshot	Snapshot Erstellen		Crear Snapshot			إنشاء Snapshot	Vytvořit Snapshot	Opret Snapshot	Δημιουργία Snapshot	Luo Snapshot	Snapshot létrehozása	Crea Snapshot	Snapshot を作成					Criar Snapshot	Creează Snapshot	Создать Snapshot		Snapshot Oluştur	创建 Snapshot
 Load Snapshots	Snapshots laden	Charger les Snapshots	Cargar Snapshots	Завантажити Snapshots	Snapshot 로드		Načíst Snapshots	Indlæs Snapshots	Φόρτωση Snapshots	Lataa Snapshots		Carica Snapshots	Snapshot をロード	Last inn Snapshots		Last inn Snapshots	Wczytaj Snapshots	Carregar Snapshots	Încarcă Snapshots		Ladda Snapshots		加载 Snapshot
-Roll Back to Selected	Auswahl zurückrollen			Відкат до вибраного	선택 롤백	التراجع إلى المحدد						Torna alla selezione	選択項目にロールバック		Terug naar geselecteerde					Откат к выбранному		Seçilene geri al	回滚到所选项目
+Roll Back to Selected	Auswahl zurückrollen			Відкат до вибраного	선택 롤백	التراجع إلى المحدد					Kijelölt visszaállítása	Torna alla selezione	選択項目にロールバック		Terug naar geselecteerde		Cofnij do wybranego			Откат к выбранному		Seçilene geri al	回滚到所选项目
 Inspect Selected				Перевірити вибраний	선택 항목 검사						Kijelölt vizsgálata	Ispeziona selezionato	選択した項目を検査							Проверить выбранный	Inspektera vald	Seçileni İncele	检查所选
 Delete Selected	Auswahl löschen	Supprimer la sélection	Eliminar selección	Видалити вибране	선택 삭제	حذف المحدد					Kijelölt törlése	Elimina selezionato	選択を削除									Seçileni Sil	删除所选
-Preview Changes	Änderungsvorschau			Перегляд змін		معاينة التغييرات						Anteprima modifiche		Forhåndsvis endringer		Forhåndsvis endringer		Pré-visualizar alterações		Предпросмотр изменений
-Run Full Repair	Vollständige Reparatur	Réparation complète	Reparación completa	Повний ремонт			Kompletní oprava		Πλήρης επισκευή		Teljes javítás	Riparazione completa			Volledige reparatie		Pełna naprawa	Reparação completa	Reparații complete	Полный ремонт
-Run Selected Repairs	Ausgewählte Reparaturen	Réparations sélectionnées	Reparaciones seleccionadas								Kiválasztott javítások	Riparazioni selezionate			Geselecteerde reparaties
-Reboot Now	Neu starten	Redémarrer		Перезавантажити		إعادة التشغيل			Επανεκκίνηση	Käynnistä uudelleen	Újraindítás			Start på nytt	Opnieuw opstarten	Start på nytt	Uruchom ponownie		Repornește acum	Перезагрузить		Yeniden başlat
-Save As…	Speichern…			Зберегти як…	다른 이름으로 저장…		Uložit jako…	Gem som…		Tallenna nimellä…	Mentés másként…	Salva con nome…	名前を付けて保存…	Lagre som…	Opslaan als…	Lagre som…	Zapisz jako…	Guardar como…		Сохранить как…	Spara som…
-Copy and Verify	Kopieren
-Run Tool	Ausführen	Exécuter	Ejecutar	Запустити			Spustit		Εκτέλεση	Suorita	Futtatás	Esegui			Uitvoeren		Uruchom	Executar	Rulează	Запустить		Çalıştır
-Make Default			Predeterminado			تعيين كافتراضي														По умолчанию		Varsayılan yap
+Preview Changes	Änderungsvorschau			Перегляд змін	변경 사항 미리 보기	معاينة التغييرات				Esikatselu		Anteprima modifiche	変更のプレビュー	Forhåndsvis endringer	Voorbeeld van wijzigingen	Forhåndsvis endringer		Pré-visualizar alterações		Предпросмотр изменений		Değişiklikleri Önizle
+Run Full Repair	Vollständige Reparatur	Réparation complète	Reparación completa	Повний ремонт	전체 수리	الإصلاح الكامل	Kompletní oprava	Fuld reparation	Πλήρης επισκευή	Täysi korjaus	Teljes javítás	Riparazione completa	完全な修理	Full reparasjon	Volledige reparatie	Full reparasjon	Pełna naprawa	Reparação completa	Reparații complete	Полный ремонт	Fullständig reparation	Tam Onarım	完整修复
+Run Selected Repairs	Ausgewählte Reparaturen	Réparations sélectionnées	Reparaciones seleccionadas		선택된 수리	الإصلاحات المختارة	Vybrané opravy	Valgte reparationer	Επιλεγμένες επισκευές	Valitut korjaukset	Kiválasztott javítások	Riparazioni selezionate	選択された修理	Valgte reparasjoner	Geselecteerde reparaties	Valgte reparasjoner	Wybrane naprawy	Reparos selecionados	Reparațiile selectate	Выбранные ремонты	Valda reparationer	Seçilmiş Onarımlar	选中的修复
+Reboot Now	Neu starten	Redémarrer	Reiniciar	Перезавантажити	다시 시작	إعادة التشغيل		Genstart	Επανεκκίνηση	Käynnistä uudelleen	Újraindítás	Riavvia	再起動	Start på nytt	Opnieuw opstarten	Start på nytt	Uruchom ponownie	Reiniciar	Repornește	Перезагрузить	Starta om	Yeniden başlat	重启
+Save As…	Speichern…	Enregistrer…	Guardar…	Зберегти…	저장…	حفظ…	Uložit…	Gem…	Αποθήκευση…	Tallenna…	Mentés…	Salva…	保存…	Lagre…	Opslaan…	Lagre…	Zapisz…	Guardar…	Salvează…	Сохранить…	Spara…	Kaydet…	保存…
+Copy and Verify	Kopieren	Copier	Copiar	Копіювати	복사	نسخ	Kopírovat	Kopiér	Αντιγραφή	Kopioi	Másolás	Copia	コピー	Kopier	Kopiëren	Kopier	Kopiuj	Copiar	Copiază	Копировать	Kopiera	Kopyala	复制
+Run Tool	Ausführen	Exécuter	Ejecutar	Запустити			Spustit	Kør	Εκτέλεση	Suorita	Futtatás	Esegui		Kjør	Uitvoeren	Kjør	Uruchom	Executar	Rulează	Запустить	Kör	Çalıştır
+Make Default	Als Standard	Par défaut	Predeterminado			تعيين كافتراضي	Jako výchozí	Standard		Oletus			デフォルト	Standard	Standaard	Standard				По умолчанию	Standard	Varsayılan yap
 Enable	Aktivieren				사용						Engedélyezés	Abilita	有効化							Включить
 Refresh	Aktualisieren	Actualiser	Actualizar	Оновити															Actualizează
 Up	Hoch											Su						Subir					向上
@@ -90,8 +91,8 @@ Exit Host Maintenance				Вийти з обслуговування хоста	�
 Authorize	Autorisieren	Autoriser	Autorizar									Autorizza		Autoriser		Autoriser				Авторизовать	Auktorisera
 Refresh Capabilities			Actualizar capacidades	Оновити можливості	기능 새로 고침						Képességek frissítése
 Refresh Devices				Оновити пристрої													Odśwież urządzenia		Actualizează dispozitivele
-Run Diagnostic					진단 실행								診断を実行							Запустить диагностику		Tanılama çalıştır
-Run Command						تشغيل الأمر												Executar comando
+Run Diagnostic	Diagnose	Diagnostic	Diagnóstico		진단 실행	التشخيص	Diagnostika	Kjør diagnose	Διαγνωστικό	Diagnostiikka	Diagnosztika	Diagnostica	診断を実行	Kjør diagnose	Diagnose	Kjør diagnose	Diagnostyka	Diagnóstico	Diagnostic	Диагностика	Kör diagnostik	Tanılama	诊断
+Run Command						تشغيل الأمر												Executar comando		Запустить команду	Kör kommando	Komut Çalıştır
 Load Menu			Cargar menú									Carica menu						Carregar menu
 Edit Target File												Modifica file di destinazione
 EFI-/UKI Restore	EFI-/UKI wiederherstellen	Restaurer EFI-/UKI	Restaurar EFI-/UKI		EFI-/UKI 복원
@@ -99,7 +100,7 @@ Add Note	Notiz hinzufügen	Ajouter une note	Añadir nota															Adicionar
 Choose Path…											Útvonal választása…
 Delete session log			Eliminar registro de sesión
 New Session Log			Nuevo registro de sesión
-Try Again	Erneut versuchen	Réessayer	Reintentar				Zkusit znovu		Προσπάθησε ξανά
+Try Again	Erneut versuchen	Réessayer	Reintentar				Zkusit znovu		Προσπάθησε ξανά		Próbálja újra
 Save Results…											Eredmények mentése…	Salva risultati…								Сохранить результаты…
 Copy Results					결과 복사													Copiar resultados
 Browse…				Перегляд…					Περιήγηση…

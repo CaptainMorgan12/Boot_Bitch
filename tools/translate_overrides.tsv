@@ -745,7 +745,7 @@ Delete Boot%1 (%2)						حذف Boot%1 (%2)
 Deleted prior session log %1.						حُذف سجل الجلسة السابقة %1.
 Deletion of Boot%1 cancelled (still pending until Save).						أُلغي حذف Boot%1 (ما زال معلقاً حتى الحفظ).
 Description		Description			설명				Περιγραφή									Descrição
-Details					세부 정보
+Details	Details			Деталі	세부 정보
 Detected %1 EFI-stub firmware entry(ies) on the selected ESP (%2); reconciling firmware state without file synthesis.					선택한 ESP(%2)에서 %1개의 EFI-스텁 펌웨어 항목을 감지했습니다. 파일 합성 없이 펌웨어 상태를 조정합니다.																	Seçilen ESP (%2) üzerinde %1 EFI-stub ürün yazılımı girdisi tespit edildi; dosya sentezi olmadan ürün yazılımı durumu uzlaştırılıyor.
 Detected Alpine OpenRC display manager: %1 (%2)																						Algılanan Alpine OpenRC görüntü yöneticisi: %1 (%2)
 Detected boot chain (read-only):													検出されたブートチェーン(読み取り専用):									Kaldırılmış önyükleme zinciri (yalnızca): tespit
