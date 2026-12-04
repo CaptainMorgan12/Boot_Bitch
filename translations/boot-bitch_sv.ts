@@ -9721,7 +9721,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Valda driv detaljer</translation>
+        <translation>Detaljer för vald enhet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

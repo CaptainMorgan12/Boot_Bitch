@@ -9677,7 +9677,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Vybrané údaje o řízení</translation>
+        <translation>Podrobnosti o vybraném disku</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

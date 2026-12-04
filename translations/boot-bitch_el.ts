@@ -9677,7 +9677,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Επιλεγμένες λεπτομέρειες κίνησης</translation>
+        <translation>Επιλεγμένες λεπτομέρειες δίσκου</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

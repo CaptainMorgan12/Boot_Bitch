@@ -9677,7 +9677,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Kiválasztott vezetési adatok</translation>
+        <translation>Kiválasztott meghajtó részletei</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

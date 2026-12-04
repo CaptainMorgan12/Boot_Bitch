@@ -9677,7 +9677,7 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Dati di unità selezionati</translation>
+        <translation>Dettagli dell&apos;unità selezionata</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

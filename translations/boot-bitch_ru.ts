@@ -9677,7 +9677,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Выбранные детали диска</translation>
+        <translation>Подробности о выбранном диске</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

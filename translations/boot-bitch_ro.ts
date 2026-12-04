@@ -9677,7 +9677,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Detalii de unitate selectate</translation>
+        <translation>Detalii despre unitatea selectată</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

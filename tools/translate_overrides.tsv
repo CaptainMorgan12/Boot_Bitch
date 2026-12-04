@@ -180,7 +180,6 @@ Passphrase not accepted	Passphrase nicht akzeptiert	Phrase secrète non accepté
 Already Unlocked	Bereits entsperrt	Déjà déverrouillé	Ya desbloqueado
 Unlock required before selection	Vor der Auswahl muss entsperrt werden	Déverrouillage requis avant la sélection	Se requiere desbloquear antes de seleccionar
 Committed target: none	Festgelegtes Ziel: keines	Cible validée : aucune	Destino confirmado: ninguno
-Selected drive details	Details des ausgewählten Laufwerks	Détails du lecteur sélectionné	Detalles del disco seleccionado
 Selected diagnostic	Ausgewählte Diagnose	Diagnostic sélectionné	Diagnóstico seleccionado
 Selected tool	Ausgewähltes Werkzeug	Outil sélectionné	Herramienta seleccionada
 Diagnostic checks	Diagnoseprüfungen	Vérifications de diagnostic	Verificaciones de diagnóstico
@@ -607,6 +606,7 @@ Boot Bitch не може гарантувати, що дані не буде в�
 Під час перезавантаження хоста всі користувачі виходять із системи, а незбережену роботу буде втрачено. Перезавантаження ніколи не є автоматичним."
 # --- round 110: the all-catalog translation sweep ---
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
+Selected drive details	Details des ausgewählten Laufwerks	Détails du lecteur sélectionné	Detalles del disco seleccionado	Деталі вибраного диска	선택된 드라이브 세부 정보		Podrobnosti o vybraném disku	Detaljer for valgt drev	Επιλεγμένες λεπτομέρειες δίσκου	Valitun aseman yksityiskohdat	Kiválasztott meghajtó részletei	Dettagli dell'unità selezionata		Detaljer for valgt stasjon		Detaljer for valgt stasjon		Detalhes da unidade selecionada	Detalii despre unitatea selectată	Подробности о выбранном диске	Detaljer för vald enhet
  · ▪ %1 not checked — %2										 · ▪ %1 ei tarkistettu — %2					 · ▪ %1 niet aangevinkt — %2				 · ▪ %1 nu a fost verificat — %2
  · ▪ %1 not run — %2															 · ▪ %1 niet uitgevoerd — %2				 · ▪ %1 nu a fost rulat — %2
  — no repair was needed; cached diagnostics remain valid.										 — korjausta ei tarvittu; välimuistissa olevat diagnoosit pysyvät voimassa.

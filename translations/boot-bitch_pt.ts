@@ -9677,7 +9677,7 @@ Estado: indisponível — diagnóstico em falta: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Detalhes selecionados da unidade</translation>
+        <translation>Detalhes da unidade selecionada</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

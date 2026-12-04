@@ -9721,7 +9721,7 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Valitut aseman tiedot</translation>
+        <translation>Valitun aseman yksityiskohdat</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

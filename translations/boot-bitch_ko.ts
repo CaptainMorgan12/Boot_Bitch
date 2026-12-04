@@ -9677,7 +9677,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>선택된 드라이브 세부사항</translation>
+        <translation>선택된 드라이브 세부 정보</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

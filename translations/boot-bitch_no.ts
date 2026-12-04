@@ -9721,7 +9721,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Utvalgte kjøredetaljer</translation>
+        <translation>Detaljer for valgt stasjon</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>

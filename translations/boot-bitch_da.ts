@@ -9721,7 +9721,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Selected drive details</source>
-        <translation>Udvalgte drev</translation>
+        <translation>Detaljer for valgt drev</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9608"/>
