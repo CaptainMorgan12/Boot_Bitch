@@ -2178,6 +2178,237 @@ private:
     QHBoxLayout *m_row1Layout = nullptr;
 };
 
+// The Snapshots-tab host reboot banner reflows like the other responsive
+// rows: the wrapped label + Reboot Now + Later share row 0; the Cancel
+// button joins row 0 while the single-row form can fit (the measured fit
+// rule below) and otherwise wraps to its own RIGHT-ANCHORED row below
+// Later (the round-219 per-row-container shape: [stretch][Cancel]).
+// The fit test measures BOTH sides — the three buttons' FULL size hints
+// AND the label's comfortable minimum share (the repair banner's label
+// share at the 480-px floor, the reference) — against the frame's inner
+// width, so the wrap fires EARLIER than the absolute fit minimum and the
+// label never falls into the narrow-column squeezed wrap.  The wrap is
+// STAGED (the StagedButtonRowReflow pattern): stage 1 drops only Cancel;
+// at the 480-px floor — where even [label][Reboot Now][Later] cannot give
+// the label its comfortable share — stage 2 drops Later beside Cancel on
+// the right-anchored row below, so the label's row count absorbs the
+// added row (the label-wrap vs button-reflow trade; the scroll content
+// height never grows — the label stays the only vertical variable).
+// The re-placement runs on Resize/LayoutRequest/Show through the frame's
+// event filter (the T3.1 pattern); the state is monotone across a width
+// sweep.  Row 1 is hidden whenever it is unused, so the frame hugs the
+// active form exactly, and the shrinkable 64-px floor + ElidedPushButton
+// stay as the last-resort safety net on both rows.
+class RebootBannerReflow final : public QObject
+{
+public:
+    // The label's comfortable minimum share on the single row: the Repair
+    // banner's measured label share at the 480-px floor (de catalog,
+    // scale 1.0 — measured 163 px, rounded).  A wrapped label squeezed
+    // below this reads 2-3 words per line; the staged wrap guarantees at
+    // least this share at every width.
+    static constexpr int kRebootBannerLabelComfortShare = 160;
+
+    RebootBannerReflow(QWidget *host, QGridLayout *grid, QWidget *label,
+                       const QList<QWidget *> &rowButtons, QWidget *wrapButton)
+        : QObject(host)
+        , m_host(host)
+        , m_grid(grid)
+        , m_label(label)
+        , m_rowButtons(rowButtons)
+        , m_wrapButton(wrapButton)
+    {
+        // The per-row containers (round 219): the grid's single column
+        // carries them full-width; each container owns its row's HBox so
+        // the two rows can never share a column width.  The stretch column
+        // makes the containers fill the grid's width exactly.
+        m_row0 = new QWidget(host);
+        m_row0Layout = new QHBoxLayout(m_row0);
+        m_row0Layout->setContentsMargins(0, 0, 0, 0);
+        m_row0Layout->setSpacing(gridSpacing());
+        m_row1 = new QWidget(host);
+        m_row1Layout = new QHBoxLayout(m_row1);
+        m_row1Layout->setContentsMargins(0, 0, 0, 0);
+        m_row1Layout->setSpacing(gridSpacing());
+        m_grid->addWidget(m_row0, 0, 0);
+        m_grid->addWidget(m_row1, 1, 0);
+        m_grid->setColumnStretch(0, 1);
+        if (host) {
+            host->installEventFilter(this);
+        }
+        updatePlacement();
+    }
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (watched == m_host) {
+            switch (event->type()) {
+            case QEvent::Resize:
+            case QEvent::LayoutRequest:
+            case QEvent::Show:
+                updatePlacement();
+                break;
+            default:
+                break;
+            }
+        }
+        return QObject::eventFilter(watched, event);
+    }
+
+private:
+    int gridSpacing() const
+    {
+        if (!m_grid) {
+            return 6;
+        }
+        int spacing = m_grid->horizontalSpacing();
+        if (spacing < 0) {
+            spacing = m_grid->spacing();
+        }
+        return spacing < 0 ? 6 : spacing;
+    }
+
+    int hintSum(const QList<QWidget *> &widgets) const
+    {
+        int sum = 0;
+        for (QWidget *widget : widgets) {
+            if (!widget) {
+                continue;
+            }
+            if (sum > 0) {
+                sum += gridSpacing();
+            }
+            sum += widget->sizeHint().width();
+        }
+        return sum;
+    }
+
+    // The measured fit requirement for a stage: the wider of the two rows'
+    // needs, where the label's row-0 share is the comfortable constant
+    // (its own hint is the bounded natural width and would never allow a
+    // single row to wrap) and the buttons keep their FULL hints.
+    int requirement(int stage) const
+    {
+        if (!m_label || m_rowButtons.size() < 2) {
+            return 0;
+        }
+        const int spacing = gridSpacing();
+        QWidget *nowButton = m_rowButtons.at(0);
+        QWidget *laterButton = m_rowButtons.at(1);
+        switch (stage) {
+        case 0:
+            return spacing + kRebootBannerLabelComfortShare
+                + hintSum({nowButton, laterButton, m_wrapButton});
+        case 1:
+            return qMax(spacing + kRebootBannerLabelComfortShare
+                            + hintSum({nowButton, laterButton}),
+                        hintSum({m_wrapButton}));
+        default:
+            return qMax(spacing + kRebootBannerLabelComfortShare
+                            + hintSum({nowButton}),
+                        hintSum({laterButton, m_wrapButton}));
+        }
+    }
+
+    int pickStage() const
+    {
+        int available = m_host ? m_host->width() : 0;
+        if (m_grid) {
+            const QMargins margins = m_grid->contentsMargins();
+            available -= qMax(0, margins.left()) + qMax(0, margins.right());
+        }
+        // The stages: 0 = single row, 1 = Cancel alone below Later,
+        // 2 = Later + Cancel below (the 480-px floor).  The requirements
+        // are monotone decreasing, so the first fitting stage wins and the
+        // fallback is the last (smallest) stage — the best-split rule.
+        int fallback = 0;
+        for (int stage = 0; stage <= 2; ++stage) {
+            if (requirement(stage) + 8 <= available) {
+                return stage;
+            }
+            fallback = stage;
+        }
+        return fallback;
+    }
+
+    // Empties one row container's layout: the widgets are only removed
+    // (they keep living inside the container), the stretch spacer items
+    // deleted.
+    static void clearRow(QHBoxLayout *row)
+    {
+        while (row->count() > 0) {
+            QLayoutItem *item = row->takeAt(0);
+            if (item && !item->widget()) {
+                delete item;
+            }
+        }
+    }
+
+    void updatePlacement()
+    {
+        if (!m_grid || !m_label || !m_row0Layout || !m_row1Layout
+            || m_rowButtons.size() < 2) {
+            return;
+        }
+        const int stage = pickStage();
+        if (m_placed && m_stage == stage) {
+            return;
+        }
+        m_placed = true;
+        m_stage = stage;
+        clearRow(m_row0Layout);
+        clearRow(m_row1Layout);
+        // Row 0 always: [label(stretch)][Reboot Now][Later?] — the label
+        // absorbs the row's slack so the text wraps there (the stretch
+        // item, no alignment — the T3.3 fill rule), the buttons keep
+        // their full hints, vertically centered against the label.
+        m_row0Layout->addWidget(m_label, 1);
+        auto addCentered = [this](QHBoxLayout *row, QWidget *widget) {
+            if (widget) {
+                row->addWidget(widget, 0, Qt::AlignVCenter);
+            }
+        };
+        addCentered(m_row0Layout, m_rowButtons.at(0));
+        // A hidden row container collapses in the grid (no reserved row).
+        m_row1->setVisible(stage > 0);
+        switch (stage) {
+        case 0:
+            // The single row: Later + Cancel join the label row.
+            addCentered(m_row0Layout, m_rowButtons.at(1));
+            addCentered(m_row0Layout, m_wrapButton);
+            break;
+        case 1:
+            // Cancel alone on its own right-anchored row below Later.
+            addCentered(m_row0Layout, m_rowButtons.at(1));
+            m_row1Layout->addStretch(1);
+            addCentered(m_row1Layout, m_wrapButton);
+            break;
+        default:
+            // The 480-px floor: Later joins Cancel on the right-anchored
+            // row below (the pinned-right pattern — the trailing Cancel
+            // hugs the frame's inner right edge), so the label keeps its
+            // comfortable share and its row count absorbs the added row.
+            m_row1Layout->addStretch(1);
+            addCentered(m_row1Layout, m_rowButtons.at(1));
+            addCentered(m_row1Layout, m_wrapButton);
+            break;
+        }
+    }
+
+    QWidget *m_host = nullptr;
+    QGridLayout *m_grid = nullptr;
+    QWidget *m_label = nullptr;
+    QList<QWidget *> m_rowButtons;
+    QWidget *m_wrapButton = nullptr;
+    bool m_placed = false;
+    int m_stage = 0;
+    QWidget *m_row0 = nullptr;
+    QWidget *m_row1 = nullptr;
+    QHBoxLayout *m_row0Layout = nullptr;
+    QHBoxLayout *m_row1Layout = nullptr;
+};
+
 // Diagnostic log sections are tracked by (key, scope) so a newer result can
 // replace the previous section instead of accumulating duplicates. The
 // separator never appears in a key or scope label.
@@ -10387,25 +10618,33 @@ QWidget *MainWindow::buildSnapshotsPage()
     // + shrinkable floor stay as the round-219 safety net).
     // Banner unification (the user's decision, testing the host rollback
     // on Sparky): the stacked form was INCONSISTENT with the Repair tab's
-    // m_repairRebootBanner, so this banner is now the EXACT repair-banner
-    // shape — one QHBoxLayout (margins 10,8,10,8; spacing 8), the
-    // WrappedDialogLabel with the stretch-1 share (its bounded natural-
-    // width hint cannot claim the row for itself, the (Preferred, Minimum)
-    // policy + zero minimum width let it shrink inside the row, and the
-    // stretch hands it exactly the remaining width so the text wraps
-    // there), then the Reboot Now/Later/Cancel ElidedPushButtons
-    // right-aligned (Qt::AlignVCenter).  The real laid-out width drill
-    // (480 -> 1180 and back) is the acceptance gate: at the 480-px floor
-    // the label wraps within its stretch share to the measured row count,
-    // the shrinkable buttons stay fully visible and clickable, and the
-    // page scroll keeps everything reachable.  The round-231 history above
+    // m_repairRebootBanner, so this banner became the EXACT repair-banner
+    // shape — the WrappedDialogLabel with the stretch-1 share (its bounded
+    // natural-width hint cannot claim the row for itself, the (Preferred,
+    // Minimum) policy + zero minimum width let it shrink inside the row,
+    // and the stretch hands it exactly the remaining width so the text
+    // wraps there), then the Reboot Now/Later/Cancel ElidedPushButtons
+    // right-aligned (Qt::AlignVCenter).  The round-231 history above
     // stays as the dated record of why the stacked form was tried.
-    auto *rebootBannerLayout = new QHBoxLayout(m_hostRebootBanner);
+    // The Cancel reflow (the user's TUXEDO finding — at the 480-px floor
+    // the de-catalog buttons squeezed to their elision floor, "Abbre."):
+    // the banner now carries the measured dynamic reflow — row 0 keeps
+    // the wrapped label (stretch) + Reboot Now + Later; the Cancel button
+    // joins row 0 while the single-row form can fit (the label's
+    // comfortable share + the three buttons' full hints vs the width) and
+    // otherwise wraps to its own right-aligned row below Later.  The
+    // RebootBannerReflow owns the placement (the Resize/LayoutRequest/
+    // Show re-placement); the frame hugs the active form; the shrinkable
+    // 64-px floor stays as the last-resort safety net.  The real laid-out
+    // width drill (de catalog, 480 -> 1180 and back) is the acceptance
+    // gate: at the 480-px floor the Cancel button is FULLY visible on its
+    // own row below Later, the label keeps the repair-banner share, and
+    // the page scroll keeps everything reachable.
+    auto *rebootBannerLayout = new QGridLayout(m_hostRebootBanner);
     rebootBannerLayout->setContentsMargins(10, 8, 10, 8);
     rebootBannerLayout->setSpacing(8);
     m_hostRebootBannerLabel = new WrappedDialogLabel;
     m_hostRebootBannerLabel->setAccessibleName(QStringLiteral("Reboot required"));
-    rebootBannerLayout->addWidget(m_hostRebootBannerLabel, 1);
     m_hostRebootNowButton = new ElidedPushButton(themedIcon(QStringLiteral("system-reboot")), tr("Reboot Now"));
     m_hostRebootNowButton->setToolTip(tr("Reboot the host after confirmation; all users are signed out."));
     m_hostRebootLaterButton = new ElidedPushButton(tr("Later"));
@@ -10425,9 +10664,13 @@ QWidget *MainWindow::buildSnapshotsPage()
         statusBar()->showMessage(tr("Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted."), 5000);
     });
     connect(m_hostRebootCancelButton, &QPushButton::clicked, this, &MainWindow::confirmAndCancelHostRollback);
-    rebootBannerLayout->addWidget(m_hostRebootNowButton, 0, Qt::AlignVCenter);
-    rebootBannerLayout->addWidget(m_hostRebootLaterButton, 0, Qt::AlignVCenter);
-    rebootBannerLayout->addWidget(m_hostRebootCancelButton, 0, Qt::AlignVCenter);
+    // The reflow owns the button placement (row 0 always; the Cancel wraps
+    // to row 1 below the threshold).  The object is parented to the frame
+    // and lives as long as the banner (the ResponsiveHeaderReflow pattern).
+    new RebootBannerReflow(m_hostRebootBanner, rebootBannerLayout,
+                           m_hostRebootBannerLabel,
+                           {m_hostRebootNowButton, m_hostRebootLaterButton},
+                           m_hostRebootCancelButton);
     m_hostRebootBanner->setVisible(false);
     layout->addWidget(m_hostRebootBanner);
 
