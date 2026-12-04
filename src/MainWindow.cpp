@@ -561,7 +561,7 @@ public:
                            kMaxDialogLabelHintWidth));
         const int wrapped = width() > 0 ? heightForWidth(width()) : 0;
         if (wrapped > 0) {
-            hint.setHeight(wrapped);
+            hint.setHeight(huggedHeight(wrapped));
         }
         return hint;
     }
@@ -582,9 +582,30 @@ public:
         QSize hint = QLabel::minimumSizeHint();
         const int wrapped = width() > 0 ? heightForWidth(width()) : 0;
         if (wrapped > 0) {
-            hint.setHeight(wrapped);
+            hint.setHeight(huggedHeight(wrapped));
         }
         return hint;
+    }
+
+    // The visual hug (the banner-reflow tight-gap fix): when enabled the
+    // label's hint height hugs the RENDERED glyph extent at the current
+    // width instead of the full wrapped line-box height.  A QLabel's
+    // wrapped height carries trailing line-box padding below the last
+    // glyph line (the leading + any renderer slack), so a row placed
+    // under the label sits that padding away from the text — the
+    // "visible empty band" class.  The hug is DERIVED from the live
+    // font metrics and the real wrapped lines (never a constant), and
+    // is floored at one line; the widget still draws the text from the
+    // top, so only the trailing padding is dropped — descenders stay
+    // intact.  Off by default (every existing user keeps the exact
+    // round-131 hint behaviour).
+    void setVisualHug(bool hug)
+    {
+        if (m_visualHug == hug) {
+            return;
+        }
+        m_visualHug = hug;
+        updateGeometry();
     }
 
 protected:
@@ -598,6 +619,51 @@ protected:
     }
 
 private:
+    // The hugged hint height: the last wrapped line's glyph bottom in the
+    // label's own coordinates.  The lines are laid out with the SAME
+    // QTextLayout shape the drill's reference renderer uses (sequential
+    // line boxes of height() each, the glyphs centered in their box —
+    // the half-leading split), so the value tracks the real renderer
+    // across fonts and styles.  A fallback width/empty text keeps the
+    // plain wrapped height (never a collapsed hint).
+    int huggedHeight(int wrapped) const
+    {
+        if (!m_visualHug || width() <= 0) {
+            return wrapped;
+        }
+        QTextLayout layout(text(), font());
+        QTextOption option;
+        option.setWrapMode(QTextOption::WordWrap);
+        layout.setTextOption(option);
+        layout.beginLayout();
+        qreal y = 0;
+        qreal lastBottom = 0;
+        int lines = 0;
+        while (true) {
+            QTextLine line = layout.createLine();
+            if (!line.isValid()) {
+                break;
+            }
+            line.setLineWidth(qMax(1, width()));
+            line.setPosition(QPointF(0, y));
+            ++lines;
+            // The glyphs of the line occupy the middle of its box (the
+            // leading splits evenly above/below): the bottom of the
+            // last glyph line = y + (height + ascent + descent) / 2.
+            lastBottom = y + (line.height() + line.ascent() + line.descent()) / 2;
+            y += line.height();
+        }
+        layout.endLayout();
+        if (lines <= 0) {
+            return wrapped;
+        }
+        const int glyphExtent = qRound(lastBottom) + 1;
+        const int oneLine = fontMetrics().lineSpacing();
+        // Never hug below the wrapped height (the no-op shape — the hug
+        // only ever REMOVES padding) and never below one line.
+        return qBound(oneLine, qMin(wrapped, glyphExtent), wrapped);
+    }
+
     void configure()
     {
         setWordWrap(true);
@@ -620,6 +686,8 @@ private:
         return widest + 2 * frameWidth() + contentsMargins().left()
             + contentsMargins().right() + 1;
     }
+
+    bool m_visualHug = false;
 };
 
 // The Full Repair plan row shares its width with the stage-count label. At the
@@ -2178,64 +2246,60 @@ private:
     QHBoxLayout *m_row1Layout = nullptr;
 };
 
-// The Snapshots-tab host reboot banner reflows like the other responsive
-// rows: the wrapped label + Reboot Now + Later share row 0 at EVERY
-// width (the user's correction — Later never leaves Reboot Now's row),
-// and Cancel alone shares the ONE right-anchored row below (the
-// round-219 per-row-container shape: [stretch][Cancel]).  Exactly two
-// rows at any width — never a third (the user's ruling) — and the
-// all-inline form (the label + all three buttons on the single tight
-// row) stays while the measured fit holds.  The fit test measures BOTH
-// sides — the three buttons' FULL size hints AND the label's comfortable
-// share — against the frame's inner width, so the reflow fires EARLIER
-// than the absolute fit minimum and the label never falls into the
-// narrow-column squeezed wrap.  In the reflowed form the label is
-// WIDTH-CAPPED at the comfort share: the uncapped label wrapped
-// "…Das aktuelle Root" mid-phrase (the user's TUXEDO finding); the cap
-// makes the German rollback sentence break on whole phrases at every
-// width that hands the label its measured shape window — the user's
-// shape, "Snapshot 2357. Das aktuelle" completes one line and "Root
-// wird als …" starts the next.  The label is the row's stretch item, so
-// at the tightest floor widths it yields its share to the buttons' full
-// hints (they NEVER elide — the reflow's purpose) and simply wraps one
-// or two lines more (the measured floor trade: the correction's
-// Later-beside-Now composition costs the label its shape window at the
-// 480-px floor).  Row 1 sits TIGHT under row 0 — the reflowed-row
-// separation is a minimal 2 px (the user's correction: the old
-// breathing margin read as a visible empty band; the all-inline stage
-// keeps the tight single row).  The re-placement runs on
-// Resize/LayoutRequest/Show through the frame's event filter (the T3.1
-// pattern); the state is monotone across a width sweep.  Row 1 is
-// hidden whenever it is unused, so the frame hugs the active form
-// exactly, and the shrinkable 64-px floor + ElidedPushButton stay as
-// the last-resort safety net on both rows.
+// The Snapshots-tab host reboot banner reflows in exactly TWO states
+// (the user's design — the staged per-button reflow is dropped):
+//   WIDE  — the label (the row's stretch item, wrapping INLINE as the
+//           width shrinks) + all three buttons share the single tight
+//           row while the label's share stays at/above the comfortable
+//           threshold.  No early reflow: the label keeps wrapping
+//           inline right up to the trigger.
+//   NARROW — fires EXACTLY at the point the single row can no longer
+//           carry the label's comfortable share + the three buttons'
+//           full hints (the same measured trigger that used to move
+//           the Cancel button down — now all three move): the label
+//           owns the FULL width on row 0, and Reboot Now / Later /
+//           Cancel sit on ONE right-anchored row below
+//           ([stretch][buttons] — the round-219 per-row-container
+//           shape).  Never a third row.
+// The NARROW button row sits VISUALLY TIGHT under the label: the grid's
+// pinned 2-px vertical spacing is the whole widget separation (the
+// breathing margin was removed — it read as a visible band), and the
+// label's hint hugs the RENDERED glyph extent (WrappedDialogLabel's
+// visual-hug mode) so the style's line spacing / trailing line-box
+// padding below the last text line is not part of the gap — the row
+// sits tight on the Breeze metrics, not just the grid constant.  The
+// hug is a no-op wherever the renderer already hugs (the measured
+// offscreen shape).  The re-placement runs on Resize/LayoutRequest/
+// Show through the frame's event filter (the T3.1 pattern); the state
+// is monotone across a width sweep.  Row 1 is hidden whenever it is
+// unused, so the frame hugs the active form exactly, and the
+// shrinkable 64-px floor + ElidedPushButton stay as the last-resort
+// safety net on both rows.
 class RebootBannerReflow final : public QObject
 {
 public:
-    // The label's comfortable share: the floor in the fit test AND the
-    // wrap-width cap in the reflowed form.  Measured on the de-catalog
-    // drill (scale 1.0): at this width the rollback sentence wraps on
-    // whole phrases — the user's TUXEDO shape, "Snapshot 2357. Das
-    // aktuelle" completes one line and "Root …" starts the next — and
-    // the reflowed banner keeps the pre-round line count (the scroll
-    // budget) wherever the width hands the label its shape window.  The
-    // measured 5-line shape window is [212, 236) px, so the value sits
-    // mid-window for font-metric tolerance; the cap is scale-robust:
-    // the font and the cap both scale with DPI, so the per-line phrase
-    // break holds across scales.  Below the shape window (the 480-px
-    // floor with Later beside Reboot Now) the label yields to the
-    // buttons' full hints — the measured floor trade: the buttons never
-    // elide, the label wraps a line or two more.
+    // The label's comfortable share: the floor in the WIDE fit test —
+    // the trigger threshold (the same value the pre-redesign reflow
+    // used as the fit-test floor AND the wrap-width cap).  Measured on
+    // the de-catalog drill (scale 1.0): at this width the rollback
+    // sentence wraps on whole phrases — the user's TUXEDO shape,
+    // "Snapshot 2357. Das aktuelle" completes one line and "Root …"
+    // starts the next.  The measured 5-line shape window is
+    // [212, 236) px, so the value sits mid-window for font-metric
+    // tolerance; the threshold is scale-robust: the font and the
+    // button hints both scale with DPI, so the trigger point holds
+    // across scales.
     static constexpr int kRebootBannerLabelComfortShare = 228;
 
-    // The breathing-room margin between the label row and the reflowed
-    // button row is REMOVED (the user's correction — it read as a visible
+    // The breathing-room margin between the label row and the button
+    // row is REMOVED (the user's correction — it read as a visible
     // empty band below the label line).  The reflowed-row separation is
-    // now this minimal tight value: the second row's top sits 2 px below
-    // the first row's bottom, visually attached.  Applied as the grid's
-    // VERTICAL spacing — it separates the two rows only in the reflowed
-    // form (the all-inline stage hides row 1), so the inline form keeps
-    // its unchanged tight single row.
+    // this minimal tight value: the second row's top sits 2 px below
+    // the first row's bottom, visually attached (the label's visual
+    // hug handles the renderer's own trailing padding).  Applied as the
+    // grid's VERTICAL spacing — it separates the two rows only in the
+    // reflowed form (the inline form hides row 1), so the inline form
+    // keeps its unchanged tight single row.
     static constexpr int kRebootBannerReflowRowGap = 2;
 
     RebootBannerReflow(QWidget *host, QGridLayout *grid, QWidget *label,
@@ -2318,29 +2382,22 @@ private:
         return sum;
     }
 
-    // The measured fit requirement for a stage: the label's row-0 share
-    // is the comfortable constant (its own hint is the bounded natural
-    // width and would never allow a single row to wrap) and the buttons
-    // keep their FULL hints.  Stage 0 = the all-inline row; stage 1 =
-    // the reflowed two-row form (label + Reboot Now + Later on row 0 —
-    // the user's correction: Later stays beside Reboot Now at every
-    // width — and Cancel alone on the one right-anchored row below).
+    // The WIDE fit requirement: the label's comfortable share plus all
+    // three buttons' FULL hints (the label's own hint is the bounded
+    // natural width and would never allow the single row to wrap).  The
+    // NARROW form is the fallback and has no fit requirement of its own
+    // (the label owns the full row and the button row shrinks to its
+    // floors as the last resort).
     int requirement(int stage) const
     {
         if (!m_label || m_rowButtons.size() < 2) {
             return 0;
         }
-        const int spacing = gridSpacing();
-        QWidget *nowButton = m_rowButtons.at(0);
-        QWidget *laterButton = m_rowButtons.at(1);
-        switch (stage) {
-        case 0:
-            return spacing + kRebootBannerLabelComfortShare
-                + hintSum({nowButton, laterButton, m_wrapButton});
-        default:
-            return spacing + kRebootBannerLabelComfortShare
-                + hintSum({nowButton, laterButton});
+        if (stage > 0) {
+            return 0;
         }
+        return gridSpacing() + kRebootBannerLabelComfortShare
+            + hintSum({m_rowButtons.at(0), m_rowButtons.at(1), m_wrapButton});
     }
 
     int pickStage() const
@@ -2350,12 +2407,10 @@ private:
             const QMargins margins = m_grid->contentsMargins();
             available -= qMax(0, margins.left()) + qMax(0, margins.right());
         }
-        // The stages: 0 = the single all-inline row, 1 = the reflowed
-        // two-row form (label + Reboot Now + Later on row 0, Cancel alone
-        // on the one right-anchored row below — never a third row).  The
-        // requirements are monotone decreasing, so the first fitting
-        // stage wins and the fallback is the reflowed form — the
-        // best-split rule.
+        // The trigger: the single row can no longer carry the label's
+        // comfortable share + the three buttons' full hints — the exact
+        // point where the pre-redesign reflow used to move the Cancel
+        // button down.  Now ALL THREE buttons move together.
         return requirement(0) + 8 <= available ? 0 : 1;
     }
 
@@ -2396,38 +2451,39 @@ private:
         // grid's pinned 2-px vertical spacing; the row containers carry
         // no margins of their own).
         m_row1->setVisible(stage > 0);
+        m_label->setMinimumWidth(0);
+        m_label->setMaximumWidth(QWIDGETSIZE_MAX);
         if (stage == 0) {
-            // The tight single row: the label absorbs the row's slack so
-            // the text wraps there (the stretch item, no alignment — the
-            // T3.3 fill rule), Reboot Now + Later + Cancel keep their
-            // full hints beside it, vertically centered against the
-            // label.
-            m_label->setMinimumWidth(0);
-            m_label->setMaximumWidth(QWIDGETSIZE_MAX);
+            // WIDE — the single tight row: the label absorbs the row's
+            // slack so the text wraps inline there (the stretch item, no
+            // alignment — the T3.3 fill rule), and all three buttons
+            // keep their full hints beside it, vertically centered
+            // against the label.
             m_row0Layout->addWidget(m_label, 1);
             addCentered(m_row0Layout, m_rowButtons.at(0));
             addCentered(m_row0Layout, m_rowButtons.at(1));
             addCentered(m_row0Layout, m_wrapButton);
-            return;
+        } else {
+            // NARROW — exactly two rows, never a third: row 0 = the
+            // label alone owning the FULL width; row 1 = all three
+            // buttons together on the ONE right-anchored row below
+            // (the pinned-right pattern — the trailing Cancel hugs the
+            // frame's inner right edge), tight under the first row (the
+            // grid's 2-px vertical spacing + the label's visual hug).
+            m_row0Layout->addWidget(m_label, 1);
+            m_row1Layout->addStretch(1);
+            addCentered(m_row1Layout, m_rowButtons.at(0));
+            addCentered(m_row1Layout, m_rowButtons.at(1));
+            addCentered(m_row1Layout, m_wrapButton);
         }
-        // The reflowed two-row form (exactly two rows — never a third):
-        // row 0 = the label CAPPED at its comfort share (the measured
-        // natural-phrase wrap width) + Reboot Now + Later — the user's
-        // correction: Later stays beside Reboot Now at every width, only
-        // Cancel wraps.  The label is the row's stretch item: at the
-        // tightest floor widths it yields to the buttons' full hints
-        // (they never elide) and wraps a line or two more; row 1 =
-        // Cancel alone on the ONE right-anchored row below (the
-        // pinned-right pattern — the trailing Cancel hugs the frame's
-        // inner right edge), tight under the first row (the grid's 2-px
-        // vertical spacing, no breathing margin).
-        m_label->setMinimumWidth(0);
-        m_label->setMaximumWidth(kRebootBannerLabelComfortShare);
-        m_row0Layout->addWidget(m_label, 1);
-        addCentered(m_row0Layout, m_rowButtons.at(0));
-        addCentered(m_row0Layout, m_rowButtons.at(1));
-        m_row1Layout->addStretch(1);
-        addCentered(m_row1Layout, m_wrapButton);
+        // The visual hug is on ONLY in the reflowed form (the inline
+        // row's height is the label's own and needs no compensation).
+        // The hugged hint tracks the label's width itself (the
+        // resizeEvent -> updateGeometry re-pin), so the stage-change
+        // toggle is all the reflow must do.
+        if (auto *dialogLabel = dynamic_cast<WrappedDialogLabel *>(m_label)) {
+            dialogLabel->setVisualHug(stage > 0);
+        }
     }
 
     QWidget *m_host = nullptr;
@@ -10612,7 +10668,23 @@ QWidget *MainWindow::buildSnapshotsPage()
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
 
+    // The gutter-aware inner-width pin (the Repair-tab pattern — the
+    // same two lines buildRepairPage uses): the content is pinned to
+    // the VIEWPORT width, which already excludes the always-reserved
+    // vertical scrollbar gutter, instead of being allowed to keep its
+    // layout minimum.  Without the pin the content's minimum width
+    // (measured past the gutter — the Breeze scrollbar is wider than
+    // the Fusion one, and the minimums grow with the font scale) laid
+    // the frames out wider than the viewport, so every right-aligned
+    // element — the scope heading label, the inventory box and its
+    // wrapped action row, the banner buttons — stuck out past the
+    // viewport edge and was clipped by the scrollbar at the smallest
+    // width.  Ignoring the hint lets every child shrink to the true
+    // inner width, so the right-anchored elements end exactly at the
+    // gutter-adjusted edge.
     auto *content = new QWidget;
+    content->setMinimumWidth(0);
+    content->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     auto *layout = new QVBoxLayout(content);
     layout->setContentsMargins(0, 0, 6, 0);
     layout->setSpacing(8);
