@@ -10005,8 +10005,9 @@ QWidget *MainWindow::buildRepairPage()
     // and the Reboot Now/Later buttons share ONE row — the message label
     // wraps to the available width BESIDE the right-anchored buttons and
     // never pushes them onto a separate line (the round-231 stacked form is
-    // deliberately NOT used here; the Snapshots tab keeps its own
-    // rollback-only stacked banner).  The label is a WrappedDialogLabel (the
+    // deliberately NOT used here; since the banner-unification round the
+    // Snapshots tab's host rollback banner mirrors this exact inline shape).
+    // The label is a WrappedDialogLabel (the
     // wrapped-at-real-width hint class): its bounded natural-width hint
     // cannot claim the row for itself, the (Preferred, Minimum) policy +
     // zero minimum width let it shrink inside the row, and the stretch
@@ -10371,27 +10372,40 @@ QWidget *MainWindow::buildSnapshotsPage()
     m_hostRebootBanner->setObjectName(QStringLiteral("hostRebootBanner"));
     m_hostRebootBanner->setFrameShape(QFrame::StyledPanel);
     m_hostRebootBanner->setFrameShadow(QFrame::Plain);
-    // Round 231 (plan §1 item 22, the Sparky reflow): the banner stacks like
-    // the Systems-tab protected-host card — the wrapped info line owns the
-    // FULL banner width on the top row, and the Reboot Now/Later/Cancel row
-    // is its own right-anchored container below (the round-219 per-row-
-    // container shape: [stretch][buttons], the per-line budget measured on
-    // that row alone).  Sharing one HBox made the buttons eat the label's
-    // horizontal budget at the 480-px floor — the label wrapped to ~15 rows
-    // and pushed the whole Snapshots content down.  The label row's budget
-    // is the full width (a wrapped label never runs through a hint-sum fit
-    // test — the T3.2 rule), and the button row's own full-hint sum fits at
-    // 480 px at every measured font scale, so no squeeze/drop stage is
-    // needed on it (the ElidedPushButton + shrinkable floor stay as the
-    // round-219 safety net).
-    auto *rebootBannerLayout = new QVBoxLayout(m_hostRebootBanner);
+    // Round 231 (plan §1 item 22, the Sparky reflow): the banner was
+    // restacked like the Systems-tab protected-host card — the wrapped info
+    // line owned the FULL banner width on the top row, and the Reboot
+    // Now/Later/Cancel row was its own right-anchored container below (the
+    // round-219 per-row-container shape: [stretch][buttons], the per-line
+    // budget measured on that row alone).  Sharing one HBox made the
+    // buttons eat the label's horizontal budget at the 480-px floor — the
+    // label wrapped to ~15 rows and pushed the whole Snapshots content
+    // down.  The label row's budget is the full width (a wrapped label
+    // never runs through a hint-sum fit test — the T3.2 rule), and the
+    // button row's own full-hint sum fits at 480 px at every measured font
+    // scale, so no squeeze/drop stage is needed on it (the ElidedPushButton
+    // + shrinkable floor stay as the round-219 safety net).
+    // Banner unification (the user's decision, testing the host rollback
+    // on Sparky): the stacked form was INCONSISTENT with the Repair tab's
+    // m_repairRebootBanner, so this banner is now the EXACT repair-banner
+    // shape — one QHBoxLayout (margins 10,8,10,8; spacing 8), the
+    // WrappedDialogLabel with the stretch-1 share (its bounded natural-
+    // width hint cannot claim the row for itself, the (Preferred, Minimum)
+    // policy + zero minimum width let it shrink inside the row, and the
+    // stretch hands it exactly the remaining width so the text wraps
+    // there), then the Reboot Now/Later/Cancel ElidedPushButtons
+    // right-aligned (Qt::AlignVCenter).  The real laid-out width drill
+    // (480 -> 1180 and back) is the acceptance gate: at the 480-px floor
+    // the label wraps within its stretch share to the measured row count,
+    // the shrinkable buttons stay fully visible and clickable, and the
+    // page scroll keeps everything reachable.  The round-231 history above
+    // stays as the dated record of why the stacked form was tried.
+    auto *rebootBannerLayout = new QHBoxLayout(m_hostRebootBanner);
     rebootBannerLayout->setContentsMargins(10, 8, 10, 8);
     rebootBannerLayout->setSpacing(8);
-    m_hostRebootBannerLabel = new QLabel;
-    m_hostRebootBannerLabel->setWordWrap(true);
-    m_hostRebootBannerLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_hostRebootBannerLabel = new WrappedDialogLabel;
     m_hostRebootBannerLabel->setAccessibleName(QStringLiteral("Reboot required"));
-    rebootBannerLayout->addWidget(m_hostRebootBannerLabel);
+    rebootBannerLayout->addWidget(m_hostRebootBannerLabel, 1);
     m_hostRebootNowButton = new ElidedPushButton(themedIcon(QStringLiteral("system-reboot")), tr("Reboot Now"));
     m_hostRebootNowButton->setToolTip(tr("Reboot the host after confirmation; all users are signed out."));
     m_hostRebootLaterButton = new ElidedPushButton(tr("Later"));
@@ -10411,16 +10425,9 @@ QWidget *MainWindow::buildSnapshotsPage()
         statusBar()->showMessage(tr("Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted."), 5000);
     });
     connect(m_hostRebootCancelButton, &QPushButton::clicked, this, &MainWindow::confirmAndCancelHostRollback);
-    auto *rebootButtonRow = new QWidget(m_hostRebootBanner);
-    rebootButtonRow->setObjectName(QStringLiteral("hostRebootBannerButtonRow"));
-    auto *rebootButtonRowLayout = new QHBoxLayout(rebootButtonRow);
-    rebootButtonRowLayout->setContentsMargins(0, 0, 0, 0);
-    rebootButtonRowLayout->setSpacing(8);
-    rebootButtonRowLayout->addStretch(1);
-    rebootButtonRowLayout->addWidget(m_hostRebootNowButton);
-    rebootButtonRowLayout->addWidget(m_hostRebootLaterButton);
-    rebootButtonRowLayout->addWidget(m_hostRebootCancelButton);
-    rebootBannerLayout->addWidget(rebootButtonRow);
+    rebootBannerLayout->addWidget(m_hostRebootNowButton, 0, Qt::AlignVCenter);
+    rebootBannerLayout->addWidget(m_hostRebootLaterButton, 0, Qt::AlignVCenter);
+    rebootBannerLayout->addWidget(m_hostRebootCancelButton, 0, Qt::AlignVCenter);
     m_hostRebootBanner->setVisible(false);
     layout->addWidget(m_hostRebootBanner);
 
