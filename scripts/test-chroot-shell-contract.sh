@@ -3480,7 +3480,7 @@ rm -rf -- "$f6_log_root"
     reset_helper_state
     trap - EXIT INT TERM HUP
     mkdir -p "$f6_census_root/etc"
-    rm -rf -- "$f6_census_root/home"
+    rm -rf -- "${f6_census_root:?}/home"
     mkdir -p "$f6_census_root/home"
     cat > "$f6_census_root/etc/passwd" <<'PASSWD'
 root:x:0:0:root:/root:/bin/bash
@@ -3629,8 +3629,12 @@ f6b_prologue()
 }
 f6b_baseline()
 {
-    (   f6b_prologue ext4
-        SNAPSHOT_TOP=""
+    # The scenario-scoped overrides (F6B_BASELINE_FSTYPE /
+    # F6B_BASELINE_SNAP_TOP) let the no-bb-evidence wording pin run the
+    # baseline against the btrfs scope with the snapshot top mounted;
+    # every other scenario keeps the plain ext4 default.
+    (   f6b_prologue "${F6B_BASELINE_FSTYPE:-ext4}"
+        SNAPSHOT_TOP="${F6B_BASELINE_SNAP_TOP:-}"
         SNAPSHOT_HOME_NAME=""
         accounts_missing_home_census | base64 | tr -d '\n'
     )
@@ -3669,6 +3673,11 @@ grep -Fq 'msg:accounts-recreated' <<<"$f6b_walk_out" \
 # recursive chown covers both).
 grep -Fqx -- "-R 1000:1000 $f6b_root/home/user" "$f6b_chown_log" \
     || { echo 'FAIL: F6 re-create did not pass the numeric uid:gid ownership' >&2; cat "$f6b_chown_log" >&2; exit 1; }
+# The CONFIRM Source line (the plain wording): the skel-present shape names
+# the skeleton template plainly — the modes/ownership correction is implied
+# by the action, never spelled out in the CONFIRM.
+grep -Fq 'Source: the skeleton template (a fresh, empty home directory)' "$f6b_prompt_log" \
+    || { echo 'FAIL: F6 re-create CONFIRM Source line is not the plain template wording' >&2; cat "$f6b_prompt_log" >&2; exit 1; }
 
 # (3b) The skel-missing honest state: the CONFIRM names the empty creation,
 # the home is still created empty with 0750 (the .Xauthority/pam fix).
@@ -3696,6 +3705,14 @@ printf 'keep me\n' > "$f6b_root/home/example/sibling.txt"
 rm -rf -- "$f6b_root/session"
 mkdir -p "$f6b_root/session"
 ln -s "$f6b_top" "$f6b_root/session/snapshot-top"
+# The clean session history (one benign block) + the baseline riding the
+# btrfs scope with the snapshot top mounted: every read rung clean -> the
+# no-bb-evidence verdict -> the backup CONFIRM renders the plain safety
+# line (the wording pins below).
+printf '%s\n' '===== Boot Bitch session 2026-12-03T09:00:00+01:00 =====' '[09:00:01] msg:fixbroken-stage|status:ok' \
+    > "$f6b_root/var/log/boot-bitch-session.log"
+F6B_BASELINE_FSTYPE=btrfs
+F6B_BASELINE_SNAP_TOP="$f6b_root/session/snapshot-top"
 f6b_src_before="$(find "$f6b_top" -type f -printf '%P %s\n' | LC_ALL=C sort)"
 f6b_answers_feed 1 y
 f6b_walk_out="$(f6b_run_walkthrough btrfs || true)"
@@ -3713,6 +3730,15 @@ grep -Fqx -- "-R 1000:1000 $f6b_root/home/user" "$f6b_chown_log" \
 f6b_src_after="$(find "$f6b_top" -type f -printf '%P %s\n' | LC_ALL=C sort)"
 [[ "$f6b_src_before" == "$f6b_src_after" ]] \
     || { echo 'FAIL: F6 backup restore mutated the read-only source store' >&2; exit 1; }
+# The backup CONFIRM wording (the plain safety line + the honest source
+# naming): the no-bb-evidence verdict renders exactly the single safety
+# line — no empty parens, no forensic sentence — and the Source line keeps
+# naming the backup source with its creation date.
+grep -Fq 'Safety check: nothing found to explain how this home was removed, and nothing indicates Boot Bitch removed it.' "$f6b_prompt_log" \
+    || { echo 'FAIL: F6 backup CONFIRM does not render the plain safety line' >&2; cat "$f6b_prompt_log" >&2; exit 1; }
+grep -Fq 'Source: home snapshot 7 (created 2026-12-01 12:00:00 +0100)' "$f6b_prompt_log" \
+    || { echo 'FAIL: F6 backup CONFIRM Source line does not name the backup source' >&2; cat "$f6b_prompt_log" >&2; exit 1; }
+unset F6B_BASELINE_FSTYPE F6B_BASELINE_SNAP_TOP
 
 # (4) The both-layout write path (the round-4 §65 contract): the plain-root
 # class writes the root's own /home directory (asserted above — the re-create

@@ -7060,11 +7060,8 @@
         <translation>Rappel de redémarrage caché; les réparations en cours restent en vigueur jusqu&apos;à ce que l&apos;hôte soit redémarré.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Comptes d&apos;utilisateurs / réparation de dossier personnel manquant</translation>
+        <translation type="vanished">Comptes d&apos;utilisateurs / réparation de dossier personnel manquant</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Utilisez Reboot Now pour redémarrer immédiatement, ou Plus tard pour continuer
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>L&apos;entrée du boot firmware est incomplète : %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Réparation de la maison manquante</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

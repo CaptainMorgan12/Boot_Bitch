@@ -7060,11 +7060,8 @@
         <translation>Reboot memento ascunse; reparațiile în curs de desfășurare rămân în vigoare până când gazda este repornit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Conturi de utilizator / reparaţii de domiciliu lipsă</translation>
+        <translation type="vanished">Conturi de utilizator / reparaţii de domiciliu lipsă</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Modificari de pornire firmware incomplete: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Lipsește reparații acasă</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

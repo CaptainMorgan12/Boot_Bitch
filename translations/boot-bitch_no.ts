@@ -7060,11 +7060,8 @@
         <translation>Start påminnelsen på nytt skjult; de avventende reparasjonene forblir i kraft til verten er omstartet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Brukerkontoer / manglende hjemmereparasjon</translation>
+        <translation type="vanished">Brukerkontoer / manglende hjemmereparasjon</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8188,6 +8185,13 @@ Bruk Reboot Nå for å omstarte umiddelbart, eller senere for å fortsette å fu
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmware oppstartsoppføring endres ufullstendig: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Manglende hjemme reparasjon</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

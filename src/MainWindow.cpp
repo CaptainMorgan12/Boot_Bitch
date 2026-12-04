@@ -2434,7 +2434,7 @@ static const RepairTopicSpec repairTopicSpecs[] = {
     {"extlinux", "extlinux"},
     {"bootstack", "boot stack|boot-stack"},
     {"kernels", "Kernel repair|Repair kernels|kernel repair"},
-    {"accounts", "User accounts / missing home repair|missing home"}
+    {"accounts", "Missing home repair|missing home"}
 };
 
 // Single mapping for the Logs section filters: every diagnostic section key
@@ -10214,7 +10214,7 @@ QWidget *MainWindow::buildRepairPage()
         {"grub", tr("GRUB configuration"), "grub"},
         {"extlinux", tr("extlinux configuration"), "grub"},
         {"bootstack", tr("Boot stack reconciliation"), "system-run"},
-        {"accounts", tr("User accounts / missing home repair"), "folder-open"}
+        {"accounts", tr("Missing home repair"), "folder-open"}
     };
 
     for (const ToolSpec &spec : tools) {
@@ -35411,6 +35411,12 @@ void MainWindow::updateFullRepairSummary()
                 status = tr("Manual recovery tool");
             } else if (key == QStringLiteral("numlock")) {
                 status = tr("Manual recovery tool");
+            } else if (key == QStringLiteral("accounts")) {
+                // F6 chunk B: the accounts walk-through is an interactive
+                // individual tool, never a Full Repair stage — the Full
+                // Repair column mirrors the bootstack/numlock manual-tool
+                // wording instead of staying blank.
+                status = tr("Manual recovery tool");
             }
 
             QString availabilityReason;
@@ -36082,7 +36088,7 @@ void MainWindow::updateRepairToolDetails()
         // source exists, and every mutation rides the one terminal CONFIRM
         // naming the forensic verdict.  The description stays within the
         // conciseness contract.
-        title = tr("User accounts / missing home repair");
+        title = tr("Missing home repair");
         description = tr(
             "Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope's skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. "
             "Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.");
@@ -38088,7 +38094,7 @@ void MainWindow::runAccountsRepairSession()
     // A fresh walk-through session owns its own in-terminal regen commits
     // (the round-210 latch).
     m_walkthroughCommittedSections.clear();
-    runRepairHelper(tr("User accounts / missing home repair"), arguments, LogEntryKind::Repair, QStringLiteral("accounts"));
+    runRepairHelper(tr("Missing home repair"), arguments, LogEntryKind::Repair, QStringLiteral("accounts"));
 }
 
 // Executes the selected Full Repair stages as one plan. The file system

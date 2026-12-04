@@ -7060,11 +7060,8 @@
         <translation>إعادة توجيه التذكير مخبأة؛ وتظل الإصلاحات المعلقة سارية حتى يعاد تشغيل المضيف.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>حسابات المستخدمين/التصليح المنزلي المفقود</translation>
+        <translation type="vanished">حسابات المستخدمين/التصليح المنزلي المفقود</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>تغيرات إدخال أحذية البرمجيات غير كاملة: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>إصلاح منزلي مفقود</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

@@ -7060,11 +7060,8 @@
         <translation>Reboot przypomnienie ukryte; oczekujące naprawy pozostają w mocy aż host zostanie ponownie uruchomiony.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Konta użytkowników / brakujące naprawy domu</translation>
+        <translation type="vanished">Konta użytkowników / brakujące naprawy domu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Wpis startowy firmware zmienia niekompletny: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Brak naprawy domu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

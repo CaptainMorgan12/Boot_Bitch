@@ -7060,11 +7060,8 @@
         <translation>Uudelleenkäynnistysmuistutus piilotettu; vireillä olevat korjaukset pysyvät voimassa kunnes isäntä käynnistyy uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Käyttäjätilit / puuttuva kotikorjaus</translation>
+        <translation type="vanished">Käyttäjätilit / puuttuva kotikorjaus</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8188,6 +8185,13 @@ Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmware-käynnistyksen muutokset epätäydellisiä: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Puuttuu kodinkorjaus</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

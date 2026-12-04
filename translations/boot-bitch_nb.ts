@@ -7836,11 +7836,8 @@
         <translation>Boot stakk forsoning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Brukerkontoer / manglende hjemmereparasjon</translation>
+        <translation type="vanished">Brukerkontoer / manglende hjemmereparasjon</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10226"/>
@@ -9333,6 +9330,13 @@ Hver endring kjører gjennom den verifiserte hjelperen, som sjekker om oppførin
         <location filename="../src/MainWindow.cpp" line="3702"/>
         <source>The requested package &apos;%1&apos; is no longer available at the recorded version; the reinstall was re-resolved to the currently installed version of &apos;%2&apos;.</source>
         <translation>Den forespurte pakken &apos;%1&apos; er ikke lenger tilgjengelig på den registrerte versjonen; re-installeringen ble re-oppløst til den installerte versjonen av &apos;%2&apos;.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Manglende hjemme reparasjon</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11485"/>

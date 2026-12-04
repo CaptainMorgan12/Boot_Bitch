@@ -7060,11 +7060,8 @@
         <translation>Reboot hatırlatma gizli; ev sahibi yeniden başlatılıncaya kadar bekleyen onarımlar etkide kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Kullanıcı hesapları / eksik ev onarımı</translation>
+        <translation type="vanished">Kullanıcı hesapları / eksik ev onarımı</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmaware boot girişi eksik değişiklikler: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Eksik ev onarımı</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

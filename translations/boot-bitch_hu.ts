@@ -7060,11 +7060,8 @@
         <translation>Reboot emlékeztető rejtett; a függőben lévő javítások hatályban maradnak, amíg a gazdatest újraindul.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Felhasználói számlák / hiányzó otthoni javítás</translation>
+        <translation type="vanished">Felhasználói számlák / hiányzó otthoni javítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>A firmware boot bejegyzés nem teljes: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Hiányzó otthoni javítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

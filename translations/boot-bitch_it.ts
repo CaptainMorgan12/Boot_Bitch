@@ -7060,11 +7060,8 @@
         <translation>Reboot promemoria nascosta; le riparazioni in sospeso rimangono in vigore fino al riavvio dell&apos;host.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Account utente / riparazione casa mancante</translation>
+        <translation type="vanished">Account utente / riparazione casa mancante</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>La voce di avvio firmware cambia incompleta: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Mancante riparazione casa</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

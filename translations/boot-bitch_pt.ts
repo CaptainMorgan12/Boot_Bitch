@@ -7060,11 +7060,8 @@
         <translation>Reinicie o lembrete oculto; os reparos pendentes permanecem em vigor até que o host seja reiniciado.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Contas de usuário / reparo doméstico ausente</translation>
+        <translation type="vanished">Contas de usuário / reparo doméstico ausente</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Use Reiniciar Agora para reiniciar imediatamente, ou Mais tarde para continuar t
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Alterações incompletas na entrada de inicialização do Firmware: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Reparação em casa em falta</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

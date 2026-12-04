@@ -7060,11 +7060,8 @@
         <translation>Reboot-Erinnerung versteckt; die ausstehenden Reparaturen bleiben in Kraft, bis der Host neu gestartet wird.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Benutzerkonten / Reparatur fehlender Home-Verzeichnisse</translation>
+        <translation type="vanished">Benutzerkonten / Reparatur fehlender Home-Verzeichnisse</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiter zu arb
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmware-Booteintrag ändert sich unvollständig: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Reparatur fehlender Homes</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

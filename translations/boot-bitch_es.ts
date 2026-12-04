@@ -7060,11 +7060,8 @@
         <translation>Recordatorio reinicio oculto; las reparaciones pendientes permanecen en vigor hasta que el anfitrión se reinicia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Cuentas de usuario / reparación de carpeta personal faltante</translation>
+        <translation type="vanished">Cuentas de usuario / reparación de carpeta personal faltante</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Use Reboot Ahora para reiniciar inmediatamente, o más tarde para seguir trabaja
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmware de entrada de arranque cambia incompleta: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Falta de reparación en casa</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

@@ -7060,11 +7060,8 @@
         <translation>재부팅 알림 숨겨진; 공개 수리는 호스트가 재부팅 될 때까지 효과가 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>사용자 계정 / 누락 된 홈 수리</translation>
+        <translation type="vanished">사용자 계정 / 누락 된 홈 수리</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>펌웨어 부팅 항목 변경 불완전: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>홈 수리</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

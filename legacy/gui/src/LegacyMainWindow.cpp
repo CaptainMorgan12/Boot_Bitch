@@ -1053,7 +1053,7 @@ const ToolSpec toolSpecs[] = {
     // the capability state first, then the honest frontend-omission
     // wording — never a re-create action on Etch).
     { "accounts", "",
-      QT_TRANSLATE_NOOP("LegacyMainWindow", "User accounts / missing home repair"),
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "Missing home repair"),
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Review Evidence"),
       QT_TRANSLATE_NOOP("LegacyMainWindow",
       "Review the account census and the four-rung forensic scan from the "

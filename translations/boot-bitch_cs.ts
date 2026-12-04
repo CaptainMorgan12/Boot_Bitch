@@ -7060,11 +7060,8 @@
         <translation>Reboot upozornění skryté; probíhající opravy zůstávají v platnosti, dokud hostitel je restartován.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Uživatelské účty / chybějící opravy domů</translation>
+        <translation type="vanished">Uživatelské účty / chybějící opravy domů</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Začátek firmwaru je neúplný: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Chybějící oprava domu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

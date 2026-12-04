@@ -7060,11 +7060,8 @@
         <translation>Напоминание о перезагрузке скрыто; ожидающий ремонт остается в силе, пока хост не перезагрузится.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Учетные записи пользователей / отсутствующий ремонт дома</translation>
+        <translation type="vanished">Учетные записи пользователей / отсутствующий ремонт дома</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8159,6 +8156,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Загрузка прошивки неполная: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Недостающий ремонт дома</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

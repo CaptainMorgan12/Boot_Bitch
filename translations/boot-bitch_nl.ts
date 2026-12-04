@@ -7060,11 +7060,8 @@
         <translation>Herstartherinnering verborgen; de lopende reparaties blijven van kracht totdat de host opnieuw wordt opgestart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Gebruikersaccounts / ontbrekende huisreparatie</translation>
+        <translation type="vanished">Gebruikersaccounts / ontbrekende huisreparatie</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8188,6 +8185,13 @@ Gebruik Reboot Now om onmiddellijk opnieuw op te starten, of later om handmatig 
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmware boot entry verandert incompleet: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Ontbrekende huisreparatie</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

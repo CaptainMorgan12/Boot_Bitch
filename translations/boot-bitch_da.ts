@@ -7060,11 +7060,8 @@
         <translation>Genstart påmindelse skjult; de verserende reparationer forbliver i kraft, indtil værten genstartes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10217"/>
-        <location filename="../src/MainWindow.cpp" line="36085"/>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
         <source>User accounts / missing home repair</source>
-        <translation>Brugerkonti / manglende hjem reparation</translation>
+        <translation type="vanished">Brugerkonti / manglende hjem reparation</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10403"/>
@@ -8188,6 +8185,13 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
         <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmware-boot-indgangsændringer ufuldstændige: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="36085"/>
+        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <source>Missing home repair</source>
+        <translation>Manglende boligreparation</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13231"/>

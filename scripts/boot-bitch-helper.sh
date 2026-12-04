@@ -25280,9 +25280,9 @@ accounts_missing_home_census()
 # GUI via `--evidence environment <value>` — the single source of truth for
 # the Found block.  Empty means no baseline was supplied (a direct CLI).
 ENVIRONMENT_BASELINE_B64=""
-# The parsed inventory (1 = ACCOUNTS_CACHED_* populated, either from the
-# cached baseline or the live post-mutation re-derivation).
-ACCOUNTS_CACHED_PARSED=0
+# The parsed inventory is derived from ACCOUNTS_CACHED_* — the arrays'
+# emptiness is the state signal (a zero-read latch was removed here; the
+# round-end shellcheck gate surfaced it).
 ACCOUNTS_CACHED_SUMMARY=""
 # "<user>|<uid>|<home>|<verdict>" records, parallel to the detail array below.
 ACCOUNTS_CACHED_ACCOUNTS=()
@@ -25298,7 +25298,6 @@ parse_cached_accounts_inventory()
 {
     local line baseline="" rest verdict detail
     local have_missing=0 malformed=0
-    ACCOUNTS_CACHED_PARSED=0
     ACCOUNTS_CACHED_SUMMARY=""
     ACCOUNTS_CACHED_ACCOUNTS=()
     ACCOUNTS_CACHED_DETAILS=()
@@ -25346,7 +25345,6 @@ parse_cached_accounts_inventory()
         ((${#ACCOUNTS_CACHED_DETAILS[@]} == ${#ACCOUNTS_CACHED_ACCOUNTS[@]})) \
             || fail "The cached environment evidence carries an incomplete forensic-verdict set; run the diagnostics again."
     fi
-    ACCOUNTS_CACHED_PARSED=1
     return 0
 }
 
@@ -25363,7 +25361,6 @@ accounts_refresh_inventory()
         parse_cached_accounts_inventory
         return 0
     fi
-    ACCOUNTS_CACHED_PARSED=1
     out="$(accounts_missing_home_census || true)"
     while IFS= read -r line; do
         line="${line%$'\r'}"
@@ -25462,8 +25459,12 @@ accounts_verdict_preamble()
                 "${source_name:-the rollback trail}" "$user"
             ;;
         no-bb-evidence)
-            printf 'The forensic scan read the rollback trail (%s), the Boot Bitch session history (%s) and the filesystem residue; no Boot Bitch rollback or agent action that destroyed the home of %s is evidenced.\n' \
-                "$trail" "$history" "$user"
+            # The plain safety line (the user-facing wording): the cause is
+            # unknown and nothing indicates Boot Bitch removed it.  The
+            # per-rung detail stays in the diagnostic section — the CONFIRM
+            # repeats none of it (the old forensic sentence rendered its
+            # rung parens empty in the live prompt).
+            printf 'Safety check: nothing found to explain how this home was removed, and nothing indicates Boot Bitch removed it.\n'
             ;;
         history-unavailable)
             residual=""
@@ -25591,7 +25592,9 @@ accounts_confirm_recreate()
     local prompt_text scope="the selected repair target" source_note="" preamble=""
     (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
     if [[ -d "$TARGET_ROOT/etc/skel" ]]; then
-        source_note="/etc/skel of the scope (the skeleton template; copied with its file modes, ownership corrected)"
+        # The plain Source wording: the modes/ownership correction stays
+        # implied by the action itself, never spelled out in the CONFIRM.
+        source_note="the skeleton template (a fresh, empty home directory)"
     else
         source_note="no /etc/skel template was found in the scope — the home will be created EMPTY with the standard permissions (directory mode 0750)"
     fi
