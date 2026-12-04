@@ -4,6 +4,10 @@
 
 - (no unreleased changes yet)
 
+## 0.2.34 — 2026-12-04
+
+- Planned scope for this development cycle: the interactive-repair confirmation consistency (the GPU and kernel menus), the deferred snapshot home-scope Enable and cancel verbs, the legacy missing-home walk-through port and its Qt3 translation fill, the remaining kernel and menu walls, the translation review set (the Arabic catalog, the home-snapshot compound sense, the single-word verdicts, legacy box titles), and the carried cleanup and coexistence items.
+
 ## 0.2.33 — 2026-12-03
 
 - Reboot evidence: every repair that only takes effect at the next reboot reports it truthfully; the Repair tab carries a persistent reminder with Reboot Now and Later buttons, and a display-manager change reversed before the reboot clears the reminder automatically.

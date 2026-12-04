@@ -320,6 +320,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.34" date="2026-12-04">
+      <description>
+        <p>Planned scope for this development cycle: the interactive-repair confirmation consistency (the GPU and kernel menus), the deferred snapshot home-scope Enable and cancel verbs, the legacy missing-home walk-through port and its Qt3 translation fill, the remaining kernel and menu walls, the translation review set (the Arabic catalog, the home-snapshot compound sense, the single-word verdicts, legacy box titles), and the carried cleanup and coexistence items.</p>
+      </description>
+    </release>
     <release version="0.2.33" date="2026-12-03">
       <description>
         <p>Repairs that only take effect at the next reboot report it truthfully with a persistent reminder, kernel care gains the preventive module-versus-kernel compatibility guard and the corrected Ubuntu derivations, the graphical-login repair gains a greetd X11 fallback, the Snapshots tab grows a home scope with rollback beside a new missing-home accounts repair, and diagnostics and boot inventories are faster across every supported distribution.</p>
