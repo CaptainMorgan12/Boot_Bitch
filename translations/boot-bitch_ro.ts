@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Restaurare instantaneu</translation>
+        <translation>Restaurare Snapshot</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Suport opţional pentru rollback-ul instantaneu btrfs</translation>
+        <translation>Suport opțional pentru restaurarea Snapshot-ului btrfs</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Restaurare instantaneu — /home</translation>
+        <translation>Restaurare Snapshot — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Suport opţional btrfs pentru rollback pentru magazinul /home</translation>
+        <translation>Suport opțional pentru restaurarea Snapshot-ului btrfs pentru stocarea /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Stocare instantaneu gazdă omis: %1 nu este Btrfs.</translation>
+        <translation>Inventarul de Snapshot al gazdei a fost omis: %1 nu este Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Inventarul instantaneelor este complet: s-au găsit %1 instantaneu(e).</translation>
+        <translation>Inventarul Snapshot-urilor este complet: s-au găsit %1 Snapshot(uri).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Inventarul instantaneelor este complet: s-au găsit %1 instantaneu(e) + %2 copii de rezervă rollback.</translation>
+        <translation>Inventarul Snapshot-urilor este complet: s-au găsit %1 Snapshot(uri) + %2 copii de rezervă rollback.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Inventarul instantaneelor este complet: s-au găsit %1 instantanee root + %2 instantanee home.</translation>
+        <translation>Inventarul Snapshot-urilor este complet: s-au găsit %1 Snapshot(uri) root + %2 Snapshot(uri) home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Inventarul instantaneelor este complet: s-au găsit %1 instantanee root + %2 instantanee home + %3 copii de rezervă rollback.</translation>
+        <translation>Inventarul Snapshot-urilor este complet: s-au găsit %1 Snapshot(uri) root + %2 Snapshot(uri) home + %3 copii de rezervă rollback.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Inventarul snapshot omis: %1 nu este Btrfs.</translation>
+        <translation>Inventarul Snapshot-urilor a fost omis: %1 nu este Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Recuperarea instantanee a țintei deteriorate</translation>
+        <translation>Recuperarea Snapshot-ului țintă deteriorat</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>Dovada selecţiei prin sondaj:</translation>
+        <translation>Dovada selecției Snapshotului:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Create Snapshot</source>
-        <translation>Creează imagine</translation>
+        <translation>Creează Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10565"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Toate fotografiile</translation>
+        <translation>Toate Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Imagini unice</translation>
+        <translation>Snapshot unic</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Imagini pre</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Imagini post</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Revizuiți jurnalele pentru rezultat.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Restaurare instantaneu</translation>
+        <translation>Restaurare Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8387,7 +8387,7 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>Continuă să alergi</translation>
+        <translation>Continuă</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8520,7 +8520,7 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>Șterge imaginea de acasă %1 (s)…</translation>
+        <translation>Șterge %1 Snapshot(uri) home…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9433,7 +9433,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>Instantanee</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9476,7 +9476,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9253"/>
         <location filename="../src/MainWindow.cpp" line="9333"/>
         <source>Refresh Devices</source>
-        <translation>Reîmprospătează dispozitivele</translation>
+        <translation>Actualizează dispozitivele</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9259"/>
@@ -9880,7 +9880,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Execută reparații complete</translation>
+        <translation>Reparații complete</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -9985,7 +9985,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Rulează instrumentul</translation>
+        <translation>Rulează</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -9995,7 +9995,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Imagini Btrfs</translation>
+        <translation>Snapshots Btrfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10010,7 +10010,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Reporneşte acum.</translation>
+        <translation>Repornește acum</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10018,7 +10018,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="22152"/>
         <location filename="../src/MainWindow.cpp" line="37703"/>
         <source>Later</source>
-        <translation>Mai târziu.</translation>
+        <translation>Mai târziu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10411"/>
@@ -10028,7 +10028,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
         <source>Snapshot</source>
-        <translation>Instantaneu</translation>
+        <translation>Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
@@ -10053,12 +10053,12 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>Inventar de fotografiere</translation>
+        <translation>Inventar Snapshoturi</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Load Snapshots</source>
-        <translation>Încarcă instantaneele</translation>
+        <translation>Încarcă Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
@@ -10646,7 +10646,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13967"/>
         <location filename="../src/MainWindow.cpp" line="24332"/>
         <source>Refresh</source>
-        <translation>Reîmprospătează</translation>
+        <translation>Actualizează</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13971"/>
@@ -10905,7 +10905,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15270"/>
         <source>Exit Host Maintenance</source>
-        <translation>Exit Host Întreținere</translation>
+        <translation>Ieșire din întreținerea gazdei</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15332"/>
@@ -11693,13 +11693,13 @@ Nu a fost modificat niciun instantaneu sau fișier țintă.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>un instantaneu anterior</translation>
+        <translation>un Snapshot anterior</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>instantaneu %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11713,7 +11713,7 @@ Continuaţi numai dacă intenţionaţi să înlocuiţi rollback-ul.</translation
     <message>
         <location filename="../src/MainWindow.cpp" line="22024"/>
         <source>Replace Staged Rollback</source>
-        <translation>Înlocuiește rollback înscenat</translation>
+        <translation>Înlocuiește rollback-ul pregătit</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22031"/>
@@ -12642,7 +12642,7 @@ Surse:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Snapshot rollback înscenat</translation>
+        <translation>Restaurare Snapshot pregătită</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ Nu a fost modificat niciun instantaneu sau fișier țintă.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Nu sunt enumerate fotografii acasă: %1 Scanarea a fost doar citită.</translation>
+        <translation>Nu sunt listate Snapshot-uri home: %1 Scanarea a fost doar în citire.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Nu s-au găsit fotografii acasă pe gazda care rulează. Scanarea a fost doar citită.</translation>
+        <translation>Nu au fost găsite Snapshot-uri home pe gazda care rulează. Scanarea a fost doar în citire.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Nu s-au găsit fotografii acasă pe ţinta aleasă. Scanarea a fost doar citită.</translation>
+        <translation>Nu au fost găsite Snapshot-uri home pe ținta aleasă. Scanarea a fost doar în citire.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>
@@ -16164,7 +16164,7 @@ Utilizați selectorul de vizualizare de mai sus pentru a comuta între intrăril
     <message>
         <location filename="../src/MainWindow.cpp" line="25172"/>
         <source>No</source>
-        <translation>Nu.</translation>
+        <translation>Nu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29537"/>

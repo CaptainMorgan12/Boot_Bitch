@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>スナップショットロールバック</translation>
+        <translation>Snapshot ロールバック</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>オプション btrfs スナップショットロールバックサポート</translation>
+        <translation>オプションの btrfs Snapshot ロールバックサポート</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>スナップショットロールバック — /home</translation>
+        <translation>Snapshot ロールバック — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>/homeストアのオプション btrfs スナップショットロールバックサポート</translation>
+        <translation>/homeストアのオプション btrfs Snapshot ロールバックサポート</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>ホストスナップショットの在庫をスキップ:%1はBtrfsではありません。</translation>
+        <translation>ホスト Snapshot インベントリをスキップ: %1 は Btrfs ではありません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>スナップショットの在庫完了: %1 スナップショットが見つかりました。</translation>
+        <translation>Snapshot インベントリ完了: %1 Snapshot が見つかりました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>スナップショット在庫完了: %1 スナップショット(s) + %2 ロールバックバックアップ(s) が見つかりました。</translation>
+        <translation>Snapshot インベントリ完了: %1 Snapshot + %2 ロールバックバックアップが見つかりました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>スナップショット在庫完了: %1 ルートスナップショット(s) + %2 ホームスナップショット(s) が見つかりました。</translation>
+        <translation>Snapshot インベントリ完了: %1 ルート Snapshot + %2 ホーム Snapshot が見つかりました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>スナップショットの在庫完了:%1のルートスナップショット(s) + %2ホームスナップショット(s) + %3ロールバックバックアップが見つかりました。</translation>
+        <translation>Snapshot インベントリ完了: %1 ルート Snapshot + %2 ホーム Snapshot + %3 ロールバックバックアップが見つかりました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>スナップショットの在庫をスキップ:%1はBtrfsではありません。</translation>
+        <translation>Snapshot インベントリをスキップ: %1 は Btrfs ではありません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>ダメージターゲットスナップショットの回復</translation>
+        <translation>破損したターゲット Snapshot の回復</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>スナップショット選択証拠:</translation>
+        <translation>Snapshot 選択証拠：</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Create Snapshot</source>
-        <translation>スナップショットを作成する</translation>
+        <translation>Snapshot を作成</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10565"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>すべてのスナップショット</translation>
+        <translation>すべての Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>シングルスナップショット</translation>
+        <translation>シングル Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>スナップショット</translation>
+        <translation>Pre Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>スナップショット投稿</translation>
+        <translation>Post Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>スナップショットロールバック</translation>
+        <translation>Snapshot ロールバック</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -7747,7 +7747,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="25908"/>
         <source>Enable</source>
-        <translation>アクセス</translation>
+        <translation>有効化</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27686"/>
@@ -8520,7 +8520,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>%1ホームスナップショットを削除します。</translation>
+        <translation>%1 個のホーム Snapshot を削除…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9433,7 +9433,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>スナップショット</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9558,7 +9558,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9411"/>
         <source>Details</source>
-        <translation>ニュース</translation>
+        <translation>詳細</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9413"/>
@@ -9832,7 +9832,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>診断を実行して下さい</translation>
+        <translation>診断を実行</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -9995,7 +9995,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Btrfs スナップショット</translation>
+        <translation>Btrfs Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10028,7 +10028,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
         <source>Snapshot</source>
-        <translation>スナップショット</translation>
+        <translation>Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
@@ -10053,22 +10053,22 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>スナップショット在庫</translation>
+        <translation>Snapshot インベントリ</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Load Snapshots</source>
-        <translation>スナップショットをロードする</translation>
+        <translation>Snapshot をロード</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
         <source>Inspect Selected</source>
-        <translation>選択した検査</translation>
+        <translation>選択した項目を検査</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10547"/>
         <source>Roll Back to Selected</source>
-        <translation>ロール 選択されるに戻る</translation>
+        <translation>選択項目にロールバック</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10689"/>
@@ -10275,7 +10275,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10552"/>
         <location filename="../src/MainWindow.cpp" line="11376"/>
         <source>Delete Selected</source>
-        <translation>選択された削除</translation>
+        <translation>選択を削除</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11377"/>
@@ -10435,7 +10435,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13515"/>
         <source>Clear Output</source>
-        <translation>明確な出力</translation>
+        <translation>出力をクリア</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13609"/>
@@ -10491,7 +10491,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="13672"/>
         <location filename="../src/MainWindow.cpp" line="24028"/>
         <source>Add Files…</source>
-        <translation>Add Files…</translation>
+        <translation>ファイルを追加…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13673"/>
@@ -10558,7 +10558,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>保存AS…</translation>
+        <translation>名前を付けて保存…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -10905,7 +10905,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="15270"/>
         <source>Exit Host Maintenance</source>
-        <translation>出口のホストの維持</translation>
+        <translation>ホストメンテナンスを終了</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15332"/>
@@ -11693,13 +11693,13 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>以前のスナップショット</translation>
+        <translation>以前の Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>スナップショット %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11713,7 +11713,7 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22024"/>
         <source>Replace Staged Rollback</source>
-        <translation>段階的なロールバックを取り替えて下さい</translation>
+        <translation>準備済みロールバックを置き換え</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22031"/>
@@ -11964,7 +11964,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24331"/>
         <source>Open Selected</source>
-        <translation>選択されたオープン</translation>
+        <translation>選択項目を開く</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24333"/>
@@ -12642,7 +12642,7 @@ Sources:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>スナップショットロールバックステージ</translation>
+        <translation>Snapshot ロールバック準備済み</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>自宅のスナップショットはリストされていません: %1 スキャンは読み取り専用です。</translation>
+        <translation>ホーム Snapshot はリストされていません: %1 スキャンは読み取り専用でした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>実行中のホストにホームスナップショットが見つかりませんでした。 スキャンは読み取り専用です。</translation>
+        <translation>実行中のホストにホーム Snapshot が見つかりませんでした。スキャンは読み取り専用でした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>選択したターゲットにホームスナップショットが見つかりませんでした。 スキャンは読み取り専用です。</translation>
+        <translation>選択したターゲットにホーム Snapshot が見つかりませんでした。スキャンは読み取り専用でした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

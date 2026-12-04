@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Pillanatkép visszaállítás</translation>
+        <translation>Snapshot visszaállítás</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Opcionális btrfs pillanatfelvétel háttértámogatás</translation>
+        <translation>Opcionális btrfs Snapshot visszaállítás-támogatás</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Pillanatkép - /home</translation>
+        <translation>Snapshot visszaállítás — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Opcionális btrfs pillanatfelvétel háttámla támogatás a /home üzlethez</translation>
+        <translation>Opcionális btrfs Snapshot visszaállítás-támogatás a /home tárhelyhez</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Host pillanatfelvétel leltár kimaradt: %1 nem Btrfs.</translation>
+        <translation>Host Snapshot-leltár kihagyva: %1 nem Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Premier leltár kész: %1 pillanatfelvétel (ok).</translation>
+        <translation>Snapshot-leltár kész: %1 Snapshot található.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Premier leltár kész: %1 pillanatfelvétel (ok) + %2 háttérkép.</translation>
+        <translation>Snapshot-leltár kész: %1 Snapshot + %2 rollback backup található.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Premier leltár kész: %1 root snapshot (s) + %2 home snapshot (s) található.</translation>
+        <translation>Snapshot-leltár kész: %1 root Snapshot + %2 home Snapshot található.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Premier leltár kész: %1 root snapshot (s) + %2 home snapshot (s) + %3 rollback (s) található.</translation>
+        <translation>Snapshot-leltár kész: %1 root Snapshot + %2 home Snapshot + %3 rollback backup található.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Premier leltár kimaradás: %1 nem Btrfs.</translation>
+        <translation>Snapshot-leltár kihagyva: %1 nem Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Sérült célpont pillanatfelvétel visszanyerése</translation>
+        <translation>Sérült cél Snapshot helyreállítása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>Pillanatkép megtekintése</translation>
+        <translation>Snapshot kiválasztásának bizonyítéka:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Create Snapshot</source>
-        <translation>Tűzijáték</translation>
+        <translation>Snapshot létrehozása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10565"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Minden pillanatfelvétel</translation>
+        <translation>Minden Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Egyszeri pillanatképek</translation>
+        <translation>Egyszeri Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Előképek</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Post pillanatképek</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Nézd át a naplót.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Pillanatkép visszaállítás</translation>
+        <translation>Snapshot visszaállítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -7747,7 +7747,7 @@ Nézd át a naplót.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25908"/>
         <source>Enable</source>
-        <translation>Beállítás</translation>
+        <translation>Engedélyezés</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27686"/>
@@ -8520,7 +8520,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>A %1 otthoni pillanatfelvétel törlése</translation>
+        <translation>%1 home Snapshot törlése…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9367,7 +9367,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>A kiválasztott javítások futtatása</translation>
+        <translation>Kiválasztott javítások</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -9433,7 +9433,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>Pillanatképek</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9847,7 +9847,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9884"/>
         <source>Save Results…</source>
-        <translation>A Results… mentése</translation>
+        <translation>Eredmények mentése…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9995"/>
@@ -9880,7 +9880,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Teljes javítás futtatása</translation>
+        <translation>Teljes javítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -9985,7 +9985,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Eszköz futtatása</translation>
+        <translation>Futtatás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -9995,7 +9995,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Btrfs pillanatképek</translation>
+        <translation>Btrfs Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10010,7 +10010,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Újraindítás most</translation>
+        <translation>Újraindítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10018,7 +10018,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="22152"/>
         <location filename="../src/MainWindow.cpp" line="37703"/>
         <source>Later</source>
-        <translation>Később.</translation>
+        <translation>Később</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10411"/>
@@ -10028,7 +10028,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
         <source>Snapshot</source>
-        <translation>Pillanatkép</translation>
+        <translation>Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
@@ -10053,7 +10053,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>Pillanatkép</translation>
+        <translation>Snapshot-leltár</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
@@ -10063,7 +10063,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
         <source>Inspect Selected</source>
-        <translation>A kiválasztott vizsgálat</translation>
+        <translation>Kijelölt vizsgálata</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10547"/>
@@ -10275,7 +10275,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10552"/>
         <location filename="../src/MainWindow.cpp" line="11376"/>
         <source>Delete Selected</source>
-        <translation>A kijelölt rész törlése</translation>
+        <translation>Kijelölt törlése</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11377"/>
@@ -10497,7 +10497,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="13673"/>
         <location filename="../src/MainWindow.cpp" line="24029"/>
         <source>Add Folder…</source>
-        <translation>Folder… hozzáadása</translation>
+        <translation>Mappa hozzáadása…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13686"/>
@@ -10523,7 +10523,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13724"/>
         <source>Choose Path…</source>
-        <translation>Válassza ki a Path…</translation>
+        <translation>Útvonal választása…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13730"/>
@@ -10558,7 +10558,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Az As… mentése</translation>
+        <translation>Mentés másként…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -10844,7 +10844,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14455"/>
         <source>Refresh Capabilities</source>
-        <translation>Új képességek</translation>
+        <translation>Képességek frissítése</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14750"/>
@@ -11693,13 +11693,13 @@ Nem módosítottak pillanatképet vagy célfájlt.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>egy korábbi pillanatfelvétel</translation>
+        <translation>egy korábbi Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>pillanatkép %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11713,7 +11713,7 @@ Csak akkor folytassa, ha ki akarja cserélni a beállított hátteret.</translat
     <message>
         <location filename="../src/MainWindow.cpp" line="22024"/>
         <source>Replace Staged Rollback</source>
-        <translation>Csere Staged Rollback</translation>
+        <translation>Előkészített rollback cseréje</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22031"/>
@@ -11840,12 +11840,12 @@ A házigazda csak ezután a külön megerősítés után indul újra.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="24008"/>
         <source>Add File Path…</source>
-        <translation>Fájl hozzáadása Path…</translation>
+        <translation>Fájl elérési út hozzáadása…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24009"/>
         <source>Add Folder Path…</source>
-        <translation>A mappa hozzáadása Path…</translation>
+        <translation>Mappa elérési út hozzáadása…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24011"/>
@@ -12642,7 +12642,7 @@ Forrás:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Műholdas vetítés</translation>
+        <translation>Snapshot visszaállítás előkészítve</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ Nem módosítottak pillanatképet vagy célfájlt.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Nem szerepel az otthoni képek listája: %1 A letapogatás csak olvasható volt.</translation>
+        <translation>Nincs felsorolt home Snapshot: %1 A vizsgálat csak olvasható volt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Nem találtak otthon fényképeket a futógépen. A letapogatás csak olvasható volt.</translation>
+        <translation>A futó gépen nem találhatók home Snapshots. A vizsgálat csak olvasható volt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>A kiválasztott célponton nem találtak házi képeket. A letapogatás csak olvasható volt.</translation>
+        <translation>A kiválasztott célponton nem találhatók home Snapshots. A vizsgálat csak olvasható volt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Tilannekuvan palautus</translation>
+        <translation>Snapshotin palautus</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Valinnainen btrfs-tilannekuvan palautustuki</translation>
+        <translation>Valinnainen btrfs-Snapshotin palautustuki</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Tilannekuvan palautus — /home</translation>
+        <translation>Snapshotin palautus — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Valinnainen btrfs-kuvakaappaustuki /home-varastoon</translation>
+        <translation>Valinnainen btrfs-Snapshotin palautustuki /home-varastolle</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Isäntäkuvan inventaario ohitettu: %1 ei ole Btrfs.</translation>
+        <translation>Isäntä-Snapshotin inventaario ohitettu: %1 ei ole Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Snapshot-inventaario valmis: %1-kuvake [s] löytyi.</translation>
+        <translation>Snapshot-inventaario valmis: %1 Snapshot(s) löytyi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Snapshot inventory complete: %1 shothotworm(s) + %2 rollback backup(s) found.</translation>
+        <translation>Snapshot-inventaario valmis: %1 Snapshot(s) + %2 rollback backup(s) löytyi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Snapshot inventaario valmis: %1 juurikuva [s] + %2 kotikuva [s] löytyi.</translation>
+        <translation>Snapshot-inventaario valmis: %1 juuri Snapshot(s) + %2 home Snapshot(s) löytyi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Snapshot inventaario valmis: %1 juurikuva [s] + %2 kotikuva [s] + %3 takaisin varmuuskopio [s] löytyi.</translation>
+        <translation>Snapshot-inventaario valmis: %1 juuri Snapshot(s) + %2 home Snapshot(s) + %3 rollback backup(s) löytyi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Snapshot inventaario ohitettu: %1 ei ole Btrfs.</translation>
+        <translation>Snapshot-inventaario ohitettu: %1 ei ole Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Vahingoittunut kohdekuvan talteenotto</translation>
+        <translation>Vahingoittuneen kohteen Snapshotin palautus</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>Kuvanvalintatodisteet:</translation>
+        <translation>Snapshotin valinnan todisteet:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Create Snapshot</source>
-        <translation>Luo kuvakaappaus</translation>
+        <translation>Luo Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10565"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Kaikki kuvat</translation>
+        <translation>Kaikki Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Yksittäiset kuvat</translation>
+        <translation>Yksittäinen Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Esikuvat</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Jälkikuvat</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Tarkista lokit tuloksen.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Tilannekuvan palautus</translation>
+        <translation>Snapshotin palautus</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8431,7 +8431,7 @@ Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>Jatka juoksemista</translation>
+        <translation>Jatka</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8564,7 +8564,7 @@ Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>Poista %1 kotikuva [s]…</translation>
+        <translation>Poista %1 home Snapshot(s)…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9477,7 +9477,7 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>Tilannekuvat</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -10029,7 +10029,7 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Suorita työkalu</translation>
+        <translation>Suorita</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -10039,7 +10039,7 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Btrfs-kuvat</translation>
+        <translation>Btrfs-Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10054,7 +10054,7 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Käynnistä nyt uudelleen</translation>
+        <translation>Käynnistä uudelleen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10072,7 +10072,7 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
         <source>Snapshot</source>
-        <translation>Kuva</translation>
+        <translation>Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
@@ -10097,12 +10097,12 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>Kuvaus</translation>
+        <translation>Snapshot-inventaario</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Load Snapshots</source>
-        <translation>Lataa kuvat</translation>
+        <translation>Lataa Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
@@ -10602,7 +10602,7 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Tallenna As…</translation>
+        <translation>Tallenna nimellä…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -11737,13 +11737,13 @@ Katsausta tai kohdetiedostoa ei muutettu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>aiempi tilannekatsaus</translation>
+        <translation>aiempi Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>tilannekuva %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -12642,7 +12642,7 @@ Lähteet:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Snapshot-retket</translation>
+        <translation>Snapshotin palautus valmisteltu</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ Katsausta tai kohdetiedostoa ei muutettu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Kotikuvia ei ole listattu: %1 Skannaus oli vain luettava.</translation>
+        <translation>Home Snapshotteja ei ole listattu: %1 Skannaus oli vain luku -tilassa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Isännästä ei löytynyt kotikuvia. Skannaus oli vain luettava.</translation>
+        <translation>Isännältä ei löytynyt home Snapshotteja. Skannaus oli vain luku -tilassa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Valitusta kohteesta ei löytynyt kotikuvia. Skannaus oli vain luettava.</translation>
+        <translation>Valitusta kohteesta ei löytynyt home Snapshotteja. Skannaus oli vain luku -tilassa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Restauration d&apos;instantané</translation>
+        <translation>Restauration de Snapshot</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Support optionnel de retour d&apos;instantané btrfs</translation>
+        <translation>Prise en charge optionnelle de la restauration de Snapshot btrfs</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Retour instantané — /home</translation>
+        <translation>Restauration de Snapshot — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Prise en charge optionnelle du retour d&apos;instantané btrfs pour la boutique /home</translation>
+        <translation>Prise en charge optionnelle de la restauration de Snapshot btrfs pour le stockage /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>L&apos;inventaire des instantanés de l&apos;hôte a échoué : %1 n&apos;est pas Btrfs.</translation>
+        <translation>L&apos;inventaire des Snapshots de l&apos;hôte ignoré : %1 n&apos;est pas Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>L&apos;inventaire instantané est terminé: %1 instantané(s) trouvé(s).</translation>
+        <translation>L&apos;inventaire des Snapshots est terminé : %1 Snapshot(s) trouvé(s).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>L&apos;inventaire d&apos;instantané est terminé: %1 snapshot(s) + %2 back back back sauvegarde(s) trouvée(s).</translation>
+        <translation>L&apos;inventaire des Snapshots est terminé : %1 Snapshot(s) + %2 sauvegarde(s) de rollback trouvées.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>L&apos;inventaire d&apos;instantané est terminé : instantané(s) de racine %1 + instantané(s) de maison %2 trouvé(s).</translation>
+        <translation>L&apos;inventaire des Snapshots est terminé : %1 Snapshot(s) racine + %2 Snapshot(s) home trouvé(s).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Snapshot inventaire terminé: %1 snapshot(s) + %2 home snapshot(s) + %3 back back back back back (s) trouvés.</translation>
+        <translation>L&apos;inventaire des Snapshots est terminé : %1 Snapshot(s) racine + %2 Snapshot(s) home + %3 sauvegarde(s) de rollback trouvées.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Snapshot inventaire sauté: %1 n&apos;est pas Btrfs.</translation>
+        <translation>Inventaire des Snapshots ignoré : %1 n&apos;est pas Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Récupération de l&apos;instantané cible endommagé</translation>
+        <translation>Récupération du Snapshot cible endommagé</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>Preuve de sélection d&apos;un instantané :</translation>
+        <translation>Preuve de sélection de Snapshot :</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Tous les instantanés</translation>
+        <translation>Tous les Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Un seul instantané</translation>
+        <translation>Un seul Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Pré-instantanés</translation>
+        <translation>Pré-Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Afficher les instantanés</translation>
+        <translation>Post-Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Consultez les journaux pour connaître le résultat.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Restauration d&apos;instantané</translation>
+        <translation>Restauration de Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8387,7 +8387,7 @@ Utilisez Reboot Now pour redémarrer immédiatement, ou Plus tard pour continuer
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>Continuer l&apos;exécution</translation>
+        <translation>Continuer</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8520,7 +8520,7 @@ Utilisez Reboot Now pour redémarrer immédiatement, ou Plus tard pour continuer
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>Supprimer %1 home snapshot(s)…</translation>
+        <translation>Supprimer %1 Snapshot(s) home…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9454,7 +9454,7 @@ Paquet: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>Exécuter les réparations sélectionnées</translation>
+        <translation>Réparations sélectionnées</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -9520,7 +9520,7 @@ Paquet: %1
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>Instantanés</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9967,7 +9967,7 @@ Paquet: %1
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Exécuter la réparation complète</translation>
+        <translation>Réparation complète</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -10082,7 +10082,7 @@ Paquet: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Instantanés Btrfs</translation>
+        <translation>Snapshots Btrfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10097,7 +10097,7 @@ Paquet: %1
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Redémarrer maintenant</translation>
+        <translation>Redémarrer</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10115,7 +10115,7 @@ Paquet: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
         <source>Snapshot</source>
-        <translation>Capture instantanée</translation>
+        <translation>Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
@@ -10140,12 +10140,12 @@ Paquet: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>Inventaire instantané</translation>
+        <translation>Inventaire des Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Load Snapshots</source>
-        <translation>Charger les instantanés</translation>
+        <translation>Charger les Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
@@ -11780,13 +11780,13 @@ Aucun instantané ou fichier cible n&apos;a été modifié.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>un instantané antérieur</translation>
+        <translation>un Snapshot antérieur</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>instantané %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11800,7 +11800,7 @@ Continuez seulement si vous avez l&apos;intention de remplacer le retour par ét
     <message>
         <location filename="../src/MainWindow.cpp" line="22024"/>
         <source>Replace Staged Rollback</source>
-        <translation>Remplacer le retournement par étape</translation>
+        <translation>Remplacer le rollback préparé</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22031"/>
@@ -12729,7 +12729,7 @@ Sources :
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Retour instantané mis en scène</translation>
+        <translation>Restauration de Snapshot préparée</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13087,17 +13087,17 @@ Aucun instantané ou fichier cible n&apos;a été modifié.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Aucun snapshot n&apos;est listé : %1 Le scan était en lecture seule.</translation>
+        <translation>Aucun Snapshot home n&apos;est listé : %1 L&apos;analyse était en lecture seule.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Aucun instantané n&apos;a été trouvé sur l&apos;hôte en cours d&apos;exécution. Le scan était en lecture seule.</translation>
+        <translation>Aucun Snapshot home n&apos;a été trouvé sur l&apos;hôte en cours d&apos;exécution. L&apos;analyse était en lecture seule.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Aucun instantané n&apos;a été trouvé sur la cible sélectionnée. Le scan était en lecture seule.</translation>
+        <translation>Aucun Snapshot home n&apos;a été trouvé sur la cible sélectionnée. L&apos;analyse était en lecture seule.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

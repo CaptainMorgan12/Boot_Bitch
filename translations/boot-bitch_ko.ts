@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>스냅 샷 롤백</translation>
+        <translation>Snapshot 롤백</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>선택 btrfs 스냅 샷 롤백 지원</translation>
+        <translation>선택적 btrfs Snapshot 롤백 지원</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>스냅 샷 롤백 - /home</translation>
+        <translation>Snapshot 롤백 — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>/home 저장소에 대한 선택 btrfs 스냅 샷 롤백 지원</translation>
+        <translation>/home 저장소에 대한 선택적 btrfs Snapshot 롤백 지원</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>호스트 스냅 샷 재고 건너뛰기 : %1는 Btrfs가 아닙니다.</translation>
+        <translation>호스트 Snapshot 인벤토리 건너뛰기: %1는 Btrfs가 아닙니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Snapshot 재고 완료 : %1 스냅 샷 (들) 발견.</translation>
+        <translation>Snapshot 인벤토리 완료: %1 Snapshot 발견.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Snapshot 재고 완료 : %1 스냅 샷 (s) + %2 롤백 백업 (s) 발견.</translation>
+        <translation>Snapshot 인벤토리 완료: %1 Snapshot + %2 롤백 백업 발견.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Snapshot 재고 완료 : %1 루트 스냅 샷 (s) + %2 홈 스냅 샷 (s) 발견.</translation>
+        <translation>Snapshot 인벤토리 완료: %1 루트 Snapshot + %2 홈 Snapshot 발견.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>스냅 샷 재고 완료 : %1 루트 스냅 샷 (s) + %2 홈 스냅 샷 (s) + %3 롤백 백업 (s) 발견.</translation>
+        <translation>Snapshot 인벤토리 완료: %1 루트 Snapshot + %2 홈 Snapshot + %3 롤백 백업 발견.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>스냅 샷 재고 건너뛰기 : %1는 Btrfs가 아닙니다.</translation>
+        <translation>Snapshot 인벤토리 건너뛰기: %1는 Btrfs가 아닙니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>손상된 표적 snapshot 회복</translation>
+        <translation>손상된 대상 Snapshot 복구</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>모든 스냅샷</translation>
+        <translation>모든 Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>단일 스냅 샷</translation>
+        <translation>단일 Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>사전 스냅샷</translation>
+        <translation>Pre Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>게시물 스냅 샷</translation>
+        <translation>Post Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>스냅 샷 롤백</translation>
+        <translation>Snapshot 롤백</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -7747,7 +7747,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="25908"/>
         <source>Enable</source>
-        <translation>이름 *</translation>
+        <translation>사용</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27686"/>
@@ -8382,12 +8382,12 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Cancel Operation</source>
-        <translation>공지사항</translation>
+        <translation>작업 취소</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>공유하기</translation>
+        <translation>계속 실행</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8520,7 +8520,7 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>%1 홈 스냅 샷 삭제(s)…</translation>
+        <translation>%1 홈 Snapshot 삭제…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9433,7 +9433,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>스냅샷</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9832,7 +9832,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>실행 진단</translation>
+        <translation>진단 실행</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -9842,7 +9842,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9883"/>
         <source>Copy Results</source>
-        <translation>검색 결과</translation>
+        <translation>결과 복사</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9884"/>
@@ -9995,7 +9995,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Btrfs 스냅샷</translation>
+        <translation>Btrfs Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10028,7 +10028,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
         <source>Snapshot</source>
-        <translation>스냅샷</translation>
+        <translation>Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
@@ -10053,22 +10053,22 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>Snapshot 재고</translation>
+        <translation>Snapshot 인벤토리</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Load Snapshots</source>
-        <translation>로드 스냅샷</translation>
+        <translation>Snapshot 로드</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
         <source>Inspect Selected</source>
-        <translation>선택 사항</translation>
+        <translation>선택 항목 검사</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10547"/>
         <source>Roll Back to Selected</source>
-        <translation>롤백 선택</translation>
+        <translation>선택 롤백</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10689"/>
@@ -10275,13 +10275,13 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10552"/>
         <location filename="../src/MainWindow.cpp" line="11376"/>
         <source>Delete Selected</source>
-        <translation>자주 묻는 질문</translation>
+        <translation>선택 삭제</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11377"/>
         <location filename="../src/MainWindow.cpp" line="13423"/>
         <source>EFI-/UKI Restore</source>
-        <translation>EFI-/UKI 저장소</translation>
+        <translation>EFI-/UKI 복원</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11450"/>
@@ -10435,7 +10435,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13515"/>
         <source>Clear Output</source>
-        <translation>명확한 산출</translation>
+        <translation>출력 지우기</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13609"/>
@@ -10558,13 +10558,13 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>저장 AS…</translation>
+        <translation>다른 이름으로 저장…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
         <location filename="../src/MainWindow.cpp" line="31167"/>
         <source>Clear Register</source>
-        <translation>비밀번호</translation>
+        <translation>레지스터 지우기</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13950"/>
@@ -10844,7 +10844,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14455"/>
         <source>Refresh Capabilities</source>
-        <translation>빠른 기능</translation>
+        <translation>기능 새로 고침</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14750"/>
@@ -10905,7 +10905,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="15270"/>
         <source>Exit Host Maintenance</source>
-        <translation>종료 호스트 정비</translation>
+        <translation>호스트 정비 종료</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15332"/>
@@ -11436,7 +11436,7 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="17147"/>
         <source>Cancel operation</source>
-        <translation>공지사항</translation>
+        <translation>작업 취소</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="17148"/>
@@ -11693,13 +11693,13 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>이전 스냅 샷</translation>
+        <translation>이전 Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>스냅샷 %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11964,7 +11964,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24331"/>
         <source>Open Selected</source>
-        <translation>공지사항</translation>
+        <translation>선택 항목 열기</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24333"/>
@@ -12642,7 +12642,7 @@ Sources:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Snapshot 롤백 단계</translation>
+        <translation>Snapshot 롤백 준비됨</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>홈 스냅샷이 나열되지 않습니다: %1 스캔은 읽기 전용이었다.</translation>
+        <translation>홈 Snapshot이 나열되지 않았습니다: %1 스캔은 읽기 전용이었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>홈 스냅샷이 실행된 호스트에서 찾을 수 없습니다. 스캔은 읽기 전용이었다.</translation>
+        <translation>실행 중인 호스트에서 홈 Snapshot을 찾을 수 없습니다. 스캔은 읽기 전용이었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>홈 스냅샷이 선택된 대상에서 찾을 수 없습니다. 스캔은 읽기 전용이었다.</translation>
+        <translation>선택된 대상에서 홈 Snapshot을 찾을 수 없습니다. 스캔은 읽기 전용이었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

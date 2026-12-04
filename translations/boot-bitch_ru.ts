@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Откат снимка</translation>
+        <translation>Откат Snapshot</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Опциональная поддержка btrfs snapshot rollback</translation>
+        <translation>Опциональная поддержка отката Snapshot btrfs</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Откат снимка — /home</translation>
+        <translation>Откат Snapshot — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Опциональная поддержка мгновенного отката btrfs для магазина /home</translation>
+        <translation>Опциональная поддержка отката Snapshot btrfs для хранилища /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Пропущенный инвентарь снимков хоста: %1 не является Btrfs.</translation>
+        <translation>Инвентаризация Snapshots хоста пропущена: %1 не является Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Завершена инвентаризация снимков: найден снимок (снимки) %1.</translation>
+        <translation>Инвентаризация Snapshots завершена: найдено %1 Snapshot(ов).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Полный инвентарь снимка: %1 snapshot(s) + %2 rollback backup(s) found.</translation>
+        <translation>Инвентаризация Snapshots завершена: найдено %1 Snapshot(ов) + %2 резервных копий отката.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Полный инвентарь снимка: найден снимок корня %1 + домашний снимок %2.</translation>
+        <translation>Инвентаризация Snapshots завершена: найдено %1 root Snapshot(ов) + %2 home Snapshot(ов).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Завершена инвентаризация снимка: найдена %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s).</translation>
+        <translation>Инвентаризация Snapshots завершена: найдено %1 root Snapshot(ов) + %2 home Snapshot(ов) + %3 резервных копий отката.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Пропущенный инвентарь снимков: %1 не является Btrfs.</translation>
+        <translation>Инвентаризация Snapshots пропущена: %1 не является Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Поврежденный снимок цели восстановления</translation>
+        <translation>Восстановление поврежденного целевого Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>Доказательства отбора снимков:</translation>
+        <translation>Доказательства выбора Snapshot:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Create Snapshot</source>
-        <translation>Создание Snapshot</translation>
+        <translation>Создать Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10565"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Все снимки</translation>
+        <translation>Все Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Одиночные снимки</translation>
+        <translation>Одиночный Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Предварительные снимки</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Пост-снимки</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Откат снимка</translation>
+        <translation>Откат Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -7747,7 +7747,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="25908"/>
         <source>Enable</source>
-        <translation>допускать</translation>
+        <translation>Включить</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27686"/>
@@ -8387,7 +8387,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>Продолжай бежать</translation>
+        <translation>Продолжить</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8520,7 +8520,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>Удалить %1 home snapshot(s)…</translation>
+        <translation>Удалить %1 home Snapshot(ов)…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9433,7 +9433,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>Снимки</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9575,7 +9575,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9424"/>
         <location filename="../src/MainWindow.cpp" line="15352"/>
         <source>Make Default</source>
-        <translation>Сделать Default</translation>
+        <translation>По умолчанию</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9441"/>
@@ -9648,7 +9648,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9535"/>
         <source>Authorize</source>
-        <translation>разрешать</translation>
+        <translation>Авторизовать</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9543"/>
@@ -9832,7 +9832,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Бег Диагностика</translation>
+        <translation>Запустить диагностику</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -9847,7 +9847,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9884"/>
         <source>Save Results…</source>
-        <translation>Сохранить результаты …</translation>
+        <translation>Сохранить результаты…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9995"/>
@@ -9880,7 +9880,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Запуск полного ремонта</translation>
+        <translation>Полный ремонт</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -9985,7 +9985,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Запустить инструмент</translation>
+        <translation>Запустить</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -9995,7 +9995,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Снимки Btrfs</translation>
+        <translation>Snapshots Btrfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10010,7 +10010,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Перезагрузить сейчас</translation>
+        <translation>Перезагрузить</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10028,7 +10028,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
         <source>Snapshot</source>
-        <translation>Снимок</translation>
+        <translation>Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
@@ -10053,7 +10053,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>инвентарь снимков</translation>
+        <translation>Инвентарь Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
@@ -10063,12 +10063,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
         <source>Inspect Selected</source>
-        <translation>Проверка выбранная</translation>
+        <translation>Проверить выбранный</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10547"/>
         <source>Roll Back to Selected</source>
-        <translation>Обратно в избранное</translation>
+        <translation>Откат к выбранному</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10689"/>
@@ -10450,7 +10450,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13624"/>
         <source>Preview Changes</source>
-        <translation>Превью Изменения</translation>
+        <translation>Предпросмотр изменений</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13625"/>
@@ -10497,7 +10497,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="13673"/>
         <location filename="../src/MainWindow.cpp" line="24029"/>
         <source>Add Folder…</source>
-        <translation>Добавить Folder…</translation>
+        <translation>Добавить папку…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13686"/>
@@ -10558,7 +10558,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Сохранить As…</translation>
+        <translation>Сохранить как…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -11693,13 +11693,13 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>Более ранний снимок</translation>
+        <translation>более ранний Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>снимок %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11713,7 +11713,7 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22024"/>
         <source>Replace Staged Rollback</source>
-        <translation>Заменить Staged Rollback</translation>
+        <translation>Заменить подготовленный откат</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22031"/>
@@ -11840,12 +11840,12 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24008"/>
         <source>Add File Path…</source>
-        <translation>Добавить файл Path…</translation>
+        <translation>Добавить путь к файлу…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24009"/>
         <source>Add Folder Path…</source>
-        <translation>Добавить папку Path…</translation>
+        <translation>Добавить путь к папке…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24011"/>
@@ -12642,7 +12642,7 @@ Sources:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Снимок отката постановочный</translation>
+        <translation>Откат Snapshot подготовлен</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Домашние снимки не указаны: %1 Сканирование было только для чтения.</translation>
+        <translation>Домашние Snapshots не указаны: %1 Сканирование было только для чтения.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Никаких домашних снимков на бегущем хозяине обнаружено не было. Сканирование было только для чтения.</translation>
+        <translation>Домашние Snapshots не найдены на работающем хосте. Сканирование было только для чтения.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Домашних снимков на выбранной цели обнаружено не было. Сканирование было только для чтения.</translation>
+        <translation>Домашние Snapshots не найдены на выбранной цели. Сканирование было только для чтения.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

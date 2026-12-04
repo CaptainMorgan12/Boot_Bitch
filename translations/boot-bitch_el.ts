@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Αναστροφή στιγμιότυπου</translation>
+        <translation>Επαναφορά Snapshot</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Προαιρετική υποστήριξη επιστροφής στιγμιότυπου btrfs</translation>
+        <translation>Προαιρετική υποστήριξη επαναφοράς Snapshot btrfs</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Αναστροφή στιγμιότυπων — /home</translation>
+        <translation>Επαναφορά Snapshot — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Προαιρετική υποστήριξη επιστροφής στιγμιότυπου btrfs για το κατάστημα /home</translation>
+        <translation>Προαιρετική υποστήριξη επαναφοράς Snapshot btrfs για τον χώρο /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Απογραφή στιγμιότυπου υπολογιστή παραλείφθηκε: %1 δεν είναι Btrfs.</translation>
+        <translation>Απογραφή Snapshots υπολογιστή παραλείφθηκε: %1 δεν είναι Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Snapshot απογραφή ολοκληρώθηκε: %1 στιγμιότυπα βρέθηκαν.</translation>
+        <translation>Απογραφή Snapshots ολοκληρώθηκε: βρέθηκαν %1 Snapshot(s).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Snapshot απογραφή ολοκληρωθεί: %1 στιγμιότυπο(ες) + %2 rollback backup(s) βρέθηκαν.</translation>
+        <translation>Απογραφή Snapshots ολοκληρώθηκε: βρέθηκαν %1 Snapshot(s) + %2 rollback backup(s).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Snapshot απογραφή ολοκληρωθεί: %1 root στιγμιότυπο(s) + %2 σπίτι στιγμιότυπα βρέθηκαν.</translation>
+        <translation>Απογραφή Snapshots ολοκληρώθηκε: βρέθηκαν %1 root Snapshot(s) + %2 home Snapshot(s).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Πλήρης κατάλογος στιγμιότυπων: %1 root στιγμιότυπο(α) + %2 home στιγμιότυπο(α) + %3 rollback backup(s) found.</translation>
+        <translation>Απογραφή Snapshots ολοκληρώθηκε: βρέθηκαν %1 root Snapshot(s) + %2 home Snapshot(s) + %3 rollback backup(s).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Παρέλειψε η απογραφή snapshot: %1 δεν είναι Btrfs.</translation>
+        <translation>Απογραφή Snapshots παραλείφθηκε: %1 δεν είναι Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Κατεστραμμένη ανάκτηση στιγμιότυπου στόχου</translation>
+        <translation>Ανάκτηση κατεστραμμένου Snapshot στόχου</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>Στοιχεία επιλογής στιγμιότυπου:</translation>
+        <translation>Στοιχεία επιλογής Snapshot:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Create Snapshot</source>
-        <translation>Δημιουργία στιγμιότυπου</translation>
+        <translation>Δημιουργία Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10565"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Όλα τα στιγμιότυπα</translation>
+        <translation>Όλα τα Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Μονές φωτογραφίες</translation>
+        <translation>Μονό Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Προ στιγμιότυπα</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Δημοσίευση φωτογραφιών</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Αναστροφή στιγμιότυπου</translation>
+        <translation>Επαναφορά Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8387,7 +8387,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>Συνεχίστε να τρέχετε</translation>
+        <translation>Συνέχιση</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8464,7 +8464,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="19260"/>
         <source>Try Again</source>
-        <translation>Προσπάθησε ξανά.</translation>
+        <translation>Προσπάθησε ξανά</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19267"/>
@@ -8520,7 +8520,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>Διαγραφή %1 home στιγμιότυπων( ών)…</translation>
+        <translation>Διαγραφή %1 home Snapshot(ων)…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9433,7 +9433,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>Στιγμιότυποι</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9880,7 +9880,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Εκτέλεση πλήρους επισκευής</translation>
+        <translation>Πλήρης επισκευή</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -9985,7 +9985,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Εκτέλεση εργαλείου</translation>
+        <translation>Εκτέλεση</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -9995,7 +9995,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>στιγμιότυπα Btrfs</translation>
+        <translation>Snapshots Btrfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10010,7 +10010,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Επανεκκίνηση τώρα</translation>
+        <translation>Επανεκκίνηση</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10018,7 +10018,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="22152"/>
         <location filename="../src/MainWindow.cpp" line="37703"/>
         <source>Later</source>
-        <translation>Αργότερα.</translation>
+        <translation>Αργότερα</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10411"/>
@@ -10028,7 +10028,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
         <source>Snapshot</source>
-        <translation>Στιγμιότυπο</translation>
+        <translation>Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
@@ -10053,12 +10053,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>Απογραφή στιγμιότυπου</translation>
+        <translation>Απογραφή Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Load Snapshots</source>
-        <translation>Φόρτωση στιγμιότυπων</translation>
+        <translation>Φόρτωση Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
@@ -11693,13 +11693,13 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>μια προγενέστερη φωτογραφία</translation>
+        <translation>ένα προγενέστερο Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>στιγμιότυπο %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11713,7 +11713,7 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22024"/>
         <source>Replace Staged Rollback</source>
-        <translation>Αντικατάσταση ορθογώνιας περιστροφής</translation>
+        <translation>Αντικατάσταση προγραμματισμένης επαναφοράς</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22031"/>
@@ -11862,7 +11862,7 @@ The host reboots only after this separate confirmation.</source>
         <location filename="../src/MainWindow.cpp" line="13678"/>
         <location filename="../src/MainWindow.cpp" line="24023"/>
         <source>Browse…</source>
-        <translation>Περιήγηση …</translation>
+        <translation>Περιήγηση…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24026"/>
@@ -12642,7 +12642,7 @@ Sources:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Στιγμιότυπο αναδρομής σε στάδιο</translation>
+        <translation>Επαναφορά Snapshot σε αναμονή</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Δεν υπάρχουν κατ&apos; οίκον στιγμιότυπα: %1 Η σάρωση ήταν μόνο για ανάγνωση.</translation>
+        <translation>Δεν παρατίθενται home Snapshots: %1 Η σάρωση ήταν μόνο για ανάγνωση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Δεν βρέθηκαν φωτογραφίες από το σπίτι στον παρουσιαστή. Η σάρωση ήταν μόνο για ανάγνωση.</translation>
+        <translation>Δεν βρέθηκαν home Snapshots στον εκτελούμενο υπολογιστή. Η σάρωση ήταν μόνο για ανάγνωση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Δεν βρέθηκαν φωτογραφίες στο σπίτι στον επιλεγμένο στόχο. Η σάρωση ήταν μόνο για ανάγνωση.</translation>
+        <translation>Δεν βρέθηκαν home Snapshots στον επιλεγμένο στόχο. Η σάρωση ήταν μόνο για ανάγνωση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

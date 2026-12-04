@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>استرجاع اللقطة</translation>
+        <translation>تراجع Snapshot</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>دعم اختياري للتراجع عن لقطات btrfs</translation>
+        <translation>دعم اختياري للتراجع عن Snapshots btrfs</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>مخزون الطلقات المُعدّة مُختلِفة: %1 لَيسَ Btrfs.</translation>
+        <translation>تم تخطي جرد Snapshots للمضيف: %1 ليس Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5537,17 +5537,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Snapshot inventory complete: %1 snapshot(s) + %2 rollback Support(s) found.</translation>
+        <translation>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>اكتمل جرد اللقطات: تم العثور على %1 لقطة (لقطات) للجذر + %2 لقطة (لقطات) للدليل الرئيسي.</translation>
+        <translation>اكتمل جرد Snapshots: تم العثور على %1 Snapshot (Snapshots) للجذر + %2 Snapshot (Snapshots) للدليل الرئيسي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback Support(s) found.</translation>
+        <translation>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>التعافي من الطلقات النارية</translation>
+        <translation>استرداد Snapshot الهدف التالف</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>أدلة اختيار اللقطة:</translation>
+        <translation>أدلة اختيار Snapshot:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Create Snapshot</source>
-        <translation>إنشاء لقطة</translation>
+        <translation>إنشاء Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10565"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>جميع الطلقات</translation>
+        <translation>جميع Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>طلقة واحدة</translation>
+        <translation>Snapshot واحد</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>الطلقات الأولية</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>طلقات نارية</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>استرجاع اللقطة</translation>
+        <translation>تراجع Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8387,7 +8387,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>استمر بالركض</translation>
+        <translation>متابعة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8520,7 +8520,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>تحذف %1 طلقات (طلقات) من طراز …</translation>
+        <translation>حذف %1 من Snapshots للدليل الرئيسي…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9433,7 +9433,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>اللقطات</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9575,7 +9575,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9424"/>
         <location filename="../src/MainWindow.cpp" line="15352"/>
         <source>Make Default</source>
-        <translation>قم بالكشف</translation>
+        <translation>تعيين كافتراضي</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9441"/>
@@ -9995,7 +9995,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>طلقات من طراز Btrfs</translation>
+        <translation>Btrfs Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10010,7 +10010,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>إعادة التشغيل الآن</translation>
+        <translation>إعادة التشغيل</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10053,7 +10053,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>مخزون الناموسيات</translation>
+        <translation>جرد Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
@@ -10068,7 +10068,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10547"/>
         <source>Roll Back to Selected</source>
-        <translation>العودة إلى Selected</translation>
+        <translation>التراجع إلى المحدد</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10689"/>
@@ -10275,7 +10275,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10552"/>
         <location filename="../src/MainWindow.cpp" line="11376"/>
         <source>Delete Selected</source>
-        <translation>تحذف عبارة مختارة</translation>
+        <translation>حذف المحدد</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11377"/>
@@ -10413,7 +10413,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="13494"/>
         <location filename="../src/MainWindow.cpp" line="24881"/>
         <source>Run Command</source>
-        <translation>القيادة</translation>
+        <translation>تشغيل الأمر</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13496"/>
@@ -10450,7 +10450,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13624"/>
         <source>Preview Changes</source>
-        <translation>التغييرات السابقة</translation>
+        <translation>معاينة التغييرات</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13625"/>
@@ -10491,13 +10491,13 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="13672"/>
         <location filename="../src/MainWindow.cpp" line="24028"/>
         <source>Add Files…</source>
-        <translation>Add Files…</translation>
+        <translation>إضافة ملفات…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13673"/>
         <location filename="../src/MainWindow.cpp" line="24029"/>
         <source>Add Folder…</source>
-        <translation>Add Folder…</translation>
+        <translation>إضافة مجلد…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13686"/>
@@ -10513,7 +10513,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="13688"/>
         <location filename="../src/MainWindow.cpp" line="31172"/>
         <source>Clear</source>
-        <translation>آمن</translation>
+        <translation>مسح</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13689"/>
@@ -11693,13 +11693,13 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>طلقة سابقة</translation>
+        <translation>Snapshot سابق</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>اللقطة %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11713,7 +11713,7 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22024"/>
         <source>Replace Staged Rollback</source>
-        <translation>يستعاض عن عبارة &amp;quot; الدراجة &amp;quot;</translation>
+        <translation>استبدال التراجع المُرحَّل</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22031"/>
@@ -11840,12 +11840,12 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24008"/>
         <source>Add File Path…</source>
-        <translation>إضافـة</translation>
+        <translation>إضافة مسار ملف…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24009"/>
         <source>Add Folder Path…</source>
-        <translation>مضافا إليه</translation>
+        <translation>إضافة مسار مجلد…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24011"/>
@@ -12642,7 +12642,7 @@ Sources:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>نوبة طلق ناري</translation>
+        <translation>تراجع Snapshot مُرحَّل</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>No home snapshots are listed: %1 تم قراءة المسح فقط</translation>
+        <translation>لم يتم إدراج أي Snapshots للدليل الرئيسي: %1 كان الفحص للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>لم يتم العثور على أي طلقات منزلية على مضيف هارب تم قراءة المسح فقط</translation>
+        <translation>لم يتم العثور على أي Snapshots للدليل الرئيسي على المضيف قيد التشغيل. كان الفحص للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>لم يتم العثور على أي طلقات منزلية على الهدف المختار تم قراءة المسح فقط</translation>
+        <translation>لم يتم العثور على أي Snapshots للدليل الرئيسي على الهدف المحدد. كان الفحص للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

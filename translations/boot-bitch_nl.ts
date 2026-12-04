@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Snapshot terugdraaien</translation>
+        <translation>Snapshot-terugdraaiing</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Optionele btrfs snapshot rollback ondersteuning</translation>
+        <translation>Optionele btrfs Snapshot rollback-ondersteuning</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -153,7 +153,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Optionele btrfs snapshot rollback ondersteuning voor de /home store</translation>
+        <translation>Optionele btrfs Snapshot rollback-ondersteuning voor de /home store</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Host snapshot inventaris overgeslagen: %1 is niet Btrfs.</translation>
+        <translation>Host Snapshot-inventaris overgeslagen: %1 is niet Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Snapshot inventaris compleet: %1 snapshot(s) gevonden.</translation>
+        <translation>Snapshot-inventaris compleet: %1 Snapshot(s) gevonden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Snapshot inventaris compleet: %1 snapshot(s) + %2 rollback backup(s) gevonden.</translation>
+        <translation>Snapshot-inventaris compleet: %1 Snapshot(s) + %2 rollback-backup(s) gevonden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Snapshot inventaris compleet: %1 root snapshot(s) + %2 home snapshot(s) gevonden.</translation>
+        <translation>Snapshot-inventaris compleet: %1 root Snapshot(s) + %2 home Snapshot(s) gevonden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Snapshot inventaris compleet: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) gevonden.</translation>
+        <translation>Snapshot-inventaris compleet: %1 root Snapshot(s) + %2 home Snapshot(s) + %3 rollback-backup(s) gevonden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Snapshot inventaris overgeslagen: %1 is niet Btrfs.</translation>
+        <translation>Snapshot-inventaris overgeslagen: %1 is niet Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Beschadigde doel snapshot recovery</translation>
+        <translation>Herstel van beschadigde doel-Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Alle snapshots</translation>
+        <translation>Alle Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Enkele snapshots</translation>
+        <translation>Enkele Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Voor snapshots</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Bericht snapshots</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Bekijk de Logs voor het resultaat.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Snapshot terugdraaien</translation>
+        <translation>Snapshot-terugdraaiing</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8431,7 +8431,7 @@ Gebruik Reboot Now om onmiddellijk opnieuw op te starten, of later om handmatig 
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>Blijf lopen</translation>
+        <translation>Doorgaan</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8564,7 +8564,7 @@ Gebruik Reboot Now om onmiddellijk opnieuw op te starten, of later om handmatig 
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>%1 home snapshot(s)… verwijderen</translation>
+        <translation>%1 home Snapshot(s) verwijderen…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9411,7 +9411,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Run Selected Repairs</source>
-        <translation>Geselecteerde reparaties uitvoeren</translation>
+        <translation>Geselecteerde reparaties</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8706"/>
@@ -9924,7 +9924,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Volledige reparatie uitvoeren</translation>
+        <translation>Volledige reparatie</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -10029,7 +10029,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Gereedschap uitvoeren</translation>
+        <translation>Uitvoeren</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -10039,7 +10039,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Btrfs snapshots</translation>
+        <translation>Btrfs Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10054,7 +10054,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Nu opnieuw opstarten</translation>
+        <translation>Opnieuw opstarten</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10112,7 +10112,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10547"/>
         <source>Roll Back to Selected</source>
-        <translation>Terug naar geselecteerde rol</translation>
+        <translation>Terug naar geselecteerde</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10689"/>
@@ -10535,7 +10535,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13672"/>
         <location filename="../src/MainWindow.cpp" line="24028"/>
         <source>Add Files…</source>
-        <translation>Bestanden… toevoegen</translation>
+        <translation>Bestanden toevoegen…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13673"/>
@@ -10602,7 +10602,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>As… opslaan</translation>
+        <translation>Opslaan als…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -10949,7 +10949,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15270"/>
         <source>Exit Host Maintenance</source>
-        <translation>Onderhoud van de gastheer afsluiten</translation>
+        <translation>Hostonderhoud afsluiten</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15332"/>
@@ -11884,7 +11884,7 @@ De host herstart alleen na deze aparte bevestiging.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24008"/>
         <source>Add File Path…</source>
-        <translation>Bestandspad… toevoegen</translation>
+        <translation>Bestandspad toevoegen…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24009"/>
@@ -12642,7 +12642,7 @@ Bronnen:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Snapshot rollback geënsceneerd</translation>
+        <translation>Snapshot-terugdraaiing klaargezet</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ Geen snapshot of doelbestand is gewijzigd.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Geen home snapshots zijn opgenomen: %1 De scan was alleen-lezen.</translation>
+        <translation>Er zijn geen home Snapshots vermeld: %1 De scan was alleen-lezen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Er zijn geen foto&apos;s van thuis gevonden op de lopende host. De scan was alleen-lezen.</translation>
+        <translation>Er zijn geen home Snapshots gevonden op de draaiende host. De scan was alleen-lezen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Er zijn geen foto&apos;s van thuis gevonden op het geselecteerde doel. De scan was alleen-lezen.</translation>
+        <translation>Er zijn geen home Snapshots gevonden op het geselecteerde doel. De scan was alleen-lezen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

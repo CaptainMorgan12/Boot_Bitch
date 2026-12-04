@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Anlık görüntü geri alma</translation>
+        <translation>Snapshot geri alma</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Seçmeli btrfs snapshot rollback desteği</translation>
+        <translation>İsteğe bağlı btrfs Snapshot geri alma desteği</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Snapshot rollback – /home</translation>
+        <translation>Snapshot geri alma — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Seçmeli btrfs anlık destek /home mağazası için</translation>
+        <translation>İsteğe bağlı btrfs Snapshot geri alma desteği /home deposu için</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Host snapshot envanteri atladı: %1 Btrfs değil.</translation>
+        <translation>Host Snapshot envanteri atlandı: %1 Btrfs değil.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Snapshot envanteri tamamlandı: %1 snapshot(s) bulundu.</translation>
+        <translation>Snapshot envanteri tamamlandı: %1 Snapshot bulundu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Snapshot envanteri tamamlandı: %1 snapshot(s) + %2 rollback yedekleme (s) bulundu.</translation>
+        <translation>Snapshot envanteri tamamlandı: %1 Snapshot(s) + %2 rollback yedeği bulundu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Snapshot envanteri tamamlandı: %1 kök snapshot(s) + %2 ev snapshot(s) bulundu.</translation>
+        <translation>Snapshot envanteri tamamlandı: %1 kök Snapshot(s) + %2 ev Snapshot(s) bulundu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Snapshot envanteri tamamlandı: %1 kök snapshot(s) + %2 ev snapshot(s) + %3 rollback yedekleme (s) bulundu.</translation>
+        <translation>Snapshot envanteri tamamlandı: %1 kök Snapshot(s) + %2 ev Snapshot(s) + %3 rollback yedeği bulundu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Snapshot envanteri atladı: %1 Btrfs değil.</translation>
+        <translation>Snapshot envanteri atlandı: %1 Btrfs değil.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Hasarlı hedef anlık kurtarma</translation>
+        <translation>Hasarlı hedef Snapshot kurtarma</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Create Snapshot</source>
-        <translation>Anlık Görüntü Oluştur</translation>
+        <translation>Snapshot Oluştur</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10565"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Tüm anlıklar</translation>
+        <translation>Tüm Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Tekil anlık görüntüler</translation>
+        <translation>Tekil Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Ön anlık görüntüler</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Sonrası anlık görüntüler</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Anlık görüntü geri alma</translation>
+        <translation>Snapshot geri alma</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8387,7 +8387,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>Keep Run</translation>
+        <translation>Devam Et</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8520,7 +8520,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>Delete %1 ev snapshot(s)…</translation>
+        <translation>%1 ev Snapshot sil…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9433,7 +9433,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>Anlık görüntüler</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9575,7 +9575,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9424"/>
         <location filename="../src/MainWindow.cpp" line="15352"/>
         <source>Make Default</source>
-        <translation>Varsayılan olun</translation>
+        <translation>Varsayılan yap</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9441"/>
@@ -9832,7 +9832,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="26157"/>
         <location filename="../src/MainWindow.cpp" line="26196"/>
         <source>Run Diagnostic</source>
-        <translation>Tanıyın</translation>
+        <translation>Tanılama çalıştır</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9846"/>
@@ -9985,7 +9985,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Aracı çalıştır</translation>
+        <translation>Çalıştır</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -9995,7 +9995,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Btrfs anlık görüntüler</translation>
+        <translation>Btrfs Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10010,7 +10010,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Şimdi yeniden başlat</translation>
+        <translation>Yeniden başlat</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10063,12 +10063,12 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
         <source>Inspect Selected</source>
-        <translation>Inspect Seçilmiş</translation>
+        <translation>Seçileni İncele</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10547"/>
         <source>Roll Back to Selected</source>
-        <translation>Roll Back to Selection</translation>
+        <translation>Seçilene geri al</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10689"/>
@@ -10275,7 +10275,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10552"/>
         <location filename="../src/MainWindow.cpp" line="11376"/>
         <source>Delete Selected</source>
-        <translation>Delete Seçilmiş</translation>
+        <translation>Seçileni Sil</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11377"/>
@@ -10491,13 +10491,13 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13672"/>
         <location filename="../src/MainWindow.cpp" line="24028"/>
         <source>Add Files…</source>
-        <translation>Files…</translation>
+        <translation>Dosyalar ekle…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13673"/>
         <location filename="../src/MainWindow.cpp" line="24029"/>
         <source>Add Folder…</source>
-        <translation>Add Folder…</translation>
+        <translation>Klasör ekle…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13686"/>
@@ -11693,13 +11693,13 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>Daha önceki bir anlık</translation>
+        <translation>daha önceki bir Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>anlık görüntü %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11840,12 +11840,12 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24008"/>
         <source>Add File Path…</source>
-        <translation>File Path… ekleyin</translation>
+        <translation>Dosya yolu ekle…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24009"/>
         <source>Add Folder Path…</source>
-        <translation>Add Folder Path…</translation>
+        <translation>Klasör yolu ekle…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24011"/>
@@ -12642,7 +12642,7 @@ Kaynaklar:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Snapshot rollback sahnelendi</translation>
+        <translation>Snapshot geri alma hazırlandı</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Ev anlıkları listelenemez: %1 Tarama sadece okunmuştu.</translation>
+        <translation>Ev Snapshots listelenmedi: %1 Tarama salt okunurdu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Ev anlıkları koşu hostunda bulunamadı. Tarama sadece okunmuştu.</translation>
+        <translation>Çalışan ana bilgisayarda ev Snapshots bulunamadı. Tarama salt okunurdu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Seçilmiş hedef üzerinde ev görüntüleri bulunamadı. Tarama sadece okunmuştu.</translation>
+        <translation>Seçilmiş hedefte ev Snapshots bulunamadı. Tarama salt okunurdu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>
@@ -16164,7 +16164,7 @@ UEFI /UKI Donanım girişleri ve boot menüsü arasında geçiş yapmak için yu
     <message>
         <location filename="../src/MainWindow.cpp" line="25172"/>
         <source>No</source>
-        <translation>Hayır hayır</translation>
+        <translation>Hayır</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29537"/>

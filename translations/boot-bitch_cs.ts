@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Vrácení snímku</translation>
+        <translation>Vrácení Snapshotu</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Volitelná podpora zpětného valení btrfs</translation>
+        <translation>Volitelná podpora vrácení Snapshotu btrfs</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Zpětný snímek - /home</translation>
+        <translation>Vrácení Snapshotu — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Volitelná podpora zpětného valení btrfs pro obchod /home</translation>
+        <translation>Volitelná podpora vrácení Snapshotu btrfs pro úložiště /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Hostitelský snímek zásob přeskočil: %1 není Btrfs.</translation>
+        <translation>Inventura hostitelských Snapshotů přeskočena: %1 není Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Inventura snímků dokončena: nalezeno %1 snímků.</translation>
+        <translation>Inventura Snapshotů dokončena: nalezeno %1 Snapshot(ů).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Inventura snímků dokončena: nalezeno %1 snímků + %2 rollback zálohování.</translation>
+        <translation>Inventura Snapshotů dokončena: nalezeno %1 Snapshot(ů) + %2 rollback záloh.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Inventura snímků dokončena: nalezeno %1 kořenových snímků + %2 domovských snímků.</translation>
+        <translation>Inventura Snapshotů dokončena: nalezeno %1 kořenových Snapshot(ů) + %2 domovských Snapshot(ů).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Inventura snímků dokončena: nalezeno %1 kořenových snímků + %2 domovských snímků + %3 rollback zálohování.</translation>
+        <translation>Inventura Snapshotů dokončena: nalezeno %1 kořenových Snapshot(ů) + %2 domovských Snapshot(ů) + %3 rollback záloh.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Snímek inventář přeskočil: %1 není Btrfs.</translation>
+        <translation>Inventura Snapshotů přeskočena: %1 není Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Poškození cílového snímku zotavení</translation>
+        <translation>Obnovení poškozeného cílového Snapshotu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>Důkazy o výběru snímek:</translation>
+        <translation>Důkazy výběru Snapshotu:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7076,7 +7076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Create Snapshot</source>
-        <translation>Vytvořit snímek</translation>
+        <translation>Vytvořit Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10565"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Všechny snímky</translation>
+        <translation>Všechny Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Jednoduché snímky</translation>
+        <translation>Jednotlivý Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Předsnímkování</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Odeslat snímky</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Projděte záznamy o výsledku.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Vrácení snímku</translation>
+        <translation>Vrácení Snapshotu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8464,7 +8464,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="19260"/>
         <source>Try Again</source>
-        <translation>Zkus to znovu.</translation>
+        <translation>Zkusit znovu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19267"/>
@@ -8520,7 +8520,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>Smazat snímek (fotky) z domova %1 …</translation>
+        <translation>Smazat %1 domovských Snapshot(ů)…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9433,7 +9433,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>Snímek</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9880,7 +9880,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Spustit kompletní opravy</translation>
+        <translation>Kompletní oprava</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -9985,7 +9985,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Spustit nástroj</translation>
+        <translation>Spustit</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -9995,7 +9995,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Fotografie Btrfs</translation>
+        <translation>Btrfs Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10018,7 +10018,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="22152"/>
         <location filename="../src/MainWindow.cpp" line="37703"/>
         <source>Later</source>
-        <translation>Později.</translation>
+        <translation>Později</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10411"/>
@@ -10028,7 +10028,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
         <source>Snapshot</source>
-        <translation>Snímek</translation>
+        <translation>Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10459"/>
@@ -10053,12 +10053,12 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>Snímek inventury</translation>
+        <translation>Inventář Snapshotů</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Load Snapshots</source>
-        <translation>Načíst snímky</translation>
+        <translation>Načíst Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
@@ -10491,13 +10491,13 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13672"/>
         <location filename="../src/MainWindow.cpp" line="24028"/>
         <source>Add Files…</source>
-        <translation>Přidat soubor …</translation>
+        <translation>Přidat soubory…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13673"/>
         <location filename="../src/MainWindow.cpp" line="24029"/>
         <source>Add Folder…</source>
-        <translation>Přidat Folder…</translation>
+        <translation>Přidat složku…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13686"/>
@@ -10558,7 +10558,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Uložit As…</translation>
+        <translation>Uložit jako…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -11693,13 +11693,13 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>dřívější snímek</translation>
+        <translation>dřívější Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>snímek %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11713,7 +11713,7 @@ Pokračovat pouze pokud máte v úmyslu nahradit zinscenovaný návrat.</transla
     <message>
         <location filename="../src/MainWindow.cpp" line="22024"/>
         <source>Replace Staged Rollback</source>
-        <translation>Nahradit umístěný Rollback</translation>
+        <translation>Nahradit připravený rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22031"/>
@@ -11840,12 +11840,12 @@ Hostitel se restartuje až po tomto samostatném potvrzení.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24008"/>
         <source>Add File Path…</source>
-        <translation>Přidat soubor Path…</translation>
+        <translation>Přidat cestu k souboru…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24009"/>
         <source>Add Folder Path…</source>
-        <translation>Přidat složku Path…</translation>
+        <translation>Přidat cestu ke složce…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24011"/>
@@ -12642,7 +12642,7 @@ Zdroje:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Snímek rollback zinscenován</translation>
+        <translation>Rollback Snapshotu připraven</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Žádné domácí snímky jsou uvedeny: %1 Skenování bylo jen pro čtení.</translation>
+        <translation>Nejsou uvedeny žádné domovské Snapshots: %1 Skenování bylo pouze pro čtení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Na hostinci nebyly nalezeny žádné fotky z domova. Skenování bylo jen pro čtení.</translation>
+        <translation>Na běžícím hostiteli nebyly nalezeny žádné domovské Snapshots. Skenování bylo pouze pro čtení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Na vybraném cíli nebyly nalezeny žádné fotky z domova. Skenování bylo jen pro čtení.</translation>
+        <translation>Na vybraném cíli nebyly nalezeny žádné domovské Snapshots. Skenování bylo pouze pro čtení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>
@@ -16164,7 +16164,7 @@ Pro přepínání mezi položkami firmwaru UEFI / UKI a menu boot použijte vý�
     <message>
         <location filename="../src/MainWindow.cpp" line="25172"/>
         <source>No</source>
-        <translation>Ne.</translation>
+        <translation>Ne</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29537"/>

@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Przywrócenie migawki</translation>
+        <translation>Przywrócenie Snapshotu</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Opcjonalne wsparcie przewijania migawek btrfs</translation>
+        <translation>Opcjonalne wsparcie wycofywania Snapshotów btrfs</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Rollback migawki - /home</translation>
+        <translation>Przywrócenie Snapshotu — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Opcjonalne wsparcie do przeglądania zdjęć btrfs dla sklepu /home</translation>
+        <translation>Opcjonalne wsparcie wycofywania Snapshotów btrfs dla magazynu /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>%1 nie jest Btrfs.</translation>
+        <translation>Pominięto inwentarz Snapshotów hosta: %1 nie jest Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Snapshot inwentaryzacja zakończona: %1 migawki (s) znaleziono.</translation>
+        <translation>Inwentarz Snapshotów zakończony: znaleziono %1 Snapshot(y).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Scenografia migawki zakończona: %1 migawka (s) + %2 kopia zapasowa (s) znaleziona.</translation>
+        <translation>Inwentarz Snapshotów zakończony: znaleziono %1 Snapshot(y) + %2 kopie zapasowe rollback.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Snapshot inwentarz kompletny: %1 root migawki (s) + %2 domowych migawek (s) znaleziono.</translation>
+        <translation>Inwentarz Snapshotów zakończony: znaleziono %1 root Snapshot(y) + %2 domowych Snapshot(y).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Kompletna inwentaryzacja migawki korzeniowej %1 + migawki domowej (s) %2 + migawki rollback %3 znaleziono.</translation>
+        <translation>Inwentarz Snapshotów zakończony: znaleziono %1 root Snapshot(y) + %2 domowych Snapshot(y) + %3 kopie zapasowe rollback.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Pominięty spis migawek: %1 nie jest Btrfs.</translation>
+        <translation>Pominięto inwentarz Snapshotów: %1 nie jest Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Uszkodzony docelowy odzysk migawki</translation>
+        <translation>Odzyskiwanie uszkodzonego docelowego Snapshota</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>Dowody wyboru w trybie mylącym:</translation>
+        <translation>Dowody wyboru Snapshota:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Wszystkie migawki</translation>
+        <translation>Wszystkie Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Pojedyncze migawki</translation>
+        <translation>Pojedynczy Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Wstępne migawki</translation>
+        <translation>Pre Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Wyślij migawki</translation>
+        <translation>Post Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Sprawdź wyniki.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Przywrócenie migawki</translation>
+        <translation>Przywrócenie Snapshotu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8520,7 +8520,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>Usuń migawki domowe %1 …</translation>
+        <translation>Usuń %1 Snapshot(y) home…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9433,7 +9433,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10356"/>
         <location filename="../src/MainWindow.cpp" line="22000"/>
         <source>Snapshots</source>
-        <translation>Migawki</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -9476,7 +9476,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9253"/>
         <location filename="../src/MainWindow.cpp" line="9333"/>
         <source>Refresh Devices</source>
-        <translation>Urządzenia odświeżające</translation>
+        <translation>Odśwież urządzenia</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9259"/>
@@ -9880,7 +9880,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10086"/>
         <location filename="../src/MainWindow.cpp" line="38144"/>
         <source>Run Full Repair</source>
-        <translation>Uruchom pełną naprawę</translation>
+        <translation>Pełna naprawa</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10148"/>
@@ -9985,7 +9985,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10268"/>
         <location filename="../src/MainWindow.cpp" line="35814"/>
         <source>Run Tool</source>
-        <translation>Uruchom narzędzie</translation>
+        <translation>Uruchom</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10280"/>
@@ -9995,7 +9995,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Btrfs migawki</translation>
+        <translation>Btrfs Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10010,7 +10010,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Uruchom ponownie teraz</translation>
+        <translation>Uruchom ponownie</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10053,12 +10053,12 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>Spis danych</translation>
+        <translation>Inwentarz Snapshotów</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Load Snapshots</source>
-        <translation>Wczytaj snapshoty</translation>
+        <translation>Wczytaj Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
@@ -10491,7 +10491,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13672"/>
         <location filename="../src/MainWindow.cpp" line="24028"/>
         <source>Add Files…</source>
-        <translation>Dodaj pliki …</translation>
+        <translation>Dodaj pliki…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13673"/>
@@ -10558,7 +10558,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Zapisz As…</translation>
+        <translation>Zapisz jako…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -11693,13 +11693,13 @@ Nie zmodyfikowano migawki ani pliku docelowego.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>wcześniejsze zdjęcie</translation>
+        <translation>wcześniejszy Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>migawka %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11840,12 +11840,12 @@ Gospodarz restartuje dopiero po tym osobnym potwierdzeniu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24008"/>
         <source>Add File Path…</source>
-        <translation>Dodaj plik Path…</translation>
+        <translation>Dodaj ścieżkę pliku…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24009"/>
         <source>Add Folder Path…</source>
-        <translation>Dodaj folder Path…</translation>
+        <translation>Dodaj ścieżkę folderu…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24011"/>
@@ -12642,7 +12642,7 @@ Własność: %2
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Ustawia migawkę</translation>
+        <translation>Przywrócenie Snapshotu przygotowane</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ Nie zmodyfikowano migawki ani pliku docelowego.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Brak migawek domowych: %1 Skan był gotowy.</translation>
+        <translation>Brak domowych Snapshotów na liście: %1 Skan był tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Nie znaleziono żadnych migawek w domu. Skan był gotowy.</translation>
+        <translation>Na uruchomionym hoście nie znaleziono żadnych domowych Snapshotów. Skan był tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Na wybranym celu nie znaleziono żadnych zdjęć. Skan był gotowy.</translation>
+        <translation>Na wybranym celu nie znaleziono żadnych domowych Snapshotów. Skan był tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>

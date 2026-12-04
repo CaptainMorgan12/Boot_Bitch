@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="403"/>
         <source>Snapshot rollback</source>
-        <translation>Tilbakerulling av øyeblikksbilde</translation>
+        <translation>Snapshot-tilbakerulling</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="438"/>
         <source>Optional Btrfs snapshot rollback support</source>
-        <translation>Valgfri btrfs øyeblikksbilderullestøtte</translation>
+        <translation>Valgfri btrfs Snapshot-tilbakerullingsstøtte</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="566"/>
@@ -148,12 +148,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="522"/>
         <source>Snapshot rollback — /home</source>
-        <translation>Øyeblikksbilde-tilbakerulling — /home</translation>
+        <translation>Snapshot-tilbakerulling — /home</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="548"/>
         <source>Optional Btrfs snapshot rollback support for the /home store</source>
-        <translation>Valgfri btrfs øyeblikksbilderullestøtte for /home-butikken</translation>
+        <translation>Valgfri btrfs Snapshot-tilbakerullingsstøtte for /home-lageret</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="583"/>
@@ -4622,7 +4622,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
         <source>Host snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Host snapshot inventar hoppa over: %1 er ikke Btrfs.</translation>
+        <translation>Host Snapshot-inventar hoppet over: %1 er ikke Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
@@ -5532,27 +5532,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Snapshot inventar komplett: %1 øyeblikksbilde(r) funnet.</translation>
+        <translation>Snapshot-inventar komplett: %1 Snapshot(s) funnet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Snapshot inventar komplett: %1 øyeblikksbilde(r) + %2 rollback backup(r) funnet.</translation>
+        <translation>Snapshot-inventar komplett: %1 Snapshot(s) + %2 rollback-backup(er) funnet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
-        <translation>Snapshot inventar komplett: %1 rotbilde(r) + %2 hjemmebilde(r) funnet.</translation>
+        <translation>Snapshot-inventar komplett: %1 rot Snapshot(er) + %2 hjem Snapshot(er) funnet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Snapshot inventar komplett: %1 rotbilde(r) + %2 hjemmebilde(r) + %3 rulle tilbake backup(r) funnet.</translation>
+        <translation>Snapshot-inventar komplett: %1 rot Snapshot(er) + %2 hjem Snapshot(er) + %3 rollback-backup(er) funnet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Snapshot inventar hoppa over: %1 er ikke Btrfs.</translation>
+        <translation>Snapshot-inventar hoppet over: %1 er ikke Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4140"/>
@@ -6700,7 +6700,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>Damaged target snapshot recovery</source>
-        <translation>Skadet målbildegjenoppretting</translation>
+        <translation>Gjenoppretting av skadet mål-Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4593"/>
@@ -6850,7 +6850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <source>Snapshot selection evidence:</source>
-        <translation>Snapshot utvalg bevis:</translation>
+        <translation>Bevis for valg av Snapshot:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
@@ -7096,22 +7096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
         <source>All snapshots</source>
-        <translation>Alle øyeblikksbilder</translation>
+        <translation>Alle Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10594"/>
         <source>Single snapshots</source>
-        <translation>Enkeltbilde</translation>
+        <translation>Enkelt Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10595"/>
         <source>Pre snapshots</source>
-        <translation>Forhåndsbilde</translation>
+        <translation>Pre-Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
         <source>Post snapshots</source>
-        <translation>Postbilder</translation>
+        <translation>Post-Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
@@ -7478,7 +7478,7 @@ Se gjennom loggene for resultatet.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21136"/>
         <source>Snapshot rollback</source>
-        <translation>Tilbakerulling av øyeblikksbilde</translation>
+        <translation>Snapshot-tilbakerulling</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21140"/>
@@ -8431,7 +8431,7 @@ Bruk Reboot Nå for å omstarte umiddelbart, eller senere for å fortsette å fu
     <message>
         <location filename="../src/MainWindow.cpp" line="17150"/>
         <source>Keep Running</source>
-        <translation>Fortsett å løpe</translation>
+        <translation>Fortsett</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18572"/>
@@ -8564,7 +8564,7 @@ Bruk Reboot Nå for å omstarte umiddelbart, eller senere for å fortsette å fu
     <message>
         <location filename="../src/MainWindow.cpp" line="19703"/>
         <source>Delete %1 home snapshot(s)…</source>
-        <translation>Slett %1 hjemmebilde(r)…</translation>
+        <translation>Slett %1 home Snapshot(er)…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19877"/>
@@ -9692,7 +9692,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9535"/>
         <source>Authorize</source>
-        <translation>autorisering</translation>
+        <translation>Autoriser</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9543"/>
@@ -10039,7 +10039,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10355"/>
         <source>Btrfs snapshots</source>
-        <translation>Btrfs øyeblikksbilder</translation>
+        <translation>Btrfs Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10357"/>
@@ -10054,7 +10054,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
         <location filename="../src/MainWindow.cpp" line="23500"/>
         <location filename="../src/MainWindow.cpp" line="37702"/>
         <source>Reboot Now</source>
-        <translation>Reboot nå</translation>
+        <translation>Start på nytt</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10028"/>
@@ -10097,12 +10097,12 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Snapshot inventory</source>
-        <translation>Snapshot inventar</translation>
+        <translation>Snapshot-inventar</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Load Snapshots</source>
-        <translation>Last Snapshots</translation>
+        <translation>Last inn Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10546"/>
@@ -10494,7 +10494,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13624"/>
         <source>Preview Changes</source>
-        <translation>Forhåndsvisningsendringer</translation>
+        <translation>Forhåndsvis endringer</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13625"/>
@@ -10602,7 +10602,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13930"/>
         <source>Save As…</source>
-        <translation>Lagre As…</translation>
+        <translation>Lagre som…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13931"/>
@@ -11737,13 +11737,13 @@ Ingen øyeblikksbilde eller målfil ble endret.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22019"/>
         <source>an earlier snapshot</source>
-        <translation>et tidligere bilde</translation>
+        <translation>en tidligere Snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22020"/>
         <location filename="../src/MainWindow.cpp" line="23332"/>
         <source>snapshot %1</source>
-        <translation>øyeblikksbilde %1</translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22021"/>
@@ -11757,7 +11757,7 @@ Fortsett bare hvis du har tenkt å erstatte den iscenesatte rollback.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="22024"/>
         <source>Replace Staged Rollback</source>
-        <translation>Bytt ut staget rulle tilbake</translation>
+        <translation>Bytt ut forberedt tilbakerulling</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22031"/>
@@ -12642,7 +12642,7 @@ Kilder:
         <location filename="../src/MainWindow.cpp" line="10447"/>
         <location filename="../src/MainWindow.cpp" line="21254"/>
         <source>Snapshot rollback staged</source>
-        <translation>Snapshot rollback iscenesatt</translation>
+        <translation>Snapshot-tilbakerulling klargjort</translation>
     </message>
     <message>
         <source>The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module&apos;s own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the temporary-boot guidance), update the module&apos;s package to a version that builds against kernel %3 when the repositories offer one, or remove the module&apos;s package (the deliberate decision — volumes needing the module become inaccessible). Run the Fix Broken Packages repair again afterwards.</source>
@@ -13000,17 +13000,17 @@ Ingen øyeblikksbilde eller målfil ble endret.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20679"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
-        <translation>Ingen hjemmebildebilder er oppført: %1 Scanen var kun leselig.</translation>
+        <translation>Ingen home Snapshots er oppført: %1 Skannet var skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20684"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
-        <translation>Ingen bilder ble funnet på den løpende verten. Scanen var kun leselig.</translation>
+        <translation>Det ble ikke funnet home Snapshots på den kjørende verten. Skannet var skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20685"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Ingen hjemmebilder ble funnet på det valgte målet. Scanen var kun leselig.</translation>
+        <translation>Det ble ikke funnet home Snapshots på det valgte målet. Skannet var skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20801"/>
