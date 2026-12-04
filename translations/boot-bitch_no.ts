@@ -7121,12 +7121,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10614"/>
         <source>Root</source>
-        <translation>Rot</translation>
+        <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10615"/>
         <source>Home</source>
-        <translation>Hjem</translation>
+        <translation>Home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10617"/>

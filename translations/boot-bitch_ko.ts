@@ -7121,12 +7121,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10614"/>
         <source>Root</source>
-        <translation>이름 *</translation>
+        <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10615"/>
         <source>Home</source>
-        <translation>(주)</translation>
+        <translation>Home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10617"/>
@@ -9950,7 +9950,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10207"/>
         <location filename="../src/MainWindow.cpp" line="35985"/>
         <source>Initramfs</source>
-        <translation>initramfs</translation>
+        <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10213"/>

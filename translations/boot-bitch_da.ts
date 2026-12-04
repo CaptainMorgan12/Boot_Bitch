@@ -7121,12 +7121,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10614"/>
         <source>Root</source>
-        <translation>Rod</translation>
+        <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10615"/>
         <source>Home</source>
-        <translation>Hjem</translation>
+        <translation>Home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10617"/>
@@ -9994,7 +9994,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10207"/>
         <location filename="../src/MainWindow.cpp" line="35985"/>
         <source>Initramfs</source>
-        <translation>Citrusfrugter</translation>
+        <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10213"/>

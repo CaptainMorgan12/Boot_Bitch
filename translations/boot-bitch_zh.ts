@@ -549,7 +549,7 @@
         <location filename="../src/MainWindow.cpp" line="2349"/>
         <location filename="../src/MainWindow.cpp" line="4579"/>
         <source>fstab</source>
-        <translation>脚踏车</translation>
+        <translation>fstab</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2349"/>
@@ -7121,12 +7121,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10614"/>
         <source>Root</source>
-        <translation>根</translation>
+        <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10615"/>
         <source>Home</source>
-        <translation>主目录</translation>
+        <translation>Home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10617"/>
@@ -9994,7 +9994,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10207"/>
         <location filename="../src/MainWindow.cpp" line="35985"/>
         <source>Initramfs</source>
-        <translation>缩写</translation>
+        <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10213"/>

@@ -549,7 +549,7 @@
         <location filename="../src/MainWindow.cpp" line="2349"/>
         <location filename="../src/MainWindow.cpp" line="4579"/>
         <source>fstab</source>
-        <translation>fvab</translation>
+        <translation>fstab</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2349"/>
@@ -7121,12 +7121,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10614"/>
         <source>Root</source>
-        <translation>Juuri</translation>
+        <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10615"/>
         <source>Home</source>
-        <translation>Alkuun</translation>
+        <translation>Home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10617"/>

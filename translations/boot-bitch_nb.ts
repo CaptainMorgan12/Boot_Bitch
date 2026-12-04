@@ -7794,7 +7794,7 @@
         <location filename="../src/MainWindow.cpp" line="10207"/>
         <location filename="../src/MainWindow.cpp" line="35985"/>
         <source>Initramfs</source>
-        <translation>initramfs</translation>
+        <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10209"/>
@@ -14181,12 +14181,12 @@ Din ombestilte utsikt ble holdt slik at du kan prøve på nytt. Full hjelpeutgan
     <message>
         <location filename="../src/MainWindow.cpp" line="10614"/>
         <source>Root</source>
-        <translation>Rot</translation>
+        <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10615"/>
         <source>Home</source>
-        <translation>Hjem</translation>
+        <translation>Home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10617"/>
