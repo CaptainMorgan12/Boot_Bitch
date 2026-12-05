@@ -142,3 +142,17 @@ a8238048c32af181a99506acbe89a160fb7e133e860060e2e86ddc5be9411d92  ./captures/rel
 ed13f56476241d32218381f58ad7f63f712b8c52fd4ffbffef6a96c2ebd724df  ./CHANGELOG-0.2.33.section
 366457d572f8b91b95c8c20c226cb9d4a60c763d8e271671bcca9b7dcd13e74c  ./docs/release-notes-0.2.33.md
 eaebc164649ff6ffd09d4b20eeb0c85d3017426c32a14923ed9ec41257109b2d  ./README-0.2.33.section
+#
+#   - 0.2.32 README/CHANGELOG sections, docs/release-notes-0.2.32.md and the
+#     Development/release-0.2.32 capture (SHA256SUMS + release notes): frozen
+#     retroactively (the recipe §5.3 follow-up, 2026-12-04).  The README
+#     section is frozen in its published shape from tag v0.2.32 (commit
+#     ee0b7e2ef8368a9b6e1715faa1b103faca68d2f3); the live README has since
+#     folded the section into the "Earlier releases" pointer (the round-156.1
+#     approved state), so the frozen record preserves the published bytes.
+#
+14583199e7480c227c56ed444787faae098e611f2b68f1b24f7271e22b74b9b5  ./captures/release-0.2.32/SHA256SUMS
+7612402521d8728dac549523ccf0985524d194a1451e0dd6c82e95b9d4580a8a  ./captures/release-0.2.32/release-notes-0.2.32.md
+d9b8bc557e48667e3a1a9fea3e26a572b1d67e4acbd96feeb810579e2da33fdf  ./CHANGELOG-0.2.32.section
+7612402521d8728dac549523ccf0985524d194a1451e0dd6c82e95b9d4580a8a  ./docs/release-notes-0.2.32.md
+ac699ca34951cf72c114ccb320aae487f76e3c23f6a672efab9163565c4a2338  ./README-0.2.32.section

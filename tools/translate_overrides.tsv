@@ -2017,8 +2017,8 @@ running-host snapshot %1 rollback staged the promoted root for the next reboot; 
 # the round-174 banner left unfinished by the ar/ro argos models (the ar
 # transliteration class / the ro model gap) — hand-curated from each
 # catalog's own finished sibling terminology (the round-172 precedent).
-source	de	fr	es	ar	ro
-Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).				أُدرج تراجع اللقطة مرحليًا — سيبدأ هدف الإصلاح باللقطة %1 عند الإقلاع التالي. يُحفظ الجذر السابق كنقطة تراجع مؤرخة؛ أعد تشغيل الهدف بالطريقة المعتادة عندما تكون جاهزًا (مضيف الاسترداد لا يعيد تشغيله أبدًا).	Snapshot rollback înscenat — ținta de reparații va porni instantaneul %1 la următoarea pornire. Rădăcina anterioară este păstrată ca punct de desfacere cu timbru temporal; repornește ținta în mod normal când este gata (gazda de recuperare nu o repornește niciodată).
+source	de	fr	es	ar	ro	zh
+Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).				أُدرج تراجع اللقطة مرحليًا — سيبدأ هدف الإصلاح باللقطة %1 عند الإقلاع التالي. يُحفظ الجذر السابق كنقطة تراجع مؤرخة؛ أعد تشغيل الهدف بالطريقة المعتادة عندما تكون جاهزًا (مضيف الاسترداد لا يعيد تشغيله أبدًا).	Snapshot rollback înscenat — ținta de reparații va porni instantaneul %1 la următoarea pornire. Rădăcina anterioară este păstrată ca punct de desfacere cu timbru temporal; repornește ținta în mod normal când este gata (gazda de recuperare nu o repornește niciodată).	快照回滚阶段——修理目标在下次启动时会开始快照%1. 前一个根被保存为一个时间标记的回滚取消点;在准备就绪时正常重启动目标(恢复主机从不重跳).
 # Round 193 (the display-manager walk-through): the 14 new strings' zh
 # hand-writes (Branch B — the zh catalog is never machine-filled; the
 # phrasing follows the established catalog terminology).
@@ -3007,3 +3007,19 @@ No home snapshots were found on the selected target. The scan was read-only.	Es 
 Delete %1 home snapshot(s)…	%1 Home-Snapshot(s) löschen…	Supprimer %1 Snapshot(s) home…	Eliminar %1 Snapshot(s) home…	Видалити %1 home Snapshot(ів)…	%1 홈 Snapshot 삭제…	حذف %1 من Snapshots للدليل الرئيسي…	Smazat %1 domovských Snapshot(ů)…	Slet %1 home Snapshot(s)…	Διαγραφή %1 home Snapshot(ων)…	Poista %1 home Snapshot(s)…	%1 home Snapshot törlése…	Elimina %1 Snapshot home…	%1 個のホーム Snapshot を削除…	Slett %1 home Snapshot(er)…	%1 home Snapshot(s) verwijderen…	Slett %1 home Snapshot(er)…	Usuń %1 Snapshot(y) home…	Apagar %1 Snapshot(s) home…	Șterge %1 Snapshot(uri) home…	Удалить %1 home Snapshot(ов)…	Ta bort %1 home Snapshot(s)…	%1 ev Snapshot sil…	删除 %1 个 home Snapshot…
 an earlier snapshot		un Snapshot antérieur	un Snapshot anterior	раніший Snapshot	이전 Snapshot	Snapshot سابق	dřívější Snapshot	en tidligere Snapshot	ένα προγενέστερο Snapshot	aiempi Snapshot	egy korábbi Snapshot	uno Snapshot precedente	以前の Snapshot	en tidligere Snapshot		en tidligere Snapshot	wcześniejszy Snapshot	um Snapshot anterior	un Snapshot anterior	более ранний Snapshot	en tidigare Snapshot	daha önceki bir Snapshot	较早的 Snapshot
 snapshot %1		Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1		Snapshot %1	Snapshot %1	Snapshot %1		Snapshot %1	Snapshot %1		Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1
+# D-C37 (the residue wave — the 5 pre-existing zh 靴子 cells): the
+# round-186 Boot→靴子 "boots" corruption class hand-writes (Branch B — the
+# zh catalog is never machine-filled); the phrasing follows the established
+# catalog terminology ("Boot能力"行, 启动堆栈, 下次启动, 启动恢复).  ONE
+# merged row per source (the merge-semantics rule); the "Snapshot rollback
+# staged …" source joins the existing ar/ro row above (the extended zh
+# column there), so only these four sources land here.
+source	de	fr	es	zh
+Boot restore verified: %1 matches the capture fingerprint.				启动恢复已核实:%1匹配捕获指纹.
+The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.				Snapper 根配置已经在运行的主机上存在;没有更改 。 能力证据被重印,所以“Boot能力”行反映了当前状态.
+The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.				Snapper 根配置已经在修复目标中存在; 没有更改 。 能力证据被重印,所以“Boot能力”行反映了当前状态.
+"Snapshot %1 is staged as the repair target's next root.
+
+The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it)."				"Snapshot %1作为修复目标的下一个根进行上演.
+
+上一个根被保留为时间标注的回滚取消点,启动堆栈通过调节. 推进的根在修理目标下次启动时生效——在准备就绪时正常地重启目标(恢复主机从不重弹)."

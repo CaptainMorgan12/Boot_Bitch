@@ -1647,6 +1647,17 @@ cleanup()
         [[ -n "$SESSION_DIR" ]] && rm -rf -- "$SESSION_DIR" 2>/dev/null || true
     fi
     [[ -n "$SESSION_HELPER_COPY" ]] && rm -f -- "$SESSION_HELPER_COPY" 2>/dev/null || true
+    # D-C31 (the tool-side tmpdir reaping — completion path): the per-run
+    # evidence-cache fallback dirs (evidence_cache_dir()'s no-session
+    # locations) are this process's own scratch — remove them on EVERY exit
+    # path so a completed run leaves no residue class behind.  The $$ token
+    # is the ownership proof (the creator removes its own), the dirs hold
+    # copied evidence only, never a mount, and the candidate paths are the
+    # exact ones evidence_cache_invalidate() also removes, so the two never
+    # disagree.  A SIGKILLed run's copies are the bounded dead-owner sweep's
+    # job (sweep_orphaned_session_artifacts / sweep_orphaned_evidence_tmpdirs).
+    [[ -n "${STATE_ROOT:-}" ]] && rm -rf -- "$STATE_ROOT/evidence-cache.$$" 2>/dev/null || true
+    rm -rf -- "${TMPDIR:-/tmp}/boot-bitch-evidence.$$" 2>/dev/null || true
     exit "$rc"
 }
 
@@ -5262,11 +5273,60 @@ path_is_mountpoint()
 # The sweep is bounded: one pass over the state root's session-helper.* and
 # session.* entries, O(1) work per entry, no process kill, no mount detach,
 # no lazy umount.
+#
+# D-C29/D-C31 (the residue-wave extension): the sweep additionally covers the
+# dead-run evidence-cache fallback dirs (both the state-root and the /tmp
+# locations — the $$ ownership token with the same live-helper proof) and the
+# dead-broker session-cancel markers (the broker pid is the ownership token;
+# a live broker's marker is the CANCEL channel of a running session and is
+# never touched).  The disk-lock.* files stay OUT of the sweep — see
+# Development/docs/plan-session-reaping.md §5 (the per-disk flock rendezvous
+# must never be unlinked; the kernel releases the flock on process death, so
+# a leftover lock file is inert and the set is bounded at one file per disk).
+sweep_orphaned_evidence_tmpdirs()
+{
+    local entry base pid
+    local evidence_pid_re='^boot-bitch-evidence\.([0-9]+)$'
+    # The /tmp evidence-cache fallback dirs are created ONLY by runs whose
+    # state root is unusable (evidence_cache_dir()'s third fallback —
+    # unprivileged fixtures and smoke runs), so the same class of run sweeps
+    # them.  The dirs hold copied evidence only (nothing is ever mounted
+    # beneath them, so no mount scan applies), the pid token is the
+    # ownership proof, and a LIVE helper run's dir is kept (a recycled pid
+    # carrying an unrelated cmdline reads as dead — the round-6 rule).
+    # Bounded: one pass, O(1) per entry, no kill, no mount detach.
+    for entry in "${TMPDIR:-/tmp}"/boot-bitch-evidence.*; do
+        [[ -d "$entry" ]] || continue
+        base="${entry##*/}"
+        if [[ "$base" =~ $evidence_pid_re ]]; then
+            pid="${BASH_REMATCH[1]}"
+            [[ "$pid" == "$$" ]] && continue
+            helper_pid_alive "$pid" && continue
+            rm -rf -- "$entry" 2>/dev/null || true
+            msg_log session-artifact-reaped "$entry" dead-evidence-cache
+        else
+            msg_log session-artifact-kept "$entry" evidence-cache-without-owner
+        fi
+    done
+    return 0
+}
+
 sweep_orphaned_session_artifacts()
 {
     local entry base pid
     local snapshot_pid_re='^session-helper\.([0-9]+)\.[^.]+$'
-    [[ -n "$STATE_ROOT" && -d "$STATE_ROOT" ]] || return 0
+    local evidence_state_pid_re='^evidence-cache\.([0-9]+)$'
+    local cancel_pid_re='^session-cancel\.([0-9]+)\.[0-9]+$'
+    if [[ -z "${STATE_ROOT:-}" || ! -d "$STATE_ROOT" || ! -w "$STATE_ROOT" ]]; then
+        # No usable state root: none of the state-root artifact classes can
+        # exist for this run, and the /tmp evidence-cache fallback class is
+        # exactly the class this run kind creates — sweep that one.  A run
+        # with a usable state root never scans /tmp: it cannot have created
+        # the residue, and a contract fixture running against a sandbox
+        # state root must never reap the real host's /tmp.
+        sweep_orphaned_evidence_tmpdirs
+        return 0
+    fi
 
     # 1) Dead broker snapshots.
     for entry in "$STATE_ROOT"/session-helper.*; do
@@ -5306,6 +5366,45 @@ sweep_orphaned_session_artifacts()
         fi
         rm -rf -- "$entry" 2>/dev/null || true
         msg_log session-artifact-reaped "$entry" dead-session-dir
+    done
+
+    # 3) D-C29: dead-run evidence-cache fallback dirs under the state root
+    #    (evidence_cache_dir()'s state-root branch — a run without a session
+    #    journal-cache dir).  The $$ ownership token with the same
+    #    live-helper proof as the snapshots; the dirs hold copied evidence
+    #    only, never a mount, so no mount scan applies.
+    for entry in "$STATE_ROOT"/evidence-cache.*; do
+        [[ -d "$entry" ]] || continue
+        base="${entry##*/}"
+        if [[ "$base" =~ $evidence_state_pid_re ]]; then
+            pid="${BASH_REMATCH[1]}"
+            [[ "$pid" == "$$" ]] && continue
+            helper_pid_alive "$pid" && continue
+            rm -rf -- "$entry" 2>/dev/null || true
+            msg_log session-artifact-reaped "$entry" dead-evidence-cache
+        else
+            msg_log session-artifact-kept "$entry" evidence-cache-without-owner
+        fi
+    done
+
+    # 4) D-C29: dead-broker cancel markers (session-cancel.<broker_pid>.<id>).
+    #    The broker removes its markers around each dispatch; a SIGKILLed
+    #    broker leaves them.  The broker pid is the ownership token: a live
+    #    broker's marker is the CANCEL channel of a running session and is
+    #    never touched, a dead one is inert (no session can observe a cancel
+    #    through it).
+    for entry in "$STATE_ROOT"/session-cancel.*; do
+        [[ -f "$entry" ]] || continue
+        base="${entry##*/}"
+        if [[ "$base" =~ $cancel_pid_re ]]; then
+            pid="${BASH_REMATCH[1]}"
+            [[ "$pid" == "$$" ]] && continue
+            helper_pid_alive "$pid" && continue
+            rm -f -- "$entry" 2>/dev/null || true
+            msg_log session-artifact-reaped "$entry" dead-cancel-marker
+        else
+            msg_log session-artifact-kept "$entry" cancel-marker-without-owner
+        fi
     done
     return 0
 }

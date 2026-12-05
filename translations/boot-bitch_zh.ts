@@ -2623,7 +2623,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3499"/>
         <source>Boot restore verified: %1 matches the capture fingerprint.</source>
-        <translation>靴子还原已核实:%1匹配捕获指纹.</translation>
+        <translation>启动恢复已核实:%1匹配捕获指纹.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3500"/>
@@ -7737,12 +7737,12 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="25866"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
-        <translation>Snapper 根配置已经在运行的主机上存在;没有更改 。 能力证据被重印,所以靴子能力行反映了当前状态.</translation>
+        <translation>Snapper 根配置已经在运行的主机上存在;没有更改 。 能力证据被重印,所以“Boot能力”行反映了当前状态.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25867"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
-        <translation>Snapper 根配置已经在修复目标中存在; 没有更改 。 能力证据被重印,所以靴子能力行反映了当前状态.</translation>
+        <translation>Snapper 根配置已经在修复目标中存在; 没有更改 。 能力证据被重印,所以“Boot能力”行反映了当前状态.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25908"/>
@@ -13425,7 +13425,7 @@ The previous /home subvolume was preserved as a timestamped home rollback undo p
     <message>
         <location filename="../src/MainWindow.cpp" line="23440"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>快照回滚阶段——修理目标在下一双靴子时会开始快照%1. 前一个根被保存为一个时间标记的回滚取消点;在准备就绪时正常重启动目标(恢复主机从不重跳).</translation>
+        <translation>快照回滚阶段——修理目标在下次启动时会开始快照%1. 前一个根被保存为一个时间标记的回滚取消点;在准备就绪时正常重启动目标(恢复主机从不重跳).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23483"/>
@@ -16374,7 +16374,7 @@ Boot 菜单( 只读) :
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
         <translation>Snapshot %1作为修复目标的下一个根进行上演.
 
-上一个根被保留为时间标注的回滚取消点,靴子堆栈通过调节. 推进的根在修理目标下一个靴子时生效——在准备就绪时正常地重启目标(恢复主机从不重弹).</translation>
+上一个根被保留为时间标注的回滚取消点,启动堆栈通过调节. 推进的根在修理目标下次启动时生效——在准备就绪时正常地重启目标(恢复主机从不重弹).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22522"/>

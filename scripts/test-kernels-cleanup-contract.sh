@@ -870,6 +870,7 @@ STATUS
 }
 
 source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
 
 # Round 60 (Finding 1c): the kernel reinstall preflights the broken-dpkg
 # state; the sandbox stubs the preflight (the clean-fixture cases exercise the
@@ -878,6 +879,17 @@ source <(sed '/^main "$@"/d' "$HELPER")
 preflight_package_manager_not_interrupted() { return 0; }
 rearm_preflight_stub() { preflight_package_manager_not_interrupted() { return 0; }; }
 trap - EXIT INT TERM HUP
+# D-C38 (the per-run /tmp residue): sourcing the helper registered its own
+# EXIT trap (cleanup), which the line above deliberately clears — but that
+# also dropped the sandbox cleanup, and EVERY later helper re-source (the
+# per-scenario reset below) re-registers the helper's EXIT trap over the
+# sandbox one.  Re-arm the sandbox cleanup after the clear here AND after
+# every re-source (the paired `trap cleanup_sandbox EXIT` lines) so the
+# sandbox mktemp dir is removed deterministically on EVERY exit path instead
+# of leaking one /tmp/tmp.* dir per run.  The re-armed trap fires only at
+# this process's own exit — subshells never run an inherited EXIT trap — and
+# it replaces only the EXIT trap, never the helper's signal traps.
+trap cleanup_sandbox EXIT
 
 # Round 118 (helper performance change): kernel_inventory_collect gained a
 # collect-once flag (the combined diagnostic collects the inventory once and
@@ -2392,6 +2404,7 @@ repair_kernel_remove_oldest
 # above replaced repair_kernel_remove_oldest with a simulation stub), then
 # re-establish the Debian harness environment.
 source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
 
 rearm_preflight_stub
 TARGET_ROOT="$fake_root"
@@ -2846,6 +2859,7 @@ KERNEL_BASELINE_B64=""
 # re-source resets the helper's own top-level globals, so re-establish the
 # harness environment (TARGET_ROOT/session state) before any collect.
 source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
 TARGET_ROOT="$fake_root"
 RUNNING_HOST_MODE=0
 SESSION_DIR="$sandbox/session"
@@ -3091,6 +3105,7 @@ grep -q 'linux-lts-dev' "$apk_reinstall_log" \
 # tree, linux-lts owning the lts flavor) must map its packages and never be
 # flagged orphaned or missing headers.
 source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
 TARGET_ROOT="$fake_root"
 RUNNING_HOST_MODE=0
 SESSION_DIR="$sandbox/session"
@@ -3853,6 +3868,7 @@ grep -qx 'kernel kernel-devel' "$RPM_REPO_LATEST_LOG" \
 # Re-source the helper to restore the real collect/menu/parse definitions after
 # the apk section's stubs, then re-establish the harness environment.
 source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
 TARGET_ROOT="$fake_root"
 RUNNING_HOST_MODE=0
 SESSION_DIR="$sandbox/session"
@@ -4186,6 +4202,7 @@ kernel_newest_is_removable && fail 'apk single-kernel target must refuse newest 
 # must NOT terminate on byte-identity alone: the menu re-prompts so the user can
 # still pick the remaining option.
 source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
 TARGET_ROOT="$fake_root"
 RUNNING_HOST_MODE=0
 SESSION_DIR="$sandbox/session"
@@ -4794,6 +4811,7 @@ apt_kernel_dkms_lineage_sweep 7.1.9.1-tuxedo-amd64
 # reprompt drill above replaced it with a no-op stub), then re-establish the
 # Debian/APT harness environment.
 source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
 TARGET_ROOT="$fake_root"
 RUNNING_HOST_MODE=0
 SESSION_DIR="$sandbox/session"
@@ -5071,6 +5089,7 @@ KERNEL_REMOVAL_LINEAGE_VERSIONS=()
 # pairing loop must skip it (zero FAIL lines from it) while the real images
 # pair — the running/latest pairing logic is unchanged.
 source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
 TARGET_ROOT="$fake_root"
 RUNNING_HOST_MODE=0
 SESSION_DIR="$sandbox/session"
@@ -5172,6 +5191,7 @@ grep -q 'Kernel dkms tree note' <<<"$note_out" \
 # touch the host's record); the HOST-mode purge keeps its scoped behavior
 # (TARGET_ROOT=/ → the chroot is a no-op, the host's own dpkg runs).
 source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
 TARGET_ROOT="$fake_root"
 RUNNING_HOST_MODE=0
 SESSION_DIR="$sandbox/session"

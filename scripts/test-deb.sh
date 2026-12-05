@@ -27,7 +27,14 @@ if [[ -z "$DEB" ]]
 then
     if [[ -d "$BUILD_DIR" ]]
     then
-        DEB="$(find "$BUILD_DIR" -maxdepth 1 -type f -name '*.deb' -print | sort | tail -1)"
+        # D-C33: prefer the MODERN artifact by name.  A bare run after a
+        # checkpoint must validate the modern package, never the mirrored
+        # legacy deb — `boot-bitch-legacy_…` sorts AFTER `boot-bitch_…`
+        # under locale collation, so the old `sort | tail -1` picked the
+        # legacy package and failed the modern-Depends checks below.
+        # The explicit-argument form still validates whatever deb is named.
+        DEB="$(find "$BUILD_DIR" -maxdepth 1 -type f -name 'boot-bitch_[0-9]*_*.deb' -print \
+            | LC_ALL=C sort | tail -1)"
     fi
 fi
 
