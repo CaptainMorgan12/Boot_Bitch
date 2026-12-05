@@ -3023,3 +3023,287 @@ The Snapper root configuration already exists in the repair target; no changes w
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it)."				"Snapshot %1作为修复目标的下一个根进行上演.
 
 上一个根被保留为时间标注的回滚取消点,启动堆栈通过调节. 推进的根在修理目标下次启动时生效——在准备就绪时正常地重启目标(恢复主机从不重弹)."
+source	de	fr	es	zh	uk	ro	tr
+/home is not on the scope's Btrfs root filesystem; a Snapper home snapshot configuration can never snapshot it	/home liegt nicht auf dem Btrfs-Wurzeldateisystem des Bereichs; eine Snapper-Home-Snapshot-Konfiguration kann davon nie einen Snapshot erstellen			/home 不在该范围的 Btrfs 根文件系统上；Snapper /home 快照配置永远无法对它创建快照
+/home is not a separate Btrfs subvolume; Snapper cannot snapshot a plain directory	/home ist kein separates Btrfs-Subvolume; Snapper kann von einem gewöhnlichen Verzeichnis keinen Snapshot erstellen			/home 不是单独的 Btrfs 子卷；Snapper 无法对普通目录创建快照
+The Snapper home snapshot configuration and its store already exist with snapshots; no changes were made.	Die Snapper-Home-Snapshot-Konfiguration und ihr Store existieren bereits mit Snapshots; es wurden keine Änderungen vorgenommen.			Snapper /home 快照配置及其存储已存在快照；未做任何更改。
+HOME SNAPSHOT ENABLEMENT SKIPPED: the confirmation prompt was declined or expired; no changes were made.	HOME-SNAPSHOT-AKTIVIERUNG ÜBERSPRUNGEN: die Bestätigungsabfrage wurde abgelehnt oder lief ab; es wurden keine Änderungen vorgenommen.			/home 快照启用已跳过：确认提示被拒绝或超时；未做任何更改。
+Creating the Snapper home snapshot configuration (/etc/snapper/configs/home).	Erstellen der Snapper-Home-Snapshot-Konfiguration (/etc/snapper/configs/home).			正在创建 Snapper /home 快照配置（/etc/snapper/configs/home）。
+Creating the home snapshot store subvolume %1 (outside /home, so the home snapshots survive a /home deletion).	Erstellen des Subvolume %1 des Home-Snapshot-Stores (außerhalb von /home, damit die Home-Snapshots eine /home-Löschung überstehen).			正在创建 /home 快照存储子卷 %1（位于 /home 之外，因此 /home 快照在 /home 被删除后仍能保留）。
+Updating the fstab entry that mounts the home snapshot store.	Aktualisieren des fstab-Eintrags, der den Home-Snapshot-Store einhängt.			正在更新挂载 /home 快照存储的 fstab 条目。
+Creating the first home snapshot.	Erstellen des ersten Home-Snapshots.			正在创建第一个 /home 快照。
+HOME SNAPSHOT ENABLEMENT COMPLETE: the home snapshot configuration, the store and the first snapshot are in place on %1.	HOME-SNAPSHOT-AKTIVIERUNG ABGESCHLOSSEN: die Home-Snapshot-Konfiguration, der Store und der erste Snapshot sind auf %1 eingerichtet.			/home 快照启用完成：/home 快照配置、存储和第一个快照已在 %1 上就绪。
+Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.	Home-Rollback-Abbruchplan: das erhaltene Home %1 kehrt als Home-Subvolume %2 zurück; das bereitgestellte Home bleibt unter einem zeitgestempelten -failed--Staging-Namen erhalten.			/home 回滚取消计划：保留的 home %1 恢复为 /home 子卷 %2；暂存的 home 以带时间戳的 -failed- 暂存名保留。
+HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.	HOME-ROLLBACK-ABBRUCH ÜBERSPRUNGEN: die Bestätigung wurde abgelehnt oder lief ab; das bereitgestellte Home-Rollback bleibt wirksam.			/home 回滚取消已跳过：确认被拒绝或超时；暂存的 /home 回滚仍然有效。
+HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.	HOME-ROLLBACK ABGEBROCHEN: das erhaltene Home-Subvolume %1 ist wiederhergestellt; das bereitgestellte Home-Rollback wird NICHT wirksam.			/home 回滚已取消：保留的 /home 子卷 %1 已恢复；暂存的 /home 回滚将不会生效。
+The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.	Das Home-Rollback ist bereits aufgehoben: das erhaltene Home %1 ist wieder das Home-Subvolume; nichts wurde geändert.			/home 回滚已被撤销：保留的 home %1 再次成为 /home 子卷；未做任何更改。
+No staged home rollback was detected; nothing was changed.	Es wurde kein bereitgestelltes Home-Rollback erkannt; nichts wurde geändert.			未检测到暂存的 /home 回滚；未做任何更改。
+The home rollback un-stage restore failed validation; re-promoting the staged home state.	Die Wiederherstellung beim Aufheben des Home-Rollbacks hat die Validierung nicht bestanden; der bereitgestellte Home-Zustand wird erneut übernommen.			/home 回滚撤销恢复未通过验证；正在重新提升暂存的 /home 状态。
+HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.	HOME-ROLLBACK-ABBRUCH ERNEUTE ÜBERNAHME: das bereitgestellte Home-Subvolume wird erneut übernommen, damit das bereitgestellte Rollback bestehen bleibt.		VOLVER A PREPARAR LA CANCELACIÓN DE LA REVERSIÓN DE HOME: se repromociona el subvolumen home preparado para que la reversión preparada se mantenga.	/home 回滚取消重新暂存：正在重新提升暂存的 /home 子卷，以使暂存的回滚继续生效。
+PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.	PASS: das bereitgestellte Home-Subvolume %1 ist erneut übernommen; das bereitgestellte Home-Rollback besteht.			通过：暂存的 /home 子卷 %1 已重新提升；暂存的 /home 回滚继续生效。
+Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.	Das ausstehende /home-Rollback aufheben: das erhaltene Pre-Rollback-Home-Subvolume kehrt als /home zurück, sodass der nächste Neustart mit dem ursprünglichen Home startet.			撤销待处理的 /home 回滚：回滚前保留的 /home 子卷恢复为 /home，因此下次重启将使用原始 home。
+Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.	Das ausstehende Ziel-/home-Rollback aufheben: das erhaltene Pre-Rollback-Home-Subvolume kehrt als /home zurück, sodass das Reparaturziel beim nächsten Start mit dem ursprünglichen Home startet.			撤销待处理的目标 /home 回滚：回滚前保留的 /home 子卷恢复为 /home，因此修复目标将在下次启动时使用原始 home。
+"Home snapshot %1 is staged as the running host's /home for the next reboot.
+
+The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel)."	"Home-Snapshot %1 ist als /home des laufenden Hosts für den nächsten Neustart bereitgestellt.
+
+Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Die laufende Sitzung stellt bis zum Neustart weiterhin das aktuelle /home bereit.
+
+Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen)."			"/home 快照 %1 已暂存为运行中的主机的 /home，供下次重启使用。
+
+之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。运行中的会话在您重启前继续提供当前的 /home。
+
+可随时在快照选项卡中撤销 /home 回滚（取消）。"
+"Home snapshot %1 is staged as the repair target's /home for its next boot.
+
+The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel)."	"Home-Snapshot %1 ist als /home des Reparaturziels für dessen nächsten Start bereitgestellt.
+
+Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Das übernommene /home wird wirksam, wenn das Reparaturziel das nächste Mal startet — starten Sie das Ziel bei Bedarf normal neu (der Recovery-Host startet es nie neu).
+
+Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen)."			"/home 快照 %1 已暂存为修复目标的 /home，供其下次启动使用。
+
+之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。提升的 /home 在修复目标下次启动时生效——准备就绪后正常重启目标（恢复主机从不重启它）。
+
+可随时在快照选项卡中撤销 /home 回滚（取消）。"		"Instantaneul home %1 este înscenat ca /home al țintei de reparații pentru următoarea pornire.
+
+Subvolumul /home anterior a fost păstrat ca punct de anulare a rollback-ului home cu marcaj temporal. /home-ul promovat intră în vigoare la următoarea pornire a țintei de reparații — reporniți ținta normal când este gata (gazda de recuperare nu o repornește niciodată).
+
+Anulați rollback-ul home oricând din fila Snapshots (Cancel)."
+Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.	Home-Snapshot-Rollback bereitgestellt — der zurückgerollte /home-Snapshot wird beim nächsten Neustart wirksam. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.			/home 快照回滚已暂存——回滚后的 /home 快照将在下次重启时生效。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。
+Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.	Home-Snapshot-Rollback bereitgestellt — das Reparaturziel startet beim nächsten Start den Home-Snapshot %1 als /home. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.			/home 快照回滚已暂存——修复目标将在下次启动时把 home 快照 %1 作为 /home 启动。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。		Rollback-ul instantaneului home înscenat — ținta de reparații va porni instantaneul home %1 ca /home la următoarea pornire. Subvolumul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.
+Cancelling the staged running-host /home rollback	Abbrechen des bereitgestellten /home-Rollbacks des laufenden Hosts			正在取消暂存的运行中主机 /home 回滚
+Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.	Das bereitgestellte /home-Rollback des laufenden Hosts wird aufgehoben: das erhaltene Pre-Rollback-Home-Subvolume kehrt als /home zurück.			请求撤销暂存的运行中主机 /home 回滚：回滚前保留的 /home 子卷恢复为 /home。
+Cancel the staged running-host /home rollback	Bereitgestelltes /home-Rollback des laufenden Hosts abbrechen			取消暂存的运行中主机 /home 回滚
+The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.	Das bereitgestellte /home-Rollback des laufenden Hosts war bereits aufgehoben; nichts wurde geändert und die Erinnerung wurde entfernt.			暂存的运行中主机 /home 回滚已被撤销；未做任何更改，暂存提醒已清除。
+The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.	Das Aufheben des bereitgestellten /home-Rollbacks des laufenden Hosts wurde an der Bestätigungsabfrage abgelehnt; die Bereitstellung bleibt wirksam.			运行中主机 /home 回滚的撤销在确认提示处被拒绝；暂存仍然有效。
+No staged running-host /home rollback was detected; nothing was changed.	Es wurde kein bereitgestelltes /home-Rollback des laufenden Hosts erkannt; nichts wurde geändert.			未检测到暂存的运行中主机 /home 回滚；未做任何更改。
+The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.	Das bereitgestellte /home-Rollback des laufenden Hosts konnte nicht abgebrochen werden; prüfen Sie die Vorgangsausgabe vor der nächsten Reparatur oder dem nächsten Neustart.			无法取消暂存的运行中主机 /home 回滚；请在下一次修复或重启前查看操作输出。	Підготовлений відкат /home запущеного хоста не вдалося скасувати; перегляньте вивід операції перед наступним ремонтом або перезавантаженням.
+Home rollback cancel failed	Abbrechen des Home-Rollbacks fehlgeschlagen			/home 回滚取消失败
+The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.	Das bereitgestellte /home-Rollback des laufenden Hosts konnte nicht abgebrochen werden. Prüfen Sie die Snapshots-Ausgabe und die Logs; der Helper versucht, den bereitgestellten /home-Zustand automatisch erneut zu übernehmen.			无法取消暂存的运行中主机 /home 回滚。请查看快照输出和日志；助手会尝试自动重新提升暂存的 /home 状态。
+Cancelling the staged target /home rollback	Abbrechen des bereitgestellten /home-Rollbacks des Reparaturziels			正在取消暂存的修复目标 /home 回滚
+Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.	Das bereitgestellte /home-Rollback des Reparaturziels wird aufgehoben: das erhaltene Pre-Rollback-Home-Subvolume kehrt als /home zurück.			请求撤销暂存的修复目标 /home 回滚：回滚前保留的 /home 子卷恢复为 /home。
+Cancel the staged repair-target /home rollback	Bereitgestelltes /home-Rollback des Reparaturziels abbrechen			取消暂存的修复目标 /home 回滚
+The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.	Das bereitgestellte /home-Rollback des Reparaturziels war bereits aufgehoben; nichts wurde geändert und die Erinnerung wurde entfernt.			暂存的修复目标 /home 回滚已被撤销；未做任何更改，暂存提醒已清除。	Підготовлений відкат /home ремонтної цілі вже було скасовано; нічого не було змінено, і нагадування було прибрано.
+The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.	Das Aufheben des bereitgestellten /home-Rollbacks des Reparaturziels wurde an der Bestätigungsabfrage abgelehnt; die Bereitstellung bleibt wirksam.			修复目标 /home 回滚的撤销在确认提示处被拒绝；暂存仍然有效。
+No staged repair-target /home rollback was detected; nothing was changed.	Es wurde kein bereitgestelltes /home-Rollback des Reparaturziels erkannt; nichts wurde geändert.			未检测到暂存的修复目标 /home 回滚；未做任何更改。
+The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.	Das bereitgestellte /home-Rollback des Reparaturziels konnte nicht abgebrochen werden; prüfen Sie die Vorgangsausgabe vor der nächsten Reparatur oder dem nächsten Neustart.			无法取消暂存的修复目标 /home 回滚；请在下一次修复或重启前查看操作输出。	Підготовлений відкат /home ремонтної цілі не вдалося скасувати; перегляньте вивід операції перед наступним ремонтом або перезавантаженням.
+"The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
+
+The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim."	"Das bereitgestellte /home-Rollback des Reparaturziels konnte nicht abgebrochen und die automatische Wiederherstellung nicht nachgewiesen werden. Prüfen Sie die Snapshots-Ausgabe und die Logs, bevor das Reparaturziel das nächste Mal startet.
+
+Die Helper-Ausgabe trägt HOME_ROLLBACK_CANCEL_RECOVERY und alle CRITICAL-Zeilen unverändert."			"无法取消暂存的修复目标 /home 回滚，也无法证明自动恢复成功。请在修复目标下次启动前查看快照输出和日志。
+
+助手输出原样携带 HOME_ROLLBACK_CANCEL_RECOVERY 及所有 CRITICAL 行。"	"Підготовлений відкат /home ремонтної цілі не вдалося скасувати, і автоматичне відновлення не вдалося підтвердити. Перегляньте вивід Snapshots і журнали, перш ніж ремонтна ціль завантажиться наступного разу.
+
+Вивід помічника дослівно містить HOME_ROLLBACK_CANCEL_RECOVERY та всі рядки CRITICAL."
+The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.	Das bereitgestellte /home-Rollback des Reparaturziels konnte nicht abgebrochen werden. Der Helper meldet, dass der bereitgestellte /home-Zustand automatisch erneut übernommen wurde; das bereitgestellte Rollback bleibt wirksam. Prüfen Sie die Snapshots-Ausgabe und die Logs.			无法取消暂存的修复目标 /home 回滚。助手报告暂存的 /home 状态已被自动重新提升；暂存的回滚仍然有效。请查看快照输出和日志。
+Enable /home snapshot configuration	/home-Snapshot-Konfiguration aktivieren			启用 /home 快照配置
+Enable /home snapshot configuration on the running host	/home-Snapshot-Konfiguration auf dem laufenden Host aktivieren			启用运行中的主机的 /home 快照配置
+"Enable /home snapshot configuration output
+%1"	"/home-Snapshot-Konfigurationsausgabe aktivieren
+%1"			"启用 /home 快照配置输出
+%1"
+Enable /home snapshot configuration failed	/home-Snapshot-Konfiguration fehlgeschlagen			启用 /home 快照配置失败
+The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs.	Das Erstellen der abgesicherten /home-Snapshot-Konfiguration ist fehlgeschlagen. Prüfen Sie die erfasste Helper-Ausgabe in den Logs.			受保护的 /home 快照配置创建失败。请在日志中查看捕获的助手输出。
+Enable /home snapshot configuration for the repair target	/home-Snapshot-Konfiguration für das Reparaturziel aktivieren			启用修复目标的 /home 快照配置
+The /home snapshot configuration was declined; nothing was changed on the running host.	Die /home-Snapshot-Konfiguration wurde abgelehnt; am laufenden Host wurde nichts geändert.			/home 快照配置被拒绝；运行中的主机上没有任何变化。
+The /home snapshot configuration was declined; nothing was changed in the repair target.	Die /home-Snapshot-Konfiguration wurde abgelehnt; am Reparaturziel wurde nichts geändert.			/home 快照配置被拒绝；修复目标没有任何变化。
+The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.	Die Snapper-/home-Konfiguration existiert bereits auf dem laufenden Host; es wurden keine Änderungen vorgenommen. Der Fähigkeitsnachweis wird erneut überprüft, sodass die Reihe Boot-Fähigkeiten den aktuellen Zustand widerspiegelt.			Snapper /home 配置已经在运行的主机上存在；没有更改。能力证据被重新探测，因此“Boot能力”行反映了当前状态。
+The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.	Die Snapper-/home-Konfiguration existiert bereits im Reparaturziel; es wurden keine Änderungen vorgenommen. Der Fähigkeitsnachweis wird erneut überprüft, sodass die Reihe Boot-Fähigkeiten den aktuellen Zustand widerspiegelt.			Snapper /home 配置已经在修复目标中存在；没有更改。能力证据被重新探测，因此“Boot能力”行反映了当前状态。
+Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.	Erstellen Sie die erste Snapper-/home-Snapshot-Konfiguration, den Store (außerhalb von /home) und den ersten Snapshot für das ausgewählte Reparaturziel.			创建初始的 Snapper /home 快照配置、存储（位于 /home 之外）和选定修复目标的第一个快照。
+Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host.	Erstellen Sie die erste Snapper-/home-Snapshot-Konfiguration, den Store (außerhalb von /home) und den ersten Snapshot auf dem laufenden Host.			在运行的主机上创建初始的 Snapper /home 快照配置、存储（位于 /home 之外）和第一个快照。
+Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.	Installieren Sie die fehlenden Snapper-Voraussetzungen in das Reparaturziel und erstellen Sie dann die erste /home-Snapshot-Konfiguration, den Store (außerhalb von /home) und den ersten Snapshot.			在修复目标中安装缺失的 Snapper 先决条件，然后创建初始的 /home 快照配置、存储（位于 /home 之外）和第一个快照。
+Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.	Installieren Sie die fehlenden Snapper-Voraussetzungen auf dem laufenden Host und erstellen Sie dann die erste /home-Snapshot-Konfiguration, den Store (außerhalb von /home) und den ersten Snapshot.			在运行的主机上安装缺失的 Snapper 先决条件，然后创建初始的 /home 快照配置、存储（位于 /home 之外）和第一个快照。
+source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
+Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.	Home-Snapshot-Rollback bereitgestellt — der zurückgerollte /home-Snapshot wird beim nächsten Neustart wirksam. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.	Restauration de Snapshot /home planifiée — le Snapshot /home restauré prend effet au prochain redémarrage. Le subvolume /home précédent est conservé comme point d'annulation horodaté.	Reversión de Snapshot de /home preparada — el Snapshot de /home revertido surte efecto en el próximo reinicio. El subvolume /home anterior se conserva como punto de deshacer de la reversión de /home con marca de tiempo.	Відкат Snapshot /home підготовлено — відкачений Snapshot /home набуває чинності при наступному перезавантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.	홈 Snapshot 롤백 준비됨 — 롤백된 /home Snapshot은 다음 재부팅 시 적용됩니다. 이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존됩니다.		Rollback Snapshotu /home připraven — vrácený Snapshot /home se projeví při příštím restartu. Předchozí /home subvolume je zachován jako časově označený bod vrácení.	Snapshot-rollback af /home klargjort — det tilbagerullede /home-Snapshot træder i kraft ved næste genstart. Det tidligere /home-subvolume bevares som et tidsstemplet fortrydelsespunkt.	Επαναφορά Snapshot /home σε αναμονή — το Snapshot /home που επαναφέρθηκε τίθεται σε ισχύ στην επόμενη επανεκκίνηση. Το προηγούμενο /home subvolume διατηρείται ως χρονοσφραγισμένο σημείο αναίρεσης.	/home-Snapshot-palautus valmisteltu — palautettu /home-Snapshot tulee voimaan seuraavassa uudelleenkäynnistyksessä. Edellinen /home-subvolume säilytetään aikaleimattuna kumouspisteenä.	Snapshot-visszaállítás a /home számára előkészítve — a visszaállított /home Snapshot a következő újraindításkor lép érvénybe. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.	Ripristino Snapshot di /home preparato — lo Snapshot /home ripristinato ha effetto al prossimo riavvio. Il subvolume /home precedente viene conservato come punto di annullamento con marca temporale.	ホーム Snapshot ロールバック準備済み — ロールバックした /home Snapshot は、次回の再起動で有効になります。以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されます。	Snapshot-tilbakerulling av /home klargjort — det tilbakerullede /home-øyeblikksbildet trer i kraft ved neste omstart. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.	Snapshot-terugdraaiing van /home klaargezet — de teruggedraaide /home-Snapshot wordt van kracht bij de volgende herstart. Het vorige /home-subvolume blijft bewaard als tijdgestempeld ongedaanmaakpunt.	Snapshot-tilbakerulling av /home klargjort — det tilbakerullede /home-øyeblikksbildet trer i kraft ved neste omstart. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.	Przywrócenie Snapshotu /home przygotowane — przywrócony Snapshot /home zaczyna obowiązywać przy następnym ponownym uruchomieniu. Poprzedni /home subvolume jest zachowany jako oznaczony czasowo punkt cofania.	Reversão de Snapshot de /home preparada — o Snapshot de /home revertido entra em vigor na próxima reinicialização. O subvolume /home anterior é preservado como ponto de desfazer com marca de tempo.	Rollback-ul instantaneului home înscenat — instantaneul /home restabilit intră în vigoare la următoarea repornire. subvolume-ul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.	Откат Snapshot /home подготовлен — откаченный Snapshot /home вступает в силу при следующей перезагрузке. Предыдущий /home subvolume сохраняется как точка отмены с отметкой времени.	Snapshot-återställning av /home förberedd — det återställda /home-ögonblicksbilden träder i kraft vid nästa omstart. Det tidigare /home-subvolume-en bevaras som en tidsstämplad ångringspunkt.	/home Snapshot geri alma hazırlandı — geri alınan /home Snapshot bir sonraki yeniden başlatmada yürürlüğe girer. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.	/home 快照回滚已暂存——回滚后的 /home 快照将在下次重启时生效。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。
+Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.	Home-Snapshot-Rollback bereitgestellt — das Reparaturziel startet beim nächsten Start den Home-Snapshot %1 als /home. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.	Restauration de Snapshot /home planifiée — la cible de réparation démarrera le Snapshot de /home %1 en tant que /home à son prochain démarrage. Le subvolume /home précédent est conservé comme point d'annulation horodaté.	Reversión de Snapshot de /home preparada — el objetivo de reparación iniciará el Snapshot de /home %1 como /home en su próximo arranque. El subvolume /home anterior se conserva como punto de deshacer de la reversión de /home con marca de tiempo.	Відкат Snapshot /home підготовлено — ремонтна ціль запустить Snapshot /home %1 як /home при наступному завантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.	홈 Snapshot 롤백 준비됨 — 수리 대상은 다음 부팅 시 홈 Snapshot %1을 /home으로 시작합니다. 이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존됩니다.		Rollback Snapshotu /home připraven — cíl opravy spustí home Snapshot %1 jako /home při příštím spuštění. Předchozí /home subvolume je zachován jako časově označený bod vrácení.	Snapshot-rollback af /home klargjort — reparationsmålet starter home-snapshot %1 som /home, næste gang det starter. Det tidligere /home-subvolume bevares som et tidsstemplet fortrydelsespunkt.	Επαναφορά Snapshot /home σε αναμονή — ο στόχος επισκευής θα εκκινήσει το home Snapshot %1 ως /home στην επόμενη εκκίνησή του. Το προηγούμενο /home subvolume διατηρείται ως χρονοσφραγισμένο σημείο αναίρεσης.	/home-Snapshot-palautus valmisteltu — korjauskohde käynnistää home-Snapshotin %1 /home-kohteena seuraavassa käynnistyksessään. Edellinen /home-subvolume säilytetään aikaleimattuna kumouspisteenä.	Snapshot-visszaállítás a /home számára előkészítve — a javítási cél a home Snapshotot %1 /home-ként indítja el a következő indításkor. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.	Ripristino Snapshot di /home preparato — l'obiettivo di riparazione avvierà lo Snapshot di /home %1 come /home al prossimo avvio. Il subvolume /home precedente viene conservato come punto di annullamento con marca temporale.	ホーム Snapshot ロールバック準備済み — 修復対象は、次回の起動時にホーム Snapshot %1 を /home として開始します。以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されます。	Snapshot-tilbakerulling av /home klargjort — reparasjonsmålet starter hjem-øyeblikksbilde %1 som /home neste gang det starter. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.	Snapshot-terugdraaiing van /home klaargezet — het reparatiedoel start home-Snapshot %1 als /home bij de volgende keer opstarten. Het vorige /home-subvolume blijft bewaard als tijdgestempeld ongedaanmaakpunt.	Snapshot-tilbakerulling av /home klargjort — reparasjonsmålet starter hjem-øyeblikksbilde %1 som /home neste gang det starter. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.	Przywrócenie Snapshotu /home przygotowane — cel naprawy uruchomi Snapshot /home %1 jako /home przy następnym uruchomieniu. Poprzedni /home subvolume jest zachowany jako oznaczony czasowo punkt cofania.	Reversão de Snapshot de /home preparada — o alvo de reparo iniciará o Snapshot de /home %1 como /home na próxima inicialização. O subvolume /home anterior é preservado como ponto de desfazer com marca de tempo.	Rollback-ul instantaneului home înscenat — ținta de reparații va porni instantaneul home %1 ca /home la următoarea pornire. subvolume-ul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.	Откат Snapshot /home подготовлен — цель ремонта запустит Snapshot /home %1 как /home при следующей загрузке. Предыдущий /home subvolume сохраняется как точка отмены с отметкой времени.	Snapshot-återställning av /home förberedd — reparationsmålet startar hem-ögonblicksbilden %1 som /home nästa gång det startar. Det tidigare /home-subvolume-en bevaras som en tidsstämplad ångringspunkt.	/home Snapshot geri alma hazırlandı — onarım hedefi, bir sonraki açılışında home Snapshot %1'ı /home olarak başlatacak. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.	/home 快照回滚已暂存——修复目标将在下次启动时把 home 快照 %1 作为 /home 启动。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。
+"Home snapshot %1 is staged as the running host's /home for the next reboot.
+
+The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel)."	"Home-Snapshot %1 ist als /home des laufenden Hosts für den nächsten Neustart bereitgestellt.
+
+Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Die laufende Sitzung stellt bis zum Neustart weiterhin das aktuelle /home bereit.
+
+Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen)."	"Le Snapshot de /home %1 est planifié comme /home de l'hôte en cours d'exécution pour le prochain redémarrage.
+
+Le subvolume /home précédent a été conservé comme point d'annulation horodaté. La session en cours continue de servir le /home actuel jusqu'au redémarrage.
+
+Annulez la restauration /home à tout moment depuis l'onglet Snapshots (Annuler)."	"El Snapshot de /home %1 está preparado como /home del host en ejecución para el próximo reinicio.
+
+El subvolume /home anterior se conservó como punto de deshacer de la reversión de /home con marca de tiempo. La sesión en ejecución sigue sirviendo el /home actual hasta que reinicie.
+
+Deshaga la reversión de /home en cualquier momento desde la pestaña Snapshots (Cancelar)."	"Snapshot /home %1 підготовлено як /home запущеного хоста для наступного перезавантаження.
+
+Попередній subvolume /home збережено як точку скасування з позначкою часу. Запущений сеанс продовжує надавати поточний /home, доки ви не перезавантажитеся.
+
+Скасуйте відкат /home будь-коли на вкладці Snapshots (Скасувати)."	"홈 Snapshot %1이(가) 실행 중인 호스트의 /home으로 다음 재부팅에 대비해 준비되었습니다.
+
+이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존되었습니다. 실행 중인 세션은 재부팅할 때까지 현재 /home을 계속 제공합니다.
+
+Snapshots 탭에서 언제든지 홈 롤백을 취소할 수 있습니다(취소)."		"Home Snapshot %1 je připraven jako /home běžícího hostitele pro příští restart.
+
+Předchozí /home subvolume byl zachován jako časově označený bod vrácení. Běžící relace dál poskytuje aktuální /home, dokud nerestartujete.
+
+Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit)."	"Home-snapshot %1 er klargjort som den kørende værts /home til næste genstart.
+
+Det tidligere /home-subvolume blev bevaret som et tidsstemplet fortrydelsespunkt. Den kørende session leverer fortsat det aktuelle /home, indtil du genstarter.
+
+Annullér home-rollback når som helst fra fanen Snapshots (Annullér)."	"Το home Snapshot %1 έχει προγραμματιστεί ως /home του υπολογιστή σε λειτουργία για την επόμενη επανεκκίνηση.
+
+Το προηγούμενο /home subvolume διατηρήθηκε ως χρονοσφραγισμένο σημείο αναίρεσης. Η ενεργή συνεδρία συνεχίζει να παρέχει το τρέχον /home μέχρι την επανεκκίνηση.
+
+Ακυρώστε την επαναφορά /home οποτεδήποτε από την καρτέλα Snapshots (Ακύρωση)."	"Home-Snapshot %1 on valmisteltu käynnissä olevan isännän /home-kohteeksi seuraavaa uudelleenkäynnistystä varten.
+
+Edellinen /home-subvolume säilytettiin aikaleimattuna kumouspisteenä. Käynnissä oleva istunto tarjoaa nykyistä /home-kohdetta, kunnes käynnistät uudelleen.
+
+Peru home-palautus milloin tahansa Snapshots-välilehdeltä (Peruuta)."	"A home Snapshot %1 elő van készítve a futó gazdagép /home-jaként a következő újraindításhoz.
+
+Az előző /home subvolume időbélyegzett visszavonási pontként maradt meg. A futó munkamenet az újraindításig tovább szolgálja az aktuális /home-ot.
+
+A /home visszaállítást bármikor visszavonhatja a Snapshots lapon (Mégse)."	"Lo Snapshot di /home %1 è preparato come /home dell'host in esecuzione per il prossimo riavvio.
+
+Il subvolume /home precedente è stato conservato come punto di annullamento con marca temporale. La sessione in esecuzione continua a servire il /home attuale fino al riavvio.
+
+Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annulla)."	"ホーム Snapshot %1 は、実行中のホストの /home として次回の再起動に備えて準備されています。
+
+以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されました。実行中のセッションは、再起動するまで現在の /home を提供し続けます。
+
+ホームロールバックは、いつでも Snapshots タブから取り消せます（キャンセル）。"	"Hjem-øyeblikksbilde %1 er klargjort som den kjørende vertens /home til neste omstart.
+
+Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Den kjørende økten fortsetter å tilby det gjeldende /home-området til du starter på nytt.
+
+Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt)."	"Home-Snapshot %1 is klaargezet als /home van de draaiende host voor de volgende herstart.
+
+Het vorige /home-subvolume werd bewaard als tijdgestempeld ongedaanmaakpunt. De draaiende sessie blijft de huidige /home aanbieden totdat u herstart.
+
+Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Annuleren)."	"Hjem-øyeblikksbilde %1 er klargjort som den kjørende vertens /home til neste omstart.
+
+Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Den kjørende økten fortsetter å tilby det gjeldende /home-området til du starter på nytt.
+
+Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt)."	"Snapshot /home %1 jest przygotowany jako /home działającego hosta na następne ponowne uruchomienie.
+
+Poprzedni /home subvolume został zachowany jako oznaczony czasowo punkt cofania. Działająca sesja nadal udostępnia bieżący /home do momentu ponownego uruchomienia.
+
+Cofnij przywrócenie /home w dowolnym momencie z karty Snapshots (Anuluj)."	"O Snapshot de /home %1 está preparado como /home do host em execução para a próxima reinicialização.
+
+O subvolume /home anterior foi preservado como ponto de desfazer com marca de tempo. A sessão em execução continua a fornecer o /home atual até você reiniciar.
+
+Desfaça a reversão de /home a qualquer momento na guia Snapshots (Cancelar)."	"Instantaneul home %1 este înscenat ca /home al gazdei care rulează pentru următoarea repornire.
+
+subvolume-ul /home anterior a fost păstrat ca punct de anulare a rollback-ului home cu marcaj temporal. Sesiunea care rulează continuă să servească /home-ul curent până la repornire.
+
+Anulați rollback-ul home oricând din fila Snapshots (Anulare)."	"Snapshot /home %1 подготовлен как /home запущенного хоста для следующей перезагрузки.
+
+Предыдущий /home subvolume сохранён как точка отмены с отметкой времени. Работающий сеанс продолжает обслуживать текущий /home, пока вы не перезагрузитесь.
+
+Отмените откат /home в любой момент на вкладке Snapshots (Отмена)."	"Hem-ögonblicksbilden %1 är förberedd som den körande värdens /home inför nästa omstart.
+
+Det tidigare /home-subvolume-en bevarades som en tidsstämplad ångringspunkt. Den körande sessionen fortsätter att tillhandahålla det aktuella /home tills du startar om.
+
+Ångra hem-återställningen när som helst från fliken Snapshots (Avbryt)."	"Home Snapshot %1, bir sonraki yeniden başlatma için çalışan ana bilgisayarın /home'u olarak hazırlandı.
+
+Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korundu. Çalışan oturum, siz yeniden başlatana kadar geçerli /home'u sunmaya devam eder.
+
+Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal)."	"/home 快照 %1 已暂存为运行中的主机的 /home，供下次重启使用。
+
+之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。运行中的会话在您重启前继续提供当前的 /home。
+
+可随时在快照选项卡中撤销 /home 回滚（取消）。"
+"Home snapshot %1 is staged as the repair target's /home for its next boot.
+
+The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel)."	"Home-Snapshot %1 ist als /home des Reparaturziels für dessen nächsten Start bereitgestellt.
+
+Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Das übernommene /home wird wirksam, wenn das Reparaturziel das nächste Mal startet — starten Sie das Ziel bei Bedarf normal neu (der Recovery-Host startet es nie neu).
+
+Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen)."	"Le Snapshot de /home %1 est planifié comme /home de la cible de réparation pour son prochain démarrage.
+
+Le subvolume /home précédent a été conservé comme point d'annulation horodaté. Le /home promu prend effet au prochain démarrage de la cible de réparation — redémarrez la cible normalement lorsqu'elle est prête (l'hôte de récupération ne la redémarre jamais).
+
+Annulez la restauration /home à tout moment depuis l'onglet Snapshots (Annuler)."	"El Snapshot de /home %1 está preparado como /home del objetivo de reparación para su próximo arranque.
+
+El subvolume /home anterior se conservó como punto de deshacer de la reversión de /home con marca de tiempo. El /home promovido surte efecto cuando el objetivo de reparación arranque la próxima vez — reinicie el objetivo con normalidad cuando esté listo (el host de recuperación nunca lo reinicia).
+
+Deshaga la reversión de /home en cualquier momento desde la pestaña Snapshots (Cancelar)."	"Snapshot /home %1 підготовлено як /home ремонтної цілі для її наступного завантаження.
+
+Попередній subvolume /home збережено як точку скасування з позначкою часу. Підвищений /home набуває чинності при наступному завантаженні ремонтної цілі — перезавантажте ціль звичайним чином, коли вона буде готова (хост відновлення ніколи її не перезавантажує).
+
+Скасуйте відкат /home будь-коли на вкладці Snapshots (Скасувати)."	"홈 Snapshot %1이(가) 수리 대상의 /home으로 다음 부팅에 대비해 준비되었습니다.
+
+이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존되었습니다. 승격된 /home은 수리 대상이 다음에 부팅할 때 적용됩니다 — 준비되면 대상을 정상적으로 재부팅합니다(복구 호스트가 재부팅하지는 않습니다).
+
+Snapshots 탭에서 언제든지 홈 롤백을 취소할 수 있습니다(취소)."		"Home Snapshot %1 je připraven jako /home cíle opravy pro jeho příští spuštění.
+
+Předchozí /home subvolume byl zachován jako časově označený bod vrácení. Povýšené /home se projeví při příštím spuštění cíle opravy — restartujte cíl běžným způsobem, až bude připraven (hostitel obnovy ho nikdy nerestartuje).
+
+Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit)."	"Home-snapshot %1 er klargjort som reparationsmålets /home til dets næste opstart.
+
+Det tidligere /home-subvolume blev bevaret som et tidsstemplet fortrydelsespunkt. Det promoverede /home træder i kraft, når reparationsmålet næste gang starter — genstart målet normalt, når det er klar (genopretningsværten genstarter det aldrig).
+
+Annullér home-rollback når som helst fra fanen Snapshots (Annullér)."	"Το home Snapshot %1 έχει προγραμματιστεί ως /home του στόχου επισκευής για την επόμενη εκκίνησή του.
+
+Το προηγούμενο /home subvolume διατηρήθηκε ως χρονοσφραγισμένο σημείο αναίρεσης. Το προωθημένο /home τίθεται σε ισχύ στην επόμενη εκκίνηση του στόχου επισκευής — επανεκκινήστε τον στόχο κανονικά όταν είναι έτοιμος (ο υπολογιστής ανάκτησης δεν τον επανεκκινεί ποτέ).
+
+Ακυρώστε την επαναφορά /home οποτεδήποτε από την καρτέλα Snapshots (Ακύρωση)."	"Home-Snapshot %1 on valmisteltu korjauskohteen /home-kohteeksi sen seuraavaa käynnistystä varten.
+
+Edellinen /home-subvolume säilytettiin aikaleimattuna kumouspisteenä. Ylennetty /home tulee voimaan, kun korjauskohde seuraavan kerran käynnistyy — käynnistä kohde normaalisti uudelleen, kun se on valmis (palautusisäntä ei koskaan käynnistä sitä uudelleen).
+
+Peru home-palautus milloin tahansa Snapshots-välilehdeltä (Peruuta)."	"A home Snapshot %1 elő van készítve a javítási cél /home-jaként a következő indításához.
+
+Az előző /home subvolume időbélyegzett visszavonási pontként maradt meg. Az előléptetett /home akkor lép érvénybe, amikor a javítási cél legközelebb elindul — indítsa újra a célt szokásos módon, amikor kész (a helyreállító gazdagép soha nem indítja újra).
+
+A /home visszaállítást bármikor visszavonhatja a Snapshots lapon (Mégse)."	"Lo Snapshot di /home %1 è preparato come /home dell'obiettivo di riparazione per il suo prossimo avvio.
+
+Il subvolume /home precedente è stato conservato come punto di annullamento con marca temporale. Il /home promosso ha effetto al prossimo avvio dell'obiettivo di riparazione — riavvia l'obiettivo normalmente quando è pronto (l'host di ripristino non lo riavvia mai).
+
+Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annulla)."	"ホーム Snapshot %1 は、修復対象の /home として次回の起動に備えて準備されています。
+
+以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されました。昇格された /home は、修復対象が次回起動したときに有効になります — 準備ができたら対象を通常どおり再起動します（回復ホストが再起動することはありません）。
+
+ホームロールバックは、いつでも Snapshots タブから取り消せます（キャンセル）。"	"Hjem-øyeblikksbilde %1 er klargjort som reparasjonsmålets /home til neste oppstart.
+
+Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Det promoterte /home-området trer i kraft når reparasjonsmålet starter neste gang — start målet på nytt normalt når det er klart (gjenopprettingsverten starter det aldri på nytt).
+
+Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt)."	"Home-Snapshot %1 is klaargezet als /home van het reparatiedoel voor de volgende keer opstarten.
+
+Het vorige /home-subvolume werd bewaard als tijdgestempeld ongedaanmaakpunt. De gepromoveerde /home wordt van kracht wanneer het reparatiedoel de volgende keer opstart — herstart het doel normaal wanneer het klaar is (de herstelhost herstart het nooit).
+
+Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Annuleren)."	"Hjem-øyeblikksbilde %1 er klargjort som reparasjonsmålets /home til neste oppstart.
+
+Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Det promoterte /home-området trer i kraft når reparasjonsmålet starter neste gang — start målet på nytt normalt når det er klart (gjenopprettingsverten starter det aldri på nytt).
+
+Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt)."	"Snapshot /home %1 jest przygotowany jako /home celu naprawy na jego następne uruchomienie.
+
+Poprzedni /home subvolume został zachowany jako oznaczony czasowo punkt cofania. Promowany /home zaczyna obowiązywać przy następnym uruchomieniu celu naprawy — uruchom ponownie cel normalnie, gdy będzie gotowy (host odzyskiwania nigdy go nie uruchamia ponownie).
+
+Cofnij przywrócenie /home w dowolnym momencie z karty Snapshots (Anuluj)."	"O Snapshot de /home %1 está preparado como /home do alvo de reparo para a próxima inicialização.
+
+O subvolume /home anterior foi preservado como ponto de desfazer com marca de tempo. O /home promovido entra em vigor quando o alvo de reparo inicializar na próxima vez — reinicie o alvo normalmente quando estiver pronto (o host de recuperação nunca o reinicia).
+
+Desfaça a reversão de /home a qualquer momento na guia Snapshots (Cancelar)."	"Instantaneul home %1 este înscenat ca /home al țintei de reparații pentru următoarea pornire.
+
+subvolume-ul /home anterior a fost păstrat ca punct de anulare a rollback-ului home cu marcaj temporal. /home-ul promovat intră în vigoare la următoarea pornire a țintei de reparații — reporniți ținta normal când este gata (gazda de recuperare nu o repornește niciodată).
+
+Anulați rollback-ul home oricând din fila Snapshots (Anulare)."	"Snapshot /home %1 подготовлен как /home цели ремонта для следующей загрузки.
+
+Предыдущий /home subvolume сохранён как точка отмены с отметкой времени. Продвинутый /home вступает в силу при следующей загрузке цели ремонта — перезагрузите цель обычным образом, когда она будет готова (хост восстановления никогда её не перезагружает).
+
+Отмените откат /home в любой момент на вкладке Snapshots (Отмена)."	"Hem-ögonblicksbilden %1 är förberedd som reparationsmålets /home inför nästa start.
+
+Det tidigare /home-subvolume-en bevarades som en tidsstämplad ångringspunkt. Den befordrade /home träder i kraft när reparationsmålet startar nästa gång — starta om målet normalt när det är klart (återställningsvärden startar det aldrig om).
+
+Ångra hem-återställningen när som helst från fliken Snapshots (Avbryt)."	"Home Snapshot %1, onarım hedefinin /home'u olarak bir sonraki açılışı için hazırlandı.
+
+Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korundu. Yükseltilen /home, onarım hedefi bir sonraki açılışında yürürlüğe girer — hedef hazır olduğunda normal şekilde yeniden başlatın (kurtarma ana bilgisayarı onu asla yeniden başlatmaz).
+
+Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal)."	"/home 快照 %1 已暂存为修复目标的 /home，供其下次启动使用。
+
+之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。提升的 /home 在修复目标下次启动时生效——准备就绪后正常重启目标（恢复主机从不重启它）。
+
+可随时在快照选项卡中撤销 /home 回滚（取消）。"
