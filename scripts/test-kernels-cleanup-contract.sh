@@ -1905,7 +1905,9 @@ LOOP_PROMPT_FILE="$sandbox/loop-prompt.txt"
 LOOP_PROMPT_COUNT_FILE="$sandbox/loop-prompt-count.txt"
 : > "$LOOP_PROMPT_FILE"
 printf '0' > "$LOOP_PROMPT_COUNT_FILE"
-MENU_ANSWER="3"
+# Round 3 (G1): the global remove-oldest is M-class — the dispatch-level
+# CONFIRM fires before the mutation (record 2, accepted here).
+LOOP_ANSWERS=("3" "y" "0")
 repair_kernel_remove_oldest() {
     # Simulate the removal: collapse the inventory to a single consistent
     # kernel (remove the old kernel's module tree, headers, boot files and dpkg
@@ -1934,14 +1936,20 @@ helper_menu_prompt() {
     n=$((n + 1))
     printf '%s' "$n" > "$LOOP_PROMPT_COUNT_FILE"
     printf '%s\n' "$1" >> "$LOOP_PROMPT_FILE"
-    HELPER_MENU_ANSWER="$MENU_ANSWER"
+    if (( n <= ${#LOOP_ANSWERS[@]} )); then
+        HELPER_MENU_ANSWER="${LOOP_ANSWERS[$((n - 1))]}"
+    else
+        HELPER_MENU_ANSWER="0"
+    fi
     return 0
 }
 status_line="$(kernel_interactive_menu 2>/dev/null || true)"
-[[ "$(cat "$LOOP_PROMPT_COUNT_FILE")" -eq 1 ]] \
-    || fail 'the removable-kernel menu must prompt once for remove-oldest, then report verified'
+[[ "$(cat "$LOOP_PROMPT_COUNT_FILE")" -eq 2 ]] \
+    || fail 'the removable-kernel menu must prompt for remove-oldest + its CONFIRM, then report verified'
 grep -q 'Remove oldest/superseded kernel(s)' "$LOOP_PROMPT_FILE" \
     || fail 'the removable-kernel menu must offer remove-oldest'
+grep -q 'Remove oldest/superseded kernel(s)?' "$LOOP_PROMPT_FILE" \
+    || fail 'the remove-oldest dispatch must fire the terminal CONFIRM naming the removal before the mutation'
 grep -q 'newest installed kernel: 7.1.9.1-tuxedo-amd64' "$LOOP_PROMPT_FILE" \
     || fail 'the kernel menu must begin with the concise newest-installed summary'
 grep -q 'Select a kernel (or a global action):' "$LOOP_PROMPT_FILE" \
@@ -1963,6 +1971,53 @@ fi
 # must terminate by reporting the verified consistent state.
 grep -q '^Repair change status kernels:verify: unchanged|reason:kernel-verified$' <<<"$status_line" \
     || fail 'the kernel menu must report kernel-verified after the removal'
+
+# ---- G1: the remove-oldest CONFIRM decline is a per-action decline ----------
+# Declining the dispatch-level CONFIRM never runs the removal and never kills
+# the session: the unchanged|reason:user-declined verdict is reported and the
+# level-1 menu re-prompts (the removal stub must never touch the fixture).
+# Subshelled so its stub never leaks into the later sub-action fixtures.
+(
+    write_tuxedo_fixture
+    FAKE_RUNNING=7.1.9.1-tuxedo-amd64
+    recollect_kernel_inventory
+    baseline_text="$(diagnostic_kernel_inventory || true)"
+    KERNEL_BASELINE_B64="$(printf '%s' "$baseline_text" | base64 | tr -d '\n')"
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    BOOT_BITCH_SESSION_PROTOCOL=1
+    BOOT_BITCH_SESSION_REQUEST=7
+    DECLINE_PROMPT_FILE="$sandbox/decline-prompt.txt"
+    DECLINE_PROMPT_COUNT_FILE="$sandbox/decline-prompt-count.txt"
+    DECLINE_RUN_FILE="$sandbox/decline-run.txt"
+    : > "$DECLINE_PROMPT_FILE"
+    printf '0' > "$DECLINE_PROMPT_COUNT_FILE"
+    rm -f "$DECLINE_RUN_FILE"
+    DECLINE_ANSWERS=("3" "n" "0")
+    repair_kernel_remove_oldest() { printf 'ran\n' >> "$DECLINE_RUN_FILE"; }
+    helper_menu_prompt() {
+        local n=0
+        n="$(cat "$DECLINE_PROMPT_COUNT_FILE" 2>/dev/null || true)"
+        n=$((n + 1))
+        printf '%s' "$n" > "$DECLINE_PROMPT_COUNT_FILE"
+        printf '%s\n' "$1" >> "$DECLINE_PROMPT_FILE"
+        if (( n <= ${#DECLINE_ANSWERS[@]} )); then
+            HELPER_MENU_ANSWER="${DECLINE_ANSWERS[$((n - 1))]}"
+        else
+            HELPER_MENU_ANSWER="0"
+        fi
+        return 0
+    }
+    status_line="$(kernel_interactive_menu 2>/dev/null || true)"
+    [[ "$(cat "$DECLINE_PROMPT_COUNT_FILE")" -eq 3 ]] \
+        || fail 'a declined remove-oldest must re-prompt the level-1 menu (menu + CONFIRM + re-prompt)'
+    [[ ! -e "$DECLINE_RUN_FILE" ]] \
+        || fail 'a declined remove-oldest CONFIRM must never run the kernel removal'
+    grep -q '^Repair change status kernels: unchanged|reason:user-declined$' <<<"$status_line" \
+        || fail 'the declined remove-oldest must report the per-action unchanged|reason:user-declined verdict'
+    grep -q '^Repair change status kernels: unchanged|reason:kernels-aborted$' <<<"$status_line" \
+        || fail 'the declined-then-aborted kernel session must still terminate with the honest abort'
+)
 BOOT_BITCH_SESSION_PROTOCOL=0
 FAKE_RUNNING=7.1.9.1-tuxedo-amd64
 KERNEL_BASELINE_B64=""
@@ -4167,7 +4222,10 @@ printf '0' > "$REPROMPT_COUNT_FILE"
 # Two-level flow: select the newest kernel (2), then its per-kernel "remove
 # newest" action (1); that sub-action is a no-op, so the menu re-collects and
 # re-prompts the kernel-selection menu, which is answered 0 (Abort).
-REPROMPT_ANSWERS=("2" "1" "0")
+# Round 3 (G1): the per-kernel removal is M-class — the dispatch-level
+# CONFIRM fires between the level-2 pick and the mutation (record 3, accepted
+# here).
+REPROMPT_ANSWERS=("2" "1" "y" "0")
 helper_menu_prompt() {
     local n=0
     n="$(cat "$REPROMPT_COUNT_FILE" 2>/dev/null || true)"
@@ -4188,10 +4246,12 @@ repair_kernel_remove_newest() {
     return 0
 }
 kernel_interactive_menu >"$sandbox/reprompt-status.txt" 2>&1 || true
-[[ "$(cat "$REPROMPT_COUNT_FILE")" -eq 3 ]] \
+[[ "$(cat "$REPROMPT_COUNT_FILE")" -eq 4 ]] \
     || fail "the menu must re-prompt after a no-op sub-action with a remaining option (prompts: $(cat "$REPROMPT_COUNT_FILE"))"
 grep -q 'Remove newest kernel (7.1.9.1-tuxedo-amd64)' "$REPROMPT_MENU_FILE" \
     || fail 'the per-kernel action prompt must offer "Remove newest kernel (7.1.9.1-tuxedo-amd64)"'
+grep -q 'Remove newest kernel (7.1.9.1-tuxedo-amd64) and fall back to 7.1.8.2-tuxedo-amd64?' "$REPROMPT_MENU_FILE" \
+    || fail 'the remove-newest dispatch must fire the terminal CONFIRM naming the survivor'
 grep -q 'remove newest' "$REPROMPT_MENU_FILE" \
     || fail 'the re-prompted kernel-selection menu must still annotate the newest kernel as removable'
 grep -q '^Repair change status kernels: unchanged|reason:kernels-aborted$' "$sandbox/reprompt-status.txt" \
@@ -5447,7 +5507,7 @@ helper_menu_prompt() {
     printf 'PROMPT#%s args=%s\n%s\n' "$n" "$#" "$1" >> "$F2_MENU_FILE"
     case "$n" in
         1) HELPER_MENU_ANSWER="4" ;;   # the install-repo-latest global action
-        2) HELPER_MENU_ANSWER="n" ;;   # decline the hazard CONFIRM
+        2) HELPER_MENU_ANSWER="n" ;;   # decline the dispatch-level CONFIRM
         *) HELPER_MENU_ANSWER="0" ;;   # abort the re-prompted menu
     esac
     return 0
@@ -5460,21 +5520,20 @@ grep -q '^module-vs-kernel incompatibility: zfs 2.4.4 (kernel 7.3.4+tux.1.1-txos
 # The D1 annotation rides the global label (the design §3.2 wording).
 grep -q 'Install repository-latest kernel (warning: the installed DKMS module zfs 2.4.4 declares kernel 7.2 as its highest compatible version — installing 7.3.4+tux.1.1-txos-amd64 would break its build; the per-kernel remedies above offer the non-destructive resolutions)' "$F2_MENU_FILE" \
     || fail 'the warning annotation must ride the install-repo-latest global label'
-# The hazard CONFIRM fires on the dispatch (the design §3.3 wording, the
-# shared CONFIRM PACKAGE CHANGE header).
-grep -q 'CONFIRM PACKAGE CHANGE' "$F2_MENU_FILE" \
-    || fail 'the warning path must fire the CONFIRM PACKAGE CHANGE header'
-grep -q 'Install the repository-latest kernel 7.3.4+tux.1.1-txos-amd64?  The installed DKMS module(s) zfs 2.4.4 declare kernel 7.2 as their highest compatible version — after the install the module build fails against this kernel.  Resolve it through the per-kernel remedies (install the prior compatible kernel, or update the module package) or decline.' "$F2_MENU_FILE" \
-    || fail 'the hazard CONFIRM must name the module, the ceiling and the remedies'
+# Round 3 (G1): the UNCONDITIONAL dispatch-level CONFIRM fires on the
+# dispatch (record 2) with the F2 hazard text INSIDE it (the design §3.3
+# wording on top of the unconditional action text).
+grep -q 'Install the repository-latest kernel 7.3.4+tux.1.1-txos-amd64?' "$F2_MENU_FILE" \
+    || fail 'the dispatch-level CONFIRM must fire unconditionally for install-repo-latest naming the version'
+grep -q 'The installed DKMS module(s) zfs 2.4.4 declare kernel 7.2 as their highest compatible version — after the install the module build fails against this kernel.  Resolve it through the per-kernel remedies (install the prior compatible kernel, or update the module package) or decline.' "$F2_MENU_FILE" \
+    || fail 'the hazard CONFIRM text must ride INSIDE the unconditional dispatch CONFIRM naming the module, the ceiling and the remedies'
 # The decline ends in the per-action unchanged verdict + the menu re-prompt
 # (record 3) — the ONE-extra-CONFIRM-record shape the legacy answer-file
 # consumers supply.
 [[ "$(cat "$F2_PROMPT_COUNT_FILE")" -eq 3 ]] \
     || fail "the decline path must re-prompt the menu (3 records), got: $(cat "$F2_PROMPT_COUNT_FILE")"
-grep -q '^Repair change status kernels:install-repo-latest: unchanged|reason:user-declined$' "$sandbox/f2-status.txt" \
-    || fail 'the declined hazard CONFIRM must report unchanged|reason:user-declined'
-grep -q 'msg:kernel-install-repo-latest-declined-incompat|param:zfs 2.4.4' "$sandbox/f2-status.txt" \
-    || fail 'the decline must emit the D7 outcome msg key with the module param'
+grep -q '^Repair change status kernels: unchanged|reason:user-declined$' "$sandbox/f2-status.txt" \
+    || fail 'the declined dispatch CONFIRM must report unchanged|reason:user-declined'
 BOOT_BITCH_SESSION_PROTOCOL=0
 KERNEL_BASELINE_B64=""
 
@@ -5514,7 +5573,8 @@ helper_menu_prompt() {
     printf 'PROMPT#%s args=%s\n%s\n' "$n" "$#" "$1" >> "$F2_WB_FILE"
     case "$n" in
         1) HELPER_MENU_ANSWER="4" ;;   # install-repo-latest
-        *) HELPER_MENU_ANSWER="0" ;;
+        2) HELPER_MENU_ANSWER="y" ;;   # accept the dispatch-level CONFIRM (round 3/G1)
+        *) HELPER_MENU_ANSWER="0" ;;   # abort the re-prompted menu
     esac
     return 0
 }
@@ -5525,10 +5585,14 @@ grep -q 'Install repository-latest kernel$' "$F2_WB_FILE" \
     || fail 'a within-ceiling install target must keep the plain (unwarned) global label'
 grep -q 'Install repository-latest kernel (warning:' "$F2_WB_FILE" \
     && fail 'a within-ceiling install target must never carry the warning annotation'
-grep -q 'CONFIRM PACKAGE CHANGE' "$F2_WB_FILE" \
-    && fail 'a within-ceiling install must never fire the hazard CONFIRM'
-[[ "$(cat "$F2_WB_COUNT_FILE")" -eq 2 ]] \
-    || fail "the within-bound accept path must not add a CONFIRM record (2 records), got: $(cat "$F2_WB_COUNT_FILE")"
+# Round 3 (G1): the dispatch-level CONFIRM is UNCONDITIONAL — it fires for
+# the within-bound target too, WITHOUT the hazard text.
+grep -q 'Install the repository-latest kernel 7.2.12+deb14-amd64?' "$F2_WB_FILE" \
+    || fail 'the within-ceiling install must fire the unconditional dispatch CONFIRM naming the version'
+grep -q 'declare kernel 7.2 as their highest compatible' "$F2_WB_FILE" \
+    && fail 'the within-ceiling dispatch CONFIRM must never carry the hazard text'
+[[ "$(cat "$F2_WB_COUNT_FILE")" -eq 3 ]] \
+    || fail "the within-bound accept path must add exactly one CONFIRM record (3 records), got: $(cat "$F2_WB_COUNT_FILE")"
 grep -q '^Repair change status kernels:install-repo-latest: changed$' "$sandbox/f2-within-bound-status.txt" \
     || fail 'the accepted within-bound install must report changed'
 [[ "$(cat "$F2_PREAPPLY_FILE")" == 'kernels:install-repo-latest' ]] \

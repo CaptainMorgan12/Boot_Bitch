@@ -839,6 +839,256 @@ void MainWindowUiTest::promptInputEnterSendsAnswerAndCancelFocusStillCancels()
     }
 }
 
+// The round-204 split-verification budget fixture, updated for the
+// 2026-12-04 G1 PROMPT-budget raise (8 -> 16, the MENU-48 unchanged).  The
+// slot drives BOTH classes the per-request budgets protect, through the REAL
+// request/prompt machinery (the fake session emits the exact wire shape):
+// (1) the legitimate multi-round session — the G1 kernel-menu shape: 16
+// confirmed actions in ONE privileged request = 16 MENU re-displays + 16
+// dispatch CONFIRM PROMPTs, all 32 records answered with real payloads and
+// NO budget error anywhere.  Under the pre-raise 8-prompt bound the 9th
+// CONFIRM already failed closed — the discriminating pre-fix shape (the
+// round-204 control reproduced it: the 9th ANSWER empty, premature
+// user-declined).
+// (2) the ordinary budget trip at the NEW boundary — 17 sequential PROMPT
+// records: the first 16 are answered with payloads, the 17th is answered
+// EMPTY with the budget-error line in the captured transcript (fail closed,
+// the same path the round-204 fixture asserted at the old bound).
+void MainWindowUiTest::promptBudgetBoundaryTripAndMenuSession()
+{
+    ScopedSessionLogDir logDir;
+    QVERIFY(logDir.isValid());
+
+    // ---- Drive 1: the legitimate multi-round kernel-menu session ----
+    {
+        MainWindow window;
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        prepareRepairScope(window);
+        window.m_snapshotPreloadScheduled = true;
+        window.m_autoRefreshDiagnostics->setChecked(false);
+        cacheRepairEvidence(window, capabilityEvidence(false, true));
+        const QString gpuSection = QStringLiteral(
+            "GPU hardware: 10de:24b0 (10de:24b0) [driver-in-use=nvidia]\n"
+            "GPU expected driver: nvidia (source=hardware-pciid)\n");
+        const QString kernelSection = QStringLiteral(
+            "Kernel running: 7.1.9.1-tuxedo-amd64\n"
+            "Kernel latest: 7.1.9.1-tuxedo-amd64\n");
+        window.m_targetDiagnosticCache.insert(QStringLiteral("gpu"), gpuSection);
+        window.m_targetDiagnosticCache.insert(QStringLiteral("kernel"), kernelSection);
+
+        QTemporaryDir requestDir;
+        QVERIFY(requestDir.isValid());
+        const QString capturePath = requestDir.filePath(QStringLiteral("budget-menu-session.log"));
+        QVERIFY2(startFakePrivilegedSession(window, capturePath, QStringLiteral("menupromptbudget")),
+                 "the scripted privileged session must start");
+        closeRepairProgressDialogWhenDone(&window);
+
+        // The deferred interaction (the round-47 discipline): the request
+        // call below blocks inside the nested prompt loop, so the answers are
+        // typed from a poll timer the moment the prompt input arms.
+        QTimer *promptDriver = new QTimer(&window);
+        promptDriver->setInterval(20);
+        int answersSent = 0;
+        QObject::connect(promptDriver, &QTimer::timeout,
+                         [promptDriver, &window, &answersSent] {
+            if (answersSent >= 32) {
+                return;
+            }
+            QLineEdit *input = qobject_cast<QLineEdit *>(window.m_activePromptInput.data());
+            if (!input || !input->isEnabled()) {
+                return;
+            }
+            // The round-41 focus discipline: re-assert the focus before the
+            // keystrokes so the answer always lands in the armed line.
+            if (!input->hasFocus()) {
+                input->setFocus();
+                QTest::qWait(10);
+            }
+            QTest::keyClicks(input, QStringLiteral("y"));
+            QTest::keyClick(input, Qt::Key_Return);
+            ++answersSent;
+        });
+        promptDriver->start();
+
+        // Fail-fast bound (§0/§16 of the traps doc): the 32-record exchange
+        // must complete within the deadline or the slot fails loudly naming
+        // the wait, never riding the QtTest 5-minute watchdog.
+        bool exchangeStalled = false;
+        QString stallDetail;
+        QTimer *backstop = new QTimer(&window);
+        backstop->setSingleShot(true);
+        backstop->setInterval(20000);
+        QObject::connect(backstop, &QTimer::timeout, [backstop, &window,
+                                                      &exchangeStalled, &stallDetail] {
+            exchangeStalled = true;
+            QLineEdit *input = qobject_cast<QLineEdit *>(window.m_activePromptInput.data());
+            stallDetail = QStringLiteral(
+                "the 32-record menu session did not complete within 20 s (input armed=%1, enabled=%2)")
+                .arg(input != nullptr)
+                .arg(input ? input->isEnabled() : false);
+            if (window.m_privilegedSession
+                && window.m_privilegedSession->state() == QProcess::Running
+                && !window.m_privilegedRequestId.isEmpty()) {
+                window.m_privilegedSession->write(
+                    "CANCEL\t" + window.m_privilegedRequestId + "\t\n");
+            }
+            for (QWidget *top : QApplication::topLevelWidgets()) {
+                auto *dialog = qobject_cast<QDialog *>(top);
+                if (dialog && dialog->isVisible()) {
+                    dialog->reject();
+                }
+            }
+            backstop->deleteLater();
+        });
+        backstop->start();
+
+        QTreeWidgetItem *item = repairItem(window, QStringLiteral("gpu"));
+        QVERIFY(item);
+        window.m_repairToolTree->setCurrentItem(item);
+        window.runSelectedRepairTool();
+
+        QVERIFY2(!exchangeStalled,
+                 qPrintable(QStringLiteral("the menu session stalled: %1").arg(stallDetail)));
+        QCOMPARE(answersSent, 32);
+
+        QFile file(capturePath);
+        QVERIFY(file.open(QIODevice::ReadOnly | QIODevice::Text));
+        int payloadAnswers = 0;
+        int emptyAnswers = 0;
+        for (const QString &line : QString::fromUtf8(file.readAll())
+                                       .split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+            const QStringList fields = line.split(QLatin1Char('\t'));
+            if (fields.size() >= 3 && fields.at(0) == QStringLiteral("ANSWER")) {
+                if (fields.at(2).isEmpty()) {
+                    ++emptyAnswers;
+                } else {
+                    ++payloadAnswers;
+                    QCOMPARE(QString::fromUtf8(QByteArray::fromBase64(fields.at(2).toLatin1())),
+                             QStringLiteral("y"));
+                }
+            }
+        }
+        QCOMPARE(payloadAnswers, 32);
+        QCOMPARE(emptyAnswers, 0);
+        flushLogRefresh(window);
+        QVERIFY2(!window.m_logView->toPlainText().contains(
+                     QStringLiteral("exceeded the interactive prompt budget")),
+                 "the legitimate 16-action kernel-menu session must not trip the raised PROMPT budget");
+    }
+
+    // ---- Drive 2: the ordinary budget trip at the new boundary ----
+    {
+        MainWindow window;
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        prepareRepairScope(window);
+        window.m_snapshotPreloadScheduled = true;
+        window.m_autoRefreshDiagnostics->setChecked(false);
+        cacheRepairEvidence(window, capabilityEvidence(false, true));
+        const QString gpuSection = QStringLiteral(
+            "GPU hardware: 10de:24b0 (10de:24b0) [driver-in-use=nvidia]\n");
+        const QString kernelSection = QStringLiteral(
+            "Kernel running: 7.1.9.1-tuxedo-amd64\n");
+        window.m_targetDiagnosticCache.insert(QStringLiteral("gpu"), gpuSection);
+        window.m_targetDiagnosticCache.insert(QStringLiteral("kernel"), kernelSection);
+
+        QTemporaryDir requestDir;
+        QVERIFY(requestDir.isValid());
+        const QString capturePath = requestDir.filePath(QStringLiteral("budget-trip.log"));
+        QVERIFY2(startFakePrivilegedSession(window, capturePath, QStringLiteral("promptbudget")),
+                 "the scripted privileged session must start");
+        closeRepairProgressDialogWhenDone(&window);
+
+        // Same driver discipline as Drive 1: answer every armed prompt until
+        // the expected 16 payload answers are sent; the 17th record is
+        // answered EMPTY by the budget path itself (it never arms the input).
+        QTimer *promptDriver = new QTimer(&window);
+        promptDriver->setInterval(20);
+        int answersSent = 0;
+        QObject::connect(promptDriver, &QTimer::timeout,
+                         [promptDriver, &window, &answersSent] {
+            if (answersSent >= 16) {
+                return;
+            }
+            QLineEdit *input = qobject_cast<QLineEdit *>(window.m_activePromptInput.data());
+            if (!input || !input->isEnabled()) {
+                return;
+            }
+            if (!input->hasFocus()) {
+                input->setFocus();
+                QTest::qWait(10);
+            }
+            QTest::keyClicks(input, QStringLiteral("y"));
+            QTest::keyClick(input, Qt::Key_Return);
+            ++answersSent;
+        });
+        promptDriver->start();
+
+        bool exchangeStalled = false;
+        QString stallDetail;
+        QTimer *backstop = new QTimer(&window);
+        backstop->setSingleShot(true);
+        backstop->setInterval(20000);
+        QObject::connect(backstop, &QTimer::timeout, [backstop, &window,
+                                                      &exchangeStalled, &stallDetail] {
+            exchangeStalled = true;
+            QLineEdit *input = qobject_cast<QLineEdit *>(window.m_activePromptInput.data());
+            stallDetail = QStringLiteral(
+                "the 17-record budget trip did not complete within 20 s (input armed=%1, enabled=%2)")
+                .arg(input != nullptr)
+                .arg(input ? input->isEnabled() : false);
+            if (window.m_privilegedSession
+                && window.m_privilegedSession->state() == QProcess::Running
+                && !window.m_privilegedRequestId.isEmpty()) {
+                window.m_privilegedSession->write(
+                    "CANCEL\t" + window.m_privilegedRequestId + "\t\n");
+            }
+            for (QWidget *top : QApplication::topLevelWidgets()) {
+                auto *dialog = qobject_cast<QDialog *>(top);
+                if (dialog && dialog->isVisible()) {
+                    dialog->reject();
+                }
+            }
+            backstop->deleteLater();
+        });
+        backstop->start();
+
+        QTreeWidgetItem *item = repairItem(window, QStringLiteral("gpu"));
+        QVERIFY(item);
+        window.m_repairToolTree->setCurrentItem(item);
+        window.runSelectedRepairTool();
+
+        QVERIFY2(!exchangeStalled,
+                 qPrintable(QStringLiteral("the budget trip stalled: %1").arg(stallDetail)));
+        QCOMPARE(answersSent, 16);
+
+        QFile file(capturePath);
+        QVERIFY(file.open(QIODevice::ReadOnly | QIODevice::Text));
+        int payloadAnswers = 0;
+        int emptyAnswers = 0;
+        for (const QString &line : QString::fromUtf8(file.readAll())
+                                       .split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+            const QStringList fields = line.split(QLatin1Char('\t'));
+            if (fields.size() >= 3 && fields.at(0) == QStringLiteral("ANSWER")) {
+                if (fields.at(2).isEmpty()) {
+                    ++emptyAnswers;
+                } else {
+                    ++payloadAnswers;
+                    QCOMPARE(QString::fromUtf8(QByteArray::fromBase64(fields.at(2).toLatin1())),
+                             QStringLiteral("y"));
+                }
+            }
+        }
+        QCOMPARE(payloadAnswers, 16);
+        QCOMPARE(emptyAnswers, 1);
+        flushLogRefresh(window);
+        QVERIFY2(window.m_logView->toPlainText().contains(
+                     QStringLiteral("exceeded the interactive prompt budget")),
+                 "the 17th sequential PROMPT record must trip the raised budget with the error line in the captured transcript");
+    }
+}
+
 // The required-sections mapping is the single list the repair-run gate and the
 // baseline serialization both consume; every tool maps to its documented set.
 void MainWindowUiTest::requiredDiagnosticSectionsMapping()

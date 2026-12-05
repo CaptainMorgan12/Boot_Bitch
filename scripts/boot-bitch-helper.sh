@@ -9766,7 +9766,13 @@ adaptive_rpm_apply()
     # Round 6: the real apply is confirmed on the PROMPT/ANSWER channel right
     # before it runs (the simulation above already proved the transaction
     # safe).  A decline skips ONLY this stage; the plan continues.
-    if ! confirm_mutating_stage "$label"; then
+    # Round 3 (G1): when the calling interactive menu already ran the
+    # dispatch-level CONFIRM for this exact tool key, the per-backend
+    # CONFIRM must not fire a second time (the pre-G1 drift — the same
+    # action confirming on rpm while apt/pacman/apk did not — is removed;
+    # the uniform dispatch-level CONFIRM is the single enforcement point).
+    if [[ "${MENU_DISPATCH_CONFIRMED_KEY:-}" != "$tool_key" ]] \
+        && ! confirm_mutating_stage "$label"; then
         msg_log stage-confirmation-declined "$tool_key" "${RPM_DNF_TOOL:-dnf5}"
         repair_change_status "$tool_key" "skipped|$(reason user-declined)"
         return 0
@@ -20771,7 +20777,11 @@ display_manager_resolve_conflict()
     display_manager_conflict_evidence
     if [[ -z "$DISPLAY_MANAGER_CONFLICT_LINE" ]]; then
         msg_log dm-conflict-gone
-        display_manager_restore_default
+        # Round 3 (G1, the broken-decline fix): the restore's CONFIRM
+        # decline returns 1 — swallowed here (the caller's decline status
+        # stands, the walk-through re-prompts), never the round-201
+        # silent death.
+        display_manager_restore_default || true
         return 0
     fi
 
@@ -21624,6 +21634,26 @@ display_manager_restore_default()
             display_manager_reboot_transition_outcome "$DISPLAY_MANAGER_SERVICE" ""
             return 0
         fi
+        # Round 3 (G1): the undecidable fallback restore is the same M class
+        # as the derivable restore — it replaces the in-use display-manager
+        # configuration and purges every other installed DM — so it gets the
+        # matching per-action CONFIRM (the audit's add row).  A decline is a
+        # per-action decline (the caller's `|| true` guard keeps the
+        # walk-through alive; the menu re-prompts).
+        local fallback_prompt=""
+        fallback_prompt="Restore the configured graphical login manager (${current_label})?"$'\n'
+        fallback_prompt+="The vendor default cannot be derived from the installed package evidence, so the restore falls back to the configured manager. This REPLACES the in-use display-manager configuration: ${current_label} is enabled and repointed, and every other installed display manager is purged (services only — no packages are removed). The display manager serving this live session is never stopped here; the next boot runs ${current_label} as the only primary."$'\n'
+        fallback_prompt+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current state unchanged."
+        if ! helper_menu_prompt "$fallback_prompt" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+            repair_change_status display "unchanged|$(reason user-declined)"
+            return 1
+        fi
+        case "$HELPER_MENU_ANSWER" in
+            y|Y|yes) ;;
+            *)
+                repair_change_status display "unchanged|$(reason user-declined)"
+                return 1 ;;
+        esac
         repair_unlock_console_routing
         restore_display_manager_to "$DISPLAY_MANAGER_SERVICE"
         # Round 48 (the single-primary rule): every OTHER installed DM is
@@ -21923,16 +21953,26 @@ display_manager_abort_drop_collected_display()
                 # Round 50: the conflict resolution KEEPS the
                 # configured/in-use display manager (the decision evidence)
                 # as the primary and purges everything else.
+                # Round 3 (G1, the broken-decline fix): the CONFIRM decline
+                # inside returns 1 — the call site must swallow that rc (the
+                # round-201 silent-death class: a bare call under errexit
+                # kills the whole walk-through).  The decline's collected
+                # `unchanged|reason:user-declined` status stands and the
+                # menu loop re-prompts; a genuine failure still fails
+                # through the fail path.
                 ensure_target_rw_for_mutation
-                display_manager_resolve_conflict "$DISPLAY_MANAGER_SERVICE" "$current_label"
+                display_manager_resolve_conflict "$DISPLAY_MANAGER_SERVICE" "$current_label" || true
                 ;;
             restore-default)
                 # Round 50: the vendor-default restore is the explicit
                 # separate choice; its CONFIRM warns it replaces the in-use
                 # display manager (the user's re-test: the old routing
                 # purged the DM serving the live session).
+                # Round 3 (G1, the broken-decline fix): the CONFIRM decline
+                # returns 1 — the call site swallows that rc (never the
+                # walk-through death); the menu loop re-prompts.
                 ensure_target_rw_for_mutation
-                display_manager_restore_default
+                display_manager_restore_default || true
                 ;;
             switch)
                 # Level-2 candidate menu.
@@ -34741,6 +34781,41 @@ gpu_menu_dkms_status()
     fi
 }
 
+# Round 3 (G1): the GPU menu's M-class action CONFIRM texts — the audit's
+# add list (driver-swap, replace-kernel, remove-older-kernel,
+# reinstall-driver, rebuild-boot).  The LR one-boot nomodeset fallback and
+# the already-confirmed DKMS module build stay menu-choice-only / their own
+# CONFIRM (the audit's keep rows).  Returns 0 = proceed (or no confirm
+# needed / no interactive channel), 1 = decline.
+gpu_menu_action_confirm()
+{
+    local choice="$1" action_label="" action_detail=""
+    case "$choice" in
+        driver-swap)
+            action_label="Purge the wrong GPU driver, install the correct one and rebuild all"
+            action_detail="This replaces the mismatched driver stack (${GPU_MISMATCH:-the detected mismatch}) with the expected driver (${GPU_EXPECTED:-the derived correct driver}): the wrong driver packages are purged, the correct ones installed, the conflicting module is blacklisted, the driver module is rebuilt and the initramfs + bootloader configuration are regenerated. The change takes effect on the next boot."
+            ;;
+        replace-kernel)
+            action_label="Replace the newest kernel and rebuild the driver"
+            action_detail="This reinstalls the managed OEM/HWE kernel (and its headers when missing), rebuilds the driver module and regenerates the initramfs + bootloader configuration. The change takes effect on the next boot."
+            ;;
+        remove-older-kernel)
+            action_label="Remove the older kernel the driver is pinned to"
+            action_detail="This removes the older kernel(s) through the guarded kernel removal — the running and newest kernels are always protected — and regenerates the initramfs + bootloader configuration for the remaining kernels."
+            ;;
+        reinstall-driver)
+            action_label="Re-install the correct driver"
+            action_detail="This reinstalls the correct driver package(s) (${GPU_EXPECTED:-the derived expected driver}), rebuilds the driver module and regenerates the initramfs."
+            ;;
+        rebuild-boot)
+            action_label="Re-build the initramfs and bootloader"
+            action_detail="This rebuilds the initramfs image(s) and regenerates the bootloader configuration — the boot artifacts in /boot are rewritten."
+            ;;
+        *) return 0 ;;
+    esac
+    interactive_menu_action_confirm "$action_label" "$action_detail"
+}
+
 gpu_interactive_menu()
 {
     # A direct CLI invocation (no session protocol) has no interactive channel:
@@ -34925,6 +35000,16 @@ gpu_interactive_menu()
         if [[ "$answer" =~ ^[0-9]+$ ]] && (( answer >= 1 && answer <= ${#labels[@]} )); then
             choice="${stages[$((answer - 1))]}"
         else
+            continue
+        fi
+
+        # Round 3 (G1): the dispatch-level terminal CONFIRM — the single
+        # enforcement point for the M-class actions (uniform per action,
+        # before the first mutation).  A decline is a per-action decline:
+        # the unchanged verdict is reported and the menu re-prompts (never
+        # a session abort).  The baseline stays set — nothing mutated.
+        if ! gpu_menu_action_confirm "$choice"; then
+            repair_change_status gpu "unchanged|$(reason user-declined)"
             continue
         fi
 
@@ -40031,8 +40116,11 @@ rpm_downgrade_simulation_is_safe()
 
 # Guarded rpm/dnf downgrade of one package to a chosen older NEVRA
 # (the guarded_rpm_install_packages simulate-then-apply flow with the
-# downgrade-specific safety validator + the user confirm).  Returns 0 when the
-# downgrade applied, 1 on a proven no-op.
+# downgrade-specific safety validator).  Round 3 (G1): the user confirm
+# moved to the menu-dispatch level (the uniform per-action CONFIRM — the
+# pre-G1 per-backend drift removed; the only callers are the input/network
+# pin actions, whose dispatch already confirmed the pin + downgrade).
+# Returns 0 when the downgrade applied, 1 on a proven no-op.
 guarded_rpm_downgrade_packages()
 {
     local display_label="$1" label="$2" spec="$3"
@@ -40050,12 +40138,8 @@ guarded_rpm_downgrade_packages()
     if rpm_transaction_reported_no_changes "$RPM_SIM_OUTPUT"; then
         no_changes=true
     fi
-    if ! confirm_mutating_stage "$label"; then
-        msg_log stage-confirmation-declined "$spec" "${RPM_DNF_TOOL:-dnf5}"
-        return 1
-    fi
     run_chroot_try_display "$display_label" "${RPM_DNF_TOOL:-dnf5}" downgrade "$spec" -y
-    (( CHROOT_TRY_RC == 0 )) || fail "dnf5 downgrade failed with exit code $CHROOT_TRY_RC."
+    (( CHROOT_TRY_RC == 0 )) || fail "$label failed with exit code $CHROOT_TRY_RC."
     fingerprint_after="$(rpm_database_fingerprint)"
     if [[ "$no_changes" == true && "$fingerprint_before" == "$fingerprint_after" ]]; then
         return 1
@@ -40642,6 +40726,47 @@ input_repair_verify()
 # while the inclusion delta (needed minus builtin/included/live-loaded) is
 # non-empty and is labeled with the delta; an all-satisfied verified stack
 # reports nothing to do instead of a misleading include offer.
+# Round 3 (G1): the input menu's M-class action CONFIRM texts — the audit's
+# add list (include-initramfs, remove-blacklist, install-package,
+# hid-fallback, quirk-fnmode, reinstall, pin-version, resolve-conflict).
+# The host-live loads (load-module/load-controller, LR — live-only modprobe,
+# gone at reboot) and the user-supplied artifact (its own path PROMPT +
+# CONFIRM, the strongest shape) keep their existing gates.  $2 is the plain
+# menu label (the question line names the exact modules/versions).  Returns
+# 0 = proceed (or no confirm needed / no interactive channel), 1 = decline.
+input_menu_action_confirm()
+{
+    local choice="$1" action_detail=""
+    case "$choice" in
+        include-initramfs)
+            action_detail="This writes the missing keyboard modules into the initramfs inclusion configuration and rebuilds the initramfs image(s). The change takes effect on the next boot."
+            ;;
+        remove-blacklist)
+            action_detail="This removes the input module blacklist entry/entries and rebuilds the initramfs image(s). The change takes effect on the next boot."
+            ;;
+        install-package)
+            action_detail="This installs the missing input module/firmware package(s) through the guarded package backend."
+            ;;
+        hid-fallback)
+            action_detail="This blacklists the broken driver, switches the device to the generic hid-generic fallback and rebuilds the initramfs. The change takes effect on the next boot."
+            ;;
+        quirk-fnmode)
+            action_detail="This writes the Apple fnmode quirk configuration and rebuilds the initramfs. The change takes effect on the next boot."
+            ;;
+        reinstall)
+            action_detail="This reinstalls the input driver package(s) through the guarded package backend and rebuilds the driver module."
+            ;;
+        pin-version)
+            action_detail="This installs the chosen older driver version and pins the newer version away (on rpm the downgrade runs without a pin file)."
+            ;;
+        resolve-conflict)
+            action_detail="This blacklists the conflicting module and switches the device to the alternate module."
+            ;;
+        *) return 0 ;;
+    esac
+    interactive_menu_action_confirm "${2:-$choice}" "$action_detail"
+}
+
 input_interactive_menu()
 {
     # A direct CLI invocation (no session protocol) has no interactive
@@ -41012,7 +41137,25 @@ input_interactive_menu()
         label_plain="${labels[$((answer - 1))]}"
         label_plain="${label_plain%% (tried)}"
 
+        # Round 3 (G1): the dispatch-level terminal CONFIRM — the single
+        # enforcement point for the M-class actions (uniform per action,
+        # before the first mutation).  A decline is a per-action decline:
+        # the unchanged verdict is reported and the menu re-prompts (never
+        # a session abort).  The baseline stays set — nothing mutated.
+        if ! input_menu_action_confirm "$choice" "$label_plain"; then
+            repair_change_status input-devices "unchanged|$(reason user-declined)"
+            continue
+        fi
+
         ensure_target_rw_for_mutation
+        # Round 3 (G1): the reinstall's dispatch-level CONFIRM already
+        # covered the action uniformly — the rpm reinstall leg's own stage
+        # CONFIRM (the pre-G1 per-backend drift) must not fire a second
+        # time.  The flag rides the exact tool key and is cleared right
+        # after the dispatch.
+        if [[ "$choice" == reinstall ]]; then
+            MENU_DISPATCH_CONFIRMED_KEY="input-devices:reinstall"
+        fi
         case "$choice" in
             load-module) input_repair_load_missing_module ;;
             load-controller) input_repair_load_controller ;;
@@ -41026,6 +41169,10 @@ input_interactive_menu()
             resolve-conflict) input_repair_resolve_conflict; reboot_pending=1 ;;
             user-artifact) input_repair_user_artifact; reboot_pending=1 ;;
         esac
+        # Round 3 (G1): the dispatch-level pre-confirm marker lives exactly
+        # for the duration of the dispatched action (never leaked into the
+        # next one — a leaked flag could skip a real stage CONFIRM elsewhere).
+        MENU_DISPATCH_CONFIRMED_KEY=""
         # Round 211 (the interactive-repair alignment): a CHANGED action
         # re-emits the sub-action's map-row sections at the marker (the
         # kernel-menu pattern; the round-89 exact rows) so the GUI commits
@@ -42778,6 +42925,48 @@ network_repair_verify()
 # include-initramfs action is evidence-aware (offered only while the NIC
 # inclusion delta is non-empty, labeled with it; an all-satisfied verified
 # stack reports nothing to do).
+# Round 3 (G1): the network menu's M-class action CONFIRM texts — the
+# audit's add list (module-load, remove-blacklist, firmware-install,
+# driver-switch, include-initramfs, reinstall, pin-version,
+# resolve-conflict).  The host-live candidate load (LR — live-only
+# modprobe, gone at reboot), the user-supplied artifact (its own path
+# PROMPT + CONFIRM) and the connectivity actions (their own
+# confirm_network_mutation, 120 s) keep their existing gates.  $2 is the
+# plain menu label.  Returns 0 = proceed (or no confirm needed / no
+# interactive channel), 1 = decline.
+network_menu_action_confirm()
+{
+    local choice="$1" action_detail=""
+    case "$choice" in
+        module-load)
+            action_detail="This writes the modules-load.d persistence entry and rebuilds the initramfs image(s). The change takes effect on the next boot."
+            ;;
+        remove-blacklist)
+            action_detail="This removes the network module blacklist entry/entries and rebuilds the initramfs image(s). The change takes effect on the next boot."
+            ;;
+        firmware-install)
+            action_detail="This installs the missing network firmware package(s) through the guarded package backend."
+            ;;
+        driver-switch)
+            action_detail="This blacklists the bound driver, installs the fallback driver package(s) and rebuilds the initramfs. The change takes effect on the next boot."
+            ;;
+        include-initramfs)
+            action_detail="This writes the missing NIC drivers into the initramfs inclusion configuration and rebuilds the initramfs image(s). The change takes effect on the next boot."
+            ;;
+        reinstall)
+            action_detail="This reinstalls the network driver package(s) through the guarded package backend and rebuilds the driver module."
+            ;;
+        pin-version)
+            action_detail="This installs the chosen older driver version and pins the newer version away (on rpm the downgrade runs without a pin file)."
+            ;;
+        resolve-conflict)
+            action_detail="This blacklists the conflicting module and switches the device to the alternate module."
+            ;;
+        *) return 0 ;;
+    esac
+    interactive_menu_action_confirm "${2:-$choice}" "$action_detail"
+}
+
 network_interactive_menu()
 {
     # A direct CLI invocation (no session protocol) has no interactive
@@ -43212,7 +43401,25 @@ network_interactive_menu()
         label_plain="${labels[$((answer - 1))]}"
         label_plain="${label_plain%% (tried)}"
 
+        # Round 3 (G1): the dispatch-level terminal CONFIRM — the single
+        # enforcement point for the M-class actions (uniform per action,
+        # before the first mutation).  A decline is a per-action decline:
+        # the unchanged verdict is reported and the menu re-prompts (never
+        # a session abort).  The baseline stays set — nothing mutated.
+        if ! network_menu_action_confirm "$choice" "$label_plain"; then
+            repair_change_status network "unchanged|$(reason user-declined)"
+            continue
+        fi
+
         ensure_target_rw_for_mutation
+        # Round 3 (G1): the reinstall's dispatch-level CONFIRM already
+        # covered the action uniformly — the rpm reinstall leg's own stage
+        # CONFIRM (the pre-G1 per-backend drift) must not fire a second
+        # time.  The flag rides the exact tool key and is cleared right
+        # after the dispatch.
+        if [[ "$choice" == reinstall ]]; then
+            MENU_DISPATCH_CONFIRMED_KEY="network:reinstall"
+        fi
         case "$choice" in
             module-load) network_repair_module_load; reboot_pending=1 ;;
             remove-blacklist) network_repair_remove_blacklist; reboot_pending=1 ;;
@@ -43228,6 +43435,10 @@ network_interactive_menu()
             default-route) network_repair_default_route; (( RUNNING_HOST_MODE == 1 )) || reboot_pending=1 ;;
             dns-repair) network_repair_dns; (( RUNNING_HOST_MODE == 1 )) || reboot_pending=1 ;;
         esac
+        # Round 3 (G1): the dispatch-level pre-confirm marker lives exactly
+        # for the duration of the dispatched action (never leaked into the
+        # next one — a leaked flag could skip a real stage CONFIRM elsewhere).
+        MENU_DISPATCH_CONFIRMED_KEY=""
         # Round 211 (the interactive-repair alignment): a CHANGED action
         # re-emits the sub-action's map-row sections at the marker (the
         # kernel-menu pattern; the round-89 exact rows); a proven no-op
@@ -51377,6 +51588,38 @@ confirm_home_snapshot_rollback()
         prompt_text+="The running session keeps serving the CURRENT /home until the next reboot — a reboot is required and is never performed automatically."$'\n'
     fi
     prompt_text+="Answer: type y or yes to proceed with this home rollback; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave /home unchanged."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# Round 3 (G1, the interactive-menu confirmation consistency — the
+# plan-0.2.34-cycle.md §1 audit): the MENU-DISPATCH-level terminal CONFIRM —
+# the single enforcement point for every M-class interactive-menu action
+# (mutating/irreversible-or-costly).  Uniform per action across every
+# detected backend (the pre-G1 drift — the same action CONFIRMing on rpm
+# while apt/pacman/apk did not — is gone), the 120 s CONFIRM window, the
+# PROMPT record class.  The prompt names the exact action as the question
+# line plus the transformation detail (the §1.4 round-205 shape); only an
+# explicit y/Y/yes proceeds.  A decline/expiry is a PER-ACTION decline —
+# the caller reports `unchanged|reason:user-declined` and the menu
+# re-prompts (never a session abort, never the round-201 silent death).
+# Without an interactive channel the action proceeds (the round-134
+# no-channel rule — the menu choice IS the explicit intent there, and the
+# sub-actions keep their own guards).
+interactive_menu_action_confirm()
+{
+    local action_label="$1" action_detail="${2:-}" prompt_text="" scope="the selected repair target"
+    shell_interactive_ready || return 0
+    (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
+    prompt_text="${action_label}?"$'\n'
+    [[ -n "$action_detail" ]] && prompt_text+="$action_detail"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current state unchanged."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
         return 1
     fi
@@ -61424,6 +61667,85 @@ kernel_orphaned_support_confirm()
     return 1
 }
 
+# Round 3 (G1): the kernel menu's M-class action CONFIRM texts — the
+# audit's add list (the per-kernel removals/reinstall/install-headers, the
+# partial-kernel reinstall/remove and the global removals +
+# install-repo-latest).  The remedy family (update-module,
+# install-prior-kernel, prior-and-monitor, switch-prior-boot-default) keeps
+# its own round-72/64 CONFIRMs; remove-orphaned-support keeps its MENU
+# gate; verify-kernel is read-only.  $3 = the F2 hazard lookup lines
+# (install-repo-latest) — the hazard text rides INSIDE the unconditional
+# CONFIRM when it fires.  Returns 0 = proceed (or no confirm needed / no
+# interactive channel), 1 = decline.
+kernel_menu_action_confirm()
+{
+    local choice="$1" kv="${2:-}" warning_lines="${3:-}" action_label="" action_detail="" survivor=""
+    case "$choice" in
+        remove-newest)
+            action_label="$(kernel_action_label remove-newest "$kv")"
+            survivor="$(kernel_survivor_version)"
+            if [[ -n "$survivor" ]]; then
+                action_detail="This removes the newest installed kernel ${KERNEL_LATEST} (its grouped package set) and falls back to ${survivor}; the initramfs and bootloader configuration are regenerated for the remaining kernels. The running kernel is never removed."
+            else
+                action_detail="This removes the newest installed kernel ${KERNEL_LATEST} (its grouped package set); the initramfs and bootloader configuration are regenerated for the remaining kernels. The running kernel is never removed."
+            fi
+            ;;
+        remove-stale)
+            action_label="$(kernel_action_label remove-stale "$kv")"
+            action_detail="This removes the stale kernel ${kv} (installed but not running; its headers are unavailable from the repositories) through the guarded package removal and regenerates the initramfs + bootloader configuration."
+            ;;
+        remove-this)
+            action_label="$(kernel_action_label remove-this "$kv")"
+            action_detail="This removes the superseded kernel ${kv} (its grouped package set) and regenerates the initramfs + bootloader configuration. The running and newest kernels are never removed."
+            ;;
+        remove-partial)
+            action_label="$(kernel_action_label remove-partial "$kv")"
+            action_detail="This removes the remaining packages of the incomplete kernel ${kv} (its vmlinuz or module tree is already missing)."
+            ;;
+        install-headers)
+            action_label="$(kernel_action_label install-headers "$kv")"
+            action_detail="This installs the missing headers package(s) for kernel ${kv} through the guarded package backend."
+            ;;
+        reinstall)
+            action_label="$(kernel_action_label reinstall "$kv")"
+            action_detail="This reinstalls kernel ${kv} (its grouped package set) to restore the missing files, then regenerates the initramfs + bootloader configuration."
+            ;;
+        partial-reinstall)
+            action_label="Reinstall/complete the incomplete kernel ${kv}"
+            action_detail="This reinstalls the incomplete kernel ${kv} (its grouped package set) to restore the missing files."
+            ;;
+        partial-remove)
+            action_label="Remove the incomplete kernel ${kv}"
+            action_detail="This removes the remaining packages of the incomplete kernel ${kv} (its vmlinuz or module tree is already missing)."
+            ;;
+        remove-oldest)
+            action_label="Remove oldest/superseded kernel(s)"
+            action_detail="This removes the superseded kernel(s) (${KERNEL_REMOVABLE[*]}) through the guarded kernel removal — the running and newest kernels are always protected — and regenerates the initramfs + bootloader configuration for the remaining kernels."
+            ;;
+        remove-orphaned-headers)
+            action_label="Remove orphaned headers"
+            action_detail="This removes the orphaned header packages/residue (${KERNEL_ORPHANED_HEADERS[*]} — headers installed without a matching kernel)."
+            ;;
+        remove-orphaned-kernels)
+            action_label="Remove orphaned kernel components"
+            action_detail="This removes the orphaned kernel component residue (${KERNEL_ORPHANED_KERNELS[*]} — files whose owning packages are already gone)."
+            ;;
+        install-repo-latest)
+            action_label="Install the repository-latest kernel ${KERNEL_REPO_LATEST}"
+            action_detail="This installs the repository-latest kernel ${KERNEL_REPO_LATEST} (plus its headers where the backend pairs them) through the guarded package backend, rebuilds the initramfs and regenerates the bootloader configuration."
+            # Round 3 (G1): the F2 hazard warning rides INSIDE the
+            # unconditional CONFIRM when it fires (the audit's call-out) —
+            # the per-backend hazard-scoped CONFIRM stays the direct-CLI /
+            # plan-stage guard only.
+            if [[ -n "$warning_lines" ]]; then
+                action_detail+=" $(printf '%s\n' "$warning_lines" | dkms_incompat_repo_latest_warning_text confirm "$KERNEL_REPO_LATEST")"
+            fi
+            ;;
+        *) return 0 ;;
+    esac
+    interactive_menu_action_confirm "$action_label" "$action_detail"
+}
+
 # Interactive `kernels` repair session.  Derives the evidence-driven actions
 # from the cached `kernel` diagnostic baseline and presents them as a two-level
 # menu over the shared PROMPT/ANSWER channel: a kernel-selection prompt (each
@@ -61843,6 +62165,15 @@ kernel_interactive_menu()
                     fi
                     if [[ "$kanswer" =~ ^[0-9]+$ ]] && (( kanswer >= 1 && kanswer <= ${#ka_stages[@]} )); then
                         choice="${ka_stages[$((kanswer - 1))]}"
+                        # Round 3 (G1): the dispatch-level terminal CONFIRM —
+                        # the single enforcement point for the M-class
+                        # per-kernel actions.  A decline is a per-action
+                        # decline: the unchanged verdict is reported and the
+                        # level-2 menu re-prompts (never a session abort).
+                        if ! kernel_menu_action_confirm "$choice" "$kv"; then
+                            repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason user-declined)"
+                            continue
+                        fi
                         ensure_target_rw_for_mutation
                         # Each sub-action runs in a subshell so a fail/exit
                         # inside it (the helper's hard-fail path) is contained:
@@ -61936,6 +62267,12 @@ kernel_interactive_menu()
                         break
                     fi
                     if [[ "$kanswer" == "1" ]]; then
+                        # Round 3 (G1): the dispatch-level terminal CONFIRM
+                        # for the partial-kernel reinstall.
+                        if ! kernel_menu_action_confirm partial-reinstall "$pv"; then
+                            repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason user-declined)"
+                            continue
+                        fi
                         ensure_target_rw_for_mutation
                         kernel_status_history_reset
                         ( repair_kernel_reinstall ) || true
@@ -61949,6 +62286,12 @@ kernel_interactive_menu()
                         fi
                         break
                     elif [[ "$kanswer" == "2" && "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]]; then
+                        # Round 3 (G1): the dispatch-level terminal CONFIRM
+                        # for the partial-kernel removal.
+                        if ! kernel_menu_action_confirm partial-remove "$pv"; then
+                            repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason user-declined)"
+                            continue
+                        fi
                         ensure_target_rw_for_mutation
                         kernel_status_history_reset
                         ( repair_kernel_remove_partial "$pv" ) || true
@@ -61966,6 +62309,18 @@ kernel_interactive_menu()
             elif (( answer >= total + num_partials + 1 && answer <= total + num_partials + num_globals )); then
                 # A global action was selected: run it directly and re-prompt.
                 choice="${global_stages[$((answer - total - num_partials - 1))]}"
+                # Round 3 (G1): the dispatch-level terminal CONFIRM for the
+                # M-class global actions — the removals and the
+                # install-repo-latest (unconditional; the F2 hazard text
+                # rides inside when it fires).  verify-kernel (read-only)
+                # and remove-orphaned-support (its own MENU gate) pass
+                # through.  A decline is a per-action decline: the
+                # unchanged verdict is reported and the level-1 menu
+                # re-prompts (never a session abort).
+                if ! kernel_menu_action_confirm "$choice" "" "${warning_lines:-}"; then
+                    repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason user-declined)"
+                    continue
+                fi
                 # Global actions share the same contained-failure semantics as
                 # the per-kernel sub-actions: a fail/exit inside one is
                 # contained by the subshell so the session returns to the menu.
@@ -61978,7 +62333,7 @@ kernel_interactive_menu()
                     remove-orphaned-headers) ( repair_kernel_remove_orphaned_headers ) || true ;;
                     remove-orphaned-kernels) ( repair_kernel_remove_orphaned_kernels ) || true ;;
                     remove-orphaned-support) ( kernel_orphaned_support_confirm && repair_kernel_remove_orphaned_support ) || true ;;
-                    install-repo-latest) ( repair_kernel_install_repo_latest ) || true ;;
+                    install-repo-latest) ( KERNEL_REPO_LATEST_PRE_CONFIRMED=1 repair_kernel_install_repo_latest ) || true ;;
                     verify-kernel) ( repair_kernel_verify ) || true ;;
                 esac
                 # The chosen sub-action may have mutated the target: drop the
@@ -62975,14 +63330,19 @@ repair_kernel_install_repo_latest()
     # token) while the menu re-prompts.  It sits at the top of the apt/dpkg
     # branch so it also covers the direct-CLI dispatch; without an
     # interactive channel the CONFIRM proceeds (the round-134 no-channel
-    # rule — the verb is itself the explicit intent).
+    # rule — the verb is itself the explicit intent).  Round 3 (G1): when
+    # the kernel menu's dispatch-level CONFIRM already covered the action
+    # (the unconditional per-action CONFIRM with the hazard text inside,
+    # KERNEL_REPO_LATEST_PRE_CONFIRMED), this per-backend CONFIRM does not
+    # fire a second time — it stays the direct-CLI / plan-stage guard only.
     local warning_lines="" warn_mods="" warn_line
     warning_lines="$(dkms_incompat_repo_latest_warning "$KERNEL_REPO_LATEST" 2>/dev/null || true)"
     if [[ -n "$warning_lines" ]]; then
         while IFS= read -r warn_line; do
             warn_mods="${warn_mods:+$warn_mods, }${warn_line%%$'\t'*}"
         done <<<"$warning_lines"
-        if ! dkms_incompat_remedy_confirm "Install the repository-latest kernel $KERNEL_REPO_LATEST?  $(printf '%s\n' "$warning_lines" | dkms_incompat_repo_latest_warning_text confirm "$KERNEL_REPO_LATEST")"; then
+        if [[ -z "${KERNEL_REPO_LATEST_PRE_CONFIRMED:-}" ]] \
+            && ! dkms_incompat_remedy_confirm "Install the repository-latest kernel $KERNEL_REPO_LATEST?  $(printf '%s\n' "$warning_lines" | dkms_incompat_repo_latest_warning_text confirm "$KERNEL_REPO_LATEST")"; then
             msg_log kernel-install-repo-latest-declined-incompat "$warn_mods"
             repair_change_status "kernels:install-repo-latest" "unchanged|$(reason user-declined)"
             return 0

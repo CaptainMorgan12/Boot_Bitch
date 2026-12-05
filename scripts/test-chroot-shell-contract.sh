@@ -3205,9 +3205,12 @@ EOF
     network_reverify() { :; }
     interactive_menu_scoped_regen() { :; }
     repair_reboot_required_emit() { :; }
+    menu_prompts="$menu_root/prompts"
+    : > "$menu_prompts"
     menu_calls=0
     helper_menu_prompt() {
         menu_calls=$((menu_calls + 1))
+        printf '%s\n' "$1" >> "$menu_prompts"
         if (( menu_calls == 1 )); then
             HELPER_MENU_ANSWER=1
         else
@@ -3219,6 +3222,7 @@ EOF
     # Abort at the first menu: the target was prepared read-only and never
     # promoted, so no write boundary or final rw verification was crossed.
     : > "$calls"
+    : > "$menu_prompts"
     menu_calls=0
     helper_menu_prompt() { HELPER_MENU_ANSWER=0; return 0; }
     run_repair network --network-baseline fixture
@@ -3230,20 +3234,27 @@ EOF
         exit 1
     fi
 
-    # A real selection promotes only after the menu choice, then re-runs the
-    # final applicability verification before the mutating action.
+    # A real selection fires the dispatch-level CONFIRM (round 3/G1) BEFORE
+    # the promotion, promotes only after the accepted CONFIRM, then re-runs
+    # the final applicability verification before the mutating action.
     : > "$calls"
+    : > "$menu_prompts"
     menu_calls=0
     helper_menu_prompt() {
         menu_calls=$((menu_calls + 1))
+        printf '%s\n' "$1" >> "$menu_prompts"
         if (( menu_calls == 1 )); then
-            HELPER_MENU_ANSWER=1
+            HELPER_MENU_ANSWER=1      # the menu: include the missing NIC drivers
+        elif (( menu_calls == 2 )); then
+            HELPER_MENU_ANSWER=y      # accept the dispatch-level CONFIRM
         else
-            HELPER_MENU_ANSWER=0
+            HELPER_MENU_ANSWER=0      # abort the re-display
         fi
         return 0
     }
     run_repair network --network-baseline fixture
+    grep -Fq 'Include missing NIC drivers in the initramfs and rebuild: virtio_net?' "$menu_prompts" \
+        || { echo 'FAIL: the network-menu dispatch did not fire the include-initramfs CONFIRM' >&2; cat "$menu_prompts" >&2; exit 1; }
     prepare_line="$(grep -n '^prepare:ro$' "$calls" | head -n1 | cut -d: -f1)"
     promote_line="$(grep -n '^promote$' "$calls" | head -n1 | cut -d: -f1)"
     validate_line="$(grep -n '^validate$' "$calls" | tail -n1 | cut -d: -f1)"
@@ -3253,6 +3264,33 @@ EOF
         && "$prepare_line" -lt "$promote_line" && "$promote_line" -lt "$validate_line" \
         && "$validate_line" -lt "$pass_line" && "$pass_line" -lt "$action_line" ]] \
         || { echo 'FAIL: post-selection promotion/final-verification/action ordering is wrong' >&2; cat "$calls" >&2; exit 1; }
+
+    # The decline shape: declining the dispatch-level CONFIRM never promotes
+    # and never runs the action — the menu re-prompts (never a session
+    # abort) and the unchanged|reason:user-declined verdict is reported.
+    : > "$calls"
+    : > "$menu_prompts"
+    menu_calls=0
+    helper_menu_prompt() {
+        menu_calls=$((menu_calls + 1))
+        printf '%s\n' "$1" >> "$menu_prompts"
+        if (( menu_calls == 1 )); then
+            HELPER_MENU_ANSWER=1      # the menu
+        elif (( menu_calls == 2 )); then
+            HELPER_MENU_ANSWER=n      # decline the dispatch-level CONFIRM
+        else
+            HELPER_MENU_ANSWER=0      # abort the re-prompted menu
+        fi
+        return 0
+    }
+    run_repair network --network-baseline fixture
+    [[ "$menu_calls" -eq 3 ]] \
+        || { echo "FAIL: the declined network action must re-prompt the menu (3 records), got $menu_calls" >&2; exit 1; }
+    if grep -Eq '^(promote|action)$' "$calls"; then
+        echo 'FAIL: a declined dispatch CONFIRM promoted or mutated the target' >&2
+        cat "$calls" >&2
+        exit 1
+    fi
 ) || exit 1
 
 # ---------------------------------------------------------------------------

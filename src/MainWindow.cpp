@@ -18223,7 +18223,7 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
     QString regenPreStatus;
     QString regenPreProgressDetail;
     bool regenActivityOverridden = false;
-    // A6-03/A6-04: at most one prompt is active at a time, at most 8
+    // A6-03/A6-04: at most one prompt is active at a time, at most 16
     // PROMPT-class records (CONFIRM + shell questions) are answered per
     // request, and prompts arriving after the DONE record are ignored.
     // Round 204: the MENU class (the 600 s numbered action menus — the
@@ -18231,18 +18231,30 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
     // SEPARATE per-request budget.  The menus' legitimate multi-round
     // re-prompt loop consumes several MENU records per round (level-1 menu ->
     // level-2 candidate menu -> CONFIRM -> re-prompt), so the display
-    // walk-through exhausted the flat 8-prompt budget at its THIRD round's
+    // walk-through exhausted the flat PROMPT budget at its THIRD round's
     // CONFIRM (the coordinator's greetd error — twice).  The precedent is the
     // kernel menu's re-prompt loop: its prompts are the same 600 s MENU class
     // and must survive a multi-action session; the walk-through mirrors that
     // accounting.  Each MENU wait is bounded by the 600 s answer window, and
     // the 48-menu budget still bounds a runaway helper's decoded payloads
     // (48 x 16384 bytes ~ 768 KiB, the same reasoning as the PROMPT budget).
-    // A dropped prompt is answered with an empty ANSWER record so the helper
-    // fails closed instead of hanging.
+    // 2026-12-04 (the G1 PROMPT-budget raise, the user's decision): the G1
+    // CONFIRM engine added terminal dispatch-level CONFIRMs to the
+    // kernel/GPU/input/network menu actions, so every confirmed action now
+    // consumes ONE PROMPT-class record on top of its MENU re-display — a
+    // heavy kernel-menu session (per-kernel + global + remedy actions
+    // confirmed in one session) could exhaust the round-204 8-prompt budget
+    // and fail closed at the 9th confirmed action.  The PROMPT-class bound
+    // is therefore raised from 8 to 16 (the natural doubling — the user chose
+    // raising the bound over a dedicated CONFIRM class); the MENU-class
+    // budget stays 48 unchanged, and the DECLINED/no-op paths and the
+    // ordinary single-prompt repairs keep the same accounting at the raised
+    // bound.  A dropped prompt is answered with an empty ANSWER record so
+    // the helper fails closed instead of hanging.
     bool promptActive = false;
     int promptCount = 0;
     int menuCount = 0;
+    constexpr int kPromptBudget = 16;
     constexpr int kMenuPromptBudget = 48;
     // A6-07: bound the per-request transcript and the raw wire buffer so a
     // runaway helper can never exhaust memory.  Protocol records (PROMPT,
@@ -18580,9 +18592,9 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                 // base64 buffer.  The bound is generous enough for legitimate
                 // repair menus (kernel/GPU/walk-through) — a real menu is a few
                 // hundred base64 bytes even with many kernels — while 16384 x
-                // (the 8-prompt budget + the 48-menu budget) is ~896 KB, so a
-                // runaway helper still cannot make the GUI allocate unbounded
-                // memory.
+                // (the 16-prompt budget + the 48-menu budget) is 64 x 16384
+                // bytes = 1 MiB, so a runaway helper still cannot make the GUI
+                // allocate unbounded memory.
                 if (payload.size() > 16384) {
                     const QString oversizedNote = tr(
                         "Protocol note: a PROMPT record exceeded the 16384-byte payload bound and was dropped; the helper was answered with an empty ANSWER record.");
@@ -18596,15 +18608,18 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                 // A6-03/A6-04: no prompt handling after the DONE record,
                 // exactly one prompt dialog at a time, and a per-request
                 // prompt budget.  Round 204: the two classes count separately —
-                // PROMPT (CONFIRM/shell question) against the 8-prompt budget,
+                // PROMPT (CONFIRM/shell question) against the PROMPT budget,
                 // MENU (the 600 s numbered action menus) against the dedicated
                 // 48-menu budget — so a legitimate multi-round menu session
                 // (the display walk-through, a long kernel-menu session) never
                 // exhausts the flat budget, while the DECLINED/no-op paths and
-                // the ordinary single-prompt repairs keep the unchanged PROMPT
-                // budget.  A dropped prompt is answered with an empty ANSWER
-                // record so the helper fails closed instead of waiting for an
-                // answer that never arrives.
+                // the ordinary single-prompt repairs keep the same accounting.
+                // 2026-12-04 (the G1 raise): the PROMPT bound is 16 — the G1
+                // dispatch-level CONFIRMs count against it, so a heavy
+                // kernel-menu session (up to 16 confirmed actions in one
+                // request) passes; the MENU bound stays 48.  A dropped prompt
+                // is answered with an empty ANSWER record so the helper fails
+                // closed instead of waiting for an answer that never arrives.
                 if (requestDone) {
                     continue;
                 }
@@ -18640,7 +18655,7 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                 } else {
                     ++promptCount;
                 }
-                if (promptCount > 8 || menuCount > kMenuPromptBudget) {
+                if (promptCount > kPromptBudget || menuCount > kMenuPromptBudget) {
                     const QString budgetError = tr(
                         "ERROR: The privileged request exceeded the interactive prompt budget; treating the request as a protocol failure.");
                     appendCapturedLine(budgetError);

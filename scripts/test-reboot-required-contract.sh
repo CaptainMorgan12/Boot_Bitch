@@ -199,7 +199,10 @@ helper_menu_prompt() {
     calls="$(cat "$sandbox/prompt-calls" 2>/dev/null || printf '0')"
     calls=$((calls + 1))
     printf '%s' "$calls" > "$sandbox/prompt-calls"
-    if (( calls == 1 )); then HELPER_MENU_ANSWER="${MENU_ANSWER:-1}"; else HELPER_MENU_ANSWER="0"; fi
+    # Round 3 (G1): the include-initramfs action is M-class — record 1 is
+    # the menu, record 2 the dispatch-level CONFIRM (accepted), later
+    # records abort the re-display.
+    if (( calls == 1 )); then HELPER_MENU_ANSWER="${MENU_ANSWER:-1}"; elif (( calls == 2 )); then HELPER_MENU_ANSWER="y"; else HELPER_MENU_ANSWER="0"; fi
     return 0
 }
 parse_cached_input_inventory() { :; }

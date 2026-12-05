@@ -61,6 +61,7 @@ private slots:
     void kernelRepairSessionSerializesCachedBaseline();
     void gpuRepairSessionSerializesGpuAndKernelBaselines();
     void promptInputEnterSendsAnswerAndCancelFocusStillCancels();
+    void promptBudgetBoundaryTripAndMenuSession();
     void inputNetworkRepairSessionsSerializeBaselinesAndDispatch();
     void bootstackSerializesComponentBaselines();
     void repairToolRefusesRunWhenRequiredDiagnosticMissing();

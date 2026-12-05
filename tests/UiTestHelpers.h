@@ -323,7 +323,12 @@ inline QStringList capturedHelperArguments(const QString &capturePath)
 //   shellpromptsecret - a passphrase prompt; reads one ANSWER record
 //   promptburst - two prompt records, the second arriving while the first
 //                 dialog is open; reads two ANSWER records
-//   promptbudget - nine sequential prompt records, one ANSWER read each
+//   promptbudget - seventeen sequential PROMPT records, one ANSWER read each
+//     (the budget-boundary shape: the first sixteen are answered with
+//     payloads, the seventeenth trips the PROMPT budget)
+//   menupromptbudget - the G1 kernel-menu session shape: 16 rounds of a MENU
+//     re-display followed by the dispatch CONFIRM PROMPT (32 records), one
+//     ANSWER read each (the legitimate multi-round session class)
 //   promptafterdone - DONE followed by a stray PROMPT; never expects an answer
 //   promptslow - a delayed prompt and a short post-answer delay before DONE
 //   bigout - one ~2.3 MiB OUT payload followed by DONE
@@ -389,7 +394,16 @@ inline QProcess *startFakePrivilegedSession(MainWindow &window, const QString &c
         "IFS= read -r answer; printf '%s\\n' \"$answer\" >> \"$capture\"; "
         "printf 'DONE\\t%s\\t0\\n' \"$id\"; exit 0 ;;\n"
         "  promptbudget) promptb64=$(printf 'Continue? [y/N] ' | base64 | tr -d '\\n'); "
-        "i=0; while [ \"$i\" -lt 9 ]; do "
+        "i=0; while [ \"$i\" -lt 17 ]; do "
+        "printf 'PROMPT\\t%s\\t%s\\n' \"$id\" \"$promptb64\"; "
+        "IFS= read -r answer; printf '%s\\n' \"$answer\" >> \"$capture\"; "
+        "i=$((i+1)); done; "
+        "printf 'DONE\\t%s\\t0\\n' \"$id\"; exit 0 ;;\n"
+        "  menupromptbudget) menub64=$(printf 'Select an action: ' | base64 | tr -d '\\n'); "
+        "promptb64=$(printf 'Continue? [y/N] ' | base64 | tr -d '\\n'); "
+        "i=0; while [ \"$i\" -lt 16 ]; do "
+        "printf 'MENU\\t%s\\t%s\\n' \"$id\" \"$menub64\"; "
+        "IFS= read -r answer; printf '%s\\n' \"$answer\" >> \"$capture\"; "
         "printf 'PROMPT\\t%s\\t%s\\n' \"$id\" \"$promptb64\"; "
         "IFS= read -r answer; printf '%s\\n' \"$answer\" >> \"$capture\"; "
         "i=$((i+1)); done; "

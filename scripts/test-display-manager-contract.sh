@@ -1014,6 +1014,213 @@ fi
         || { echo 'FAIL: the changed net-zero restore left an extra new reboot marker' >&2; printf '%s\n' "$out" >&2; exit 1; }
 )
 
+# G1 (round 3, the broken-decline fix): the restore-default and
+# resolve-conflict CONFIRM declines are PER-ACTION declines — the
+# walk-through survives them and re-prompts the menu.  The pre-fix shape:
+# the CONFIRMs return 1 from BARE call sites under errexit, so a decline
+# killed the whole walk-through (the round-201 silent-death class).  The
+# drill re-arms set -e INSIDE the watchdog subshell around the real
+# walk-through call (the §4.3 discipline — a `$( ... || true)` wrapper or a
+# set +e subshell would mask the death exactly like the round-201 capture;
+# the A/B negative control on the byte-exact pre-fix source must FAIL here
+# with the discriminating rc-1 shape).
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    dd_root="$(mktemp -d)"
+    trap 'rm -rf -- "$dd_root"' EXIT
+    mkdir -p "$dd_root/session" "$dd_root/target"
+    SESSION_DIR="$dd_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    TARGET_ROOT="$dd_root/target"
+    DISPLAY_BASELINE_B64=""
+    RUNNING_HOST_MODE=0
+    : > "$dd_root/prompts"
+    : > "$dd_root/calls"
+    : > "$dd_root/prompt-count"
+    printf '0' > "$dd_root/prompt-count"
+    shell_interactive_enabled() { return 0; }
+    target_display_manager_backend() { printf 'systemd\n'; }
+    detect_display_manager() {
+        DISPLAY_MANAGER_SERVICE=lightdm.service
+        DISPLAY_MANAGER_PACKAGE=lightdm
+        DISPLAY_MANAGER_LABEL=LightDM
+        DISPLAY_MANAGER_UNIT_REL=/usr/lib/systemd/system/lightdm.service
+    }
+    display_manager_vendor_default() { printf 'sddm.service\n'; }
+    display_manager_vendor_default_line() { printf 'SDDM (sddm.service)\n'; }
+    display_manager_conflict_evidence() { DISPLAY_MANAGER_CONFLICT_LINE=""; }
+    display_manager_switch_candidates() { return 0; }
+    display_manager_already_correct() { return 1; }
+    boot_failure_classification() { BOOT_REACHED=desktop; }
+    helper_menu_prompt() {
+        local n=0
+        n="$(cat "$dd_root/prompt-count" 2>/dev/null || true)"
+        n=$((n + 1))
+        printf '%s' "$n" > "$dd_root/prompt-count"
+        printf '%s\n' "$1" >> "$dd_root/prompts"
+        case "$n" in
+            1) HELPER_MENU_ANSWER="1" ;;   # restore the vendor default
+            2) HELPER_MENU_ANSWER="n" ;;   # decline the restore CONFIRM
+            *) HELPER_MENU_ANSWER="0" ;;   # abort the re-prompted menu
+        esac
+        return 0
+    }
+    repair_unlock_console_routing() { printf 'console\n' >> "$dd_root/calls"; }
+    ensure_target_rw_for_mutation() { :; }
+    restore_display_manager_to() { printf 'restore-to\n' >> "$dd_root/calls"; }
+    display_manager_purge_others() { printf 'purge\n' >> "$dd_root/calls"; }
+    display_manager_reboot_transition_outcome() { :; }
+    display_manager_walkthrough_scoped_regen() { :; }
+    unlock_console_display_final_status() { :; }
+    mutating_cancel_checkpoint() { :; }
+    repair_change_status() {
+        REPAIR_CHANGE_STATUS_LAST_STATE="$2"
+        printf 'Repair change status %s: %s\n' "$1" "$2"
+    }
+    # The re-armed watchdog call (never a `$( ... || true)` mask).
+    set +e
+    ( set -e; display_manager_interactive_menu ) >"$dd_root/out" 2>&1
+    walk_rc=$?
+    set -e
+    [[ "$walk_rc" == 0 ]] \
+        || { echo "FAIL: the declined restore killed the walk-through (rc $walk_rc) instead of re-prompting" >&2; cat "$dd_root/out" >&2; exit 1; }
+    [[ "$(cat "$dd_root/prompt-count")" -eq 3 ]] \
+        || { echo "FAIL: the declined restore must re-prompt the walk-through menu (3 records), got $(cat "$dd_root/prompt-count")" >&2; cat "$dd_root/out" >&2; exit 1; }
+    grep -Fq 'Restore the vendor default graphical login manager (SDDM)?' "$dd_root/prompts" \
+        || { echo 'FAIL: the restore CONFIRM did not fire with the vendor-default question' >&2; cat "$dd_root/prompts" >&2; exit 1; }
+    grep -Fq 'unchanged|reason:user-declined' "$dd_root/out" \
+        || { echo 'FAIL: the declined restore did not report the per-action decline verdict' >&2; printf '%s\n' "$dd_root/out" >&2; exit 1; }
+    [[ ! -s "$dd_root/calls" ]] \
+        || { echo 'FAIL: a declined restore ran the mutation steps (console/restore/purge)' >&2; cat "$dd_root/calls" >&2; exit 1; }
+)
+
+# G1 (round 3): the resolve-conflict CONFIRM decline is the same per-action
+# shape THROUGH the walk-through — rc 1 at the bare call site must never
+# kill the session (the same re-armed watchdog shape).
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    rc_root="$(mktemp -d)"
+    trap 'rm -rf -- "$rc_root"' EXIT
+    mkdir -p "$rc_root/session" "$rc_root/target"
+    SESSION_DIR="$rc_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    TARGET_ROOT="$rc_root/target"
+    DISPLAY_BASELINE_B64=""
+    RUNNING_HOST_MODE=0
+    : > "$rc_root/prompts"
+    : > "$rc_root/calls"
+    : > "$rc_root/prompt-count"
+    printf '0' > "$rc_root/prompt-count"
+    shell_interactive_enabled() { return 0; }
+    target_display_manager_backend() { printf 'systemd\n'; }
+    detect_display_manager() {
+        DISPLAY_MANAGER_SERVICE=lightdm.service
+        DISPLAY_MANAGER_PACKAGE=lightdm
+        DISPLAY_MANAGER_LABEL=LightDM
+        DISPLAY_MANAGER_UNIT_REL=/usr/lib/systemd/system/lightdm.service
+    }
+    display_manager_vendor_default() { printf 'sddm.service\n'; }
+    display_manager_vendor_default_line() { printf 'SDDM (sddm.service)\n'; }
+    display_manager_conflict_evidence() {
+        DISPLAY_MANAGER_CONFLICT_LINE='gdm3.service vs lightdm.service'
+        DISPLAY_MANAGER_CONFLICT_STRAY_UNITS=(gdm3.service)
+        DISPLAY_MANAGER_CONFLICT_STRAY_RUNNING=()
+        DISPLAY_MANAGER_CONFLICT_STRAY_INSTANCES=()
+    }
+    display_manager_resolution_target() { printf 'lightdm.service\tthe configured and currently used display manager\n'; }
+    display_manager_switch_candidates() { return 0; }
+    display_manager_already_correct() { return 1; }
+    boot_failure_classification() { BOOT_REACHED=desktop; }
+    helper_menu_prompt() {
+        local n=0
+        n="$(cat "$rc_root/prompt-count" 2>/dev/null || true)"
+        n=$((n + 1))
+        printf '%s' "$n" > "$rc_root/prompt-count"
+        printf '%s\n' "$1" >> "$rc_root/prompts"
+        case "$n" in
+            1) HELPER_MENU_ANSWER="1" ;;   # resolve the conflict
+            2) HELPER_MENU_ANSWER="n" ;;   # decline the resolve CONFIRM
+            *) HELPER_MENU_ANSWER="0" ;;   # abort the re-prompted menu
+        esac
+        return 0
+    }
+    repair_unlock_console_routing() { printf 'console\n' >> "$rc_root/calls"; }
+    ensure_target_rw_for_mutation() { :; }
+    display_manager_session_serving_service() { printf 'gdm.service\n'; }
+    systemctl() { printf 'disable\n' >> "$rc_root/calls"; }
+    repair_change_status() {
+        REPAIR_CHANGE_STATUS_LAST_STATE="$2"
+        printf 'Repair change status %s: %s\n' "$1" "$2"
+    }
+    unlock_console_display_final_status() { :; }
+    mutating_cancel_checkpoint() { :; }
+    set +e
+    ( set -e; display_manager_interactive_menu ) >"$rc_root/out" 2>&1
+    walk_rc=$?
+    set -e
+    [[ "$walk_rc" == 0 ]] \
+        || { echo "FAIL: the declined resolve-conflict killed the walk-through (rc $walk_rc) instead of re-prompting" >&2; cat "$rc_root/out" >&2; exit 1; }
+    [[ "$(cat "$rc_root/prompt-count")" -eq 3 ]] \
+        || { echo "FAIL: the declined resolve-conflict must re-prompt the walk-through menu (3 records), got $(cat "$rc_root/prompt-count")" >&2; cat "$rc_root/out" >&2; exit 1; }
+    grep -Fq 'Resolve the display manager conflict from GDM3 (enabled unit) to LightDM?' "$rc_root/prompts" \
+        || { echo 'FAIL: the resolve-conflict CONFIRM did not fire with the from→to question' >&2; cat "$rc_root/prompts" >&2; exit 1; }
+    grep -Fq 'unchanged|reason:user-declined' "$rc_root/out" \
+        || { echo 'FAIL: the declined resolve-conflict did not report the per-action decline verdict' >&2; printf '%s\n' "$rc_root/out" >&2; exit 1; }
+    [[ ! -s "$rc_root/calls" ]] \
+        || { echo 'FAIL: a declined resolve-conflict ran the mutation steps' >&2; cat "$rc_root/calls" >&2; exit 1; }
+)
+
+# G1 (round 3): the undecidable-fallback restore (no derivable vendor
+# default) is M-class — the matching per-action CONFIRM fires before the
+# purge; a decline reports the per-action verdict and never mutates, an
+# acceptance proceeds.
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    ud_root="$(mktemp -d)"
+    trap 'rm -rf -- "$ud_root"' EXIT
+    mkdir -p "$ud_root/session"
+    SESSION_DIR="$ud_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    TARGET_ROOT="$ud_root"
+    RUNNING_HOST_MODE=0
+    DISPLAY_BASELINE_B64=""
+    DISPLAY_MANAGER_SERVICE=lightdm.service
+    DISPLAY_MANAGER_LABEL=LightDM
+    DISPLAY_MANAGER_UNIT_REL=/usr/lib/systemd/system/lightdm.service
+    detect_display_manager() { :; }
+    display_manager_vendor_default() { return 0; }
+    display_manager_already_correct() { return 1; }
+    display_manager_x11_stale_repair() { return 1; }
+    : > "$ud_root/calls"
+    captured=""
+    helper_menu_prompt() { captured="$1"; HELPER_MENU_ANSWER=n; return 0; }
+    repair_change_status() { printf 'Repair change status %s: %s\n' "$1" "$2"; }
+    repair_unlock_console_routing() { printf 'console\n' >> "$ud_root/calls"; }
+    restore_display_manager_to() { printf 'restore-to\n' >> "$ud_root/calls"; }
+    display_manager_purge_others() { printf 'purge\n' >> "$ud_root/calls"; }
+    display_manager_reboot_transition_outcome() { :; }
+    display_manager_walkthrough_scoped_regen() { :; }
+    rc=0
+    display_manager_restore_default || rc=$?
+    [[ "$rc" == 1 ]] \
+        || { echo "FAIL: the declined undecidable restore must return the per-action decline rc (got $rc)" >&2; exit 1; }
+    grep -Fq 'Restore the configured graphical login manager (LightDM)?' <<<"$captured" \
+        || { echo 'FAIL: the undecidable restore CONFIRM did not fire with the configured-manager question' >&2; printf '%s\n' "$captured" >&2; exit 1; }
+    [[ ! -s "$ud_root/calls" ]] \
+        || { echo 'FAIL: a declined undecidable restore ran the mutation steps' >&2; cat "$ud_root/calls" >&2; exit 1; }
+    # Acceptance proceeds to the mutation.
+    helper_menu_prompt() { HELPER_MENU_ANSWER=y; return 0; }
+    rc=0
+    display_manager_restore_default || rc=$?
+    [[ "$rc" == 0 ]] \
+        || { echo "FAIL: the accepted undecidable restore must complete (rc $rc)" >&2; exit 1; }
+    grep -Fq 'purge' "$ud_root/calls" \
+        || { echo 'FAIL: an accepted undecidable restore must purge the other installed DMs' >&2; cat "$ud_root/calls" >&2; exit 1; }
+)
+
 # ---------------------------------------------------------------------------
 # Round 31 (U4/U5): the multi-DE session-shell detection-match precedence
 # (the evidence-first evaluation, pinned).  The selection ladder is:

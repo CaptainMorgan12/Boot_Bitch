@@ -685,6 +685,9 @@ grep -q '^Repair change status gpu: unchanged|reason:gpu-verified$' <<<"$status_
 # contract): a COMPLETED action returns to the menu — the now-healthy
 # identified stack re-displays the maintenance actions (re-install / rebuild)
 # instead of terminating, and the user ends with 0.
+# Round 3 (G1): the swap is an M-class action — the dispatch-level CONFIRM
+# fires BEFORE the mutation (record 2) and must be accepted for the swap to
+# run.
 GPU_EXPECTED="nvidia"
 GPU_MISMATCH="nvidia vs nouveau"
 GPU_DKMS_BUILD_STATUS="6.8.0-x=built, 6.5.0-old=absent"
@@ -701,16 +704,18 @@ helper_menu_prompt() {
     n=$((n + 1))
     printf '%s' "$n" > "$GPU_PROMPT_COUNT_FILE"
     printf '%s\n' "$1" >> "$GPU_PROMPT_FILE"
-    if (( n >= 2 )); then
-        HELPER_MENU_ANSWER="0"   # abort on the post-swap re-display
-    else
-        HELPER_MENU_ANSWER="$GPU_MENU_ANSWER"
-    fi
+    case "$n" in
+        1) HELPER_MENU_ANSWER="$GPU_MENU_ANSWER" ;;   # the menu: pick the swap
+        2) HELPER_MENU_ANSWER="y" ;;                  # the dispatch CONFIRM
+        *) HELPER_MENU_ANSWER="0" ;;                  # abort on the post-swap re-display
+    esac
     return 0
 }
 status_line="$(gpu_interactive_menu 2>/dev/null || true)"
-[[ "$(cat "$GPU_PROMPT_COUNT_FILE")" -eq 2 ]] \
-    || fail 'a completed swap must re-display the menu once before the abort'
+[[ "$(cat "$GPU_PROMPT_COUNT_FILE")" -eq 3 ]] \
+    || fail "a completed swap must re-display the menu once before the abort (menu + CONFIRM + re-display)"
+grep -q 'Purge the wrong GPU driver, install the correct one and rebuild all?' "$GPU_PROMPT_FILE" \
+    || fail 'the mismatched GPU menu dispatch must fire the driver-swap CONFIRM naming the purge-install-rebuild flow'
 grep -q 'Purge wrong driver, install correct, rebuild all' "$GPU_PROMPT_FILE" \
     || fail 'the mismatched GPU menu must offer the driver swap'
 grep -q 'Re-install the correct driver' "$GPU_PROMPT_FILE" \
@@ -728,6 +733,104 @@ if grep -q 'Choice:' "$GPU_PROMPT_FILE"; then
 fi
 grep -q '^Repair change status gpu: unchanged|reason:gpu-aborted$' <<<"$status_line" \
     || fail 'the GPU swap session must terminate by reporting the honest abort'
+
+# ---- G1: the swap CONFIRM decline is a per-action decline -------------------
+# Declining the dispatch-level CONFIRM must never run the action and never
+# kill the session: the unchanged|reason:user-declined verdict is reported
+# and the menu re-prompts (the swap stub records no run).  The block runs in
+# a subshell so its stubs never leak into the later fixtures.
+(
+    GPU_EXPECTED="nvidia"
+    GPU_MISMATCH="nvidia vs nouveau"
+    GPU_DKMS_BUILD_STATUS="6.8.0-x=built, 6.5.0-old=absent"
+    : > "$GPU_PROMPT_FILE"
+    printf '0' > "$GPU_PROMPT_COUNT_FILE"
+    GPU_SWAP_RUN_FILE="$sandbox/gpu-swap-runs.txt"
+    rm -f "$GPU_SWAP_RUN_FILE"
+    repair_gpu_driver_swap() { printf 'ran\n' >> "$GPU_SWAP_RUN_FILE"; }
+    helper_menu_prompt() {
+        local n=0
+        n="$(cat "$GPU_PROMPT_COUNT_FILE" 2>/dev/null || true)"
+        n=$((n + 1))
+        printf '%s' "$n" > "$GPU_PROMPT_COUNT_FILE"
+        printf '%s\n' "$1" >> "$GPU_PROMPT_FILE"
+        case "$n" in
+            1) HELPER_MENU_ANSWER="1" ;;   # the menu: pick the swap
+            2) HELPER_MENU_ANSWER="n" ;;   # decline the dispatch CONFIRM
+            *) HELPER_MENU_ANSWER="0" ;;   # abort the re-prompted menu
+        esac
+        return 0
+    }
+    status_line="$(gpu_interactive_menu 2>/dev/null || true)"
+    [[ "$(cat "$GPU_PROMPT_COUNT_FILE")" -eq 3 ]] \
+        || fail 'a declined swap must re-prompt the menu (menu + CONFIRM + re-prompt)'
+    [[ ! -e "$GPU_SWAP_RUN_FILE" ]] \
+        || fail 'a declined swap CONFIRM must never run the driver swap'
+    grep -q '^Repair change status gpu: unchanged|reason:user-declined$' <<<"$status_line" \
+        || fail 'the declined GPU swap must report the per-action unchanged|reason:user-declined verdict'
+    grep -q '^Repair change status gpu: unchanged|reason:gpu-aborted$' <<<"$status_line" \
+        || fail 'the declined-then-aborted GPU session must still terminate with the honest abort'
+)
+
+# ---- G1 core: option 3 (re-build the initramfs and bootloader) CONFIRMs ----
+# The maintenance-branch option 3 is M-class (it rewrites /boot artifacts):
+# the dispatch-level CONFIRM fires before the action and an acceptance runs
+# it; a decline reports the per-action verdict and re-prompts.  Subshelled
+# so the stubs never leak into the later follow-on fixtures.
+(
+    GPU_EXPECTED="nvidia"
+    GPU_MISMATCH=""
+    GPU_DKMS_BUILD_STATUS="6.8.0-x=built, 6.5.0-old=built"
+    : > "$GPU_PROMPT_FILE"
+    printf '0' > "$GPU_PROMPT_COUNT_FILE"
+    GPU_REBUILD_RUN_FILE="$sandbox/gpu-rebuild-runs.txt"
+    rm -f "$GPU_REBUILD_RUN_FILE"
+    repair_gpu_rebuild_boot() { printf 'ran\n' >> "$GPU_REBUILD_RUN_FILE"; repair_change_status "gpu:rebuild-boot" changed; }
+    helper_menu_prompt() {
+        local n=0
+        n="$(cat "$GPU_PROMPT_COUNT_FILE" 2>/dev/null || true)"
+        n=$((n + 1))
+        printf '%s' "$n" > "$GPU_PROMPT_COUNT_FILE"
+        printf '%s\n' "$1" >> "$GPU_PROMPT_FILE"
+        case "$n" in
+            1) HELPER_MENU_ANSWER="3" ;;   # option 3: re-build the initramfs and bootloader
+            2) HELPER_MENU_ANSWER="y" ;;   # accept the dispatch CONFIRM
+            *) HELPER_MENU_ANSWER="0" ;;   # abort the re-display
+        esac
+        return 0
+    }
+    status_line="$(gpu_interactive_menu 2>/dev/null || true)"
+    [[ "$(cat "$GPU_PROMPT_COUNT_FILE")" -eq 3 ]] \
+        || fail 'the accepted rebuild-boot must re-display the menu once (menu + CONFIRM + re-display)'
+    [[ "$(grep -c '^ran$' "$GPU_REBUILD_RUN_FILE" 2>/dev/null || true)" -eq 1 ]] \
+        || fail 'an accepted rebuild-boot CONFIRM must run the rebuild exactly once'
+    grep -q 'Re-build the initramfs and bootloader?' "$GPU_PROMPT_FILE" \
+        || fail 'option 3 must fire the dispatch CONFIRM naming the initramfs/bootloader rebuild'
+    grep -q '^Repair change status gpu:rebuild-boot: changed$' <<<"$status_line" \
+        || fail 'the accepted rebuild-boot must carry its changed verdict'
+    # The decline shape.
+    : > "$GPU_PROMPT_FILE"
+    printf '0' > "$GPU_PROMPT_COUNT_FILE"
+    rm -f "$GPU_REBUILD_RUN_FILE"
+    helper_menu_prompt() {
+        local n=0
+        n="$(cat "$GPU_PROMPT_COUNT_FILE" 2>/dev/null || true)"
+        n=$((n + 1))
+        printf '%s' "$n" > "$GPU_PROMPT_COUNT_FILE"
+        printf '%s\n' "$1" >> "$GPU_PROMPT_FILE"
+        case "$n" in
+            1) HELPER_MENU_ANSWER="3" ;;   # option 3
+            2) HELPER_MENU_ANSWER="n" ;;   # decline the dispatch CONFIRM
+            *) HELPER_MENU_ANSWER="0" ;;   # abort the re-prompted menu
+        esac
+        return 0
+    }
+    status_line="$(gpu_interactive_menu 2>/dev/null || true)"
+    [[ ! -e "$GPU_REBUILD_RUN_FILE" ]] \
+        || fail 'a declined rebuild-boot CONFIRM must never run the rebuild'
+    grep -q '^Repair change status gpu: unchanged|reason:user-declined$' <<<"$status_line" \
+        || fail 'the declined rebuild-boot must report the per-action unchanged|reason:user-declined verdict'
+)
 
 # ---- interactive menu: 0 aborts and reports the cancelled status -------------
 GPU_EXPECTED="nvidia"

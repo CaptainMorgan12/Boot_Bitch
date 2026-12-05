@@ -638,16 +638,18 @@ grep -q "No parser for diagnostic section 'environment'" <<<"$refusal_out" \
         n=$((n + 1))
         printf '%s' "$n" > "$SWAP_PROMPT_COUNT_FILE"
         printf '%s\n' "$1" >> "$SWAP_PROMPT_FILE"
-        if (( n >= 2 )); then
-            HELPER_MENU_ANSWER="0"   # abort on the post-swap re-display (round 212)
-        else
-            HELPER_MENU_ANSWER="1"
-        fi
+        case "$n" in
+            1) HELPER_MENU_ANSWER="1" ;;   # the menu: pick the swap
+            2) HELPER_MENU_ANSWER="y" ;;   # accept the dispatch CONFIRM (round 3/G1)
+            *) HELPER_MENU_ANSWER="0" ;;   # abort on the post-swap re-display (round 212)
+        esac
         return 0
     }
     status_line="$(gpu_interactive_menu 2>/dev/null || true)"
-    [[ "$(cat "$SWAP_PROMPT_COUNT_FILE")" -eq 2 ]] \
-        || fail 'a completed swap must re-display the menu once before the abort'
+    [[ "$(cat "$SWAP_PROMPT_COUNT_FILE")" -eq 3 ]] \
+        || fail 'a completed swap must re-display the menu once before the abort (menu + CONFIRM + re-display)'
+    grep -q 'Purge the wrong GPU driver, install the correct one and rebuild all?' "$SWAP_PROMPT_FILE" \
+        || fail 'the GPU swap dispatch must fire the driver-swap CONFIRM before the mutation'
     grep -q 'driver mismatch: nvidia vs nouveau' "$SWAP_PROMPT_FILE" \
         || fail 'the first GPU menu display must come from the baseline'
     [[ "$(cat "$GPU_COLLECT_COUNT_FILE")" -ge 1 ]] \
