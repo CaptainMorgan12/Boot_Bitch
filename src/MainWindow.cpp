@@ -2303,13 +2303,15 @@ public:
     static constexpr int kRebootBannerReflowRowGap = 2;
 
     RebootBannerReflow(QWidget *host, QGridLayout *grid, QWidget *label,
-                       const QList<QWidget *> &rowButtons, QWidget *wrapButton)
+                       const QList<QWidget *> &rowButtons, QWidget *wrapButton,
+                       QWidget *wrapButton2 = nullptr)
         : QObject(host)
         , m_host(host)
         , m_grid(grid)
         , m_label(label)
         , m_rowButtons(rowButtons)
         , m_wrapButton(wrapButton)
+        , m_wrapButton2(wrapButton2)
     {
         // The per-row containers (round 219): the grid's single column
         // carries them full-width; each container owns its row's HBox so
@@ -2458,11 +2460,13 @@ private:
             // slack so the text wraps inline there (the stretch item, no
             // alignment — the T3.3 fill rule), and all three buttons
             // keep their full hints beside it, vertically centered
-            // against the label.
+            // against the label.  D7: the home cancel rides the same row
+            // when visible (its own visibility is the caller's).
             m_row0Layout->addWidget(m_label, 1);
             addCentered(m_row0Layout, m_rowButtons.at(0));
             addCentered(m_row0Layout, m_rowButtons.at(1));
             addCentered(m_row0Layout, m_wrapButton);
+            addCentered(m_row0Layout, m_wrapButton2);
         } else {
             // NARROW — exactly two rows, never a third: row 0 = the
             // label alone owning the FULL width; row 1 = all three
@@ -2475,6 +2479,7 @@ private:
             addCentered(m_row1Layout, m_rowButtons.at(0));
             addCentered(m_row1Layout, m_rowButtons.at(1));
             addCentered(m_row1Layout, m_wrapButton);
+            addCentered(m_row1Layout, m_wrapButton2);
         }
         // The visual hug is on ONLY in the reflowed form (the inline
         // row's height is the label's own and needs no compensation).
@@ -2491,6 +2496,7 @@ private:
     QWidget *m_label = nullptr;
     QList<QWidget *> m_rowButtons;
     QWidget *m_wrapButton = nullptr;
+    QWidget *m_wrapButton2 = nullptr;
     bool m_placed = false;
     int m_stage = 0;
     QWidget *m_row0 = nullptr;
@@ -3590,6 +3596,10 @@ const ReasonSpec kReasonSpecs[] = {
     // F5 B2 (P5): the home rollback's fail-closed reason keys.
     { "home-subvolid-pinned", QT_TRANSLATE_NOOP("MainWindow", "the /home fstab entry (or the kernel command line) pins subvolid=; a name-preserving home rollback cannot change an id binding") },
     { "home-fstab-entry-missing", QT_TRANSLATE_NOOP("MainWindow", "no btrfs /home fstab entry resolves in this scope; the promoted home would not mount at /home on the next boot") },
+    // D10 (the home Enable): the honest non-enable-able /home refusals (the
+    // Sparky LUKS2-ext4 class and the no-separate-subvolume class).
+    { "home-not-btrfs", QT_TRANSLATE_NOOP("MainWindow", "/home is not on the scope's Btrfs root filesystem; a Snapper home snapshot configuration can never snapshot it") },
+    { "home-not-a-subvolume", QT_TRANSLATE_NOOP("MainWindow", "/home is not a separate Btrfs subvolume; Snapper cannot snapshot a plain directory") },
     { "no-snapshot-store", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no resolvable snapshot store (@.snapshots/.snapshots).") },
     { "no-supported-filesystem-type", QT_TRANSLATE_NOOP("MainWindow", "The selected scope has no supported file system type for a read-only check.") },
     { "no-top-level-root", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.") },
@@ -4414,6 +4424,23 @@ const MsgSpec kMsgSpecs[] = {
     { "home-rollback-cannot-move-candidate", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: could not move the failed home rollback candidate aside; refusing to promote the preserved home subvolume.") },
     { "home-rollback-cannot-move-snapshots", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: could not move the nested .snapshots child back into the preserved home subvolume.") },
     { "home-rollback-fstab-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: the fstab /home entry no longer resolves by the preserved home subvolume name after the home rollback restore.") },
+    // D10 (the home Enable) + D7 (the home cancel): the enable/cancel
+    // outcomes (the root enable family's home twins).
+    { "home-enable-already-exists", QT_TRANSLATE_NOOP("MainWindow", "The Snapper home snapshot configuration and its store already exist with snapshots; no changes were made.") },
+    { "home-enable-declined", QT_TRANSLATE_NOOP("MainWindow", "HOME SNAPSHOT ENABLEMENT SKIPPED: the confirmation prompt was declined or expired; no changes were made.") },
+    { "home-enable-config-creating", QT_TRANSLATE_NOOP("MainWindow", "Creating the Snapper home snapshot configuration (/etc/snapper/configs/home).") },
+    { "home-enable-store-creating", QT_TRANSLATE_NOOP("MainWindow", "Creating the home snapshot store subvolume %1 (outside /home, so the home snapshots survive a /home deletion).") },
+    { "home-enable-fstab-updating", QT_TRANSLATE_NOOP("MainWindow", "Updating the fstab entry that mounts the home snapshot store.") },
+    { "home-enable-first-snapshot-creating", QT_TRANSLATE_NOOP("MainWindow", "Creating the first home snapshot.") },
+    { "home-enable-complete", QT_TRANSLATE_NOOP("MainWindow", "HOME SNAPSHOT ENABLEMENT COMPLETE: the home snapshot configuration, the store and the first snapshot are in place on %1.") },
+    { "home-rollback-cancel-plan", QT_TRANSLATE_NOOP("MainWindow", "Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.") },
+    { "home-rollback-cancel-declined", QT_TRANSLATE_NOOP("MainWindow", "HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.") },
+    { "home-rollback-cancel-complete", QT_TRANSLATE_NOOP("MainWindow", "HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.") },
+    { "home-rollback-cancel-already-unstaged", QT_TRANSLATE_NOOP("MainWindow", "The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.") },
+    { "home-rollback-cancel-not-staged", QT_TRANSLATE_NOOP("MainWindow", "No staged home rollback was detected; nothing was changed.") },
+    { "home-rollback-cancel-restage-attempt-required", QT_TRANSLATE_NOOP("MainWindow", "The home rollback un-stage restore failed validation; re-promoting the staged home state.") },
+    { "home-rollback-cancel-restage-attempt", QT_TRANSLATE_NOOP("MainWindow", "HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.") },
+    { "home-rollback-cancel-restaged", QT_TRANSLATE_NOOP("MainWindow", "PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.") },
     { "snapshot-home-preserving", QT_TRANSLATE_NOOP("MainWindow", "Preserving the separate /home subvolume %1 as the undo point %2.") },
     { "snapshot-home-swapped", QT_TRANSLATE_NOOP("MainWindow", "The /home subvolume %1 now rolls back with the promoted root (full-restore opt-in).") },
     { "root-component", QT_TRANSLATE_NOOP("MainWindow", "Root component: %1 (%2)") },
@@ -10764,9 +10791,14 @@ QWidget *MainWindow::buildSnapshotsPage()
     // only while the staged state is active).
     m_hostRebootCancelButton = new ElidedPushButton(tr("Cancel"));
     m_hostRebootCancelButton->setToolTip(tr("Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system."));
+    // D7 (the home cancel): the home un-stage button — shown only while a
+    // home-rollback pending entry exists (the home staged state).
+    m_hostHomeRollbackCancelButton = new ElidedPushButton(tr("Cancel home rollback"));
+    m_hostHomeRollbackCancelButton->setToolTip(tr("Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home."));
     makeButtonShrinkable(m_hostRebootNowButton);
     makeButtonShrinkable(m_hostRebootLaterButton);
     makeButtonShrinkable(m_hostRebootCancelButton);
+    makeButtonShrinkable(m_hostHomeRollbackCancelButton);
     connect(m_hostRebootNowButton, &QPushButton::clicked, this, &MainWindow::confirmAndRebootHost);
     connect(m_hostRebootLaterButton, &QPushButton::clicked, this, [this] {
         m_hostRebootBannerDismissed = true;
@@ -10774,13 +10806,16 @@ QWidget *MainWindow::buildSnapshotsPage()
         statusBar()->showMessage(tr("Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted."), 5000);
     });
     connect(m_hostRebootCancelButton, &QPushButton::clicked, this, &MainWindow::confirmAndCancelHostRollback);
+    connect(m_hostHomeRollbackCancelButton, &QPushButton::clicked, this,
+            &MainWindow::confirmAndCancelHostHomeRollback);
     // The reflow owns the button placement (row 0 always; the Cancel wraps
     // to row 1 below the threshold).  The object is parented to the frame
     // and lives as long as the banner (the ResponsiveHeaderReflow pattern).
     new RebootBannerReflow(m_hostRebootBanner, rebootBannerLayout,
                            m_hostRebootBannerLabel,
                            {m_hostRebootNowButton, m_hostRebootLaterButton},
-                           m_hostRebootCancelButton);
+                           m_hostRebootCancelButton,
+                           m_hostHomeRollbackCancelButton);
     m_hostRebootBanner->setVisible(false);
     layout->addWidget(m_hostRebootBanner);
 
@@ -10810,7 +10845,14 @@ QWidget *MainWindow::buildSnapshotsPage()
     m_targetRollbackCancelButton->setToolTip(tr("Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots."));
     connect(m_targetRollbackCancelButton, &QPushButton::clicked, this,
             &MainWindow::confirmAndCancelTargetRollback);
+    // D7 (the home cancel): the target banner's home un-stage button —
+    // visible only while the session's home target rollback is staged.
+    m_targetHomeRollbackCancelButton = new QPushButton(tr("Cancel home rollback"));
+    m_targetHomeRollbackCancelButton->setToolTip(tr("Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots."));
+    connect(m_targetHomeRollbackCancelButton, &QPushButton::clicked, this,
+            &MainWindow::confirmAndCancelTargetHomeRollback);
     targetBannerLayout->addWidget(m_targetRollbackCancelButton, 0, Qt::AlignTop);
+    targetBannerLayout->addWidget(m_targetHomeRollbackCancelButton, 0, Qt::AlignTop);
     m_targetRollbackBanner->setVisible(false);
     layout->addWidget(m_targetRollbackBanner);
 
@@ -19892,6 +19934,7 @@ void MainWindow::clearSnapshotResults()
     // new scope's pane state is its own).
     cancelSnapshotAutoInspect();
     clearTargetRollbackStaged();
+    clearTargetHomeRollbackStaged();
     updateTabVisibility();
 }
 
@@ -21850,12 +21893,21 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
         updateSnapshotControls();
         updateTabVisibility();
         scheduleSnapshotPreload();
+        // D7: record the staged home state — the target-scope staged banner
+        // (session-scoped) and the home staged snapshot record the Cancel
+        // verb passes to the helper.
+        m_homeRollbackStagedSnapshotId = snapshotId;
+        if (m_hostMaintenanceMode) {
+            setHostHomeRollbackStaged();
+        } else {
+            setTargetHomeRollbackStaged(snapshotId);
+        }
         finalizeSnapshotRollbackDialog(planDialog, tr(
             "Home snapshot rollback staged. Review the output, then close this window."));
         if (m_hostMaintenanceMode) {
-            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the running host's /home for the next reboot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.").arg(snapshotId), QString(), QMessageBox::Information);
+            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the running host's /home for the next reboot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).").arg(snapshotId), QString(), QMessageBox::Information);
         } else {
-            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).").arg(snapshotId), QString(), QMessageBox::Information);
+            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).").arg(snapshotId), QString(), QMessageBox::Information);
         }
         return;
     }
@@ -23728,6 +23780,7 @@ void MainWindow::updateHostRebootBanner()
     QStringList rollbackLines;
     QStringList repairLines;
     bool rollbackPending = false;
+    bool homeRollbackPending = false;
     for (const PendingRebootEntry &entry : m_pendingReboots) {
         if (entry.key == QStringLiteral("rollback")) {
             rollbackPending = true;
@@ -23739,6 +23792,12 @@ void MainWindow::updateHostRebootBanner()
                     : tr("snapshot %1").arg(m_hostRebootSnapshotId);
                 rollbackLines << tr("Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.").arg(snapshot);
             }
+        } else if (entry.key == QStringLiteral("home-rollback")) {
+            // D7: the home staged rollback renders on the Snapshots-tab
+            // banner (its own meaning, beside the home Cancel un-stage) —
+            // never the Repair-tab generalized line.
+            homeRollbackPending = true;
+            rollbackLines << tr("Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.");
         } else {
             repairLines << tr("Reboot required for %1: %2")
                               .arg(rebootRepairLabel(entry.key), entry.detail);
@@ -23746,8 +23805,9 @@ void MainWindow::updateHostRebootBanner()
     }
 
     // The Snapshots tab's rollback-only banner (its own meaning: the staging
-    // message + the Cancel un-stage — nothing generalized here).
-    const bool rollbackVisible = (rollbackPending || m_hostRebootRequired)
+    // message + the Cancel un-stage — nothing generalized here).  D7: a home
+    // staging also lights the banner (its own line + its own Cancel).
+    const bool rollbackVisible = (rollbackPending || homeRollbackPending || m_hostRebootRequired)
         && m_hostMaintenanceMode && !m_hostRebootBannerDismissed;
     m_hostRebootBanner->setVisible(rollbackVisible);
     if (rollbackVisible) {
@@ -23756,8 +23816,10 @@ void MainWindow::updateHostRebootBanner()
     }
     // The Cancel button is the rollback's deliberate un-stage — it shows
     // only while a rollback entry is actually pending (a numlock/input/...
-    // pending set has nothing to un-stage).
+    // pending set has nothing to un-stage).  D7: the home Cancel shows only
+    // while a home staging is pending.
     m_hostRebootCancelButton->setVisible(rollbackPending);
+    m_hostHomeRollbackCancelButton->setVisible(homeRollbackPending);
 
     // The Repair tab's generalized banner (the line inline with its Reboot
     // Now/Later buttons, the round-231 structural form).
@@ -23839,19 +23901,69 @@ void MainWindow::updateTargetRollbackBanner()
     if (!m_targetRollbackBanner) {
         return;
     }
-    const bool visible = m_targetRollbackStaged && !m_hostMaintenanceMode;
+    // D7: the banner lights for EITHER staged state (the root staging or the
+    // home staging); each Cancel button shows for its own staging.
+    const bool visible = (m_targetRollbackStaged || m_targetHomeRollbackStaged)
+        && !m_hostMaintenanceMode;
     m_targetRollbackBanner->setVisible(visible);
     if (!visible) {
         return;
     }
-    const QString text = tr("Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).")
-                             .arg(m_targetRollbackSnapshotId);
-    m_targetRollbackBannerLabel->setText(text);
-    m_targetRollbackBannerLabel->setAccessibleDescription(text);
+    QStringList lines;
+    if (m_targetRollbackStaged) {
+        lines << tr("Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).")
+                     .arg(m_targetRollbackSnapshotId);
+    }
+    if (m_targetHomeRollbackStaged) {
+        lines << tr("Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.")
+                     .arg(m_targetHomeRollbackSnapshotId);
+    }
+    m_targetRollbackBannerLabel->setText(lines.join(QLatin1Char('\n')));
+    m_targetRollbackBannerLabel->setAccessibleDescription(lines.join(QLatin1Char('\n')));
     // Round 222 (plan §1 item 16): the Cancel button's accessible
     // description sits next to the banner label's, exactly like the host
     // banner's trio (the Reboot Now/Later descriptions stay host-only).
     m_targetRollbackCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending target rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root."));
+    m_targetRollbackCancelButton->setVisible(m_targetRollbackStaged);
+    m_targetHomeRollbackCancelButton->setVisible(m_targetHomeRollbackStaged);
+    m_targetHomeRollbackCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending target /home rollback after an in-window confirmation; the preserved pre-rollback home subvolume returns as /home."));
+}
+
+// D7 (the home cancel): the session-scoped home staged state setters (the
+// home twins of the round-222 root staged state).
+void MainWindow::setTargetHomeRollbackStaged(const QString &snapshotId)
+{
+    m_targetHomeRollbackStaged = true;
+    m_targetHomeRollbackSnapshotId = snapshotId;
+    updateTargetRollbackBanner();
+}
+
+void MainWindow::clearTargetHomeRollbackStaged()
+{
+    m_targetHomeRollbackStaged = false;
+    m_targetHomeRollbackSnapshotId.clear();
+    m_homeRollbackStagedSnapshotId.clear();
+    updateTargetRollbackBanner();
+}
+
+// D7: the running-host home staging records (the pendingReboot home-rollback
+// entry already persists through the round-231 machinery; this keeps the
+// session record + the banner fresh).
+void MainWindow::setHostHomeRollbackStaged()
+{
+    updateHostRebootBanner();
+}
+
+void MainWindow::clearHostHomeRollbackStaged()
+{
+    m_homeRollbackStagedSnapshotId.clear();
+    for (int i = m_pendingReboots.size() - 1; i >= 0; --i) {
+        if (m_pendingReboots.at(i).key == QStringLiteral("home-rollback")) {
+            m_pendingReboots.removeAt(i);
+        }
+    }
+    removePersistedReboot(QStringLiteral("home-rollback"));
+    updateHostRebootBanner();
 }
 
 bool MainWindow::rollbackRebootPending() const
@@ -24390,6 +24502,223 @@ void MainWindow::handleTargetRollbackCancelTerminal(const QString &transcript)
         clearTargetRollbackStaged();
         return;
     }
+}
+
+// ---------------------------------------------------------------------------
+// D7 (the home cancel): the /home un-stage actions + completion — the home
+// twins of the round-189/222 root cancel flows.  The helper's own CONFIRM
+// renders in the popup (no separate GUI confirm, the root-cancel pattern);
+// the GUI passes its session-held home staged snapshot record so an older
+// staging resolves through the helper's record path.  The completion mirrors
+// the root cancel's marker handling: SUCCESS → the home scoped invalidation
+// ({btrfs, usage, capabilities} — the home transaction never touches the
+// boot stack) + the staged state torn down; ALREADY_UNSTAGED → the same
+// teardown with NO invalidation (no mutation); DECLINED / NOT_STAGED →
+// nothing; FAILED → the reload + the honest critical dialog.
+// ---------------------------------------------------------------------------
+
+void MainWindow::confirmAndCancelHostHomeRollback()
+{
+    if (!m_hostMaintenanceMode) {
+        return;
+    }
+
+    BusyOperationScope busy(this, tr("Cancelling the staged running-host /home rollback"));
+    bool succeeded = false;
+    appendLog(tr("Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home."),
+              QStringLiteral("WARNING"), LogEntryKind::Snapshot);
+    QStringList cancelArgs{QStringLiteral("host-snapshots"), m_hostPrimaryPath,
+                           m_hostPrimaryComponentPath, QStringLiteral("cancel"),
+                           QStringLiteral("--scope"), QStringLiteral("home")};
+    if (!m_homeRollbackStagedSnapshotId.isEmpty()) {
+        cancelArgs.append(m_homeRollbackStagedSnapshotId);
+    }
+    const QString output = runPrivilegedRequest(
+        tr("Cancel the staged running-host /home rollback"),
+        cancelArgs,
+        QByteArray(),
+        &succeeded,
+        true,
+        LogEntryKind::Snapshot,
+        QString(),
+        nullptr,
+        false,
+        nullptr,
+        nullptr,
+        QStringList{QStringLiteral("host-snapshots")},
+        [this](const QString &transcript) {
+            handleHomeRollbackCancelTerminal(transcript);
+        },
+        /*terminalHookOnProvenNoOp=*/false);
+
+    if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
+        if (m_repairSuccessTerminalHandled) {
+            m_repairSuccessTerminalHandled = false;
+        } else {
+            invalidateHomeRollbackCancelDiagnostics(/*hostScope=*/true);
+        }
+        clearHostHomeRollbackStaged();
+        updateSnapshotControls();
+        updateTabVisibility();
+        ++m_snapshotScopeGeneration;
+        scheduleSnapshotPreload();
+        return;
+    }
+    if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
+        if (m_repairSuccessTerminalHandled) {
+            m_repairSuccessTerminalHandled = false;
+        }
+        clearHostHomeRollbackStaged();
+        updateSnapshotControls();
+        updateTabVisibility();
+        ++m_snapshotScopeGeneration;
+        scheduleSnapshotPreload();
+        appendLog(tr("The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared."),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        return;
+    }
+    if (output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=DECLINED"))) {
+        appendLog(tr("The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect."),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        return;
+    }
+    if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
+        appendLog(tr("No staged running-host /home rollback was detected; nothing was changed."),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        return;
+    }
+    appendLog(tr("The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot."),
+              QStringLiteral("ERROR"), LogEntryKind::Snapshot);
+    ++m_snapshotScopeGeneration;
+    scheduleSnapshotPreload();
+    updateSnapshotControls();
+    updateTabVisibility();
+    runOkDialog(this, tr("Home rollback cancel failed"),
+                tr("The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically."),
+                QString(), QMessageBox::Critical);
+}
+
+void MainWindow::confirmAndCancelTargetHomeRollback()
+{
+    if (m_hostMaintenanceMode || !m_targetHomeRollbackStaged) {
+        return;
+    }
+
+    BusyOperationScope busy(this, tr("Cancelling the staged target /home rollback"));
+    bool succeeded = false;
+    appendLog(tr("Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home."),
+              QStringLiteral("WARNING"), LogEntryKind::Snapshot);
+    QStringList cancelArgs{QStringLiteral("snapshots"), m_previewTargetPath,
+                           m_previewTargetComponentPath, QStringLiteral("cancel"),
+                           QStringLiteral("--scope"), QStringLiteral("home")};
+    if (!m_targetHomeRollbackSnapshotId.isEmpty()) {
+        cancelArgs.append(m_targetHomeRollbackSnapshotId);
+    }
+    const QString output = runPrivilegedRequest(
+        tr("Cancel the staged repair-target /home rollback"),
+        cancelArgs,
+        QByteArray(),
+        &succeeded,
+        true,
+        LogEntryKind::Snapshot,
+        QString(),
+        nullptr,
+        false,
+        nullptr,
+        nullptr,
+        QStringList{QStringLiteral("snapshots")},
+        [this](const QString &transcript) {
+            handleHomeRollbackCancelTerminal(transcript);
+        },
+        /*terminalHookOnProvenNoOp=*/false);
+
+    if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
+        if (m_repairSuccessTerminalHandled) {
+            m_repairSuccessTerminalHandled = false;
+        } else {
+            invalidateHomeRollbackCancelDiagnostics(/*hostScope=*/false);
+        }
+        clearTargetHomeRollbackStaged();
+        updateSnapshotControls();
+        updateTabVisibility();
+        ++m_snapshotScopeGeneration;
+        scheduleSnapshotPreload();
+        return;
+    }
+    if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
+        if (m_repairSuccessTerminalHandled) {
+            m_repairSuccessTerminalHandled = false;
+        }
+        clearTargetHomeRollbackStaged();
+        updateSnapshotControls();
+        updateTabVisibility();
+        ++m_snapshotScopeGeneration;
+        scheduleSnapshotPreload();
+        appendLog(tr("The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared."),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        return;
+    }
+    if (output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=DECLINED"))) {
+        appendLog(tr("The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect."),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        return;
+    }
+    if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
+        appendLog(tr("No staged repair-target /home rollback was detected; nothing was changed."),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        return;
+    }
+    appendLog(tr("The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot."),
+              QStringLiteral("ERROR"), LogEntryKind::Snapshot);
+    ++m_snapshotScopeGeneration;
+    scheduleSnapshotPreload();
+    updateSnapshotControls();
+    updateTabVisibility();
+    const bool recoveryFailed = output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RECOVERY=failed"));
+    runOkDialog(this, tr("Home rollback cancel failed"),
+                recoveryFailed
+                    ? tr("The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.\n\nThe helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.")
+                    : tr("The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs."),
+                QString(), QMessageBox::Critical);
+}
+
+// D7: the home-cancel success terminal — the root-cancel hook pattern, home
+// scope.  Fires at the DONE record for every exit-0 outcome, gating itself
+// on the transcript's SUCCESS marker (a DECLINED / NOT_STAGED outcome must
+// invalidate nothing); the staged-state teardown moves to the success marker
+// (the round-188/189 timing).  The ALREADY_UNSTAGED outcome clears the stale
+// staged state the same way but invalidates NOTHING (no mutation).
+void MainWindow::handleHomeRollbackCancelTerminal(const QString &transcript)
+{
+    if (transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
+        m_repairSuccessTerminalHandled = true;
+        invalidateHomeRollbackCancelDiagnostics(/*hostScope=*/m_hostMaintenanceMode);
+        if (m_hostMaintenanceMode) {
+            clearHostHomeRollbackStaged();
+        } else {
+            clearTargetHomeRollbackStaged();
+        }
+        return;
+    }
+    if (transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
+        if (m_hostMaintenanceMode) {
+            clearHostHomeRollbackStaged();
+        } else {
+            clearTargetHomeRollbackStaged();
+        }
+        return;
+    }
+}
+
+// D7: the home-cancel scoped invalidation — the un-stage moved the home
+// subvolumes ONLY (the btrfs list, the usage numbers and the free-space-
+// dependent capability evidence changed; no boot/package/kernel state), so
+// the set is the home rollback's {btrfs, usage, capabilities} — never the
+// root cancel's boot-evidence-inclusive set.
+void MainWindow::invalidateHomeRollbackCancelDiagnostics(bool hostScope)
+{
+    invalidateHomeRollbackSuccessDiagnostics(hostScope,
+                                             /*scheduleRegeneration=*/!hostScope);
 }
 
 // ---- MainWindow: File Copy --------------------------------------------------
@@ -25911,7 +26240,20 @@ void MainWindow::refreshCapabilities()
             // regardless of the row's scope.
             const QString routing = capability.installOnRecoveryHost
                 ? QStringLiteral("host") : QString();
-            if (!capability.available && capability.enableSnapshotConfig) {
+            if (!capability.available && capability.homeSnapshotEnable) {
+                // D10 (the home Enable): the /home row's guarded full-enable
+                // verbs (the Enable label when the packages are present, the
+                // Install label when the flow installs them too).
+                const QString action = capability.snapshotFullEnable
+                    ? QStringLiteral("enable-full-home") : QStringLiteral("enable-config-home");
+                featureItem->setData(CapabilityActionPayloadRole,
+                                     suggestedPackage + QChar(0x1f)
+                                         + (capability.targetScope ? QStringLiteral("1") : QStringLiteral("0"))
+                                         + QChar(0x1f) + action
+                                         + QChar(0x1f) + routing);
+                installMissingCapabilityCellWidget(row, suggestedPackage, capability.targetScope,
+                                                   action, routing);
+            } else if (!capability.available && capability.enableSnapshotConfig) {
                 featureItem->setData(CapabilityActionPayloadRole,
                                      suggestedPackage + QChar(0x1f)
                                          + (capability.targetScope ? QStringLiteral("1") : QStringLiteral("0"))
@@ -26291,6 +26633,146 @@ void MainWindow::handleSnapshotConfigCompletion(const QString &verb, bool hostSc
     }
 }
 
+// D10 (the home Enable): the Boot capabilities table Enable action for the
+// /home snapshot-rollback row — the home twin of the round-142/143 root
+// enable action.  Target-scope rows run the guarded enable-home-snapshot-config
+// helper verb (the target's own snapper in the repair chroot); host-scope rows
+// run enable-host-home-snapshot-config.  The helper's round-134 CONFIRM is
+// the single confirmation; the completion re-probes the capability evidence
+// on BOTH verdicts (the round-42 pattern) and re-loads the snapshot
+// inventory (the round-145 pattern) so the fresh home store's rows appear.
+void MainWindow::enableHomeSnapshotConfigAction(bool targetScope)
+{
+    const QString verb = targetScope
+        ? QStringLiteral("enable-home-snapshot-config")
+        : QStringLiteral("enable-host-home-snapshot-config");
+    if (!targetScope) {
+        QString reason;
+        if (!hostMaintenanceReady(&reason)) {
+            runOkDialog(this, tr("Host Maintenance required"), reason);
+            return;
+        }
+        BusyOperationScope busy(this, tr("Enable /home snapshot configuration"));
+        QStringList hostArgs{verb, m_hostPrimaryPath, m_hostPrimaryComponentPath};
+        bool enabled = false;
+        const QString output = runPrivilegedRequest(
+            tr("Enable /home snapshot configuration on the running host"),
+            hostArgs,
+            QByteArray(), &enabled, true, LogEntryKind::Repair, QString(), nullptr,
+            false, nullptr, nullptr,
+            QStringList{verb},
+            [this, verb](const QString &transcript) {
+                m_repairSuccessTerminalHandled = true;
+                handleHomeSnapshotConfigCompletion(verb, /*hostScope=*/true, transcript);
+            },
+            /*terminalHookOnProvenNoOp=*/true);
+        if (!enabled) {
+            appendLog(tr("Enable /home snapshot configuration output\n%1").arg(localizeHelperLogLines(output.trimmed())),
+                      QStringLiteral("ERROR"), LogEntryKind::Repair);
+            runOkDialog(this, tr("Enable /home snapshot configuration failed"),
+                        tr("The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs."),
+                        QString(), QMessageBox::Critical);
+            scheduleRepairCompletionRegeneration(
+                {verb}, output, LogEntryKind::Repair,
+                /*failed=*/true,
+                QStringLiteral("/home snapshot configuration creation on the running host failed"));
+            return;
+        }
+        appendLog(tr("Enable /home snapshot configuration output\n%1").arg(localizeHelperLogLines(output.trimmed())),
+                  QStringLiteral("INFO"), LogEntryKind::Repair);
+        if (m_repairSuccessTerminalHandled) {
+            m_repairSuccessTerminalHandled = false;
+        } else {
+            handleHomeSnapshotConfigCompletion(verb, /*hostScope=*/true, output);
+        }
+        refreshCapabilities();
+        return;
+    }
+
+    QString reason;
+    if (!repairTargetReady(&reason)) {
+        runOkDialog(this, tr("Repair target required"), reason);
+        return;
+    }
+    BusyOperationScope busy(this, tr("Enable /home snapshot configuration"));
+    QStringList targetArgs{verb, m_previewTargetPath, m_previewTargetComponentPath};
+    bool enabled = false;
+    const QString output = runPrivilegedRequest(
+        tr("Enable /home snapshot configuration for the repair target"),
+        targetArgs,
+        QByteArray(), &enabled, true, LogEntryKind::Repair, QString(), nullptr,
+        false, nullptr, nullptr,
+        QStringList{verb},
+        [this, verb](const QString &transcript) {
+            m_repairSuccessTerminalHandled = true;
+            handleHomeSnapshotConfigCompletion(verb, /*hostScope=*/false, transcript);
+        },
+        /*terminalHookOnProvenNoOp=*/true);
+    if (!enabled) {
+        appendLog(tr("Enable /home snapshot configuration output\n%1").arg(localizeHelperLogLines(output.trimmed())),
+                  QStringLiteral("ERROR"), LogEntryKind::Repair);
+        runOkDialog(this, tr("Enable /home snapshot configuration failed"),
+                    tr("The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs."),
+                    QString(), QMessageBox::Critical);
+        scheduleRepairCompletionRegeneration(
+            {verb}, output, LogEntryKind::Repair,
+            /*failed=*/true,
+            QStringLiteral("/home snapshot configuration creation in the repair target failed"));
+        return;
+    }
+    appendLog(tr("Enable /home snapshot configuration output\n%1").arg(localizeHelperLogLines(output.trimmed())),
+              QStringLiteral("INFO"), LogEntryKind::Repair);
+    if (m_repairSuccessTerminalHandled) {
+        m_repairSuccessTerminalHandled = false;
+    } else {
+        handleHomeSnapshotConfigCompletion(verb, /*hostScope=*/false, output);
+    }
+    refreshCapabilities();
+}
+
+// D10: the home Enable completion — the round-145 handleSnapshotConfigCompletion
+// twin.  A changed creation invalidates the home-enable map rows' scoped set
+// (package backend usage btrfs capabilities environment — the F6 accounts
+// evidence re-derives so the backup-source resolution lists the new home-store
+// snapshots); a proven existing config keeps the round-42 re-probe; a DECLINED
+// confirm invalidates nothing.  A changed creation re-loads the snapshot
+// inventory (the generation bump) so the fresh home store's first snapshot is
+// listed without leaving and re-entering the scope.
+void MainWindow::handleHomeSnapshotConfigCompletion(const QString &verb, bool hostScope,
+                                                    const QString &output)
+{
+    const QMap<QString, QString> statuses = parseRepairChangeStatuses(output);
+    const QString status = statuses.value(verb);
+    const bool declined = status.contains(QStringLiteral("reason:snapshot-config-declined"));
+    if (declined) {
+        appendLog(hostScope
+                      ? tr("The /home snapshot configuration was declined; nothing was changed on the running host.")
+                      : tr("The /home snapshot configuration was declined; nothing was changed in the repair target."),
+                  QStringLiteral("INFO"), LogEntryKind::Repair);
+        return;
+    }
+    if (repairChangeStatusIsUnchanged(status)) {
+        appendLog(hostScope
+                      ? tr("The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.")
+                      : tr("The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state."),
+                  QStringLiteral("INFO"), LogEntryKind::Repair);
+        invalidateDiagnosticsForRepair({verb}, /*failed=*/false,
+                                       QStringLiteral("/home snapshot configuration was already present; re-probing capability evidence"),
+                                       LogEntryKind::Repair, /*modified=*/false);
+        scheduleSnapshotPreload();
+    } else {
+        invalidateDiagnosticsForRepair({verb}, /*failed=*/false,
+                                       hostScope
+                                           ? QStringLiteral("/home snapshot configuration created on the running host")
+                                           : QStringLiteral("/home snapshot configuration created in the repair target"),
+                                       LogEntryKind::Repair);
+        // D10: the home store (and its first snapshot) are new — re-load the
+        // inventory for this scope immediately (the round-135 X3 pattern).
+        ++m_snapshotScopeGeneration;
+        scheduleSnapshotPreload();
+    }
+}
+
 // Creates the per-row Install/Enable button for one capabilities row and
 // attaches it to the Action column. Shared by the populate path and the
 // post-sort re-attach so the widget (tooltip, routing, handler) is defined
@@ -26311,6 +26793,8 @@ void MainWindow::installMissingCapabilityCellWidget(int row, const QString &sugg
     }
     const bool enableConfig = action == QStringLiteral("enable-config");
     const bool enableFull = action == QStringLiteral("enable-full");
+    const bool enableConfigHome = action == QStringLiteral("enable-config-home");
+    const bool enableFullHome = action == QStringLiteral("enable-full-home");
     auto *installButton = new QPushButton(themedIcon(QStringLiteral("system-software-install")),
                                           enableConfig ? tr("Enable") : tr("Install"));
     if (enableConfig) {
@@ -26320,12 +26804,27 @@ void MainWindow::installMissingCapabilityCellWidget(int row, const QString &sugg
         connect(installButton, &QPushButton::clicked, this, [this, targetScope] {
             enableSnapshotConfigAction(targetScope);
         });
+    } else if (enableConfigHome) {
+        installButton->setText(tr("Enable"));
+        installButton->setToolTip(targetScope
+            ? tr("Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.")
+            : tr("Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host."));
+        connect(installButton, &QPushButton::clicked, this, [this, targetScope] {
+            enableHomeSnapshotConfigAction(targetScope);
+        });
     } else if (enableFull) {
         installButton->setToolTip(targetScope
             ? tr("Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.")
             : tr("Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot."));
         connect(installButton, &QPushButton::clicked, this, [this, targetScope] {
             enableSnapshotConfigAction(targetScope);
+        });
+    } else if (enableFullHome) {
+        installButton->setToolTip(targetScope
+            ? tr("Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.")
+            : tr("Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot."));
+        connect(installButton, &QPushButton::clicked, this, [this, targetScope] {
+            enableHomeSnapshotConfigAction(targetScope);
         });
     } else if (routing == QStringLiteral("host")) {
         installButton->setToolTip(tr("Install %1 on the running host (the recovery environment that runs the filesystem check tools).").arg(suggestedPackage));
@@ -26350,7 +26849,8 @@ void MainWindow::installMissingCapabilityCellWidget(int row, const QString &sugg
 // which moves with its row). Rows without a payload keep no widget, exactly
 // like the populate path. The payload is
 // package + 0x1f + targetScope("1"/"0") + 0x1f + action ("install" /
-// "enable-config" / "enable-full"; a legacy two-field payload defaults to
+// "enable-config" / "enable-full" / the D10 home twins "enable-config-home" /
+// "enable-full-home"; a legacy two-field payload defaults to
 // "install") + 0x1f + routing ("host" or empty; empty = the row's scope).
 void MainWindow::reattachCapabilityActionCells()
 {

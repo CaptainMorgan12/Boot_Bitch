@@ -3836,4 +3836,300 @@ chmod 0755 "$f6b_root/home"
 grep -Fq 'Repair change status accounts: changed' <<<"$f6b_walk_out" \
     || { echo 'FAIL: F6 failed mid-apply lost the pre-apply change evidence' >&2; printf '%s\n' "$f6b_walk_out" >&2; exit 1; }
 
+# ---------------------------------------------------------------------------
+# D10 (the home Enable, target scope) + D7 (the home cancel, target scope) +
+# the F6 sibling-store content-recovery wiring (the 2026-12-05 round).  The
+# store-location ruling: the enable creates the top-level SIBLING store
+# (<home>-snapshots, OUTSIDE /home) so the home snapshots SURVIVE a home
+# deletion — the F6 backup-source resolution lists them as the backup-first
+# source while the HOME SUBVOLUME IS ABSENT (the deletion-then-recover
+# string the user asked for).
+# ---------------------------------------------------------------------------
+d10_top_root=""
+cleanup_d10() { [[ -n "$d10_top_root" ]] && rm -rf -- "$d10_top_root"; }
+trap 'cleanup_f6_census; cleanup_f6_verdict; cleanup_f6b; cleanup_d10' EXIT
+d10_top_root="$(mktemp -d)"
+d10_root="$d10_top_root/root"
+d10_top="$d10_top_root/top"
+
+# The shared target-scope stub environment for the enable/cancel verbs (the
+# chroot transport is the F6 prologue pattern: run_selected_chroot dispatches
+# the mocked snapper; the mount family logs to the sandbox command log).
+d10_env()
+{
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    RUNNING_HOST_MODE=0
+    TARGET_DISK=/dev/fixture-disk
+    ROOT_DEVICE=/dev/fixture-disk
+    ROOT_CANONICAL=/dev/fixture-disk
+    TARGET_ROOT="$d10_root"
+    SESSION_DIR="$d10_top_root/session"
+    mkdir -p "$SESSION_DIR"
+    SESSION_LOG="$SESSION_DIR/session.log"
+    : > "$SESSION_LOG"
+    STATE_ROOT="$d10_top_root/state"
+    MOUNTS=()
+    TARGET_DATA_MOUNTS=()
+    TARGET_PACKAGE_MANAGERS=()
+    lsblk() { printf '%s\n' "${D10_FSTYPE:-btrfs}"; }
+    mountpoint() { return 1; }
+    pgrep() { return 1; }
+    # The no-channel shape: the CLI verb is itself the explicit intent (the
+    # round-134 no-channel rule — the read-only preflights stay the gate).
+    shell_interactive_ready() { return 1; }
+    prepare_target() { :; }
+    profile_target_backends() { :; }
+    promote_target_rw() { :; }
+    prepare_host_command_guard() { :; }
+    snapshot_detect_target_root_name() { SNAPSHOT_ROOT_NAME="@"; return 0; }
+    mount_snapshot_top() { SNAPSHOT_TOP="$d10_top"; mkdir -p "$SNAPSHOT_TOP"; }
+    snapshot_home_name_from_fstab() { [[ -n "${D10_HOME_FSTAB:-}" ]] && printf '%s\n' "$D10_HOME_FSTAB"; return "${D10_HOME_FSTAB_RC:-1}"; }
+    home_scope_fstab() { [[ -n "${D10_SCOPE_FSTAB:-}" ]] && printf '%s\n' "$D10_SCOPE_FSTAB"; return "${D10_SCOPE_FSTAB_RC:-1}"; }
+    home_enable_fstab_file() { printf '%s\n' "$d10_root/etc/fstab"; }
+    home_enable_config_file() { printf '%s\n' "$d10_root/etc/snapper/configs/home"; }
+    home_enable_store_mount_path() { printf '%s\n' "$d10_root"/home"/.snapshots"; }
+    home_snapshot_snapper_config_ok() {
+        if [[ -n "${D10_HOME_CONFIG_RC:-}" && "$D10_HOME_CONFIG_RC" != 0 ]]; then
+            [[ -f "$d10_root/etc/snapper/configs/home" ]] && return 0
+            return 1
+        fi
+        return 0
+    }
+    snapshot_home_fstab_subvol() { [[ -n "${D10_FSTAB_SUBVOL:-}" ]] && printf '%s\n' "$D10_FSTAB_SUBVOL"; return "${D10_FSTAB_SUBVOL_RC:-1}"; }
+    snapshot_enable_missing_packages() { printf '%s' "${D10_MISSING:-}"; }
+    guarded_install_one_package() { return 0; }
+    target_has_executable() { return 0; }
+    mount_recorded() { printf 'mount-recorded %s\n' "$*" >> "$d10_top_root/commands.log"; return 0; }
+    mount() { printf 'mount %s\n' "$*" >> "$d10_top_root/commands.log"; return 0; }
+    umount() { printf 'umount %s\n' "$*" >> "$d10_top_root/commands.log"; return 0; }
+    run_selected_chroot() { shift 4; snapper "$@"; }
+    snapper() {
+        if [[ "${*}" == *"-c home create-config"* ]]; then
+            local cfg="$d10_root/etc/snapper/configs/home"
+            mkdir -p "$(dirname -- "$cfg")" "$d10_root"/home"/.snapshots"
+            {
+                printf 'SUBVOLUME="/home"\n'
+                printf 'FSTYPE="btrfs"\n'
+            } > "$cfg"
+            printf 'UUID=test  %s  btrfs  subvol=@home/.snapshots  0  0\n' "/home"/.snapshots >> "$d10_root/etc/fstab"
+            return "${D10_CREATE_CONFIG_RC:-0}"
+        fi
+        if [[ "${*}" == *"-c home create"* ]]; then
+            local store="$d10_root"/home"/.snapshots"
+            [[ -d "$d10_top/@home-snapshots" ]] && store="$d10_top/@home-snapshots"
+            local max=0 next
+            mkdir -p "$store"
+            max="$(find "$store" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | grep -E '^[0-9]+$' | sort -n | tail -n1 || true)"
+            [[ -z "$max" ]] && max=0
+            next=$((max + 1))
+            mkdir -p "$store/$next/snapshot"
+            {
+                printf '%s\n' '<?xml version="1.0"?>'
+                printf '%s\n' '<snapshot>'
+                printf '%s\n' '  <type>single</type>'
+                printf '%s\n' '</snapshot>'
+            } > "$store/$next/info.xml"
+            return "${D10_SNAPPER_CREATE_RC:-0}"
+        fi
+        return 0
+    }
+    btrfs() {
+        case "${1:-}" in
+            subvolume)
+                case "${2:-}" in
+                    show) [[ -d "${3:-}" ]] || return 1
+                        printf '        Creation time: 2026-09-20 12:00:00 +0000\n' ;;
+                    list) : ;;
+                    create) shift 2; mkdir -p -- "${1:-}" ;;
+                    delete) rm -rf -- "${3:-}" ;;
+                esac
+                ;;
+            inspect-internal) printf '256\n' ;;
+            property) printf 'ro=false\n' ;;
+        esac
+        return 0
+    }
+}
+d10_run() { ( d10_env; eval "$@" ); }
+build_d10_enable_fixture() {
+    rm -rf -- "$d10_root" "$d10_top" "$d10_top_root/commands.log" "$d10_top_root/state"
+    mkdir -p "$d10_root/etc" "$d10_root/home" "$d10_top/@/etc" "$d10_top/@home"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$d10_root/etc/fstab"
+}
+
+# D10-1: the target home ENABLE happy path — the chroot snapper create-config
+# + the sibling-store relocation + the fstab rewrite + the first snapshot.
+build_d10_enable_fixture
+d10_enable="$(d10_run 'D10_HOME_FSTAB=@home; D10_HOME_CONFIG_RC=1; enable_home_snapshot_config')"
+grep -Fq 'Repair change status enable-home-snapshot-config: changed' <<<"$d10_enable" \
+    || { echo 'FAIL: the target home enable did not report changed' >&2; printf '%s\n' "$d10_enable" >&2; exit 1; }
+grep -Fq 'SUBVOLUME="/home"' "$d10_root/etc/snapper/configs/home" \
+    || { echo 'FAIL: the target home enable did not write the home config' >&2; exit 1; }
+[[ -f "$d10_top/@home-snapshots/1/info.xml" && -d "$d10_top/@home-snapshots/1/snapshot" ]] \
+    || { echo 'FAIL: the target home enable did not create the sibling store with the first snapshot' >&2; exit 1; }
+[[ ! -e "$d10_root"/home"/.snapshots"/1 ]] \
+    || { echo 'FAIL: the target home enable left the nested store populated' >&2; exit 1; }
+grep -Fq 'subvol=@home-snapshots' "$d10_root/etc/fstab" \
+    || { echo 'FAIL: the target home enable fstab entry does not name the sibling store' >&2; exit 1; }
+if grep -Fq 'subvol=@home/.snapshots' "$d10_root/etc/fstab"; then
+    echo 'FAIL: the target home enable left the nested-store fstab name' >&2
+    exit 1
+fi
+grep -Fq 'subvol=@home-snapshots' "$d10_top_root/commands.log" \
+    || { echo 'FAIL: the target home enable did not mount the sibling store' >&2; exit 1; }
+
+# D10-2: the target refusal (the ext4-/home class) + the store-creation
+# revert contract (the no-silent-partial bar).
+build_d10_enable_fixture
+printf '/dev/test-root /home ext4 defaults 0 0\n' > "$d10_root/etc/fstab-ext4"
+if d10_refuse="$(d10_run "D10_HOME_FSTAB_RC=1; D10_SCOPE_FSTAB=\"$d10_root/etc/fstab-ext4\"; enable_home_snapshot_config" 2>&1)"; then
+    echo 'FAIL: the target home enable on an ext4 /home was accepted' >&2
+    exit 1
+fi
+grep -Fq 'reason:home-not-btrfs' <<<"$d10_refuse" \
+    || { echo 'FAIL: the target ext4-/home enable refusal reason is missing' >&2; printf '%s\n' "$d10_refuse" >&2; exit 1; }
+build_d10_enable_fixture
+cp -- "$d10_root/etc/fstab" "$d10_top_root/fstab.before"
+d10_revert="$(d10_run '
+    D10_HOME_FSTAB=@home
+    D10_HOME_CONFIG_RC=1
+    btrfs() {
+        case "${2:-}" in
+            show) [[ -d "${3:-}" ]] || return 1 ;;
+            create) return 1 ;;
+            delete) rm -rf -- "${3:-}" ;;
+        esac
+        return 0
+    }
+    enable_home_snapshot_config
+' 2>&1 || true)"
+grep -Fq 'Creating the home snapshot store @home-snapshots failed' <<<"$d10_revert" \
+    || { echo 'FAIL: the target store-creation failure was not reported' >&2; printf '%s\n' "$d10_revert" >&2; exit 1; }
+diff -q "$d10_top_root/fstab.before" "$d10_root/etc/fstab" >/dev/null \
+    || { echo 'FAIL: the target store-creation failure did not restore the fstab' >&2; exit 1; }
+[[ ! -e "$d10_root/etc/snapper/configs/home" ]] \
+    || { echo 'FAIL: the target store-creation failure left the created config behind' >&2; exit 1; }
+
+# D7-1: the target home CANCEL un-stage — the staged preserved home undo →
+# the preserved-home restore through the REAL restore body, the tombstone,
+# the record clear and the reboot-required clear.
+build_d10_cancel_fixture() {
+    build_d10_enable_fixture
+    rm -rf -- "$d10_top/@home"
+    mkdir -p "$d10_top/@home/.snapshots/7/snapshot" \
+        "$d10_top/@home-rollback-before-20260920-120000" \
+        "$d10_root/etc/snapper/configs"
+    printf 'STAGED\n' > "$d10_top/@home/staged-marker"
+    printf 'PRESERVED\n' > "$d10_top/@home-rollback-before-20260920-120000/preserved-marker"
+    printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$d10_root/etc/snapper/configs/home"
+    mkdir -p "$d10_top_root/state"
+    printf '2\n' > "$d10_top_root/state/staged-rollback-source._dev_fixture-disk.home"
+}
+d10_cancel_env()
+{
+    d10_env
+    snapshot_resolve_home_scope() { SNAPSHOT_HOME_NAME="@home"; SNAPSHOT_HOME_STATE="ok"; return 0; }
+}
+d10_cancel_run() { ( d10_cancel_env; eval "$@" ); }
+build_d10_cancel_fixture
+d10_cancel="$(d10_cancel_run 'D10_FSTAB_SUBVOL=@home; run_snapshots cancel --scope home')"
+grep -Fq 'HOME_ROLLBACK_CANCEL_RESULT=SUCCESS' <<<"$d10_cancel" \
+    || { echo 'FAIL: the target home cancel did not succeed' >&2; printf '%s\n' "$d10_cancel" >&2; exit 1; }
+grep -Fq 'Repair change status snapshot-rollback-home: changed' <<<"$d10_cancel" \
+    || { echo 'FAIL: the target home cancel lacks the pre-apply change evidence' >&2; printf '%s\n' "$d10_cancel" >&2; exit 1; }
+[[ "$(cat "$d10_top/@home/preserved-marker" 2>/dev/null || true)" == "PRESERVED" ]] \
+    || { echo 'FAIL: the target home cancel did not restore the preserved home' >&2; exit 1; }
+if find "$d10_top" -maxdepth 1 -type d -name '@home-rollback-failed-*' | grep -q .; then
+    d10_tomb="$(find "$d10_top" -maxdepth 1 -type d -name '@home-rollback-failed-*' | head -n1)"
+    [[ "$(cat "$d10_tomb/staged-marker" 2>/dev/null || true)" == "STAGED" ]] \
+        || { echo 'FAIL: the target home cancel tombstone does not carry the staged home' >&2; exit 1; }
+else
+    echo 'FAIL: the target home cancel did not tombstone the staged home' >&2
+    exit 1
+fi
+[[ ! -e "$d10_top_root/state/staged-rollback-source._dev_fixture-disk.home" ]] \
+    || { echo 'FAIL: the target home cancel did not clear the staged home source record' >&2; exit 1; }
+grep -Fq 'Repair reboot required clear: home-rollback' <<<"$d10_cancel" \
+    || { echo 'FAIL: the target home cancel lacks the reboot-required clear' >&2; exit 1; }
+
+# D7-2: the honest ALREADY_UNSTAGED + NOT_STAGED shapes.
+build_d10_cancel_fixture
+rm -rf -- "$d10_top/@home-rollback-before-20260920-120000"
+d10_cancel_already="$(d10_cancel_run 'D10_FSTAB_SUBVOL=@home; run_snapshots cancel --scope home 2')"
+grep -Fq 'HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED' <<<"$d10_cancel_already" \
+    || { echo 'FAIL: the already-unstaged target home cancel was not reported' >&2; printf '%s\n' "$d10_cancel_already" >&2; exit 1; }
+[[ "$(cat "$d10_top/@home/staged-marker" 2>/dev/null || true)" == "STAGED" ]] \
+    || { echo 'FAIL: the already-unstaged target home cancel mutated the home' >&2; exit 1; }
+build_d10_cancel_fixture
+rm -rf -- "$d10_top/@home-rollback-before-20260920-120000" "$d10_top_root/state/staged-rollback-source._dev_fixture-disk.home"
+d10_cancel_notstaged="$(d10_cancel_run 'D10_FSTAB_SUBVOL=@home; run_snapshots cancel --scope home')"
+grep -Fq 'HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED' <<<"$d10_cancel_notstaged" \
+    || { echo 'FAIL: the not-staged target home cancel was not reported honestly' >&2; printf '%s\n' "$d10_cancel_notstaged" >&2; exit 1; }
+
+# D10-3 (the F6 content-recovery wiring): the rung-3 backup-existence facts
+# list the SIBLING store's snapshots while the HOME SUBVOLUME IS ABSENT
+# (the deletion-then-recover model — the store survives the home).
+d10_verdict_root="$d10_top_root/verdict-root"
+d10_verdict_top="$d10_top_root/verdict-top"
+mkdir -p "$d10_verdict_root/etc" "$d10_verdict_root/home" "$d10_verdict_root/var/log" \
+    "$d10_verdict_top/@home-snapshots/9/snapshot/user"
+cat > "$d10_verdict_root/etc/passwd" <<'PASSWD'
+root:x:0:0:root:/root:/bin/bash
+user:x:1000:1000:user:/home/user:/bin/bash
+PASSWD
+d10_verdict_out="$(
+    (
+        reset_helper_state
+        trap - EXIT INT TERM HUP
+        RUNNING_HOST_MODE=0
+        TARGET_ROOT="$d10_verdict_root"
+        ROOT_CANONICAL=/dev/fixture-disk
+        SNAPSHOT_TOP="$d10_verdict_top"
+        SNAPSHOT_HOME_NAME="@home"
+        lsblk() { printf 'btrfs\n'; }
+        mountpoint() { return 0; }
+        btrfs()
+        {
+            case "${1:-}" in
+                subvolume)
+                    case "${2:-}" in
+                        list) printf 'ID 256 gen 1 top level 5 path @\nID 257 gen 1 top level 5 path @home-snapshots\n' ;;
+                        show) printf 'Creation time:\t\t2026-01-01 00:00:00 +0100\n' ;;
+                    esac
+                    ;;
+            esac
+        }
+        accounts_missing_home_census
+    )
+)"
+d10_missing_line="$(grep -E '^Missing user home: ' <<<"$d10_verdict_out" | head -n1)"
+d10_verdict_line="$(grep -E '^Missing home forensic verdict: ' <<<"$d10_verdict_out" | head -n1)"
+d10_detail="$(cut -d'|' -f2 <<<"$d10_verdict_line" | base64 -d 2>/dev/null || true)"
+grep -Fq 'Backup sources: home snapshot 9' <<<"$d10_detail" \
+    || { echo 'FAIL: the F6 rung-3 sibling-store backup facts did not list the surviving home snapshot' >&2; printf '%s\n' "$d10_detail" >&2; exit 1; }
+
+# D10-4 (the F6 walk-through): the backup-first recovery restores the
+# content from the SIBLING store while the home subvolume is absent.
+f6b_setup_root with-skel
+rm -rf -- "$f6b_top"
+mkdir -p "$f6b_top/@home-snapshots/9/snapshot/user"
+printf 'backup content\n' > "$f6b_top/@home-snapshots/9/snapshot/user/.bashrc"
+rm -rf -- "$f6b_root/session"
+mkdir -p "$f6b_root/session"
+ln -s "$f6b_top" "$f6b_root/session/snapshot-top"
+printf '%s\n' '===== Boot Bitch session 2026-12-03T09:00:00+01:00 =====' '[09:00:01] msg:fixbroken-stage|status:ok' \
+    > "$f6b_root/var/log/boot-bitch-session.log"
+F6B_BASELINE_FSTYPE=btrfs
+F6B_BASELINE_SNAP_TOP="$f6b_root/session/snapshot-top"
+f6b_answers_feed 1 y
+f6b_walk_out="$(f6b_run_walkthrough btrfs || true)"
+grep -Fq 'msg:accounts-recovered-from-backup' <<<"$f6b_walk_out" \
+    || { echo 'FAIL: F6 sibling-store backup restore outcome line missing' >&2; printf '%s\n' "$f6b_walk_out" >&2; exit 1; }
+[[ -f "$f6b_root/home/user/.bashrc" && "$(cat "$f6b_root/home/user/.bashrc")" == 'backup content' ]] \
+    || { echo 'FAIL: F6 sibling-store backup restore did not recover the content from the surviving store' >&2; exit 1; }
+grep -Fq 'Source: home snapshot 9 (created' "$f6b_prompt_log" \
+    || { echo 'FAIL: F6 sibling-store CONFIRM does not name the surviving home-store snapshot' >&2; cat "$f6b_prompt_log" >&2; exit 1; }
+unset F6B_BASELINE_FSTYPE F6B_BASELINE_SNAP_TOP
+
 echo "PASS: chroot shell helper contract is wired and ordinary commands are accepted."

@@ -232,14 +232,14 @@ MAP_FILE="$ROOT_DIR/data/repair-diagnostic-map.tsv"
 # (1) Golden full-file checksum: a map edit must deliberately re-baseline this
 # contract (the "checksum/content assertion" lock).
 MAP_SHA="$(sha256sum "$MAP_FILE" | awk '{print $1}')"
-[[ "$MAP_SHA" == 'bf0074ff01709958393545f751d0a2b93adc016c952dba0001a8d80b404cf6c3' ]] \
+[[ "$MAP_SHA" == '572a3e8906bcbf38dd7a7dace2dfcef765e48fab65fadde20415fc311f335e4a' ]] \
     || fail "repair-diagnostic-map.tsv sha256 $MAP_SHA != the golden checksum (a map change must update the parity contract)"
 
 # (2) Golden data-row content: every row key in the locked order (the row
 # content is asserted row-by-row below so a drift names the exact row).
 MAP_ROWS="$(grep -vE '^#|^[[:space:]]*$' "$MAP_FILE")"
 [[ -n "$MAP_ROWS" ]] || fail "repair-diagnostic-map.tsv carries no data rows"
-GOLDEN_ROW_COUNT=81
+GOLDEN_ROW_COUNT=83
 [[ "$(printf '%s\n' "$MAP_ROWS" | wc -l)" -eq "$GOLDEN_ROW_COUNT" ]] \
     || fail "repair-diagnostic-map.tsv row count changed (expected $GOLDEN_ROW_COUNT)"
 
@@ -259,6 +259,8 @@ install-target-package	package	package backend usage capabilities display
 install-host-package	package	package backend usage capabilities display
 enable-snapshot-config	-	package backend usage btrfs capabilities
 enable-host-snapshot-config	-	package backend usage btrfs capabilities
+enable-home-snapshot-config	-	package backend usage btrfs capabilities environment
+enable-host-home-snapshot-config	-	package backend usage btrfs capabilities environment
 dkms	kernel	kernel
 display	display	display
 display-manager	display	display

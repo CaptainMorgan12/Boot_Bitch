@@ -163,6 +163,12 @@ case "${1:-}" in
             delete)
                 rm -rf -- "${3:-}"
                 ;;
+            create)
+                # D10: the home-enable store creation (the real tool creates
+                # a subvolume; the sandbox stands in with a directory).
+                shift 2
+                mkdir -p -- "${1:-}"
+                ;;
         esac
         ;;
     property)
@@ -214,11 +220,30 @@ snapper() {
     if [[ "\${*}" == *--no-dbus*list* && "\${FAKE_SNAPPER_LIST_RC:-0}" != 0 ]]; then
         return "\$FAKE_SNAPPER_LIST_RC"
     fi
+    # D10: the home-enable create-config mock — writes the fixture config
+    # file, creates the NESTED home store (the real tool's placement) and
+    # appends the nested-store fstab entry (the relocation step rewrites
+    # it).
+    if [[ "\${*}" == *"-c home create-config"* ]]; then
+        local cfg="$sandbox/etc-snapper/home"
+        mkdir -p "\$(dirname -- "\$cfg")" "$sandbox/home"/.snapshots
+        {
+            printf 'SUBVOLUME="/home"\n'
+            printf 'FSTYPE="btrfs"\n'
+        } > "\$cfg"
+        printf 'UUID=test  %s  btrfs  subvol=@home/.snapshots  0  0\n' "/home"/.snapshots >> "$sandbox/fstab"
+        return "\${FAKE_HOME_CREATE_CONFIG_RC:-0}"
+    fi
     # F5 B1 (P4): the home create/delete mock — writes/removes the fixture
     # fixture home store (the sandbox home directory's .snapshots) the way
     # the real snapper would.
     if [[ "\${*}" == *"-c home create"* ]]; then
-        local store="$sandbox/home"/.snapshots max=0 next
+        # D10: when the sibling store exists (the enable's location) the mock
+        # writes there (the real snapper writes through the /home store
+        # mountpoint); otherwise the sandbox home store (the F5 shape).
+        local store="$sandbox/home"/.snapshots
+        [[ -d "$sandbox/top/@home-snapshots" ]] && store="$sandbox/top/@home-snapshots"
+        local max=0 next
         mkdir -p "\$store"
         max="\$(find "\$store" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | grep -E '^[0-9]+$' | sort -n | tail -n1 || true)"
         [[ -z "\$max" ]] && max=0
@@ -269,7 +294,16 @@ host_snapshot_snapper_config_ok() { return "\${FAKE_SNAPPER_CONFIG_RC:-0}"; }
 # F5 P1: the home-scope detection seams.  The real bodies read the live
 # /etc/snapper/configs/home, /etc/fstab and findmnt — the contract fixture
 # pins them (the store-path ladder step runs for real against the fixture).
-home_snapshot_snapper_config_ok() { return "\${FAKE_HOME_CONFIG_RC:-0}"; }
+home_snapshot_snapper_config_ok() {
+    if [[ -n "\${FAKE_HOME_CONFIG_RC:-}" && "\${FAKE_HOME_CONFIG_RC:-}" != 0 ]]; then
+        # D10: the enable's create-config lands the fixture config — the
+        # post-proof then reads the REAL gate state (the stub flips when the
+        # config file exists).
+        [[ -f "$sandbox/etc-snapper/home" ]] && return 0
+        return 1
+    fi
+    return 0
+}
 snapshot_home_name_from_fstab() {
     [[ -n "\${FAKE_HOME_FSTAB:-}" ]] && printf '%s\n' "\$FAKE_HOME_FSTAB"
     return "\${FAKE_HOME_FSTAB_RC:-1}"
@@ -278,6 +312,20 @@ snapshot_home_name_from_live_mount() {
     [[ -n "\${FAKE_HOME_MOUNT:-}" ]] && printf '%s\n' "\$FAKE_HOME_MOUNT"
     return "\${FAKE_HOME_MOUNT_RC:-1}"
 }
+# D10: the home enable's scope-side path seams — the real bodies read/write
+# the LIVE /etc/fstab + /etc/snapper/configs/home, which the contract must
+# never touch; the fixture pins them to the sandbox.
+home_enable_fstab_file() { printf '%s\n' "$sandbox/fstab"; }
+home_enable_config_file() { printf '%s\n' "$sandbox/etc-snapper/home"; }
+home_enable_store_mount_path() { printf '%s\n' "$sandbox/home"/.snapshots; }
+# D10: the /home-subvolume feasibility probe's fstab-file seam — the real
+# home_scope_fstab prints the scope's fstab FILE PATH (the probe reads the
+# file); the fixture pins it to a sandbox file.
+home_scope_fstab() {
+    [[ -n "\${FAKE_HOME_SCOPE_FSTAB:-}" ]] && printf '%s\n' "\$FAKE_HOME_SCOPE_FSTAB"
+    return "\${FAKE_HOME_SCOPE_FSTAB_RC:-1}"
+}
+profile_target_backends() { :; }
 # F5 B1 (P4): the live home store path seam — the sandbox store stands in
 # for the live home store path (the real body probes the live /home, which the
 # contract must never touch).
@@ -971,14 +1019,22 @@ if grep -q '^reason:' <<<"$home_probe_avail"; then
     exit 1
 fi
 build_home_host_fixture
-home_probe_noconfig="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_CONFIG_RC=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+home_probe_noconfig="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_CONFIG_RC=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
 grep -Fq 'reason:no-snapper-home-config' <<<"$home_probe_noconfig" \
     || { echo 'FAIL: the no-config host home probe reason is missing' >&2; printf '%s\n' "$home_probe_noconfig" >&2; exit 1; }
 build_home_host_fixture
 rm -rf -- "$sandbox/top/@home"
-home_probe_nameless="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+home_probe_nameless="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=home; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
 grep -Fq 'reason:home-config-name-unknown' <<<"$home_probe_nameless" \
-    || { echo 'FAIL: the unknown-name host home probe reason is missing' >&2; printf '%s\n' "$home_probe_nameless" >&2; exit 1; }
+    || { echo 'FAIL: the contradicting-name host home probe reason is missing' >&2; printf '%s\n' "$home_probe_nameless" >&2; exit 1; }
+# D10 (the Sparky ext4-home honesty): a /home entry that resolves no Btrfs
+# subvolume names the honest non-enable-able reason, never the misleading
+# no-snapper-home-config.
+build_home_host_fixture
+printf '/dev/test-root /home ext4 defaults 0 0\n' > "$sandbox/home-fstab-ext4"
+home_probe_ext4="$(run_harness "RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; FAKE_HOME_SCOPE_FSTAB=\"$sandbox/home-fstab-ext4\"; host_home_snapshot_rollback_unavailable_reason" 2>&1 || true)"
+grep -Fq 'reason:home-not-btrfs' <<<"$home_probe_ext4" \
+    || { echo 'FAIL: the ext4-/home host home probe did not name the honest reason' >&2; printf '%s\n' "$home_probe_ext4" >&2; exit 1; }
 build_home_host_fixture
 home_probe_nostore="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
 grep -Fq 'reason:no-home-snapshot-store' <<<"$home_probe_nostore" \
@@ -1349,6 +1405,257 @@ run_harness "home_fstab_entry_pins_subvolid_of_file '$scratch_fstab'" \
 printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$scratch_fstab"
 [[ -z "$(run_harness "home_fstab_entry_subvol_of_file '$scratch_fstab'" || true)" ]] \
     || { echo 'FAIL: a missing /home entry resolved a subvolume name' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 2h. D10 (the home Enable, the 2026-12-05 store-location ruling): the
+#     guarded enable-host-home-snapshot-config flow drives the REAL body —
+#     the config, the top-level SIBLING store (<home>-snapshots, OUTSIDE
+#     /home), the fstab rewrite (backup-first), the transaction mount and
+#     the FIRST snapshot with the info.xml-count post-proof.  The round-5
+#     behavioral shapes: the happy path vs the refusals vs the revert
+#     contract, plus the store-location A/B (the sibling store admitted;
+#     the historical nested store stays the B control).
+# ---------------------------------------------------------------------------
+home_enable_env='FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_CONFIG_RC=1; run_host_command_isolated() { shift 4; snapper "$@"; }'
+build_home_enable_fixture() {
+    build_home_host_fixture
+    # The fresh pre-enable state: NO home config/store (the F5 fixture's
+    # store-rides-home shape is removed — the enable creates the sibling).
+    rm -rf -- "$sandbox/top/@home/.snapshots" "$sandbox/home"/.snapshots
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$sandbox/fstab"
+    rm -rf -- "$sandbox/etc-snapper"
+    rm -rf -- "$sandbox/top/@home-snapshots"
+}
+
+# 2h-1: the happy path — the complete enablement lands: the config, the
+# sibling store with the first snapshot, the rewritten fstab entry (never
+# the nested shape), the transaction mount and the changed status.  The
+# A/B store-location shape: the sibling store EXISTS and the nested store is
+# gone (the relocation).
+build_home_enable_fixture
+home_enable="$(run_harness "$home_enable_env; enable_host_home_snapshot_config")"
+grep -Fq 'Repair change status enable-host-home-snapshot-config: changed' <<<"$home_enable" \
+    || { echo 'FAIL: the host home enable did not report changed' >&2; printf '%s\n' "$home_enable" >&2; exit 1; }
+grep -Fq 'SUBVOLUME="/home"' "$sandbox/etc-snapper/home" \
+    || { echo 'FAIL: the host home enable did not write the home config' >&2; exit 1; }
+grep -Fq 'FSTYPE="btrfs"' "$sandbox/etc-snapper/home" \
+    || { echo 'FAIL: the host home enable config lacks the btrfs FSTYPE' >&2; exit 1; }
+[[ -f "$sandbox/top/@home-snapshots/1/info.xml" && -d "$sandbox/top/@home-snapshots/1/snapshot" ]] \
+    || { echo 'FAIL: the host home enable did not create the sibling store with the first snapshot' >&2; exit 1; }
+[[ ! -e "$sandbox/home"/.snapshots/1 ]] \
+    || { echo 'FAIL: the host home enable left the nested store populated (the relocation must empty it)' >&2; exit 1; }
+grep -Fq "/home"/.snapshots "$sandbox/fstab" \
+    || { echo 'FAIL: the host home enable did not write the home-store fstab entry' >&2; exit 1; }
+grep -Fq 'subvol=@home-snapshots' "$sandbox/fstab" \
+    || { echo 'FAIL: the host home enable fstab entry does not name the sibling store' >&2; exit 1; }
+if grep -Fq 'subvol=@home/.snapshots' "$sandbox/fstab"; then
+    echo 'FAIL: the host home enable left the nested-store fstab name (the relocation did not rewrite it)' >&2
+    exit 1
+fi
+grep -Fq 'subvol=@home-snapshots' "$sandbox/commands.log" \
+    || { echo 'FAIL: the host home enable did not mount the sibling store at the home-store mountpoint' >&2; exit 1; }
+# The root store stays untouched.
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the host home enable disturbed the root store' >&2; exit 1; }
+
+# 2h-1b (the store-location A/B, round 5): the sibling-store ENUMERATION arm
+# — a scope whose home store is the D10 sibling store lists the home rows
+# through the REAL bodies (the B control — the historical nested-store
+# enumeration — is the 2e coverage).
+build_home_host_fixture
+mkdir -p "$sandbox/top/@home-snapshots/9/snapshot/etc"
+cat > "$sandbox/top/@home-snapshots/9/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>home store snapshot (sibling store)</description>
+</snapshot>
+XML
+rm -rf -- "$sandbox/top/@home/.snapshots" "$sandbox/home"/.snapshots
+sibling_list="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_FSTAB_SUBVOL=@home; run_host_snapshots list')"
+sibling_rows="$(grep -c 'SNAPSHOT' <<<"$sibling_list" || true)"
+[[ "$sibling_rows" -ge 1 ]] \
+    || { echo 'FAIL: the sibling-store home list emitted no rows' >&2; printf '%s\n' "$sibling_list" >&2; exit 1; }
+grep -Fq 'aG9tZQ==' <<<"$sibling_list" \
+    || { echo 'FAIL: the sibling-store home rows are not scope-tagged home' >&2; printf '%s\n' "$sibling_list" >&2; exit 1; }
+grep -Fq "$(printf '%s' '@home-snapshots/9/snapshot' | base64)" <<<"$sibling_list" \
+    || { echo 'FAIL: the sibling-store home row does not resolve the sibling path' >&2; printf '%s\n' "$sibling_list" >&2; exit 1; }
+
+# 2h-2: the decline — nothing is created or changed (the round-134 honest
+# skipped shape).
+build_home_enable_fixture
+home_enable_decline="$(run_harness "$home_enable_env; confirm_home_snapshot_config_enable() { return 1; }; enable_host_home_snapshot_config")"
+grep -Fq 'Repair change status enable-host-home-snapshot-config: unchanged|reason:snapshot-config-declined' <<<"$home_enable_decline" \
+    || { echo 'FAIL: the host home enable decline was not reported honestly' >&2; printf '%s\n' "$home_enable_decline" >&2; exit 1; }
+[[ ! -e "$sandbox/etc-snapper/home" ]] \
+    || { echo 'FAIL: the host home enable decline still wrote the config' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@home-snapshots" ]] \
+    || { echo 'FAIL: the host home enable decline still created the sibling store' >&2; exit 1; }
+if grep -Fq "/home"/.snapshots "$sandbox/fstab"; then
+    echo 'FAIL: the host home enable decline still touched the fstab' >&2
+    exit 1
+fi
+
+# 2h-3: the honest refusals (the Sparky ext4-home class + the
+# no-separate-subvolume class + the pre-existing store never merged).
+home_enable_refuse() {
+    local label="$1" code="$2" needle="$3" output
+    build_home_enable_fixture
+    if output="$(run_harness "$code" 2>&1)"; then
+        echo "FAIL: $label was accepted" >&2
+        printf '%s\n' "$output" >&2
+        exit 1
+    fi
+    grep -Fq "$needle" <<<"$output" \
+        || { echo "FAIL: $label refusal reason is missing '$needle'" >&2; printf '%s\n' "$output" >&2; exit 1; }
+}
+home_enable_refuse 'the home enable on a non-Btrfs /home' \
+    "printf '/dev/test-root /home ext4 defaults 0 0\n' > \"$sandbox/home-fstab-ext4\"; FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; FAKE_HOME_SCOPE_FSTAB=\"$sandbox/home-fstab-ext4\"; enable_host_home_snapshot_config" \
+    'reason:home-not-btrfs'
+home_enable_refuse 'the home enable without a separate home subvolume' \
+    "rm -rf \"$sandbox/top/@home\"; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; enable_host_home_snapshot_config" \
+    'reason:home-not-a-subvolume'
+home_enable_refuse 'the home enable with a pre-existing store and no config' \
+    "mkdir -p \"$sandbox/top/@home/.snapshots\"; FAKE_HOME_CONFIG_RC=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; enable_host_home_snapshot_config" \
+    'reason:snapshot-store-exists'
+
+# 2h-4: the already-enabled unchanged state — a proven config + sibling
+# store + snapshot reports the honest unchanged status with no mutation.
+build_home_enable_fixture
+mkdir -p "$sandbox/top/@home-snapshots/5/snapshot"
+cat > "$sandbox/top/@home-snapshots/5/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>initial snapshot</description>
+</snapshot>
+XML
+home_enable_unchanged="$(run_harness "$home_enable_env; FAKE_HOME_CONFIG_RC=0; enable_host_home_snapshot_config")"
+grep -Fq 'Repair change status enable-host-home-snapshot-config: unchanged|reason:config-already-exists' <<<"$home_enable_unchanged" \
+    || { echo 'FAIL: the already-enabled host home state did not report the honest unchanged status' >&2; printf '%s\n' "$home_enable_unchanged" >&2; exit 1; }
+[[ ! -e "$sandbox/top/@home-snapshots/6" ]] \
+    || { echo 'FAIL: the already-enabled host home enable still created a snapshot' >&2; exit 1; }
+
+# 2h-5: the revert contract (the no-silent-partial bar) — a store-creation
+# failure restores the fstab and removes what THIS verb created.
+build_home_enable_fixture
+cp -- "$sandbox/fstab" "$sandbox/fstab.before"
+home_enable_revert="$(run_harness "$home_enable_env; btrfs() { case \"\${2:-}\" in show) [[ -d \"\${3:-}\" ]] || return 1 ;; create) return \"\${FAKE_BTRFS_CREATE_RC:-1}\" ;; delete) rm -rf -- \"\${3:-}\" ;; esac; return 0; }; FAKE_BTRFS_CREATE_RC=1; enable_host_home_snapshot_config" 2>&1 || true)"
+grep -Fq 'Creating the home snapshot store @home-snapshots failed' <<<"$home_enable_revert" \
+    || { echo 'FAIL: the store-creation failure was not reported' >&2; printf '%s\n' "$home_enable_revert" >&2; exit 1; }
+diff -q "$sandbox/fstab.before" "$sandbox/fstab" >/dev/null \
+    || { echo 'FAIL: the store-creation failure did not restore the fstab' >&2; exit 1; }
+[[ ! -e "$sandbox/etc-snapper/home" ]] \
+    || { echo 'FAIL: the store-creation failure left the created config behind' >&2; exit 1; }
+
+# 2h-6: the first-snapshot post-proof failure (the info.xml-count gate) —
+# the revert restores the fstab + removes the store/config.
+build_home_enable_fixture
+cp -- "$sandbox/fstab" "$sandbox/fstab.before"
+home_enable_countfail="$(run_harness "$home_enable_env; FAKE_HOME_SNAPPER_CREATE_RC=1; enable_host_home_snapshot_config" 2>&1 || true)"
+grep -Fq 'snapper failed to create the first home snapshot' <<<"$home_enable_countfail" \
+    || { echo 'FAIL: the first-snapshot failure was not reported' >&2; printf '%s\n' "$home_enable_countfail" >&2; exit 1; }
+diff -q "$sandbox/fstab.before" "$sandbox/fstab" >/dev/null \
+    || { echo 'FAIL: the first-snapshot failure did not restore the fstab' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@home-snapshots" && ! -e "$sandbox/etc-snapper/home" ]] \
+    || { echo 'FAIL: the first-snapshot failure left the created store/config behind' >&2; exit 1; }
+
+# 2h-7: the config-write failure (the create-config refuses) — the revert
+# contract with no partial config.
+build_home_enable_fixture
+home_enable_cfgfail="$(run_harness "$home_enable_env; FAKE_HOME_CREATE_CONFIG_RC=1; enable_host_home_snapshot_config" 2>&1 || true)"
+grep -Fq 'create-config -c home failed' <<<"$home_enable_cfgfail" \
+    || { echo 'FAIL: the create-config failure was not reported' >&2; printf '%s\n' "$home_enable_cfgfail" >&2; exit 1; }
+[[ ! -e "$sandbox/top/@home-snapshots" ]] \
+    || { echo 'FAIL: the create-config failure left the sibling store behind' >&2; exit 1; }
+
+# 2h-8: the config-exists-without-store shape — the enable skips the
+# create-config and APPENDS the store fstab entry (the pre-D10 config with a
+# deleted store), then completes.
+build_home_enable_fixture
+mkdir -p "$sandbox/etc-snapper"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/etc-snapper/home"
+home_enable_append="$(run_harness "$home_enable_env; FAKE_HOME_CONFIG_RC=0; enable_host_home_snapshot_config")"
+grep -Fq 'Repair change status enable-host-home-snapshot-config: changed' <<<"$home_enable_append" \
+    || { echo 'FAIL: the config-exists home enable did not complete via the append path' >&2; printf '%s\n' "$home_enable_append" >&2; exit 1; }
+grep -Fq 'subvol=@home-snapshots' "$sandbox/fstab" \
+    || { echo 'FAIL: the append path did not write the sibling-store fstab entry' >&2; exit 1; }
+[[ -f "$sandbox/top/@home-snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the append path did not create the first snapshot' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 2i. D7 (the home cancel): the guarded host-snapshots cancel --scope home
+#     un-stage — the staged <home>-rollback-before-* state → the preserved
+#     home restored through the REAL preserved-home restore body, the
+#     tombstone, the record clear and the honest ALREADY_UNSTAGED /
+#     NOT_STAGED / DECLINED shapes.
+# ---------------------------------------------------------------------------
+build_home_cancel_fixture() {
+    local top="$sandbox/top"
+    build_home_host_fixture
+    rm -rf -- "$top/@home"
+    mkdir -p "$top/@home/.snapshots/2/snapshot/etc" \
+        "$top/@home-rollback-before-20260920-120000"
+    printf 'STAGED\n' > "$top/@home/staged-marker"
+    printf 'PRESERVED\n' > "$top/@home-rollback-before-20260920-120000/preserved-marker"
+    mkdir -p "$sandbox/state"
+    printf '2\n' > "$sandbox/state/staged-rollback-source._dev_test-root.home"
+}
+home_cancel_env='FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_FSTAB_SUBVOL=@home'
+
+# 2i-1: the staged un-stage — the CONFIRM (no channel -> proceed), the
+# pre-apply change evidence, the restored preserved home, the tombstone,
+# the record clear + the reboot-required clear.
+build_home_cancel_fixture
+home_cancel="$(run_harness "$home_cancel_env; run_host_snapshots cancel --scope home")"
+grep -Fq 'HOME_ROLLBACK_CANCEL_RESULT=SUCCESS' <<<"$home_cancel" \
+    || { echo 'FAIL: the host home cancel did not succeed' >&2; printf '%s\n' "$home_cancel" >&2; exit 1; }
+grep -Fq 'Repair change status snapshot-rollback-home: changed' <<<"$home_cancel" \
+    || { echo 'FAIL: the host home cancel lacks the pre-apply change evidence' >&2; printf '%s\n' "$home_cancel" >&2; exit 1; }
+grep -Fq 'Repair reboot required clear: home-rollback' <<<"$home_cancel" \
+    || { echo 'FAIL: the host home cancel lacks the reboot-required clear' >&2; printf '%s\n' "$home_cancel" >&2; exit 1; }
+[[ "$(cat "$sandbox/top/@home/preserved-marker" 2>/dev/null || true)" == "PRESERVED" ]] \
+    || { echo 'FAIL: the host home cancel did not restore the preserved home' >&2; exit 1; }
+if find "$sandbox/top" -maxdepth 1 -type d -name '@home-rollback-failed-*' | grep -q .; then
+    tombstone="$(find "$sandbox/top" -maxdepth 1 -type d -name '@home-rollback-failed-*' | head -n1)"
+    [[ "$(cat "$tombstone/staged-marker" 2>/dev/null || true)" == "STAGED" ]] \
+        || { echo 'FAIL: the host home cancel tombstone does not carry the staged home' >&2; exit 1; }
+else
+    echo 'FAIL: the host home cancel did not tombstone the staged home' >&2
+    exit 1
+fi
+[[ ! -e "$sandbox/state/staged-rollback-source._dev_test-root.home" ]] \
+    || { echo 'FAIL: the host home cancel did not clear the staged home source record' >&2; exit 1; }
+
+# 2i-2: the decline — the staging stays in effect, nothing moved.
+build_home_cancel_fixture
+home_cancel_decline="$(run_harness "$home_cancel_env; confirm_home_rollback_cancel() { return 1; }; run_host_snapshots cancel --scope home")"
+grep -Fq 'HOME_ROLLBACK_CANCEL_RESULT=DECLINED' <<<"$home_cancel_decline" \
+    || { echo 'FAIL: the host home cancel decline was not reported' >&2; printf '%s\n' "$home_cancel_decline" >&2; exit 1; }
+[[ -d "$sandbox/top/@home-rollback-before-20260920-120000" ]] \
+    || { echo 'FAIL: the host home cancel decline consumed the preserved home undo' >&2; exit 1; }
+[[ "$(cat "$sandbox/top/@home/staged-marker" 2>/dev/null || true)" == "STAGED" ]] \
+    || { echo 'FAIL: the host home cancel decline moved the staged home' >&2; exit 1; }
+
+# 2i-3: the idempotent ALREADY_UNSTAGED truth — the record + a canonical
+# home + no preserved undo reports success with NO mutation.
+build_home_cancel_fixture
+rm -rf -- "$sandbox/top/@home-rollback-before-20260920-120000"
+home_cancel_already="$(run_harness "$home_cancel_env; run_host_snapshots cancel --scope home 2")"
+grep -Fq 'HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED' <<<"$home_cancel_already" \
+    || { echo 'FAIL: the already-unstaged home cancel was not reported' >&2; printf '%s\n' "$home_cancel_already" >&2; exit 1; }
+[[ "$(cat "$sandbox/top/@home/staged-marker" 2>/dev/null || true)" == "STAGED" ]] \
+    || { echo 'FAIL: the already-unstaged home cancel mutated the home' >&2; exit 1; }
+[[ ! -e "$sandbox/state/staged-rollback-source._dev_test-root.home" ]] \
+    || { echo 'FAIL: the already-unstaged home cancel did not clear the stale record' >&2; exit 1; }
+
+# 2i-4: the genuinely unknown state — no undo, no record, no artifact: the
+# honest NOT_STAGED refusal.
+build_home_cancel_fixture
+rm -rf -- "$sandbox/top/@home-rollback-before-20260920-120000" "$sandbox/state/staged-rollback-source._dev_test-root.home"
+home_cancel_notstaged="$(run_harness "$home_cancel_env; run_host_snapshots cancel --scope home")"
+grep -Fq 'HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED' <<<"$home_cancel_notstaged" \
+    || { echo 'FAIL: the not-staged home cancel was not reported honestly' >&2; printf '%s\n' "$home_cancel_notstaged" >&2; exit 1; }
 
 # ---------------------------------------------------------------------------
 # 3. Plan succeeds only after every check and creates nothing.

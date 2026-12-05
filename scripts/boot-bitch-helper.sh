@@ -1130,15 +1130,17 @@ Usage:
   $PROGRAM_NAME config-write <target-disk> <root-device> <config-key> --content-file <path> --content-owner <uid>
   $PROGRAM_NAME config-write <target-disk> <root-device> <config-key> <content>   (deprecated argv transport)
   $PROGRAM_NAME snapshots    <target-disk> <root-device> <list|inspect|plan|rollback|create|delete|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
-                           (list/inspect/plan/rollback/create/delete accept an optional --scope root|home selector)
+                           (list/inspect/plan/rollback/create/delete/cancel accept an optional --scope root|home selector)
   $PROGRAM_NAME host-snapshots <host-disk> <root-device> <list|inspect|plan|rollback|create|delete|cancel> [snapshot-id|<root>-rollback-before-<stamp>]
-                           (list/inspect/plan/rollback/create/delete accept an optional --scope root|home selector)
+                           (list/inspect/plan/rollback/create/delete/cancel accept an optional --scope root|home selector)
   $PROGRAM_NAME repair       <target-disk> <root-device> <stage> [stage ...]
   $PROGRAM_NAME host-repair  <host-disk> <root-device> <stage> [stage ...]
   $PROGRAM_NAME install-target-package <target-disk> <root-device> <package> [package ...]
   $PROGRAM_NAME install-host-package <host-disk> <root-device> <package> [package ...]
   $PROGRAM_NAME enable-snapshot-config <target-disk> <root-device>
   $PROGRAM_NAME enable-host-snapshot-config <host-disk> <root-device>
+  $PROGRAM_NAME enable-home-snapshot-config <target-disk> <root-device>
+  $PROGRAM_NAME enable-host-home-snapshot-config <host-disk> <root-device>
   $PROGRAM_NAME host-reboot  <host-disk> <root-device>
   $PROGRAM_NAME host-validate <host-disk> <root-device>
   $PROGRAM_NAME host-diagnose <host-disk> <root-device> <diagnostic|all>
@@ -13885,6 +13887,33 @@ snapshot_enable_side_channels()
     fi
 }
 
+# D10 (the home Enable): the FULL-ENABLE side-channels for the /home
+# snapshot-rollback capability row — the home-style twins of the root row's
+# channels (`snapshot-enable-packages-home` names the complete derived
+# package set for the Packages column + proves every missing piece present
+# in the scope's own repositories; `snapshot-config-enableable-home` is
+# added only when the packages are all present — the Enable label).  The
+# SEPARATE key pair keeps the home row's channels from ever colliding with
+# the root row's (both scopes emit both pairs).  Either way ONE guarded
+# full-enable verb runs the whole enablement.
+home_enable_side_channels()
+{
+    local full_set="${1:-}" missing="$2" pkg verdict=available
+    [[ -n "$full_set" ]] || return 0
+    if [[ -n "$missing" ]]; then
+        for pkg in $missing; do
+            if ! target_package_available "$pkg"; then
+                verdict=unavailable
+                break
+            fi
+        done
+    fi
+    printf 'Repair capability evidence snapshot-enable-packages-home: %s|%s\n' "$full_set" "$verdict"
+    if [[ -z "$missing" ]]; then
+        printf 'Repair capability evidence snapshot-config-enableable-home: available\n'
+    fi
+}
+
 # enable-snapshot-config verb: the FULL snapshot enablement on the selected
 # repair target — install the missing prerequisite packages (snapper and/or
 # btrfs-progs when the target lacks them, through the guarded package
@@ -14151,6 +14180,511 @@ enable_host_snapshot_config()
 
     repair_change_status enable-host-snapshot-config changed
     msg_log snapshot-enable-complete "$ROOT_DEVICE"
+}
+
+# ---------------------------------------------------------------------------
+# D10 (the home Enable — the 2026-12-05 store-location ruling): the guarded
+# FULL home-snapshot enablement for the /home capability row.  The verbs
+# mirror the round-142/143 root enable ladder parameterized by the home
+# config: the missing packages (snapper + btrfs-progs, derived from the
+# scope's own executables), the /etc/snapper/configs/home configuration
+# through the scope's OWN snapper (`snapper --no-dbus -c home create-config
+# /home`), the snapshot store OUTSIDE /home (the top-level sibling
+# <home>-snapshots subvolume mounted at the /home store mountpoint through a dedicated
+# fstab entry — the store survives a home deletion AND a root rollback, the
+# F6 content-recovery narrative), and the FIRST snapshot.  ONE round-134
+# CONFIRM names the whole flow; the read-only preflights (Btrfs root, the
+# /home-subvolume feasibility, the pre-existing state) run first.  The
+# honest refusals: a non-Btrfs /home (home-not-btrfs, the Sparky LUKS2-ext4
+# class), a /home that is not a separate Btrfs subvolume
+# (home-not-a-subvolume), a missing /home fstab entry
+# (home-fstab-entry-missing), a pre-existing store without a config (never
+# merged) and the proven config+store+snapshot state (unchanged).  Every
+# post-create failure reverts the fstab edit, detaches the transaction mount
+# and deletes what THIS verb created (the no-silent-partial contract).
+# ---------------------------------------------------------------------------
+
+# The home enable's scope-side paths (the mounted root's copy on the target,
+# the live files on the running host).
+home_enable_config_file()
+{
+    if (( RUNNING_HOST_MODE == 1 )); then
+        printf '%s\n' "/etc/snapper/configs/home"
+    else
+        printf '%s\n' "${TARGET_ROOT:-}/etc/snapper/configs/home"
+    fi
+}
+
+home_enable_fstab_file()
+{
+    if (( RUNNING_HOST_MODE == 1 )); then
+        printf '%s\n' "/etc/fstab"
+    else
+        printf '%s\n' "${TARGET_ROOT:-}/etc/fstab"
+    fi
+}
+
+home_enable_store_mount_path()
+{
+    if (( RUNNING_HOST_MODE == 1 )); then
+        printf '%s\n' "/home"/.snapshots
+    else
+        printf '%s\n' "${TARGET_ROOT:-}"/home"/.snapshots"
+    fi
+}
+
+# D10: the snapshot count of the resolved HOME store — the store-aware
+# snapshot_store_snapshot_count twin (the sibling store's content is the
+# <id> dirs directly; the nested store's the <id> dirs under .snapshots).
+home_store_snapshot_count()
+{
+    local home_name="${1:-}" base="" count
+    base="$(snapshot_home_store_base "$home_name" 2>/dev/null)" || { printf '0\n'; return 0; }
+    count="$(find "$base" -mindepth 2 -maxdepth 2 -type f -name info.xml 2>/dev/null | wc -l)"
+    [[ "$count" =~ ^[0-9]+$ ]] || return 1
+    printf '%s\n' "$count"
+}
+
+# The fstab home-store entry write (the REWRITE shape when snapper's
+# create-config appended the nested-store entry; the APPEND shape when a
+# pre-existing config had no entry).  Backup-first: the caller keeps $3 as
+# the backup copy and restores it on failure.  Bounded sed on the
+# exact-mountpoint line, the subvol= option only; the post-proof re-reads
+# the entry naming the sibling store.
+home_enable_fstab_write_store()
+{
+    local fstab="$1" store_name="$2" backup="$3" entry_line home_mount
+    home_mount="/home"/.snapshots
+    if awk -v mp="$home_mount" '$2 == mp && $3 == "btrfs"' "$fstab" 2>/dev/null | grep -q .; then
+        if ! sed -i -e "s#^\([^#]*[[:space:]]\+${home_mount}[[:space:]]\+btrfs[[:space:]]\+[^[:space:]]*subvol=\)[^,]*#\1${store_name}#" "$fstab" 2>/dev/null; then
+            [[ -n "$backup" ]] && cp -- "$backup" "$fstab" 2>/dev/null || true
+            return 1
+        fi
+    else
+        entry_line="$(awk '$2 == "/home" {print $1; exit}' "$fstab" 2>/dev/null || true)"
+        [[ -n "$entry_line" ]] || { [[ -n "$backup" ]] && cp -- "$backup" "$fstab" 2>/dev/null || true; return 1; }
+        printf '%s  %s  btrfs  subvol=%s  0  0\n' "$entry_line" "$home_mount" "$store_name" >> "$fstab" 2>/dev/null \
+            || { [[ -n "$backup" ]] && cp -- "$backup" "$fstab" 2>/dev/null || true; return 1; }
+    fi
+    awk -v mp="$home_mount" '$2 == mp && $4 ~ /subvol='"$store_name"'/' "$fstab" 2>/dev/null | grep -q .
+}
+
+# D10: the partial-state revert (the no-silent-partial contract) — restores
+# the fstab backup, detaches the transaction mount (a plain umount of THIS
+# verb's own session mount) and deletes only what THIS verb created (the
+# sibling store, the config).  A pre-existing store/config is never touched.
+# Best-effort; the caller's fail message names the revert.
+home_enable_revert_partial()
+{
+    local fstab_file="$1" fstab_backup="$2" store_name="$3" created_store="$4" created_config="$5"
+    local store_mount=""
+    [[ -n "$fstab_file" && -n "$fstab_backup" ]] \
+        && cp -- "$fstab_backup" "$fstab_file" 2>/dev/null || true
+    store_mount="$(home_enable_store_mount_path 2>/dev/null || true)"
+    if [[ -n "$store_mount" ]] && mountpoint -q "$store_mount" 2>/dev/null; then
+        umount -- "$store_mount" 2>/dev/null || true
+    fi
+    if [[ "$created_store" == true && -n "${SNAPSHOT_TOP:-}" && -n "$store_name" ]]; then
+        btrfs subvolume delete "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1 || true
+    fi
+    if [[ "$created_config" == true ]]; then
+        rm -f -- "$(home_enable_config_file 2>/dev/null || true)" 2>/dev/null || true
+    fi
+}
+
+# The home enable's CONFIRM (the round-134 channel) — names the COMPLETE
+# enablement and the store location.  Without an interactive channel the
+# verb is itself the explicit intent (the round-134 no-channel rule).
+confirm_home_snapshot_config_enable()
+{
+    local what="${1:-the /home snapshot configuration and the first snapshot}" \
+        store_name="${2:-}" prompt_text scope="the selected repair target"
+    shell_interactive_ready || return 0
+    (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
+    prompt_text="CONFIRM HOME SNAPSHOT ENABLEMENT"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="The initial Snapper /home snapshot functionality is about to be enabled: $what will be written on the scope's own Btrfs root filesystem."$'\n'
+    [[ -n "$store_name" ]] \
+        && prompt_text+="The home snapshot store lives OUTSIDE /home (the ${store_name} subvolume, mounted at "/home"/.snapshots), so the home snapshots survive a /home deletion."$'\n'
+    if (( RUNNING_HOST_MODE == 1 )); then
+        prompt_text+="The store mounts at "/home"/.snapshots from the next boot."$'\n'
+    fi
+    prompt_text+="Answer: type y or yes to proceed with the enablement; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave the system unchanged."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# enable-home-snapshot-config verb: the FULL home-snapshot enablement on the
+# selected repair target — the missing prerequisite packages, the
+# /etc/snapper/configs/home configuration (the target's own snapper in the
+# repair chroot), the top-level sibling store OUTSIDE /home and the FIRST
+# snapshot.  Never auto-invoked: the GUI offers it from the /home capability
+# row when the home rollback row reports the enable-able reasons (the
+# round-141/143 fail-closed rule).
+enable_home_snapshot_config()
+{
+    local fstype rc config_exists=false missing="" pkg home_name="" store_name="" \
+        nested_store="" fstab_file="" fstab_backup="" store_mount="" created_config=false created_store=false
+    (($# == 0)) || fail "enable-home-snapshot-config does not accept extra arguments."
+    CURRENT_STAGE="enable home snapshot config"
+    prepare_target ro
+
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    [[ "$fstype" == "btrfs" ]] \
+        || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Snapper home snapshot configuration requires a Btrfs root."
+    profile_target_backends
+
+    missing="$(snapshot_enable_missing_packages)"
+
+    # The /home-subvolume preflight (the enable's own ladder — the config
+    # does not exist yet): the fstab + live-mount names must resolve and
+    # agree, and the name must be a REAL top-level subvolume.  The honest
+    # refusals name the Sparky ext4-home class and the no-separate-subvolume
+    # class.
+    mount_snapshot_top
+    if ! home_name="$(home_scope_snapshot_feasible)"; then
+        case "$home_name" in
+            home-not-btrfs) fail "$(reason home-not-btrfs). Snapper home snapshot configuration requires /home on the scope's Btrfs root filesystem." ;;
+            home-not-a-subvolume) fail "$(reason home-not-a-subvolume). Snapper home snapshot configuration requires /home to be a separate Btrfs subvolume." ;;
+            home-config-name-unknown) fail "$(reason home-config-name-unknown). The /home subvolume name could not be resolved." ;;
+            *) fail "$(reason home-fstab-entry-missing). No btrfs /home fstab entry resolves in this scope." ;;
+        esac
+    fi
+    SNAPSHOT_HOME_NAME="$home_name"
+    # The top-level SUBVOLUME proof (snapper create-config refuses a plain
+    # directory): the name must be a real subvolume on the mounted top
+    # level, never just an fstab entry.
+    btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1 \
+        || fail "$(reason home-not-a-subvolume). Snapper home snapshot configuration requires /home to be a separate Btrfs subvolume."
+    store_name="$(snapshot_home_store_subvol_name "$home_name" 2>/dev/null)" \
+        || fail "$(reason home-config-name-unknown). The home store name could not be derived."
+    home_snapshot_snapper_config_ok && config_exists=true
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+
+    # The pre-existing state honesty: a proven config+store+snapshot state
+    # reports the honest unchanged status; a pre-existing store WITHOUT a
+    # config is never merged or rewritten.
+    if [[ "$config_exists" == true ]] \
+        && snapshot_home_store_base "$home_name" >/dev/null 2>&1 \
+        && [[ "$(home_store_snapshot_count "$home_name")" -ge 1 ]]; then
+        repair_change_status enable-home-snapshot-config "unchanged|$(reason config-already-exists)"
+        msg_log home-enable-already-exists
+        return 0
+    fi
+    if [[ "$config_exists" == false ]] \
+        && snapshot_home_store_base "$home_name" >/dev/null 2>&1; then
+        fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
+    fi
+
+    # The CONFIRM names the COMPLETE enablement (the round-134 channel).
+    local enable_what="the /etc/snapper/configs/home configuration file, the home snapshot store (outside /home) and the first snapshot"
+    if [[ -n "$missing" ]]; then
+        enable_what="the missing prerequisite package(s) ($missing), $enable_what"
+    fi
+    if [[ "$config_exists" == true ]]; then
+        enable_what="the missing home snapshot store and the first snapshot (the Snapper home configuration already exists)"
+    fi
+    if ! confirm_home_snapshot_config_enable "$enable_what" "$store_name"; then
+        repair_change_status enable-home-snapshot-config "unchanged|$(reason snapshot-config-declined)"
+        msg_log home-enable-declined
+        return 0
+    fi
+
+    promote_target_rw
+
+    # Step 1: the missing prerequisite packages through the guarded
+    # backends (simulation-first, fail-closed).
+    if [[ -n "$missing" ]]; then
+        msg_log snapshot-enable-installing "$missing"
+        for pkg in $missing; do
+            guarded_install_one_package "$pkg" || true
+        done
+        target_has_executable /usr/sbin/snapper /usr/bin/snapper \
+            || fail "snapper is still not executable in the repair target after the guarded install; refusing to continue."
+        target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+            || fail "btrfs is still not executable in the repair target after the guarded install; refusing to continue."
+    fi
+
+    # The fstab backup (the revert contract's base) before ANY fstab touch.
+    fstab_file="$(home_enable_fstab_file)"
+    fstab_backup="$SESSION_DIR/home-enable-fstab.backup"
+    cp -- "$fstab_file" "$fstab_backup" 2>/dev/null || fstab_backup=""
+
+    # Step 2: the configuration through the target's own snapper.
+    if [[ "$config_exists" == false ]]; then
+        msg_log home-enable-config-creating
+        set +e
+        run_selected_chroot /usr/bin/env \
+            HOME=/root \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            LC_ALL=C \
+            snapper --no-dbus -c home create-config /home 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        rc=${PIPESTATUS[0]}
+        set -e
+        if (( rc != 0 )); then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "The target's snapper create-config -c home failed with exit code $rc; the home snapshot configuration was reverted."
+        fi
+        created_config=true
+        home_snapshot_snapper_config_ok \
+            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
+                 fail "Snapper reported success but the /etc/snapper/configs/home configuration file is not present; the home snapshot configuration was reverted."; }
+    fi
+
+    # Step 3: the store relocation (the D10 ruling) — snapper's create-config
+    # made the nested home store a NESTED subvolume (the store riding /home); the
+    # D10 location is the top-level sibling.  Delete the just-created empty
+    # nested child, create the sibling store, and point the fstab entry at
+    # it (the config-exists case never had a store and skips the delete).
+    # The top level was mounted READ-ONLY by mount_snapshot_top — remount it
+    # writable for the store creation (the same window the home rollback's
+    # transaction uses; the EXIT cleanup still releases it plain).
+    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
+    nested_store="$(home_enable_store_mount_path)"
+    if [[ "$created_config" == true ]] \
+        && btrfs subvolume show "$nested_store" >/dev/null 2>&1; then
+        if ! btrfs subvolume delete "$nested_store" 2>&1 | tee -a "$SESSION_LOG"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "Deleting the just-created nested home snapshot store failed; the home snapshot configuration was reverted."
+        fi
+    fi
+    if ! btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1; then
+        msg_log home-enable-store-creating "$store_name"
+        if ! btrfs subvolume create "$SNAPSHOT_TOP/$store_name" 2>&1 | tee -a "$SESSION_LOG"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "Creating the home snapshot store ${store_name} failed; the home snapshot configuration was reverted."
+        fi
+        created_store=true
+        btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1 \
+            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
+                 fail "The home snapshot store ${store_name} was created but failed the subvolume check; the home snapshot configuration was reverted."; }
+    fi
+    msg_log home-enable-fstab-updating
+    if ! home_enable_fstab_write_store "$fstab_file" "$store_name" "$fstab_backup"; then
+        home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+        fail "The fstab home-store entry could not be written to name the sibling store; the home snapshot configuration was reverted."
+    fi
+
+    # Step 4: mount the sibling store at the /home store mountpoint (the
+    # repair chroot path) so the target's own snapper writes the first snapshot into the
+    # store.  The mount is helper-owned (the EXIT cleanup detaches it with a
+    # plain non-lazy umount); at the target's next boot the fstab entry
+    # mounts it.
+    store_mount="$(home_enable_store_mount_path)"
+    mkdir -p -- "$store_mount" 2>/dev/null || true
+    if ! mountpoint -q "$store_mount" 2>/dev/null; then
+        if ! mount_recorded "$ROOT_DEVICE" "$store_mount" -o "rw,subvol=$store_name,nosuid,nodev"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "Mounting the home snapshot store failed; the home snapshot configuration was reverted."
+        fi
+    fi
+
+    # Step 5: the FIRST snapshot — the enablement is complete only when the
+    # store actually holds a snapshot the rollback can promote.
+    if [[ "$(home_store_snapshot_count "$home_name")" -eq 0 ]]; then
+        msg_log home-enable-first-snapshot-creating
+        set +e
+        run_selected_chroot /usr/bin/env \
+            HOME=/root \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            LC_ALL=C \
+            snapper --no-dbus -c home create --type single --description "Initial snapshot" 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        rc=${PIPESTATUS[0]}
+        set -e
+        if (( rc != 0 )); then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "The target's snapper failed to create the first home snapshot with exit code $rc; the home snapshot configuration was reverted."
+        fi
+    fi
+    [[ "$(home_store_snapshot_count "$home_name")" -ge 1 ]] \
+        || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
+             fail "Snapper reported success but the home store holds no snapshots; the home snapshot configuration was reverted."; }
+
+    repair_change_status enable-home-snapshot-config changed
+    msg_log home-enable-complete "$ROOT_DEVICE"
+}
+
+# enable-host-home-snapshot-config verb: the same FULL enablement on the
+# RUNNING host (natively, no chroot).  The store mounts at the live
+# the /home store mountpoint for the transaction and — through the fstab entry — from
+# the next boot; the session mount is helper-owned and released.
+enable_host_home_snapshot_config()
+{
+    local fstype rc config_exists=false missing="" pkg home_name="" store_name="" \
+        nested_store="" fstab_file="" fstab_backup="" store_mount="" created_config=false created_store=false
+    (($# == 0)) || fail "enable-host-home-snapshot-config does not accept extra arguments."
+    CURRENT_STAGE="enable host home snapshot config"
+    RUNNING_HOST_MODE=1
+    prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
+
+    fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+    [[ "$fstype" == "btrfs" ]] \
+        || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Host home snapshot configuration requires a Btrfs running host root."
+    profile_target_backends
+
+    missing="$(snapshot_enable_missing_packages)"
+
+    # The /home-subvolume preflight (the enable's own ladder — the config
+    # does not exist yet).
+    mount_snapshot_top
+    if ! home_name="$(home_scope_snapshot_feasible)"; then
+        case "$home_name" in
+            home-not-btrfs) fail "$(reason home-not-btrfs). Host home snapshot configuration requires /home on the running host's Btrfs root filesystem." ;;
+            home-not-a-subvolume) fail "$(reason home-not-a-subvolume). Host home snapshot configuration requires /home to be a separate Btrfs subvolume." ;;
+            home-config-name-unknown) fail "$(reason home-config-name-unknown). The /home subvolume name could not be resolved." ;;
+            *) fail "$(reason home-fstab-entry-missing). No btrfs /home fstab entry resolves on the running host." ;;
+        esac
+    fi
+    SNAPSHOT_HOME_NAME="$home_name"
+    # The top-level SUBVOLUME proof (the target verb's twin).
+    btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1 \
+        || fail "$(reason home-not-a-subvolume). Host home snapshot configuration requires /home to be a separate Btrfs subvolume."
+    store_name="$(snapshot_home_store_subvol_name "$home_name" 2>/dev/null)" \
+        || fail "$(reason home-config-name-unknown). The home store name could not be derived."
+    home_snapshot_snapper_config_ok && config_exists=true
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+    ( host_package_manager_gate ) >/dev/null 2>&1 \
+        || fail "A package manager or package-manager lock is active; refusing a concurrent host home snapshot enablement."
+    prepare_host_command_guard
+
+    # The pre-existing state honesty (the target verb's twin).
+    if [[ "$config_exists" == true ]] \
+        && snapshot_home_store_base "$home_name" >/dev/null 2>&1 \
+        && [[ "$(home_store_snapshot_count "$home_name")" -ge 1 ]]; then
+        repair_change_status enable-host-home-snapshot-config "unchanged|$(reason config-already-exists)"
+        msg_log home-enable-already-exists
+        return 0
+    fi
+    if [[ "$config_exists" == false ]] \
+        && snapshot_home_store_base "$home_name" >/dev/null 2>&1; then
+        fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
+    fi
+
+    # The CONFIRM names the COMPLETE enablement (the round-134 channel).
+    local enable_what="the /etc/snapper/configs/home configuration file, the home snapshot store (outside /home) and the first snapshot"
+    if [[ -n "$missing" ]]; then
+        enable_what="the missing prerequisite package(s) ($missing), $enable_what"
+    fi
+    if [[ "$config_exists" == true ]]; then
+        enable_what="the missing home snapshot store and the first snapshot (the Snapper home configuration already exists)"
+    fi
+    if ! confirm_home_snapshot_config_enable "$enable_what" "$store_name"; then
+        repair_change_status enable-host-home-snapshot-config "unchanged|$(reason snapshot-config-declined)"
+        msg_log home-enable-declined
+        return 0
+    fi
+
+    # Step 1: the missing prerequisite packages through the guarded
+    # backends (simulation-first, fail-closed).
+    if [[ -n "$missing" ]]; then
+        msg_log snapshot-enable-installing "$missing"
+        for pkg in $missing; do
+            guarded_install_one_package "$pkg" || true
+        done
+        command -v snapper >/dev/null 2>&1 \
+            || fail "snapper is still not installed on the running host after the guarded install; refusing to continue."
+        command -v btrfs >/dev/null 2>&1 \
+            || fail "btrfs is still not installed on the running host after the guarded install; refusing to continue."
+    fi
+
+    # The fstab backup (the revert contract's base) before ANY fstab touch.
+    fstab_file="$(home_enable_fstab_file)"
+    fstab_backup="$SESSION_DIR/home-enable-fstab.backup"
+    cp -- "$fstab_file" "$fstab_backup" 2>/dev/null || fstab_backup=""
+
+    # Step 2: the configuration through the host's own snapper.
+    if [[ "$config_exists" == false ]]; then
+        msg_log home-enable-config-creating
+        set +e
+        run_host_command_isolated /usr/bin/env \
+            HOME=/root \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            LC_ALL=C \
+            snapper --no-dbus -c home create-config /home 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        rc=${PIPESTATUS[0]}
+        set -e
+        if (( rc != 0 )); then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "snapper create-config -c home failed with exit code $rc on the running host; the home snapshot configuration was reverted."
+        fi
+        created_config=true
+        home_snapshot_snapper_config_ok \
+            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
+                 fail "Snapper reported success but the /etc/snapper/configs/home configuration file is not present; the home snapshot configuration was reverted."; }
+    fi
+
+    # Step 3: the store relocation (the D10 ruling — the target verb's twin).
+    # The top level was mounted READ-ONLY by mount_snapshot_top — remount it
+    # writable for the store creation.
+    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
+    nested_store="$(home_enable_store_mount_path)"
+    if [[ "$created_config" == true ]] \
+        && btrfs subvolume show "$nested_store" >/dev/null 2>&1; then
+        if ! btrfs subvolume delete "$nested_store" 2>&1 | tee -a "$SESSION_LOG"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "Deleting the just-created nested home snapshot store failed on the running host; the home snapshot configuration was reverted."
+        fi
+    fi
+    if ! btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1; then
+        msg_log home-enable-store-creating "$store_name"
+        if ! btrfs subvolume create "$SNAPSHOT_TOP/$store_name" 2>&1 | tee -a "$SESSION_LOG"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "Creating the home snapshot store ${store_name} failed on the running host; the home snapshot configuration was reverted."
+        fi
+        created_store=true
+        btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1 \
+            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
+                 fail "The home snapshot store ${store_name} was created but failed the subvolume check; the home snapshot configuration was reverted."; }
+    fi
+    msg_log home-enable-fstab-updating
+    if ! home_enable_fstab_write_store "$fstab_file" "$store_name" "$fstab_backup"; then
+        home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+        fail "The fstab home-store entry could not be written to name the sibling store; the home snapshot configuration was reverted."
+    fi
+
+    # Step 4: mount the sibling store at the live /home store mountpoint (the
+    # session-owned transaction mount; the fstab entry makes it permanent
+    # from the next boot).
+    store_mount="$(home_enable_store_mount_path)"
+    mkdir -p -- "$store_mount" 2>/dev/null || true
+    if ! mountpoint -q "$store_mount" 2>/dev/null; then
+        if ! mount_recorded "$ROOT_DEVICE" "$store_mount" -o "rw,subvol=$store_name,nosuid,nodev"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "Mounting the home snapshot store failed on the running host; the home snapshot configuration was reverted."
+        fi
+    fi
+
+    # Step 5: the FIRST snapshot.
+    if [[ "$(home_store_snapshot_count "$home_name")" -eq 0 ]]; then
+        msg_log home-enable-first-snapshot-creating
+        set +e
+        run_host_command_isolated /usr/bin/env \
+            HOME=/root \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            LC_ALL=C \
+            snapper --no-dbus -c home create --type single --description "Initial snapshot" 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        rc=${PIPESTATUS[0]}
+        set -e
+        if (( rc != 0 )); then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "snapper failed to create the first home snapshot with exit code $rc on the running host; the home snapshot configuration was reverted."
+        fi
+    fi
+    [[ "$(home_store_snapshot_count "$home_name")" -ge 1 ]] \
+        || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
+             fail "Snapper reported success but the home store holds no snapshots; the home snapshot configuration was reverted."; }
+
+    repair_change_status enable-host-home-snapshot-config changed
+    msg_log home-enable-complete "$ROOT_DEVICE"
 }
 
 # ===== Round 25 (0.2.32, the Num Lock early-boot repair — phase 4) =========
@@ -25210,10 +25744,13 @@ accounts_rung3_filesystem_residue()
     # is a snapshot OF the home subvolume — its content is the home's own
     # content (<user> dirs at the snapshot root; the F5 promotion mounts it
     # directly AS /home), never a nested home/ dir.  The proof tests the
-    # snapshot root.
+    # snapshot root.  D10: the store path is snapshot_home_store_base() — the
+    # sibling store survives a home deletion (the content-recovery string).
     if [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] && mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null; then
-        for snap in "$SNAPSHOT_TOP/$home_name/.snapshots"/*/snapshot; do
-            [[ -d "$snap" ]] || continue
+        local home_store_base=""
+        home_store_base="$(snapshot_home_store_base "$home_name" 2>/dev/null || true)"
+        for snap in "$home_store_base"/*/snapshot; do
+            [[ -n "$home_store_base" && -d "$snap" ]] || continue
             if [[ -d "$snap/$user" ]]; then
                 backup+="${backup:+; }home snapshot $(basename -- "$(dirname -- "$snap")")"
             fi
@@ -25544,15 +26081,21 @@ accounts_passwd_record()
 # test per candidate.  Prints one "<user>|<kind>|<label>|<path>" line per
 # proven source (kind = home-snapshot|undo-point).  A non-Btrfs scope, a
 # missing top-level mount or an unresolved home scope yields NO sources
-# (the honest absence — the backup option is simply not offered).
+# (the honest absence — the backup option is simply not offered).  D10:
+# the store path is snapshot_home_store_base() — the top-level sibling
+# store (<home>-snapshots, the Enable's location) when present, the
+# historical store-rides-home nested store otherwise — so the home-store
+# snapshots stay listed as the backup-first source even after the HOME
+# SUBVOLUME ITSELF was deleted (the content-recovery narrative).
 accounts_backup_sources_resolve()
 {
-    local user="$1" home_name="" name snap label
+    local user="$1" home_name="" name snap label store_base=""
     [[ -n "${SNAPSHOT_TOP:-}" ]] && mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null || return 0
     home_name="${SNAPSHOT_HOME_NAME:-}"
     [[ -n "$home_name" ]] || return 0
-    for snap in "$SNAPSHOT_TOP/$home_name/.snapshots"/*/snapshot; do
-        [[ -d "$snap" ]] || continue
+    store_base="$(snapshot_home_store_base "$home_name" 2>/dev/null || true)"
+    for snap in "$store_base"/*/snapshot; do
+        [[ -n "$store_base" && -d "$snap" ]] || continue
         [[ -d "$snap/$user" ]] || continue
         printf '%s|home-snapshot|home snapshot %s|%s\n' \
             "$user" "$(basename -- "$(dirname -- "$snap")")" "$snap"
@@ -29450,6 +29993,12 @@ diagnostic_repair_capabilities()
             printf 'Host home snapshot rollback: unavailable|%s\n' "$host_reason"
         fi
         printf 'Host home snapshot rollback evidence: %s\n' "$(host_home_snapshot_rollback_evidence)"
+        # D10: the home-style FULL-ENABLE side-channels for the /home row
+        # (the round-146 root-row pattern: emitted in EVERY host state so the
+        # Packages cell always names the complete derived set; the
+        # Enable/Install affordance consumes them only for the enable-able
+        # reasons — the round-141 fail-closed rule).
+        home_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
         # Round 143 (ITEM T2): the FULL-ENABLE side-channels for the host
         # snapshot row.  The enable-able reasons (a missing package or the
         # missing config) all offer ONE guarded full-enable verb — the
@@ -29508,6 +30057,9 @@ diagnostic_repair_capabilities()
             printf 'Home snapshot rollback: unavailable|%s\n' "${TARGET_HOME_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
         fi
         printf 'Home snapshot rollback evidence: %s\n' "$(target_home_snapshot_rollback_evidence)"
+        # D10: the home-style FULL-ENABLE side-channels for the /home row
+        # (the host-row pattern above; emitted in EVERY target state).
+        home_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
         # Round 143 (ITEM T2): the FULL-ENABLE side-channels for the
         # repair-target snapshot row (the host-row pattern above).  The
         # enable-able reasons (a missing btrfs tool or the missing store)
@@ -45014,14 +45566,119 @@ snapshot_home_name_is_home_shape()
     esac
 }
 
+# D10 (the home Enable, the 2026-12-05 store-location ruling): the home
+# store subvolume NAME — the TOP-LEVEL SIBLING store the home Enable
+# creates, named <home-name>-snapshots (e.g. @home-snapshots for @home,
+# home-snapshots for the anaconda layout).  The store lives OUTSIDE /home
+# (mounted at the /home store mountpoint through a dedicated fstab entry) so the home
+# snapshots SURVIVE a home deletion (the F6 missing-home content-recovery
+# narrative) and a root rollback (neither transaction ever migrates it).
+# The -snapshots suffix never collides with the rollback staging family
+# (*-rollback-{before,failed,new}-<stamp>) or the D8 undo classification.
+snapshot_home_store_subvol_name()
+{
+    local home_name="${1:-}"
+    snapshot_root_name_usable "$home_name" || return 1
+    printf '%s-snapshots\n' "$home_name"
+}
+
+# True when the top-level SIBLING home store subvolume exists for the
+# detected home name (the D10 location — read-only evidence).
+snapshot_home_store_sibling_exists()
+{
+    local home_name="${1:-}" store_name
+    [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] || return 1
+    store_name="$(snapshot_home_store_subvol_name "$home_name" 2>/dev/null)" || return 1
+    [[ -d "$SNAPSHOT_TOP/$store_name" ]] \
+        && btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1
+}
+
+# D10: the resolved home-store BASE directory on the mounted top level —
+# the ONE place for the fact (every consumer enumerates through this).  The
+# top-level sibling store (<home>-snapshots, the D10 location, AUTHORITATIVE
+# when present) and the historical store-rides-home nested store
+# (<home>/.snapshots — a stock `snapper -c home create-config /home` store)
+# both carry the same content layout: <store>/<id>/snapshot + info.xml.
+# Prints the absolute base path; returns 1 when neither store exists.
+snapshot_home_store_base()
+{
+    local home_name="${1:-}" store_name nested
+    [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] || return 1
+    store_name="$(snapshot_home_store_subvol_name "$home_name" 2>/dev/null)" || return 1
+    if [[ -d "$SNAPSHOT_TOP/$store_name" ]] \
+        && btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1; then
+        printf '%s\n' "$SNAPSHOT_TOP/$store_name"
+        return 0
+    fi
+    nested="$SNAPSHOT_TOP/$home_name/.snapshots"
+    if [[ -d "$nested" ]] && btrfs subvolume show "$nested" >/dev/null 2>&1; then
+        printf '%s\n' "$nested"
+        return 0
+    fi
+    return 1
+}
+
+# D10: the /home-subvolume honesty probe (the Sparky LUKS2-ext4 class) —
+# resolves the home subvolume WITHOUT the config gate (the Enable creates
+# the config): the fstab step 2 + the live-mount step 3 (host scope) must
+# resolve and agree.  Prints the resolved home NAME and returns 0 when
+# /home is a btrfs subvolume entry of the scope's root filesystem; prints
+# the honest reason key and returns 1 otherwise (home-not-btrfs: a /home
+# entry exists but resolves no Btrfs subvolume on the root device;
+# home-fstab-entry-missing: no /home entry at all; home-config-name-unknown:
+# unresolvable/contradicting names).  The ENABLE VERBS add the top-level
+# SUBVOLUME proof (home-not-a-subvolume) on the mounted top level — the
+# capability probe runs without the mount and names only the entry facts.
+home_scope_snapshot_feasible()
+{
+    local fstab_name="" mount_name="" name="" fstab_file="" entry_fstype=""
+    fstab_name="$(snapshot_home_name_from_fstab 2>/dev/null || true)"
+    if (( RUNNING_HOST_MODE == 1 )); then
+        mount_name="$(snapshot_home_name_from_live_mount 2>/dev/null || true)"
+    fi
+    if [[ -z "$fstab_name" && -z "$mount_name" ]]; then
+        # A /home fstab entry that exists but resolved no Btrfs subvolume on
+        # the root device: a btrfs entry names the no-separate-subvolume
+        # class, any other filesystem the non-Btrfs-/home class (the
+        # ext4/LUKS2 partition shape).  NO /home entry at all is the honest
+        # missing-entry class.
+        fstab_file="$(home_scope_fstab 2>/dev/null || true)"
+        if [[ -n "$fstab_file" && -r "$fstab_file" ]]; then
+            entry_fstype="$(awk '$2 == "/home" {print $3; exit}' "$fstab_file" 2>/dev/null || true)"
+            if [[ "$entry_fstype" == "btrfs" ]]; then
+                printf 'home-not-a-subvolume'
+                return 1
+            fi
+            if [[ -n "$entry_fstype" ]]; then
+                printf 'home-not-btrfs'
+                return 1
+            fi
+        fi
+        printf 'home-fstab-entry-missing'
+        return 1
+    fi
+    name="${fstab_name:-$mount_name}"
+    snapshot_root_name_usable "$name" \
+        || { printf 'home-config-name-unknown'; return 1; }
+    if [[ -n "$fstab_name" && -n "$mount_name" && "$fstab_name" != "$mount_name" ]]; then
+        printf 'home-config-name-unknown'
+        return 1
+    fi
+    printf '%s\n' "$name"
+    return 0
+}
+
 # Ladder step 1 (plan §1.2): the home store's own path names the home
 # subvolume — enumerate every `<name>/.snapshots` / `<name>/@.snapshots`
 # store on the mounted top level whose parent is a usable single-component
 # name (the round-142 readdir lesson: derive from the FOUND store, never a
-# name lookup).  Prints one candidate name per line.
+# name lookup).  D10: the top-level SIBLING store (`<name>-snapshots`, the
+# Enable's location — a subvolume, never a dir, so it rides its own
+# enumeration arm) names the home subvolume directly (strip the
+# -snapshots suffix).  Prints one candidate name per line.
 snapshot_home_store_names()
 {
-    local base rel name
+    local base rel name sib sib_rel
     [[ -n "${SNAPSHOT_TOP:-}" ]] || return 1
     while IFS= read -r base; do
         [[ -d "$base" ]] || continue
@@ -45036,6 +45693,19 @@ snapshot_home_store_names()
         printf '%s\n' "$name"
     done < <(find "$SNAPSHOT_TOP" -mindepth 2 -maxdepth 3 -type d \
         \( -name '@.snapshots' -o -name '.snapshots' \) -print 2>/dev/null | sort -u)
+    # D10: the sibling-store arm — a top-level `<name>-snapshots` SUBVOLUME
+    # (the stripped name is the home name; the root's own `<root>-snapshots`
+    # and a foreign `-snapshots` name stay excluded by the same checks).
+    while IFS= read -r sib; do
+        [[ -d "$sib" ]] || continue
+        sib_rel="${sib#"$SNAPSHOT_TOP"/}"
+        [[ "$sib_rel" == *-snapshots && "$sib_rel" != */* ]] || continue
+        name="${sib_rel%-snapshots}"
+        snapshot_root_name_usable "$name" || continue
+        [[ -n "${SNAPSHOT_ROOT_NAME:-}" && "$name" == "${SNAPSHOT_ROOT_NAME}" ]] && continue
+        btrfs subvolume show "$sib" >/dev/null 2>&1 || continue
+        printf '%s\n' "$name"
+    done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d -name '*-snapshots' 2>/dev/null | sort -u)
 }
 
 # F5 P1: resolve the home scope for the list verbs.  Host scope: the config
@@ -45237,7 +45907,7 @@ snapshot_undo_name_belongs_to_home()
 # id order.  Round 147 (ITEM 3): the enumeration is filtered to the stores that
 # belong to the ROOT scope — the top-level .snapshots/@.snapshots store and
 # the detected root subvolume's own nested <root>/.snapshots store.  A
-# different subvolume's store (e.g. @home/.snapshots — the /home subvolume's
+# different subvolume's store (the @home store — the /home subvolume's
 # own Snapper configuration) is a DIFFERENT rollback scope: its snapshots are
 # snapshots of /home, never boot-rollback targets, so a root-list row never
 # shows the "Incomplete/non-root snapshot" validation for a foreign store.
@@ -45260,7 +45930,8 @@ snapshot_undo_name_belongs_to_home()
 # fstab as before.
 snapshot_paths()
 {
-    local base id snap root_name="" home_name="" rel scope="" entry
+    local base id snap root_name="" home_name="" rel scope="" entry sibling_authoritative=0
+    local sib sib_rel
     local -a bases=()
 
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] && root_name="$SNAPSHOT_ROOT_NAME"
@@ -45276,6 +45947,14 @@ snapshot_paths()
     # callers resolve it before calling into the enumeration (the command
     # substitution would hide a here-set global).
     [[ -n "${SNAPSHOT_HOME_NAME:-}" ]] && home_name="$SNAPSHOT_HOME_NAME"
+    # D10: when the sibling store exists it is THE home store (the D10
+    # location is authoritative) — the nested store's rows are not admitted
+    # then (the enumeration must never duplicate one store's rows under two
+    # paths).
+    if [[ -n "$home_name" && -n "${SNAPSHOT_TOP:-}" ]] \
+        && snapshot_home_store_sibling_exists "$home_name"; then
+        sibling_authoritative=1
+    fi
 
     while IFS= read -r base; do
         [[ -d "$base" ]] || continue
@@ -45289,7 +45968,13 @@ snapshot_paths()
                 *)
                     if [[ -n "$home_name" && "$rel" == "$home_name/.snapshots" ]]; then
                         # F5 P1: the resolved home store is a separate rollback
-                        # scope, enumerated read-only with its own tag.
+                        # scope, enumerated read-only with its own tag.  D10:
+                        # the sibling store is authoritative when present —
+                        # the nested store stays admitted only as the
+                        # historical store-rides-home shape.
+                        if (( sibling_authoritative == 1 )); then
+                            continue
+                        fi
                         scope="home"
                     else
                         # F5 P1: the round-176 skip NARROWS — a store that is
@@ -45317,6 +46002,24 @@ snapshot_paths()
         find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 3 -type d \
             \( -name '@.snapshots' -o -name '.snapshots' \) -print 2>/dev/null | sort -u
     )
+
+    # D10: the top-level SIBLING home store admission — its content is the
+    # <id> dirs directly, so it never matches the .snapshots-dir find above.
+    # The resolved-home case admits it explicitly; the damaged fail-open
+    # case attributes a top-level `<name>-snapshots` store from its store
+    # path (the stripped name, home-shaped — on-disk evidence only).
+    if [[ -n "$home_name" && -n "${SNAPSHOT_TOP:-}" ]] \
+        && snapshot_home_store_sibling_exists "$home_name"; then
+        bases+=("$SNAPSHOT_TOP/$(snapshot_home_store_subvol_name "$home_name" 2>/dev/null)"$'\thome')
+    elif [[ -z "$root_name" && -z "$home_name" ]]; then
+        while IFS= read -r sib; do
+            [[ -d "$sib" ]] || continue
+            sib_rel="${sib#"$SNAPSHOT_TOP"/}"
+            [[ "$sib_rel" == *-snapshots && "$sib_rel" != */* ]] || continue
+            snapshot_home_name_is_home_shape "${sib_rel%-snapshots}" || continue
+            bases+=("$sib"$'\thome')
+        done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d -name '*-snapshots' 2>/dev/null | sort -u)
+    fi
 
     for entry in "${bases[@]}"; do
         IFS=$'\t' read -r base scope <<<"$entry"
@@ -47626,7 +48329,7 @@ rollback_snapshot()
 # both print it; PLAN_OK=1 closes it).
 home_snapshot_rollback_plan_body()
 {
-    local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc=""
+    local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc="" store_step=""
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         info="$(snapshot_info_file "$snap" || true)"
         type="$(snapshot_xml_value "$info" type || true)"
@@ -47637,6 +48340,17 @@ home_snapshot_rollback_plan_body()
     created="$(btrfs subvolume show "$snap" 2>/dev/null \
         | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
     rel="${snap#"$SNAPSHOT_TOP"/}"
+
+    # D10 (the store-location ruling): the migration step names the store's
+    # ACTUAL location — the top-level sibling store (the Enable's location)
+    # rides NO subvolume swap and needs no migration (the honest plan line),
+    # while the historical store-rides-home nested child keeps the round-147
+    # migration wording.
+    if btrfs subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
+        store_step="  5. Migrate the nested ${home_name}/.snapshots child (the home snapshot store) into the promoted ${home_name}."
+    else
+        store_step="  5. The home snapshot store lives OUTSIDE ${home_name} (the top-level ${home_name}-snapshots store); no store migration runs."
+    fi
 
     echo "========================================"
     echo "HOME BTRFS ROLLBACK PLAN"
@@ -47666,7 +48380,7 @@ home_snapshot_rollback_plan_body()
     echo "  2. Create a writable candidate copy of the selected home snapshot."
     echo "  3. Preserve the current ${home_name} under a timestamped ${home_name}-rollback-before-* name (the automatic undo point)."
     echo "  4. Promote the candidate to ${home_name}."
-    echo "  5. Migrate the nested ${home_name}/.snapshots child (the home snapshot store) into the promoted ${home_name}."
+    echo "$store_step"
     echo "  6. Verify the promoted home subvolume and the fstab /home entry."
     echo "  7. If a critical step fails, restore the preserved ${home_name} automatically."
     echo
@@ -47915,7 +48629,8 @@ home_rollback_snapshot_target()
     msg_log home-rollback-source-unchanged
     # Round 227 (the home twin): the staged HOME source record — the home
     # delete guard's single source of truth (a replacement home rollback
-    # re-records; no home un-stage exists this round, D7-deferred).
+    # re-records; the D7 home cancel clears it — the un-stage consumed the
+    # staged state).
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" home \
             || msg_log snapshot-staged-source-record-failed
@@ -48810,7 +49525,19 @@ run_snapshots()
             # ONE optional argument, so an older staging whose name the GUI
             # knows resolves even when the strict re-detection fails.  A bare
             # cancel (no argument) keeps the pure re-detection behavior.
-            [[ $# -le 2 ]] || fail "snapshots cancel accepts at most one optional undo-point name or snapshot id argument."
+            # D7: the optional `--scope root|home` flag routes the HOME
+            # un-stage (the pending home rollback).
+            if [[ "${2:-}" == "--scope" ]]; then
+                [[ $# -le 4 ]] || fail "snapshots cancel --scope accepts root or home plus at most one optional undo-point name or snapshot id argument."
+                case "${3:-}" in
+                    root) snapshot_action_scope="root" ;;
+                    home) snapshot_action_scope="home" ;;
+                    *) fail "snapshots cancel --scope expects root or home." ;;
+                esac
+                requested="${4:-}"
+            else
+                [[ $# -le 2 ]] || fail "snapshots cancel accepts at most one optional undo-point name or snapshot id argument."
+            fi
             ;;
         *)
             fail "Unknown snapshots action: ${action:-missing}. Use list, inspect, plan, rollback, create, delete, cancel or staged-state."
@@ -48847,10 +49574,14 @@ run_snapshots()
     # gate + the fstab cross-check + the /home entry gates need it — §1.5),
     # so they run their own full prepare through the home-verb body like the
     # home create/delete verbs, before the snapshots-only preamble below.
-    if [[ "$action" == "plan" || "$action" == "rollback" ]] \
+    # D7: the home cancel does the same (the un-stage mirrors the rollback's
+    # full detection, never the list-scope shape guess).
+    if [[ "$action" == "plan" || "$action" == "rollback" || "$action" == "cancel" ]] \
         && [[ "$snapshot_action_scope" == "home" ]]; then
         if [[ "$action" == "plan" ]]; then
             home_snapshot_rollback_plan_target "$requested"
+        elif [[ "$action" == "cancel" ]]; then
+            home_rollback_cancel_target "$requested"
         else
             home_rollback_snapshot_target "$requested"
         fi
@@ -48893,7 +49624,7 @@ run_snapshots()
             ;;
         plan) snapshot_rollback_plan "$requested" ;;
         rollback) rollback_snapshot "$requested" ;;
-        cancel) snapshot_rollback_cancel "${2:-}" ;;
+        cancel) snapshot_rollback_cancel "$requested" ;;
         staged-state) snapshot_target_staged_state_probe ;;
     esac
 }
@@ -49246,7 +49977,10 @@ target_home_snapshot_rollback_unavailable_reason()
         esac
         return 1
     fi
-    [[ -d "$SNAPSHOT_TOP/${SNAPSHOT_HOME_NAME}/.snapshots" ]] || {
+    # D10: the store-reachability probe admits the top-level SIBLING store
+    # (<home>-snapshots, the Enable's location) alongside the historical
+    # store-rides-home nested store — one place for the fact.
+    snapshot_home_store_base "${SNAPSHOT_HOME_NAME}" >/dev/null 2>&1 || {
         TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-home-snapshot-store)"
         return 1
     }
@@ -49386,7 +50120,7 @@ host_snapshot_rollback_unavailable_reason()
 # unavailable_reason contract).
 host_home_snapshot_rollback_unavailable_reason()
 {
-    local fstype
+    local fstype feasible
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     if [[ "$fstype" != "btrfs" ]]; then
         reason not-btrfs-root "${fstype:-unknown}"
@@ -49394,6 +50128,23 @@ host_home_snapshot_rollback_unavailable_reason()
     fi
     command -v btrfs >/dev/null 2>&1 || { reason missing-btrfs-progs; return 1; }
     command -v snapper >/dev/null 2>&1 || { reason missing-snapper; return 1; }
+    # D10 (the Sparky LUKS2-ext4 honesty): the /home-subvolume probe runs
+    # BEFORE the config gate — a scope whose /home can never be a home
+    # snapshot scope names the honest NON-enable-able reason instead of the
+    # misleading no-snapper-home-config (the Enable would refuse anyway).
+    # Read-only: no top-level mount here (the probe runs inside the
+    # capability preamble; the entry facts come from the live fstab + the
+    # live /home mount).
+    if ! feasible="$(home_scope_snapshot_feasible)"; then
+        case "$feasible" in
+            home-not-btrfs) reason home-not-btrfs ;;
+            home-not-a-subvolume) reason home-not-a-subvolume ;;
+            home-config-name-unknown) reason home-config-name-unknown ;;
+            *) reason home-fstab-entry-missing ;;
+        esac
+        return 1
+    fi
+    SNAPSHOT_HOME_NAME="$feasible"
     home_snapshot_snapper_config_ok || { reason no-snapper-home-config; return 1; }
     if ! snapshot_resolve_home_scope; then
         case "${SNAPSHOT_HOME_STATE:-}" in
@@ -50491,8 +51242,8 @@ host_home_rollback_snapshot()
     msg_log home-rollback-promoted "$home_name" "$promoted_id"
     msg_log snapshot-previous-root "$backup_name"
     # Round 227 (the home twin): the staged HOME source record (the home
-    # delete guard; a replacement home rollback re-records; no home un-stage
-    # exists this round, D7-deferred).
+    # delete guard; a replacement home rollback re-records; the D7 home
+    # cancel clears it — the un-stage consumed the staged state).
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" home \
             || msg_log snapshot-staged-source-record-failed
@@ -50501,6 +51252,318 @@ host_home_rollback_snapshot()
     repair_reboot_required_emit home-rollback "the rolled-back /home snapshot becomes the running /home"
     printf 'HOME_ROLLBACK_RESULT=SUCCESS\n'
     repair_change_status snapshots changed
+}
+
+# ---------------------------------------------------------------------------
+# D7 (the home cancel verb — the 2026-12-05 round): the DELIBERATE un-stage
+# of a pending home rollback.  The home transaction swaps the home
+# subvolume BY NAME (the fstab /home entry mounts subvol=<home-name>; there
+# is no Btrfs-default re-pointing), so the staged state = the promoted home
+# under <home-name> beside the preserved undo <home-name>-rollback-before-*.
+# The un-stage runs the EXISTING preserved-home restore in cancel mode —
+# `snapshot_restore_preserved_home` / `host_snapshot_restore_preserved_home`,
+# the SAME machinery the rollback's auto-restore uses — restoring the
+# preserved home as the home name and retaining the staged home under a
+# <home>-rollback-failed-<stamp> tombstone.  NO boot-chain reconciliation
+# (N/A by construction: the home swap never touches the boot stack or the
+# Btrfs default).  The CONFIRM names the un-stage; the idempotent
+# ALREADY_UNSTAGED truth reports success with NO btrfs mutation; NOT_STAGED
+# stays only for the genuinely unknown; DECLINED keeps the staging.  The
+# staged home source record ends with the un-stage (the round-227 twin).
+# ---------------------------------------------------------------------------
+
+# The home-anchored preserved undo resolver — the NEWEST stamp is the
+# current staged transaction (the round-226 pattern; a tied newest stamp
+# fails closed as ambiguous, never guessed).  Prints the undo NAME; 1 = no
+# preserved home undo; 2 = ambiguous.  Scope-generic: reads SNAPSHOT_TOP.
+snapshot_home_undo_name_newest()
+{
+    local home_name="${1:-}" path name stamp newest="" newest_stamp="" count=0 tied=0
+    snapshot_root_name_usable "$home_name" || return 1
+    [[ -n "${SNAPSHOT_TOP:-}" ]] || return 1
+    while IFS= read -r path; do
+        [[ -n "$path" ]] || continue
+        name="${path##*/}"
+        snapshot_undo_name_belongs_to_home "$name" "$home_name" || continue
+        btrfs subvolume show "$path" >/dev/null 2>&1 || continue
+        stamp="$(snapshot_undo_name_stamp "$name" 2>/dev/null || true)"
+        [[ -n "$stamp" ]] || continue
+        count=$((count + 1))
+        if [[ -z "$newest_stamp" || "$stamp" > "$newest_stamp" ]]; then
+            newest_stamp="$stamp"
+            newest="$name"
+        fi
+    done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d -name '*-rollback-before-*' 2>/dev/null | sort)
+    (( count == 0 )) && return 1
+    while IFS= read -r path; do
+        [[ -n "$path" ]] || continue
+        name="${path##*/}"
+        snapshot_undo_name_belongs_to_home "$name" "$home_name" || continue
+        [[ "$name" == "$newest" ]] && continue
+        [[ "$(snapshot_undo_name_stamp "$name" 2>/dev/null || true)" == "$newest_stamp" ]] && tied=1
+    done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d -name '*-rollback-before-*' 2>/dev/null | sort)
+    (( tied == 1 )) && return 2
+    printf '%s\n' "$newest"
+    return 0
+}
+
+# EVIDENCE-ONLY recognition of a past home rollback transaction (the
+# round-189 artifact scan, home-scoped): any anchored home staging name —
+# the preserved undo family, a -failed- tombstone, a -new- candidate.
+# Never a mutation target by itself.
+snapshot_home_cancel_recognizable_artifacts()
+{
+    local home_name="${1:-}" line p
+    [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] || return 1
+    while IFS= read -r line; do
+        [[ -n "$line" ]] || continue
+        p="$(sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p' <<<"$line")"
+        [[ -n "$p" ]] || continue
+        snapshot_undo_name_belongs_to_home "$p" "$home_name" && return 0
+        case "$p" in
+            "${home_name}-rollback-failed-"*|"${home_name}-rollback-new-"*) return 0 ;;
+        esac
+    done < <(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
+    return 1
+}
+
+# The automatic restore-BACK for a FAILED home un-stage (the round-185
+# deliberate-cancel mirror, home-scoped — no boot-stack step exists): the
+# failed restore tombstoned the staged home under -failed- and may have
+# moved the restored preserved home back; re-promote the tombstoned staged
+# home as the home name so the staged state stands.
+snapshot_home_cancel_restage_recovery()
+{
+    local top="$1" failed_name="$2" undo_name="$3" home_name="$4"
+    msg_log home-rollback-cancel-restage-attempt
+    if ! mount -o remount,rw "$top" 2>/dev/null; then
+        msg_log rollback-cannot-remount
+        return 1
+    fi
+    if [[ -d "$top/$failed_name" ]]; then
+        if [[ -e "$top/$home_name" ]]; then
+            mv -- "$top/$home_name" "$top/$undo_name" 2>/dev/null || true
+        fi
+        if ! mv -- "$top/$failed_name" "$top/$home_name"; then
+            msg_log home-rollback-cannot-move-candidate
+            return 1
+        fi
+    fi
+    msg_log home-rollback-cancel-restaged "$home_name"
+    return 0
+}
+
+# The deliberate home un-stage CONFIRM (the round-134 channel): what is
+# restored, what stays on disk, and the honest boot-stack-N/A line.  Without
+# an interactive channel the verb is itself the explicit intent (the
+# round-134 no-channel rule).
+confirm_home_rollback_cancel()
+{
+    local undo_name="$1" home_name="$2" prompt_text scope="the selected repair target"
+    shell_interactive_ready || return 0
+    (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
+    prompt_text="CONFIRM CANCEL STAGED HOME ROLLBACK"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="The pending /home rollback will be CANCELLED: the preserved pre-rollback home subvolume (${undo_name}) returns as the ${home_name} /home subvolume, and the staged home is retained on disk under a timestamped ${home_name}-rollback-failed-* name."$'\n'
+    prompt_text+="The boot stack is NOT touched (home-only un-stage): no initramfs/GRUB/UKI step runs, and the root subvolume is NOT touched."$'\n'
+    if (( RUNNING_HOST_MODE == 1 )); then
+        prompt_text+="After the un-stage the running host keeps serving the CURRENT /home until the next reboot; a reboot then returns to the original home."$'\n'
+    else
+        prompt_text+="After the un-stage the repair target mounts the ORIGINAL /home the next time it boots."$'\n'
+    fi
+    prompt_text+="Answer: type y or yes to cancel the staged home rollback; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to keep the staged home rollback in effect."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# snapshots cancel --scope home [record]: the TARGET-side deliberate home
+# un-stage.  The full home detection runs (the config gate + the name — the
+# cancel mirrors the home rollback's plan preflights, never the list-scope
+# shape guess), then the un-stage above.
+home_rollback_cancel_target()
+{
+    local record_ref="${1:-}" home_name undo_name failed_name stamp home_rc=0 record_ok=0
+    CURRENT_STAGE="cancel target home rollback"
+    prepare_target ro
+    mount_snapshot_top
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing the home rollback cancel."
+    home_name="$SNAPSHOT_HOME_NAME"
+    snapshot_detect_target_root_name 2>/dev/null || true
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+
+    undo_name="$(snapshot_home_undo_name_newest "$home_name" 2>/dev/null)" || home_rc=$?
+    if (( home_rc == 2 )); then
+        fail "Multiple preserved home undo points share the newest rollback stamp on the target's top level; the staged home rollback cannot be resolved safely. The staged rollback was NOT cancelled."
+    fi
+
+    # The classic PENDING staged state: the preserved home undo exists AND
+    # the home name resolves as a subvolume (the promoted home).
+    if [[ -n "$undo_name" ]] && snapshot_root_name_usable "$home_name" \
+        && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
+        && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1; then
+        stamp="$(date +%Y%m%d-%H%M%S)"
+        failed_name="${home_name}-rollback-failed-$stamp"
+        [[ ! -e "$SNAPSHOT_TOP/$failed_name" ]] \
+            || fail "Home rollback cancel staging path already exists: ${failed_name}"
+
+        msg_log home-rollback-cancel-plan "$undo_name" "$home_name"
+        if ! confirm_home_rollback_cancel "$undo_name" "$home_name"; then
+            printf 'HOME_ROLLBACK_CANCEL_RESULT=DECLINED\n'
+            msg_log home-rollback-cancel-declined
+            return 0
+        fi
+
+        # The deliberate path: the SAME preserved-home restore the rollback's
+        # auto-restore runs.  The pre-apply change evidence (the round-194/195
+        # pattern) rides the transaction so a mid-apply cancel still carries
+        # the scoped set.
+        TARGET_WRITE_INTENT=1
+        repair_change_status_force snapshot-rollback-home changed
+        prepare_host_command_guard
+        if snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$undo_name" "$failed_name"; then
+            msg_log separator
+            msg_log home-rollback-cancel-complete "$home_name"
+            snapshot_staged_source_clear "${ROOT_CANONICAL:-}" home
+            repair_reboot_required_clear home-rollback
+            printf 'HOME_ROLLBACK_CANCEL_RESULT=SUCCESS\n'
+            repair_change_status snapshots changed
+            return 0
+        fi
+
+        # The restored home failed validation — the automatic restore-BACK
+        # re-promotes the staged home so the previous staged state stands.
+        msg_log home-rollback-cancel-restage-attempt-required
+        if snapshot_home_cancel_restage_recovery "$SNAPSHOT_TOP" "$failed_name" "$undo_name" "$home_name"; then
+            printf 'HOME_ROLLBACK_CANCEL_RECOVERY=ok\n'
+        else
+            printf 'HOME_ROLLBACK_CANCEL_RECOVERY=failed\n'
+        fi
+        printf 'HOME_ROLLBACK_CANCEL_RESULT=FAILED\n'
+        fail "The staged repair-target home rollback could not be cancelled safely; the staged home restoration was attempted."
+    fi
+
+    # The record/ALREADY_UNSTAGED recognition (the round-189 pattern): the
+    # GUI's persisted home staged record (the undo NAME or the staged
+    # snapshot id) is evidence; the already-un-staged truth = the home name
+    # resolves as a subvolume AND no preserved home undo remains.
+    if [[ -n "$record_ref" ]]; then
+        if snapshot_undo_name_belongs_to_home "$record_ref" "$home_name" 2>/dev/null; then
+            record_ok=1
+        elif [[ "$record_ref" =~ ^[0-9]+$ ]]; then
+            record_ok=1
+        fi
+    fi
+    if snapshot_root_name_usable "$home_name" && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
+        && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1 \
+        && [[ -z "$undo_name" ]]; then
+        if (( record_ok == 1 )) || snapshot_home_cancel_recognizable_artifacts "$home_name"; then
+            msg_log home-rollback-cancel-already-unstaged "$home_name"
+            snapshot_staged_source_clear "${ROOT_CANONICAL:-}" home
+            repair_reboot_required_clear home-rollback
+            printf 'HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED\n'
+            return 0
+        fi
+    fi
+
+    # Genuinely unknown: no preserved home undo, no record evidence, no
+    # recognizable shape — the honest refusal (no mutation, exit 0).
+    printf 'HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED\n'
+    msg_log home-rollback-cancel-not-staged
+    return 0
+}
+
+# host-snapshots cancel --scope home [record]: the RUNNING-HOST deliberate
+# home un-stage — the target verb's live twin (no chroot, the host restore
+# body, the running-host CONFIRM wording).
+host_home_rollback_cancel()
+{
+    local record_ref="${1:-}" home_name undo_name failed_name stamp home_rc=0 record_ok=0
+    CURRENT_STAGE="cancel host home rollback"
+    RUNNING_HOST_MODE=1
+    prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
+    mount_snapshot_top
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing the host home rollback cancel."
+    home_name="$SNAPSHOT_HOME_NAME"
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+    ( host_package_manager_gate ) >/dev/null 2>&1 \
+        || fail "A package manager or package-manager lock is active; refusing a concurrent host home rollback cancel."
+
+    undo_name="$(snapshot_home_undo_name_newest "$home_name" 2>/dev/null)" || home_rc=$?
+    if (( home_rc == 2 )); then
+        fail "Multiple preserved home undo points share the newest rollback stamp on the running host's top level; the staged home rollback cannot be resolved safely. The staged rollback was NOT cancelled."
+    fi
+
+    if [[ -n "$undo_name" ]] && snapshot_root_name_usable "$home_name" \
+        && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
+        && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1; then
+        stamp="$(date +%Y%m%d-%H%M%S)"
+        failed_name="${home_name}-rollback-failed-$stamp"
+        [[ ! -e "$SNAPSHOT_TOP/$failed_name" ]] \
+            || fail "Host home rollback cancel staging path already exists: ${failed_name}"
+
+        msg_log home-rollback-cancel-plan "$undo_name" "$home_name"
+        if ! confirm_home_rollback_cancel "$undo_name" "$home_name"; then
+            printf 'HOME_ROLLBACK_CANCEL_RESULT=DECLINED\n'
+            msg_log home-rollback-cancel-declined
+            return 0
+        fi
+
+        TARGET_WRITE_INTENT=1
+        repair_change_status_force snapshot-rollback-home changed
+        prepare_host_command_guard
+        if host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$undo_name" "$failed_name"; then
+            msg_log separator
+            msg_log home-rollback-cancel-complete "$home_name"
+            snapshot_staged_source_clear "${ROOT_CANONICAL:-}" home
+            repair_reboot_required_clear home-rollback
+            printf 'HOME_ROLLBACK_CANCEL_RESULT=SUCCESS\n'
+            repair_change_status snapshots changed
+            return 0
+        fi
+
+        msg_log home-rollback-cancel-restage-attempt-required
+        if snapshot_home_cancel_restage_recovery "$SNAPSHOT_TOP" "$failed_name" "$undo_name" "$home_name"; then
+            printf 'HOME_ROLLBACK_CANCEL_RECOVERY=ok\n'
+        else
+            printf 'HOME_ROLLBACK_CANCEL_RECOVERY=failed\n'
+        fi
+        printf 'HOME_ROLLBACK_CANCEL_RESULT=FAILED\n'
+        fail "The staged running-host home rollback could not be cancelled safely; the staged home restoration was attempted."
+    fi
+
+    if [[ -n "$record_ref" ]]; then
+        if snapshot_undo_name_belongs_to_home "$record_ref" "$home_name" 2>/dev/null; then
+            record_ok=1
+        elif [[ "$record_ref" =~ ^[0-9]+$ ]]; then
+            record_ok=1
+        fi
+    fi
+    if snapshot_root_name_usable "$home_name" && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
+        && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1 \
+        && [[ -z "$undo_name" ]]; then
+        if (( record_ok == 1 )) || snapshot_home_cancel_recognizable_artifacts "$home_name"; then
+            msg_log home-rollback-cancel-already-unstaged "$home_name"
+            snapshot_staged_source_clear "${ROOT_CANONICAL:-}" home
+            repair_reboot_required_clear home-rollback
+            printf 'HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED\n'
+            return 0
+        fi
+    fi
+
+    printf 'HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED\n'
+    msg_log home-rollback-cancel-not-staged
+    return 0
 }
 
 # Round 185 (ITEM 1): the automatic restore-BACK for a FAILED un-stage — the
@@ -50860,8 +51923,19 @@ run_host_snapshots()
             # snapshot id) as ONE optional argument, so an older staging whose
             # preserved name is known to the GUI resolves even when the strict
             # re-detection fails.  A bare cancel (no argument) keeps the
-            # pure re-detection behavior.
-            [[ $# -le 2 ]] || fail "host-snapshots cancel accepts at most one optional undo-point name or snapshot id argument."
+            # pure re-detection behavior.  D7: the optional `--scope root|home`
+            # flag routes the HOME un-stage (the pending home rollback).
+            if [[ "${2:-}" == "--scope" ]]; then
+                [[ $# -le 4 ]] || fail "host-snapshots cancel --scope accepts root or home plus at most one optional undo-point name or snapshot id argument."
+                case "${3:-}" in
+                    root) snapshot_action_scope="root" ;;
+                    home) snapshot_action_scope="home" ;;
+                    *) fail "host-snapshots cancel --scope expects root or home." ;;
+                esac
+                requested="${4:-}"
+            else
+                [[ $# -le 2 ]] || fail "host-snapshots cancel accepts at most one optional undo-point name or snapshot id argument."
+            fi
             ;;
         *)
             fail "Unknown host-snapshots action: ${action:-missing}. Use list, inspect, plan, rollback, create, delete or cancel."
@@ -50948,7 +52022,16 @@ run_host_snapshots()
                 host_rollback_snapshot "$requested"
             fi
             ;;
-        cancel) host_rollback_cancel "$requested" ;;
+        cancel)
+            # D7: the home scope routes through the HOME un-stage (the
+            # pending home rollback); the root scope keeps the round-189
+            # root cancel.
+            if [[ "$snapshot_action_scope" == "home" ]]; then
+                host_home_rollback_cancel "$requested"
+            else
+                host_rollback_cancel "$requested"
+            fi
+            ;;
     esac
 }
 
@@ -67618,6 +68701,12 @@ main()
             ;;
         enable-host-snapshot-config)
             enable_host_snapshot_config "$@"
+            ;;
+        enable-home-snapshot-config)
+            enable_home_snapshot_config "$@"
+            ;;
+        enable-host-home-snapshot-config)
+            enable_host_home_snapshot_config "$@"
             ;;
         numlock)
             run_numlock_repair "$@"

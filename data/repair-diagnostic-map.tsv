@@ -95,6 +95,17 @@ install-host-package	package	package backend usage capabilities display
 # package/usage evidence, the btrfs evidence and the capability rows change.
 enable-snapshot-config	-	package backend usage btrfs capabilities
 enable-host-snapshot-config	-	package backend usage btrfs capabilities
+# D10 (the home Enable, plan-home-scope-snapshots §4): the home-enable verbs
+# run the same package/config/store/first-snapshot flow for the /home
+# config — the package/usage/btrfs/capabilities members (the round-18/19
+# package rule) PLUS `environment`: the home store's facts feed the F6
+# accounts environment section (the rung-3 backup-existence facts — the
+# content-recovery wiring: after the Enable, a missing home's backup sources
+# list the new home-store snapshots).  The root enable rows are deliberately
+# NOT reused (the root enable never touches the home store or the accounts
+# facts — the round-195 map-derived set rule).
+enable-home-snapshot-config	-	package backend usage btrfs capabilities environment
+enable-host-home-snapshot-config	-	package backend usage btrfs capabilities environment
 dkms	kernel	kernel
 display	display	display
 display-manager	display	display

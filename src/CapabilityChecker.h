@@ -49,6 +49,13 @@ struct Capability
     // are the recovery host's — a target-routed Install would fix the wrong
     // scope).  The GUI routes these rows to install-host-package.
     bool installOnRecoveryHost = false;
+    // D10 (the home Enable): true when the /home snapshot row's Enable/Install
+    // runs the guarded home enable verbs (enable-home-snapshot-config /
+    // enable-host-home-snapshot-config) — the home-style side-channels
+    // (snapshot-enable-packages-home + snapshot-config-enableable-home) proved
+    // the flow.  Reuses the enableSnapshotConfig/snapshotFullEnable flags for
+    // the Enable-vs-Install label split; this flag selects the HOME routing.
+    bool homeSnapshotEnable = false;
     // Round 145 (ITEM E3): true when the row's STATUS column must render
     // "Missing" even though the install side-channel is proven — the
     // snapshot rollback row's missing-package state (missing-snapper /

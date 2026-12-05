@@ -508,6 +508,12 @@ private:
     // modified=false re-probe, declined -> nothing).
     void handleSnapshotConfigCompletion(const QString &verb, bool hostScope,
                                         const QString &output);
+    // D10: the /home snapshot-config Enable action + completion (the home
+    // twins of the round-142/145 root pair — the guarded
+    // enable-home-snapshot-config / enable-host-home-snapshot-config verbs).
+    void enableHomeSnapshotConfigAction(bool targetScope);
+    void handleHomeSnapshotConfigCompletion(const QString &verb, bool hostScope,
+                                            const QString &output);
     // Dynamic tab visibility (Snapshots and EFI boot entries) from the cached
     // capability evidence. The hidden tabs are REMOVED from the tab bar (never
     // merely greyed out); re-applied on every scope change and after every
@@ -1775,6 +1781,17 @@ private:
     void confirmAndCancelTargetRollback();
     void handleTargetRollbackCancelTerminal(const QString &transcript);
     void clearTargetRollbackStaged();
+    // D7 (the home cancel): the /home staged-state setters (the home twins
+    // of the round-222 target staged state) + the un-stage actions +
+    // completion for the HOME_ROLLBACK_CANCEL_RESULT markers.
+    void setTargetHomeRollbackStaged(const QString &snapshotId);
+    void clearTargetHomeRollbackStaged();
+    void setHostHomeRollbackStaged();
+    void clearHostHomeRollbackStaged();
+    void confirmAndCancelHostHomeRollback();
+    void confirmAndCancelTargetHomeRollback();
+    void handleHomeRollbackCancelTerminal(const QString &transcript);
+    void invalidateHomeRollbackCancelDiagnostics(bool hostScope);
     // Round 188: the rollback-success scoped invalidation + regeneration
     // scheduling — the shared {btrfs, usage, boot-evidence} + capability
     // preamble set (the round-187.2 cancel rationale applies identically to
@@ -2395,6 +2412,10 @@ private:
     QPushButton *m_hostRebootNowButton = nullptr;
     QPushButton *m_hostRebootLaterButton = nullptr;
     QPushButton *m_hostRebootCancelButton = nullptr;
+    // D7 (the home cancel): the host banner's home un-stage button — shown
+    // only while a home-rollback pending entry exists (the home staging is
+    // the pendingReboot key "home-rollback").
+    QPushButton *m_hostHomeRollbackCancelButton = nullptr;
     bool m_hostRebootRequired = false;
     bool m_hostRebootBannerDismissed = false;
     QString m_hostRebootSnapshotId;
@@ -2436,6 +2457,17 @@ private:
     QPushButton *m_targetRollbackCancelButton = nullptr;
     bool m_targetRollbackStaged = false;
     QString m_targetRollbackSnapshotId;
+    // D7 (the home cancel): the target banner's home un-stage button + the
+    // session-scoped home staged state (the home twin of the round-222 root
+    // staged state; set by the home rollback completion, cleared on the
+    // scope-change teardown).
+    QPushButton *m_targetHomeRollbackCancelButton = nullptr;
+    bool m_targetHomeRollbackStaged = false;
+    QString m_targetHomeRollbackSnapshotId;
+    // D7: the staged home snapshot record both scopes' Cancel verbs pass to
+    // the helper (the round-189/222 record pattern; session-scoped — the
+    // helper's newest-stamp home undo detection stays authoritative).
+    QString m_homeRollbackStagedSnapshotId;
     // Round 222 (plan §1 item 16): the preserved undo-point NAME the target
     // rollback transcript recorded at staging time (the helper's stable
     // `msg:snapshot-previous-root|param:<name>` line) — the target twin of

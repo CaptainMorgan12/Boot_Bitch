@@ -336,13 +336,16 @@ Capability storageCapability(const QString &preamble,
 // all present and selects the Enable label over the Install label.  Either
 // way ONE guarded full-enable verb runs the whole enablement.  Returns true
 // when the action was offered (fail closed without the channel); repoUnavailable
-// reports the honest not-available caveat.
+// reports the honest not-available caveat.  D10: the channel-key pair is
+// parameterized so the /home row consumes its home-style twins
+// (snapshot-enable-packages-home / snapshot-config-enableable-home).
 static bool snapshotFullEnableChannels(const QMap<QString, QString> &evidence,
+                                       const QString &packagesChannelKey,
+                                       const QString &configChannelKey,
                                        Capability &capability,
                                        bool *repoUnavailable)
 {
-    const QString channel = evidence.value(
-        QStringLiteral("snapshot-enable-packages")).trimmed();
+    const QString channel = evidence.value(packagesChannelKey).trimmed();
     const int separator = channel.indexOf(QLatin1Char('|'));
     if (separator <= 0) {
         return false;
@@ -356,8 +359,7 @@ static bool snapshotFullEnableChannels(const QMap<QString, QString> &evidence,
     if (!verdictAvailable) {
         return false;
     }
-    const bool configOnly = evidence.value(
-        QStringLiteral("snapshot-config-enableable")).trimmed()
+    const bool configOnly = evidence.value(configChannelKey).trimmed()
         == QStringLiteral("available");
     capability.enableSnapshotConfig = configOnly;
     capability.snapshotFullEnable = !configOnly;
@@ -461,7 +463,10 @@ Capability snapshotRollbackCapability(const QString &preamble,
             // the proven repositories); the Enable-only state keeps
             // installable=false (the Enable label) while the full Install
             // state sets it.
-            if (snapshotFullEnableChannels(evidence, capability, repoUnavailable)) {
+            if (snapshotFullEnableChannels(evidence,
+                                           QStringLiteral("snapshot-enable-packages"),
+                                           QStringLiteral("snapshot-config-enableable"),
+                                           capability, repoUnavailable)) {
                 verdict = capability.installable ? 1 : -1;
             } else {
                 verdict = -1;
@@ -491,14 +496,19 @@ Capability snapshotRollbackCapability(const QString &preamble,
 // store — from the cached capability preamble's `Home snapshot rollback:` /
 // `Host home snapshot rollback:` lines.  The two stores carry independent
 // states, so the home row is a SEPARATE row (never merged into the root row:
-// one store's gate must never mask the other's).  The home ENABLE affordance
-// is deferred (D10) — no Install/Enable button on this row; the Packages
-// cell still names the providing package the reason names (the round-141
-// pattern) so a missing prerequisite surfaces truthfully.
+// one store's gate must never mask the other's).  D10: the home ENABLE
+// affordance — the enable-able reasons (missing-snapper /
+// missing-btrfs-progs / no-snapper-home-config / no-home-snapshot-store)
+// offer ONE guarded home full-enable verb through the home-style
+// side-channels (`snapshot-enable-packages-home` +
+// `snapshot-config-enableable-home`, the round-141 fail-closed rule —
+// a reason alone never offers anything); the Packages cell names the
+// complete derived set in every state.
 Capability homeSnapshotRollbackCapability(const QString &preamble,
                                           const QString &scopeLabel,
                                           bool targetScope,
-                                          const QMap<QString, QString> &)
+                                          const QMap<QString, QString> &evidence,
+                                          bool *repoUnavailable)
 {
     const QString marker = targetScope
         ? QStringLiteral("Home snapshot rollback")
@@ -531,9 +541,7 @@ Capability homeSnapshotRollbackCapability(const QString &preamble,
         ? (targetScope ? QStringLiteral("btrfs") : QStringLiteral("snapper"))
         : evidenceText;
     // The Packages cell names the providing package the reason names (the
-    // round-141 pattern); the default set stays snapper + btrfs-progs.  No
-    // Install/Enable affordance this round (D10 — the home enable ladder is
-    // deferred), so installable stays false.
+    // round-141 pattern); the default set stays snapper + btrfs-progs.
     capability.packageName = targetScope
         ? QStringLiteral("btrfs-progs") : QStringLiteral("snapper");
     const QString reasonKey = capabilityReasonKey(state);
@@ -542,9 +550,18 @@ Capability homeSnapshotRollbackCapability(const QString &preamble,
     } else if (reasonKey == QStringLiteral("missing-btrfs-progs")) {
         capability.packageName = QStringLiteral("btrfs-progs");
     }
+    // D10: the home-style packages channel names the COMPLETE derived set in
+    // every state (the round-146 root-row pattern).
+    const QString packagesChannel = evidence.value(
+        QStringLiteral("snapshot-enable-packages-home")).trimmed();
+    const int packagesSeparator = packagesChannel.indexOf(QLatin1Char('|'));
+    if (packagesSeparator > 0) {
+        const QString fullSet = packagesChannel.left(packagesSeparator).trimmed();
+        if (!fullSet.isEmpty()) {
+            capability.packageName = fullSet;
+        }
+    }
     capability.installable = false;
-    capability.missingPackageStatus = reasonKey == QStringLiteral("missing-snapper")
-        || reasonKey == QStringLiteral("missing-btrfs-progs");
     capability.note = QCoreApplication::translate("CapabilityChecker",
                                                   "Optional Btrfs snapshot rollback support for the /home store");
     if (!capability.available) {
@@ -553,6 +570,26 @@ Capability homeSnapshotRollbackCapability(const QString &preamble,
             : state;
         if (!reason.isEmpty()) {
             capability.note += QStringLiteral(" (") + reason + QStringLiteral(")");
+        }
+        // Round 145 (ITEM E3) pattern: the missing-package reasons keep the
+        // STATUS column at "Missing" even when the enable side-channel proved
+        // the packages installable.
+        capability.missingPackageStatus = reasonKey == QStringLiteral("missing-snapper")
+            || reasonKey == QStringLiteral("missing-btrfs-progs");
+        // D10: the home full-enable reason set (the round-143 root-row
+        // pattern) — all of them offer ONE guarded home enable verb through
+        // the derived home side-channels.
+        const bool fullEnableReason = reasonKey == QStringLiteral("missing-snapper")
+            || reasonKey == QStringLiteral("missing-btrfs-progs")
+            || reasonKey == QStringLiteral("no-snapper-home-config")
+            || reasonKey == QStringLiteral("no-home-snapshot-store");
+        if (fullEnableReason) {
+            if (snapshotFullEnableChannels(evidence,
+                                           QStringLiteral("snapshot-enable-packages-home"),
+                                           QStringLiteral("snapshot-config-enableable-home"),
+                                           capability, repoUnavailable)) {
+                capability.homeSnapshotEnable = true;
+            }
         }
     }
     return capability;
@@ -1098,11 +1135,10 @@ QList<Capability> CapabilityChecker::capabilitiesFromRepairEvidence(const QStrin
     // (`Home snapshot rollback:` / `Host home snapshot rollback:`).  The two
     // stores carry independent states, so the home store gets its own row
     // (a merged row could hide one store's gate); the row appears in BOTH
-    // available and unavailable states like the root row, with no
-    // Install/Enable affordance this round (the home enable ladder is
-    // deferred, D10).
+    // available and unavailable states like the root row.  D10: the home
+    // Enable/Install affordance reads the home-style side-channels.
     const Capability homeSnapshot = homeSnapshotRollbackCapability(
-        capabilitiesPreamble, scopeLabel, targetScope, evidence);
+        capabilitiesPreamble, scopeLabel, targetScope, evidence, nullptr);
     if (!homeSnapshot.feature.isEmpty()) {
         capabilities.append(homeSnapshot);
     }

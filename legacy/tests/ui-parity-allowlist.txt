@@ -3464,8 +3464,8 @@ HOME SNAPSHOT ROLLBACK COMPLETE
 HOME SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.
 Home rollback backups are recovery artifacts; use Roll Back to restore one, never Inspect.
 Home rollback preflight failed
-Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
-Home snapshot %1 is staged as the running host's /home for the next reboot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
+Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).
+Home snapshot %1 is staged as the running host's /home for the next reboot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).
 Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.
 Home snapshot %1 rollback preflight failed; no data was changed.
 Home snapshot %1 rollback was cancelled before any change; nothing was modified.
@@ -3537,3 +3537,64 @@ Walk through the missing-home repair with the forensic evidence on screen: each 
 restorecon is not available (or failed) for %1; SELinux contexts were not restored (a note, not a failure).
 The selected scope's /etc/passwd is missing or unreadable, so the account census cannot run.
 The selected scope's /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.
+
+# D10 (the home Enable) + D7 (the home cancel) — the home enable/cancel
+# surface, msg keys and reason keys.  Etch has no Btrfs snapshot surface
+# (the round-68 evaluation, F5 plan §7); the [helper] reason/msg rows render
+# verbatim and the [feature] GUI chrome is modern-only.
+# [helper]
+Creating the first home snapshot.
+Creating the home snapshot store subvolume %1 (outside /home, so the home snapshots survive a /home deletion).
+Creating the Snapper home snapshot configuration (/etc/snapper/configs/home).
+HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.
+Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.
+HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.
+HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.
+HOME SNAPSHOT ENABLEMENT COMPLETE: the home snapshot configuration, the store and the first snapshot are in place on %1.
+HOME SNAPSHOT ENABLEMENT SKIPPED: the confirmation prompt was declined or expired; no changes were made.
+PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.
+The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.
+The home rollback un-stage restore failed validation; re-promoting the staged home state.
+The /home snapshot configuration was declined; nothing was changed in the repair target.
+The /home snapshot configuration was declined; nothing was changed on the running host.
+The Snapper home snapshot configuration and its store already exist with snapshots; no changes were made.
+Updating the fstab entry that mounts the home snapshot store.
+/home is not a separate Btrfs subvolume; Snapper cannot snapshot a plain directory
+/home is not on the scope's Btrfs root filesystem; a Snapper home snapshot configuration can never snapshot it
+# [feature]
+Cancel home rollback
+Cancelling the staged running-host /home rollback
+Cancelling the staged target /home rollback
+Cancel the staged repair-target /home rollback
+Cancel the staged running-host /home rollback
+Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.
+Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host.
+Enable /home snapshot configuration
+Enable /home snapshot configuration failed
+Enable /home snapshot configuration for the repair target
+Enable /home snapshot configuration on the running host
+Enable /home snapshot configuration output\n%1
+Home rollback cancel failed
+Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.
+Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.
+Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.
+Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.
+No staged home rollback was detected; nothing was changed.
+No staged repair-target /home rollback was detected; nothing was changed.
+No staged running-host /home rollback was detected; nothing was changed.
+Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.
+Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.
+The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs.
+The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.
+The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.
+The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.\n\nThe helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.
+The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.
+The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.
+The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.
+The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.
+The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.
+The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.
+The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.
+The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.
+Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.
+Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.
