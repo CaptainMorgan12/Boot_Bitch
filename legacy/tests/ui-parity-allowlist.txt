@@ -711,6 +711,11 @@ Validate running host
 The .snapshots path is a plain directory instead of a Btrfs subvolume; creating a snapshot replaces it through the enablement (an empty placeholder is moved aside, a non-empty directory is refused and left untouched).
 The stale Snapper configuration registry entry (a config name without its configuration file) was removed so create-config can proceed.
 The empty plain-directory .snapshots placeholder was moved aside as %1 (preserved); the real Btrfs snapshot store subvolume is created at the path.
+# round 231 (P2): the named registry-reconcile-FAILURE reason prose — the
+# same [helper] bucket as the round-230 F1/F2 entries: the legacy GUI renders
+# the helper's reason: prose verbatim (the L1 raw-render acceptance; Etch has
+# no Btrfs/snapper and the legacyReasonSpecs carries no btrfs reason keys).
+Reconciling the stale Snapper configuration registry failed; the snapshot configuration was not created.
 # round 117 (#9): the new host-shell-declined msg key — the legacy GUI shows
 # the helper's msg: line verbatim, never as its own label.
 WARNING: Running-host shell command was declined at an interactive prompt (exit code %1); nothing was changed.

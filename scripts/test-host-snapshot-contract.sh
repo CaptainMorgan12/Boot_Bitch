@@ -1681,6 +1681,72 @@ p4_refuse="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/p4-root/.snapshots" \
 grep -Fq 'reason:snapshot-store-plain-dir' <<<"$p4_refuse" \
     || { echo 'FAIL: P4 — the preflight itself did not refuse the non-empty plain directory' >&2; printf '%s\n' "$p4_refuse" >&2; exit 1; }
 
+# 2m-4 (N1, the third-pass finding — the file-at-.snapshots blind spot): the
+# non-directory shapes (a plain FILE, a SYMLINK, a FIFO) are provably not a
+# store even without the btrfs tool, so the enable verb refuses them in the
+# READ-ONLY pre-CONFIRM preflight too — no CONFIRM, no package install, the
+# path untouched (the round-231 P4 fix's `[[ -d ]] || return 0` let the file
+# shape through to the CONFIRM, which promised a "placeholder replacement"
+# that can never happen, and only the mutation core's step-2 backstop
+# refused after the packages installed).  The EMPTY-directory control stays
+# the p4_empty A/B above (unchanged: the placeholder replacement case).
+n1_shape_refuse() {
+    local label="$1" make="$2" check_path="$3" direct out
+    rm -rf -- "$sandbox/n1-root"
+    mkdir -p "$sandbox/n1-root/etc/snapper/configs"
+    printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/n1-root/etc/snapper/configs/root"
+    eval "$make"
+    # The preflight's own shape A/B: the function itself refuses the shape.
+    direct="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/n1-root/.snapshots" \
+        run_harness 'RUNNING_HOST_MODE=0; snapshot_store_plain_dir_preflight "'"$sandbox/n1-root"'"; echo preflight-rc=$?' 2>&1 || true)"
+    grep -Fq 'reason:snapshot-store-plain-dir' <<<"$direct" \
+        || { echo "FAIL: N1 — the preflight itself did not refuse the $label shape" >&2; printf '%s\n' "$direct" >&2; exit 1; }
+    # The enable verb's flow: the refusal lands BEFORE the CONFIRM and before
+    # any package install, and the path is untouched.
+    out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/n1-root/.snapshots" \
+        run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/n1-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { echo "snapper btrfs-progs"; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED"; return 0; }; promote_target_rw() { :; }; enable_snapshot_config' 2>&1 || true)"
+    grep -Fq 'reason:snapshot-store-plain-dir' <<<"$out" \
+        || { echo "FAIL: N1 — the $label shape was not refused with the named reason" >&2; printf '%s\n' "$out" >&2; exit 1; }
+    if grep -Fq 'INSTALLED-PACKAGE' <<<"$out"; then
+        echo "FAIL: N1 — a package was installed before the $label pre-CONFIRM refusal" >&2
+        printf '%s\n' "$out" >&2
+        exit 1
+    fi
+    if grep -Fq 'CONFIRM-FIRED' <<<"$out"; then
+        echo "FAIL: N1 — the CONFIRM fired on the $label shape despite the pre-CONFIRM refusal" >&2
+        printf '%s\n' "$out" >&2
+        exit 1
+    fi
+    eval "$check_path" \
+        || { echo "FAIL: N1 — the $label shape at .snapshots was disturbed" >&2; exit 1; }
+}
+n1_shape_refuse 'plain FILE' 'printf "user data\n" > "$sandbox/n1-root/.snapshots"' \
+    '[[ -f "$sandbox/n1-root/.snapshots" && "$(cat "$sandbox/n1-root/.snapshots")" == "user data" ]]'
+n1_shape_refuse 'SYMLINK' 'ln -s keep-me "$sandbox/n1-root/.snapshots"' \
+    '[[ -L "$sandbox/n1-root/.snapshots" && "$(readlink "$sandbox/n1-root/.snapshots")" == "keep-me" ]]'
+n1_shape_refuse 'FIFO' 'mkfifo "$sandbox/n1-root/.snapshots"' \
+    '[[ -p "$sandbox/n1-root/.snapshots" ]]'
+# The home-enable mutate's sibling-store twin (the shared preflight ladder):
+# a plain FILE at the top-level <home>-snapshots path refuses the host home
+# enable BEFORE the CONFIRM — no install, the file untouched.
+build_home_enable_fixture
+printf 'user data\n' > "$sandbox/top/@home-snapshots"
+n1_sibling_out="$(run_harness "$home_enable_env; snapshot_enable_missing_packages() { echo 'snapper btrfs-progs'; }; guarded_install_one_package() { echo 'INSTALLED-PACKAGE \$1'; }; confirm_home_snapshot_config_enable() { echo 'CONFIRM-FIRED'; return 0; }; enable_host_home_snapshot_config" 2>&1 || true)"
+grep -Fq 'reason:snapshot-store-plain-dir' <<<"$n1_sibling_out" \
+    || { echo 'FAIL: N1 — the sibling-store FILE shape was not refused with the named reason' >&2; printf '%s\n' "$n1_sibling_out" >&2; exit 1; }
+if grep -Fq 'INSTALLED-PACKAGE' <<<"$n1_sibling_out"; then
+    echo 'FAIL: N1 — a package was installed before the sibling-store pre-CONFIRM refusal' >&2
+    printf '%s\n' "$n1_sibling_out" >&2
+    exit 1
+fi
+if grep -Fq 'CONFIRM-FIRED' <<<"$n1_sibling_out"; then
+    echo 'FAIL: N1 — the CONFIRM fired on the sibling-store FILE shape despite the pre-CONFIRM refusal' >&2
+    printf '%s\n' "$n1_sibling_out" >&2
+    exit 1
+fi
+[[ -f "$sandbox/top/@home-snapshots" && "$(cat "$sandbox/top/@home-snapshots")" == "user data" ]] \
+    || { echo 'FAIL: N1 — the sibling-store FILE shape was disturbed' >&2; exit 1; }
+
 # 2f-5: the home delete transaction — the batch resolves, the mock snapper
 # removes the store entry, the per-id outcome + the scope-qualified marker
 # land, and the root store stays untouched.

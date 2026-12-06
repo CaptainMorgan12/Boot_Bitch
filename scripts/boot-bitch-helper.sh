@@ -13997,17 +13997,30 @@ snapshot_store_plain_dir_replace()
 # packages and only THEN refused).  An absent path, a real subvolume and an
 # EMPTY plain directory pass (the empty placeholder is the enable's
 # replacement case); a non-empty plain directory fails with the named
-# reason.  With no btrfs tool the state cannot be proven — the preflight
+# reason.  N1 (the third adversarial pass — the file-at-.snapshots blind
+# spot): the non-directory shapes (a plain file, a symlink, a FIFO, a
+# socket) are PROVABLY not the store even without the btrfs tool — a
+# subvolume is always a directory — so they refuse HERE too, before the
+# CONFIRM and before any package install, instead of passing the preflight
+# and dying in the mutation core's step-2 backstop after the installs (the
+# hole the round-231 P4 fix missed: the CONFIRM promised a "placeholder
+# replacement" that can never happen for a non-directory path).  With no
+# btrfs tool the DIRECTORY shapes' state cannot be proven — the preflight
 # passes and the mutation core's step-2 guard refuses with the named
 # cannot-verify reason once the installs land.  Read-only, never mutates.
 snapshot_store_plain_dir_preflight()
 {
     local root="$1"
     local store="$root/.snapshots"
-    [[ -e "$store" ]] || return 0
+    [[ -e "$store" || -L "$store" ]] || return 0
     snapshot_store_subvolume_ok "$store" && return 0
+    if [[ -L "$store" ]]; then
+        fail "$(reason snapshot-store-plain-dir). The .snapshots path is a symlink, not a Btrfs subvolume; it is left untouched and no automatic replacement is attempted."
+    fi
+    if [[ ! -d "$store" ]]; then
+        fail "$(reason snapshot-store-plain-dir). The .snapshots path exists but is not a Btrfs subvolume (it is not a directory); it is left untouched and no automatic replacement is attempted."
+    fi
     command -v btrfs >/dev/null 2>&1 || return 0
-    [[ -d "$store" ]] || return 0
     if find "$store" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
         fail "$(reason snapshot-store-plain-dir). The .snapshots path is a plain directory with content; it is left untouched and no automatic replacement is attempted."
     fi
@@ -14411,8 +14424,16 @@ enable_snapshot_config()
         enable_what="the missing prerequisite package(s) ($missing), $enable_what"
     fi
     if [[ "$config_exists" == true ]]; then
-        if [[ -e "$TARGET_ROOT/.snapshots" ]] && ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
-            enable_what="the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved), the .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+        if [[ -e "$TARGET_ROOT/.snapshots" || -L "$TARGET_ROOT/.snapshots" ]] && ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
+            if [[ -d "$TARGET_ROOT/.snapshots" && ! -L "$TARGET_ROOT/.snapshots" ]]; then
+                enable_what="the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved), the .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+            else
+                # N1 (the third-pass finding): the CONFIRM never promises a
+                # "placeholder replacement" for a path that is not a
+                # directory — a file/symlink/FIFO can never be moved aside
+                # as the placeholder (the preflight refuses that shape).
+                enable_what="the .snapshots store and the first snapshot (the Snapper root configuration already exists; the existing non-directory .snapshots path is left untouched)"
+            fi
         else
             enable_what="the missing .snapshots store and the first snapshot (the Snapper root configuration already exists)"
         fi
@@ -14512,8 +14533,16 @@ enable_host_snapshot_config()
         enable_what="the missing prerequisite package(s) ($missing), $enable_what"
     fi
     if [[ "$config_exists" == true ]]; then
-        if [[ -e /.snapshots ]] && ! snapshot_store_subvolume_ok "/.snapshots"; then
-            enable_what="the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved), the .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+        if [[ -e /.snapshots || -L /.snapshots ]] && ! snapshot_store_subvolume_ok "/.snapshots"; then
+            if [[ -d /.snapshots && ! -L /.snapshots ]]; then
+                enable_what="the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved), the .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+            else
+                # N1 (the third-pass finding): the CONFIRM never promises a
+                # "placeholder replacement" for a path that is not a
+                # directory — a file/symlink/FIFO can never be moved aside
+                # as the placeholder (the preflight refuses that shape).
+                enable_what="the .snapshots store and the first snapshot (the Snapper root configuration already exists; the existing non-directory .snapshots path is left untouched)"
+            fi
         else
             enable_what="the missing .snapshots store and the first snapshot (the Snapper root configuration already exists)"
         fi
@@ -14731,6 +14760,19 @@ home_snapshot_enable_preflight()
              fi; }
     HOME_ENABLE_STORE_NAME="$(snapshot_home_store_subvol_name "$feasible" 2>/dev/null)" \
         || fail "$(reason home-config-name-unknown). The home store name could not be derived."
+    # N1 (the third-pass finding): the sibling home store is CREATED by this
+    # verb (`btrfs subvolume create` — it has no placeholder-replacement
+    # case), so ANY existing non-subvolume at the sibling path (a plain
+    # file, a symlink, a FIFO, an empty directory) refuses HERE, before the
+    # CONFIRM — never after the packages installed and a CONFIRM that
+    # promised a store that cannot land (the root-store preflight's
+    # file-shape hole, applied to the home sibling store; the mutate core's
+    # step-3 create failure + revert stays the post-CONFIRM backstop for a
+    # state that changed mid-flow).
+    if [[ -e "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME" || -L "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME" ]] \
+        && ! snapshot_store_subvolume_ok "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME"; then
+        fail "$(reason snapshot-store-plain-dir). The home snapshot store path ${HOME_ENABLE_STORE_NAME} exists but is not a Btrfs subvolume; it is left untouched and no automatic replacement is attempted."
+    fi
     home_snapshot_snapper_config_ok && HOME_ENABLE_CONFIG_EXISTS=true
     if pgrep -x snapper >/dev/null 2>&1; then
         fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
@@ -49110,7 +49152,11 @@ create_snapshot_target()
         if ! snapshot_config_file_ok "$TARGET_ROOT"; then
             enable_what="the initial Snapper root configuration"
         fi
-        if [[ -e "$TARGET_ROOT/.snapshots" ]] && ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
+        # N1 (the third-pass finding): the "placeholder replacement" promise
+        # is reserved for the plain-DIRECTORY shape only — a non-directory
+        # path never appears in the CONFIRM wording (the preflight refuses
+        # that shape before the CONFIRM).
+        if [[ -d "$TARGET_ROOT/.snapshots" && ! -L "$TARGET_ROOT/.snapshots" ]] && ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
             enable_what+="${enable_what:+, }the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved) and the .snapshots store subvolume"
         else
             enable_what+="${enable_what:+, }the .snapshots store"
@@ -49310,7 +49356,11 @@ create_snapshot_host()
         if ! host_snapshot_snapper_config_ok; then
             enable_what="the initial Snapper root configuration"
         fi
-        if [[ -e /.snapshots ]] && ! snapshot_store_subvolume_ok "/.snapshots"; then
+        # N1 (the third-pass finding): the "placeholder replacement" promise
+        # is reserved for the plain-DIRECTORY shape only — a non-directory
+        # path never appears in the CONFIRM wording (the preflight refuses
+        # that shape before the CONFIRM).
+        if [[ -d /.snapshots && ! -L /.snapshots ]] && ! snapshot_store_subvolume_ok "/.snapshots"; then
             enable_what+="${enable_what:+, }the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved) and the .snapshots store subvolume"
         else
             enable_what+="${enable_what:+, }the .snapshots store"
