@@ -3610,7 +3610,13 @@ const ReasonSpec kReasonSpecs[] = {
     // E8-4 follow-up (the coordinator's routing): the inventory-row
     // three-way proof's named cannot-verify state — a row the scope's btrfs
     // could not prove is never silently dropped.
-    { "snapshot-inventory-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "The snapshot inventory could not be verified (the scope's btrfs tool could not be executed); only the rows the tool could prove are listed.") },
+    { "snapshot-inventory-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "The snapshot inventory could not be fully verified (%1); only the rows the btrfs tool could prove are listed.") },
+    // E9-A/B/C (the bare-host-btrfs sweep + the proof-first resolution): a
+    // btrfs tool that is present but cannot execute (a foreign-arch binary,
+    // a broken wrapper) names itself — the capability row, the plan and the
+    // rollback report the tool-side truth, never a target-blamed or
+    // snapshot-blamed refusal.
+    { "btrfs-tool-cannot-execute", QT_TRANSLATE_NOOP("MainWindow", "The scope's btrfs tool is present but could not be executed; the Btrfs snapshot state cannot be proven or changed.") },
     { "no-supported-filesystem-type", QT_TRANSLATE_NOOP("MainWindow", "The selected scope has no supported file system type for a read-only check.") },
     { "no-top-level-root", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.") },
     { "not-btrfs-root", QT_TRANSLATE_NOOP("MainWindow", "The selected root filesystem is %1, not Btrfs.") },

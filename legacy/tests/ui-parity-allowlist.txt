@@ -1332,8 +1332,12 @@ the Snapper home configuration could not be resolved to a usable home subvolume 
 # F5 reason-key pattern).
 The /home snapshot store's subvolume state could not be verified (the scope's btrfs tool is missing or could not be executed); no home snapshot verdict is reported.
 # E8-4 follow-up (the coordinator's routing): the named cannot-verify
-# inventory state (helper OUTPUT localisation — same pattern).
-The snapshot inventory could not be verified (the scope's btrfs tool could not be executed); only the rows the tool could prove are listed.
+# inventory state (helper OUTPUT localisation — same pattern).  E9-C: the
+# reason now carries the resolution-choice param (%1).
+The snapshot inventory could not be fully verified (%1); only the rows the btrfs tool could prove are listed.
+# E9-A/B/C (the bare-host-btrfs sweep): the named cannot-execute tool state
+# (helper OUTPUT localisation — same pattern).
+The scope's btrfs tool is present but could not be executed; the Btrfs snapshot state cannot be proven or changed.
 Snapshot inventory skipped: %1 is not Btrfs.
 Source items: %1
 Source snapshot retained unchanged.

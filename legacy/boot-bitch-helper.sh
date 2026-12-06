@@ -15421,12 +15421,39 @@ snapshot_config_file_ok()
 #   scope_top_btrfs_tool()  the TOP-LEVEL snapshot decisions (the session
 #                           top-level mount paths — the A4 home twin).
 #                           HOST mode: native.  TARGET mode: the recovery
-#                           host's tool when present (the capability probes'
-#                           pinned host-tool behavior), ELSE the TARGET's
-#                           own tool — a host without btrfs-progs must not
-#                           gate/degrade a target whose tool exists.
+#                           host's tool when PROVEN WORKING (E9-C — see
+#                           below), ELSE the TARGET's own tool (the mounted
+#                           root's copy, then the top-level tree's copy for
+#                           the post-detach transaction steps) — a host
+#                           without btrfs-progs must not gate/degrade a
+#                           target whose tool exists, and a BROKEN host tool
+#                           must never shadow a healthy target tool.
 # Each prints the resolved tool and returns 0; prints nothing and returns 1
-# when the scope has none.
+# when the scope has none (missing or every candidate exec-checked broken).
+# E9-C (the PROOF-first preference): presence alone is not proof — a
+# candidate that cannot even start (`"$tool" version`, exit 126/127: a
+# foreign-arch binary, a broken wrapper) is never chosen; the resolution
+# walks to the next candidate so a proven-working tool is preferred.  The
+# HOST-mode branch stays presence-based on purpose: there is no alternative
+# candidate there, and the callers' three-way proofs classify a broken host
+# tool honestly (the S7-1 contract).
+# E9-B (the post-detach arm): the rollback transaction detaches the target
+# root (TARGET_ROOT="") before its last btrfs steps; the target's own
+# binary stays reachable inside the top-level subvolume that owns the
+# canonical name ($SNAPSHOT_TOP/<root>/usr/sbin/btrfs — that name exists at
+# every transaction step: preserved, promoted or restored), so the arm
+# keeps the host-tool-less session working through the target's tool
+# end-to-end.
+btrfs_tool_executes()
+{
+    local tool="$1" rc=0
+    set +e
+    "$tool" version >/dev/null 2>&1
+    rc=$?
+    set -e
+    (( rc == 0 ))
+}
+
 scope_btrfs_tool()
 {
     if (( RUNNING_HOST_MODE == 1 )); then
@@ -15443,17 +15470,58 @@ scope_btrfs_tool()
 
 scope_top_btrfs_tool()
 {
+    local candidate
     if (( RUNNING_HOST_MODE == 1 )); then
         command -v btrfs >/dev/null 2>&1 && { printf 'btrfs\n'; return 0; }
         return 1
     fi
-    command -v btrfs >/dev/null 2>&1 && { printf 'btrfs\n'; return 0; }
-    [[ -n "${TARGET_ROOT:-}" ]] || return 1
-    [[ -x "$TARGET_ROOT/usr/sbin/btrfs" ]] \
-        && { printf '%s\n' "$TARGET_ROOT/usr/sbin/btrfs"; return 0; }
-    [[ -x "$TARGET_ROOT/usr/bin/btrfs" ]] \
-        && { printf '%s\n' "$TARGET_ROOT/usr/bin/btrfs"; return 0; }
+    # E9-C: the host tool is chosen only when it actually executes — a broken
+    # host btrfs falls through to the target's own tool.
+    if command -v btrfs >/dev/null 2>&1 && btrfs_tool_executes btrfs; then
+        printf 'btrfs\n'
+        return 0
+    fi
+    if [[ -n "${TARGET_ROOT:-}" ]]; then
+        for candidate in "$TARGET_ROOT/usr/sbin/btrfs" "$TARGET_ROOT/usr/bin/btrfs"; do
+            [[ -x "$candidate" ]] || continue
+            btrfs_tool_executes "$candidate" && { printf '%s\n' "$candidate"; return 0; }
+        done
+    fi
+    if [[ -n "${SNAPSHOT_TOP:-}" && -n "${SNAPSHOT_ROOT_NAME:-}" ]]; then
+        for candidate in "$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}/usr/sbin/btrfs" \
+                         "$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}/usr/bin/btrfs"; do
+            [[ -x "$candidate" ]] || continue
+            btrfs_tool_executes "$candidate" && { printf '%s\n' "$candidate"; return 0; }
+        done
+    fi
     return 1
+}
+
+# E9-C (the resolution choice, NAMED): the cannot-verify reason's param —
+# which tool the proof-first resolution chose (or that none resolved) and
+# why the row proofs could not complete.  Prints the note, never fails.
+snapshot_cannot_verify_resolution_note()
+{
+    local tool="" rc=0
+    tool="$(scope_top_btrfs_tool || true)"
+    if [[ -z "$tool" ]]; then
+        if snapshot_btrfs_tool_available; then
+            printf 'a btrfs tool is present in the scope but none could be executed'
+        else
+            printf 'no btrfs tool resolves on the recovery host or in the repair target'
+        fi
+        return 0
+    fi
+    set +e
+    "$tool" version >/dev/null 2>&1
+    rc=$?
+    set -e
+    if (( rc == 0 )); then
+        printf 'the resolved btrfs tool %s failed during the row proofs' "$tool"
+    else
+        printf 'the resolved btrfs tool %s cannot be executed (exit %s)' "$tool" "$rc"
+    fi
+    return 0
 }
 
 # E8-3 follow-up (the coordinator's routing): the shared scope-aware snapshot
@@ -48514,7 +48582,15 @@ snapshot_paths()
     # same resolution mount_snapshot_top's gate admits) — never a bare host
     # `btrfs` whose absence silently drops every row (the function-level
     # silent-empty trap) when a caller reaches this host-tool-less.
+    # E9-C (the PROOF-first preference): the resolution exec-checks its
+    # candidates — an empty tool therefore means every present candidate
+    # failed its exec-check (the wall already refused the all-absent
+    # session), so the enumeration reports the honest cannot-verify instead
+    # of silently skipping every row.
     tool="$(scope_top_btrfs_tool || true)"
+    if [[ -z "$tool" ]]; then
+        cannot_verify=1
+    fi
 
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] && root_name="$SNAPSHOT_ROOT_NAME"
     if [[ -z "$root_name" ]]; then
@@ -48688,30 +48764,55 @@ list_snapshots()
     while IFS=$'\t' read -r id snap scope; do
         [[ -n "$id" && -n "$snap" ]] || continue
         scope="${scope:-root}"
+        local meta_rc=0 meta_degraded=0
         info="$(snapshot_info_file "$snap" || true)"
         created=""
         if [[ -n "$tool" ]]; then
             created="$("$tool" subvolume show "$snap" 2>/dev/null \
                 | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+            meta_rc=${PIPESTATUS[0]}
+            # E9-D (the honest marker): a mid-run exec-failure of the
+            # resolved tool (126/127, the foreign/non-executable class) is
+            # never silently papered over with the stat fallback — the row
+            # names the missing metadata.
+            if (( meta_rc != 0 && meta_rc != 1 )); then
+                meta_degraded=1
+                created=""
+            fi
         fi
-        [[ -n "$created" ]] || created="$(stat -c '%y' "$snap" 2>/dev/null | cut -d. -f1 || true)"
+        if [[ -n "$created" ]]; then
+            :
+        elif (( meta_degraded == 1 )); then
+            :
+        else
+            created="$(stat -c '%y' "$snap" 2>/dev/null | cut -d. -f1 || true)"
+        fi
         type="$(snapshot_xml_value "$info" type || true)"
         desc="$(snapshot_xml_value "$info" description || true)"
         ro_prop=""
         if [[ -n "$tool" ]]; then
             ro_prop="$("$tool" property get -ts "$snap" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
+            meta_rc=${PIPESTATUS[0]}
+            if (( meta_rc != 0 && meta_rc != 1 )); then
+                meta_degraded=1
+                ro_prop=""
+            fi
+        fi
+        local degrade_note=""
+        if (( meta_degraded == 1 )); then
+            degrade_note="; btrfs metadata unavailable"
         fi
         if [[ "$scope" == "home" ]]; then
             # F5 P1: a home-store row is a home snapshot — never the root
             # validation wording (a home snapshot carries no /etc/os-release
             # by construction; "Incomplete/non-root" would lie about it).
-            status="Home snapshot${ro_prop:+; ro=$ro_prop}"
+            status="Home snapshot${ro_prop:+; ro=$ro_prop}${degrade_note}"
         elif [[ -n "$active_id" && "$(btrfs_subvol_id "$snap" 2>/dev/null || true)" == "$active_id" ]]; then
-            status="Active root snapshot (currently running)"
+            status="Active root snapshot (currently running)${degrade_note}"
         elif [[ -f "$snap/etc/os-release" ]]; then
-            status="Linux root snapshot${ro_prop:+; ro=$ro_prop}"
+            status="Linux root snapshot${ro_prop:+; ro=$ro_prop}${degrade_note}"
         else
-            status="Incomplete/non-root snapshot${ro_prop:+; ro=$ro_prop}"
+            status="Incomplete/non-root snapshot${ro_prop:+; ro=$ro_prop}${degrade_note}"
         fi
         rel="${snap#"$SNAPSHOT_TOP"/}"
         printf 'SNAPSHOT\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
@@ -48758,7 +48859,13 @@ list_rollback_undo_points()
     # (rc 2, a tool that resolves but cannot execute) is never a silent
     # drop: the enumeration returns 2 and the list verb fails with the
     # named snapshot-inventory-cannot-verify reason.
+    # E9-C (the PROOF-first preference): an empty tool means every present
+    # candidate failed its exec-check — the honest cannot-verify, never a
+    # silently empty undo inventory.
     tool="$(scope_top_btrfs_tool || true)"
+    if [[ -z "$tool" ]]; then
+        cannot_verify=1
+    fi
 
     while IFS= read -r path; do
         [[ -n "$path" ]] || continue
@@ -48776,15 +48883,39 @@ list_rollback_undo_points()
             (( proof_rc == 1 )) || cannot_verify=1
             continue
         fi
+        local meta_rc=0 meta_degraded=0
         created=""
         if [[ -n "$tool" ]]; then
             created="$("$tool" subvolume show "$path" 2>/dev/null \
                 | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+            meta_rc=${PIPESTATUS[0]}
+            # E9-D (the honest marker): a mid-run exec-failure of the
+            # resolved tool is never silently papered over with the stat
+            # fallback — the row names the missing metadata.
+            if (( meta_rc != 0 && meta_rc != 1 )); then
+                meta_degraded=1
+                created=""
+            fi
         fi
-        [[ -n "$created" ]] || created="$(stat -c '%y' "$path" 2>/dev/null | cut -d. -f1 || true)"
+        if [[ -n "$created" ]]; then
+            :
+        elif (( meta_degraded == 1 )); then
+            :
+        else
+            created="$(stat -c '%y' "$path" 2>/dev/null | cut -d. -f1 || true)"
+        fi
         ro_prop=""
         if [[ -n "$tool" ]]; then
             ro_prop="$("$tool" property get -ts "$path" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
+            meta_rc=${PIPESTATUS[0]}
+            if (( meta_rc != 0 && meta_rc != 1 )); then
+                meta_degraded=1
+                ro_prop=""
+            fi
+        fi
+        local degrade_note=""
+        if (( meta_degraded == 1 )); then
+            degrade_note="; btrfs metadata unavailable"
         fi
         # F5 B2 (D8): the home-name prefix wins the classification; every
         # other shape stays the historical undo-point scope (fail closed to
@@ -48797,11 +48928,11 @@ list_rollback_undo_points()
             desc="Boot Bitch pre-rollback /home (undo point)"
         fi
         if [[ "$scope_tag" == "home" ]]; then
-            status="Home rollback backup (undo point)${ro_prop:+; ro=$ro_prop}"
+            status="Home rollback backup (undo point)${ro_prop:+; ro=$ro_prop}${degrade_note}"
         elif snapshot_root_valid "$path"; then
-            status="Linux root snapshot; Boot Bitch rollback backup (undo point)${ro_prop:+; ro=$ro_prop}"
+            status="Linux root snapshot; Boot Bitch rollback backup (undo point)${ro_prop:+; ro=$ro_prop}${degrade_note}"
         else
-            status="Incomplete rollback backup${ro_prop:+; ro=$ro_prop}"
+            status="Incomplete rollback backup${ro_prop:+; ro=$ro_prop}${degrade_note}"
         fi
         rel="${path#"$SNAPSHOT_TOP"/}"
         printf 'SNAPSHOT\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
@@ -48856,7 +48987,10 @@ target_list_snapshots()
     esac
     printf '%s\n' "$scope_rows"
     if (( output_rc == 2 || undo_rc == 2 )); then
-        printf 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON=reason:snapshot-inventory-cannot-verify\n'
+        # E9-C (the resolution choice, named): the reason's param says which
+        # tool the proof-first resolution chose and why the proofs failed.
+        printf 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON=reason:snapshot-inventory-cannot-verify|param:%s\n' \
+            "$(snapshot_cannot_verify_resolution_note)"
         fail "Snapshot inventory verification failed: the scope's btrfs tool could not be executed; the inventory reports only the rows the tool could prove."
     fi
 
@@ -48968,7 +49102,7 @@ snapshot_rollback_staging_name_usable()
 # found); nothing is ever guessed.
 snapshot_find_path()
 {
-    local requested="$1" id candidate scope
+    local requested="$1" id candidate scope tool=""
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         while IFS=$'\t' read -r id candidate scope; do
             [[ "$id" == "$requested" ]] || continue
@@ -48986,7 +49120,17 @@ snapshot_find_path()
     if snapshot_undo_point_name_usable "$requested"; then
         candidate="$SNAPSHOT_TOP/$requested"
         [[ -d "$candidate" ]] || return 1
-        btrfs subvolume show "$candidate" >/dev/null 2>&1 || return 1
+        # E9-B (the bare-host-btrfs sweep): the undo-point proof resolves
+        # the TOP-LEVEL scope tool — never the bare host `btrfs` (the stale
+        # S7-2 "callers run behind the verb's need-btrfs wall" assumption:
+        # the wall is now scope-aware, so a host-tool-less session reaches
+        # this arm and must use the target's tool).  The root name is
+        # detected first (best-effort, the os-release arm needs no tool) so
+        # the resolution's top-level tree arm can find the target's binary.
+        [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name 2>/dev/null || true
+        tool="$(scope_top_btrfs_tool || true)"
+        [[ -n "$tool" ]] || return 1
+        "$tool" subvolume show "$candidate" >/dev/null 2>&1 || return 1
         printf '%s\n' "$candidate"
         return 0
     fi
@@ -49343,7 +49487,7 @@ snapshot_kernel_pair_audit()
 # validation, kernel/initramfs pairing, fstab and crypttab contents.
 inspect_snapshot()
 {
-    local requested="$1" snap info rel pretty
+    local requested="$1" snap info rel pretty tool=""
     # Round 175 (ITEM 1): a preserved undo-point name is accepted for the
     # target inspect exactly like the plan/rollback reference (the usage
     # contract); resolution fails closed on an unknown name.
@@ -49356,7 +49500,13 @@ inspect_snapshot()
     echo "Snapshot: $requested"
     echo "Path: $rel"
     echo
-    btrfs subvolume show "$snap" 2>&1 || true
+    # E9-B (the bare-host-btrfs sweep): the informational subvolume info
+    # resolves the TOP-LEVEL scope tool — never the bare host `btrfs`.  The
+    # root name is detected first (best-effort) so the top-level tree arm
+    # can find the target's binary when the root is not mounted.
+    [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name 2>/dev/null || true
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] && "$tool" subvolume show "$snap" 2>&1 || true
     echo
     if [[ -n "$info" ]]; then
         echo "Snapper metadata:"
@@ -49402,7 +49552,7 @@ inspect_snapshot()
 # closed — nothing is ever guessed.
 snapshot_find_home_path()
 {
-    local requested="$1" id candidate scope name
+    local requested="$1" id candidate scope name tool=""
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         while IFS=$'\t' read -r id candidate scope; do
             [[ "$id" == "$requested" && "$scope" == "home" ]] || continue
@@ -49412,13 +49562,20 @@ snapshot_find_home_path()
         return 1
     fi
     # F5 B2 (P5): the home undo-point name branch (the round-175 twin with
-    # the home semantic check the root resolver does not need).
+    # the home semantic check the root resolver does not need).  E9-B (the
+    # bare-host-btrfs sweep): the proof resolves the TOP-LEVEL scope tool.
     if snapshot_undo_point_name_usable "$requested" \
         && [[ -n "${SNAPSHOT_HOME_NAME:-}" ]] \
         && snapshot_undo_name_belongs_to_home "$requested" "${SNAPSHOT_HOME_NAME}"; then
         candidate="$SNAPSHOT_TOP/$requested"
         [[ -d "$candidate" ]] || return 1
-        btrfs subvolume show "$candidate" >/dev/null 2>&1 || return 1
+        # E9-B (the bare-host-btrfs sweep): the proof resolves the
+        # TOP-LEVEL scope tool (the root name is detected first so the
+        # top-level tree arm can find the target's binary).
+        [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name 2>/dev/null || true
+        tool="$(scope_top_btrfs_tool || true)"
+        [[ -n "$tool" ]] || return 1
+        "$tool" subvolume show "$candidate" >/dev/null 2>&1 || return 1
         printf '%s\n' "$candidate"
         return 0
     fi
@@ -49450,7 +49607,7 @@ home_snapshot_action_reason()
 # pure-details pane render reuses the "Home snapshot:" anchor line.
 inspect_snapshot_home()
 {
-    local requested="$1" snap info rel
+    local requested="$1" snap info rel tool=""
     [[ "$requested" =~ ^[0-9]+$ ]] \
         || fail "Only numeric Snapper snapshot ids can be inspected in the home store."
 
@@ -49470,7 +49627,13 @@ inspect_snapshot_home()
     echo "Home snapshot: $requested"
     echo "Path: $rel"
     echo
-    btrfs subvolume show "$snap" 2>&1 || true
+    # E9-B (the bare-host-btrfs sweep): the informational subvolume info
+    # resolves the TOP-LEVEL scope tool — never the bare host `btrfs`.  The
+    # root name is detected first (best-effort) so the top-level tree arm
+    # can find the target's binary when the root is not mounted.
+    [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name 2>/dev/null || true
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] && "$tool" subvolume show "$snap" 2>&1 || true
     echo
     if [[ -n "$info" ]]; then
         echo "Snapper metadata:"
@@ -49484,12 +49647,19 @@ inspect_snapshot_home()
     echo "Inspection is read-only. No snapshot, subvolume, boot file or package state was modified."
 }
 
+# E9-B (the bare-host-btrfs sweep): the id proof resolves the TOP-LEVEL
+# scope tool (the host's proven-working tool, else the target's own) — never
+# the bare host `btrfs`.  Every call site passes either the running host's
+# root (host mode) or a top-level tree path (target mode), so the top-level
+# policy is the correct one for all of them.
 btrfs_subvol_id()
 {
-    local path="$1" id
-    id="$(btrfs inspect-internal rootid "$path" 2>/dev/null || true)"
+    local path="$1" id tool=""
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 1
+    id="$("$tool" inspect-internal rootid "$path" 2>/dev/null || true)"
     if [[ ! "$id" =~ ^[0-9]+$ ]]; then
-        id="$(btrfs subvolume show "$path" 2>/dev/null | sed -n 's/^[[:space:]]*Subvolume ID:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -1)"
+        id="$("$tool" subvolume show "$path" 2>/dev/null | sed -n 's/^[[:space:]]*Subvolume ID:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -1)"
     fi
     [[ "$id" =~ ^[0-9]+$ ]] || return 1
     printf '%s\n' "$id"
@@ -49542,23 +49712,30 @@ snapshot_staging_prefix()
 # target).  Sets SNAPSHOT_ROOT_NAME and returns 0, or fails closed.
 snapshot_detect_target_root_name()
 {
-    local hint="${1:-}" found name default_line default_id
+    local hint="${1:-}" found name default_line default_id tool=""
     [[ -n "${SNAPSHOT_TOP:-}" ]] || return 1
     found="$(find_btrfs_root "$SNAPSHOT_TOP" 2>/dev/null || true)"
     if [[ -n "$found" ]]; then
         name="${found#"$SNAPSHOT_TOP"/}"
         snapshot_root_name_usable "$name" && { SNAPSHOT_ROOT_NAME="$name"; return 0; }
     fi
-    # The Btrfs default subvolume resolved to its top-level path — the
-    # subvolume the system boots (a damaged current root keeps its default
-    # binding when one was set).
-    default_line="$(btrfs subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
-    default_id="$(sed -n 's/^ID[[:space:]]\+\([0-9][0-9]*\).*/\1/p' <<< "$default_line" | head -1)"
-    if [[ -n "$default_id" && "$default_id" != "5" ]]; then
-        name="$(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null \
-            | sed -n "s/^ID[[:space:]]\+${default_id}[[:space:]].*[[:space:]]path[[:space:]]\+\(.*\)$/\\1/p" \
-            | head -n1)"
-        snapshot_root_name_usable "$name" && { SNAPSHOT_ROOT_NAME="$name"; return 0; }
+    # E9-A/B (the bare-host-btrfs sweep): the default-subvolume arm resolves
+    # the TOP-LEVEL scope tool (the host's proven-working tool, else the
+    # target's own) — never the bare host `btrfs` whose absence silently
+    # breaks the damaged-current-root fallback in a host-tool-less session.
+    tool="$(scope_top_btrfs_tool || true)"
+    if [[ -n "$tool" ]]; then
+        # The Btrfs default subvolume resolved to its top-level path — the
+        # subvolume the system boots (a damaged current root keeps its default
+        # binding when one was set).
+        default_line="$("$tool" subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
+        default_id="$(sed -n 's/^ID[[:space:]]\+\([0-9][0-9]*\).*/\1/p' <<< "$default_line" | head -1)"
+        if [[ -n "$default_id" && "$default_id" != "5" ]]; then
+            name="$("$tool" subvolume list "$SNAPSHOT_TOP" 2>/dev/null \
+                | sed -n "s/^ID[[:space:]]\+${default_id}[[:space:]].*[[:space:]]path[[:space:]]\+\(.*\)$/\\1/p" \
+                | head -n1)"
+            snapshot_root_name_usable "$name" && { SNAPSHOT_ROOT_NAME="$name"; return 0; }
+        fi
     fi
     # The damaged-current-root case: the selected snapshot was taken from the
     # current root, so its fstab root entry names the root subvolume.
@@ -49641,12 +49818,28 @@ host_snapshot_staged_state()
     return 0
 }
 
+# E9-A (the bare-host-btrfs sweep): the proof resolves the TOP-LEVEL scope
+# tool (the host's proven-working tool, else the target's own) — never the
+# bare host `btrfs` whose absence turned a healthy @ target into the
+# target-blamed no-top-level-root lie.  Returns 1 when the root is genuinely
+# not a top-level subvolume, 2 when the scope's tool cannot execute (the
+# caller names the tool-side reason — never a root-side lie).
 snapshot_current_root_path()
 {
-    [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name || return 1
-    local path="$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}"
-    [[ -d "$path" ]] || return 1
-    btrfs subvolume show "$path" >/dev/null 2>&1 || return 1
+    SNAPSHOT_CURRENT_ROOT_RC=""
+    if [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]]; then
+        :
+    elif snapshot_detect_target_root_name; then
+        :
+    else
+        SNAPSHOT_CURRENT_ROOT_RC=1
+        return 1
+    fi
+    local path="$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}" tool=""
+    [[ -d "$path" ]] || { SNAPSHOT_CURRENT_ROOT_RC=1; return 1; }
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || { SNAPSHOT_CURRENT_ROOT_RC=2; return 2; }
+    "$tool" subvolume show "$path" >/dev/null 2>&1 || { SNAPSHOT_CURRENT_ROOT_RC=1; return 1; }
     printf '%s\n' "$path"
 }
 
@@ -49664,9 +49857,13 @@ snapshot_current_root_path()
 # detected root's subvolume id, never by a hardcoded @.
 snapshot_nested_snapshots_child()
 {
-    local root="${SNAPSHOT_ROOT_NAME:-}" root_id line p
+    local root="${SNAPSHOT_ROOT_NAME:-}" root_id line p tool=""
     [[ -n "$root" ]] || snapshot_detect_target_root_name 2>/dev/null || return 1
     snapshot_root_name_usable "$root" || return 1
+    # E9-B (the bare-host-btrfs sweep): the subvolume-list enumeration
+    # resolves the TOP-LEVEL scope tool — never the bare host `btrfs`.
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 1
     root_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$root" 2>/dev/null || true)"
     [[ "$root_id" =~ ^[0-9]+$ ]] || return 1
     while IFS= read -r line; do
@@ -49677,7 +49874,7 @@ snapshot_nested_snapshots_child()
             || { [[ "$p" == ".snapshots" ]] && [[ "$line" == *"top level $root_id "* ]]; }; then
             return 0
         fi
-    done < <(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
+    done < <("$tool" subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
     return 1
 }
 
@@ -49709,7 +49906,18 @@ snapshot_separate_subvolumes()
 # DETECTED top-level root subvolume (SNAPSHOT_ROOT_NAME), never a hardcoded @.
 snapshot_rollback_plan()
 {
-    local requested="$1" snap current info pretty created root_id default_line rel root_name
+    local requested="$1" snap current info pretty created root_id default_line rel root_name tool=""
+    # E9-B (the bare-host-btrfs sweep): the root name is detected FIRST (the
+    # os-release arm needs no btrfs tool) so the PROOF-first tool resolution
+    # can reach the target's own binary through the top-level tree arm — a
+    # host-tool-less session's root is NOT mounted at plan time, so
+    # TARGET_ROOT alone cannot resolve the tool.  The guard then names the
+    # tool-side truth up front (never a snapshot-blamed or root-blamed
+    # refusal later); the full detection with the snapshot hint re-runs
+    # below for the damaged-root case.
+    [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name 2>/dev/null || true
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || fail "$(reason btrfs-tool-cannot-execute). The transactional rollback plan cannot verify the Btrfs subvolume state without a working btrfs tool."
     snap="$(snapshot_find_path "$requested" || true)"
     [[ -n "$snap" ]] || fail "Snapshot $requested was not found on the selected Btrfs filesystem."
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name "$snap" \
@@ -49752,9 +49960,9 @@ snapshot_rollback_plan()
 
     info="$(snapshot_info_file "$snap" || true)"
     pretty="$(awk -F= '$1=="PRETTY_NAME" {sub(/^[^=]*=/, ""); gsub(/^"|"$/, ""); print; exit}' "$snap/etc/os-release")"
-    created="$(btrfs subvolume show "$snap" 2>/dev/null | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -1)"
+    created="$("$tool" subvolume show "$snap" 2>/dev/null | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -1)"
     root_id="$(btrfs_subvol_id "$current" || true)"
-    default_line="$(btrfs subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
+    default_line="$("$tool" subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
     rel="${snap#"$SNAPSHOT_TOP"/}"
 
     echo "========================================"
@@ -50020,10 +50228,15 @@ snapshot_post_switch_reconcile()
 # can never hit a subvolume the opt-in did not create.
 snapshot_home_swap_restore()
 {
-    local top="${1:-$SNAPSHOT_TOP}" subvol="${SNAPSHOT_HOME_SUBVOL:-}" backup="${SNAPSHOT_HOME_BACKUP:-}"
+    local top="${1:-$SNAPSHOT_TOP}" subvol="${SNAPSHOT_HOME_SUBVOL:-}" backup="${SNAPSHOT_HOME_BACKUP:-}" tool=""
     [[ -n "$subvol" && -n "$backup" ]] || return 1
-    if btrfs subvolume show "$top/$subvol" >/dev/null 2>&1; then
-        btrfs subvolume delete "$top/$subvol" >/dev/null 2>&1 || return 1
+    # E9-B (the bare-host-btrfs sweep): the swap-restore runs post-detach —
+    # the resolved TOP-LEVEL scope tool reaches the target's own binary
+    # through the top-level tree arm.
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 1
+    if "$tool" subvolume show "$top/$subvol" >/dev/null 2>&1; then
+        "$tool" subvolume delete "$top/$subvol" >/dev/null 2>&1 || return 1
     fi
     if [[ -e "$top/$backup" ]]; then
         mv -- "$top/$backup" "$top/$subvol" || return 1
@@ -50034,7 +50247,7 @@ snapshot_home_swap_restore()
 
 snapshot_restore_preserved_root()
 {
-    local top="$1" backup_name="$2" failed_name="$3" old_default_id="$4" current_id restore_rc=0
+    local top="$1" backup_name="$2" failed_name="$3" old_default_id="$4" current_id restore_rc=0 tool=""
     local root_name="${SNAPSHOT_ROOT_NAME:-}" mode="${5:-recovery}"
     # Round 222 (plan §1 item 16): the $5 mode selects the wording —
     # `recovery` (default, the rollback's automatic restore) vs `cancel`
@@ -50051,6 +50264,11 @@ snapshot_restore_preserved_root()
     # leave the installed system unbootable.
     snapshot_root_name_usable "$root_name" \
         || { msg_log rollback-root-name-unknown; return 1; }
+    # E9-B (the bare-host-btrfs sweep): the restore runs post-detach — the
+    # resolved TOP-LEVEL scope tool reaches the target's own binary through
+    # the top-level tree arm (the canonical name exists at every step).
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || { msg_log rollback-root-name-unknown; return 1; }
 
     # Round 228 (ITEM 1): the detach + the read-write remount run BEFORE the
     # /home swap restore.  The round-223 mount-then-guard fix leaves the
@@ -50100,7 +50318,7 @@ snapshot_restore_preserved_root()
     # into the promoted root moves BACK into the preserved root so the
     # restored root is a complete Snapper root again (the host-restore
     # pattern).
-    if btrfs subvolume show "$top/$root_name/.snapshots" >/dev/null 2>&1; then
+    if "$tool" subvolume show "$top/$root_name/.snapshots" >/dev/null 2>&1; then
         if [[ -d "$top/$backup_name/.snapshots" ]]; then
             rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
         fi
@@ -50118,14 +50336,14 @@ snapshot_restore_preserved_root()
     mv -- "$top/$backup_name" "$top/$root_name" || return 1
 
     if [[ "$old_default_id" =~ ^[0-9]+$ ]]; then
-        if ! btrfs subvolume set-default "$old_default_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+        if ! "$tool" subvolume set-default "$old_default_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
             msg_log rollback-cannot-restore-default
             return 1
         fi
     else
         current_id="$(btrfs_subvol_id "$top/$root_name" || true)"
         if [[ -n "$current_id" ]]; then
-            if ! btrfs subvolume set-default "$current_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+            if ! "$tool" subvolume set-default "$current_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
                 msg_log rollback-cannot-restore-default
                 return 1
             fi
@@ -50203,9 +50421,13 @@ snapshot_restore_preserved_root()
 # fails closed as ambiguous.
 snapshot_target_preserved_undo_name()
 {
-    local root_name="${1:-}" line p found="" best="" stamp tie=0
+    local root_name="${1:-}" line p found="" best="" stamp tie=0 tool=""
     [[ -n "${SNAPSHOT_TOP:-}" && -n "$root_name" ]] || return 1
     snapshot_root_name_usable "$root_name" || return 1
+    # E9-B (the bare-host-btrfs sweep): the proof and the subvolume-list
+    # enumeration resolve the TOP-LEVEL scope tool.
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 1
     while IFS= read -r line; do
         [[ -n "$line" ]] || continue
         p="$(sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p' <<<"$line")"
@@ -50213,7 +50435,7 @@ snapshot_target_preserved_undo_name()
         snapshot_undo_point_name_usable "$p" || continue
         snapshot_undo_name_belongs_to_root "$p" "$root_name" || continue
         [[ -d "$SNAPSHOT_TOP/$p" ]] || continue
-        btrfs subvolume show "$SNAPSHOT_TOP/$p" >/dev/null 2>&1 || continue
+        "$tool" subvolume show "$SNAPSHOT_TOP/$p" >/dev/null 2>&1 || continue
         stamp="$(snapshot_undo_name_stamp "$p" || true)"
         [[ -n "$stamp" ]] || continue
         if [[ -z "$found" ]] || [[ "$stamp" > "$best" ]]; then
@@ -50223,7 +50445,7 @@ snapshot_target_preserved_undo_name()
         elif [[ "$stamp" == "$best" ]]; then
             tie=1
         fi
-    done < <(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
+    done < <("$tool" subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
     (( tie == 1 )) && return 2
     [[ -n "$found" ]] || return 1
     printf '%s\n' "$found"
@@ -50292,13 +50514,17 @@ snapshot_undo_name_stamp()
 # carries the same stamp — an ambiguity the caller must refuse, never guess.
 snapshot_target_home_undo_name()
 {
-    local root_name="${1:-}" stamp="${2:-}" line p found=""
+    local root_name="${1:-}" stamp="${2:-}" line p found="" tool=""
     [[ -n "${SNAPSHOT_TOP:-}" && -n "$root_name" && -n "$stamp" ]] || return 1
     snapshot_root_name_usable "$root_name" || return 1
     case "$stamp" in
         [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]) ;;
         *) return 1 ;;
     esac
+    # E9-B (the bare-host-btrfs sweep): the proof and the subvolume-list
+    # enumeration resolve the TOP-LEVEL scope tool.
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 1
     while IFS= read -r line; do
         [[ -n "$line" ]] || continue
         p="$(sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p' <<<"$line")"
@@ -50307,12 +50533,12 @@ snapshot_target_home_undo_name()
         snapshot_undo_name_belongs_to_root "$p" "$root_name" && continue
         [[ "$p" == *"rollback-before-$stamp" ]] || continue
         [[ -d "$SNAPSHOT_TOP/$p" ]] || continue
-        btrfs subvolume show "$SNAPSHOT_TOP/$p" >/dev/null 2>&1 || continue
+        "$tool" subvolume show "$SNAPSHOT_TOP/$p" >/dev/null 2>&1 || continue
         if [[ -n "$found" ]]; then
             return 2
         fi
         found="$p"
-    done < <(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
+    done < <("$tool" subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
     [[ -n "$found" ]] || return 1
     printf '%s\n' "$found"
     return 0
@@ -50332,7 +50558,7 @@ snapshot_target_home_undo_name()
 snapshot_cancel_restage_recovery()
 {
     local top="$1" failed_name="$2" running_name="$3" promoted_name="$4"
-    local id restore_rc=0
+    local id restore_rc=0 tool=""
     msg_log rollback-cancel-restage-attempt
     if ! snapshot_unmount_target_keep_top; then
         msg_log rollback-cannot-detach
@@ -50342,6 +50568,11 @@ snapshot_cancel_restage_recovery()
         msg_log rollback-cannot-remount
         return 1
     fi
+    # E9-B (the bare-host-btrfs sweep): the restage runs post-detach — the
+    # resolved TOP-LEVEL scope tool reaches the target's own binary through
+    # the top-level tree arm.
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || { msg_log rollback-cannot-determine-id; return 1; }
     if [[ -d "$top/$failed_name" ]]; then
         # The tombstoned staged root is still on disk: the restore reached the
         # rename steps.  Move the restored preserved root back to its staging
@@ -50356,7 +50587,7 @@ snapshot_cancel_restage_recovery()
         fi
         # The migrated store moved back into the preserved root during the
         # restore; the STAGED state expects it under the promoted root.
-        if btrfs subvolume show "$top/$running_name/.snapshots" >/dev/null 2>&1; then
+        if "$tool" subvolume show "$top/$running_name/.snapshots" >/dev/null 2>&1; then
             if [[ -d "$top/$promoted_name/.snapshots" ]]; then
                 rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
             fi
@@ -50370,7 +50601,7 @@ snapshot_cancel_restage_recovery()
             msg_log rollback-cannot-determine-id
             return 1
         fi
-        if ! btrfs subvolume set-default "$id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+        if ! "$tool" subvolume set-default "$id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
             msg_log rollback-cannot-restore-default
             return 1
         fi
@@ -50387,9 +50618,9 @@ snapshot_cancel_restage_recovery()
             return 1
         fi
         local default_line default_id default_name
-        default_line="$(btrfs subvolume get-default "$top" 2>/dev/null || true)"
+        default_line="$("$tool" subvolume get-default "$top" 2>/dev/null || true)"
         default_id="$(sed -n 's/^ID[[:space:]]\+\([0-9][0-9]*\).*/\1/p' <<< "$default_line" | head -1)"
-        default_name="$(btrfs subvolume list "$top" 2>/dev/null \
+        default_name="$("$tool" subvolume list "$top" 2>/dev/null \
             | sed -n "s/^ID[[:space:]]\+${default_id}[[:space:]].*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p" \
             | head -n1)"
         if [[ ! "$default_id" =~ ^[0-9]+$ || -z "$default_name" \
@@ -50397,8 +50628,8 @@ snapshot_cancel_restage_recovery()
             msg_log rollback-cancel-restage-unresolvable
             return 1
         fi
-        if btrfs subvolume show "$top/$running_name/.snapshots" >/dev/null 2>&1 \
-            && ! btrfs subvolume show "$top/$promoted_name/.snapshots" >/dev/null 2>&1; then
+        if "$tool" subvolume show "$top/$running_name/.snapshots" >/dev/null 2>&1 \
+            && ! "$tool" subvolume show "$top/$promoted_name/.snapshots" >/dev/null 2>&1; then
             if [[ -d "$top/$promoted_name/.snapshots" ]]; then
                 rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
             fi
@@ -50502,6 +50733,13 @@ snapshot_rollback_cancel()
     # tied newest stamp fails closed as ambiguous, never guessed.
     root_name="$(find_btrfs_root "$SNAPSHOT_TOP" 2>/dev/null || true)"
     root_name="${root_name#"$SNAPSHOT_TOP"/}"
+    # E9-B (the bare-host-btrfs sweep): the canonical root name is recorded
+    # BEFORE the undo scan so the resolution's top-level tree arm can reach
+    # the target's own binary (the cancel verb runs with the root NOT
+    # mounted).
+    if snapshot_root_name_usable "$root_name"; then
+        SNAPSHOT_ROOT_NAME="$root_name"
+    fi
     preserved_name="$(snapshot_target_preserved_undo_name "$root_name" 2>/dev/null)" || preserved_rc=$?
     if (( preserved_rc == 2 )); then
         fail "Multiple preserved-root undo points share the newest rollback stamp on the target's top level; the current staged rollback cannot be resolved safely. The staged rollback was NOT cancelled."
@@ -50548,9 +50786,11 @@ snapshot_rollback_cancel()
         fi
         if (( home_rc == 0 )); then
             home_name="${home_undo%-rollback-before-*}"
+            # E9-B (the bare-host-btrfs sweep): the swapped-home proof
+            # resolves the TOP-LEVEL scope tool.
             if snapshot_root_name_usable "$home_name" \
                 && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
-                && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1; then
+                && scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$home_name"; then
                 home_ok=1
             else
                 fail "The /home opt-in undo point ${home_undo} cannot be restored: the swapped /home subvolume ${home_name} is missing or is not a Btrfs subvolume. The staged rollback was NOT cancelled."
@@ -50672,11 +50912,17 @@ snapshot_rollback_cancel()
     # healthy target that never staged anything never reads as "already
     # un-staged".
     if snapshot_root_name_usable "$root_name"; then
-        default_line="$(btrfs subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
-        default_id="$(sed -n 's/^ID[[:space:]]\+\([0-9][0-9]*\).*/\1/p' <<< "$default_line" | head -1)"
-        default_name="$(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null \
-            | sed -n "s/^ID[[:space:]]\+${default_id}[[:space:]].*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p" \
-            | head -n1)"
+        # E9-B (the bare-host-btrfs sweep): the default-subvolume reads
+        # resolve the TOP-LEVEL scope tool — never the bare host `btrfs`.
+        local cancel_tool=""
+        cancel_tool="$(scope_top_btrfs_tool || true)"
+        if [[ -n "$cancel_tool" ]]; then
+            default_line="$("$cancel_tool" subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
+            default_id="$(sed -n 's/^ID[[:space:]]\+\([0-9][0-9]*\).*/\1/p' <<< "$default_line" | head -1)"
+            default_name="$("$cancel_tool" subvolume list "$SNAPSHOT_TOP" 2>/dev/null \
+                | sed -n "s/^ID[[:space:]]\+${default_id}[[:space:]].*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p" \
+                | head -n1)"
+        fi
         root_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$root_name" 2>/dev/null || true)"
         if [[ "$default_id" =~ ^[0-9]+$ && "$root_id" =~ ^[0-9]+$ \
             && "$default_id" == "$root_id" \
@@ -50706,13 +50952,26 @@ snapshot_rollback_cancel()
 rollback_snapshot()
 {
     local requested="$1" snap current stamp candidate_name backup_name failed_name candidate_path
-    local old_default_line old_default_id candidate_id rc output pretty root_name nested=0
+    local old_default_line old_default_id candidate_id rc output pretty root_name nested=0 tool=""
     # Round 150 (ITEM 4): the /home opt-in state (per-request reset; the
     # restore helper reads the same globals).  Default: retain by design.
     SNAPSHOT_HOME_ROLLBACK=0
     SNAPSHOT_HOME_SUBVOL=""
     SNAPSHOT_HOME_BACKUP=""
     SNAPSHOT_HOME_SWAPPED=0
+
+    # E9-B (the bare-host-btrfs sweep): the whole transaction — the
+    # candidate snapshot, the home-swap create, the default re-point and
+    # the automatic restore — runs through the RESOLVED scope tool (the
+    # host's proven-working tool, else the target's own, including the
+    # post-detach top-level arm), never the bare host `btrfs`.  The root
+    # name is detected FIRST so the resolution can reach the target's
+    # binary through the top-level tree arm (the root is not mounted when
+    # the rollback verb starts); the full detection with the snapshot hint
+    # re-runs below for the damaged-root case.
+    [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name 2>/dev/null || true
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || fail "$(reason btrfs-tool-cannot-execute). The transactional rollback cannot verify or mutate the Btrfs subvolume state without a working btrfs tool."
 
     snap="$(snapshot_find_path "$requested" || true)"
     [[ -n "$snap" ]] || fail "Snapshot $requested was not found on the selected Btrfs filesystem."
@@ -50735,7 +50994,7 @@ rollback_snapshot()
     fi
 
     pretty="$(awk -F= '$1=="PRETTY_NAME" {sub(/^[^=]*=/, ""); gsub(/^"|"$/, ""); print; exit}' "$snap/etc/os-release")"
-    old_default_line="$(btrfs subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
+    old_default_line="$("$tool" subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
     old_default_id="$(sed -n 's/^ID[[:space:]]\+\([0-9][0-9]*\).*/\1/p' <<< "$old_default_line" | head -1)"
     stamp="$(date +%Y%m%d-%H%M%S)"
     candidate_name="$(snapshot_staging_prefix)-new-$stamp"
@@ -50812,20 +51071,20 @@ rollback_snapshot()
     TARGET_WRITE_INTENT=1
     mount -o remount,rw "$SNAPSHOT_TOP"
     msg_log rollback-creating-candidate "$candidate_name"
-    btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    "$tool" subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
     snapshot_root_valid "$candidate_path" || {
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
         fail "Writable rollback candidate failed Linux-root validation; current $root_name was not changed."
     }
 
     msg_log rollback-detaching-mounts
     snapshot_unmount_target_keep_top || {
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
         fail "Could not cleanly detach the target; current $root_name was not changed."
     }
 
     mv -- "$SNAPSHOT_TOP/$root_name" "$SNAPSHOT_TOP/$backup_name" || {
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
         fail "Could not preserve current $root_name; rollback was not performed."
     }
     if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$root_name"; then
@@ -50886,7 +51145,7 @@ rollback_snapshot()
             snapshot_restore_preserved_root "$SNAPSHOT_TOP" "$backup_name" "$failed_name" "$old_default_id" || true
             fail "Could not preserve the current /home subvolume $SNAPSHOT_HOME_SUBVOL. Original root restoration was attempted."
         fi
-        if ! btrfs subvolume create "$SNAPSHOT_TOP/$SNAPSHOT_HOME_SUBVOL" 2>&1 | tee -a "$SESSION_LOG"; then
+        if ! "$tool" subvolume create "$SNAPSHOT_TOP/$SNAPSHOT_HOME_SUBVOL" 2>&1 | tee -a "$SESSION_LOG"; then
             mv -- "$SNAPSHOT_TOP/$SNAPSHOT_HOME_BACKUP" "$SNAPSHOT_TOP/$SNAPSHOT_HOME_SUBVOL" 2>/dev/null || true
             snapshot_restore_preserved_root "$SNAPSHOT_TOP" "$backup_name" "$failed_name" "$old_default_id" || true
             fail "Could not create the promoted /home subvolume $SNAPSHOT_HOME_SUBVOL. Original root and /home restoration was attempted."
@@ -50916,7 +51175,7 @@ rollback_snapshot()
     fi
 
     set +e
-    btrfs subvolume set-default "$candidate_id" "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
+    "$tool" subvolume set-default "$candidate_id" "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
     rc=${PIPESTATUS[0]}
     set -e
     if ((rc != 0)); then
@@ -51011,7 +51270,7 @@ rollback_snapshot()
 # both print it; PLAN_OK=1 closes it).
 home_snapshot_rollback_plan_body()
 {
-    local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc="" store_step=""
+    local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc="" store_step="" tool=""
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         info="$(snapshot_info_file "$snap" || true)"
         type="$(snapshot_xml_value "$info" type || true)"
@@ -51019,8 +51278,16 @@ home_snapshot_rollback_plan_body()
     else
         type="rollback-backup"
     fi
-    created="$(btrfs subvolume show "$snap" 2>/dev/null \
-        | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+    # E9-B (the bare-host-btrfs sweep): the creation-time and the store-step
+    # proof resolve the TOP-LEVEL scope tool (host mode: the native tool,
+    # the same bare form the host walls guard; target mode: the host's
+    # proven-working tool, else the target's own) — never the bare host
+    # `btrfs` unguarded in the target scope.
+    tool="$(scope_top_btrfs_tool || true)"
+    if [[ -n "$tool" ]]; then
+        created="$("$tool" subvolume show "$snap" 2>/dev/null \
+            | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+    fi
     rel="${snap#"$SNAPSHOT_TOP"/}"
 
     # D10 (the store-location ruling): the migration step names the store's
@@ -51028,7 +51295,8 @@ home_snapshot_rollback_plan_body()
     # rides NO subvolume swap and needs no migration (the honest plan line),
     # while the historical store-rides-home nested child keeps the round-147
     # migration wording.
-    if btrfs subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
+    if [[ -n "$tool" ]] \
+        && "$tool" subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
         store_step="  5. Migrate the nested ${home_name}/.snapshots child (the home snapshot store) into the promoted ${home_name}."
     else
         store_step="  5. The home snapshot store lives OUTSIDE ${home_name} (the top-level ${home_name}-snapshots store); no store migration runs."
@@ -51086,7 +51354,12 @@ home_snapshot_rollback_plan_target()
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Home snapshot rollback requires a Btrfs repair root."
-    need btrfs
+    # E9-B (the bare-host-btrfs sweep): the plan's wall is the SCOPE-AWARE
+    # PROVEN-tool resolution — a host-tool-less session works through the
+    # target's own tool, and a present-but-broken tool names itself (never
+    # the host-blamed `need btrfs` refusal).
+    scope_top_btrfs_tool >/dev/null 2>&1 \
+        || fail "$(reason btrfs-tool-cannot-execute). Home snapshot rollback requires a working btrfs tool (the recovery host's or the repair target's); the /home store cannot be verified without one."
     mount_snapshot_top
     snapshot_resolve_home_scope \
         || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing the home rollback."
@@ -51132,7 +51405,7 @@ home_snapshot_rollback_plan_target()
 # routes through here (the round-150 extended-restore pattern).
 snapshot_restore_preserved_home()
 {
-    local top="$1" backup_name="$2" failed_name="$3"
+    local top="$1" backup_name="$2" failed_name="$3" tool=""
     local home_name="${SNAPSHOT_HOME_NAME:-}"
     msg_log home-rollback-recovery
     snapshot_root_name_usable "$home_name" \
@@ -51146,6 +51419,11 @@ snapshot_restore_preserved_home()
         msg_log rollback-cannot-remount
         return 1
     fi
+    # E9-B (the bare-host-btrfs sweep): the restore runs post-detach — the
+    # resolved TOP-LEVEL scope tool reaches the target's own binary through
+    # the top-level tree arm.
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || { msg_log home-rollback-name-unknown; return 1; }
 
     if [[ ! -d "$top/$backup_name" ]]; then
         msg_log rollback-preserved-missing "$backup_name"
@@ -51153,7 +51431,7 @@ snapshot_restore_preserved_home()
     fi
     # The migrated store moves BACK into the preserved home (the round-147
     # inverse) before the name moves.
-    if btrfs subvolume show "$top/$home_name/.snapshots" >/dev/null 2>&1; then
+    if "$tool" subvolume show "$top/$home_name/.snapshots" >/dev/null 2>&1; then
         if [[ -d "$top/$backup_name/.snapshots" ]]; then
             rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
         fi
@@ -51186,7 +51464,7 @@ snapshot_restore_preserved_home()
 home_rollback_snapshot_target()
 {
     local requested="$1" snap home_name stamp candidate_name backup_name failed_name candidate_path
-    local promoted_id snap_id ro_prop nested=0
+    local promoted_id snap_id ro_prop nested=0 tool=""
 
     CURRENT_STAGE="roll back target home snapshot"
     # The complete read-only preflight + plan run again here; the helper never
@@ -51197,6 +51475,13 @@ home_rollback_snapshot_target()
     home_name="$SNAPSHOT_HOME_NAME"
     snap="$(snapshot_find_home_path "$requested" || true)"
     [[ -n "$snap" ]] || fail "Snapshot $requested was not found in the home store on the selected Btrfs filesystem."
+    # E9-B (the bare-host-btrfs sweep): every transaction step below runs
+    # through the RESOLVED scope tool (the host's proven-working tool, else
+    # the target's own, including the post-detach top-level arm) — never the
+    # bare host `btrfs`.  The plan already re-verified the tool; the guard
+    # pins it for the mutation steps.
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || fail "$(reason btrfs-tool-cannot-execute). The home rollback cannot verify or mutate the Btrfs subvolume state without a working btrfs tool."
 
     msg_log home-rollback-selected "$requested"
 
@@ -51228,31 +51513,31 @@ home_rollback_snapshot_target()
 
     mount -o remount,rw "$SNAPSHOT_TOP"
     msg_log rollback-creating-candidate "$candidate_name"
-    btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
-    if ! btrfs subvolume show "$candidate_path" >/dev/null 2>&1; then
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+    "$tool" subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    if ! "$tool" subvolume show "$candidate_path" >/dev/null 2>&1; then
+        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
         fail "The writable home rollback candidate failed the Btrfs subvolume check; /home was not changed."
     fi
 
     # Detach every target mount except the Btrfs top (the mounted /home
     # included — the name switch must never run against a busy subvolume).
     snapshot_unmount_target_keep_top || {
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
         fail "Could not cleanly detach the target; /home was not changed."
     }
     if ! mount -o remount,rw "$SNAPSHOT_TOP" 2>/dev/null; then
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
         fail "Could not remount the Btrfs top level writable; /home was not changed."
     fi
 
-    if btrfs subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
+    if "$tool" subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
         nested=1
     fi
 
     # Preserve the current home subvolume (the automatic undo point).
     msg_log snapshot-home-preserving "$home_name" "$backup_name"
     mv -- "$SNAPSHOT_TOP/$home_name" "$SNAPSHOT_TOP/$backup_name" || {
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
         fail "Could not preserve the current $home_name subvolume; home rollback was not performed."
     }
     if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$home_name"; then
@@ -51293,7 +51578,7 @@ home_rollback_snapshot_target()
         snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
         fail "The promoted $home_name is not a distinct subvolume from the selected home snapshot. Original /home restoration was attempted."
     fi
-    ro_prop="$(btrfs property get -ts "$SNAPSHOT_TOP/$home_name" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
+    ro_prop="$("$tool" property get -ts "$SNAPSHOT_TOP/$home_name" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
     [[ "$ro_prop" == "false" ]] || {
         snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
         fail "The promoted $home_name is not writable (ro=$ro_prop). Original /home restoration was attempted."
@@ -52791,11 +53076,17 @@ target_snapshot_rollback_unavailable_reason()
     # name is never hardcoded — an anaconda `root` layout rolls back exactly
     # like an @ layout); a layout whose installed root is not a detectable
     # top-level subvolume supports only list/inspect and must not report
-    # rollback as available.
-    snapshot_current_root_path >/dev/null 2>&1 || {
-        TARGET_SNAPSHOT_ROLLBACK_REASON="$(reason no-top-level-root)"
+    # rollback as available.  E9-A follow-up: the probe's rc 2 (the scope's
+    # btrfs tool cannot execute) names the tool-side reason — a present-but-
+    # broken tool is never dressed up as the target-blamed no-top-level-root.
+    if ! snapshot_current_root_path >/dev/null 2>&1; then
+        if [[ "${SNAPSHOT_CURRENT_ROOT_RC:-}" == "2" ]]; then
+            TARGET_SNAPSHOT_ROLLBACK_REASON="$(reason btrfs-tool-cannot-execute)"
+        else
+            TARGET_SNAPSHOT_ROLLBACK_REASON="$(reason no-top-level-root)"
+        fi
         return 1
-    }
+    fi
     snapshot_free_space_ok || {
         TARGET_SNAPSHOT_ROLLBACK_REASON="$(reason insufficient-btrfs-space)"
         return 1
@@ -53124,7 +53415,10 @@ host_list_snapshots()
     esac
     printf '%s\n' "$scope_rows"
     if (( output_rc == 2 || undo_rc == 2 )); then
-        printf 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON=reason:snapshot-inventory-cannot-verify\n'
+        # E9-C (the resolution choice, named): the reason's param says which
+        # tool the proof-first resolution chose and why the proofs failed.
+        printf 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON=reason:snapshot-inventory-cannot-verify|param:%s\n' \
+            "$(snapshot_cannot_verify_resolution_note)"
         fail "Host snapshot inventory verification failed: the host's btrfs tool could not be executed; the inventory reports only the rows the tool could prove."
     fi
 
@@ -54177,14 +54471,19 @@ host_home_rollback_snapshot()
 # preserved home undo; 2 = ambiguous.  Scope-generic: reads SNAPSHOT_TOP.
 snapshot_home_undo_name_newest()
 {
-    local home_name="${1:-}" path name stamp newest="" newest_stamp="" count=0 tied=0
+    local home_name="${1:-}" path name stamp newest="" newest_stamp="" count=0 tied=0 tool=""
     snapshot_root_name_usable "$home_name" || return 1
     [[ -n "${SNAPSHOT_TOP:-}" ]] || return 1
+    # E9-B (the bare-host-btrfs sweep): the per-undo proof resolves the
+    # TOP-LEVEL scope tool (host mode: the native tool; target mode: the
+    # host's proven-working tool, else the target's own).
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 1
     while IFS= read -r path; do
         [[ -n "$path" ]] || continue
         name="${path##*/}"
         snapshot_undo_name_belongs_to_home "$name" "$home_name" || continue
-        btrfs subvolume show "$path" >/dev/null 2>&1 || continue
+        "$tool" subvolume show "$path" >/dev/null 2>&1 || continue
         stamp="$(snapshot_undo_name_stamp "$name" 2>/dev/null || true)"
         [[ -n "$stamp" ]] || continue
         count=$((count + 1))
@@ -54212,8 +54511,12 @@ snapshot_home_undo_name_newest()
 # Never a mutation target by itself.
 snapshot_home_cancel_recognizable_artifacts()
 {
-    local home_name="${1:-}" line p
+    local home_name="${1:-}" line p tool=""
     [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] || return 1
+    # E9-B (the bare-host-btrfs sweep): the subvolume-list enumeration
+    # resolves the TOP-LEVEL scope tool.
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 1
     while IFS= read -r line; do
         [[ -n "$line" ]] || continue
         p="$(sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p' <<<"$line")"
@@ -54222,7 +54525,7 @@ snapshot_home_cancel_recognizable_artifacts()
         case "$p" in
             "${home_name}-rollback-failed-"*|"${home_name}-rollback-new-"*) return 0 ;;
         esac
-    done < <(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
+    done < <("$tool" subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
     return 1
 }
 
@@ -54304,10 +54607,11 @@ home_rollback_cancel_target()
     fi
 
     # The classic PENDING staged state: the preserved home undo exists AND
-    # the home name resolves as a subvolume (the promoted home).
+    # the home name resolves as a subvolume (the promoted home).  E9-B (the
+    # bare-host-btrfs sweep): the proof resolves the TOP-LEVEL scope tool.
     if [[ -n "$undo_name" ]] && snapshot_root_name_usable "$home_name" \
         && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
-        && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1; then
+        && scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$home_name"; then
         stamp="$(date +%Y%m%d-%H%M%S)"
         failed_name="${home_name}-rollback-failed-$stamp"
         [[ ! -e "$SNAPSHOT_TOP/$failed_name" ]] \
@@ -54360,8 +54664,10 @@ home_rollback_cancel_target()
             record_ok=1
         fi
     fi
+    # E9-B (the bare-host-btrfs sweep): the already-un-staged proof resolves
+    # the TOP-LEVEL scope tool.
     if snapshot_root_name_usable "$home_name" && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
-        && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1 \
+        && scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$home_name" \
         && [[ -z "$undo_name" ]]; then
         if (( record_ok == 1 )) || snapshot_home_cancel_recognizable_artifacts "$home_name"; then
             msg_log home-rollback-cancel-already-unstaged "$home_name"
