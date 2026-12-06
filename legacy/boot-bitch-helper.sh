@@ -15427,6 +15427,46 @@ snapshot_store_subvolume_ok()
     btrfs subvolume show "$store_path" >/dev/null 2>&1
 }
 
+# W5 (the single-moment shape read): the store-path SHAPE verdict — one
+# read-only probe classifying the given .snapshots path.  Prints one of:
+#   absent             the path does not exist (the store will be created)
+#   subvolume          the path is a REAL btrfs subvolume (the store exists)
+#   plain-dir-empty    a plain directory, proven empty (the placeholder)
+#   plain-dir-nonempty a plain directory WITH content (the user's data)
+#   non-dir            a non-directory non-symlink path (file/FIFO/socket)
+#   symlink            a symbolic link
+#   dir-unverified     a directory whose subvolume/emptiness state cannot be
+#                      proven (the btrfs tool is missing — the round-231 P1
+#                      fail-closed honesty: never a guessed verdict)
+# The non-directory shapes are provable WITHOUT the tool (a subvolume is
+# always a directory — the N1 rule).  Read-only, never fails; a caller that
+# sees an unexpected verdict treats it as a bug and fails closed.
+snapshot_store_shape()
+{
+    local store="$1"
+    if snapshot_store_subvolume_ok "$store"; then
+        printf 'subvolume\n'
+        return 0
+    fi
+    [[ -e "$store" || -L "$store" ]] || { printf 'absent\n'; return 0; }
+    if [[ -L "$store" ]]; then
+        printf 'symlink\n'
+        return 0
+    fi
+    if [[ ! -d "$store" ]]; then
+        printf 'non-dir\n'
+        return 0
+    fi
+    command -v btrfs >/dev/null 2>&1 \
+        || { printf 'dir-unverified\n'; return 0; }
+    if find "$store" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
+        printf 'plain-dir-nonempty\n'
+    else
+        printf 'plain-dir-empty\n'
+    fi
+    return 0
+}
+
 # Round 230 (ITEM ...): the ROOT store-state single-truth probe — the
 # SNAPSHOT_HOME_INVENTORY_STATE-class facts for the ROOT store: the config
 # present / the store present-or-missing, probed READ-ONLY from the scope's
@@ -15626,23 +15666,92 @@ snapshot_store_plain_dir_replace()
 # btrfs tool the DIRECTORY shapes' state cannot be proven — the preflight
 # passes and the mutation core's step-2 guard refuses with the named
 # cannot-verify reason once the installs land.  Read-only, never mutates.
+# W5 (the single-moment shape read): the preflight computes the shape ONCE
+# through snapshot_store_shape and PUBLISHES the verdict in
+# SNAPSHOT_STORE_SHAPE; the caller's CONFIRM wording derives from that SAME
+# verdict — never a separate wording probe — so the wording and the action
+# can never diverge (the F3b class: the wording read a FILE "left
+# untouched", the preflight read an empty directory the mutation then moved
+# aside).
 snapshot_store_plain_dir_preflight()
 {
     local root="$1"
-    local store="$root/.snapshots"
-    [[ -e "$store" || -L "$store" ]] || return 0
-    snapshot_store_subvolume_ok "$store" && return 0
-    if [[ -L "$store" ]]; then
-        fail "$(reason snapshot-store-plain-dir). The .snapshots path is a symlink, not a Btrfs subvolume; it is left untouched and no automatic replacement is attempted."
+    local store="$root/.snapshots" shape
+    shape="$(snapshot_store_shape "$store")"
+    SNAPSHOT_STORE_SHAPE="$shape"
+    case "$shape" in
+        absent|subvolume|plain-dir-empty|dir-unverified)
+            return 0
+            ;;
+        symlink)
+            fail "$(reason snapshot-store-plain-dir). The .snapshots path is a symlink, not a Btrfs subvolume; it is left untouched and no automatic replacement is attempted."
+            ;;
+        non-dir)
+            fail "$(reason snapshot-store-plain-dir). The .snapshots path exists but is not a Btrfs subvolume (it is not a directory); it is left untouched and no automatic replacement is attempted."
+            ;;
+        plain-dir-nonempty)
+            fail "$(reason snapshot-store-plain-dir). The .snapshots path is a plain directory with content; it is left untouched and no automatic replacement is attempted."
+            ;;
+        *)
+            fail "$(reason snapshot-store-plain-dir). The .snapshots path state is unclassifiable; it is left untouched and no automatic replacement is attempted."
+            ;;
+    esac
+}
+
+# W5 (the honest CONFIRM wording): the root enablement wording derives from
+# the preflight's OWN shape verdict ($1 = SNAPSHOT_STORE_SHAPE) — the
+# single-moment read — never a separate probe.  $2 = config-exists
+# (true/false); $3 = the missing packages ("" = none); $4 = "enable" (the
+# enable verbs, whose CONFIRM names the first snapshot) or "create" (the
+# create verbs' auto-enable, whose CONFIRM names the manual snapshot in the
+# following line).  The honest branches: a REAL subvolume store is never
+# promised as "missing" (W5b); the tool-less directory shape never promises
+# the unverifiable "empty placeholder is moved aside" (W5c — the wording
+# names the verification-first action instead).
+snapshot_enable_wording()
+{
+    local shape="$1" config_exists="$2" missing="$3" verb="$4" store_piece="" what=""
+    case "$shape" in
+        absent)
+            store_piece="the missing .snapshots store"
+            ;;
+        subvolume)
+            store_piece="the existing .snapshots store"
+            ;;
+        plain-dir-empty)
+            store_piece="the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved) and the .snapshots store"
+            ;;
+        dir-unverified)
+            store_piece="the .snapshots store, verified and created (the existing directory is replaced only if it proves to be an empty placeholder, which is moved aside, preserved)"
+            ;;
+        *)
+            # The refusal shapes never reach the wording (the preflight fails
+            # first); an unexpected verdict is a bug — fail closed, never
+            # describe a flow we cannot name.
+            fail "$(reason snapshot-store-plain-dir). The .snapshots path state could not be classified; refusing to describe the enablement."
+            ;;
+    esac
+    if [[ "$config_exists" == true ]]; then
+        if [[ "$verb" == "enable" ]]; then
+            if [[ "$shape" == "subvolume" ]]; then
+                # W5b: the store EXISTS and is never created — the CONFIRM
+                # promises the first snapshot only.
+                what="the first snapshot (the .snapshots store and the Snapper root configuration already exist)"
+            else
+                what="$store_piece and the first snapshot (the Snapper root configuration already exists)"
+            fi
+        else
+            what="$store_piece"
+        fi
+    else
+        if [[ "$verb" == "enable" ]]; then
+            what="the .snapshots subvolume, the /etc/snapper/configs/root configuration file and the first snapshot"
+        else
+            what="the initial Snapper root configuration, $store_piece"
+        fi
     fi
-    if [[ ! -d "$store" ]]; then
-        fail "$(reason snapshot-store-plain-dir). The .snapshots path exists but is not a Btrfs subvolume (it is not a directory); it is left untouched and no automatic replacement is attempted."
-    fi
-    command -v btrfs >/dev/null 2>&1 || return 0
-    if find "$store" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
-        fail "$(reason snapshot-store-plain-dir). The .snapshots path is a plain directory with content; it is left untouched and no automatic replacement is attempted."
-    fi
-    return 0
+    [[ -n "$missing" ]] && what="the missing prerequisite package(s) ($missing), $what"
+    printf '%s\n' "$what"
 }
 
 # Round 230 (ITEM ...): the HOME store-state twin — the home config/store
@@ -16037,31 +16146,17 @@ enable_snapshot_config()
     # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
     # preflights and BEFORE any mutation; it names the COMPLETE enablement
     # (the missing packages, the configuration and the first snapshot).
-    local enable_what="the .snapshots subvolume, the /etc/snapper/configs/root configuration file and the first snapshot"
-    if [[ -n "$missing" ]]; then
-        enable_what="the missing prerequisite package(s) ($missing), $enable_what"
-    fi
-    if [[ "$config_exists" == true ]]; then
-        if [[ -e "$TARGET_ROOT/.snapshots" || -L "$TARGET_ROOT/.snapshots" ]] && ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
-            if [[ -d "$TARGET_ROOT/.snapshots" && ! -L "$TARGET_ROOT/.snapshots" ]]; then
-                enable_what="the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved), the .snapshots store and the first snapshot (the Snapper root configuration already exists)"
-            else
-                # N1 (the third-pass finding): the CONFIRM never promises a
-                # "placeholder replacement" for a path that is not a
-                # directory — a file/symlink/FIFO can never be moved aside
-                # as the placeholder (the preflight refuses that shape).
-                enable_what="the .snapshots store and the first snapshot (the Snapper root configuration already exists; the existing non-directory .snapshots path is left untouched)"
-            fi
-        else
-            enable_what="the missing .snapshots store and the first snapshot (the Snapper root configuration already exists)"
-        fi
-        [[ -n "$missing" ]] && enable_what="the missing prerequisite package(s) ($missing), $enable_what"
-    fi
     # Round 231 (P4): the non-empty plain-directory refusal is a READ-ONLY
     # pre-CONFIRM preflight — the user never confirms a flow that installs
     # packages and then refuses (the mutation core's step-2 guard stays as
     # the post-install backstop for a state that changed mid-flow).
+    # W5 (the single-moment shape read): the preflight computes the store
+    # shape ONCE and publishes the verdict; the CONFIRM wording derives
+    # from that SAME verdict — never a separate wording probe — so the
+    # wording and the action cannot diverge.
     snapshot_store_plain_dir_preflight "$TARGET_ROOT"
+    local enable_what
+    enable_what="$(snapshot_enable_wording "${SNAPSHOT_STORE_SHAPE}" "$config_exists" "$missing" enable)"
     if ! confirm_snapshot_config_enable "$enable_what"; then
         repair_change_status enable-snapshot-config "unchanged|$(reason snapshot-config-declined)"
         msg_log snapshot-config-declined
@@ -16146,29 +16241,15 @@ enable_host_snapshot_config()
     prepare_host_command_guard
 
     # The CONFIRM names the COMPLETE enablement (the round-134 channel).
-    local enable_what="the .snapshots subvolume, the /etc/snapper/configs/root configuration file and the first snapshot"
-    if [[ -n "$missing" ]]; then
-        enable_what="the missing prerequisite package(s) ($missing), $enable_what"
-    fi
-    if [[ "$config_exists" == true ]]; then
-        if [[ -e /.snapshots || -L /.snapshots ]] && ! snapshot_store_subvolume_ok "/.snapshots"; then
-            if [[ -d /.snapshots && ! -L /.snapshots ]]; then
-                enable_what="the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved), the .snapshots store and the first snapshot (the Snapper root configuration already exists)"
-            else
-                # N1 (the third-pass finding): the CONFIRM never promises a
-                # "placeholder replacement" for a path that is not a
-                # directory — a file/symlink/FIFO can never be moved aside
-                # as the placeholder (the preflight refuses that shape).
-                enable_what="the .snapshots store and the first snapshot (the Snapper root configuration already exists; the existing non-directory .snapshots path is left untouched)"
-            fi
-        else
-            enable_what="the missing .snapshots store and the first snapshot (the Snapper root configuration already exists)"
-        fi
-        [[ -n "$missing" ]] && enable_what="the missing prerequisite package(s) ($missing), $enable_what"
-    fi
     # Round 231 (P4): the non-empty plain-directory refusal is a READ-ONLY
     # pre-CONFIRM preflight (the target verb's twin).
+    # W5 (the single-moment shape read): the preflight computes the store
+    # shape ONCE and publishes the verdict; the CONFIRM wording derives
+    # from that SAME verdict — never a separate wording probe — so the
+    # wording and the action cannot diverge.
     snapshot_store_plain_dir_preflight ""
+    local enable_what
+    enable_what="$(snapshot_enable_wording "${SNAPSHOT_STORE_SHAPE}" "$config_exists" "$missing" enable)"
     if ! confirm_snapshot_config_enable "$enable_what"; then
         repair_change_status enable-host-snapshot-config "unchanged|$(reason snapshot-config-declined)"
         msg_log snapshot-config-declined
@@ -16391,6 +16472,31 @@ home_snapshot_enable_preflight()
         && ! snapshot_store_subvolume_ok "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME"; then
         fail "$(reason snapshot-store-plain-dir). The home snapshot store path ${HOME_ENABLE_STORE_NAME} exists but is not a Btrfs subvolume; it is left untouched and no automatic replacement is attempted."
     fi
+    # W5d (the fourth-pass finding — the mountpoint-file residual): the
+    # sibling store MOUNTS at the nested /home store mountpoint, so the
+    # MOUNTPOINT shape is preflighted HERE too — a path that can never
+    # serve as the mount target (a file, a symlink, a FIFO — provable
+    # without the tool, the N1 rule) refuses before the CONFIRM, instead
+    # of installing the packages, creating the sibling store, writing the
+    # fstab and only then failing at the mount step with the revert (the
+    # F9 shape).  A plain directory passes only when it is proven empty (a
+    # non-empty one would be HIDDEN by the store mount); without the btrfs
+    # tool the directory shapes pass (the mount-failure revert stays the
+    # post-CONFIRM backstop for a state that changed mid-flow).
+    local store_mount
+    store_mount="$(home_enable_store_mount_path)"
+    if [[ -e "$store_mount" || -L "$store_mount" ]] && ! snapshot_store_subvolume_ok "$store_mount"; then
+        if [[ -L "$store_mount" ]]; then
+            fail "$(reason snapshot-store-plain-dir). The home snapshot store mountpoint ${store_mount} is a symlink, not a Btrfs subvolume; it is left untouched and no store mount is attempted."
+        fi
+        if [[ ! -d "$store_mount" ]]; then
+            fail "$(reason snapshot-store-plain-dir). The home snapshot store mountpoint ${store_mount} exists but is not a Btrfs subvolume (it is not a directory); it is left untouched and no store mount is attempted."
+        fi
+        if command -v btrfs >/dev/null 2>&1 \
+            && find "$store_mount" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
+            fail "$(reason snapshot-store-plain-dir). The home snapshot store mountpoint ${store_mount} is a plain directory with content; it is left untouched and no store mount is attempted."
+        fi
+    fi
     home_snapshot_snapper_config_ok && HOME_ENABLE_CONFIG_EXISTS=true
     if pgrep -x snapper >/dev/null 2>&1; then
         fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
@@ -16589,6 +16695,27 @@ confirm_home_snapshot_config_enable()
     esac
 }
 
+# W5b (the honest home wording — the root twin): the config-exists +
+# store-exists shape names the EXISTING home store, never a "missing home
+# snapshot store" promise.  $1 = the store-resolved verdict (the caller
+# resolves the home store base ONCE and passes the SAME read to the
+# unchanged leg, the store-exists refusal and this wording — the
+# single-moment discipline); $2 = "enable" (the enable verbs' CONFIRM names
+# the first snapshot) or "create" (the create verbs' auto-enable, whose
+# CONFIRM names the manual snapshot in the following line).
+home_enable_wording()
+{
+    local store_resolved="$1" verb="$2" what=""
+    if [[ "$store_resolved" == true ]]; then
+        what="the first home snapshot (the home snapshot store and the Snapper home configuration already exist)"
+    elif [[ "$verb" == "enable" ]]; then
+        what="the missing home snapshot store and the first snapshot (the Snapper home configuration already exists)"
+    else
+        what="the missing home snapshot store (the Snapper home configuration already exists)"
+    fi
+    printf '%s\n' "$what"
+}
+
 # enable-home-snapshot-config verb: the FULL home-snapshot enablement on the
 # selected repair target — the missing prerequisite packages, the
 # /etc/snapper/configs/home configuration (the target's own snapper in the
@@ -16614,26 +16741,32 @@ enable_home_snapshot_config()
 
     # The pre-existing state honesty: a proven config+store+snapshot state
     # reports the honest unchanged status; a pre-existing store WITHOUT a
-    # config is never merged or rewritten.
+    # config is never merged or rewritten.  W5b (the single-moment home
+    # store read): the store base resolves ONCE and the SAME verdict feeds
+    # the unchanged leg, the refusal leg and the CONFIRM wording.
+    local store_resolved=false
+    if snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+        store_resolved=true
+    fi
     if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]] \
-        && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1 \
+        && [[ "$store_resolved" == true ]] \
         && [[ "$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")" -ge 1 ]]; then
         repair_change_status enable-home-snapshot-config "unchanged|$(reason config-already-exists)"
         msg_log home-enable-already-exists
         return 0
     fi
     if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == false ]] \
-        && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+        && [[ "$store_resolved" == true ]]; then
         fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
     fi
 
     # The CONFIRM names the COMPLETE enablement (the round-134 channel).
     local enable_what="the /etc/snapper/configs/home configuration file, the home snapshot store (outside /home) and the first snapshot"
+    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]]; then
+        enable_what="$(home_enable_wording "$store_resolved" enable)"
+    fi
     if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
         enable_what="the missing prerequisite package(s) (${HOME_ENABLE_MISSING}), $enable_what"
-    fi
-    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]]; then
-        enable_what="the missing home snapshot store and the first snapshot (the Snapper home configuration already exists)"
     fi
     if ! confirm_home_snapshot_config_enable "$enable_what" "${HOME_ENABLE_STORE_NAME}"; then
         repair_change_status enable-home-snapshot-config "unchanged|$(reason snapshot-config-declined)"
@@ -16700,26 +16833,33 @@ enable_host_home_snapshot_config()
         || fail "A package manager or package-manager lock is active; refusing a concurrent host home snapshot enablement."
     prepare_host_command_guard
 
-    # The pre-existing state honesty (the target verb's twin).
+    # The pre-existing state honesty (the target verb's twin).  W5b (the
+    # single-moment home store read): the store base resolves ONCE and the
+    # SAME verdict feeds the unchanged leg, the refusal leg and the CONFIRM
+    # wording.
+    local store_resolved=false
+    if snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+        store_resolved=true
+    fi
     if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]] \
-        && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1 \
+        && [[ "$store_resolved" == true ]] \
         && [[ "$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")" -ge 1 ]]; then
         repair_change_status enable-host-home-snapshot-config "unchanged|$(reason config-already-exists)"
         msg_log home-enable-already-exists
         return 0
     fi
     if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == false ]] \
-        && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+        && [[ "$store_resolved" == true ]]; then
         fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
     fi
 
     # The CONFIRM names the COMPLETE enablement (the round-134 channel).
     local enable_what="the /etc/snapper/configs/home configuration file, the home snapshot store (outside /home) and the first snapshot"
+    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]]; then
+        enable_what="$(home_enable_wording "$store_resolved" enable)"
+    fi
     if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
         enable_what="the missing prerequisite package(s) (${HOME_ENABLE_MISSING}), $enable_what"
-    fi
-    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]]; then
-        enable_what="the missing home snapshot store and the first snapshot (the Snapper home configuration already exists)"
     fi
     if ! confirm_home_snapshot_config_enable "$enable_what" "${HOME_ENABLE_STORE_NAME}"; then
         repair_change_status enable-host-home-snapshot-config "unchanged|$(reason snapshot-config-declined)"
@@ -50801,26 +50941,18 @@ create_snapshot_target()
 
     local enable_what=""
     if (( auto_enable == 1 )); then
-        if ! snapshot_config_file_ok "$TARGET_ROOT"; then
-            enable_what="the initial Snapper root configuration"
-        fi
-        # N1 (the third-pass finding): the "placeholder replacement" promise
-        # is reserved for the plain-DIRECTORY shape only — a non-directory
-        # path never appears in the CONFIRM wording (the preflight refuses
-        # that shape before the CONFIRM).
-        if [[ -d "$TARGET_ROOT/.snapshots" && ! -L "$TARGET_ROOT/.snapshots" ]] && ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
-            enable_what+="${enable_what:+, }the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved) and the .snapshots store subvolume"
-        else
-            enable_what+="${enable_what:+, }the .snapshots store"
-        fi
-        missing="$(snapshot_enable_missing_packages)"
-        if [[ -n "$missing" ]]; then
-            enable_what="the missing prerequisite package(s) ($missing), $enable_what"
-        fi
         # Round 231 (P4): the non-empty plain-directory refusal is a
         # READ-ONLY pre-CONFIRM preflight — no package ever installs before
         # the refusal (the mutation core's step-2 guard stays the backstop).
+        # W5 (the single-moment shape read): the preflight computes the
+        # store shape ONCE and publishes the verdict; the CONFIRM wording
+        # derives from that SAME verdict — never a separate wording probe
+        # — so the wording and the action cannot diverge.
         snapshot_store_plain_dir_preflight "$TARGET_ROOT"
+        local config_ok=false
+        snapshot_config_file_ok "$TARGET_ROOT" && config_ok=true
+        missing="$(snapshot_enable_missing_packages)"
+        enable_what="$(snapshot_enable_wording "${SNAPSHOT_STORE_SHAPE}" "$config_ok" "$missing" create)"
         if ! confirm_snapshot_create "$enable_what"; then
             printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
             msg_log snapshot-create-declined
@@ -51005,27 +51137,19 @@ create_snapshot_host()
     fi
     local enable_what=""
     if (( auto_enable == 1 )); then
-        if ! host_snapshot_snapper_config_ok; then
-            enable_what="the initial Snapper root configuration"
-        fi
-        # N1 (the third-pass finding): the "placeholder replacement" promise
-        # is reserved for the plain-DIRECTORY shape only — a non-directory
-        # path never appears in the CONFIRM wording (the preflight refuses
-        # that shape before the CONFIRM).
-        if [[ -d /.snapshots && ! -L /.snapshots ]] && ! snapshot_store_subvolume_ok "/.snapshots"; then
-            enable_what+="${enable_what:+, }the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved) and the .snapshots store subvolume"
-        else
-            enable_what+="${enable_what:+, }the .snapshots store"
-        fi
-        missing="$(snapshot_enable_missing_packages)"
-        if [[ -n "$missing" ]]; then
-            enable_what="the missing prerequisite package(s) ($missing), $enable_what"
-        fi
-        prepare_host_command_guard
         # Round 231 (P4): the non-empty plain-directory refusal is a
         # READ-ONLY pre-CONFIRM preflight — no package ever installs before
         # the refusal (the mutation core's step-2 guard stays the backstop).
+        # W5 (the single-moment shape read): the preflight computes the
+        # store shape ONCE and publishes the verdict; the CONFIRM wording
+        # derives from that SAME verdict — never a separate wording probe
+        # — so the wording and the action cannot diverge.
         snapshot_store_plain_dir_preflight ""
+        local config_ok=false
+        host_snapshot_snapper_config_ok && config_ok=true
+        missing="$(snapshot_enable_missing_packages)"
+        enable_what="$(snapshot_enable_wording "${SNAPSHOT_STORE_SHAPE}" "$config_ok" "$missing" create)"
+        prepare_host_command_guard
         if ! confirm_snapshot_create "$enable_what"; then
             printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
             msg_log snapshot-create-declined
@@ -51110,13 +51234,20 @@ create_snapshot_target_home()
     fi
     if (( auto_enable == 1 )); then
         home_snapshot_enable_preflight
+        # W5b (the single-moment home store read): the store base resolves
+        # ONCE and the SAME verdict feeds the refusal leg and the CONFIRM
+        # wording.
+        local store_resolved=false
+        if snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+            store_resolved=true
+        fi
         if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == false ]] \
-            && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+            && [[ "$store_resolved" == true ]]; then
             fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
         fi
         local enable_what="the /etc/snapper/configs/home configuration file and the home snapshot store (outside /home)"
         [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]] \
-            && enable_what="the missing home snapshot store (the Snapper home configuration already exists)"
+            && enable_what="$(home_enable_wording "$store_resolved" create)"
         if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
             enable_what="the missing prerequisite package(s) (${HOME_ENABLE_MISSING}), $enable_what"
         fi
@@ -51212,13 +51343,20 @@ create_snapshot_host_home()
     fi
     if (( auto_enable == 1 )); then
         home_snapshot_enable_preflight
+        # W5b (the single-moment home store read): the store base resolves
+        # ONCE and the SAME verdict feeds the refusal leg and the CONFIRM
+        # wording.
+        local store_resolved=false
+        if snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+            store_resolved=true
+        fi
         if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == false ]] \
-            && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+            && [[ "$store_resolved" == true ]]; then
             fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
         fi
         local enable_what="the /etc/snapper/configs/home configuration file and the home snapshot store (outside /home)"
         [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]] \
-            && enable_what="the missing home snapshot store (the Snapper home configuration already exists)"
+            && enable_what="$(home_enable_wording "$store_resolved" create)"
         if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
             enable_what="the missing prerequisite package(s) (${HOME_ENABLE_MISSING}), $enable_what"
         fi
@@ -55335,7 +55473,7 @@ confirm_home_snapshot_create()
         prompt_text+="The initial Snapper /home snapshot functionality is about to be enabled: $enable_what will be written on the scope's own Btrfs root filesystem."$'\n'
         [[ -n "$store_name" ]] \
             && prompt_text+="The home snapshot store lives OUTSIDE /home (the ${store_name} subvolume, mounted at "/home"/.snapshots), so the home snapshots survive a /home deletion."$'\n'
-        prompt_text+="Then one Snapper snapshot of /home (type single, description 'Boot Bitch manual home snapshot') is about to be created in the new store."$'\n'
+        prompt_text+="Then one Snapper snapshot of /home (type single, description 'Boot Bitch manual home snapshot') is about to be created in the home snapshot store."$'\n'
     else
         prompt_text+="One Snapper snapshot of /home (type single, description 'Boot Bitch manual home snapshot') is about to be created through the home Snapper configuration."$'\n'
     fi

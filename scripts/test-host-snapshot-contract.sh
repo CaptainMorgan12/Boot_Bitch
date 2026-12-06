@@ -1566,6 +1566,12 @@ rm -f -- "$sandbox/etc-snapper/home"
 #     named ERROR, never a bare-call rc-1 exit), P4 the mutation-before-
 #     refusal ordering (the non-empty plain-dir refusal is a READ-ONLY
 #     pre-CONFIRM preflight — no package ever installs before it).
+#     N1 (the third-pass finding) the file-at-.snapshots blind spot.
+#     W5 (the fourth-pass findings) the single-moment shape read: the
+#     CONFIRM wording derives from the preflight's OWN verdict (2m-7), the
+#     honest config-exists+store-exists branches (2m-5/2m-9), the tool-less
+#     wording never promising the unverifiable placeholder move (2m-6) and
+#     the home mountpoint preflight (2m-8).
 # ---------------------------------------------------------------------------
 # The absent-tool PATH: a symlink farm of the core tools WITHOUT btrfs (the
 # harness's mockbin PATH always carries the btrfs mock — the state probe must
@@ -1746,6 +1752,130 @@ if grep -Fq 'CONFIRM-FIRED' <<<"$n1_sibling_out"; then
 fi
 [[ -f "$sandbox/top/@home-snapshots" && "$(cat "$sandbox/top/@home-snapshots")" == "user data" ]] \
     || { echo 'FAIL: N1 — the sibling-store FILE shape was disturbed' >&2; exit 1; }
+
+# 2m-5 (W5b, the honest wording): a REAL subvolume store + config-exists +
+# ZERO snapshots — the CONFIRM names the FIRST SNAPSHOT only (the store
+# exists and is never created), never the old "missing .snapshots store"
+# promise (reachable without any race).
+rm -rf -- "$sandbox/w5b-root"
+mkdir -p "$sandbox/w5b-root/etc/snapper/configs" "$sandbox/w5b-root/.snapshots"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/w5b-root/etc/snapper/configs/root"
+w5b_out="$(run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/w5b-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { :; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED: $1"; return 0; }; promote_target_rw() { :; }; enable_snapshot_config' 2>&1 || true)"
+grep -Fq 'CONFIRM-FIRED' <<<"$w5b_out" \
+    || { echo 'FAIL: W5b — the real-store enable CONFIRM never fired' >&2; printf '%s\n' "$w5b_out" >&2; exit 1; }
+grep -Fq 'the first snapshot (the .snapshots store and the Snapper root configuration already exist)' <<<"$w5b_out" \
+    || { echo 'FAIL: W5b — the CONFIRM does not name the existing store honestly' >&2; printf '%s\n' "$w5b_out" >&2; exit 1; }
+if grep -Fq 'missing .snapshots store' <<<"$w5b_out"; then
+    echo 'FAIL: W5b — the CONFIRM still promises a missing store for a real subvolume store' >&2
+    printf '%s\n' "$w5b_out" >&2
+    exit 1
+fi
+[[ -d "$sandbox/w5b-root/.snapshots" ]] \
+    || { echo 'FAIL: W5b — the real store was disturbed' >&2; exit 1; }
+if ls -d "$sandbox/w5b-root"/.snapshots.plain-backup-* >/dev/null 2>&1; then
+    echo 'FAIL: W5b — a placeholder replacement ran despite the real store' >&2
+    exit 1
+fi
+
+# 2m-6 (W5c, the tool-less honest wording): NO btrfs tool + a NON-EMPTY
+# plain directory + config-exists — the CONFIRM never promises the
+# unverifiable "empty placeholder is moved aside"; it names the
+# verification-first action instead, and the post-install refusal names
+# the missing tool with the data untouched (the F6 residual stays a
+# NAMED refusal, never a false promise).
+rm -rf -- "$sandbox/w5c-root"
+mkdir -p "$sandbox/w5c-root/etc/snapper/configs" "$sandbox/w5c-root/.snapshots"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/w5c-root/etc/snapper/configs/root"
+printf 'user data\n' > "$sandbox/w5c-root/.snapshots/keep-me"
+w5c_out="$(run_harness 'RUNNING_HOST_MODE=0; PATH="'"$sandbox/nobtrfs"'"; export PATH; prepare_target() { TARGET_ROOT="'"$sandbox/w5c-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { :; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED: $1"; return 0; }; promote_target_rw() { :; }; enable_snapshot_config' 2>&1 || true)"
+grep -Fq 'CONFIRM-FIRED' <<<"$w5c_out" \
+    || { echo 'FAIL: W5c — the tool-less enable CONFIRM never fired' >&2; printf '%s\n' "$w5c_out" >&2; exit 1; }
+grep -Fq 'verified and created' <<<"$w5c_out" \
+    || { echo 'FAIL: W5c — the tool-less wording does not name the verification-first action' >&2; printf '%s\n' "$w5c_out" >&2; exit 1; }
+if grep -Fq 'an empty placeholder is moved aside' <<<"$w5c_out"; then
+    echo 'FAIL: W5c — the tool-less wording still promises the unverifiable placeholder move' >&2
+    printf '%s\n' "$w5c_out" >&2
+    exit 1
+fi
+grep -Fq 'reason:missing-btrfs-progs' <<<"$w5c_out" \
+    || { echo 'FAIL: W5c — the post-install refusal does not name the missing tool' >&2; printf '%s\n' "$w5c_out" >&2; exit 1; }
+[[ -f "$sandbox/w5c-root/.snapshots/keep-me" && "$(cat "$sandbox/w5c-root/.snapshots/keep-me")" == "user data" ]] \
+    || { echo 'FAIL: W5c — the non-empty directory was disturbed' >&2; exit 1; }
+
+# 2m-7 (W5a, the single-moment shape read): the shape flips between the
+# wording and the action — a counting stub flips the FILE into an EMPTY
+# DIRECTORY at the PREFLIGHT's own probe.  The wording derives from the
+# preflight's verdict (the placeholder-replacement wording) and the
+# mutation moves the empty dir aside EXACTLY as promised — the stale
+# "left untouched" file wording never appears.
+rm -rf -- "$sandbox/w5a-root"
+mkdir -p "$sandbox/w5a-root/etc/snapper/configs"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/w5a-root/etc/snapper/configs/root"
+printf 'user data\n' > "$sandbox/w5a-root/.snapshots"
+w5a_out="$(FAKE_ROOT_SNAPSHOTS_DIR="$sandbox/w5a-root/.snapshots" \
+    run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/w5a-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { :; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED: $1"; return 0; }; promote_target_rw() { :; }; n=0; snapshot_store_subvolume_ok() { n=$((n+1)); (( n >= 3 )) && { rm -f -- "'"$sandbox/w5a-root"'/.snapshots"; mkdir -- "'"$sandbox/w5a-root"'/.snapshots"; }; return 1; }; run_selected_chroot() { shift 4; "$@"; }; run_chroot_snapper_isolated() { shift 4; "$@"; }; snapper() { return 0; }; enable_snapshot_config' 2>&1 || true)"
+grep -Fq 'CONFIRM-FIRED' <<<"$w5a_out" \
+    || { echo 'FAIL: W5a — the CONFIRM never fired' >&2; printf '%s\n' "$w5a_out" >&2; exit 1; }
+grep -Fq 'placeholder replacement' <<<"$w5a_out" \
+    || { echo 'FAIL: W5a — the CONFIRM does not name the preflight'"'"'s own verdict' >&2; printf '%s\n' "$w5a_out" >&2; exit 1; }
+grep -Fq 'moved aside, preserved' <<<"$w5a_out" \
+    || { echo 'FAIL: W5a — the CONFIRM does not carry the move-aside action' >&2; printf '%s\n' "$w5a_out" >&2; exit 1; }
+if grep -Fq 'left untouched' <<<"$w5a_out"; then
+    echo 'FAIL: W5a — the CONFIRM still carries the stale file-shape wording' >&2
+    printf '%s\n' "$w5a_out" >&2
+    exit 1
+fi
+if ! ls -d "$sandbox/w5a-root"/.snapshots.plain-backup-* >/dev/null 2>&1; then
+    echo 'FAIL: W5a — the empty dir was not moved aside as the wording promised' >&2
+    exit 1
+fi
+
+# 2m-8 (W5d, the mountpoint preflight): the config-exists home enable with
+# a FILE at the nested /home store MOUNTPOINT — the preflight ladder
+# refuses the mountpoint shape BEFORE the CONFIRM: no package install, the
+# file untouched (the F9 post-install named-failure residual is closed).
+build_home_enable_fixture
+mkdir -p "$sandbox/etc-snapper"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/etc-snapper/home"
+printf 'user data\n' > "$sandbox/home"/.snapshots
+w5d_out="$(run_harness "$home_enable_env; FAKE_HOME_CONFIG_RC=0; snapshot_enable_missing_packages() { echo 'snapper btrfs-progs'; }; guarded_install_one_package() { echo 'INSTALLED-PACKAGE \$1'; }; confirm_home_snapshot_config_enable() { echo 'CONFIRM-FIRED'; return 0; }; enable_host_home_snapshot_config" 2>&1 || true)"
+grep -Fq 'reason:snapshot-store-plain-dir' <<<"$w5d_out" \
+    || { echo 'FAIL: W5d — the mountpoint-FILE shape was not refused' >&2; printf '%s\n' "$w5d_out" >&2; exit 1; }
+grep -Fq 'home snapshot store mountpoint' <<<"$w5d_out" \
+    || { echo 'FAIL: W5d — the refusal does not name the mountpoint' >&2; printf '%s\n' "$w5d_out" >&2; exit 1; }
+if grep -Fq 'INSTALLED-PACKAGE' <<<"$w5d_out"; then
+    echo 'FAIL: W5d — a package was installed before the mountpoint pre-CONFIRM refusal' >&2
+    printf '%s\n' "$w5d_out" >&2
+    exit 1
+fi
+if grep -Fq 'CONFIRM-FIRED' <<<"$w5d_out"; then
+    echo 'FAIL: W5d — the CONFIRM fired on the mountpoint-FILE shape' >&2
+    printf '%s\n' "$w5d_out" >&2
+    exit 1
+fi
+[[ -f "$sandbox/home"/.snapshots && "$(cat "$sandbox/home"/.snapshots)" == "user data" ]] \
+    || { echo 'FAIL: W5d — the mountpoint FILE was disturbed' >&2; exit 1; }
+rm -f -- "$sandbox/etc-snapper/home"
+
+# 2m-9 (W5b home twin): config-exists + the sibling store EXISTS with zero
+# snapshots — the home enable CONFIRM names the existing store, never the
+# old "missing home snapshot store" promise, and completes through it.
+build_home_enable_fixture
+mkdir -p "$sandbox/etc-snapper" "$sandbox/top/@home-snapshots"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/etc-snapper/home"
+w5b_home_out="$(run_harness "$home_enable_env; FAKE_HOME_CONFIG_RC=0; snapshot_enable_missing_packages() { :; }; confirm_home_snapshot_config_enable() { echo \"CONFIRM-FIRED: \$1\"; return 0; }; enable_host_home_snapshot_config" 2>&1 || true)"
+grep -Fq 'CONFIRM-FIRED' <<<"$w5b_home_out" \
+    || { echo 'FAIL: W5b home — the CONFIRM never fired' >&2; printf '%s\n' "$w5b_home_out" >&2; exit 1; }
+grep -Fq 'the first home snapshot (the home snapshot store and the Snapper home configuration already exist)' <<<"$w5b_home_out" \
+    || { echo 'FAIL: W5b home — the CONFIRM does not name the existing home store honestly' >&2; printf '%s\n' "$w5b_home_out" >&2; exit 1; }
+if grep -Fq 'missing home snapshot store' <<<"$w5b_home_out"; then
+    echo 'FAIL: W5b home — the CONFIRM still promises a missing home store for the existing sibling store' >&2
+    printf '%s\n' "$w5b_home_out" >&2
+    exit 1
+fi
+grep -Fq 'Repair change status enable-host-home-snapshot-config: changed' <<<"$w5b_home_out" \
+    || { echo 'FAIL: W5b home — the enable did not complete through the existing store' >&2; printf '%s\n' "$w5b_home_out" >&2; exit 1; }
+rm -f -- "$sandbox/etc-snapper/home"
 
 # 2f-5: the home delete transaction — the batch resolves, the mock snapper
 # removes the store entry, the per-id outcome + the scope-qualified marker
