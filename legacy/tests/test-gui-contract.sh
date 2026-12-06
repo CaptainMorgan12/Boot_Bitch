@@ -133,6 +133,8 @@ for key in dkms efi extlinux; do
 done
 grep -qF '{ "bootstack", "boot-stack",' <<<"$ACTION_BLOCK" \
     || fail "bootstack tool is not wired to the legacy boot-stack stage"
+grep -qF '{ "accounts", "accounts",' <<<"$ACTION_BLOCK" \
+    || fail "accounts tool is not wired to the legacy accounts walk-through stage"
 for marker in 'Full Repair plan: Manual recovery tool' 'Reconcile Boot Stack' \
     'm_hostDefaultButton' 'Make Default' 'host-default' \
     'm_fileCopyDirectionCombo' 'Add Files...' 'Add Folder...' \

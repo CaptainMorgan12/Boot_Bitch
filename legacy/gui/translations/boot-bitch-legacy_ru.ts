@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="ru">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>%1 отсутствует.</translation>
@@ -109,7 +109,7 @@
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Просмотрите восстановленные папки системы только для чтения и установите выбранную папку.</translation>
+        <translation>Просмотрите папки восстановленной системы только для чтения и выберите нужную папку.</translation>
     </message>
     <message>
         <source>Btrfs status</source>
@@ -150,6 +150,14 @@
     <message>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Выберите действие по ремонту ядра из доказательств.</translation>
+    </message>
+    <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Выберите действие по ремонту сети из доказательств.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Выберите действие восстановления входного устройства из доказательств.</translation>
     </message>
     <message>
         <source>Chroot repair</source>
@@ -224,8 +232,8 @@
         <translation>Семья Debian initramfs</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Восстановление изображений initramfs для установленных ядер</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Обнаруживает счета, чей домашний каталог отсутствует, и сообщает о судебных доказательствах</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Проверка окружающей среды</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Ремонт драйвера графического процессора с помощью интерактивного меню помощника</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -353,7 +365,7 @@
     </message>
     <message>
         <source>Initramfs</source>
-        <translation>Инитрамфы</translation>
+        <translation>Initramfs</translation>
     </message>
     <message>
         <source>Initramfs rebuild</source>
@@ -362,6 +374,14 @@
     <message>
         <source>Initramfs verification</source>
         <translation>Проверка Initramfs</translation>
+    </message>
+    <message>
+        <source>Input device repair</source>
+        <translation>Ремонт входного устройства</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Входные устройства / клавиатура</translation>
     </message>
     <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Ядро / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>Удаление, очистка и установка kernel выполняются через интерактивное меню помощника; ничего не удаляется или не изменяется, пока вы не выберете действие и не подтвердите его.</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -405,11 +429,15 @@
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Сделать Default</translation>
+        <translation>По умолчанию</translation>
     </message>
     <message>
         <source>Mapper status</source>
         <translation>Статус медведя</translation>
+    </message>
+    <message>
+        <source>Missing home repair</source>
+        <translation>Недостающий ремонт дома</translation>
     </message>
     <message>
         <source>Mount inspection</source>
@@ -424,8 +452,16 @@
         <translation>Ни grub-mkconfig, ни update-grub не установлены в целевой системе.</translation>
     </message>
     <message>
+        <source>Network / connectivity</source>
+        <translation>Сеть / Connection</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Ремонт сети/подключение</translation>
+    </message>
+    <message>
         <source>No</source>
-        <translation>Нет.</translation>
+        <translation>Нет</translation>
     </message>
     <message>
         <source>No /boot (and no resolved EFI System Partition) is visible for the selected scope.</source>
@@ -556,14 +592,6 @@
         <translation>Изоляция пространства имен</translation>
     </message>
     <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>Удаление, очистка и установка kernel выполняются через интерактивное меню помощника; ничего не удаляется или не изменяется, пока вы не выберете действие и не подтвердите его.</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Ремонт драйвера графического процессора с помощью интерактивного меню помощника</translation>
-    </message>
-    <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
         <translation>Проверка только для чтения корня выбранной системы и /boot файловых систем, а затем ремонт только устройств, которые сообщают об ошибках</translation>
     </message>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Восстановление модулей kernel, необходимых только при использовании системы сборки модулей</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Восстановление изображений initramfs для установленных ядер</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>Ремонт драйвера GPU</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Ремонт пропавших домов</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Ремонт сломанных зависимостей</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Исправление ошибок файловой системы (проверка только для чтения)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Ремонт устройств ввода</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Ремонт ядер</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Ремонтная сеть</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Обзор настроенного дисплея и недавних доказательств загрузки без запуска графического интерфейса.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Обзор стека устройств ввода: обнаруженные устройства и классы клавиатуры / мыши / сенсорной панели, загруженные, встроенные, доступные и внесенные в черный список модули HID / клавиатуры kernel, состояние шины-контроллера, расположение клавиатуры, включение initramfs и доказательство встроенного изображения клавиатуры-модуля для оперативной разблокировки LUKS, а также недавние доказательства загрузки.</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Обзор драйвера GPU ядра: обнаруженное оборудование, загруженные и занесенные в черный список модули, установленные пакеты драйверов, ожидаемый драйвер, состояние сборки DKMS на ядро, насколько эта загрузка достигла и осуществимых ошибок драйвера журнала.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Обзор сетевого стека: обнаруженный бэкэнд конфигураций, адаптеры и связанные с ними драйверы / модули, состояние черного списка и прошивки, а также маршрут запуска хоста, DNS и ограниченные доказательства доступности, ничего не изменяя.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>Корень выбранной области, /boot, ESP и /home файловые системы не могут быть решены.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>Выбранная область /etc/passwd отсутствует или нечитаема, поэтому перепись счетов не может проводиться.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>/home выбранной области не может быть решен через ее установленную компоновку (ее запись fstab не установлена), поэтому перепись счетов неправильно истолковала пустую точку монтажа.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>Пакет syslinux не устанавливается согласно обнаруженному диспетчеру пакетов.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Используется для проверки ядра, встроенного в восстановленное унифицированное изображение ядра</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Учетные записи пользователей / отсутствующий ремонт дома</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>подтверждать</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>Проверить окружающую среду</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Пройдите интерактивную сессию, основанную на фактических данных, для восстановления ввода клавиатуры, мыши и сенсорной панели; меню адаптируется к диагностическим доказательствам, каждое действие повторно проверяется в этом окне перед следующим вариантом, а защищенные шаги охватывают драйверы, модули, прошивку, черные списки, резервный вариант HID и модули клавиатуры initramfs.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Пройдите интерактивную сессию, основанную на фактических данных, чтобы отремонтировать драйвер графического процессора; меню адаптируется к диагностическим доказательствам, каждый охраняемый шаг повторно проверяется в этом окне перед следующим вариантом, а запасной вариант с одним загрузочным номодесетом сохраняет консоль доступной для сломанного драйвера.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Пройдите интерактивную сессию, управляемую доказательствами, чтобы восстановить сетевой стек; меню адаптируется к диагностическим доказательствам, каждое действие повторно проверяется в этом окне перед следующим вариантом, а защищенные шаги охватывают драйверы, модули, прошивку, черные списки, модули initramfs NIC, адресацию, маршруты и DNS. Изменения в режиме реального времени никогда не касаются интерфейса, удерживающего маршрут по умолчанию.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Пройдитесь по воссозданию или восстановлению пропавших домов пользователей.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Пройдитесь по ремонту пропавшего дома с судебными доказательствами на экране: каждая учетная запись, чей домашний каталог отсутствует, воссоздается из шаблона скелета прицела с правильным владением или восстановлена из проверенного резервного источника (снимок дома или точка отката), когда он существует. Ничто не создается и не копируется до тех пор, пока вы не подтвердите точное изменение, и откат Boot Bitch не будет воссоздан вслепую.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1197,7 +1277,7 @@
     </message>
     <message>
         <source>fstab</source>
-        <translation>нож</translation>
+        <translation>fstab</translation>
     </message>
     <message>
         <source>graphical.target is missing from the target.</source>
@@ -1256,8 +1336,20 @@
         <translation>mkinitfs не устанавливается в целевую систему.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>В области нет каталога /home; это проблема класса файловой системы, а не пропавший дом.</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>Отсутствующие файлы пакетов не были обнаружены; проверка dnf5 представлена в качестве доказательства.</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>Нет пропавшего дома пользователя</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>Не существует проверенного резервного источника для пропавшего дома</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>Диагностика только для чтения</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>устройство ввода только для чтения и проверка клавиатуры initramfs</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>только для чтения kernel и initramfs</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>сетевой адаптер только для чтения и проверка подключения</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>Уровень выполнения OpenRC по умолчанию уже включен %1</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>учетная запись для %1 больше не присутствует в объеме</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>Выбранный источник резервного копирования (%1) больше не содержит недостающего дома.</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>Подтверждение было отклонено или отсрочено; ничего не изменилось.</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>конфигурация дисплея уже верна, но последняя загрузка остановлена на текстовой консоли (дисплеер не запускался); сбой, скорее всего, в другом месте (автомобиль или сбой службы)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>кэш метаданных хранилища dnf5 является байт-идентичным</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>Домашний каталог %1 теперь существует в объеме; ничего не изменилось</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>унаследованный интерфейс выставляет только проверку файловой системы для чтения; ремонт каждого устройства не подключен к этому интерфейсу (не закрыт)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>недостающие домашние маршруты к домашнему моментальному откату; этот переход не изменился</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>Валидация только для чтения</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Входные устройства / клавиатура</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Сеть / Connection</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Обзор стека устройств ввода: обнаруженные устройства и классы клавиатуры / мыши / сенсорной панели, загруженные, встроенные, доступные и внесенные в черный список модули HID / клавиатуры kernel, состояние шины-контроллера, расположение клавиатуры, включение initramfs и доказательство встроенного изображения клавиатуры-модуля для оперативной разблокировки LUKS, а также недавние доказательства загрузки.</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Обзор сетевого стека: обнаруженный бэкэнд конфигураций, адаптеры и связанные с ними драйверы / модули, состояние черного списка и прошивки, а также маршрут запуска хоста, DNS и ограниченные доказательства доступности, ничего не изменяя.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>устройство ввода только для чтения и проверка клавиатуры initramfs</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>сетевой адаптер только для чтения и проверка подключения</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Ремонт входного устройства</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Ремонт устройств ввода</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Пройдите интерактивную сессию, основанную на фактических данных, для восстановления ввода клавиатуры, мыши и сенсорной панели; меню адаптируется к диагностическим доказательствам, каждое действие повторно проверяется в этом окне перед следующим вариантом, а защищенные шаги охватывают драйверы, модули, прошивку, черные списки, резервный вариант HID и модули клавиатуры initramfs.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Выберите действие восстановления входного устройства из доказательств.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Ремонт сети/подключение</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Ремонтная сеть</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Пройдите интерактивную сессию, управляемую доказательствами, чтобы восстановить сетевой стек; меню адаптируется к диагностическим доказательствам, каждое действие повторно проверяется в этом окне перед следующим вариантом, а защищенные шаги охватывают драйверы, модули, прошивку, черные списки, модули initramfs NIC, адресацию, маршруты и DNS. Изменения в режиме реального времени никогда не касаются интерфейса, удерживающего маршрут по умолчанию.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Выберите действие по ремонту сети из доказательств.</translation>
     </message>
 </context>
 <context>
@@ -1685,7 +1749,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>Add Note</source>
-        <translation>Добавить комментарий</translation>
+        <translation>Добавить заметку</translation>
     </message>
     <message>
         <source>Add files to copy</source>
@@ -1817,7 +1881,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Authorize</source>
-        <translation>разрешать</translation>
+        <translation>Авторизовать</translation>
     </message>
     <message>
         <source>Auto-size Device Columns</source>
@@ -1901,7 +1965,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Просмотрите восстановленные папки системы только для чтения и установите выбранную папку.</translation>
+        <translation>Просмотрите папки восстановленной системы только для чтения и выберите нужную папку.</translation>
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
@@ -2117,7 +2181,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Копировать и проверять</translation>
+        <translation>Копировать</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2671,7 +2735,7 @@ The helper independently re-checks that the selected disk backs /, /boot and /bo
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Сделать Default</translation>
+        <translation>По умолчанию</translation>
     </message>
     <message>
         <source>Make Default is a running-host action on this frontend; enter Host Maintenance first.</source>
@@ -3031,7 +3095,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Preview Changes</source>
-        <translation>Превью Изменения</translation>
+        <translation>Предпросмотр изменений</translation>
     </message>
     <message>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this session.</source>
@@ -3235,7 +3299,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Run All</source>
-        <translation>Беги все</translation>
+        <translation>Запустить все</translation>
     </message>
     <message>
         <source>Run All - run every available read-only diagnostic for the current scope.</source>
@@ -3255,11 +3319,11 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Run Command</source>
-        <translation>Запускайте команду</translation>
+        <translation>Запустить команду</translation>
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Бег Диагностика</translation>
+        <translation>Диагностика</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,7 +3339,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Запуск полного ремонта</translation>
+        <translation>Полный ремонт</translation>
     </message>
     <message>
         <source>Run Repair</source>
@@ -3283,7 +3347,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Run Tool</source>
-        <translation>Запустить инструмент</translation>
+        <translation>Запустить</translation>
     </message>
     <message>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot and cannot answer interactive prompts; use non-interactive flags such as apt-get -y upgrade. Output is kept in this window and in the application log.</source>
@@ -3547,7 +3611,7 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Selected drive details</source>
-        <translation>Выбранные детали диска</translation>
+        <translation>Подробности о выбранном диске</translation>
     </message>
     <message>
         <source>Selected tool</source>
@@ -4437,7 +4501,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>Fallback</source>
-        <translation>Обсуждение Fallback</translation>
+        <translation>Fallback</translation>
     </message>
     <message>
         <source>Firmware</source>
@@ -4729,7 +4793,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
-        <translation>Невозможно прочитать эту папку отремонтированной системы. См. журналы для сведений об ошибке помощника.</translation>
+        <translation>Невозможно прочитать эту папку отремонтированной системы. Просмотрите журналы, чтобы узнать об ошибке помощника.</translation>
     </message>
 </context>
 </TS>

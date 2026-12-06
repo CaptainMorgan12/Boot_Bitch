@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="nl">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>%1 ontbreekt.</translation>
@@ -109,7 +109,7 @@
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Blader door de mappen van het gerepareerde systeem alleen-lezen en podium de gekozen map.</translation>
+        <translation>Blader alleen-lezen door de mappen van het gerepareerde systeem en kies de gewenste map.</translation>
     </message>
     <message>
         <source>Btrfs status</source>
@@ -150,6 +150,14 @@
     <message>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Kies een kernel reparatie actie uit het bewijs.</translation>
+    </message>
+    <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Kies een netwerk reparatie actie uit het bewijsmateriaal.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Kies een invoerapparaat reparatie actie uit het bewijs.</translation>
     </message>
     <message>
         <source>Chroot repair</source>
@@ -224,8 +232,8 @@
         <translation>Debian-familie initramfs helper</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Herbouwt de initramfs-images voor de geïnstalleerde kernels</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Detecteert rekeningen waarvan de home directory ontbreekt en rapporteert het forensisch bewijs</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Milieuvalidatie</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Evidence-driver reparatie via het interactieve menu van de helper</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -364,6 +376,14 @@
         <translation>Controle van Initramfs</translation>
     </message>
     <message>
+        <source>Input device repair</source>
+        <translation>Reparatie van invoerapparaat</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Invoerapparaten / toetsenbord</translation>
+    </message>
+    <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
         <translation>Inspecteert EFI/UKI bewijs; niet beschikbaar op deze nalatenschap BIOS frontend met de helper sonde reden.</translation>
     </message>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Kernel / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>kernel verwijderen, opruimen en installeren door het interactieve menu van de helper; niets wordt verwijderd of gewijzigd totdat u een actie kiest en bevestigt</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -405,11 +429,15 @@
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Standaard maken</translation>
+        <translation>Standaard</translation>
     </message>
     <message>
         <source>Mapper status</source>
         <translation>Mapperstatus</translation>
+    </message>
+    <message>
+        <source>Missing home repair</source>
+        <translation>Ontbrekende huisreparatie</translation>
     </message>
     <message>
         <source>Mount inspection</source>
@@ -422,6 +450,14 @@
     <message>
         <source>Neither grub-mkconfig nor update-grub is installed in the target system.</source>
         <translation>grub-mkconfig noch update-grub is geïnstalleerd in het doelsysteem.</translation>
+    </message>
+    <message>
+        <source>Network / connectivity</source>
+        <translation>Netwerk/connectiviteit</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Netwerk / connectiviteit reparatie</translation>
     </message>
     <message>
         <source>No</source>
@@ -556,14 +592,6 @@
         <translation>Process namespace isolatie</translation>
     </message>
     <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>kernel verwijderen, opruimen en installeren door het interactieve menu van de helper; niets wordt verwijderd of gewijzigd totdat u een actie kiest en bevestigt</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Evidence-driver reparatie via het interactieve menu van de helper</translation>
-    </message>
-    <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
         <translation>Alleen-lezen controleren van de root- en /boot-bestandssystemen van het geselecteerde systeem, dan alleen de apparaten repareren die fouten melden</translation>
     </message>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Rebuild out-of-tree kernel modules; vereist alleen wanneer het systeem een module build systeem gebruikt</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Herbouwt de initramfs-images voor de geïnstalleerde kernels</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>Reparatie GPU stuurprogramma</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Reparatie ontbrekende woningen</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Reparatie gebroken afhankelijkheden</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Repareer bestandssysteem fouten (alleen-lezen eerst controleren)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Repareer invoerapparaten</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Knolselderij</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Reparatienetwerk</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Bekijkt de geconfigureerde display manager en recente boot bewijs zonder het starten van de GUI.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Beoordeelt de invoerapparaatstack: gedetecteerde toetsenbord/muis/touchpad-apparaten en -klassen, de geladen, ingebouwde, beschikbare en geblokkeerde HID/toetsenbord-kernelmodules, de buscontrollerstatus, de toetsenbordindeling, de initramfs-opname en het ingebouwde toetsenbordmodule-bewijs voor de LUKS-ontgrendelprompt, plus recent opstartbewijs.</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Bekijkt de kernel GPU driver: gedetecteerde hardware, de geladen en blacklisted modules, geïnstalleerde stuurprogramma pakketten, de verwachte driver, per-kernel DKMS bouw status, hoe ver deze boot bereikt en activeerbare journal driver fouten.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Bekijkt de netwerk stack: de gedetecteerde config backend, adapters en hun gebonden drivers/modules, blacklist en firmware staat, en de lopende host route, DNS en begrensde bereikbaarheid bewijs, zonder iets te veranderen.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>De root, /boot, ESP en /home bestandssystemen van de geselecteerde scope konden niet worden opgelost.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>De geselecteerde scope /etc/passwd ontbreekt of is onleesbaar, zodat de rekeningtelling niet kan draaien.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>De /home van de geselecteerde scope kan niet worden opgelost door de aangekoppelde lay-out (de fstab-invoer is niet aangekoppeld), zodat de rekeningtelling het lege mountpoint verkeerd zou lezen.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>Het syslinux-pakket is niet geïnstalleerd volgens de gedetecteerde pakketbeheerder.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Gebruikt om de kernel te verifiëren die is ingebed in een herbouwde uniforme kernel image</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Gebruikersaccounts / ontbrekende huisreparatie</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>Valideren</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>Omgeving valideren</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Doorloop een bewijsgestuurde interactieve sessie om toetsenbord-, muis- en touchpad-invoer te repareren; het menu past zich aan het diagnostisch bewijs aan, elke actie wordt in dit venster opnieuw geverifieerd vóór de volgende optie, en de bewaakte stappen dekken stuurprogramma&apos;s, modules, firmware, blokkadelijsten, de HID-terugval en de initramfs-toetsenbordmodules.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Loop een bewijsgestuurde interactieve sessie om de GPU driver te repareren; het menu past zich aan het kenmerkende bewijs aan, elke bewaakte stap wordt opnieuw geverifieerd in dit venster voor de volgende optie, en een one-boot nomodeset fallback houdt een console bereikbaar op een kapotte bestuurder.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Loop een evidence-driven interactieve sessie om de netwerk stack te repareren; het menu past zich aan het kenmerkende bewijs, elke actie wordt opnieuw geverifieerd in dit venster voor de volgende optie, en de bewaakte stappen omvatten stuurprogramma&amp;apos;s, modules, firmware, zwarte lijsten, initramfs NIC modules, adressing, routes en DNS. Live connectiviteit verandert nooit de interface met de standaard route.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Loop door het opnieuw creëren of herstellen van de ontbrekende gebruikershuizen.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Loop door de ontbrekende-thuis reparatie met het forensische bewijs op het scherm: elke account waarvan de home directory ontbreekt wordt opnieuw gemaakt van het skelet van de scope met de juiste eigendom, of hersteld van een bewezen back-up bron (een home snapshot of de rollback undo punt) wanneer er een bestaat. Niets wordt gemaakt of gekopieerd totdat u de exacte verandering bevestigt, en een Boot Bitch rollback blijkt als de oorzaak routes naar de home rollback in plaats van een blinde re-create.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1256,8 +1336,20 @@
         <translation>mkinitfs is niet geïnstalleerd in het doelsysteem.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>geen /home map bestaat in het toepassingsgebied; dit is een bestandssysteem-klasse probleem, geen ontbrekend thuis</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>er werden geen ontbrekende pakketbestanden gedetecteerd; dnf5-controle wordt gerapporteerd als bewijs</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>geen ontbrekende gebruiker thuis blijft</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>geen bewezen back-upbron voor het vermiste huis bestaat</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>read-only helper diagnose</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>alleen-lezen invoerapparaat en initramfs toetsenbordinspectie</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>alleen-lezen kernel en initramfs inspectie</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>alleen-lezen netwerkadapter en connectiviteitsinspectie</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>de OpenRC standaard runlevel is al ingeschakeld %1</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>de rekening record voor %1 is niet meer aanwezig in het toepassingsgebied</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>de gekozen reservekopiebron (%1) bevat niet langer het ontbrekende thuis</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>de bevestiging is geweigerd of getimed; er is niets veranderd</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>de configuratie van de displaymanager is al correct, maar de laatste boot stopte bij een tekstconsole (de displaymanager is niet gestart); de storing is waarschijnlijk elders (driver of service crash)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>de dnf5 repository metadata cache is byte-identiek</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>de home directory %1 bestaat nu in de scope; er is niets veranderd</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>de legacy frontend onthult de alleen-lezen bestandssysteem controle alleen; per-apparaat reparatie is niet bedraad op deze frontend (fout gesloten)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>de ontbrekende thuisroutes naar de thuis snapshot rollback; deze walk-through maakte geen wijzigingen</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>validatie is alleen-lezen</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Invoerapparaten / toetsenbord</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Netwerk/connectiviteit</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Beoordeelt de invoerapparaatstack: gedetecteerde toetsenbord/muis/touchpad-apparaten en -klassen, de geladen, ingebouwde, beschikbare en geblokkeerde HID/toetsenbord-kernelmodules, de buscontrollerstatus, de toetsenbordindeling, de initramfs-opname en het ingebouwde toetsenbordmodule-bewijs voor de LUKS-ontgrendelprompt, plus recent opstartbewijs.</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Bekijkt de netwerk stack: de gedetecteerde config backend, adapters en hun gebonden drivers/modules, blacklist en firmware staat, en de lopende host route, DNS en begrensde bereikbaarheid bewijs, zonder iets te veranderen.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>alleen-lezen invoerapparaat en initramfs toetsenbordinspectie</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>alleen-lezen netwerkadapter en connectiviteitsinspectie</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Reparatie van invoerapparaat</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Repareer invoerapparaten</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Doorloop een bewijsgestuurde interactieve sessie om toetsenbord-, muis- en touchpad-invoer te repareren; het menu past zich aan het diagnostisch bewijs aan, elke actie wordt in dit venster opnieuw geverifieerd vóór de volgende optie, en de bewaakte stappen dekken stuurprogramma&apos;s, modules, firmware, blokkadelijsten, de HID-terugval en de initramfs-toetsenbordmodules.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Kies een invoerapparaat reparatie actie uit het bewijs.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Netwerk / connectiviteit reparatie</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Reparatienetwerk</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Loop een evidence-driven interactieve sessie om de netwerk stack te repareren; het menu past zich aan het kenmerkende bewijs, elke actie wordt opnieuw geverifieerd in dit venster voor de volgende optie, en de bewaakte stappen omvatten stuurprogramma&amp;apos;s, modules, firmware, zwarte lijsten, initramfs NIC modules, adressing, routes en DNS. Live connectiviteit verandert nooit de interface met de standaard route.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Kies een netwerk reparatie actie uit het bewijsmateriaal.</translation>
     </message>
 </context>
 <context>
@@ -1553,7 +1617,7 @@ Niet beschikbaar: %1</translation>
     </message>
     <message>
         <source>&amp;View</source>
-        <translation>-&amp;weergave</translation>
+        <translation>&amp;Weergave</translation>
     </message>
     <message>
         <source>&amp;Wrap Log Lines</source>
@@ -1901,7 +1965,7 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Blader door de mappen van het gerepareerde systeem alleen-lezen en podium de gekozen map.</translation>
+        <translation>Blader alleen-lezen door de mappen van het gerepareerde systeem en kies de gewenste map.</translation>
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
@@ -2117,7 +2181,7 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Kopiëren en verifiëren</translation>
+        <translation>Kopiëren</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2345,7 +2409,7 @@ Het wordt alleen verzonden naar cryptsetup via de standaard invoer van de helper
     </message>
     <message>
         <source>Exit Host Maintenance</source>
-        <translation>Onderhoud van de gastheer afsluiten</translation>
+        <translation>Hostonderhoud afsluiten</translation>
     </message>
     <message>
         <source>Exit Host Maintenance - return to ordinary repair-target mode.</source>
@@ -2671,7 +2735,7 @@ De helper controleert onafhankelijk of de geselecteerde schijf backs /, /boot en
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Standaard maken</translation>
+        <translation>Standaard</translation>
     </message>
     <message>
         <source>Make Default is a running-host action on this frontend; enter Host Maintenance first.</source>
@@ -3031,7 +3095,7 @@ Druk op Machtigen op het tabblad Systems of Repair om de sessie vast te stellen,
     </message>
     <message>
         <source>Preview Changes</source>
-        <translation>Wijzigingen voorbeeld</translation>
+        <translation>Voorbeeld van wijzigingen</translation>
     </message>
     <message>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this session.</source>
@@ -3259,7 +3323,7 @@ Druk op Machtigen op het tabblad Systems of Repair om de sessie vast te stellen,
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Diagnostisch uitvoeren</translation>
+        <translation>Diagnose</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,15 +3339,15 @@ Druk op Machtigen op het tabblad Systems of Repair om de sessie vast te stellen,
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Volledige reparatie uitvoeren</translation>
+        <translation>Volledige reparatie</translation>
     </message>
     <message>
         <source>Run Repair</source>
-        <translation>Reparatie uitvoeren</translation>
+        <translation>Reparatie</translation>
     </message>
     <message>
         <source>Run Tool</source>
-        <translation>Gereedschap uitvoeren</translation>
+        <translation>Uitvoeren</translation>
     </message>
     <message>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot and cannot answer interactive prompts; use non-interactive flags such as apt-get -y upgrade. Output is kept in this window and in the application log.</source>
@@ -4729,7 +4793,7 @@ Het commando is niet gestart.</translation>
     </message>
     <message>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
-        <translation>Kan deze gerepareerde systeemmap niet lezen. Raadpleeg Logs voor de helperfout.</translation>
+        <translation>Kan deze map van het gerepareerde systeem niet lezen. Bekijk de logboeken voor de helperfout.</translation>
     </message>
 </context>
 </TS>

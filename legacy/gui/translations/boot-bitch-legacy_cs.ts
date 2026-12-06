@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="cs">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>%1 chybí.</translation>
@@ -152,6 +152,14 @@
         <translation>Vyberte si z důkazů opravu jádra.</translation>
     </message>
     <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Vyberte si akci na opravu sítě z důkazů.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Vyberte si akci na opravu vstupního zařízení z důkazů.</translation>
+    </message>
+    <message>
         <source>Chroot repair</source>
         <translation>Oprava kořenů</translation>
     </message>
@@ -224,8 +232,8 @@
         <translation>Debian- family initramfs helper</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Obnovit obrázky initramfs pro nainstalovaná jádra</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Zjišťuje účty, jejichž domovský adresář chybí, a hlásí forenzní důkazy</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Ověřování životního prostředí</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Opravy ovládaných GPU ovladačů pomocí interaktivního menu pomocníka</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -364,6 +376,14 @@
         <translation>Ověření na místě</translation>
     </message>
     <message>
+        <source>Input device repair</source>
+        <translation>Oprava vstupního zařízení</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Vstupní zařízení / klávesnice</translation>
+    </message>
+    <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
         <translation>Inspekce EFI / UKI důkazy; nedostupný na tomto odkazu BIOS frontend s důvodem pomocníka sondy.</translation>
     </message>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Kernel / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>Odstranění kernel, čištění a instalace běží přes interaktivní menu pomocníka; nic není odstraněno nebo upraveno, dokud si nevyberete akci a potvrdit</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -405,11 +429,15 @@
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Vytvořit výchozí</translation>
+        <translation>Jako výchozí</translation>
     </message>
     <message>
         <source>Mapper status</source>
         <translation>Stav simulátoru</translation>
+    </message>
+    <message>
+        <source>Missing home repair</source>
+        <translation>Chybějící oprava domu</translation>
     </message>
     <message>
         <source>Mount inspection</source>
@@ -424,8 +452,16 @@
         <translation>V cílovém systému není instalován ani grub-mkconfig, ani update-grub.</translation>
     </message>
     <message>
+        <source>Network / connectivity</source>
+        <translation>Síť / připojení</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Oprava sítě / připojení</translation>
+    </message>
+    <message>
         <source>No</source>
-        <translation>Ne.</translation>
+        <translation>Ne</translation>
     </message>
     <message>
         <source>No /boot (and no resolved EFI System Partition) is visible for the selected scope.</source>
@@ -556,14 +592,6 @@
         <translation>Izolace jmenného prostoru procesu</translation>
     </message>
     <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>Odstranění kernel, čištění a instalace běží přes interaktivní menu pomocníka; nic není odstraněno nebo upraveno, dokud si nevyberete akci a potvrdit</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Opravy ovládaných GPU ovladačů pomocí interaktivního menu pomocníka</translation>
-    </message>
-    <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
         <translation>Read- pouze kontrola kořenových a / boot souborů vybraného systému, pak opravit pouze zařízení, která hlásí chyby</translation>
     </message>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Přestavuje out- of- tree moduly kernel; vyžaduje se pouze v případě, že systém používá systém pro budování modulů</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Obnovit obrázky initramfs pro nainstalovaná jádra</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>Opravit GPU ovladač</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Oprava chybějících domovů</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Opravy porušených závislostí</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Oprava chyb v systému souboru (kontrola pouze pro čtení)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Opravy vstupních zařízení</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Opravy jader</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Opravy sítě</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Recenze nakonfigurovaného manažera displeje a nejnovější boot důkazy bez spuštění GUI.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Recenze stack vstupního zařízení: detekovány klávesnice / myš / touchpad zařízení a třídy, načteno, buildtin, dostupné a černé seznamu HID / klávesnice moduly kernel, bus- controller stavu, rozložení klávesnice, zařazení initramfs a built- image keyboard- modul důkaz pro LUKS odemknout okamžitě, plus nejnovější důkazy o spuštění.</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Recenze kernel GPU ovladač: detekován hardware, naložené a černé moduly, nainstalované balíčky ovladačů, očekávaný ovladač, per- kernel DKMS build status, jak daleko tato bota dosáhla a nahoditelné chyby deník ovladač.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Recenze síťového stacku: detekovaný konfigový backend, adaptéry a jejich vázané ovladače / moduly, blacklist a firmware stav, a běh hostitele trasy, DNS a ohraničené reakční důkazy, bez změny nic.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>Nelze vyřešit kořenové, / boot, ESP a / domácí soubory.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>Zvolený rozsah / etc / passwd chybí nebo není čitelný, takže sčítání účtů nemůže běžet.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>Vybraný rozsah /home nemůže být vyřešen pomocí zamontovaného rozvržení (jeho položka fstab není namontována), takže sčítání účtů by špatně přečetlo prázdný bod montáže.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>Balíček syslinux není instalován podle odhaleného správce balíku.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Používá se k ověření jádra vloženého do přestavěného jednotného jádra obrazu</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Uživatelské účty / chybějící opravy domů</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>Potvrdit</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>Potvrdit prostředí</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Projděte interaktivní relaci, která se řídí důkazy pro opravu vstupu klávesnice, myši a touchpad; menu se přizpůsobí diagnostickým důkazům, každá akce je znovu ověřena v tomto okně před další volbou a hlídané kroky pokrývají ovladače, moduly, firmware, černé listy, nouzový režim HID a klávesové moduly initramfs.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Projděte interaktivním sezením řízeným důkazy pro opravu ovladače GPU; menu se přizpůsobí diagnostickým důkazům, každý hlídaný krok je znovu ověřen v tomto okně před další volbou a jeden-boot nomoodeset pack udržuje konzoli dosažitelnou na rozbitém ovladači.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Procházka důkaz-řízené interaktivní relaci opravit síť stack; menu se přizpůsobí diagnostickým důkazům, každá akce je znovu ověřena v tomto okně před další volbou, a hlídané kroky pokrývají ovladače, moduly, firmware, černé listy, initramfs NIC moduly, adresování, trasy a DNS. Živé změny konektivity se nikdy nedotknou rozhraní držícího výchozí trasu.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Procházka znovu vytvořit nebo obnovit chybějící uživatelské domy.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Projděte si chybnou domácí opravu s forenzními důkazy na obrazovce: každý účet, jehož domovský adresář chybí, je znovu vytvořen z kostry šablony rozsahu se správným vlastnictvím, nebo získané z osvědčeného záložního zdroje (domácí snímek nebo vrátit zpět bod), když existuje. Nic není vytvořeno nebo kopírováno, dokud nepotvrdíte přesnou změnu, a Boot Bitch rollback doložen jako příčinné cesty k domovu rollback místo slepé re-create.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1256,8 +1336,20 @@
         <translation>mkinitfs není instalován v cílovém systému.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>žádný adresář /home neexistuje v rozsahu; toto je problém třídy souborového systému, ne chybějící domov</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>nebyly zjištěny chybějící soubory balíčků; kontrola dnf5 je uvedena jako důkaz</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>žádné chybějící uživatelské domovy</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>žádný osvědčený záložní zdroj pro chybějící domov neexistuje</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>dead- only helper diagnostics</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>pouze pro čtení a kontrolu klávesnice initramfs</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>read- only kernel and initramfs control</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>kontrola pouze síťového adaptéru a konektivity</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>výchozí runlevel OpenRC již zapnutý %1</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>záznam účtu pro %1 již není v oblasti působnosti</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>zvolený záložní zdroj (%1) již neobsahuje chybějící domov</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>potvrzení bylo odmítnuto nebo odčasováno; nic se nezměnilo</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>konfigurace správce displeje je již správná, ale poslední bota se zastavila na textové konzoli (správce displeje nezačal); porucha je pravděpodobně jinde (pád řidiče nebo servisu)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>cache metadat úložiště dnf5 je totožná</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>domovský adresář %1 nyní existuje v rozsahu; nic se nezměnilo</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>odkaz frontend vystavuje pouze kontrolu souborového systému pro čtení pouze; opravy per- zařízení není na tomto frontendu připojena (neúspěch uzavřen)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>Chybějící domácí trasy do domova snímek rollback; tento průchod-through neudělal žádné změny</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>validace je pouze pro čtení</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Vstupní zařízení / klávesnice</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Síť / připojení</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Recenze stack vstupního zařízení: detekovány klávesnice / myš / touchpad zařízení a třídy, načteno, buildtin, dostupné a černé seznamu HID / klávesnice moduly kernel, bus- controller stavu, rozložení klávesnice, zařazení initramfs a built- image keyboard- modul důkaz pro LUKS odemknout okamžitě, plus nejnovější důkazy o spuštění.</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Recenze síťového stacku: detekovaný konfigový backend, adaptéry a jejich vázané ovladače / moduly, blacklist a firmware stav, a běh hostitele trasy, DNS a ohraničené reakční důkazy, bez změny nic.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>pouze pro čtení a kontrolu klávesnice initramfs</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>kontrola pouze síťového adaptéru a konektivity</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Oprava vstupního zařízení</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Opravy vstupních zařízení</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Projděte interaktivní relaci, která se řídí důkazy pro opravu vstupu klávesnice, myši a touchpad; menu se přizpůsobí diagnostickým důkazům, každá akce je znovu ověřena v tomto okně před další volbou a hlídané kroky pokrývají ovladače, moduly, firmware, černé listy, nouzový režim HID a klávesové moduly initramfs.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Vyberte si akci na opravu vstupního zařízení z důkazů.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Oprava sítě / připojení</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Opravy sítě</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Procházka důkaz-řízené interaktivní relaci opravit síť stack; menu se přizpůsobí diagnostickým důkazům, každá akce je znovu ověřena v tomto okně před další volbou, a hlídané kroky pokrývají ovladače, moduly, firmware, černé listy, initramfs NIC moduly, adresování, trasy a DNS. Živé změny konektivity se nikdy nedotknou rozhraní držícího výchozí trasu.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Vyberte si akci na opravu sítě z důkazů.</translation>
     </message>
 </context>
 <context>
@@ -2117,7 +2181,7 @@ Zadejte heslo pro %2 (sudo). Používá se pouze pro toto sudo ověření, je od
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Kopírovat a ověřovat</translation>
+        <translation>Kopírovat</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2559,7 +2623,7 @@ Pomocník nezávisle re- kontroluje, zda vybraný disk zálohuje /, / boot a / b
     </message>
     <message>
         <source>Host shell</source>
-        <translation>Hostitelská skořápka</translation>
+        <translation>Shell hostitele</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
@@ -2671,7 +2735,7 @@ Pomocník nezávisle re- kontroluje, zda vybraný disk zálohuje /, / boot a / b
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Vytvořit výchozí</translation>
+        <translation>Jako výchozí</translation>
     </message>
     <message>
         <source>Make Default is a running-host action on this frontend; enter Host Maintenance first.</source>
@@ -3259,7 +3323,7 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Spustit diagnostiku</translation>
+        <translation>Diagnostika</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,7 +3339,7 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Spustit kompletní opravy</translation>
+        <translation>Kompletní oprava</translation>
     </message>
     <message>
         <source>Run Repair</source>
@@ -3283,7 +3347,7 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Run Tool</source>
-        <translation>Spustit nástroj</translation>
+        <translation>Spustit</translation>
     </message>
     <message>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot and cannot answer interactive prompts; use non-interactive flags such as apt-get -y upgrade. Output is kept in this window and in the application log.</source>
@@ -3547,7 +3611,7 @@ Pomocník udržuje své runtime předlety; příkaz je předán jako jeden argum
     </message>
     <message>
         <source>Selected drive details</source>
-        <translation>Vybrané údaje o řízení</translation>
+        <translation>Podrobnosti o vybraném disku</translation>
     </message>
     <message>
         <source>Selected tool</source>
@@ -4321,7 +4385,7 @@ Příkaz nebyl zahájen.</translation>
     </message>
     <message>
         <source>Try Again</source>
-        <translation>Zkus to znovu.</translation>
+        <translation>Zkusit znovu</translation>
     </message>
     <message>
         <source>Enter the note text</source>
@@ -4725,7 +4789,7 @@ Příkaz nebyl zahájen.</translation>
     </message>
     <message>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
-        <translation>Vybraný opravný souborový systém je připojen pouze pro čtení po celou dobu relace procházení. Připojení se uvolní, když se prohlížeč zavře; hostitelský souborový systém se nikdy nepoužije jako strom složek.</translation>
+        <translation>Zvolený opravárenský souborový systém je po celou dobu relace prohlížeče připojen pouze pro čtení. Připojení se uvolní, když se prohlížeč zavře; hostitelský souborový systém se nikdy nepoužívá jako strom adresářů.</translation>
     </message>
     <message>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>

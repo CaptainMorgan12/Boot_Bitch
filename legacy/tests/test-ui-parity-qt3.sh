@@ -413,6 +413,8 @@ check_tooltip_pair 'Reconcile the boot stack.' \
     'Reconcile the boot stack.' 'bootstack: identical'
 check_tooltip_pair 'Choose a kernel repair action from the evidence.' \
     'Choose a kernel repair action from the evidence.' 'kernels: identical'
+check_tooltip_pair 'Walk through re-creating or recovering the missing user homes.' \
+    'Walk through re-creating or recovering the missing user homes.' 'accounts: identical (the F6 chunk-B walk-through port)'
 if [[ "$TIPTOOL_HITS" -gt 0 ]]; then
     fail "$TIPTOOL_HITS legacy per-repair tooltip(s) drifted from the modern reference"
 fi
@@ -420,7 +422,7 @@ fi
 # lock): a table field that updateToolDetails never reads is invisible.
 grep -q 'tr(spec.tooltip)' "$ROOT_DIR/legacy/gui/src/LegacyMainWindow.cpp" \
     || fail "updateToolDetails no longer reads the per-tool spec.tooltip"
-printf '  per-repair tooltip parity: PASS (%d modern per-tool tooltips locked)\n' 17
+printf '  per-repair tooltip parity: PASS (%d modern per-tool tooltips locked)\n' 18
 
 # ===== file-copy-surface parity block (round 57): the legacy File Copy tab
 # and its destination browse must carry the MODERN two-level workflow
@@ -566,6 +568,10 @@ check_cnote_pair 'raid' 'Optional Linux MD RAID support'
 # locked set — the legacy host table renders the numlock row since the
 # fleet-leg fix, so its shared note is locked like every other row's.
 check_cnote_pair 'numlock' "Enables Num Lock at the earliest boot point (the initramfs) and reports the per-stage state"
+# F6 chunk B: the accounts capability note joins the locked set — the legacy
+# host + target tables render the accounts row since the walk-through port,
+# so its shared note is locked like every other row's.
+check_cnote_pair 'accounts' 'Detects accounts whose home directory is missing and reports the forensic evidence'
 # The status vocabulary + the renamed Packages header (round 105 ITEM 2/4):
 # the exact tr() literals must exist in BOTH GUI sources.
 check_vocab_pair()
@@ -585,7 +591,7 @@ check_vocab_pair 'Packages'
 if [[ "$CNOTE_HITS" -gt 0 ]]; then
     fail "$CNOTE_HITS legacy capability-table string(s) drifted from the modern reference"
 fi
-printf '  capability-note parity: PASS (%d shared notes + status vocabulary + Packages header locked)\n' 20
+printf '  capability-note parity: PASS (%d shared notes + status vocabulary + Packages header locked)\n' 21
 
 # ===== capability-packages parity block (round 106, ITEM 2): the shared
 # capability -> package table (data/capability-packages.tsv) + the honest

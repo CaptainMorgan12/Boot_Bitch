@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="da">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>%1 mangler.</translation>
@@ -109,7 +109,7 @@
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Gennemse det reparerede systems mapper read- only og scenen den valgte mappe.</translation>
+        <translation>Gennemse det reparerede systems mapper skrivebeskyttet, og vælg mappen.</translation>
     </message>
     <message>
         <source>Btrfs status</source>
@@ -150,6 +150,14 @@
     <message>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Vælg en kernel reparation handling fra beviserne.</translation>
+    </message>
+    <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Vælg et netværk reparation handling fra beviserne.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Vælg en reparation af inddata fra beviserne.</translation>
     </message>
     <message>
         <source>Chroot repair</source>
@@ -224,8 +232,8 @@
         <translation>Familie initramfs hjælper</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Genopbygger initramfs-aftrykkene for de installerede kerner</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Detekterer konti, hvis hjemmemappe mangler, og rapporterer de retsmedicinske beviser</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Miljøvalidering</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Åbenbart-drevet GPU driver reparation gennem hjælperens interaktive menu</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -353,7 +365,7 @@
     </message>
     <message>
         <source>Initramfs</source>
-        <translation>Citrusfrugter</translation>
+        <translation>Initramfs</translation>
     </message>
     <message>
         <source>Initramfs rebuild</source>
@@ -362,6 +374,14 @@
     <message>
         <source>Initramfs verification</source>
         <translation>Verifikation af initramfs</translation>
+    </message>
+    <message>
+        <source>Input device repair</source>
+        <translation>Reparation af inputenhed</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Indlæsningsenheder / tastatur</translation>
     </message>
     <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Kernel / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>kernel fjernelse, rydde op og installere køre gennem hjælperens interaktive menu; intet fjernes eller ændres, indtil du vælger en handling og bekræfte det</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -405,11 +429,15 @@
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Lav standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <source>Mapper status</source>
         <translation>Mapperstatus</translation>
+    </message>
+    <message>
+        <source>Missing home repair</source>
+        <translation>Manglende boligreparation</translation>
     </message>
     <message>
         <source>Mount inspection</source>
@@ -422,6 +450,14 @@
     <message>
         <source>Neither grub-mkconfig nor update-grub is installed in the target system.</source>
         <translation>Hverken grub-mkconfig eller update-grub er installeret i målsystemet.</translation>
+    </message>
+    <message>
+        <source>Network / connectivity</source>
+        <translation>Netværk / forbindelse</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Reparation af netværk / forbindelse</translation>
     </message>
     <message>
         <source>No</source>
@@ -556,14 +592,6 @@
         <translation>Behandlingsnavnetolerance</translation>
     </message>
     <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>kernel fjernelse, rydde op og installere køre gennem hjælperens interaktive menu; intet fjernes eller ændres, indtil du vælger en handling og bekræfte det</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Åbenbart-drevet GPU driver reparation gennem hjælperens interaktive menu</translation>
-    </message>
-    <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
         <translation>Read- only check of the selected system &amp;apos;s root and / boot filsystemer, derefter reparere kun de enheder, der rapporterer fejl</translation>
     </message>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Genopbygger out- of- tree kernel moduler; kræves kun, når systemet bruger et modul build system</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Genopbygger initramfs-aftrykkene for de installerede kerner</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>Reparation GPU driver</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Reparation Manglende boliger</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Reparation af brudte afhængigheder</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Reparer fil system fejl (read- kun tjek først)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Input-udstyr til reparation</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Kornkerner</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Reparationsnetværk</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Anmelder den konfigurerede display manager og seneste boot beviser uden at starte GUI.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Anmelder input enhed stak: detekteret tastatur / mus / touchpad enheder og klasser, den indlæst, builtin, tilgængelige og sortlistede HID / tastatur kernel moduler, bus- controller tilstand, tastatur layout, initramfs integration og build- image keyboard- modul bevis for LUKS låse prompt, plus seneste boot beviser.</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Anmelder kernen GPU driver: detekteret hardware, de indlæste og sortlistede moduler, installerede driverpakker, den forventede driver, per- kernel DKMS bygge status, hvor langt denne boot nået og actionable journal driver fejl.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Anmeldelser netværk stack: den opdagede config backend, adaptere og deres bundne drivere / moduler, sortliste og firmware tilstand, og den kørende værts rute, DNS og afgrænset adgang beviser, uden at ændre noget.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>Det valgte anvendelsesområde root, / boot, ESP og / home filsystemer kunne ikke løses.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>Det valgte anvendelsesområde / etc / passwd mangler eller er ulæseligt, så kontotællingen kan ikke køre.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>Det valgte anvendelsesområde /home kan ikke løses gennem dets monterede layout (dets fstab indgang er ikke monteret), så kontotællingen ville mislæse det tomme monteringspunkt.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>syslinux pakken er ikke installeret ifølge den detekterede pakkehåndtering.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Bruges til at verificere kernen i et genopbygget samlet kernebillede</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Brugerkonti / manglende hjem reparation</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>Valideret</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>Validér miljø</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Gå en evidensdrevet interaktiv session til at reparere tastatur, mus og touchpad input; menuen tilpasser sig diagnostiske beviser, hver handling er re- verificeret i dette vindue før næste indstilling, og de bevogtede trin dækker drivere, moduler, firmware, sortlister, HID fallback og initramfs tastatur moduler.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Gå en evidensdrevet interaktiv session for at reparere GPU driveren; menuen tilpasser sig diagnostiske beviser, hvert bevogtet trin er re- verificeret i dette vindue før næste indstilling, og en one-boot nomodeset fallback holder en konsol kan nås på en brudt driver.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Gå en evidensdrevet interaktiv session til at reparere netværket stak; menuen tilpasser sig den diagnostiske dokumentation, hver handling er re- verificeret i dette vindue før næste indstilling, og de bevogtede trin dækker drivere, moduler, firmware, sortlister, initramfs NIC moduler, adressering, ruter og DNS. Live-tilslutningsændringer rører aldrig den grænseflade, der holder standardruten.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Gå gennem re- skabe eller inddrive de manglende brugerhjem.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Gå gennem missing- home reparation med retsmedicinske beviser på skærmen: hver konto, hvis hjem mappe mangler er genoprettet fra omfanget skelettet skabelon med den korrekte ejerskab, eller gendannes fra en dokumenteret backup kilde (et hjem snapshot eller rollback fortryde punkt), når man eksisterer. Intet er skabt eller kopieret indtil du bekræfter den nøjagtige ændring, og en Boot Bitch rollback dokumenteret som årsagen ruter til hjemmet rollback i stedet for en blind re-create.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1256,8 +1336,20 @@
         <translation>mkinitfs er ikke installeret i målsystemet.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>ingen /home mappe findes i omfanget; dette er et filsystem-klasse problem, ikke et manglende hjem</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>ingen manglende pakkefiler blev opdaget; dnf5 kontrol er rapporteret som dokumentation</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>ingen manglende brugshjem rester</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>ingen bevist backup kilde til den manglende hjem findes</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>read- only helper diagnosis</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>read- only input-enhed og initramfs tastaturinspektion</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>read- only kernel and initramfs inspection</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>read- only netværksadapter og konnektivitet</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>OpenRC standard køreniveau allerede aktiveret %1</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>Kontoen for %1 er ikke længere til stede i anvendelsesområdet</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>den valgte sikkerhedskilde (%1) indeholder ikke længere det manglende hjem</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>bekræftelsen blev afvist eller timet ud; intet blev ændret</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>Skærmhåndteringens konfiguration er allerede korrekt, men den sidste støvle stoppede ved en tekstkonsol (skærmhåndteringen startede ikke); fejlen er sandsynligvis et andet sted (driver eller servicestyrt)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>dnf5-lagermetadatacachen er byte- identisk</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>hjemmemappen %1 eksisterer nu i anvendelsesområdet; intet blev ændret</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>den nedarvede frontend udsætter den read- only filsystem check kun; per- enhed reparation er ikke koblet på denne frontend (mislykkes lukket)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>den manglende hjem ruter til hjemmet snapshot rollback; denne walk- through gjort ingen ændringer</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>valideringen er read- only</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Indlæsningsenheder / tastatur</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Netværk / forbindelse</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Anmelder input enhed stak: detekteret tastatur / mus / touchpad enheder og klasser, den indlæst, builtin, tilgængelige og sortlistede HID / tastatur kernel moduler, bus- controller tilstand, tastatur layout, initramfs integration og build- image keyboard- modul bevis for LUKS låse prompt, plus seneste boot beviser.</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Anmeldelser netværk stack: den opdagede config backend, adaptere og deres bundne drivere / moduler, sortliste og firmware tilstand, og den kørende værts rute, DNS og afgrænset adgang beviser, uden at ændre noget.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>read- only input-enhed og initramfs tastaturinspektion</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>read- only netværksadapter og konnektivitet</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Reparation af inputenhed</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Input-udstyr til reparation</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Gå en evidensdrevet interaktiv session til at reparere tastatur, mus og touchpad input; menuen tilpasser sig diagnostiske beviser, hver handling er re- verificeret i dette vindue før næste indstilling, og de bevogtede trin dækker drivere, moduler, firmware, sortlister, HID fallback og initramfs tastatur moduler.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Vælg en reparation af inddata fra beviserne.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Reparation af netværk / forbindelse</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Reparationsnetværk</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Gå en evidensdrevet interaktiv session til at reparere netværket stak; menuen tilpasser sig den diagnostiske dokumentation, hver handling er re- verificeret i dette vindue før næste indstilling, og de bevogtede trin dækker drivere, moduler, firmware, sortlister, initramfs NIC moduler, adressering, ruter og DNS. Live-tilslutningsændringer rører aldrig den grænseflade, der holder standardruten.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Vælg et netværk reparation handling fra beviserne.</translation>
     </message>
 </context>
 <context>
@@ -1553,7 +1617,7 @@ Utilgængelig: %1</translation>
     </message>
     <message>
         <source>&amp;View</source>
-        <translation>- &amp;visning</translation>
+        <translation>&amp;Visning</translation>
     </message>
     <message>
         <source>&amp;Wrap Log Lines</source>
@@ -1901,7 +1965,7 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Gennemse det reparerede systems mapper read- only og scenen den valgte mappe.</translation>
+        <translation>Gennemse det reparerede systems mapper skrivebeskyttet, og vælg mappen.</translation>
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
@@ -2117,7 +2181,7 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Kopiér og verificer</translation>
+        <translation>Kopiér</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2671,7 +2735,7 @@ Hjælpen kontrollerer uafhængigt, at de valgte disk backs /, / boot og / boot /
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Lav standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <source>Make Default is a running-host action on this frontend; enter Host Maintenance first.</source>
@@ -3259,7 +3323,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Kør diagnostisk</translation>
+        <translation>Kjør diagnose</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,7 +3339,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Kør fuld reparation</translation>
+        <translation>Fuld reparation</translation>
     </message>
     <message>
         <source>Run Repair</source>
@@ -3283,7 +3347,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Run Tool</source>
-        <translation>Kør værktøj</translation>
+        <translation>Kør</translation>
     </message>
     <message>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot and cannot answer interactive prompts; use non-interactive flags such as apt-get -y upgrade. Output is kept in this window and in the application log.</source>
@@ -3547,7 +3611,7 @@ Hjælpen holder sine runtime forflyvninger; kommandoen er bestået som et argume
     </message>
     <message>
         <source>Selected drive details</source>
-        <translation>Udvalgte drev</translation>
+        <translation>Detaljer for valgt drev</translation>
     </message>
     <message>
         <source>Selected tool</source>
@@ -4513,7 +4577,7 @@ Kommandoen var ikke startet.</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation>Andre varer</translation>
+        <translation>Andet</translation>
     </message>
     <message>
         <source>PARTUUID: %1</source>
@@ -4725,7 +4789,7 @@ Kommandoen var ikke startet.</translation>
     </message>
     <message>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
-        <translation>Det valgte reparationsfilsystem er monteret skrivebeskyttet under hele browsersessionen. Montering frigives, når browseren lukker; værtsfilsystemet bruges aldrig som mappetræ.</translation>
+        <translation>Det valgte reparationsfilsystem er monteret skrivebeskyttet under hele browser-sessionen. Monteringen frigives, når browseren lukkes; værtsfilsystemet bruges aldrig som mappetræ.</translation>
     </message>
     <message>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>

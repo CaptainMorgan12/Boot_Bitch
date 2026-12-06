@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="tr">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>%1 eksik.</translation>
@@ -109,7 +109,7 @@
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Onarım sistemi klasörlerine göz atın sadece ve seçilmiş klasörün aşaması.</translation>
+        <translation>Onarılan sistemin klasörlerine salt okunur olarak göz atın ve klasörü seçin.</translation>
     </message>
     <message>
         <source>Btrfs status</source>
@@ -150,6 +150,14 @@
     <message>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Kanıtlardan bir çekirdek onarım eylemi seçin.</translation>
+    </message>
+    <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Kanıtlardan bir ağ onarım eylemi seçin.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Kanıtlardan bir giriş cihazı onarım eylemi seçin.</translation>
     </message>
     <message>
         <source>Chroot repair</source>
@@ -224,8 +232,8 @@
         <translation>Debian-aile initramfs yardımcı</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Oluşturulan çekirdekler için initramfs görüntüleri yeniden inşa eder</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Ev rehberi eksik olan ve adli kanıtları söyleyen hesaplar</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Çevre Geçerliliği</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Kanıta dayalı GPU sürücüsü, yardımcının interaktif menüsü aracılığıyla onarım</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -364,6 +376,14 @@
         <translation>Initramfs doğrulama</translation>
     </message>
     <message>
+        <source>Input device repair</source>
+        <translation>Giriş cihazı onarım cihazı</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Giriş cihazları / klavye</translation>
+    </message>
+    <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
         <translation>Inspects EFI/UKI kanıtları; bu mirası BIOS cephesinde yardımcının son nedeni ile mevcut değildir.</translation>
     </message>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Anahtar / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>kernel kaldırma, temizleme ve yükleme yardımcı interaktif menü aracılığıyla çalışır; bir eylem seçmek ve onayladığınıza kadar hiçbir şey kaldırılamaz veya değiştirilemez.</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -405,11 +429,15 @@
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Varsayılan olun</translation>
+        <translation>Varsayılan yap</translation>
     </message>
     <message>
         <source>Mapper status</source>
         <translation>Mapper statüsü</translation>
+    </message>
+    <message>
+        <source>Missing home repair</source>
+        <translation>Eksik ev onarımı</translation>
     </message>
     <message>
         <source>Mount inspection</source>
@@ -424,8 +452,16 @@
         <translation>Ne grub-mkconfig ne de update-grub hedef sistemde kuruldu.</translation>
     </message>
     <message>
+        <source>Network / connectivity</source>
+        <translation>Ağ / bağlantı</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Ağ / bağlantı onarımı</translation>
+    </message>
+    <message>
         <source>No</source>
-        <translation>Hayır hayır</translation>
+        <translation>Hayır</translation>
     </message>
     <message>
         <source>No /boot (and no resolved EFI System Partition) is visible for the selected scope.</source>
@@ -556,14 +592,6 @@
         <translation>Process namespace izolasyon</translation>
     </message>
     <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>kernel kaldırma, temizleme ve yükleme yardımcı interaktif menü aracılığıyla çalışır; bir eylem seçmek ve onayladığınıza kadar hiçbir şey kaldırılamaz veya değiştirilemez.</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Kanıta dayalı GPU sürücüsü, yardımcının interaktif menüsü aracılığıyla onarım</translation>
-    </message>
-    <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
         <translation>Seçilen sistemin kök ve /boot dosya sistemlerinin sadece kontrolünü okuyun, o zaman sadece hataları rapor eden cihazlar tamir edin</translation>
     </message>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Rebuilds out-of-tree kernel modülleri; sadece sistem bir modül inşa sistemi kullandığında gerekli</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Oluşturulan çekirdekler için initramfs görüntüleri yeniden inşa eder</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>Onarım GPU sürücüsü</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Eksik Evler</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Tamir kırık bağımlılıkları</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Tamir dosya sistemi hataları (yalnızca ilk önce kontrol edin)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Hasar cihazları</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Tamir çekirdeği</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Tamir ağı</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Güvenlik başlamadan yapısal ekran yöneticisi ve son boot kanıtlarını yorumlar.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Giriş cihazı yığınına bakın: klavye/mouse / touchpad cihazları ve sınıflar, yüklenen, inşa edilen, mevcut ve kara listelenmiş HID/keyboard kernel modülleri, bus-kontrollü devlet, klavye düzeni, initramfs dahil edilmesi ve LUKS için yapılmış görüntü klavye kanıtı</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Çekirdek GPU sürücüsünü değerlendirin: Donanım, yüklenen ve kara listelenmiş modüller, sürücü paketleri, beklenen sürücü, per-kernel DKMS, bu önyüklemenin ne kadar ulaştı ve uygulanabilir dergi sürücü hataları.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Ağ yığınını değerlendirin: tespit edilen imar arkası, adaptörler ve onların bağlı sürücüleri /modules, karalist ve bilgisayar durumu ve çalışan ev sahibinin rotası, DNS ve herhangi bir şeyi değiştirmeden ulaşılamaz.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>Seçilen kapsamın kökü, /boot, ESP ve / ev dosya sistemleri çözülmedi.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>Seçilen kapsamın / etc/passwd eksik veya anlaşılır, bu nedenle hesap sayımı çalıştırılamaz.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>Seçilen kapsamın /home, monte edilmiş düzeni ile çözülebilir (örneğin fstab girişi monte edilmez), bu nedenle hesap sayımı boş dağ noktasını yanlış okuyacaktır.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>syslinux paketi tespit edilen paket yöneticisine göre yüklenmez.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Yeniden inşa edilmiş bir çekirdek görüntüsünde bulunan çekirdeği doğrulamak için kullanılır</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Kullanıcı hesapları / eksik ev onarımı</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>Geçerlilik</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>Geçerli ortam</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Bir sonraki seçenekten önce bu pencerede yeniden yönlendirilen bir kanıta dayalı interaktif seansı klavye, fare ve touchpad girişi tamir etmek için; menü teşhis kanıtına uyum sağlar, her eylem bir sonraki seçenekten önce bu pencerede tekrarlanır ve korunan adımlar kontrol sürücüleri, modüller, diskolistler, HID düşüş ve initramfs klavyeleri.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>GPU sürücüsünü tamir etmek için bir kanıta dayalı etkileşimli oturum açın; menü teşhis kanıtına uyum sağlar, her bir bekçi adım bir sonraki seçenekten önce bu pencerede yeniden belirlenir ve bir tek-boot nomodeback kırılabilir bir konsolu kırar.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Ağ kümesini tamir etmek için bir kanıta dayalı etkileşimli oturum açın; menü teşhis kanıtına uyum sağlar, her eylem bir sonraki seçenekten önce bu pencerede yeniden belirlenir ve korunan adımlar sürücüleri, modüller, bilgisayar, kara listeler, initramfs NIC modülleri, adresleme, rotalar ve DNS. Canlı bağlantı değişiklikleri varsayılan rotayı tutan arayüze asla dokunmaz.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Kayıp kullanıcı evlerini yeniden yaratmak veya kurtarmak yoluyla yürüyün.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Ekrandaki adli kanıtlarla eksik olan ev onarımı: Ev rehberi eksik olan her hesap, doğru mülkiyetle kapsamın iskelet şablonundan yeniden yaratılır veya kanıtlanmış bir yedekleme kaynağından (ev snapshot veya rollback noktası) bir tane olduğunda geri alınır. Tam değişikliği onaylayana kadar hiçbir şey yaratılmaz veya kopyalanmaz ve bir Boot Bitch rollback, kör bir yeniden yaratma yerine eve geri dönme yollarına sebep olarak kanıtlanır.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1256,8 +1336,20 @@
         <translation>mkinitfs hedef sistemde kurulmıyor.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>/home rehberi kapsamı içinde mevcut değildir; Bu bir dosya sistemi sınıfı problem, eksik bir ev değil</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>Eksik paket dosyaları tespit edilmedi; dnf5 check kanıt olarak bildirilir</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>Kayıp kullanıcı evi yok</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>Kayıp ev için kanıtlanmış yedekleme kaynağı yok</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>Sadece yardımcı tanı</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>Sadece giriş cihazı ve initramfs klavye denetim cihazı</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>Sadece kernel ve initramfs denetim</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>Sadece ağ adaptörü ve bağlantı denetimi</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>OpenRC varsayılan seviye zaten %1&apos;i etkinleştirdi</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>%1 için hesap kaydı artık kapsamaz</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>Seçilmiş yedekleme kaynağı (%1) artık eksik ev içeriyor</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>Onay azaldı veya zamanlandı; hiçbir şey değişmedi</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>Ekran yöneticisi yapılandırması zaten doğru, ancak son boot bir metin konsolunda durdu ( ekran yöneticisi başlamadı); başarısızlık muhtemelen başka bir yerde (vida veya hizmet kazasında)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>dnf5 repository metadata önbellek is byte-identical</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>Ev rehberi %1 şimdi kapsamı var; hiçbir şey değişmedi</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>Geleneksel ön uç sadece dosya sistemini kontrol eder; per-device onarımı bu ön uçta tel değildir (fail kapalı)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>Ev snapshot rollback&apos;e eksik ev rotaları; Bu yürüyüş, hiçbir değişiklik yapmadı</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>Geçerlilik okunuyor-sadece</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Giriş cihazları / klavye</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Ağ / bağlantı</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Giriş cihazı yığınına bakın: klavye/mouse / touchpad cihazları ve sınıflar, yüklenen, inşa edilen, mevcut ve kara listelenmiş HID/keyboard kernel modülleri, bus-kontrollü devlet, klavye düzeni, initramfs dahil edilmesi ve LUKS için yapılmış görüntü klavye kanıtı</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Ağ yığınını değerlendirin: tespit edilen imar arkası, adaptörler ve onların bağlı sürücüleri /modules, karalist ve bilgisayar durumu ve çalışan ev sahibinin rotası, DNS ve herhangi bir şeyi değiştirmeden ulaşılamaz.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>Sadece giriş cihazı ve initramfs klavye denetim cihazı</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>Sadece ağ adaptörü ve bağlantı denetimi</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Giriş cihazı onarım cihazı</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Hasar cihazları</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Bir sonraki seçenekten önce bu pencerede yeniden yönlendirilen bir kanıta dayalı interaktif seansı klavye, fare ve touchpad girişi tamir etmek için; menü teşhis kanıtına uyum sağlar, her eylem bir sonraki seçenekten önce bu pencerede tekrarlanır ve korunan adımlar kontrol sürücüleri, modüller, diskolistler, HID düşüş ve initramfs klavyeleri.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Kanıtlardan bir giriş cihazı onarım eylemi seçin.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Ağ / bağlantı onarımı</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Tamir ağı</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Ağ kümesini tamir etmek için bir kanıta dayalı etkileşimli oturum açın; menü teşhis kanıtına uyum sağlar, her eylem bir sonraki seçenekten önce bu pencerede yeniden belirlenir ve korunan adımlar sürücüleri, modüller, bilgisayar, kara listeler, initramfs NIC modülleri, adresleme, rotalar ve DNS. Canlı bağlantı değişiklikleri varsayılan rotayı tutan arayüze asla dokunmaz.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Kanıtlardan bir ağ onarım eylemi seçin.</translation>
     </message>
 </context>
 <context>
@@ -1901,7 +1965,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Onarım sistemi klasörlerine göz atın sadece ve seçilmiş klasörün aşaması.</translation>
+        <translation>Onarılan sistemin klasörlerine salt okunur olarak göz atın ve klasörü seçin.</translation>
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
@@ -2117,7 +2181,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Kopyalama ve Doğrulama</translation>
+        <translation>Kopyala</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2671,7 +2735,7 @@ Seçilmiş diskin geri döndüğünü bağımsız olarak tekrar kontrol eder /, 
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Varsayılan olun</translation>
+        <translation>Varsayılan yap</translation>
     </message>
     <message>
         <source>Make Default is a running-host action on this frontend; enter Host Maintenance first.</source>
@@ -3031,7 +3095,7 @@ Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım
     </message>
     <message>
         <source>Preview Changes</source>
-        <translation>Preview Changes</translation>
+        <translation>Değişiklikleri Önizle</translation>
     </message>
     <message>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this session.</source>
@@ -3235,7 +3299,7 @@ Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım
     </message>
     <message>
         <source>Run All</source>
-        <translation>Run All Run</translation>
+        <translation>Tümünü Çalıştır</translation>
     </message>
     <message>
         <source>Run All - run every available read-only diagnostic for the current scope.</source>
@@ -3255,11 +3319,11 @@ Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım
     </message>
     <message>
         <source>Run Command</source>
-        <translation>Run Komutanlığı</translation>
+        <translation>Komut Çalıştır</translation>
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Tanıyın</translation>
+        <translation>Tanılama</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,15 +3339,15 @@ Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Run Full Repair</translation>
+        <translation>Tam Onarım</translation>
     </message>
     <message>
         <source>Run Repair</source>
-        <translation>Run Repair</translation>
+        <translation>Onarımı Çalıştır</translation>
     </message>
     <message>
         <source>Run Tool</source>
-        <translation>Aracı çalıştır</translation>
+        <translation>Çalıştır</translation>
     </message>
     <message>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot and cannot answer interactive prompts; use non-interactive flags such as apt-get -y upgrade. Output is kept in this window and in the application log.</source>
@@ -4725,7 +4789,7 @@ Komut başlamadı.</translation>
     </message>
     <message>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
-        <translation>Seçilen onarım dosya sistemi, tüm göz atma oturumu boyunca salt okunur olarak bağlanır. Tarayıcı kapandığında bağlama serbest bırakılır; ana makine dosya sistemi asla klasör ağacı olarak kullanılmaz.</translation>
+        <translation>Seçilen onarım dosya sistemi, tüm göz atma oturumu boyunca salt okunur olarak bağlanır. Tarayıcı kapandığında bağlama serbest bırakılır; ana bilgisayar dosya sistemi hiçbir zaman klasör ağacı olarak kullanılmaz.</translation>
     </message>
     <message>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>

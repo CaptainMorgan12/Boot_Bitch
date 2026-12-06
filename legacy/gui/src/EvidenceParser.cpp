@@ -195,7 +195,11 @@ std::vector<std::string> capabilityKeys()
     static const char *const keys[] = {
         "validate", "filesystem", "dpkg", "fixbroken", "aptupdate", "upgrade",
         "dkms", "display", "gpu", "input-devices", "network", "initramfs",
-        "efi", "grub", "extlinux", "bootstack", "kernels", "numlock"
+        "efi", "grub", "extlinux", "bootstack", "kernels", "numlock",
+        // F6 chunk A/B (plan-missing-home-repair §1.2): the 21st capability
+        // key — the walk-through's run gate reads `Repair tool accounts:`
+        // from the cached diagnostic, fail closed without the key.
+        "accounts"
     };
     std::vector<std::string> result;
     for (std::size_t i = 0; i < sizeof(keys) / sizeof(keys[0]); ++i) {

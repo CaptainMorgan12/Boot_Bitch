@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="ro">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>%1 lipseşte.</translation>
@@ -109,7 +109,7 @@
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Răsfoiește dosarele sistemului reparat numai-citit și pune în scenă dosarul ales.</translation>
+        <translation>Răsfoiește dosarele sistemului reparat numai pentru citire și selectează dosarul dorit.</translation>
     </message>
     <message>
         <source>Btrfs status</source>
@@ -150,6 +150,14 @@
     <message>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Alegeți o acțiune de reparare a nucleului din probe.</translation>
+    </message>
+    <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Alegeți o acțiune de reparare a rețelei din probe.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Alegeți o acțiune de reparare a dispozitivului de intrare din probe.</translation>
     </message>
     <message>
         <source>Chroot repair</source>
@@ -224,8 +232,8 @@
         <translation>Debian-familie initramfs ajutor</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Reconstruiește imaginile initramfs pentru nucleele instalate</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Detectează conturile ale căror dosare de origine lipsesc şi raportează dovezile medico-legale.</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Validarea mediului</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Driver GPU, bazat pe dovezi, repară prin meniul interactiv al ajutorului</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -364,6 +376,14 @@
         <translation>Verificarea initramfs</translation>
     </message>
     <message>
+        <source>Input device repair</source>
+        <translation>Reparația dispozitivului de intrare</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Dispozitive de intrare / tastatură</translation>
+    </message>
+    <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
         <translation>Inspectează dovezile EFI/UKI; indisponibile pe acest frontend BIOS moștenire cu motivul sondei ajutorului.</translation>
     </message>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Kernel / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>Îndepărtarea, curăţarea şi instalarea kernel prin meniul interactiv al ajutorului; nimic nu este eliminat sau modificat până când alegeţi o acţiune şi confirmaţi</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -412,6 +436,10 @@
         <translation>Stare maper</translation>
     </message>
     <message>
+        <source>Missing home repair</source>
+        <translation>Lipsește reparații acasă</translation>
+    </message>
+    <message>
         <source>Mount inspection</source>
         <translation>Inspecție la montare</translation>
     </message>
@@ -424,8 +452,16 @@
         <translation>Nici grub-mkconfig, nici update-grub nu sunt instalate în sistemul țintă.</translation>
     </message>
     <message>
+        <source>Network / connectivity</source>
+        <translation>Rețea/conectivitate</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Rețea/repararea conectivității</translation>
+    </message>
+    <message>
         <source>No</source>
-        <translation>Nu.</translation>
+        <translation>Nu</translation>
     </message>
     <message>
         <source>No /boot (and no resolved EFI System Partition) is visible for the selected scope.</source>
@@ -521,7 +557,7 @@
     </message>
     <message>
         <source>OK</source>
-        <translation>Bine.</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Offline systemd repair</source>
@@ -554,14 +590,6 @@
     <message>
         <source>Process namespace isolation</source>
         <translation>Izolarea namespațiului procesului</translation>
-    </message>
-    <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>Îndepărtarea, curăţarea şi instalarea kernel prin meniul interactiv al ajutorului; nimic nu este eliminat sau modificat până când alegeţi o acţiune şi confirmaţi</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Driver GPU, bazat pe dovezi, repară prin meniul interactiv al ajutorului</translation>
     </message>
     <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Reconstruiește module out-of-tree kernel; necesare numai atunci când sistemul utilizează un sistem de construire a modulului</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Reconstruiește imaginile initramfs pentru nucleele instalate</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>Driver GPU de reparații</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Servicii de reparare a caselor lipsă</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Repararea dependențelor rupte</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Erorile sistemului de fișiere de reparații (verificări numai pentru citire mai întâi)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Repară dispozitivele de intrare</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Semințe de in</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Rețea de reparații</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Revizuiește managerul de afișare configurat și dovezile recente de boot fără a porni GUI.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Reviews the input device stack: detected tastature/mouse/touchpad devices and classings, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, Bus-controller state, the tastature layout, the initramfs included and the built-image tastature-module proof for the LUKS deblocare prompt, plus recent boot proof.</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Revizuiește driver-ul GPU nucleu: hardware detectat, modulele încărcate și pe lista neagră, pachetele de drivere instalate, șoferul așteptat, starea per-kernel DKMS construi, cât de departe a ajuns această boot și erorile de mecanic de jurnal de acțiune.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Revizuiește stiva de rețea: platforma de configurare detectată, adaptoarele și drivere/module legate, lista neagră și starea firmware-ului, precum și ruta gazdei care rulează, DNS și dovezile de accesibilitate delimitate, fără a schimba nimic.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>Rădăcina domeniului de aplicare selectat, /boot, ESP și /home sisteme de fișiere nu au putut fi rezolvate.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>Domeniul de aplicare selectat/etc/passwd lipsește sau nu poate fi citit, astfel încât recensământul contului nu poate fi efectuat.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>Scopul selectat /home nu poate fi rezolvat prin aspectul montat (intrarea sa fstab nu este montat), astfel încât recensământul contului ar fi interpretat greșit punctul de montare gol.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>Pachetul syslinux nu este instalat în conformitate cu administratorul de pachete detectat.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Folosit pentru a verifica nucleul încorporat într-o imagine de nucleu unificat reconstruit</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Conturi de utilizator / reparaţii de domiciliu lipsă</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>Validare</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>Validarea mediului</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Plimbați o sesiune interactivă bazată pe dovezi pentru a repara tastatura, intrarea mouse-ului și a touchpad-ului; meniul se adaptează la probele de diagnostic, fiecare acțiune este reverificată în această fereastră înainte de următoarea opțiune, iar pașii păziți acoperă drivere, module, firmware, liste negre, filajul HID și modulele de tastatură initramfs.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Mergi pe o sesiune interactivă bazată pe dovezi pentru a repara driver-ul GPU; meniul se adaptează la probele de diagnosticare, fiecare pas păzit este reverificat în această fereastră înainte de următoarea opțiune, iar un nou modeset cu un singur boot păstrează o consolă accesibilă pe un driver defect.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Mergi o sesiune interactivă bazată pe dovezi pentru a repara stiva de rețea; meniul se adaptează la probele de diagnosticare, fiecare acțiune este reverificată în această fereastră înainte de următoarea opțiune, iar pașii păziți acoperă drivere, module, firmware, liste negre, module initramfs NIC, adrese, rute și DNS. Modificările de conectivitate live nu ating niciodată interfața care deține ruta implicită.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Mergi prin re-crearea sau recuperarea caselor de utilizatori lipsă.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Plimbați-vă prin repararea lipsă-casă cu dovezile medico-legale pe ecran: fiecare cont al cărui director de origine lipsește este re-creat din șablonul scheletului domeniului de aplicare cu dreptul de proprietate corectă, sau recuperate dintr-o sursă de rezervă dovedită (un instantaneu acasă sau punctul de anulare rollback) atunci când există. Nimic nu este creat sau copiat până când nu confirmați schimbarea exactă, și un Boot Bitch rollback dovedit ca traseele cauza la rollback acasă în loc de un orb re-crea.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1256,8 +1336,20 @@
         <translation>mkinitfs nu este instalat în sistemul țintă.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>nu există nici un director /home în domeniul de aplicare; aceasta este o problemă clasa filesystem, nu o casă lipsă</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>nu au fost detectate fișiere lipsă; verificarea dnf5 este raportată ca dovadă</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>nu lipseşte nicio casă de utilizator</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>nu există nici o sursă de rezervă dovedită pentru casa lipsă</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>diagnostic de ajutor numai pentru citire</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>dispozitiv de intrare numai pentru citire și inspecție a tastaturii initramfs</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>inspecție kernel și initramfs numai pentru citire</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>adaptor de rețea numai pentru citire și inspecție a conectivității</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>Nivelul implicit de funcționare OpenRC a activat deja %1</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>înregistrarea contului pentru %1 nu mai este prezentă în domeniul de aplicare</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>sursa de rezervă aleasă (%1) nu mai conține casa lipsă</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>confirmarea a fost refuzat sau temporizat; nimic nu a fost schimbat</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>configurația managerului de afișare este deja corectă, dar ultima boot oprit la o consolă de text (administratorul de afișare nu a început); eșecul este probabil în altă parte (șofer sau accident de serviciu)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>Cache-ul de metadate al depozitului dnf5 este octetidentical</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>directorul de origine %1 există acum în domeniul de aplicare; nimic nu a fost schimbat</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>frontend moștenire expune numai verificarea sistemului de fișiere numai pentru citire; reparația per dispozitiv nu este cu fir pe acest frontend (închidere eșuată)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>traseele de origine lipsă la drumul înapoi instantaneu acasă; acest mers pe jos prin nu a făcut modificări</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>Validarea este numai citire</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Dispozitive de intrare / tastatură</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Rețea/conectivitate</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Reviews the input device stack: detected tastature/mouse/touchpad devices and classings, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, Bus-controller state, the tastature layout, the initramfs included and the built-image tastature-module proof for the LUKS deblocare prompt, plus recent boot proof.</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Revizuiește stiva de rețea: platforma de configurare detectată, adaptoarele și drivere/module legate, lista neagră și starea firmware-ului, precum și ruta gazdei care rulează, DNS și dovezile de accesibilitate delimitate, fără a schimba nimic.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>dispozitiv de intrare numai pentru citire și inspecție a tastaturii initramfs</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>adaptor de rețea numai pentru citire și inspecție a conectivității</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Reparația dispozitivului de intrare</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Dispozitive de intrare pentru reparații</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Plimbați o sesiune interactivă bazată pe dovezi pentru a repara tastatura, intrarea mouse-ului și a touchpad-ului; meniul se adaptează la probele de diagnostic, fiecare acțiune este reverificată în această fereastră înainte de următoarea opțiune, iar pașii păziți acoperă drivere, module, firmware, liste negre, filajul HID și modulele de tastatură initramfs.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Alegeți o acțiune de reparare a dispozitivului de intrare din probe.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Rețea/repararea conectivității</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Rețea de reparații</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Mergi o sesiune interactivă bazată pe dovezi pentru a repara stiva de rețea; meniul se adaptează la probele de diagnosticare, fiecare acțiune este reverificată în această fereastră înainte de următoarea opțiune, iar pașii păziți acoperă drivere, module, firmware, liste negre, module initramfs NIC, adrese, rute și DNS. Modificările de conectivitate live nu ating niciodată interfața care deține ruta implicită.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Alegeți o acțiune de reparare a rețelei din probe.</translation>
     </message>
 </context>
 <context>
@@ -1901,7 +1965,7 @@ Introduceți parola pentru %2 (sudo). Acesta este utilizat numai pentru această
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Răsfoiește dosarele sistemului reparat numai-citit și pune în scenă dosarul ales.</translation>
+        <translation>Răsfoiește dosarele sistemului reparat numai pentru citire și selectează dosarul dorit.</translation>
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
@@ -2117,7 +2181,7 @@ Introduceți parola pentru %2 (sudo). Acesta este utilizat numai pentru această
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Copiază și verifică</translation>
+        <translation>Copiază</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2345,7 +2409,7 @@ Acesta este trimis doar pentru a cripta peste intrare standard de ajutor și nu 
     </message>
     <message>
         <source>Exit Host Maintenance</source>
-        <translation>Exit Host Întreținere</translation>
+        <translation>Ieșire din întreținerea gazdei</translation>
     </message>
     <message>
         <source>Exit Host Maintenance - return to ordinary repair-target mode.</source>
@@ -2939,7 +3003,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>OK</source>
-        <translation>Bine.</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Offline commands run one at a time in a fresh chroot and cannot answer interactive prompts (apt-get -y upgrade works). Host-shell commands run directly on the running host. The helper&apos;s probe lines gate the command field; the exact reason appears in the tooltip.</source>
@@ -3031,7 +3095,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>Preview Changes</source>
-        <translation>Modificări de previzualizare</translation>
+        <translation>Previzualizează modificările</translation>
     </message>
     <message>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this session.</source>
@@ -3115,7 +3179,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>Refresh</source>
-        <translation>Reîmprospătează</translation>
+        <translation>Actualizează</translation>
     </message>
     <message>
         <source>Refresh APT package metadata</source>
@@ -3127,7 +3191,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>Refresh Devices</source>
-        <translation>Reîmprospătează dispozitivele</translation>
+        <translation>Actualizează dispozitivele</translation>
     </message>
     <message>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
@@ -3259,7 +3323,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Rulează diagnosticul</translation>
+        <translation>Diagnostic</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,15 +3339,15 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Execută reparații complete</translation>
+        <translation>Reparații complete</translation>
     </message>
     <message>
         <source>Run Repair</source>
-        <translation>Execută reparații</translation>
+        <translation>Reparație</translation>
     </message>
     <message>
         <source>Run Tool</source>
-        <translation>Rulează instrumentul</translation>
+        <translation>Rulează</translation>
     </message>
     <message>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot and cannot answer interactive prompts; use non-interactive flags such as apt-get -y upgrade. Output is kept in this window and in the application log.</source>
@@ -3547,7 +3611,7 @@ Ajutorul își păstrează pre-zborurile; comanda este transmisă ca un argument
     </message>
     <message>
         <source>Selected drive details</source>
-        <translation>Detalii de unitate selectate</translation>
+        <translation>Detalii despre unitatea selectată</translation>
     </message>
     <message>
         <source>Selected tool</source>
@@ -4321,7 +4385,7 @@ Comanda nu a început.</translation>
     </message>
     <message>
         <source>Try Again</source>
-        <translation>Încearcă din nou.</translation>
+        <translation>Încearcă din nou</translation>
     </message>
     <message>
         <source>Enter the note text</source>
@@ -4725,11 +4789,11 @@ Comanda nu a început.</translation>
     </message>
     <message>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
-        <translation>Sistemul de fișiere al sistemului reparat selectat este montat doar pentru citire pe toată durata sesiunii de navigare. Montarea este eliberată atunci când browserul se închide; sistemul de fișiere al gazdei nu este niciodată folosit ca arbore de foldere.</translation>
+        <translation>Sistemul de fișiere de reparații selectat este montat numai pentru citire pe întreaga sesiune de navigare. Montarea este eliberată când browser-ul se închide; sistemul de fișiere gazdă nu este niciodată folosit ca arbore de foldere.</translation>
     </message>
     <message>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
-        <translation>Nu se poate citi acest dosar al sistemului reparat. Consultați jurnalele pentru eroarea ajutorului.</translation>
+        <translation>Nu s-a putut citi acest dosar al sistemului reparat. Consultați jurnalele pentru eroarea raportată de ajutor.</translation>
     </message>
 </context>
 </TS>

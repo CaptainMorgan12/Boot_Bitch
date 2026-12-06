@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="hu">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>A %1 eltűnt.</translation>
@@ -109,7 +109,7 @@
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Keresse meg a javított rendszer mappák csak olvasó és színpadon a kiválasztott mappa.</translation>
+        <translation>Böngéssze a javított rendszer mappáit csak olvasható módban, és válassza ki a kívánt mappát.</translation>
     </message>
     <message>
         <source>Btrfs status</source>
@@ -150,6 +150,14 @@
     <message>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Válassza ki a kernel javítási művelet a bizonyítékok.</translation>
+    </message>
+    <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Válassza ki a hálózati javítási művelet a bizonyítékok.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Válassza ki a bemeneti eszköz javítási művelet a bizonyítékok.</translation>
     </message>
     <message>
         <source>Chroot repair</source>
@@ -224,8 +232,8 @@
         <translation>Debian- család initramfs segítő</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Újjáépíti a initramfs képeket a telepített magokhoz</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Felderíti azokat a fiókokat, amelyek otthoni adatbázisa hiányzik, és jelenti a törvényszéki bizonyítékokat.</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Környezeti hitelesítés</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Evidence- vezérelt GPU meghajtó javítás a segítő interaktív menüjében</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -353,7 +365,7 @@
     </message>
     <message>
         <source>Initramfs</source>
-        <translation>InitramfName</translation>
+        <translation>Initramfs</translation>
     </message>
     <message>
         <source>Initramfs rebuild</source>
@@ -362,6 +374,14 @@
     <message>
         <source>Initramfs verification</source>
         <translation>Initramfs hitelesítése</translation>
+    </message>
+    <message>
+        <source>Input device repair</source>
+        <translation>Bemeneti eszköz javítása</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Bemeneti eszközök / billentyűzet</translation>
     </message>
     <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Kernel / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>kernel eltávolítása, tisztítása és telepítése fut keresztül a helper interaktív menü; semmi sem távolítható el vagy módosítható, amíg nem választ egy akció, és erősítse meg</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -412,6 +436,10 @@
         <translation>Mapper állapot</translation>
     </message>
     <message>
+        <source>Missing home repair</source>
+        <translation>Hiányzó otthoni javítás</translation>
+    </message>
+    <message>
         <source>Mount inspection</source>
         <translation>A hajótest vizsgálata</translation>
     </message>
@@ -424,8 +452,16 @@
         <translation>Sem grub-mkconfig, sem update-grub nincs beépítve a célrendszerbe.</translation>
     </message>
     <message>
+        <source>Network / connectivity</source>
+        <translation>Hálózat / kapcsolat</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Hálózati / összekapcsolási javítás</translation>
+    </message>
+    <message>
         <source>No</source>
-        <translation>Nem.</translation>
+        <translation>Nem</translation>
     </message>
     <message>
         <source>No /boot (and no resolved EFI System Partition) is visible for the selected scope.</source>
@@ -521,7 +557,7 @@
     </message>
     <message>
         <source>OK</source>
-        <translation>Oké.</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Offline systemd repair</source>
@@ -554,14 +590,6 @@
     <message>
         <source>Process namespace isolation</source>
         <translation>A folyamat névtérbeli elkülönítése</translation>
-    </message>
-    <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>kernel eltávolítása, tisztítása és telepítése fut keresztül a helper interaktív menü; semmi sem távolítható el vagy módosítható, amíg nem választ egy akció, és erősítse meg</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Evidence- vezérelt GPU meghajtó javítás a segítő interaktív menüjében</translation>
     </message>
     <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Újjáépíti a fa kernel modulokat; csak akkor szükséges, ha a rendszer modulépítő rendszert használ</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Újjáépíti a initramfs képeket a telepített magokhoz</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>GPU vezető javítása</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Hiányzó otthonok javítása</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Törött függések javítása</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Javítás fájlrendszer hibák (read- only check first)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Beépített javítási eszközök</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Szerecsendió</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Javítóhálózat</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Áttekinti a konfigurált kijelző manager és a legújabb boot bizonyíték indítása nélkül a GUI.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Áttekinti a bemeneti eszköz stack: észlelt billentyűzet / egér / touchpad eszközök és osztályok, a betöltött, builtin, elérhető és feketelistán HID / billentyűzetű kernel modulok, buszvezérlő állapot, a billentyűzet elrendezése, a initramfs beépítése és az épület-kép keyboard- modul bizonyíték a LUKS kinyit prompt, plusz a legújabb boot bizonyíték.</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Áttekinti a kernel GPU meghajtót: felderített hardvert, a betöltött és feketelistára tett modulokat, telepített meghajtó csomagokat, a várt meghajtót, per- kernel DKMS felépítő állapotot, hogy milyen messzire jutott ez a boot és milyen aktiválható naplóvezető hibák.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Felülvizsgálja a hálózati stack: a felfedezett config backend, adapterek és azok kötött meghajtók / modulok, feketelista és firmware állapot, és a futó host útvonalát, DNS és határolt elérhetőségi bizonyíték, anélkül, hogy bármit megváltoztatna.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>A kijelölt szcope root, / boot, ESP és / home fájlrendszerei nem sikerült megoldani.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>A kijelölt hatály / etc / passwd hiányzik vagy olvashatatlan, így a számlakezelés nem futhat.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>A kiválasztott hatókör /home könyvtára nem oldható fel a csatolt elrendezésen keresztül (a fstab bejegyzése nincs csatolva); a fiókösszeírás tévesen az üres csatolási pontot olvasná.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>A syslinux csomag nincs telepítve az észlelt csomagkezelő szerint.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Az újraépített egységes kernel képbe ágyazott kernel ellenőrzésére</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Felhasználói számlák / hiányzó otthoni javítás</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>Jóváhagyás</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>A környezet jóváhagyása</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Járj egy bizonyítás-vezérelt interaktív munkamenetet a billentyűzet, egér és touchpad bemenet javítása érdekében; a menü alkalmazkodik a diagnosztikai bizonyítékhoz, minden műveletet újra ellenőriznek ebben az ablakban a következő opció előtt, és az őrzött lépések lefedik a meghajtókat, modulokat, firmware-eket, feketelistákat, a HID visszaesés és a initramfs billentyűzet modulokat.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>A GPU meghajtó javítása érdekében sétáljon egy, a bizonyítékokkal alátámasztott interaktív munkamenetet; a menü alkalmazkodik a diagnosztikai bizonyítékhoz, minden őrzött lépést újra ellenőriznek ebben az ablakban a következő opció előtt, és az egy-boot nomodeset háttámla egy törött meghajtón egy konzolt tart elérhetőnek.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Járj egy tényeken alapuló interaktív munkamenetet a hálózati stack javítása érdekében; a menü alkalmazkodik a diagnosztikai bizonyítékhoz, minden műveletet újra ellenőriznek ebben az ablakban a következő opció előtt, és az őrzött lépések a meghajtókra, modulokra, firmware-re, feketelistákra, initramfs NIC modulokra, címekre, útvonalakra és DNS-re terjednek ki. Élő kapcsolat változások soha nem érinti a kapcsolat tartó alapértelmezett útvonal.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Sétáljon végig az eltűnt lakások újjáépítésén vagy visszaszerzésén.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Sétáljon át a hibajavító-otthon javítás a törvényszéki bizonyíték a képernyőn: minden számla, amelynek otthoni könyvtár hiányzik újra létre a scope sablon a megfelelő tulajdonosi, vagy visszaszerzett egy bizonyított biztonsági forrás (egy otthon pillanatfelvétel vagy a visszafordító pont), amikor egy létezik. Semmi sem jön létre vagy másolódik, amíg meg nem erősíted a pontos változást, és egy Boot Bitch visszacsatolást bizonyítanak, mint ok-útvonalakat az otthoni visszaforduláshoz, nem pedig egy vakok újraalkotását.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1256,8 +1336,20 @@
         <translation>A mkinitfs nincs beépítve a célrendszerbe.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>nincs /home könyvtár a hatókörben; ez egy fájlrendszer- osztály probléma, nem egy hiányzó otthon</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>nem találtak hiányzó csomagfájlokat; a dnf5 ellenőrzést bizonyítékként jelentik</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>nincs hiányzó felhasználói otthon</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>nincs bizonyított biztonsági forrás az eltűnt otthonhoz</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>read- only helper diagnoster</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>read- only input eszköz és initramfs billentyűzet ellenőrzés</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>Read- only kernel és initramfs ellenőrzés</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>csak a hálózati adapter és a kapcsolat ellenőrzése</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>az OpenRC alapértelmezett futási szintje már engedélyezte a %1-et</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>a %1 számlanyilvántartása már nem szerepel az alkalmazási körben</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>a kiválasztott tartalék forrás (%1) már nem tartalmazza a hiányzó otthon</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>a visszaigazolást elutasították vagy időzítették; semmi sem változott</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>a kijelző kezelőjének konfigurációja már helyes, de az utolsó boot leállt egy szövegkonzolnál (a kijelző kezelője nem indult el); a hiba valószínűleg máshol van (vezető vagy szervizbaleset)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>a dnf5 adattár metaadattára byte- azonos</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>az otthoni könyvtár %1 most már létezik a hatókörben; semmi sem változott</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>a hagyatéki frontend csak a read- only file system check-et tárja fel; a per- device javítás nem vezetékes ezen a frontensen (nem sikerült bezárni)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>a hiányzó otthoni útvonalak az otthoni pillanatfelvétel roll; ez a séta-through nem változtatott</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>A validálás csak olvasható</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Bemeneti eszközök / billentyűzet</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Hálózat / kapcsolat</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Áttekinti a bemeneti eszköz stack: észlelt billentyűzet / egér / touchpad eszközök és osztályok, a betöltött, builtin, elérhető és feketelistán HID / billentyűzetű kernel modulok, buszvezérlő állapot, a billentyűzet elrendezése, a initramfs beépítése és az épület-kép keyboard- modul bizonyíték a LUKS kinyit prompt, plusz a legújabb boot bizonyíték.</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Felülvizsgálja a hálózati stack: a felfedezett config backend, adapterek és azok kötött meghajtók / modulok, feketelista és firmware állapot, és a futó host útvonalát, DNS és határolt elérhetőségi bizonyíték, anélkül, hogy bármit megváltoztatna.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>read- only input eszköz és initramfs billentyűzet ellenőrzés</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>csak a hálózati adapter és a kapcsolat ellenőrzése</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Bemeneti eszköz javítása</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Beépített javítási eszközök</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Járj egy bizonyítás-vezérelt interaktív munkamenetet a billentyűzet, egér és touchpad bemenet javítása érdekében; a menü alkalmazkodik a diagnosztikai bizonyítékhoz, minden műveletet újra ellenőriznek ebben az ablakban a következő opció előtt, és az őrzött lépések lefedik a meghajtókat, modulokat, firmware-eket, feketelistákat, a HID visszaesés és a initramfs billentyűzet modulokat.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Válassza ki a bemeneti eszköz javítási művelet a bizonyítékok.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Hálózati / összekapcsolási javítás</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Javítóhálózat</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Járj egy tényeken alapuló interaktív munkamenetet a hálózati stack javítása érdekében; a menü alkalmazkodik a diagnosztikai bizonyítékhoz, minden műveletet újra ellenőriznek ebben az ablakban a következő opció előtt, és az őrzött lépések a meghajtókra, modulokra, firmware-re, feketelistákra, initramfs NIC modulokra, címekre, útvonalakra és DNS-re terjednek ki. Élő kapcsolat változások soha nem érinti a kapcsolat tartó alapértelmezett útvonal.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Válassza ki a hálózati javítási művelet a bizonyítékok.</translation>
     </message>
 </context>
 <context>
@@ -1901,7 +1965,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Keresse meg a javított rendszer mappák csak olvasó és színpadon a kiválasztott mappa.</translation>
+        <translation>Böngéssze a javított rendszer mappáit csak olvasható módban, és válassza ki a kívánt mappát.</translation>
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
@@ -2117,7 +2181,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Másolás és ellenőrzés</translation>
+        <translation>Másolás</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2939,7 +3003,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>OK</source>
-        <translation>Oké.</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Offline commands run one at a time in a fresh chroot and cannot answer interactive prompts (apt-get -y upgrade works). Host-shell commands run directly on the running host. The helper&apos;s probe lines gate the command field; the exact reason appears in the tooltip.</source>
@@ -3123,7 +3187,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Refresh Capabilities</source>
-        <translation>Új képességek</translation>
+        <translation>Képességek frissítése</translation>
     </message>
     <message>
         <source>Refresh Devices</source>
@@ -3235,7 +3299,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Run All</source>
-        <translation>Futtatás</translation>
+        <translation>Összes futtatása</translation>
     </message>
     <message>
         <source>Run All - run every available read-only diagnostic for the current scope.</source>
@@ -3259,7 +3323,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Diagnosztikai futtatás</translation>
+        <translation>Diagnosztika</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,15 +3339,15 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Teljes javítás futtatása</translation>
+        <translation>Teljes javítás</translation>
     </message>
     <message>
         <source>Run Repair</source>
-        <translation>Javítás futtatása</translation>
+        <translation>Javítás</translation>
     </message>
     <message>
         <source>Run Tool</source>
-        <translation>Eszköz futtatása</translation>
+        <translation>Futtatás</translation>
     </message>
     <message>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot and cannot answer interactive prompts; use non-interactive flags such as apt-get -y upgrade. Output is kept in this window and in the application log.</source>
@@ -3547,7 +3611,7 @@ A segítő megőrzi a futási idejét, a parancsot egy érvként fogadják el, �
     </message>
     <message>
         <source>Selected drive details</source>
-        <translation>Kiválasztott vezetési adatok</translation>
+        <translation>Kiválasztott meghajtó részletei</translation>
     </message>
     <message>
         <source>Selected tool</source>
@@ -4321,7 +4385,7 @@ A parancs még nem kezdődött el.</translation>
     </message>
     <message>
         <source>Try Again</source>
-        <translation>Próbálja újra!</translation>
+        <translation>Próbálja újra</translation>
     </message>
     <message>
         <source>Enter the note text</source>
@@ -4725,11 +4789,11 @@ A parancs még nem kezdődött el.</translation>
     </message>
     <message>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
-        <translation>A kiválasztott javítófájlrendszer csak olvasható módban csatlakoztatott a teljes böngészési munkamenet során. A csatlakoztatás felszabadul, amikor a böngésző bezárul; a gazdagép fájlrendszerét soha nem használjuk mappafaként.</translation>
+        <translation>A kiválasztott javítófájlrendszer a teljes böngészési munkamenet alatt csak olvasható módon van csatlakoztatva. A csatlakoztatás megszűnik, amikor a böngésző bezárul; a host fájlrendszert soha nem használják mappafaként.</translation>
     </message>
     <message>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
-        <translation>Nem sikerült elolvasni ezt a javított rendszermappát. Tekintse meg a Logs naplókat a segítő hibájához.</translation>
+        <translation>Nem sikerült beolvasni ezt a javított rendszermappát. Ellenőrizze a naplókat a segédprogram hibájához.</translation>
     </message>
 </context>
 </TS>

@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="el">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>Το %1 λείπει.</translation>
@@ -109,7 +109,7 @@
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Περιήγηση στους φακέλους του επισκευασμένου συστήματος μόνο για ανάγνωση και στάδιο του επιλεγμένου φακέλου.</translation>
+        <translation>Περιηγηθείτε στους φακέλους του επισκευασμένου συστήματος μόνο για ανάγνωση και επιλέξτε τον φάκελο.</translation>
     </message>
     <message>
         <source>Btrfs status</source>
@@ -150,6 +150,14 @@
     <message>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Επιλέξτε μια ενέργεια επισκευής πυρήνα από τα στοιχεία.</translation>
+    </message>
+    <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Επιλέξτε μια ενέργεια επισκευής δικτύου από τα στοιχεία.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Επιλέξτε μια ενέργεια επισκευής συσκευής εισόδου από τα στοιχεία.</translation>
     </message>
     <message>
         <source>Chroot repair</source>
@@ -224,8 +232,8 @@
         <translation>Βοηθός της οικογένειας Debian initramfs</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Ξαναχτίζει τις εικόνες initramfs για τους εγκατεστημένους πυρήνες</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Ανιχνεύει λογαριασμούς των οποίων ο αρχικός κατάλογος λείπει και αναφέρει τα ιατροδικαστικά στοιχεία</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Επικύρωση περιβάλλοντος</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Επισκευή οδηγού GPU με βάση στοιχεία μέσω του διαδραστικού μενού του βοηθού</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -353,7 +365,7 @@
     </message>
     <message>
         <source>Initramfs</source>
-        <translation>Ίνιτραμφ</translation>
+        <translation>Initramfs</translation>
     </message>
     <message>
         <source>Initramfs rebuild</source>
@@ -362,6 +374,14 @@
     <message>
         <source>Initramfs verification</source>
         <translation>Επαλήθευση Initramfs</translation>
+    </message>
+    <message>
+        <source>Input device repair</source>
+        <translation>Επισκευή συσκευής εισόδου</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Συσκευές εισόδου / πληκτρολόγιο</translation>
     </message>
     <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Πυρήνας / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>Απομάκρυνση, καθαρισμός και εγκατάσταση kernel τρέχει μέσω του διαδραστικού μενού του βοηθού; τίποτα δεν αφαιρείται ή τροποποιείται μέχρι να επιλέξετε μια ενέργεια και να το επιβεβαιώσετε</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -412,6 +436,10 @@
         <translation>Κατάσταση χάρτη</translation>
     </message>
     <message>
+        <source>Missing home repair</source>
+        <translation>Λείπει επισκευή σπιτιού</translation>
+    </message>
+    <message>
         <source>Mount inspection</source>
         <translation>Επιθεώρηση επιτόπου</translation>
     </message>
@@ -424,8 +452,16 @@
         <translation>Ούτε το grub-mkconfig ούτε το update-grub είναι εγκατεστημένο στο σύστημα-στόχο.</translation>
     </message>
     <message>
+        <source>Network / connectivity</source>
+        <translation>Δίκτυο / συνδεσιμότητα</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Επισκευή δικτύου / συνδεσιμότητας</translation>
+    </message>
+    <message>
         <source>No</source>
-        <translation>Όχι.</translation>
+        <translation>Όχι</translation>
     </message>
     <message>
         <source>No /boot (and no resolved EFI System Partition) is visible for the selected scope.</source>
@@ -521,7 +557,7 @@
     </message>
     <message>
         <source>OK</source>
-        <translation>Εντάξει.</translation>
+        <translation>Εντάξει</translation>
     </message>
     <message>
         <source>Offline systemd repair</source>
@@ -554,14 +590,6 @@
     <message>
         <source>Process namespace isolation</source>
         <translation>Απομόνωση χώρου ονομάτων διεργασίας</translation>
-    </message>
-    <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>Απομάκρυνση, καθαρισμός και εγκατάσταση kernel τρέχει μέσω του διαδραστικού μενού του βοηθού; τίποτα δεν αφαιρείται ή τροποποιείται μέχρι να επιλέξετε μια ενέργεια και να το επιβεβαιώσετε</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Επισκευή οδηγού GPU με βάση στοιχεία μέσω του διαδραστικού μενού του βοηθού</translation>
     </message>
     <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Ανακατασκευάζει μονάδες εκτός δένδρων kernel· απαιτείται μόνο όταν το σύστημα χρησιμοποιεί σύστημα κατασκευής μονάδων</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Ξαναχτίζει τις εικόνες initramfs για τους εγκατεστημένους πυρήνες</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>Οδηγός επισκευής GPU</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Επισκευή κενών σπιτιών</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Επισκευή κατεστραμμένων εξαρτήσεων</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Σφάλματα συστήματος αρχείων επισκευής (μόνο για ανάγνωση)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Συσκευές εισόδου για την επισκευή</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Πυρήνες επισκευής</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Δίκτυο επισκευής</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Επανεξετάζει τον ρυθμισμένο διαχειριστή οθόνης και τα πρόσφατα στοιχεία εκκίνησης χωρίς εκκίνηση του GUI.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Αναθεωρεί τη στοίβα συσκευών εισόδου: ανιχνευμένες συσκευές και κατηγορίες πληκτρολογίου/μουσικού/τουπάζ, φορτωμένη, ενσωματωμένη, διαθέσιμη και μαύρη λίστα μονάδων HID/keyboard kernel, κατάσταση ελεγκτή λεωφορείου, η διάταξη πληκτρολογίου, η συμπερίληψη initramfs και η ενσωματωμένη απόδειξη του πληκτρολογίου-μονάδας εικόνας για το LUKS ξεκλειδώσετε άμεση, καθώς και πρόσφατες αποδείξεις εκκίνησης.</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Reviews the core GPU driver: Ανιχνευμένο υλικό, οι φορτωμένες και μαύρης λίστας ενότητες, εγκατεστημένα πακέτα οδηγών, ο αναμενόμενος οδηγός, η κατάσταση κατασκευής DKMS ανά πυρήνα, πόσο μακριά έφτασε αυτή η μπότα και εφαρμόσιμα λάθη οδηγού χρονικού.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Επανεξετάζει τη στοίβα δικτύου: το σύστημα υποστήριξης ρυθμίσεων που ανιχνεύεται, προσαρμογείς και τους δεμένους οδηγούς/μοντέλες τους, blacklist και firmware state, και τη διαδρομή του εκτελούμενου υπολογιστή, DNS και οριοθετημένα στοιχεία προσιτότητας, χωρίς να αλλάζει τίποτα.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>Η ρίζα του επιλεγμένου πεδίου εφαρμογής, /boot, ESP και /home συστήματα αρχείων δεν μπόρεσε να επιλυθεί.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>Το επιλεγμένο πεδίο /etc/passwd λείπει ή δεν διαβάζεται, οπότε η απογραφή λογαριασμού δεν μπορεί να εκτελεστεί.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>Το /home του επιλεγμένου πεδίου δεν μπορεί να επιλυθεί μέσω της προσαρτημένης διάταξης του (η εγγραφή του fstab δεν είναι προσαρτημένη), οπότε η απογραφή λογαριασμού θα παρερμηνεύσει το κενό σημείο προσάρτησης.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>Το πακέτο syslinux δεν είναι εγκατεστημένο σύμφωνα με τον επιλεγμένο διαχειριστή πακέτων.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Χρησιμοποιείται για την επαλήθευση του πυρήνα που είναι ενσωματωμένος σε μια ανοικοδομημένη ενοποιημένη εικόνα πυρήνα</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Λογαριασμοί χρήστη / λείπει επισκευή σπιτιού</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>Επικύρωση</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>Επικύρωση περιβάλλοντος</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Περπατήστε μια διαδραστική συνεδρία με βάση τα στοιχεία για την επισκευή πληκτρολογίου, ποντικιού και αφής εισόδου; το μενού προσαρμόζεται στα διαγνωστικά στοιχεία, κάθε ενέργεια επανεπιβεβαιώνεται σε αυτό το παράθυρο πριν από την επόμενη επιλογή, και τα φυλασσόμενα βήματα καλύπτουν οδηγούς, ενότητες, firmware, μαύρες λίστες, το HID fallback και τις ενότητες πληκτρολογίου initramfs.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Περπατήστε μια διαδραστική συνεδρία με γνώμονα στοιχεία για την επισκευή του οδηγού GPU; το μενού προσαρμόζεται στα διαγνωστικά στοιχεία, κάθε φυλασσόμενο βήμα επαληθεύεται εκ νέου σε αυτό το παράθυρο πριν από την επόμενη επιλογή, και ένα one-boot nomodeset fallback κρατά μια κονσόλα προσβάσιμη σε ένα σπασμένο οδηγό.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Περπατήστε μια διαδραστική συνεδρία με βάση τα στοιχεία για την επισκευή της στοίβας δικτύου· το μενού προσαρμόζεται στα διαγνωστικά στοιχεία, κάθε ενέργεια επανεπιβεβαιώνεται σε αυτό το παράθυρο πριν από την επόμενη επιλογή, και τα φυλασσόμενα βήματα καλύπτουν οδηγούς, ενότητες, firmware, μαύρες λίστες, ενότητες initramfs NIC, διεύθυνση, διαδρομές και DNS. Οι ζωντανές αλλαγές συνδεσιμότητας δεν αγγίζουν ποτέ τη διασύνδεση που κρατά την προκαθορισμένη διαδρομή.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Περπατήστε μέσα από την αναδημιουργία ή την ανάκτηση των χαμένων σπιτιών χρηστών.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Περπατήστε μέσα από την επισκευή λείπει-σπίτι με τα ιατροδικαστικά αποδεικτικά στοιχεία στην οθόνη: κάθε λογαριασμός του οποίου λείπει ο κατάλογος σπίτι είναι εκ νέου δημιουργήθηκε από το πρότυπο σκελετό του πεδίου εφαρμογής με τη σωστή ιδιοκτησία, ή ανακτήθηκε από μια αποδεδειγμένη πηγή αντιγράφων ασφαλείας (ένα στιγμιότυπο σπίτι ή το σημείο επαναφοράς) όταν υπάρχει. Τίποτα δεν δημιουργείται ή αντιγράφεται μέχρι να επιβεβαιώσετε την ακριβή αλλαγή, και μια επαναφορά Boot Bitch αποδεικνύεται ως η αιτία διαδρομές προς την επιστροφή στο σπίτι αντί για μια τυφλή επαναδημιουργία.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1197,7 +1277,7 @@
     </message>
     <message>
         <source>fstab</source>
-        <translation>φσταμπ</translation>
+        <translation>fstab</translation>
     </message>
     <message>
         <source>graphical.target is missing from the target.</source>
@@ -1256,8 +1336,20 @@
         <translation>Το mkinitfs δεν είναι εγκατεστημένο στο σύστημα στόχου.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>δεν υπάρχει κατάλογος /home στο πεδίο εφαρμογής· αυτό είναι ένα πρόβλημα κλάσης συστήματος αρχείων, δεν λείπει σπίτι</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>δεν ανιχνεύθηκαν ελλείποντα αρχεία πακέτων· ο έλεγχος dnf5 αναφέρεται ως αποδεικτικό στοιχείο</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>δεν λείπει το σπίτι χρήστη παραμένει</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>δεν υπάρχει αποδεδειγμένη πηγή αντιγράφων ασφαλείας για το χαμένο σπίτι</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>διαγνωστικός βοηθός μόνο ανάγνωσης</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>συσκευή εισόδου μόνο για ανάγνωση και επιθεώρηση πληκτρολογίου initramfs</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>επιθεώρηση μόνο για ανάγνωση kernel και initramfs</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>προσαρμογέα δικτύου μόνο για ανάγνωση και επιθεώρηση συνδεσιμότητας</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>το προκαθορισμένο runlevel του OpenRC ήδη ενεργοποιημένο %1</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>το αρχείο λογαριασμού για %1 δεν υπάρχει πλέον στο πεδίο εφαρμογής</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>η επιλεγμένη εφεδρική πηγή (%1) δεν περιέχει πλέον το χαμένο σπίτι</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>η επιβεβαίωση απορρίφθηκε ή μετρήθηκε· τίποτα δεν άλλαξε</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>η ρύθμιση του διαχειριστή οθόνης είναι ήδη σωστή, αλλά η τελευταία εκκίνηση σταμάτησε σε μια κονσόλα κειμένου (ο διαχειριστής οθόνης δεν ξεκίνησε), η αποτυχία είναι πιθανό αλλού (οδηγός ή συντριβή υπηρεσιών)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>η λανθάνουσα μνήμη μεταδεδομένων του dnf5 είναι byte-identical</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>ο αρχικός κατάλογος %1 υπάρχει τώρα στο πεδίο εφαρμογής· τίποτα δεν άλλαξε</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>το ιστορικό περιβάλλον εκθέτει μόνο τον έλεγχο του συστήματος αρχείων ανάγνωσης μόνο· η επισκευή ανά συσκευή δεν είναι ενσύρματη σε αυτό το περιβάλλον (αποτυχία κλεισίματος)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>οι διαδρομές κατοικίας που λείπουν για την επιστροφή στιγμιότυπων στο σπίτι· αυτό το πέρασμα δεν επέφερε αλλαγές</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>η επικύρωση είναι μόνο για ανάγνωση</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Συσκευές εισόδου / πληκτρολόγιο</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Δίκτυο / συνδεσιμότητα</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Αναθεωρεί τη στοίβα συσκευών εισόδου: ανιχνευμένες συσκευές και κατηγορίες πληκτρολογίου/μουσικού/τουπάζ, φορτωμένη, ενσωματωμένη, διαθέσιμη και μαύρη λίστα μονάδων HID/keyboard kernel, κατάσταση ελεγκτή λεωφορείου, η διάταξη πληκτρολογίου, η συμπερίληψη initramfs και η ενσωματωμένη απόδειξη του πληκτρολογίου-μονάδας εικόνας για το LUKS ξεκλειδώσετε άμεση, καθώς και πρόσφατες αποδείξεις εκκίνησης.</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Επανεξετάζει τη στοίβα δικτύου: το σύστημα υποστήριξης ρυθμίσεων που ανιχνεύεται, προσαρμογείς και τους δεμένους οδηγούς/μοντέλες τους, blacklist και firmware state, και τη διαδρομή του εκτελούμενου υπολογιστή, DNS και οριοθετημένα στοιχεία προσιτότητας, χωρίς να αλλάζει τίποτα.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>συσκευή εισόδου μόνο για ανάγνωση και επιθεώρηση πληκτρολογίου initramfs</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>προσαρμογέα δικτύου μόνο για ανάγνωση και επιθεώρηση συνδεσιμότητας</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Επισκευή συσκευής εισόδου</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Συσκευές εισόδου για την επισκευή</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Περπατήστε μια διαδραστική συνεδρία με βάση τα στοιχεία για την επισκευή πληκτρολογίου, ποντικιού και αφής εισόδου; το μενού προσαρμόζεται στα διαγνωστικά στοιχεία, κάθε ενέργεια επανεπιβεβαιώνεται σε αυτό το παράθυρο πριν από την επόμενη επιλογή, και τα φυλασσόμενα βήματα καλύπτουν οδηγούς, ενότητες, firmware, μαύρες λίστες, το HID fallback και τις ενότητες πληκτρολογίου initramfs.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Επιλέξτε μια ενέργεια επισκευής συσκευής εισόδου από τα στοιχεία.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Επισκευή δικτύου / συνδεσιμότητας</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Δίκτυο επισκευής</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Περπατήστε μια διαδραστική συνεδρία με βάση τα στοιχεία για την επισκευή της στοίβας δικτύου· το μενού προσαρμόζεται στα διαγνωστικά στοιχεία, κάθε ενέργεια επανεπιβεβαιώνεται σε αυτό το παράθυρο πριν από την επόμενη επιλογή, και τα φυλασσόμενα βήματα καλύπτουν οδηγούς, ενότητες, firmware, μαύρες λίστες, ενότητες initramfs NIC, διεύθυνση, διαδρομές και DNS. Οι ζωντανές αλλαγές συνδεσιμότητας δεν αγγίζουν ποτέ τη διασύνδεση που κρατά την προκαθορισμένη διαδρομή.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Επιλέξτε μια ενέργεια επισκευής δικτύου από τα στοιχεία.</translation>
     </message>
 </context>
 <context>
@@ -1901,7 +1965,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Περιήγηση στους φακέλους του επισκευασμένου συστήματος μόνο για ανάγνωση και στάδιο του επιλεγμένου φακέλου.</translation>
+        <translation>Περιηγηθείτε στους φακέλους του επισκευασμένου συστήματος μόνο για ανάγνωση και επιλέξτε τον φάκελο.</translation>
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
@@ -2117,7 +2181,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Αντιγραφή και επαλήθευση</translation>
+        <translation>Αντιγραφή</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2767,7 +2831,7 @@ The helper verifies /boot/grub/menu.lst, sets the `default &lt;N&gt;` directive 
     </message>
     <message>
         <source>Mounts:</source>
-        <translation>Προσαρτήματα:</translation>
+        <translation>Προσαρτήσεις:</translation>
     </message>
     <message>
         <source>NOTE: %1</source>
@@ -2939,7 +3003,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>OK</source>
-        <translation>Εντάξει.</translation>
+        <translation>Εντάξει</translation>
     </message>
     <message>
         <source>Offline commands run one at a time in a fresh chroot and cannot answer interactive prompts (apt-get -y upgrade works). Host-shell commands run directly on the running host. The helper&apos;s probe lines gate the command field; the exact reason appears in the tooltip.</source>
@@ -3259,7 +3323,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Εκτέλεση διαγνωστικού</translation>
+        <translation>Διαγνωστικό</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,7 +3339,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Εκτέλεση πλήρους επισκευής</translation>
+        <translation>Πλήρης επισκευή</translation>
     </message>
     <message>
         <source>Run Repair</source>
@@ -3283,7 +3347,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Run Tool</source>
-        <translation>Εκτέλεση εργαλείου</translation>
+        <translation>Εκτέλεση</translation>
     </message>
     <message>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot and cannot answer interactive prompts; use non-interactive flags such as apt-get -y upgrade. Output is kept in this window and in the application log.</source>
@@ -3459,7 +3523,7 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Search log:</source>
-        <translation>Καταγραφή αναζήτησης:</translation>
+        <translation>Αναζήτηση στο αρχείο καταγραφής:</translation>
     </message>
     <message>
         <source>Select Target</source>
@@ -3547,7 +3611,7 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Selected drive details</source>
-        <translation>Επιλεγμένες λεπτομέρειες κίνησης</translation>
+        <translation>Επιλεγμένες λεπτομέρειες δίσκου</translation>
     </message>
     <message>
         <source>Selected tool</source>
@@ -4321,7 +4385,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>Try Again</source>
-        <translation>Προσπάθησε ξανά.</translation>
+        <translation>Προσπάθησε ξανά</translation>
     </message>
     <message>
         <source>Enter the note text</source>
@@ -4441,7 +4505,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>Firmware</source>
-        <translation>Υφασμάτινα είδη</translation>
+        <translation>Υλικολογισμικό</translation>
     </message>
     <message>
         <source>Firmware boot entries could not be loaded. See Logs for details.</source>
@@ -4729,7 +4793,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
-        <translation>Αδυναμία ανάγνωσης αυτού του φακέλου του επισκευασμένου συστήματος. Δείτε τα αρχεία καταγραφής για το σφάλμα του βοηθού.</translation>
+        <translation>Αδυναμία ανάγνωσης αυτού του φακέλου του επισκευασμένου συστήματος. Ελέγξτε τα αρχεία καταγραφής για το σφάλμα του βοηθού.</translation>
     </message>
 </context>
 </TS>

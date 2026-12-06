@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="es">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>%1 está desaparecido.</translation>
@@ -109,7 +109,7 @@
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Examine las carpetas del sistema reparado sólo lectura y escenifique la carpeta elegida.</translation>
+        <translation>Examine las carpetas del sistema reparado en modo de sólo lectura y seleccione la carpeta elegida.</translation>
     </message>
     <message>
         <source>Btrfs status</source>
@@ -150,6 +150,14 @@
     <message>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Elija una acción de reparación del núcleo de la evidencia.</translation>
+    </message>
+    <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Elija una acción de reparación de la red según la evidencia.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Elija una acción de reparación de dispositivos de entrada según la evidencia.</translation>
     </message>
     <message>
         <source>Chroot repair</source>
@@ -224,8 +232,8 @@
         <translation>Ayudante initramfs de la familia Debian</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Recupera las imágenes initramfs para los núcleos instalados</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Detecta cuentas cuya carpeta personal falta e informa de las pruebas forenses</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Validación del entorno</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Reparación del controlador de GPU impulsado por pruebas a través del menú interactivo del ayudante</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -364,6 +376,14 @@
         <translation>Verificación de Initramfs</translation>
     </message>
     <message>
+        <source>Input device repair</source>
+        <translation>Reparación de los dispositivos de entrada</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Dispositivos de entrada / teclado</translation>
+    </message>
+    <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
         <translation>Inspecciona la evidencia EFI/UKI; no disponible en este frontend BIOS legado con la razón de sonda del ayudante.</translation>
     </message>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Kernel / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>kernel eliminar, limpiar e instalar correr a través del menú interactivo del ayudante; nada se elimina o se modifica hasta que usted elige una acción y confirmarla</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -405,11 +429,15 @@
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Establecer como predeterminado</translation>
+        <translation>Predeterminado</translation>
     </message>
     <message>
         <source>Mapper status</source>
         <translation>Situación de los mapas</translation>
+    </message>
+    <message>
+        <source>Missing home repair</source>
+        <translation>Falta de reparación en casa</translation>
     </message>
     <message>
         <source>Mount inspection</source>
@@ -422,6 +450,14 @@
     <message>
         <source>Neither grub-mkconfig nor update-grub is installed in the target system.</source>
         <translation>Ni grub-mkconfig ni update-grub se instalan en el sistema de destino.</translation>
+    </message>
+    <message>
+        <source>Network / connectivity</source>
+        <translation>Red / conectividad</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Reparación de red / conectividad</translation>
     </message>
     <message>
         <source>No</source>
@@ -556,14 +592,6 @@
         <translation>Proceso de aislamiento espacio-nombre</translation>
     </message>
     <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>kernel eliminar, limpiar e instalar correr a través del menú interactivo del ayudante; nada se elimina o se modifica hasta que usted elige una acción y confirmarla</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Reparación del controlador de GPU impulsado por pruebas a través del menú interactivo del ayudante</translation>
-    </message>
-    <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
         <translation>Compruebe sólo lectura de los sistemas de archivos root y /boot del sistema seleccionado, a continuación, reparar sólo los dispositivos que reportan errores</translation>
     </message>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Recupera módulos kernel fuera del árbol; sólo cuando el sistema utiliza un sistema de construcción de módulos</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Recupera las imágenes initramfs para los núcleos instalados</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>Reparar controlador GPU</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Reparar carpetas personales faltantes</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Reparar dependencias rotas</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Reparar errores del sistema de archivos (primero verificación de solo lectura)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Reparar dispositivos de entrada</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Reparar kernels</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Reparar la red</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Reseña el gestor de pantalla configurado y las recientes pruebas de arranque sin iniciar el GUI.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Revisa la pila de dispositivos de entrada: dispositivos y clases de teclado/ratón/panel táctil detectados, los módulos de núcleo HID/teclado cargados, integrados, disponibles y en lista negra, el estado de los controladores de bus, la distribución del teclado, la inclusión initramfs y la prueba de módulos de teclado en la imagen construida para la solicitud de desbloqueo LUKS, además de la evidencia de arranque reciente.</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Reseña el controlador GPU del kernel: hardware detectado, los módulos cargados y enlistados, paquetes de controlador instalados, el controlador esperado, estado de construcción de DKMS por canal, hasta qué punto llegó esta bota y errores de controlador de revistas accionables.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Revisa la pila de red: el backend de configuración detectado, los adaptadores y sus controladores/módulos vinculados, el estado de lista negra y firmware, así como la ruta, el DNS y la evidencia de accesibilidad acotada del host en ejecución, sin cambiar nada.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>Los sistemas de archivos root, /boot, ESP y /home del alcance seleccionado no podrían resolverse.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>El /etc/passwd del ámbito seleccionado falta o no es legible; el censo de cuentas no puede ejecutarse.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>El /home del ámbito seleccionado no puede resolverse a través de su diseño montado (su entrada de fstab no está montada); el censo de cuentas leería erróneamente el punto de montaje vacío.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>El paquete syslinux no se instala según el administrador de paquetes detectado.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Se utiliza para verificar el núcleo incrustado en una imagen de núcleo unificada reconstruida</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Cuentas de usuario / reparación de carpeta personal faltante</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>Validar</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>Validar el entorno</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Camine una sesión interactiva impulsada por evidencia para reparar teclado, ratón y entrada touchpad; el menú se adapta a la evidencia diagnóstica, cada acción se reverifica en esta ventana antes de la siguiente opción, y los pasos vigilados cubren controladores, módulos, firmware, listas negras, el retroceso HID y los módulos de teclado initramfs.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Camine una sesión interactiva impulsada por evidencias para reparar el controlador GPU; el menú se adapta a la evidencia diagnóstica, cada paso vigilado se reverifica en esta ventana antes de la siguiente opción, y un retroceso de nomodeset de un arranque mantiene una consola alcanzable en un controlador roto.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Camine una sesión interactiva impulsada por pruebas para reparar la pila de red; el menú se adapta a la evidencia diagnóstica, cada acción se reverifica en esta ventana antes de la siguiente opción, y los pasos vigilados cubren controladores, módulos, firmware, listas negras, módulos initramfs NIC, dirección, rutas y DNS. Los cambios de conectividad en vivo nunca tocan la interfaz conteniendo la ruta predeterminada.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Recorra la recreación o recuperación de las carpetas personales de usuario faltantes.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Recorra la reparación de carpetas personales faltantes con las pruebas forenses en pantalla: cada cuenta cuya carpeta personal falta se recrea desde la plantilla esqueleto del ámbito con la propiedad correcta, o se recupera desde una fuente de respaldo probada (una instantánea de /home o el punto de deshacer de la reversión) si existe. No se crea ni copia nada hasta que confirme el cambio exacto, y una reversión de Boot Bitch evidenciada como causa se deriva a la reversión de /home en lugar de una recreación a ciegas.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1256,8 +1336,20 @@
         <translation>mkinitfs no está instalado en el sistema de destino.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>no existe un directorio /home en el alcance; este es un problema de clase de sistema de archivos, no un hogar perdido</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>no se detectaron archivos de paquetes perdidos; se reporta un cheque dnf5 como evidencia</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>no faltan restos caseros de usuario</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>ninguna fuente de respaldo probada para el hogar desaparecido</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>diagnóstico de sólo ayuda</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>inspección de solo lectura de dispositivos de entrada y del teclado initramfs</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>inspección de solo lectura del kernel y del initramfs</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>inspección de solo lectura del adaptador de red y de la conectividad</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>el nivel de ejecución predeterminado OpenRC ya habilitado %1</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>el registro de cuenta de %1 ya no está presente en el alcance</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>la fuente de copia de seguridad elegida (%1) ya no contiene el hogar perdido</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>la confirmación fue rechazada o ordenada; nada cambió</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>la configuración del gestor de pantalla ya es correcta, pero la última bota se detuvo en una consola de texto (el gestor de pantalla no comenzó); el fallo es probable en otra parte (el conductor o el accidente de servicio)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>el caché de metadatos del repositorio dnf5 es byte-identical</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>el directorio principal %1 ahora existe en el alcance; nada fue cambiado</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>el frontend heredado expone el sistema de archivos sólo de lectura; la reparación por dispositivo no se conecta en este frontend (fail cerrado)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>las rutas de casa que faltan a la vuelta de instantáneas de casa; este paseo no hizo cambios</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>validación sólo lectura</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Dispositivos de entrada / teclado</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Red / conectividad</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Revisa la pila de dispositivos de entrada: dispositivos y clases de teclado/ratón/panel táctil detectados, los módulos de núcleo HID/teclado cargados, integrados, disponibles y en lista negra, el estado de los controladores de bus, la distribución del teclado, la inclusión initramfs y la prueba de módulos de teclado en la imagen construida para la solicitud de desbloqueo LUKS, además de la evidencia de arranque reciente.</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Revisa la pila de red: el backend de configuración detectado, los adaptadores y sus controladores/módulos vinculados, el estado de lista negra y firmware, así como la ruta, el DNS y la evidencia de accesibilidad acotada del host en ejecución, sin cambiar nada.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>inspección de solo lectura de dispositivos de entrada y del teclado initramfs</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>inspección de solo lectura del adaptador de red y de la conectividad</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Reparación de los dispositivos de entrada</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Reparar dispositivos de entrada</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Camine una sesión interactiva impulsada por evidencia para reparar teclado, ratón y entrada touchpad; el menú se adapta a la evidencia diagnóstica, cada acción se reverifica en esta ventana antes de la siguiente opción, y los pasos vigilados cubren controladores, módulos, firmware, listas negras, el retroceso HID y los módulos de teclado initramfs.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Elija una acción de reparación de dispositivos de entrada según la evidencia.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Reparación de red / conectividad</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Reparar la red</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Camine una sesión interactiva impulsada por pruebas para reparar la pila de red; el menú se adapta a la evidencia diagnóstica, cada acción se reverifica en esta ventana antes de la siguiente opción, y los pasos vigilados cubren controladores, módulos, firmware, listas negras, módulos initramfs NIC, dirección, rutas y DNS. Los cambios de conectividad en vivo nunca tocan la interfaz conteniendo la ruta predeterminada.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Elija una acción de reparación de la red según la evidencia.</translation>
     </message>
 </context>
 <context>
@@ -1901,7 +1965,7 @@ Introduzca la contraseña para %2 (sudo). Se utiliza sólo para esta autenticaci
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Examine las carpetas del sistema reparado sólo lectura y escenifique la carpeta elegida.</translation>
+        <translation>Examine las carpetas del sistema reparado en modo de sólo lectura y seleccione la carpeta elegida.</translation>
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
@@ -2117,7 +2181,7 @@ Introduzca la contraseña para %2 (sudo). Se utiliza sólo para esta autenticaci
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Copiar y verificar</translation>
+        <translation>Copiar</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2169,7 +2233,7 @@ El ayudante mantiene su dirección y control de contención de ruta; se rechaza 
     </message>
     <message>
         <source>Delete session log</source>
-        <translation>Eliminar el registro del período de sesiones</translation>
+        <translation>Eliminar registro de sesión</translation>
     </message>
     <message>
         <source>Delete the selected prior session file (the live session is never deleted).</source>
@@ -2671,7 +2735,7 @@ El ayudante vuelve a comprobar independientemente que el disco seleccionado retr
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Establecer como predeterminado</translation>
+        <translation>Predeterminado</translation>
     </message>
     <message>
         <source>Make Default is a running-host action on this frontend; enter Host Maintenance first.</source>
@@ -2787,7 +2851,7 @@ El ayudante verifica /boot/grub/menu.lst, establece la directriz &apos;default&a
     </message>
     <message>
         <source>New Session Log</source>
-        <translation>Nuevo período de sesiones</translation>
+        <translation>Nuevo registro de sesión</translation>
     </message>
     <message>
         <source>Newest installed kernel: %1.</source>
@@ -3123,7 +3187,7 @@ Presione Autorizar en la pestaña Sistemas o Reparación para establecer la sesi
     </message>
     <message>
         <source>Refresh Capabilities</source>
-        <translation>Capacidades de reserva</translation>
+        <translation>Actualizar capacidades</translation>
     </message>
     <message>
         <source>Refresh Devices</source>
@@ -3259,7 +3323,7 @@ Presione Autorizar en la pestaña Sistemas o Reparación para establecer la sesi
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Ejecutar diagnóstico</translation>
+        <translation>Diagnóstico</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,11 +3339,11 @@ Presione Autorizar en la pestaña Sistemas o Reparación para establecer la sesi
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Ejecutar la reparación completa</translation>
+        <translation>Reparación completa</translation>
     </message>
     <message>
         <source>Run Repair</source>
-        <translation>Ejecutar la reparación</translation>
+        <translation>Reparación</translation>
     </message>
     <message>
         <source>Run Tool</source>
@@ -3459,7 +3523,7 @@ El ayudante mantiene sus preluz de tiempo de ejecución; el comando se transmite
     </message>
     <message>
         <source>Search log:</source>
-        <translation>Registro de búsqueda:</translation>
+        <translation>Buscar en el registro:</translation>
     </message>
     <message>
         <source>Select Target</source>

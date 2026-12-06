@@ -3534,11 +3534,10 @@ the /home snapshot rollback
 # --- F6 chunk A+B (plan-missing-home-repair §7): the accounts evidence
 # surface + walk-through.  The reason/msg-key localisations are [helper]
 # bucket (the legacy GUI shows the ported helper's tokens verbatim — the
-# round-33 raw-render acceptance); the repair-tool description/button/tooltip
-# + the session dialogs are [feature] (the 21st repair-tool key + the
-# interactive walk-through are the named follow-up — the Etch row renders the
-# evidence as a diagnostic only and carries its own legacy-honest
-# description). ---
+# round-33 raw-render acceptance); the session dialogs stay [feature]
+# (the legacy renders its own generic run-diagnostics refusal).  The
+# repair-tool description/button/tooltip LEFT this bucket with the
+# chunk-B walk-through port (they are mirrored into the legacy GUI now). ---
 All missing user homes are now present; nothing remains to re-create.
 No /etc/skel template exists in the scope; the home of %1 was created empty with the standard permissions.
 No /home directory exists in the scope for the home of %1; this is a filesystem-class problem and nothing was changed.
@@ -3547,7 +3546,6 @@ No proven backup source for the missing home exists; nothing was copied.
 Re-created the missing home %2 for %1 from the skeleton template.
 Recovered the home of %1 from %2.
 Recovered the home of %1 from the rollback undo point %2.
-Repair Missing Homes
 Restoring the SELinux contexts of %1
 Run the %1 diagnostic before starting the user accounts repair.
 The account record for %1 is no longer present in the scope's /etc/passwd; nothing was changed.
@@ -3561,8 +3559,6 @@ The scope has no /home directory to re-create into; this is a filesystem-class p
 The user-accounts walk-through was cancelled; no changes were made.
 User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).
 User accounts repair unavailable
-Walk through re-creating or recovering the missing user homes.
-Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope's skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.
 restorecon is not available (or failed) for %1; SELinux contexts were not restored (a note, not a failure).
 The selected scope's /etc/passwd is missing or unreadable, so the account census cannot run.
 The selected scope's /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.

@@ -1046,25 +1046,21 @@ const ToolSpec toolSpecs[] = {
       QT_TRANSLATE_NOOP("LegacyMainWindow",
       "Run the guarded boot-stack reconciliation? The helper runs the mapper/crypttab validation, the initramfs rebuild and the GRUB-legacy regeneration in one pass with every component preflight and backup."),
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Reconcile the boot stack.") },
-    // F6 chunk A (plan-missing-home-repair §7): the 21st key joins the
-    // legacy toolSpecs so the round-57 repair-tool order parity stays
-    // green; the WALK-THROUGH and the localized presentation are the named
-    // follow-up (the row runs through the existing display-only refusal:
-    // the capability state first, then the honest frontend-omission
-    // wording — never a re-create action on Etch).
-    { "accounts", "",
+    // F6 chunk B (plan-missing-home-repair §3/§7): the accounts walk-through
+    // lands on the legacy — the row dispatches the interactive walk-through
+    // over the round-102 PROMPT/ANSWER channel (the gpu/kernels template):
+    // the Found block renders from the cached environment evidence, the
+    // backup recovery is offered first whenever a proven source exists, and
+    // every mutation rides the one terminal CONFIRM naming the forensic
+    // verdict.  Never a Full Repair plan stage (D9).
+    { "accounts", "accounts",
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Missing home repair"),
-      QT_TRANSLATE_NOOP("LegacyMainWindow", "Review Evidence"),
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "Repair Missing Homes"),
       QT_TRANSLATE_NOOP("LegacyMainWindow",
-      "Review the account census and the four-rung forensic scan from the "
-      "cached environment evidence: which accounts are missing their home "
-      "directory and what the rollback trail, the Boot Bitch session "
-      "history, the filesystem residue and the journal corroboration say "
-      "about how it went missing. This legacy frontend renders the evidence "
-      "as a diagnostic only; the re-create walk-through is a modern-GUI "
-      "action."),
-      "", QT_TRANSLATE_NOOP("LegacyMainWindow", "Interactive tool - run individually"), false, false, false, 0,
-      QT_TRANSLATE_NOOP("LegacyMainWindow", "Review the missing-home evidence from the cached diagnostics.") },
+      "Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope's skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. "
+      "Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create."),
+      "", QT_TRANSLATE_NOOP("LegacyMainWindow", "Interactive tool - run individually"), true, false, false, 0,
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "Walk through re-creating or recovering the missing user homes.") },
 
 };
 const int toolSpecCount = sizeof(toolSpecs) / sizeof(toolSpecs[0]);
@@ -1098,7 +1094,9 @@ const RepairStageTitle repairStageTitles[] = {
     { "kernels", QT_TRANSLATE_NOOP("LegacyMainWindow", "Kernel repair") },
     { "input-devices", QT_TRANSLATE_NOOP("LegacyMainWindow", "Input device repair") },
     { "network", QT_TRANSLATE_NOOP("LegacyMainWindow", "Network / connectivity repair") },
-    { "numlock", QT_TRANSLATE_NOOP("LegacyMainWindow", "Num Lock at early boot stages") }
+    { "numlock", QT_TRANSLATE_NOOP("LegacyMainWindow", "Num Lock at early boot stages") },
+    // F6 chunk B: the accounts walk-through joins the interactive titles.
+    { "accounts", QT_TRANSLATE_NOOP("LegacyMainWindow", "Missing home repair") }
 };
 const int repairStageTitleCount = sizeof(repairStageTitles) / sizeof(repairStageTitles[0]);
 
@@ -1956,7 +1954,11 @@ const CapabilityNoteSpec capabilityNoteSpecs[] = {
     { "bootstack",
       QT_TRANSLATE_NOOP("LegacyMainWindow", "One guarded pass: mapper/crypttab, initramfs and bootloader") },
     { "numlock",
-      QT_TRANSLATE_NOOP("LegacyMainWindow", "Enables Num Lock at the earliest boot point (the initramfs) and reports the per-stage state") }
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "Enables Num Lock at the earliest boot point (the initramfs) and reports the per-stage state") },
+    // F6 chunk A/B: the accounts capability note (the modern CapabilityChecker
+    // wording, verbatim) — rendered on both capability tables.
+    { "accounts",
+      QT_TRANSLATE_NOOP("LegacyMainWindow", "Detects accounts whose home directory is missing and reports the forensic evidence") }
 };
 const int capabilityNoteSpecCount = sizeof(capabilityNoteSpecs) / sizeof(capabilityNoteSpecs[0]);
 
@@ -3015,14 +3017,16 @@ void LegacyMainWindow::accumulateRepairPlanInvalidation(const ParsedTranscript &
 // Ported from MainWindow::repairToolSerializesBaselineSection: the sections
 // with a helper-side `--evidence` consumer. The legacy helper's
 // store_evidence_baseline accepts exactly kernel, gpu, input, network,
-// display, uki, grub, boot-evidence and report; the individual repair path
-// serializes the gpu baseline as `--evidence gpu` (the helper routes it to
-// GPU_BASELINE_B64, the same store the modern runGpuRepairSession feeds via
-// --gpu-baseline), the input/network sessions as `--evidence input` /
+// display, uki, grub, boot-evidence, environment and report; the individual
+// repair path serializes the gpu baseline as `--evidence gpu` (the helper
+// routes it to GPU_BASELINE_B64, the same store the modern runGpuRepairSession
+// feeds via --gpu-baseline), the input/network sessions as `--evidence input` /
 // `--evidence network` (INPUT_BASELINE_B64 / NETWORK_BASELINE_B64, the same
 // stores the modern runInputDevicesRepairSession/runNetworkRepairSession
-// feed via --input-baseline/--network-baseline), and report has no consumer,
-// so only this set is serialized, exactly like modern.
+// feed via --input-baseline/--network-baseline), the accounts walk-through as
+// `--evidence environment` (ENVIRONMENT_BASELINE_B64, the same store the
+// modern runAccountsRepairSession feeds), and report has no consumer, so
+// only this set is serialized, exactly like modern.
 bool repairToolSerializesBaselineSection(const QString &section)
 {
     return section == QString::fromLatin1("kernel")
@@ -3032,7 +3036,8 @@ bool repairToolSerializesBaselineSection(const QString &section)
         || section == QString::fromLatin1("display")
         || section == QString::fromLatin1("uki")
         || section == QString::fromLatin1("grub")
-        || section == QString::fromLatin1("boot-evidence");
+        || section == QString::fromLatin1("boot-evidence")
+        || section == QString::fromLatin1("environment");
 }
 
 // Ported from MainWindow::splitDiagnosticCapabilityPreamble and extended for
@@ -9756,7 +9761,11 @@ void LegacyMainWindow::refreshCapabilities()
         const QString hostIdentity = QString::fromLatin1("host|")
             + selectedDisk();
         const bool hostEvidenceCached = m_model.hasDiagnostics(toStd(hostIdentity));
-        m_capabilityTable->setNumRows(capabilitySpecCount + 3);
+        // Round 99 + D-C18 + F6 chunk B: the helper-evidence capability rows
+        // (input-devices, numlock, network, accounts) ride the static host
+        // table — the accounts row (the 21st capability key) renders from the
+        // cached `Repair tool accounts:` line like the other three.
+        m_capabilityTable->setNumRows(capabilitySpecCount + 4);
         int outRow = 0;
         for (int row = 0; row < capabilitySpecCount; ++row, ++outRow) {
             const CapabilitySpec &spec = capabilitySpecs[row];
@@ -9831,15 +9840,16 @@ void LegacyMainWindow::refreshCapabilities()
                 installable ? tr("Install")
                             : QString::fromLatin1(kCapabilityActionCell));
             // The GPU row (the "lspci" probe) ends the modern display/GPU
-            // group: the input-devices, numlock and network capability rows
-            // follow it directly (the modern repairToolKeyOrder() order —
-            // the round-99 ordering parity, the D-C18 fleet-leg fix adds
-            // the numlock row).
+            // group: the input-devices, numlock, network and accounts
+            // capability rows follow it directly (the modern
+            // repairToolKeyOrder() order — the round-99 ordering parity, the
+            // D-C18 fleet-leg fix adds the numlock row, F6 chunk B adds the
+            // accounts row).
             if (command == QString::fromLatin1("lspci")) {
-                static const char *const evidenceKeys[3] = {
-                    "input-devices", "numlock", "network"
+                static const char *const evidenceKeys[4] = {
+                    "input-devices", "numlock", "network", "accounts"
                 };
-                for (int e = 0; e < 3; ++e) {
+                for (int e = 0; e < 4; ++e) {
                     // The evidence rows land AFTER the gpu row (the increment
                     // runs before the fill so the first one never overwrites
                     // the gpu row just written at outRow).
@@ -9847,6 +9857,7 @@ void LegacyMainWindow::refreshCapabilities()
                     const QString key = QString::fromLatin1(evidenceKeys[e]);
                     const bool inputRow = e == 0;
                     const bool numlockRow = e == 1;
+                    const bool accountsRow = e == 3;
                     const std::string rawState = m_model.state(toStd(key));
                     std::string reason;
                     const bool capable = hostEvidenceCached
@@ -9884,13 +9895,14 @@ void LegacyMainWindow::refreshCapabilities()
                     // firmware/module piece of an AVAILABLE capability, so the
                     // package is information, not a one-click install).  The
                     // numlock row has no installable side-channel (the modern
-                    // parity: the package cell stays empty).
+                    // parity: the package cell stays empty).  The accounts row
+                    // has none either (its census needs no package).
                     // Round 106 (ITEM 2): the package names the cell for
                     // either suffix; a |unavailable proof lands the honest
                     // not-available caveat in the Notes.
                     QString suggestedPackage;
                     bool sideProvedAvailable = false;
-                    if (!numlockRow) {
+                    if (!numlockRow && !accountsRow) {
                         const std::string sideChannel = m_model.evidence(toStd(
                             inputRow ? QString::fromLatin1("input-installable")
                                      : QString::fromLatin1("network-installable")));
@@ -9907,7 +9919,9 @@ void LegacyMainWindow::refreshCapabilities()
                         inputRow ? tr("Input device repair")
                                  : (numlockRow
                                      ? tr("Num Lock at early boot stages")
-                                     : tr("Network / connectivity repair")));
+                                     : (accountsRow
+                                         ? tr("User accounts / missing home repair")
+                                         : tr("Network / connectivity repair"))));
                     m_capabilityTable->setText(outRow, 1,
                         fromStd(m_model.evidence(toStd(key))));
                     m_capabilityTable->setText(outRow, 2, tr("Host"));
@@ -11061,14 +11075,15 @@ void LegacyMainWindow::runSelectedTool()
                  << legacyBase64Encode(cached);
         }
     }
-    // The GPU, kernel, input-device and network repairs drive the helper's
-    // interactive menus over the PROMPT/ANSWER channel; startCommand reserves
-    // the mode-600 menu-answer file and hands the helper the
+    // The GPU, kernel, input-device, network and accounts repairs drive the
+    // helper's interactive menus over the PROMPT/ANSWER channel; startCommand
+    // reserves the mode-600 menu-answer file and hands the helper the
     // interactive-session environment for these tools only.
     const bool interactive = toolKey == QString::fromLatin1("gpu")
         || toolKey == QString::fromLatin1("kernels")
         || toolKey == QString::fromLatin1("input-devices")
-        || toolKey == QString::fromLatin1("network");
+        || toolKey == QString::fromLatin1("network")
+        || toolKey == QString::fromLatin1("accounts");
     const bool started = startCommand(args, false, tr(spec.title),
                                        false, false, false, false, QString::null,
                                        stage, false, interactive);
@@ -14325,7 +14340,18 @@ const LegacyReasonSpec legacyReasonSpecs[] = {
     { "dnf5-fixbroken-clean", QT_TRANSLATE_NOOP("LegacyMainWindow", "no missing package files were detected; dnf5 check is reported as evidence") },
     { "dnf5-metadata-identical", QT_TRANSLATE_NOOP("LegacyMainWindow", "the dnf5 repository metadata cache is byte-identical") },
     { "filesystem-check-clean", QT_TRANSLATE_NOOP("LegacyMainWindow", "the read-only check reported no errors") },
-    { "package-manager-timeout", QT_TRANSLATE_NOOP("LegacyMainWindow", "the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied") }
+    { "package-manager-timeout", QT_TRANSLATE_NOOP("LegacyMainWindow", "the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied") },
+    // F6 chunk B (plan-missing-home-repair §3): the accounts walk-through's
+    // truthful unchanged terminal reasons — each renders as the per-stage
+    // outcome fragment; nothing is invalidated for any of these.
+    { "accounts-home-now-exists", QT_TRANSLATE_NOOP("LegacyMainWindow", "the home directory %1 now exists in the scope; nothing was changed") },
+    { "accounts-no-home-filesystem", QT_TRANSLATE_NOOP("LegacyMainWindow", "no /home directory exists in the scope; this is a filesystem-class problem, not a missing home") },
+    { "accounts-no-missing-homes", QT_TRANSLATE_NOOP("LegacyMainWindow", "no missing user home remains") },
+    { "accounts-no-backup-source", QT_TRANSLATE_NOOP("LegacyMainWindow", "no proven backup source for the missing home exists") },
+    { "accounts-record-missing", QT_TRANSLATE_NOOP("LegacyMainWindow", "the account record for %1 is no longer present in the scope") },
+    { "accounts-source-vanished", QT_TRANSLATE_NOOP("LegacyMainWindow", "the chosen backup source (%1) no longer contains the missing home") },
+    { "routes-to-home-rollback", QT_TRANSLATE_NOOP("LegacyMainWindow", "the missing home routes to the home snapshot rollback; this walk-through made no changes") },
+    { "user-declined", QT_TRANSLATE_NOOP("LegacyMainWindow", "the confirmation was declined or timed out; nothing was changed") }
 };
 const int legacyReasonSpecCount = sizeof(legacyReasonSpecs) / sizeof(legacyReasonSpecs[0]);
 
@@ -14483,6 +14509,11 @@ const LegacyCapabilityReasonSpec legacyCapabilityReasonSpecs[] = {
     { "unimplemented-backend-stage", QT_TRANSLATE_NOOP("LegacyMainWindow", "Backend %1 has no guarded implementation for stage %2.") },
     { "unresolvable-zfs-root", QT_TRANSLATE_NOOP("LegacyMainWindow", "The running host ZFS root pool is not resolvable (zpool is not installed or the pool is not imported).") },
     { "virtual-gpu-no-discrete-driver", QT_TRANSLATE_NOOP("LegacyMainWindow", "The detected GPU is a virtual/para-virtual display device (Virtio, QEMU/Bochs, Cirrus, VirtualBox, VMware, QXL or Hyper-V) with no discrete driver to swap or rebuild; the GPU driver swap is not available.") },
+    // F6 chunk A (plan-missing-home-repair §1.2): the `accounts` capability
+    // reasons — the probe-based named prerequisites of the account census
+    // (the modern kReasonSpecs wording, verbatim).
+    { "accounts-no-passwd", QT_TRANSLATE_NOOP("LegacyMainWindow", "The selected scope's /etc/passwd is missing or unreadable, so the account census cannot run.") },
+    { "accounts-home-unresolvable", QT_TRANSLATE_NOOP("LegacyMainWindow", "The selected scope's /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.") },
 };
 const int legacyCapabilityReasonSpecCount =
     sizeof(legacyCapabilityReasonSpecs) / sizeof(legacyCapabilityReasonSpecs[0]);
@@ -16573,13 +16604,14 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
     // two legacy-specific rows (LUKS support and process-namespace isolation)
     // plus the helper-evidence capability rows (round 99: input-devices and
     // network; the D-C18 fleet-leg fix adds numlock between them — the modern
-    // repairToolKeyOrder() order) directly after the gpu row, and the
+    // repairToolKeyOrder() order; F6 chunk B adds the accounts row last)
+    // directly after the gpu row, and the
     // disabled Install Missing Support... button with the modern tooltip.
     if (m_capabilityTable) {
         if (m_capabilityTable->numCols() != 7
-            || m_capabilityTable->numRows() != capabilitySpecCount + 3) {
+            || m_capabilityTable->numRows() != capabilitySpecCount + 4) {
             problems->append(QString::fromLatin1(
-                "host capability table is %1x%2, expected 21x7")
+                "host capability table is %1x%2, expected 22x7")
                 .arg(m_capabilityTable->numRows())
                 .arg(m_capabilityTable->numCols()));
             ok = false;
@@ -16598,7 +16630,7 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
             }
             bool unshareRow = false;
             int gpuRow = -1;
-            for (int row = 0; row < capabilitySpecCount + 3; ++row) {
+            for (int row = 0; row < capabilitySpecCount + 4; ++row) {
                 // Round 105 (ITEM 1): the host table is scoped to the running
                 // host — EVERY row's Scope cell must read "Host" (the mixed
                 // Host/Target/Host+Target scope display is the round-105 bug).
@@ -16680,7 +16712,9 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
                 || m_capabilityTable->text(gpuRow + 2, 0)
                     != QString::fromLatin1("Num Lock at early boot stages")
                 || m_capabilityTable->text(gpuRow + 3, 0)
-                    != QString::fromLatin1("Network / connectivity repair")) {
+                    != QString::fromLatin1("Network / connectivity repair")
+                || m_capabilityTable->text(gpuRow + 4, 0)
+                    != QString::fromLatin1("User accounts / missing home repair")) {
                 QString dump;
                 for (int dRow = 0; dRow < m_capabilityTable->numRows(); ++dRow) {
                     dump += QString::fromLatin1("[%1:'%2'] ")
@@ -16688,7 +16722,7 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
                         .arg(m_capabilityTable->text(dRow, 0).left(24));
                 }
                 problems->append(QString::fromLatin1(
-                    "input/numlock/network capability rows are not in the "
+                    "input/numlock/network/accounts capability rows are not in the "
                     "modern order directly after the gpu row (gpuRow=%1 rows: %2)")
                     .arg(gpuRow).arg(dump));
                 ok = false;
@@ -17898,9 +17932,12 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
     // with the interactive button text and the plan status names the
     // interactive-tool state; when it is unavailable the gating reason is
     // capability-derived, never the removed round-99 display-only wording.
+    // F6 chunk B: the accounts row joins the same shape (the walk-through
+    // dispatch, the interactive button text and the plan status).
     {
         int inputRow = -1;
         int networkRow = -1;
+        int accountsRow = -1;
         int rowIndex = 0;
         for (QListViewItem *row = m_toolList->firstChild(); row;
              row = row->nextSibling(), ++rowIndex) {
@@ -17909,18 +17946,23 @@ bool LegacyMainWindow::verifySmokeControls(QString *problems)
             } else if (row->text(0)
                        == QString::fromLatin1("Network / connectivity repair")) {
                 networkRow = rowIndex;
+            } else if (row->text(0) == QString::fromLatin1("Missing home repair")) {
+                accountsRow = rowIndex;
             }
         }
-        if (inputRow < 0 || networkRow < 0) {
+        if (inputRow < 0 || networkRow < 0 || accountsRow < 0) {
             problems->append(QString::fromLatin1(
-                "tool list rows missing (input-devices/network)"));
+                "tool list rows missing (input-devices/network/accounts)"));
             ok = false;
         }
-        for (int toolRow = 0; toolRow < 2; ++toolRow) {
-            const int row = toolRow == 0 ? inputRow : networkRow;
-            const char *key = toolRow == 0 ? "input-devices" : "network";
+        for (int toolRow = 0; toolRow < 3; ++toolRow) {
+            const int row = toolRow == 0 ? inputRow
+                : (toolRow == 1 ? networkRow : accountsRow);
+            const char *key = toolRow == 0 ? "input-devices"
+                : (toolRow == 1 ? "network" : "accounts");
             const char *buttonText =
-                toolRow == 0 ? "Repair input devices" : "Repair network";
+                toolRow == 0 ? "Repair input devices"
+                : (toolRow == 1 ? "Repair network" : "Repair Missing Homes");
             if (row < 0) {
                 continue;
             }

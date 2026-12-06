@@ -2,7 +2,7 @@
 <!DOCTYPE TS>
 <TS language="fi">
 <context>
-    <name>LegacyMainWindow</name>
+    <name></name>
     <message>
         <source>%1 is missing.</source>
         <translation>%1 puuttuu.</translation>
@@ -109,7 +109,7 @@
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Selaa korjatun järjestelmän kansioita vain lukea ja vaihe valittu kansio.</translation>
+        <translation>Selaa korjatun järjestelmän kansioita vain luku -tilassa ja valitse haluamasi kansio.</translation>
     </message>
     <message>
         <source>Btrfs status</source>
@@ -150,6 +150,14 @@
     <message>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Valitse ytimen korjaustoiminto todisteista.</translation>
+    </message>
+    <message>
+        <source>Choose a network repair action from the evidence.</source>
+        <translation>Valitse verkon korjaustoiminto todisteista.</translation>
+    </message>
+    <message>
+        <source>Choose an input device repair action from the evidence.</source>
+        <translation>Valitse syöttölaitteen korjaustoiminto todisteista.</translation>
     </message>
     <message>
         <source>Chroot repair</source>
@@ -224,8 +232,8 @@
         <translation>Debian-perhe initramfs -apulainen</translation>
     </message>
     <message>
-        <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Rakentaa uudelleen initramfs-vedokset asennetuille kerneleille</translation>
+        <source>Detects accounts whose home directory is missing and reports the forensic evidence</source>
+        <translation>Havaitsee tilit, joiden kotihakemisto puuttuu ja raportoi rikosteknisistä todisteista</translation>
     </message>
     <message>
         <source>Device discovery</source>
@@ -270,6 +278,10 @@
     <message>
         <source>Environment validation</source>
         <translation>Ympäristön validointi</translation>
+    </message>
+    <message>
+        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
+        <translation>Näyttövetoinen GPU-ohjainkorjaus auttajamme interaktiivisella valikolla</translation>
     </message>
     <message>
         <source>Fedora uses rpm/dnf; dpkg configuration is not available.</source>
@@ -364,6 +376,14 @@
         <translation>Initramfs-varmennus</translation>
     </message>
     <message>
+        <source>Input device repair</source>
+        <translation>Syöttölaitteen korjaus</translation>
+    </message>
+    <message>
+        <source>Input devices / keyboard</source>
+        <translation>Syöttölaitteet / näppäimistö</translation>
+    </message>
+    <message>
         <source>Inspects EFI/UKI evidence; unavailable on this legacy BIOS frontend with the helper&apos;s probe reason.</source>
         <translation>Tarkkailee EFI/UKI-todisteita; ei saatavilla tästä vanhasta BIOS-etulinjasta auttajan luotaimen syyllä.</translation>
     </message>
@@ -378,6 +398,10 @@
     <message>
         <source>Kernel / initramfs</source>
         <translation>Ytimen / initramfs</translation>
+    </message>
+    <message>
+        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
+        <translation>kernel:n poisto, puhdistus ja asennus ajavat auttimen interaktiivisen valikon läpi; mitään ei poisteta tai muuteta ennen kuin valitset toimen ja vahvistat sen</translation>
     </message>
     <message>
         <source>Kernel repair</source>
@@ -405,11 +429,15 @@
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Tee oletus</translation>
+        <translation>Oletus</translation>
     </message>
     <message>
         <source>Mapper status</source>
         <translation>Mapper- tila</translation>
+    </message>
+    <message>
+        <source>Missing home repair</source>
+        <translation>Puuttuu kodinkorjaus</translation>
     </message>
     <message>
         <source>Mount inspection</source>
@@ -422,6 +450,14 @@
     <message>
         <source>Neither grub-mkconfig nor update-grub is installed in the target system.</source>
         <translation>Kohdejärjestelmään ei ole asennettu grub-mkconfig:ää eikä update-grub:ää.</translation>
+    </message>
+    <message>
+        <source>Network / connectivity</source>
+        <translation>Verkko/yhteydet</translation>
+    </message>
+    <message>
+        <source>Network / connectivity repair</source>
+        <translation>Verkko/liitettävyyskorjaus</translation>
     </message>
     <message>
         <source>No</source>
@@ -521,7 +557,7 @@
     </message>
     <message>
         <source>OK</source>
-        <translation>Selvä.</translation>
+        <translation>Selvä</translation>
     </message>
     <message>
         <source>Offline systemd repair</source>
@@ -554,14 +590,6 @@
     <message>
         <source>Process namespace isolation</source>
         <translation>Prosessin nimiavaruuden eristäminen</translation>
-    </message>
-    <message>
-        <source>Kernel removal, cleanup and install run through the helper&apos;s interactive menu; nothing is removed or modified until you pick an action and confirm it</source>
-        <translation>kernel:n poisto, puhdistus ja asennus ajavat auttimen interaktiivisen valikon läpi; mitään ei poisteta tai muuteta ennen kuin valitset toimen ja vahvistat sen</translation>
-    </message>
-    <message>
-        <source>Evidence-driven GPU driver repair through the helper&apos;s interactive menu</source>
-        <translation>Näyttövetoinen GPU-ohjainkorjaus auttajamme interaktiivisella valikolla</translation>
     </message>
     <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
@@ -630,6 +658,10 @@
     <message>
         <source>Rebuilds out-of-tree kernel modules; required only when the system uses a module build system</source>
         <translation>Rakentaa uudelleen kernel-puun ulkopuoliset moduulit; vaaditaan vain, kun järjestelmä käyttää moduulien rakennusjärjestelmää.</translation>
+    </message>
+    <message>
+        <source>Rebuilds the initramfs images for the installed kernels</source>
+        <translation>Rakentaa uudelleen initramfs-vedokset asennetuille kerneleille</translation>
     </message>
     <message>
         <source>Reconcile Boot Stack</source>
@@ -716,6 +748,10 @@
         <translation>Korjaa GPU-ajuri</translation>
     </message>
     <message>
+        <source>Repair Missing Homes</source>
+        <translation>Korjaa kadonneet kodit</translation>
+    </message>
+    <message>
         <source>Repair broken dependencies</source>
         <translation>Korjaa rikkinäiset riippuvuudet</translation>
     </message>
@@ -732,8 +768,16 @@
         <translation>Korjaa tiedostojärjestelmän virheet (lukea vain tarkistaa ensin)</translation>
     </message>
     <message>
+        <source>Repair input devices</source>
+        <translation>Korjaa syöttölaitteet</translation>
+    </message>
+    <message>
         <source>Repair kernels</source>
         <translation>Korjaamon siemenet</translation>
+    </message>
+    <message>
+        <source>Repair network</source>
+        <translation>Korjausverkko</translation>
     </message>
     <message>
         <source>Repair package dependencies in the selected repair system after the mandatory safety preflight. This maps directly to Settings -&gt; Repair broken package dependencies.</source>
@@ -832,8 +876,16 @@
         <translation>Tarkistaa konfiguroidun näytönhallinnan ja viimeaikaiset käynnistystodisteet aloittamatta käyttöliittymää.</translation>
     </message>
     <message>
+        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
+        <translation>Arvostelee sisääntulolaite pino: havaittu näppäimistö/hiiri/kosketuslevy laitteet ja luokat, ladattu, sisäänrakennettu, saatavilla ja mustalla listalla HID / Keyboard kernel moduulit, bussiohjain tila, näppäimistön layboard layout, initramfs inclusion ja rakennettu kuva näppäimistömoduulin todiste LUKS avata nopeasti, sekä viimeaikaiset käynnistystodisteet.</translation>
+    </message>
+    <message>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
         <translation>Tarkistaa ytimen GPU-ajuri: Havaittu laitteisto, ladatut ja mustalla listalla moduulit, asennetut ohjainpaketit, odotettu kuljettaja, per-ydin DKMS rakentaa tilan, kuinka pitkälle tämä käynnistys saavuttaa ja toimii päiväkirjan ajuri virheitä.</translation>
+    </message>
+    <message>
+        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
+        <translation>Tarkistaa verkkopino: havaittu config backend, adapterit ja niiden sidottu ajurit / moduulit, musta lista ja firmware tila, ja käynnissä isäntä reitti, DNS ja rajoittaa saavutettavissa näyttö, muuttamatta mitään.</translation>
     </message>
     <message>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
@@ -1012,6 +1064,14 @@
         <translation>Valitun soveltamisalan juuria, /boot-, ESP- ja /home-tiedostojärjestelmiä ei voitu ratkaista.</translation>
     </message>
     <message>
+        <source>The selected scope&apos;s /etc/passwd is missing or unreadable, so the account census cannot run.</source>
+        <translation>Valitun soveltamisalan /etc/passwd puuttuu tai on lukukelvoton, joten tilinlaskentaa ei voi suorittaa.</translation>
+    </message>
+    <message>
+        <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
+        <translation>Valitun sovelluksen /home:ää ei voida ratkaista sen asennetun ulkoasun avulla (sen fstab-merkintää ei ole asennettu), joten tilinlaskenta lukisi tyhjän liittymäpisteen väärin.</translation>
+    </message>
+    <message>
         <source>The syslinux package is not installed according to the detected package manager.</source>
         <translation>syslinux-pakettia ei ole asennettu havaitun paketinhallinnan mukaisesti.</translation>
     </message>
@@ -1112,6 +1172,10 @@
         <translation>Käytetään uudelleen rakennetussa ytimen kuvassa olevan ytimen todentamiseen</translation>
     </message>
     <message>
+        <source>User accounts / missing home repair</source>
+        <translation>Käyttäjätilit / puuttuva kotikorjaus</translation>
+    </message>
+    <message>
         <source>Validate</source>
         <translation>Validointi</translation>
     </message>
@@ -1120,8 +1184,24 @@
         <translation>Validointiympäristö</translation>
     </message>
     <message>
+        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
+        <translation>Käy läpi todisteisiin perustuva interaktiivinen istunto näppäimistön, hiiren ja kosketuslevyn syötteen korjaamiseksi; valikko mukautuu diagnostiikkatodisteisiin, jokainen toiminto tarkistetaan uudelleen tässä ikkunassa ennen seuraavaa vaihtoehtoa, ja suojatut vaiheet kattavat ajurit, moduulit, laiteohjelmistot, mustalistat, HID-varavaihtoehdon ja initramfs-näppäimistömoduulit.</translation>
+    </message>
+    <message>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Kävele näyttö-ohjatulla interaktiivisella sessiolla korjataksesi GPU-ajurin; valikko mukautuu diagnostiseen näyttöön, jokainen vartioitu vaihe tarkistetaan tässä ikkunassa uudelleen ennen seuraavaa vaihtoehtoa, ja yhden boot nomodeset varalla pitää konsolin tavoitettavissa rikki kuljettaja.</translation>
+    </message>
+    <message>
+        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
+        <translation>Kävele näyttöön perustuva interaktiivinen istunto verkkopinon korjaamiseksi; valikko mukautuu diagnostiseen näyttöön, jokainen toiminto tarkistetaan tässä ikkunassa ennen seuraavaa vaihtoehtoa, ja vartioidut vaiheet kattavat ajurit, moduulit, laitteistot, mustat listat, initramfs NIC-moduulit, osoite, reitit ja DNS. Live-yhteyden muutokset eivät koskaan koske oletusreittiä pitävää käyttöliittymää.</translation>
+    </message>
+    <message>
+        <source>Walk through re-creating or recovering the missing user homes.</source>
+        <translation>Kävele läpi luoda uudelleen tai palauttaa puuttuvat käyttäjäkotia.</translation>
+    </message>
+    <message>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Kävele puuttuvan kotikorjauksen läpi rikosteknisen todistusaineiston kanssa näytöllä: jokainen tili, jonka kotihakemisto puuttuu, luodaan uudelleen soveltamisalan luurankomallista, jossa on oikea omistusoikeus, tai palautetaan todistetulta varmuuskopiointilähteeltä (kotikuva tai varauksen mitätöintipiste), kun sellainen on olemassa. Mitään ei luoda tai kopioida ennen kuin olet vahvistanut tarkan muutoksen, ja Boot Bitch-käännös osoittaa syy reitit kotiin rollback sijaan sokea uudelleenluoda.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -1197,7 +1277,7 @@
     </message>
     <message>
         <source>fstab</source>
-        <translation>fvab</translation>
+        <translation>fstab</translation>
     </message>
     <message>
         <source>graphical.target is missing from the target.</source>
@@ -1256,8 +1336,20 @@
         <translation>mkinitfs ei ole asennettu kohdejärjestelmään.</translation>
     </message>
     <message>
+        <source>no /home directory exists in the scope; this is a filesystem-class problem, not a missing home</source>
+        <translation>Laajuudessa ei ole /home-hakemistoa; tämä on tiedostojärjestelmäluokan ongelma, ei puuttuva koti</translation>
+    </message>
+    <message>
         <source>no missing package files were detected; dnf5 check is reported as evidence</source>
         <translation>puuttuvia pakettitiedostoja ei havaittu; dnf5-tarkistus ilmoitetaan todisteena</translation>
+    </message>
+    <message>
+        <source>no missing user home remains</source>
+        <translation>ei puuttuvia käyttäjäkodin jäänteitä</translation>
+    </message>
+    <message>
+        <source>no proven backup source for the missing home exists</source>
+        <translation>kadonneelle kodille ei ole todistettu varalähdettä</translation>
     </message>
     <message>
         <source>pacman is not installed in the target.</source>
@@ -1328,8 +1420,16 @@
         <translation>lukuavain apurin vianmääritys</translation>
     </message>
     <message>
+        <source>read-only input device and initramfs keyboard inspection</source>
+        <translation>vain luku -syöttölaitteen ja initramfs-näppäimistön tarkastus</translation>
+    </message>
+    <message>
         <source>read-only kernel and initramfs inspection</source>
         <translation>vain luku -kernel- ja initramfs-tarkastus</translation>
+    </message>
+    <message>
+        <source>read-only network adapter and connectivity inspection</source>
+        <translation>lukuavain verkkosovitin ja liitäntöjen tarkastus</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1356,6 +1456,18 @@
         <translation>OpenRC- oletusjuoksutaso on jo käytössä %1</translation>
     </message>
     <message>
+        <source>the account record for %1 is no longer present in the scope</source>
+        <translation>%1:n tiliote ei enää kuulu soveltamisalaan</translation>
+    </message>
+    <message>
+        <source>the chosen backup source (%1) no longer contains the missing home</source>
+        <translation>valittu varalähde (%1) ei enää sisällä kadonnutta kotia</translation>
+    </message>
+    <message>
+        <source>the confirmation was declined or timed out; nothing was changed</source>
+        <translation>vahvistus on hylätty tai aikaistettu; mikään ei muuttunut</translation>
+    </message>
+    <message>
         <source>the display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash)</source>
         <translation>näytönhallinan asetukset ovat jo oikeat, mutta viimeinen saapas pysähtyi tekstikonsoliin (näytönhallinta ei käynnistynyt); vika on todennäköisesti muualla (kuljettaja tai käyttövirhe)</translation>
     </message>
@@ -1364,8 +1476,16 @@
         <translation>dnnf5-tiedoston metatietovälimuisti on tavu-identtinen</translation>
     </message>
     <message>
+        <source>the home directory %1 now exists in the scope; nothing was changed</source>
+        <translation>kotihakemisto %1 on nyt olemassa soveltamisalan; mitään ei muutettu</translation>
+    </message>
+    <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
         <translation>Perinteinen Frontend paljastaa vain lukutiedostojen järjestelmän tarkistus; laitekohtainen korjaus ei ole kytketty tällä rintamalla (vika suljettu)</translation>
+    </message>
+    <message>
+        <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
+        <translation>kodin kadonneet reitit kotikuvaan: tämä läpikäynti ei muuttanut tilannetta</translation>
     </message>
     <message>
         <source>the package manager did not respond within the safety limit while %1 and was stopped; no package change was applied</source>
@@ -1398,62 +1518,6 @@
     <message>
         <source>validation is read-only</source>
         <translation>validointi on vain luettavissa</translation>
-    </message>
-    <message>
-        <source>Input devices / keyboard</source>
-        <translation>Syöttölaitteet / näppäimistö</translation>
-    </message>
-    <message>
-        <source>Network / connectivity</source>
-        <translation>Verkko/yhteydet</translation>
-    </message>
-    <message>
-        <source>Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence.</source>
-        <translation>Arvostelee sisääntulolaite pino: havaittu näppäimistö/hiiri/kosketuslevy laitteet ja luokat, ladattu, sisäänrakennettu, saatavilla ja mustalla listalla HID / Keyboard kernel moduulit, bussiohjain tila, näppäimistön layboard layout, initramfs inclusion ja rakennettu kuva näppäimistömoduulin todiste LUKS avata nopeasti, sekä viimeaikaiset käynnistystodisteet.</translation>
-    </message>
-    <message>
-        <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Tarkistaa verkkopino: havaittu config backend, adapterit ja niiden sidottu ajurit / moduulit, musta lista ja firmware tila, ja käynnissä isäntä reitti, DNS ja rajoittaa saavutettavissa näyttö, muuttamatta mitään.</translation>
-    </message>
-    <message>
-        <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>vain luku -syöttölaitteen ja initramfs-näppäimistön tarkastus</translation>
-    </message>
-    <message>
-        <source>read-only network adapter and connectivity inspection</source>
-        <translation>lukuavain verkkosovitin ja liitäntöjen tarkastus</translation>
-    </message>
-    <message>
-        <source>Input device repair</source>
-        <translation>Syöttölaitteen korjaus</translation>
-    </message>
-    <message>
-        <source>Repair input devices</source>
-        <translation>Korjaa syöttölaitteet</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>Käy läpi todisteisiin perustuva interaktiivinen istunto näppäimistön, hiiren ja kosketuslevyn syötteen korjaamiseksi; valikko mukautuu diagnostiikkatodisteisiin, jokainen toiminto tarkistetaan uudelleen tässä ikkunassa ennen seuraavaa vaihtoehtoa, ja suojatut vaiheet kattavat ajurit, moduulit, laiteohjelmistot, mustalistat, HID-varavaihtoehdon ja initramfs-näppäimistömoduulit.</translation>
-    </message>
-    <message>
-        <source>Choose an input device repair action from the evidence.</source>
-        <translation>Valitse syöttölaitteen korjaustoiminto todisteista.</translation>
-    </message>
-    <message>
-        <source>Network / connectivity repair</source>
-        <translation>Verkko/liitettävyyskorjaus</translation>
-    </message>
-    <message>
-        <source>Repair network</source>
-        <translation>Korjausverkko</translation>
-    </message>
-    <message>
-        <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>Kävele näyttöön perustuva interaktiivinen istunto verkkopinon korjaamiseksi; valikko mukautuu diagnostiseen näyttöön, jokainen toiminto tarkistetaan tässä ikkunassa ennen seuraavaa vaihtoehtoa, ja vartioidut vaiheet kattavat ajurit, moduulit, laitteistot, mustat listat, initramfs NIC-moduulit, osoite, reitit ja DNS. Live-yhteyden muutokset eivät koskaan koske oletusreittiä pitävää käyttöliittymää.</translation>
-    </message>
-    <message>
-        <source>Choose a network repair action from the evidence.</source>
-        <translation>Valitse verkon korjaustoiminto todisteista.</translation>
     </message>
 </context>
 <context>
@@ -1901,7 +1965,7 @@ Anna %2:n (sudo) salasana. Sitä käytetään vain tähän sudo-tunnistukseen, l
     </message>
     <message>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
-        <translation>Selaa korjatun järjestelmän kansioita vain lukea ja vaihe valittu kansio.</translation>
+        <translation>Selaa korjatun järjestelmän kansioita vain luku -tilassa ja valitse haluamasi kansio.</translation>
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
@@ -2117,7 +2181,7 @@ Anna %2:n (sudo) salasana. Sitä käytetään vain tähän sudo-tunnistukseen, l
     </message>
     <message>
         <source>Copy and Verify</source>
-        <translation>Kopioi ja varmista</translation>
+        <translation>Kopioi</translation>
     </message>
     <message>
         <source>Copy and verify files in either direction through the guarded helper (cp -a plus ownership restoration and a per-file byte-compare). The helper&apos;s file-copy probe gates the controls and keeps the direction and path containment checks.</source>
@@ -2671,7 +2735,7 @@ Auttaja itse tarkistaa uudelleen, että valitut levyn taustat /, /boot ja /boot/
     </message>
     <message>
         <source>Make Default</source>
-        <translation>Tee oletus</translation>
+        <translation>Oletus</translation>
     </message>
     <message>
         <source>Make Default is a running-host action on this frontend; enter Host Maintenance first.</source>
@@ -2939,7 +3003,7 @@ Lehdistölle Authorize on Systems or Repair välilehden perustaa istunnon, tai s
     </message>
     <message>
         <source>OK</source>
-        <translation>Selvä.</translation>
+        <translation>Selvä</translation>
     </message>
     <message>
         <source>Offline commands run one at a time in a fresh chroot and cannot answer interactive prompts (apt-get -y upgrade works). Host-shell commands run directly on the running host. The helper&apos;s probe lines gate the command field; the exact reason appears in the tooltip.</source>
@@ -3031,7 +3095,7 @@ Lehdistölle Authorize on Systems or Repair välilehden perustaa istunnon, tai s
     </message>
     <message>
         <source>Preview Changes</source>
-        <translation>Esikatselumuutokset</translation>
+        <translation>Esikatselu</translation>
     </message>
     <message>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this session.</source>
@@ -3259,7 +3323,7 @@ Lehdistölle Authorize on Systems or Repair välilehden perustaa istunnon, tai s
     </message>
     <message>
         <source>Run Diagnostic</source>
-        <translation>Suorita diagnostiikka</translation>
+        <translation>Diagnostiikka</translation>
     </message>
     <message>
         <source>Run Diagnostic - %1</source>
@@ -3275,7 +3339,7 @@ Lehdistölle Authorize on Systems or Repair välilehden perustaa istunnon, tai s
     </message>
     <message>
         <source>Run Full Repair</source>
-        <translation>Suorita koko korjaus</translation>
+        <translation>Täysi korjaus</translation>
     </message>
     <message>
         <source>Run Repair</source>
@@ -3283,7 +3347,7 @@ Lehdistölle Authorize on Systems or Repair välilehden perustaa istunnon, tai s
     </message>
     <message>
         <source>Run Tool</source>
-        <translation>Suorita työkalu</translation>
+        <translation>Suorita</translation>
     </message>
     <message>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot and cannot answer interactive prompts; use non-interactive flags such as apt-get -y upgrade. Output is kept in this window and in the application log.</source>
@@ -3547,7 +3611,7 @@ Auttaja pitää ajoaikansa ennen lentoa; komentoa käytetään yhtenä argumentt
     </message>
     <message>
         <source>Selected drive details</source>
-        <translation>Valitut aseman tiedot</translation>
+        <translation>Valitun aseman yksityiskohdat</translation>
     </message>
     <message>
         <source>Selected tool</source>
@@ -4725,11 +4789,11 @@ Komentoa ei aloitettu.</translation>
     </message>
     <message>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
-        <translation>Valittu korjaustiedostojärjestelmä on liitetty vain luku -tilassa koko selausistunnon ajaksi. Liitos vapautetaan, kun selain sulkeutuu; isännän tiedostojärjestelmää ei koskaan käytetä kansiopuuna.</translation>
+        <translation>Valittu korjaustiedostojärjestelmä on liitetty vain luku -tilassa koko selausistunnon ajaksi. Liitäntä vapautetaan, kun selain sulkeutuu; isäntätiedostojärjestelmää ei koskaan käytetä kansiopuuna.</translation>
     </message>
     <message>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
-        <translation>Korjattua järjestelmäkansiota ei voitu lukea. Tarkista lokit auttajan virheen varalta.</translation>
+        <translation>Korjatun järjestelmän kansiota ei voitu lukea. Tarkista lokeista apuohjelman virhe.</translation>
     </message>
 </context>
 </TS>
