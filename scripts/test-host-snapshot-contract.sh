@@ -1396,12 +1396,32 @@ grep -Fqx 'reason:no-home-snapshot-store' <<<"$home_state_nostore" \
     || { echo 'FAIL: the home store-state probe did not name the missing store' >&2; printf '%s\n' "$home_state_nostore" >&2; exit 1; }
 # Round 230 (F1, the pair completion): a PLAIN-DIRECTORY home store
 # mountpoint (the config present, the store path not a subvolume) reports
-# the honest plain-dir state, never a lying ok.
+# the honest plain-dir state, never a lying ok.  The mountpoint's own
+# three-way proof is pinned to the not-a-subvolume answer (the same
+# FAKE_SUBVOL_SHOW_FAIL_PATH seam the root fixture uses) so the REAL
+# re-proof runs behaviorally.
 build_home_host_fixture
 mkdir -p "$sandbox/home"/.snapshots
-home_state_plain="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_CONFIG_RC=0; FAKE_NO_RUNNING_HOME_STORE=1; FAKE_HOME_STORE_MOUNT_PRESENT=1; snapshot_home_store_state')"
+home_state_plain="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/home"/.snapshots \
+    run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_CONFIG_RC=0; FAKE_NO_RUNNING_HOME_STORE=1; FAKE_HOME_STORE_MOUNT_PRESENT=1; snapshot_home_store_state')"
 grep -Fqx 'reason:snapshot-store-plain-dir' <<<"$home_state_plain" \
     || { echo 'FAIL: the plain-directory home store did not report the honest plain-dir state' >&2; printf '%s\n' "$home_state_plain" >&2; exit 1; }
+# S7-1 (the seventh-pass boundary): the home twin's three-way proof — a
+# host btrfs that RESOLVES but cannot EXECUTE (exit 126, the
+# foreign/non-executable class) reports the honest `unknown`, never a
+# plain-dir verdict on an unprovable store.  The A/B control proves the
+# discriminator is the exec-failing tool alone (the pinned not-a-subvolume
+# above stays plain-dir; the executable tool keeps the subvolume ok).
+mkdir -p "$sandbox/brokenbin"
+cat > "$sandbox/brokenbin/btrfs" <<'MOCK'
+#!/usr/bin/env bash
+exit 126
+MOCK
+chmod +x "$sandbox/brokenbin/btrfs"
+home_state_execfail="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/home"/.snapshots \
+    run_harness 'RUNNING_HOST_MODE=1; PATH="'"$sandbox/brokenbin"':$PATH"; export PATH; FAKE_HOME_CONFIG_RC=0; FAKE_NO_RUNNING_HOME_STORE=1; FAKE_HOME_STORE_MOUNT_PRESENT=1; snapshot_home_store_state')"
+grep -Fqx 'unknown' <<<"$home_state_execfail" \
+    || { echo 'FAIL: S7-1 — the home store-state twin reported a plain-dir verdict through the exec-failing tool' >&2; printf '%s\n' "$home_state_execfail" >&2; exit 1; }
 
 # ---------------------------------------------------------------------------
 # 2k. Round 230 (F1/F2 — the adversarial follow-up): the SUBVOLUME-PROOF
@@ -1423,6 +1443,52 @@ grep -Fqx 'reason:snapshot-store-plain-dir' <<<"$root_state_plain" \
 root_state_ok_2="$(run_harness "RUNNING_HOST_MODE=1; snapshot_root_store_state \"$sandbox/root-fixture\"")"
 grep -Fqx 'ok' <<<"$root_state_ok_2" \
     || { echo 'FAIL: the subvolume store shape no longer reports ok' >&2; printf '%s\n' "$root_state_ok_2" >&2; exit 1; }
+
+# 2k-1b (S7-1, the seventh-pass boundary): the THREE-way proof on the
+# pre-CONFIRM shape + the diagnostic store-state — a scope btrfs that
+# RESOLVES but cannot EXECUTE (exit 126, the foreign/non-executable class)
+# on a REAL store yields dir-unverified / unknown, never a plain-dir
+# verdict.  The A/B controls prove the discriminator is the exec-failing
+# tool alone: the tool-less shape is dir-unverified, the executable tool
+# proves the subvolume.
+rm -rf -- "$sandbox/s71-root"
+mkdir -p "$sandbox/s71-root/etc/snapper/configs" "$sandbox/s71-root/.snapshots/1/snapshot"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/s71-root/etc/snapper/configs/root"
+printf '<snapshot><type>single</type></snapshot>\n' > "$sandbox/s71-root/.snapshots/1/info.xml"
+printf 'user data\n' > "$sandbox/s71-root/.snapshots/1/snapshot/keep-me"
+mkdir -p "$sandbox/s71-root/usr/sbin"
+printf '#!/bin/sh\nexit 126\n' > "$sandbox/s71-root/usr/sbin/btrfs"
+chmod +x "$sandbox/s71-root/usr/sbin/btrfs"
+s71_env='RUNNING_HOST_MODE=0; TARGET_ROOT="'"$sandbox/s71-root"'";'
+s71_shape="$(run_harness "$s71_env snapshot_store_shape \"\$TARGET_ROOT/.snapshots\"")"
+grep -Fqx 'dir-unverified' <<<"$s71_shape" \
+    || { echo 'FAIL: S7-1 — the shape verdict on a real store + exec-failing scope tool is not dir-unverified' >&2; printf '%s\n' "$s71_shape" >&2; exit 1; }
+s71_preflight="$(run_harness "$s71_env snapshot_store_plain_dir_preflight \"\$TARGET_ROOT\"; echo preflight-rc=\$?")"
+grep -Fqx 'preflight-rc=0' <<<"$s71_preflight" \
+    || { echo 'FAIL: S7-1 — the pre-CONFIRM preflight refused a real store through the exec-failing tool' >&2; printf '%s\n' "$s71_preflight" >&2; exit 1; }
+grep -Fqx 'SNAPSHOT_STORE_SHAPE=dir-unverified' < <(run_harness "$s71_env snapshot_store_plain_dir_preflight \"\$TARGET_ROOT\"; printf 'SNAPSHOT_STORE_SHAPE=%s\n' \"\$SNAPSHOT_STORE_SHAPE\"") \
+    || { echo 'FAIL: S7-1 — the preflight did not publish the dir-unverified verdict' >&2; exit 1; }
+if grep -Fq 'reason:snapshot-store-plain-dir' <<<"$s71_preflight"; then
+    echo 'FAIL: S7-1 — the preflight emitted the plain-dir refusal through the exec-failing tool' >&2
+    printf '%s\n' "$s71_preflight" >&2
+    exit 1
+fi
+s71_state="$(run_harness "$s71_env snapshot_root_store_state \"\$TARGET_ROOT\"")"
+grep -Fqx 'unknown' <<<"$s71_state" \
+    || { echo 'FAIL: S7-1 — the diagnostic store-state is not the honest unknown on the exec-failing tool' >&2; printf '%s\n' "$s71_state" >&2; exit 1; }
+# Control A: the tool-less target keeps dir-unverified (the shape does not
+# regress to a plain-dir verdict without the tool).
+rm -f -- "$sandbox/s71-root/usr/sbin/btrfs"
+s71_tool_less="$(run_harness "$s71_env snapshot_store_shape \"\$TARGET_ROOT/.snapshots\"")"
+grep -Fqx 'dir-unverified' <<<"$s71_tool_less" \
+    || { echo 'FAIL: S7-1 control — the tool-less shape is not dir-unverified' >&2; printf '%s\n' "$s71_tool_less" >&2; exit 1; }
+# Control B: the executable target tool proves the subvolume.
+install_target_btrfs_stub "$sandbox/s71-root"
+s71_exec="$(run_harness "$s71_env snapshot_store_shape \"\$TARGET_ROOT/.snapshots\"")"
+grep -Fqx 'subvolume' <<<"$s71_exec" \
+    || { echo 'FAIL: S7-1 control — the executable-tool shape is not subvolume' >&2; printf '%s\n' "$s71_exec" >&2; exit 1; }
+[[ -f "$sandbox/s71-root/.snapshots/1/snapshot/keep-me" ]] \
+    || { echo 'FAIL: S7-1 — the real store was disturbed by the shape probes' >&2; exit 1; }
 
 # 2k-2 (F1, the auto-enable replacement): a config with an EMPTY
 # plain-directory store routes the mutation core through the replacement —
@@ -1598,9 +1664,49 @@ rm -f -- "$sandbox/etc-snapper/home"
 # harness's mockbin PATH always carries the btrfs mock — the state probe must
 # see the honest tool-less environment).
 mkdir -p "$sandbox/nobtrfs"
-for t in bash env grep sed find head cut sort tr date cp mv rm mkdir printf dirname basename uname cat echo true false id wc sleep tee awk; do
+for t in bash env grep sed find head cut sort tr date cp mv rm mkdir printf dirname basename uname cat echo true false id wc sleep tee awk base64; do
     r=$(command -v "$t") && ln -sf "$r" "$sandbox/nobtrfs/$t"
 done
+
+# 2k-1c (S7-2, the seventh-pass inventory boundary): the inventory bodies
+# resolve the TOP-LEVEL scope tool — a host-tool-less session with a
+# target tool present still enumerates the root store, the home sibling
+# store and the rollback undo point (3 rows), the sibling authority
+# resolves, and the undo row keeps the proven-root status (the
+# classification never degrades through a missing bare host btrfs).  The
+# A/B control proves the host-tool-present shape stays identical.
+rm -rf -- "$sandbox/s72-top" "$sandbox/s72-root"
+mkdir -p "$sandbox/s72-top/@.snapshots/7/snapshot/etc" \
+         "$sandbox/s72-top/@home-snapshots/3/snapshot" \
+         "$sandbox/s72-top/@rollback-before-20261203-101010/etc"
+printf '<snapshot><type>single</type></snapshot>\n' > "$sandbox/s72-top/@.snapshots/7/info.xml"
+printf '<snapshot><type>single</type></snapshot>\n' > "$sandbox/s72-top/@home-snapshots/3/info.xml"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/s72-top/@.snapshots/7/snapshot/etc/os-release"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/s72-top/@.snapshots/7/snapshot/etc/fstab"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/s72-top/@rollback-before-20261203-101010/etc/os-release"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/s72-top/@rollback-before-20261203-101010/etc/fstab"
+install_target_btrfs_stub "$sandbox/s72-root"
+s72_env="RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/s72-root\"; SNAPSHOT_TOP=\"$sandbox/s72-top\"; SNAPSHOT_ROOT_NAME=@; SNAPSHOT_HOME_NAME=@home;"
+s72_code="$s72_env out=\"\$(list_snapshots)\"; undo=\"\$(list_rollback_undo_points)\"; printf 'ROWS=%s\n' \"\$(( \$(printf '%s\n%s\n' \"\$out\" \"\$undo\" | grep -c '^SNAPSHOT' || true) ))\"; printf '%s\n%s\n' \"\$out\" \"\$undo\"; if snapshot_home_store_sibling_exists \"\$SNAPSHOT_HOME_NAME\"; then echo SIBLING-AUTHORITATIVE; else echo SIBLING-MISREAD; fi"
+s72_no_host="$(run_harness "PATH=\"$sandbox/nobtrfs\"; export PATH; $s72_code")"
+s72_rows="$(grep -o 'ROWS=[0-9]*' <<<"$s72_no_host" | cut -d= -f2 | head -1)"
+[[ "$s72_rows" == "3" ]] \
+    || { echo 'FAIL: S7-2 — the host-tool-less inventory emitted no rows (the silent-empty trap)' >&2; printf '%s\n' "$s72_no_host" >&2; exit 1; }
+grep -Fq 'SIBLING-AUTHORITATIVE' <<<"$s72_no_host" \
+    || { echo 'FAIL: S7-2 — the sibling authority misread the real store without the host tool' >&2; printf '%s\n' "$s72_no_host" >&2; exit 1; }
+undo_status="$(awk -F'\t' '$1=="SNAPSHOT" && $2=="@rollback-before-20261203-101010" {print $6; exit}' <<<"$s72_no_host")"
+if [[ "$(printf '%s' "$undo_status" | base64 -d 2>/dev/null || true)" != "Linux root snapshot; Boot Bitch rollback backup (undo point)"* ]]; then
+    echo 'FAIL: S7-2 — the undo row lost the proven-root status without the host tool' >&2
+    printf '%s\n' "$s72_no_host" >&2
+    exit 1
+fi
+# Control: the host tool present -> the same 3 rows + the sibling authority.
+s72_ctl="$(run_harness "$s72_code")"
+s72_ctl_rows="$(grep -o 'ROWS=[0-9]*' <<<"$s72_ctl" | cut -d= -f2 | head -1)"
+[[ "$s72_ctl_rows" == "3" ]] \
+    || { echo 'FAIL: S7-2 control — the host-tool-present inventory emitted '"$s72_ctl_rows"' rows, expected 3' >&2; printf '%s\n' "$s72_ctl" >&2; exit 1; }
+grep -Fq 'SIBLING-AUTHORITATIVE' <<<"$s72_ctl" \
+    || { echo 'FAIL: S7-2 control — the sibling authority did not resolve with the host tool' >&2; printf '%s\n' "$s72_ctl" >&2; exit 1; }
 
 # 2m-1 (P1, the absent-tool honesty): with NO btrfs tool the ROOT store state
 # reports `unknown` — never the removed inode-256 "ok" lie, never a guessed

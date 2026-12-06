@@ -15555,7 +15555,7 @@ snapshot_store_subvolume_ok()
 # sees an unexpected verdict treats it as a bug and fails closed.
 snapshot_store_shape()
 {
-    local store="$1"
+    local store="$1" proof_rc=0
     if snapshot_store_subvolume_ok "$store"; then
         printf 'subvolume\n'
         return 0
@@ -15569,12 +15569,24 @@ snapshot_store_shape()
         printf 'non-dir\n'
         return 0
     fi
-    # A1–A4: the tool-less/cannot-execute verdict resolves the SCOPE's
-    # tool, never the recovery host's PATH (the W5c/W5f dir-unverified
-    # hedge now fires when the TARGET lacks a usable tool even while the
-    # host carries one — the sixth-pass A1/A2 class).
-    scope_btrfs_tool >/dev/null 2>&1 \
-        || { printf 'dir-unverified\n'; return 0; }
+    # S7-1 (the seventh-pass boundary): the directory verdicts come from the
+    # THREE-way proof — the scope's tool is resolved (the target's own btrfs
+    # in target mode, never the recovery host's PATH copy — the A1/A2 class)
+    # and re-executed: a tool that RESOLVES but cannot EXECUTE (a foreign or
+    # non-executable target binary, exit 126/127 or any other non-0/1
+    # status) is the honest dir-unverified, never a plain-dir verdict on an
+    # unprovable store.  A proof that now SUCCEEDS (the store became a real
+    # subvolume mid-read) reports subvolume; only a proven not-a-subvolume
+    # keeps the emptiness split.
+    scope_btrfs_subvolume_proven "$store" || proof_rc=$?
+    if (( proof_rc == 0 )); then
+        printf 'subvolume\n'
+        return 0
+    fi
+    if (( proof_rc == 2 )); then
+        printf 'dir-unverified\n'
+        return 0
+    fi
     if find "$store" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
         printf 'plain-dir-nonempty\n'
     else
@@ -15596,7 +15608,7 @@ snapshot_store_shape()
 # plain-directory replacement shape named), never the lying `ok`.
 snapshot_root_store_state()
 {
-    local root="$1"
+    local root="$1" proof_rc=0
     if (( RUNNING_HOST_MODE == 1 )); then
         :
     elif [[ -z "$root" || ! -d "$root" ]]; then
@@ -15615,10 +15627,20 @@ snapshot_root_store_state()
         # plain-dir verdict (the round-230 inode-256 "ok" lie is gone).
         # A1–A4: the tool question resolves the SCOPE (the target's own
         # btrfs in target mode, never the recovery host's PATH copy).
-        if scope_btrfs_tool >/dev/null 2>&1; then
-            printf 'reason:snapshot-store-plain-dir\n'
-        else
+        # S7-1 (the seventh-pass boundary): the decision is the THREE-way
+        # proof — a scope tool that RESOLVES but cannot EXECUTE (a foreign
+        # or non-executable target binary, exit 126/127 or any other
+        # non-0/1 status) is the honest `unknown`, never a plain-dir
+        # verdict on an unprovable store.  A proof that now succeeds (the
+        # store became a real subvolume mid-read) reports ok; only a
+        # proven not-a-subvolume reports the plain-dir replacement shape.
+        scope_btrfs_subvolume_proven "$root/.snapshots" || proof_rc=$?
+        if (( proof_rc == 0 )); then
+            printf 'ok\n'
+        elif (( proof_rc == 2 )); then
             printf 'unknown\n'
+        else
+            printf 'reason:snapshot-store-plain-dir\n'
         fi
     else
         printf 'reason:no-snapshot-store\n'
@@ -15912,6 +15934,7 @@ snapshot_enable_wording()
 # never a lying ok.
 snapshot_home_store_state()
 {
+    local proof_rc=0
     if (( RUNNING_HOST_MODE == 1 )); then
         if ! home_snapshot_snapper_config_ok; then
             printf 'reason:no-snapper-home-config\n'
@@ -15923,10 +15946,20 @@ snapshot_home_store_state()
             # Round 231 (P1): the tool-less store state is the honest
             # `unknown`, never a guessed plain-dir verdict.
             # A1–A4: the tool question resolves the SCOPE.
-            if scope_btrfs_tool >/dev/null 2>&1; then
-                printf 'reason:snapshot-store-plain-dir\n'
-            else
+            # S7-1 (the seventh-pass boundary): the decision is the
+            # THREE-way proof (the root store-state twin) — a scope tool
+            # that RESOLVES but cannot EXECUTE (a foreign or non-executable
+            # binary) is the honest `unknown`, never a plain-dir verdict on
+            # an unprovable store.  A proof that now succeeds (the store
+            # became a real subvolume mid-read) reports ok; only a proven
+            # not-a-subvolume reports the plain-dir replacement shape.
+            scope_btrfs_subvolume_proven "$(host_home_store_mount_path)" || proof_rc=$?
+            if (( proof_rc == 0 )); then
+                printf 'ok\n'
+            elif (( proof_rc == 2 )); then
                 printf 'unknown\n'
+            else
+                printf 'reason:snapshot-store-plain-dir\n'
             fi
         else
             printf 'reason:no-home-snapshot-store\n'
@@ -48057,13 +48090,19 @@ snapshot_home_store_subvol_name()
 
 # True when the top-level SIBLING home store subvolume exists for the
 # detected home name (the D10 location — read-only evidence).
+# S7-2 (the seventh-pass inventory boundary): the proof resolves the
+# TOP-LEVEL scope tool (the host's native btrfs, else the TARGET's own
+# tool in target mode — the same resolution mount_snapshot_top's gate
+# admits), never a bare host `btrfs` whose absence would misread a real
+# sibling store as absent (the D10 authority decision is never
+# host-tool-gated).
 snapshot_home_store_sibling_exists()
 {
     local home_name="${1:-}" store_name
     [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] || return 1
     store_name="$(snapshot_home_store_subvol_name "$home_name" 2>/dev/null)" || return 1
     [[ -d "$SNAPSHOT_TOP/$store_name" ]] \
-        && btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1
+        && scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$store_name"
 }
 
 # D10: the resolved home-store BASE directory on the mounted top level —
@@ -48174,6 +48213,9 @@ snapshot_home_store_names()
     # D10: the sibling-store arm — a top-level `<name>-snapshots` SUBVOLUME
     # (the stripped name is the home name; the root's own `<root>-snapshots`
     # and a foreign `-snapshots` name stay excluded by the same checks).
+    # S7-2: the proof resolves the TOP-LEVEL scope tool (never a bare host
+    # `btrfs` — a host-tool-less session must still attribute the target's
+    # sibling store through the target's own tool).
     while IFS= read -r sib; do
         [[ -d "$sib" ]] || continue
         sib_rel="${sib#"$SNAPSHOT_TOP"/}"
@@ -48181,7 +48223,7 @@ snapshot_home_store_names()
         name="${sib_rel%-snapshots}"
         snapshot_root_name_usable "$name" || continue
         [[ -n "${SNAPSHOT_ROOT_NAME:-}" && "$name" == "${SNAPSHOT_ROOT_NAME}" ]] && continue
-        btrfs subvolume show "$sib" >/dev/null 2>&1 || continue
+        scope_top_btrfs_subvolume_proven "$sib" || continue
         printf '%s\n' "$name"
     done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d -name '*-snapshots' 2>/dev/null | sort -u)
 }
@@ -48409,8 +48451,16 @@ snapshot_undo_name_belongs_to_home()
 snapshot_paths()
 {
     local base id snap root_name="" home_name="" rel scope="" entry sibling_authoritative=0
-    local sib sib_rel
+    local sib sib_rel tool=""
     local -a bases=()
+
+    # S7-2 (the seventh-pass inventory boundary): the per-row subvolume
+    # proof resolves the TOP-LEVEL scope tool once per enumeration (the
+    # host's native btrfs, else the TARGET's own tool in target mode — the
+    # same resolution mount_snapshot_top's gate admits) — never a bare host
+    # `btrfs` whose absence silently drops every row (the function-level
+    # silent-empty trap) when a caller reaches this host-tool-less.
+    tool="$(scope_top_btrfs_tool || true)"
 
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] && root_name="$SNAPSHOT_ROOT_NAME"
     if [[ -z "$root_name" ]]; then
@@ -48505,7 +48555,12 @@ snapshot_paths()
             [[ -d "$snap" ]] || continue
             id="$(basename -- "$(dirname -- "$snap")")"
             [[ "$id" =~ ^[0-9]+$ ]] || continue
-            btrfs subvolume show "$snap" >/dev/null 2>&1 || continue
+            # The proof keeps the fail-closed semantics: a session with NO
+            # scope tool lists nothing (the verb-level wall reports the
+            # reason); a session whose scope tool resolves lists exactly the
+            # proven subvolumes.
+            [[ -n "$tool" ]] && "$tool" subvolume show "$snap" >/dev/null 2>&1 \
+                || continue
             printf '%s\t%s\t%s\n' "$id" "$snap" "$scope"
         done
     # F5 P1: the sort key gains the scope so a numeric id that exists in BOTH
@@ -48539,18 +48594,32 @@ list_snapshots()
     # The optional active subvolume id marks the snapshot the running system is
     # currently executing from (or that is the Btrfs default) so host scope
     # never offers it as a rollback target.
-    local active_id="${1:-}" id snap scope info created type desc status ro_prop rel
+    local active_id="${1:-}" id snap scope info created type desc status ro_prop rel tool=""
+
+    # S7-2 (the seventh-pass inventory boundary): the creation-time and
+    # ro-property reads resolve the TOP-LEVEL scope tool once (the host's
+    # native btrfs, else the TARGET's own tool in target mode) — never a
+    # bare host `btrfs` (the snapshot_paths twin; the rows arrive already
+    # proven by that same resolution, so a host-tool-less session still
+    # renders the rows the target's tool proved).
+    tool="$(scope_top_btrfs_tool || true)"
 
     while IFS=$'\t' read -r id snap scope; do
         [[ -n "$id" && -n "$snap" ]] || continue
         scope="${scope:-root}"
         info="$(snapshot_info_file "$snap" || true)"
-        created="$(btrfs subvolume show "$snap" 2>/dev/null \
-            | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+        created=""
+        if [[ -n "$tool" ]]; then
+            created="$("$tool" subvolume show "$snap" 2>/dev/null \
+                | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+        fi
         [[ -n "$created" ]] || created="$(stat -c '%y' "$snap" 2>/dev/null | cut -d. -f1 || true)"
         type="$(snapshot_xml_value "$info" type || true)"
         desc="$(snapshot_xml_value "$info" description || true)"
-        ro_prop="$(btrfs property get -ts "$snap" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
+        ro_prop=""
+        if [[ -n "$tool" ]]; then
+            ro_prop="$("$tool" property get -ts "$snap" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
+        fi
         if [[ "$scope" == "home" ]]; then
             # F5 P1: a home-store row is a home snapshot — never the root
             # validation wording (a home snapshot carries no /etc/os-release
@@ -48592,17 +48661,30 @@ list_snapshots()
 # rollback backup" status, never the root-validation wording.
 list_rollback_undo_points()
 {
-    local name path created ro_prop status rel scope_tag desc home_name=""
+    local name path created ro_prop status rel scope_tag desc home_name="" tool=""
     [[ -n "${SNAPSHOT_HOME_NAME:-}" ]] && home_name="$SNAPSHOT_HOME_NAME"
+
+    # S7-2 (the seventh-pass inventory boundary): the per-row proof and the
+    # creation/ro-property reads resolve the TOP-LEVEL scope tool once (the
+    # snapshot_paths/list_snapshots twins) — never a bare host `btrfs`
+    # whose absence would silently drop every undo row.
+    tool="$(scope_top_btrfs_tool || true)"
 
     while IFS= read -r path; do
         [[ -n "$path" ]] || continue
         name="${path##*/}"
-        btrfs subvolume show "$path" >/dev/null 2>&1 || continue
-        created="$(btrfs subvolume show "$path" 2>/dev/null \
-            | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+        [[ -n "$tool" ]] && "$tool" subvolume show "$path" >/dev/null 2>&1 \
+            || continue
+        created=""
+        if [[ -n "$tool" ]]; then
+            created="$("$tool" subvolume show "$path" 2>/dev/null \
+                | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+        fi
         [[ -n "$created" ]] || created="$(stat -c '%y' "$path" 2>/dev/null | cut -d. -f1 || true)"
-        ro_prop="$(btrfs property get -ts "$path" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
+        ro_prop=""
+        if [[ -n "$tool" ]]; then
+            ro_prop="$("$tool" property get -ts "$path" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
+        fi
         # F5 B2 (D8): the home-name prefix wins the classification; every
         # other shape stays the historical undo-point scope (fail closed to
         # root).
@@ -48802,7 +48884,13 @@ snapshot_root_valid()
     local snap="$1"
     [[ -f "$snap/etc/os-release" ]] || return 1
     [[ -f "$snap/etc/fstab" ]] || return 1
-    btrfs subvolume show "$snap" >/dev/null 2>&1 || return 1
+    # S7-2: the subvolume proof resolves the TOP-LEVEL scope tool — the
+    # rollback plan/execute callers run behind the verb's `need btrfs`
+    # wall (the host tool is present, the same tool the bare form used),
+    # and the inventory caller (list_rollback_undo_points) keeps the
+    # honest classification on a host-tool-less session instead of
+    # mislabeling a proven undo point through a missing bare btrfs.
+    scope_top_btrfs_subvolume_proven "$snap" || return 1
     return 0
 }
 
