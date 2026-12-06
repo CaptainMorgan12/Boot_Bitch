@@ -4404,6 +4404,7 @@ const MsgSpec kMsgSpecs[] = {
     { "rollback-failed-safely-default", QT_TRANSLATE_NOOP("MainWindow", "ROLLBACK FAILED SAFELY: original @ restored after default-subvolume failure; failed candidate retained as %1.") },
     { "rollback-failed-safely-boot", QT_TRANSLATE_NOOP("MainWindow", "ROLLBACK FAILED SAFELY: original @ and the captured /boot were restored; failed candidate retained as %1.") },
     { "rollback-critical-boot", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL ROLLBACK FAILURE: could not restore original @ or the /boot capture after a restore failure. Do not reboot.") },
+    { "rollback-staging-leftover", QT_TRANSLATE_NOOP("MainWindow", "WARNING: the staged rollback candidate %1 could not be removed (no working btrfs tool after the mount detach); it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.") },
     { "rollback-failed-safely-mount", QT_TRANSLATE_NOOP("MainWindow", "ROLLBACK FAILED SAFELY: original @ restored after candidate mount failure; failed candidate retained as %1.") },
     { "rollback-kernel-missing-initramfs", QT_TRANSLATE_NOOP("MainWindow", "Rollback kernel %1 is missing initramfs before rebuild; update-initramfs will be asked to regenerate it.") },
     { "rollback-kernel-no-modules", QT_TRANSLATE_NOOP("MainWindow", "Rollback kernel %1 has no matching modules directory.") },

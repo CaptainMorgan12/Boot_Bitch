@@ -47329,12 +47329,26 @@ list_rollback_undo_points()
             scope_tag="home"
             desc="Boot Bitch pre-rollback /home (undo point)"
         fi
+        local label_rc=0
         if [[ "$scope_tag" == "home" ]]; then
             status="Home rollback backup (undo point)${ro_prop:+; ro=$ro_prop}${degrade_note}"
         elif snapshot_root_valid "$path"; then
             status="Linux root snapshot; Boot Bitch rollback backup (undo point)${ro_prop:+; ro=$ro_prop}${degrade_note}"
         else
-            status="Incomplete rollback backup${ro_prop:+; ro=$ro_prop}${degrade_note}"
+            label_rc=$?
+            if (( label_rc == 2 )); then
+                # T12-D (the E11-B seam at the inventory label): the row's
+                # gate proof passed but the LABEL proof cannot complete (the
+                # resolved tool degraded mid-run, rc 2) — a cannot-verify
+                # state, never the "Incomplete rollback backup" verdict on a
+                # real undo point.  The row keeps its honest un-proven label
+                # and the enumeration fails closed (rc 2, the E8-4 pattern)
+                # so the caller reports the named cannot-verify reason.
+                cannot_verify=1
+                status="Boot Bitch rollback backup (undo point; verification unavailable)${ro_prop:+; ro=$ro_prop}${degrade_note}"
+            else
+                status="Incomplete rollback backup${ro_prop:+; ro=$ro_prop}${degrade_note}"
+            fi
         fi
         rel="${path#"$SNAPSHOT_TOP"/}"
         printf 'SNAPSHOT\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
@@ -48802,10 +48816,48 @@ snapshot_home_swap_restore()
     return 0
 }
 
+# T12-A (the detach-window staleness): the rollback failure branches BETWEEN
+# the mount detach and the post-rename tool re-resolution must never delete
+# the staged candidate with the PRE-detach tool capture — that path can be
+# the just-unmounted TARGET_ROOT, and the swallowed exec failure (127) left
+# the staged <name>-rollback-new-* candidate behind while the rollback
+# honestly reported "not performed".  Re-resolve the tool against the
+# POST-detach tree (the top-level canonical-name arm reaches the same
+# binary), falling back to the pre-detach capture only when it still
+# executes; a delete that cannot run returns 1 so the caller names the
+# leftover (never a silent survivor).
+rollback_failure_delete_candidate()
+{
+    local candidate_path="$1" captured="${2:-}" t=""
+    t="$(scope_top_btrfs_tool || true)"
+    if [[ -z "$t" && -n "$captured" ]] && btrfs_tool_executes "$captured"; then
+        t="$captured"
+    fi
+    [[ -n "$t" ]] || return 1
+    "$t" subvolume delete "$candidate_path" >/dev/null 2>&1 || return 1
+    return 0
+}
+
+# T12-B/T12-C (the tool-side classification): a rollback failure whose root
+# cause is the resolved tool's inability to EXECUTE (126/127 — or no tool
+# resolving at all) must name the tool-side reason in the transcript, next
+# to the keyed messages.  The reason token rides the established
+# machine-parsed ERROR channel (the fail-emitted shape), so the GUI renders
+# it exactly like every other reason payload.
+rollback_log_tool_exec_reason()
+{
+    local tool="${1:-}" detail="${2:-}"
+    if [[ -n "$tool" ]]; then
+        log "ERROR: $(reason btrfs-tool-cannot-execute "$tool"). $detail" >&2
+    else
+        log "ERROR: $(reason btrfs-tool-cannot-execute). $detail" >&2
+    fi
+}
+
 snapshot_restore_preserved_root()
 {
     local top="$1" backup_name="$2" failed_name="$3" old_default_id="$4" current_id restore_rc=0 tool=""
-    local root_name="${SNAPSHOT_ROOT_NAME:-}" mode="${5:-recovery}"
+    local root_name="${SNAPSHOT_ROOT_NAME:-}" mode="${5:-recovery}" entry_tool_absent=0
     # Round 222 (plan §1 item 16): the $5 mode selects the wording —
     # `recovery` (default, the rollback's automatic restore) vs `cancel`
     # (the DELIBERATE un-stage of a staged rollback, which runs the exact
@@ -48821,11 +48873,18 @@ snapshot_restore_preserved_root()
     # leave the installed system unbootable.
     snapshot_root_name_usable "$root_name" \
         || { msg_log rollback-root-name-unknown; return 1; }
-    # E9-B (the bare-host-btrfs sweep): the restore runs post-detach — the
-    # resolved TOP-LEVEL scope tool reaches the target's own binary through
-    # the top-level tree arm (the canonical name exists at every step).
+    # T12-B (the restore-entry honesty): on a name-swapped tree the entry
+    # resolution can fail TOOL-side — the only tool copy rode the live root,
+    # which the preserve/promote renames just moved aside, and the promoted
+    # candidate (a snapshot that predates the tool) carries no copy.  That
+    # is never a root-NAME lie.  The restore's own renames below are plain
+    # moves that need no tool, and they put the preserved root — tool
+    # included — back at the canonical name, where the top-level arm
+    # resolves it again; the hard tool bail therefore moves AFTER the
+    # renames.  Only the nested-store check needs the entry tool; when the
+    # entry resolution is empty it defers to the post-rename pass.
     tool="$(scope_top_btrfs_tool || true)"
-    [[ -n "$tool" ]] || { msg_log rollback-root-name-unknown; return 1; }
+    [[ -n "$tool" ]] || entry_tool_absent=1
 
     # Round 228 (ITEM 1): the detach + the read-write remount run BEFORE the
     # /home swap restore.  The round-223 mount-then-guard fix leaves the
@@ -48874,8 +48933,10 @@ snapshot_restore_preserved_root()
     # Round 147 (ITEM 5b): a nested <root>/.snapshots child that was migrated
     # into the promoted root moves BACK into the preserved root so the
     # restored root is a complete Snapper root again (the host-restore
-    # pattern).
-    if "$tool" subvolume show "$top/$root_name/.snapshots" >/dev/null 2>&1; then
+    # pattern).  T12-B: the check needs the entry tool; the tool-less entry
+    # defers it to the post-rename pass below.
+    if (( entry_tool_absent == 0 )) \
+        && "$tool" subvolume show "$top/$root_name/.snapshots" >/dev/null 2>&1; then
         if [[ -d "$top/$backup_name/.snapshots" ]]; then
             rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
         fi
@@ -48900,24 +48961,60 @@ snapshot_restore_preserved_root()
     # post-rename step: the preserved root is back at the canonical name, so
     # its own tool resolves through the top-level arm, and in the
     # nested-store shape the migrated-back store resolves the selected
-    # snapshot's binary through the SNAPSHOT_SELECTED_PATH arm.  Without a
-    # working tool the default cannot be re-pointed and the restore fails
-    # closed (never a guessed set-default).
+    # snapshot's binary through the SNAPSHOT_SELECTED_PATH arm.  T12-B: a
+    # tool-less ENTRY also lands here after the renames — the still-absent
+    # tool is the tool-side fact (classified, never the root-name lie), and
+    # a tool that resolves now drives the deferred nested-store check below.
+    # Without a working tool the default cannot be re-pointed and the
+    # restore fails closed (never a guessed set-default).
     tool="$(scope_top_btrfs_tool || true)"
     if [[ -z "$tool" ]]; then
+        rollback_log_tool_exec_reason "" "No working btrfs tool resolved after the restore renames; the previous default subvolume could not be restored."
         msg_log rollback-cannot-restore-default
         return 1
     fi
+    # T12-B (the deferred nested-store check): the tool-less entry skipped the
+    # pre-rename check; the promoted candidate now sits at failed_name
+    # carrying the migrated child (when the transaction migrated one) — move
+    # it back into the restored root, the exact pre-rename move with the
+    # re-renamed paths.
+    if (( entry_tool_absent == 1 )) \
+        && "$tool" subvolume show "$top/$failed_name/.snapshots" >/dev/null 2>&1; then
+        if [[ -d "$top/$root_name/.snapshots" ]]; then
+            rmdir -- "$top/$root_name/.snapshots" 2>/dev/null || true
+        fi
+        if ! mv -- "$top/$failed_name/.snapshots" "$top/$root_name/.snapshots"; then
+            msg_log rollback-cannot-move-snapshots
+            return 1
+        fi
+    fi
 
     if [[ "$old_default_id" =~ ^[0-9]+$ ]]; then
-        if ! "$tool" subvolume set-default "$old_default_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+        set +e
+        "$tool" subvolume set-default "$old_default_id" "$top" 2>&1 | tee -a "$SESSION_LOG"
+        restore_rc=${PIPESTATUS[0]}
+        set -e
+        if (( restore_rc != 0 )); then
+            # T12-C (the mutation-verb exec classification): a tool that
+            # passed the exec-proof verbs but cannot EXECUTE the mutation
+            # verb (126/127) is the tool-side reason.
+            if (( restore_rc == 126 || restore_rc == 127 )); then
+                rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not execute the default re-point during the preserved-root restore."
+            fi
             msg_log rollback-cannot-restore-default
             return 1
         fi
     else
         current_id="$(btrfs_subvol_id "$top/$root_name" || true)"
         if [[ -n "$current_id" ]]; then
-            if ! "$tool" subvolume set-default "$current_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+            set +e
+            "$tool" subvolume set-default "$current_id" "$top" 2>&1 | tee -a "$SESSION_LOG"
+            restore_rc=${PIPESTATUS[0]}
+            set -e
+            if (( restore_rc != 0 )); then
+                if (( restore_rc == 126 || restore_rc == 127 )); then
+                    rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not execute the default re-point during the preserved-root restore."
+                fi
                 msg_log rollback-cannot-restore-default
                 return 1
             fi
@@ -49695,12 +49792,26 @@ rollback_snapshot()
 
     msg_log rollback-detaching-mounts
     snapshot_unmount_target_keep_top || {
-        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        # T12-A (the detach-window staleness): a partial detach can unmount
+        # the captured tool's filesystem — re-resolve the tool post-detach
+        # (with the still-executing capture as the fallback) before the
+        # candidate delete; a delete that cannot run is named, never a
+        # silent staged-candidate survivor.
+        if ! rollback_failure_delete_candidate "$candidate_path" "$tool"; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "Could not cleanly detach the target; current $root_name was not changed."
     }
 
     mv -- "$SNAPSHOT_TOP/$root_name" "$SNAPSHOT_TOP/$backup_name" || {
-        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        # T12-A: the preserve failure runs AFTER the successful detach — the
+        # pre-detach tool capture is stale by construction.  The post-detach
+        # re-resolution (the canonical-name arm reaches the same binary)
+        # deletes the candidate; a delete that cannot run is named, never a
+        # silent survivor.
+        if ! rollback_failure_delete_candidate "$candidate_path" "$tool"; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "Could not preserve current $root_name; rollback was not performed."
     }
     if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$root_name"; then
@@ -49745,8 +49856,11 @@ rollback_snapshot()
     # migrated store's snapshot binary) is the working tool now.
     tool="$(scope_top_btrfs_tool || true)"
     if [[ -z "$tool" ]]; then
-        snapshot_restore_preserved_root "$SNAPSHOT_TOP" "$backup_name" "$failed_name" "$old_default_id" || true
-        fail "$(reason btrfs-tool-cannot-execute). The transactional rollback lost its working btrfs tool after the preserve/promote renames; the preserved ${root_name} restoration was attempted."
+        if snapshot_restore_preserved_root "$SNAPSHOT_TOP" "$backup_name" "$failed_name" "$old_default_id"; then
+            fail "$(reason btrfs-tool-cannot-execute). The transactional rollback lost its working btrfs tool after the preserve/promote renames; the preserved ${root_name} was restored."
+        fi
+        msg_log rollback-critical-default
+        fail "$(reason btrfs-tool-cannot-execute). The transactional rollback lost its working btrfs tool after the preserve/promote renames and the preserved ${root_name} restoration could not be completed. Do not reboot."
     fi
 
     candidate_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$root_name" || true)"
@@ -49812,6 +49926,14 @@ rollback_snapshot()
     set -e
     if ((rc != 0)); then
         msg_log rollback-candidate-default-failed
+        # T12-C (the mutation-verb exec classification): a tool that passed
+        # the exec-proof verbs (version + subvolume list) but cannot EXECUTE
+        # the mutation verb (126/127) is the tool-side reason — name it
+        # before the restore, whose re-resolution of the same broken tool
+        # decides the critical marker.
+        if (( rc == 126 || rc == 127 )); then
+            rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not execute the default re-point; the preserved-root restore follows."
+        fi
         if snapshot_restore_preserved_root "$SNAPSHOT_TOP" "$backup_name" "$failed_name" "$old_default_id"; then
             msg_log rollback-failed-safely-default "$failed_name"
         else
@@ -50154,7 +50276,14 @@ home_rollback_snapshot_target()
     # Detach every target mount except the Btrfs top (the mounted /home
     # included — the name switch must never run against a busy subvolume).
     snapshot_unmount_target_keep_top || {
-        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        # T12-A twin (the detach-window staleness): a partial detach can
+        # unmount the captured tool's filesystem before the detach fails —
+        # re-resolve the tool post-detach (with the still-executing capture
+        # as the fallback) before the candidate delete; a delete that cannot
+        # run is named, never a silent staged-candidate survivor.
+        if ! rollback_failure_delete_candidate "$candidate_path" "$tool"; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "Could not cleanly detach the target; /home was not changed."
     }
     # E11-A twin (the re-resolve-after-detach cure, the coordinator's
@@ -50170,6 +50299,10 @@ home_rollback_snapshot_target()
     # here, before any rename (never a guessed mutation).
     tool="$(scope_top_btrfs_tool || true)"
     if [[ -z "$tool" ]]; then
+        # T12-A twin (the honest leftover): the staged home candidate cannot
+        # be deleted without a working tool — name it (never a silent
+        # survivor) before failing closed.
+        msg_log rollback-staging-leftover "$candidate_name"
         fail "$(reason btrfs-tool-cannot-execute). The home rollback lost its working btrfs tool after the mount detach; /home was not changed."
     fi
     if ! mount -o remount,rw "$SNAPSHOT_TOP" 2>/dev/null; then
@@ -52106,7 +52239,7 @@ host_list_snapshots()
 
 host_inspect_snapshot()
 {
-    local requested="$1" snap running default_line root
+    local requested="$1" snap running default_line root valid_rc=0
 
     snap="$(host_snapshot_resolve_target "$requested" || true)"
     [[ -n "$snap" ]] || fail "Snapshot $requested was not found on the running host's Btrfs filesystem."
@@ -52133,8 +52266,13 @@ host_inspect_snapshot()
     btrfs subvolume show "$snap" 2>&1 || true
     echo
     echo "Root validation:"
-    if snapshot_root_valid "$snap"; then
+    snapshot_root_valid "$snap" || valid_rc=$?
+    if (( valid_rc == 0 )); then
         echo "  PASS: /etc/os-release and /etc/fstab exist"
+    elif (( valid_rc == 2 )); then
+        # T12-D (the E11-B seam at the host inspect): the cannot-verify
+        # answer (rc 2) must never collapse into the content verdict.
+        echo "  CANNOT VERIFY: the btrfs tool could not prove the rollback backup subvolume state; the Linux-root content check could not be completed"
     else
         echo "  FAIL: the rollback backup is not a complete Linux root"
     fi
