@@ -15625,14 +15625,35 @@ snapper_config_registry_restore()
 snapshot_store_plain_dir_replace()
 {
     local root="$1"
-    local store="$root/.snapshots" backup
+    local store="$root/.snapshots" backup scope_btrfs=""
     [[ -e "$store" ]] || return 0
     # Round 231 (P1): without the btrfs tool the store state cannot be
     # verified — fail closed rather than move (or worse, mislabel) the path
-    # on a guess.
-    command -v btrfs >/dev/null 2>&1 \
-        || fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool; refusing to replace it."
-    snapshot_store_subvolume_ok "$store" && return 0
+    # on a guess.  Round ... (the fifth-pass host-btrfs seam): the step-2
+    # re-verification reads the SCOPE's btrfs — the target's installed tool
+    # (the same /usr/sbin|bin/btrfs resolution the install leg proves via
+    # target_has_executable), never the recovery host's `command -v btrfs` —
+    # so a host without btrfs-progs cannot spuriously refuse a target whose
+    # own tool just landed (and the target's tool, not the host's PATH,
+    # decides the refusal).  The host scope keeps the native check.
+    if (( RUNNING_HOST_MODE == 1 )); then
+        command -v btrfs >/dev/null 2>&1 \
+            || fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool; refusing to replace it."
+        snapshot_store_subvolume_ok "$store" && return 0
+    else
+        target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+            || fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool in the repair target; refusing to replace it."
+        if [[ -x "$root/usr/sbin/btrfs" ]]; then
+            scope_btrfs="$root/usr/sbin/btrfs"
+        elif [[ -x "$root/usr/bin/btrfs" ]]; then
+            scope_btrfs="$root/usr/bin/btrfs"
+        fi
+        # The scope's own tool proves the subvolume state on the mounted
+        # path — an unproven store is never moved on a guess.
+        [[ -n "$scope_btrfs" ]] \
+            || fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool in the repair target; refusing to replace it."
+        "$scope_btrfs" subvolume show "$store" >/dev/null 2>&1 && return 0
+    fi
     [[ -d "$store" ]] \
         || fail "$(reason snapshot-store-plain-dir). The .snapshots path exists but is not a Btrfs subvolume; refusing to replace it."
     if find "$store" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
@@ -15707,7 +15728,10 @@ snapshot_store_plain_dir_preflight()
 # following line).  The honest branches: a REAL subvolume store is never
 # promised as "missing" (W5b); the tool-less directory shape never promises
 # the unverifiable "empty placeholder is moved aside" (W5c — the wording
-# names the verification-first action instead).
+# names the verification-first action instead).  Round ... (the fifth-pass
+# seam): the ONE published shape verdict feeds EVERY arm — the config-missing
+# arms carry the same shape-derived store piece (the move-aside mention and
+# the tool-less hedge included), never a shape-blind promise.
 snapshot_enable_wording()
 {
     local shape="$1" config_exists="$2" missing="$3" verb="$4" store_piece="" what=""
@@ -15745,7 +15769,7 @@ snapshot_enable_wording()
         fi
     else
         if [[ "$verb" == "enable" ]]; then
-            what="the .snapshots subvolume, the /etc/snapper/configs/root configuration file and the first snapshot"
+            what="$store_piece, the /etc/snapper/configs/root configuration file and the first snapshot"
         else
             what="the initial Snapper root configuration, $store_piece"
         fi

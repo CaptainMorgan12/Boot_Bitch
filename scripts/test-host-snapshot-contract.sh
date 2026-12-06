@@ -516,6 +516,18 @@ run_harness() {
         bash --noprofile --norc "$sandbox/harness.sh"
 }
 
+# Round ... (the fifth-pass host-btrfs seam): the mutation core's step-2
+# re-verification reads the SCOPE's btrfs in target mode — a sandbox target
+# root carries its own /usr/sbin/btrfs stub forwarding to the mockbin tool
+# (so the subvolume-show pins stay effective) exactly like a real target
+# whose btrfs-progs the enable just installed.
+install_target_btrfs_stub() {
+    local root="$1"
+    mkdir -p "$root/usr/sbin"
+    printf '#!/bin/sh\nexec %s "$@"\n' "$sandbox/mockbin/btrfs" > "$root/usr/sbin/btrfs"
+    chmod +x "$root/usr/sbin/btrfs"
+}
+
 # Build one complete nested Snapper @ fixture: running @ with a nested
 # @/.snapshots child holding snapshot 1.
 build_nested_fixture() {
@@ -1415,9 +1427,12 @@ grep -Fqx 'ok' <<<"$root_state_ok_2" \
 # 2k-2 (F1, the auto-enable replacement): a config with an EMPTY
 # plain-directory store routes the mutation core through the replacement —
 # the placeholder is moved aside (preserved, never deleted), the real store
-# lands at the path, and no raw snapper IO error can appear.
+# lands at the path, and no raw snapper IO error can appear.  The target
+# root carries its own btrfs stub (the step-2 verification reads the SCOPE's
+# tool).
 mkdir -p "$sandbox/target-root/etc/snapper/configs" "$sandbox/target-root/.snapshots"
 printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/target-root/etc/snapper/configs/root"
+install_target_btrfs_stub "$sandbox/target-root"
 : > "$sandbox/commands.log"
 plain_replace_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/target-root/.snapshots" \
     FAKE_ROOT_SNAPSHOTS_DIR="$sandbox/target-root/.snapshots" \
@@ -1438,6 +1453,7 @@ fi
 rm -rf -- "$sandbox/target-root"
 mkdir -p "$sandbox/target-root/etc/snapper/configs" "$sandbox/target-root/.snapshots"
 printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/target-root/etc/snapper/configs/root"
+install_target_btrfs_stub "$sandbox/target-root"
 printf 'user data\n' > "$sandbox/target-root/.snapshots/keep-me"
 plain_refuse_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/target-root/.snapshots" \
     run_harness "RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/target-root\"; SESSION_DIR=\"$sandbox/session\"; mkdir -p \"\$SESSION_DIR\"; SESSION_LOG=\"\$SESSION_DIR/session.log\"; : > \"\$SESSION_LOG\"; run_selected_chroot() { shift 4; \"\$@\"; }; run_chroot_snapper_isolated() { shift 4; \"\$@\"; }; snapshot_enable_missing_packages() { :; }; snapshot_config_mutation_core \"\$TARGET_ROOT\"" 2>&1 || true)"
@@ -1572,12 +1588,17 @@ rm -f -- "$sandbox/etc-snapper/home"
 #     honest config-exists+store-exists branches (2m-5/2m-9), the tool-less
 #     wording never promising the unverifiable placeholder move (2m-6) and
 #     the home mountpoint preflight (2m-8).
+#     The fifth-pass seams (2m-10/2m-11/2m-12): the config-missing arms
+#     carry the shape verdict too (the move-aside mention + the tool-less
+#     hedge — the one published shape feeds every arm), and the step-2
+#     re-verification reads the SCOPE's btrfs (the target's installed tool,
+#     never the recovery host's `command -v btrfs`).
 # ---------------------------------------------------------------------------
 # The absent-tool PATH: a symlink farm of the core tools WITHOUT btrfs (the
 # harness's mockbin PATH always carries the btrfs mock — the state probe must
 # see the honest tool-less environment).
 mkdir -p "$sandbox/nobtrfs"
-for t in bash env grep sed find head cut sort tr date cp mv rm mkdir printf dirname basename uname cat echo true false id wc sleep; do
+for t in bash env grep sed find head cut sort tr date cp mv rm mkdir printf dirname basename uname cat echo true false id wc sleep tee awk; do
     r=$(command -v "$t") && ln -sf "$r" "$sandbox/nobtrfs/$t"
 done
 
@@ -1608,6 +1629,7 @@ rm -rf -- "$sandbox/p2-root"
 mkdir -p "$sandbox/p2-root/etc/snapper/configs" "$sandbox/p2-root/etc/sysconfig" "$sandbox/p2-root/.snapshots"
 printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/p2-root/etc/snapper/configs/home"
 printf 'SNAPPER_CONFIGS="root home"\n' > "$sandbox/p2-root/etc/sysconfig/snapper"
+install_target_btrfs_stub "$sandbox/p2-root"
 chmod 555 "$sandbox/p2-root/etc/sysconfig"
 : > "$sandbox/commands.log"
 p2_root_out="$(FAKE_ROOT_REGISTRY_FILE="$sandbox/p2-root/etc/sysconfig/snapper" \
@@ -1760,6 +1782,7 @@ fi
 rm -rf -- "$sandbox/w5b-root"
 mkdir -p "$sandbox/w5b-root/etc/snapper/configs" "$sandbox/w5b-root/.snapshots"
 printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/w5b-root/etc/snapper/configs/root"
+install_target_btrfs_stub "$sandbox/w5b-root"
 w5b_out="$(run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/w5b-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { :; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED: $1"; return 0; }; promote_target_rw() { :; }; enable_snapshot_config' 2>&1 || true)"
 grep -Fq 'CONFIRM-FIRED' <<<"$w5b_out" \
     || { echo 'FAIL: W5b — the real-store enable CONFIRM never fired' >&2; printf '%s\n' "$w5b_out" >&2; exit 1; }
@@ -1780,9 +1803,12 @@ fi
 # 2m-6 (W5c, the tool-less honest wording): NO btrfs tool + a NON-EMPTY
 # plain directory + config-exists — the CONFIRM never promises the
 # unverifiable "empty placeholder is moved aside"; it names the
-# verification-first action instead, and the post-install refusal names
-# the missing tool with the data untouched (the F6 residual stays a
-# NAMED refusal, never a false promise).
+# verification-first action instead (the preflight's host-tool-less
+# dir-unverified verdict), and the post-CONFIRM refusal names the missing
+# tool with the data untouched (the step-2 gate reads the SCOPE's tool —
+# here the target carries none — so the named refusal is the TARGET's
+# missing btrfs-progs; the F6 residual stays a NAMED refusal, never a
+# false promise).
 rm -rf -- "$sandbox/w5c-root"
 mkdir -p "$sandbox/w5c-root/etc/snapper/configs" "$sandbox/w5c-root/.snapshots"
 printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/w5c-root/etc/snapper/configs/root"
@@ -1807,12 +1833,16 @@ grep -Fq 'reason:missing-btrfs-progs' <<<"$w5c_out" \
 # DIRECTORY at the PREFLIGHT's own probe.  The wording derives from the
 # preflight's verdict (the placeholder-replacement wording) and the
 # mutation moves the empty dir aside EXACTLY as promised — the stale
-# "left untouched" file wording never appears.
+# "left untouched" file wording never appears.  The step-2 verification
+# runs the TARGET's own btrfs stub (the pinned subvolume-show fails → the
+# plain-dir replacement path), the scope-aware step-2 shape.
 rm -rf -- "$sandbox/w5a-root"
 mkdir -p "$sandbox/w5a-root/etc/snapper/configs"
 printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/w5a-root/etc/snapper/configs/root"
+install_target_btrfs_stub "$sandbox/w5a-root"
 printf 'user data\n' > "$sandbox/w5a-root/.snapshots"
 w5a_out="$(FAKE_ROOT_SNAPSHOTS_DIR="$sandbox/w5a-root/.snapshots" \
+    FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/w5a-root/.snapshots" \
     run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/w5a-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { :; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED: $1"; return 0; }; promote_target_rw() { :; }; n=0; snapshot_store_subvolume_ok() { n=$((n+1)); (( n >= 3 )) && { rm -f -- "'"$sandbox/w5a-root"'/.snapshots"; mkdir -- "'"$sandbox/w5a-root"'/.snapshots"; }; return 1; }; run_selected_chroot() { shift 4; "$@"; }; run_chroot_snapper_isolated() { shift 4; "$@"; }; snapper() { return 0; }; enable_snapshot_config' 2>&1 || true)"
 grep -Fq 'CONFIRM-FIRED' <<<"$w5a_out" \
     || { echo 'FAIL: W5a — the CONFIRM never fired' >&2; printf '%s\n' "$w5a_out" >&2; exit 1; }
@@ -1876,6 +1906,88 @@ fi
 grep -Fq 'Repair change status enable-host-home-snapshot-config: changed' <<<"$w5b_home_out" \
     || { echo 'FAIL: W5b home — the enable did not complete through the existing store' >&2; printf '%s\n' "$w5b_home_out" >&2; exit 1; }
 rm -f -- "$sandbox/etc-snapper/home"
+
+# 2m-10 (the config-missing shape wording — the fifth-pass seam): a
+# config-MISSING enable with an EMPTY plain-directory placeholder — the
+# CONFIRM carries the preflight's OWN shape verdict (the move-aside
+# mention) alongside the configuration file and the first snapshot; the old
+# shape-blind "the .snapshots subvolume," promise never appears.
+rm -rf -- "$sandbox/w5e-root"
+mkdir -p "$sandbox/w5e-root/etc/snapper" "$sandbox/w5e-root/.snapshots"
+w5e_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/w5e-root/.snapshots" \
+    run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/w5e-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { :; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED: $1"; return 0; }; promote_target_rw() { :; }; enable_snapshot_config' 2>&1 || true)"
+grep -Fq 'CONFIRM-FIRED' <<<"$w5e_out" \
+    || { echo 'FAIL: 2m-10 — the config-missing enable CONFIRM never fired' >&2; printf '%s\n' "$w5e_out" >&2; exit 1; }
+grep -Fq 'placeholder replacement' <<<"$w5e_out" \
+    || { echo 'FAIL: 2m-10 — the config-missing CONFIRM does not carry the placeholder-replacement verdict' >&2; printf '%s\n' "$w5e_out" >&2; exit 1; }
+grep -Fq 'moved aside, preserved' <<<"$w5e_out" \
+    || { echo 'FAIL: 2m-10 — the config-missing CONFIRM does not name the move-aside action' >&2; printf '%s\n' "$w5e_out" >&2; exit 1; }
+grep -Fq 'the /etc/snapper/configs/root configuration file' <<<"$w5e_out" \
+    || { echo 'FAIL: 2m-10 — the config-missing CONFIRM does not name the configuration file' >&2; printf '%s\n' "$w5e_out" >&2; exit 1; }
+if grep -Fq 'the .snapshots subvolume,' <<<"$w5e_out"; then
+    echo 'FAIL: 2m-10 — the CONFIRM still carries the shape-blind .snapshots-subvolume promise' >&2
+    printf '%s\n' "$w5e_out" >&2
+    exit 1
+fi
+
+# 2m-11 (the config-missing tool-less hedge — the fifth-pass seam): NO btrfs
+# tool + a config-MISSING store — the CONFIRM carries the verification-first
+# hedge ("the existing directory is replaced only if it proves to be an
+# empty placeholder"), never an unconditional promise; the post-CONFIRM
+# refusal names the missing tool and the data stays untouched.
+rm -rf -- "$sandbox/w5f-root"
+mkdir -p "$sandbox/w5f-root/etc/snapper" "$sandbox/w5f-root/.snapshots"
+printf 'user data\n' > "$sandbox/w5f-root/.snapshots/keep-me"
+w5f_out="$(run_harness 'RUNNING_HOST_MODE=0; PATH="'"$sandbox/nobtrfs"'"; export PATH; prepare_target() { TARGET_ROOT="'"$sandbox/w5f-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { :; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED: $1"; return 0; }; promote_target_rw() { :; }; enable_snapshot_config' 2>&1 || true)"
+grep -Fq 'CONFIRM-FIRED' <<<"$w5f_out" \
+    || { echo 'FAIL: 2m-11 — the config-missing tool-less CONFIRM never fired' >&2; printf '%s\n' "$w5f_out" >&2; exit 1; }
+grep -Fq 'only if it proves to be an empty placeholder' <<<"$w5f_out" \
+    || { echo 'FAIL: 2m-11 — the config-missing tool-less CONFIRM does not carry the verification-first hedge' >&2; printf '%s\n' "$w5f_out" >&2; exit 1; }
+if grep -Fq 'an empty placeholder is moved aside' <<<"$w5f_out"; then
+    echo 'FAIL: 2m-11 — the config-missing tool-less CONFIRM still promises the unconditional placeholder move' >&2
+    printf '%s\n' "$w5f_out" >&2
+    exit 1
+fi
+grep -Fq 'reason:missing-btrfs-progs' <<<"$w5f_out" \
+    || { echo 'FAIL: 2m-11 — the post-CONFIRM refusal does not name the missing tool' >&2; printf '%s\n' "$w5f_out" >&2; exit 1; }
+[[ -f "$sandbox/w5f-root/.snapshots/keep-me" && "$(cat "$sandbox/w5f-root/.snapshots/keep-me")" == "user data" ]] \
+    || { echo 'FAIL: 2m-11 — the non-empty directory was disturbed' >&2; exit 1; }
+
+# 2m-12 (the target-side btrfs re-verification — the fifth-pass seam): the
+# mutation core's step-2 store verification reads the SCOPE's btrfs — the
+# TARGET's installed tool — never the recovery host's `command -v btrfs`.
+# The A/B: (A) a host WITHOUT the btrfs tool + a target WITH its own — the
+# replacement proceeds through the target's tool (no spurious refusal); (B)
+# the same target WITHOUT its tool + a host WITH one — the named refusal
+# fires (the discrimination proves the TARGET's tool is the one consulted).
+rm -rf -- "$sandbox/target-btrfs"
+mkdir -p "$sandbox/target-btrfs/etc/snapper/configs" "$sandbox/target-btrfs/.snapshots"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/target-btrfs/etc/snapper/configs/root"
+install_target_btrfs_stub "$sandbox/target-btrfs"
+w12a_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/target-btrfs/.snapshots" \
+    FAKE_ROOT_SNAPSHOTS_DIR="$sandbox/target-btrfs/.snapshots" \
+    run_harness 'RUNNING_HOST_MODE=0; PATH="'"$sandbox/nobtrfs"'"; export PATH; TARGET_ROOT="'"$sandbox/target-btrfs"'"; SESSION_DIR="'"$sandbox/session"'"; mkdir -p "$SESSION_DIR"; SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"; run_selected_chroot() { shift 4; PATH="'"$sandbox/mockbin"':$PATH" "$@"; }; run_chroot_snapper_isolated() { shift 4; "$@"; }; snapshot_enable_missing_packages() { :; }; snapshot_config_mutation_core "$TARGET_ROOT"' 2>&1 || true)"
+if grep -Fq 'reason:missing-btrfs-progs' <<<"$w12a_out"; then
+    echo 'FAIL: 2m-12 A — the step-2 refusal fired despite the target'"'"'s own btrfs (the host PATH was consulted)' >&2
+    printf '%s\n' "$w12a_out" >&2
+    exit 1
+fi
+compgen -G "$sandbox/target-btrfs/.snapshots.plain-backup-*" >/dev/null \
+    || { echo 'FAIL: 2m-12 A — the placeholder was not moved aside through the target-side verification' >&2; printf '%s\n' "$w12a_out" >&2; exit 1; }
+grep -Fq 'msg:snapshot-store-plain-dir-moved-aside' <<<"$w12a_out" \
+    || { echo 'FAIL: 2m-12 A — the moved-aside replacement was not reported' >&2; printf '%s\n' "$w12a_out" >&2; exit 1; }
+[[ -d "$sandbox/target-btrfs/.snapshots" ]] \
+    || { echo 'FAIL: 2m-12 A — the store was not recreated after the replacement' >&2; printf '%s\n' "$w12a_out" >&2; exit 1; }
+# Shape B: the target WITHOUT its own tool — the refusal names the TARGET's
+# missing btrfs-progs even though the harness host tool IS present.
+rm -rf -- "$sandbox/target-btrfs/usr"
+printf 'user data\n' > "$sandbox/target-btrfs/.snapshots/keep-me"
+w12b_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/target-btrfs/.snapshots" \
+    run_harness 'RUNNING_HOST_MODE=0; TARGET_ROOT="'"$sandbox/target-btrfs"'"; SESSION_DIR="'"$sandbox/session"'"; mkdir -p "$SESSION_DIR"; SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"; run_selected_chroot() { shift 4; "$@"; }; run_chroot_snapper_isolated() { shift 4; "$@"; }; snapshot_enable_missing_packages() { :; }; snapshot_config_mutation_core "$TARGET_ROOT"' 2>&1 || true)"
+grep -Fq 'reason:missing-btrfs-progs' <<<"$w12b_out" \
+    || { echo 'FAIL: 2m-12 B — the target-side missing tool was not refused with the named reason' >&2; printf '%s\n' "$w12b_out" >&2; exit 1; }
+[[ -f "$sandbox/target-btrfs/.snapshots/keep-me" && "$(cat "$sandbox/target-btrfs/.snapshots/keep-me")" == "user data" ]] \
+    || { echo 'FAIL: 2m-12 B — the store was disturbed before the refusal' >&2; exit 1; }
 
 # 2f-5: the home delete transaction — the batch resolves, the mock snapper
 # removes the store entry, the per-id outcome + the scope-qualified marker
