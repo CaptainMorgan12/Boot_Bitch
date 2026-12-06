@@ -1158,8 +1158,13 @@ XML
 }
 
 # Round 230: defined here (before the 2f create fixtures drive it); the
-# 2h enable fixtures reuse the same builder + env.
-home_enable_env='FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_CONFIG_RC=1; run_host_command_isolated() { shift 4; snapper "$@"; }'
+# 2h enable fixtures reuse the same builder + env.  The missing-packages
+# probe is stubbed (the sibling enable-verb fixtures' shape): the
+# auto-enable flows never install through the guarded backends, whose
+# profile the harness stubs, so a host without a real snapper binary
+# must not fail them with "No detected guarded package-manager backend
+# can install 'snapper'" (the Arch-rig test-side defect).
+home_enable_env='FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_CONFIG_RC=1; snapshot_enable_missing_packages() { :; }; run_host_command_isolated() { shift 4; snapper "$@"; }'
 build_home_enable_fixture() {
     build_home_host_fixture
     # The fresh pre-enable state: NO home config/store (the F5 fixture's
@@ -1383,7 +1388,7 @@ diff -q "$sandbox/fstab.before" "$sandbox/fstab" >/dev/null \
 # IO error can never reach the user.
 build_home_host_fixture
 : > "$sandbox/commands.log"
-root_create_route="$(run_harness 'FAKE_NO_RUNNING_STORE=1; FAKE_HOME_CONFIG_RC=1; run_host_command_isolated() { shift 4; "$@"; }; btrfs() { case "${2:-}" in create) return 1 ;; esac; return 0; }; run_host_snapshots create' 2>&1 || true)"
+root_create_route="$(run_harness 'FAKE_NO_RUNNING_STORE=1; FAKE_HOME_CONFIG_RC=1; snapshot_enable_missing_packages() { :; }; run_host_command_isolated() { shift 4; "$@"; }; btrfs() { case "${2:-}" in create) return 1 ;; esac; return 0; }; run_host_snapshots create' 2>&1 || true)"
 grep -Fq 'Creating the missing .snapshots store failed' <<<"$root_create_route" \
     || { echo 'FAIL: the flag-off create did not route the ROOT verb auto-enable' >&2; printf '%s\n' "$root_create_route" >&2; exit 1; }
 if grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME' <<<"$root_create_route"; then
@@ -1396,7 +1401,7 @@ if grep -Fq 'is not a btrfs subvolume' <<<"$root_create_route"; then
 fi
 build_home_host_fixture
 printf '/dev/test-root / btrfs subvol=@ 0 1\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$sandbox/fstab"
-home_create_route="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; run_host_command_isolated() { shift 4; snapper "$@"; }; run_host_snapshots create --scope home' 2>&1 || true)"
+home_create_route="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; snapshot_enable_missing_packages() { :; }; run_host_command_isolated() { shift 4; snapper "$@"; }; run_host_snapshots create --scope home' 2>&1 || true)"
 grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS' <<<"$home_create_route" \
     || { echo 'FAIL: the flag-on create did not route the HOME verb auto-enable' >&2; printf '%s\n' "$home_create_route" >&2; exit 1; }
 build_home_host_fixture
