@@ -3629,6 +3629,10 @@ const ReasonSpec kReasonSpecs[] = {
     { "snapper-running", QT_TRANSLATE_NOOP("MainWindow", "Another snapper command is running.") },
     { "snapper-refused", QT_TRANSLATE_NOOP("MainWindow", "snapper refused the deletion (exit code %1).") },
     { "snapshot-config-declined", QT_TRANSLATE_NOOP("MainWindow", "The snapshot configuration change was declined; nothing was changed.") },
+    // Round 231 (P2): the stale SNAPPER_CONFIGS registry reconciliation
+    // failure (the named failure the callers emit — never the bare-call
+    // silent death).
+    { "snapshot-config-registry-reconcile-failed", QT_TRANSLATE_NOOP("MainWindow", "Reconciling the stale Snapper configuration registry failed; the snapshot configuration was not created.") },
     { "numlock-declined", QT_TRANSLATE_NOOP("MainWindow", "The Num Lock early boot change was declined; nothing was changed.") },
     { "numlock-already-enabled", QT_TRANSLATE_NOOP("MainWindow", "Num Lock early boot is already enabled in this scope; no changes were made.") },
     { "snapshot-delete-invalid-id", QT_TRANSLATE_NOOP("MainWindow", "Only numeric Snapper snapshot ids can be deleted; %1 is not one (rollback undo points are recovery artifacts and are never deleted).") },

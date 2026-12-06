@@ -1559,6 +1559,128 @@ grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS' <<<"$home_create_plain" \
 # into the later 2g refusal matrix (which proves the no-config refusal).
 rm -f -- "$sandbox/etc-snapper/home"
 
+# ---------------------------------------------------------------------------
+# 2m. Round 231 (P1/P2/P4 — the adversarial re-verification findings):
+#     P1 the absent-btrfs-tool fallback lie (the state reports the honest
+#     unknown, never a lying ok), P2 the reconcile-failure silent death (the
+#     named ERROR, never a bare-call rc-1 exit), P4 the mutation-before-
+#     refusal ordering (the non-empty plain-dir refusal is a READ-ONLY
+#     pre-CONFIRM preflight — no package ever installs before it).
+# ---------------------------------------------------------------------------
+# The absent-tool PATH: a symlink farm of the core tools WITHOUT btrfs (the
+# harness's mockbin PATH always carries the btrfs mock — the state probe must
+# see the honest tool-less environment).
+mkdir -p "$sandbox/nobtrfs"
+for t in bash env grep sed find head cut sort tr date cp mv rm mkdir printf dirname basename uname cat echo true false id wc sleep; do
+    r=$(command -v "$t") && ln -sf "$r" "$sandbox/nobtrfs/$t"
+done
+
+# 2m-1 (P1, the absent-tool honesty): with NO btrfs tool the ROOT store state
+# reports `unknown` — never the removed inode-256 "ok" lie, never a guessed
+# plain-dir.  The A/B control proves the discrimination is the TOOL (the same
+# fixture reports ok once the tool is present).
+rm -rf -- "$sandbox/p1-root"
+mkdir -p "$sandbox/p1-root/etc/snapper/configs" "$sandbox/p1-root/.snapshots"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/p1-root/etc/snapper/configs/root"
+p1_root_absent="$(run_harness "RUNNING_HOST_MODE=1; PATH=\"$sandbox/nobtrfs\"; export PATH; snapshot_root_store_state \"$sandbox/p1-root\"")"
+grep -Fqx 'unknown' <<<"$p1_root_absent" \
+    || { echo 'FAIL: P1 — the absent btrfs tool did not report the honest unknown store state' >&2; printf '%s\n' "$p1_root_absent" >&2; exit 1; }
+p1_root_present="$(run_harness "RUNNING_HOST_MODE=1; snapshot_root_store_state \"$sandbox/p1-root\"")"
+grep -Fqx 'ok' <<<"$p1_root_present" \
+    || { echo 'FAIL: P1 A/B — the same fixture with the tool present no longer reports ok' >&2; printf '%s\n' "$p1_root_present" >&2; exit 1; }
+# The HOME store-state twin: the config present + the mountpoint placeholder
+# present + the tool absent -> unknown, never a guessed plain-dir.
+mkdir -p "$sandbox/home"/.snapshots
+p1_home_absent="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_CONFIG_RC=0; FAKE_NO_RUNNING_HOME_STORE=1; FAKE_HOME_STORE_MOUNT_PRESENT=1; PATH="'"$sandbox/nobtrfs"'"; export PATH; snapshot_home_store_state')"
+grep -Fqx 'unknown' <<<"$p1_home_absent" \
+    || { echo 'FAIL: P1 — the home store-state twin did not report the honest unknown with the tool absent' >&2; printf '%s\n' "$p1_home_absent" >&2; exit 1; }
+
+# 2m-2 (P2, the named failure): a reconcile failure (the registry directory
+# read-only — cp works, sed -i's rename fails) is the NAMED ERROR with rc 1,
+# never the round-201 bare-call silent death, and create-config never runs.
+rm -rf -- "$sandbox/p2-root"
+mkdir -p "$sandbox/p2-root/etc/snapper/configs" "$sandbox/p2-root/etc/sysconfig" "$sandbox/p2-root/.snapshots"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/p2-root/etc/snapper/configs/home"
+printf 'SNAPPER_CONFIGS="root home"\n' > "$sandbox/p2-root/etc/sysconfig/snapper"
+chmod 555 "$sandbox/p2-root/etc/sysconfig"
+: > "$sandbox/commands.log"
+p2_root_out="$(FAKE_ROOT_REGISTRY_FILE="$sandbox/p2-root/etc/sysconfig/snapper" \
+    run_harness 'RUNNING_HOST_MODE=0; TARGET_ROOT="'"$sandbox/p2-root"'"; SESSION_DIR="'"$sandbox/session"'"; mkdir -p "$SESSION_DIR"; SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"; run_selected_chroot() { shift 4; "$@"; }; run_chroot_snapper_isolated() { shift 4; "$@"; }; snapshot_enable_missing_packages() { :; }; snapshot_config_mutation_core "$TARGET_ROOT"; echo core-completed' 2>&1 || true)"
+chmod 755 "$sandbox/p2-root/etc/sysconfig"
+grep -Fq 'reason:snapshot-config-registry-reconcile-failed' <<<"$p2_root_out" \
+    || { echo 'FAIL: P2 — the reconcile failure was not reported with the named reason' >&2; printf '%s\n' "$p2_root_out" >&2; exit 1; }
+grep -Fq 'ERROR' <<<"$p2_root_out" \
+    || { echo 'FAIL: P2 — the reconcile failure died without an ERROR line (the silent-death class)' >&2; printf '%s\n' "$p2_root_out" >&2; exit 1; }
+if grep -Fq 'core-completed' <<<"$p2_root_out"; then
+    echo 'FAIL: P2 — the mutation core continued past the reconcile failure' >&2
+    exit 1
+fi
+if grep -Fq 'snapper-root-create-config' "$sandbox/commands.log"; then
+    echo 'FAIL: P2 — create-config ran after the reconcile failure' >&2
+    exit 1
+fi
+# The home mutate twin: the same named failure, create-config never runs and
+# the home config file is never created.
+rm -rf -- "$sandbox/p2-home-reg"
+mkdir -p "$sandbox/p2-home-reg/etc-snapper/configs" "$sandbox/p2-home-reg/etc-sysconfig"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/p2-home-reg/etc-snapper/configs/home"
+printf 'SNAPPER_CONFIGS="root home"\n' > "$sandbox/p2-home-reg/etc-sysconfig/snapper"
+chmod 555 "$sandbox/p2-home-reg/etc-sysconfig"
+rm -f -- "$sandbox/etc-snapper/home"
+p2_home_out="$(FAKE_ROOT_REGISTRY_FILE="$sandbox/p2-home-reg/etc-sysconfig/snapper" \
+    FAKE_ROOT_CONFIGS_DIR="$sandbox/p2-home-reg/etc-snapper/configs" \
+    run_harness 'prepare_running_host; RUNNING_HOST_MODE=1; HOME_ENABLE_HOME_NAME=@home; HOME_ENABLE_STORE_NAME="@home-snapshots"; HOME_ENABLE_CONFIG_EXISTS=false; HOME_ENABLE_MISSING=""; home_snapshot_enable_mutate; echo mutate-completed' 2>&1 || true)"
+chmod 755 "$sandbox/p2-home-reg/etc-sysconfig"
+grep -Fq 'reason:snapshot-config-registry-reconcile-failed' <<<"$p2_home_out" \
+    || { echo 'FAIL: P2 — the home mutate reconcile failure was not reported with the named reason' >&2; printf '%s\n' "$p2_home_out" >&2; exit 1; }
+grep -Fq 'ERROR' <<<"$p2_home_out" \
+    || { echo 'FAIL: P2 — the home mutate reconcile failure died without an ERROR line (the silent-death class)' >&2; printf '%s\n' "$p2_home_out" >&2; exit 1; }
+if grep -Fq 'mutate-completed' <<<"$p2_home_out"; then
+    echo 'FAIL: P2 — the home mutate continued past the reconcile failure' >&2
+    exit 1
+fi
+[[ ! -f "$sandbox/etc-snapper/home" ]] \
+    || { echo 'FAIL: P2 — the home create-config ran after the reconcile failure' >&2; exit 1; }
+
+# 2m-3 (P4, the pre-CONFIRM refusal): a NON-EMPTY plain-directory .snapshots
+# refuses in the enable verb's READ-ONLY preflight — BEFORE the CONFIRM and
+# before any package install (the round-231 P4 finding: the confirmed flow
+# installed packages and only THEN refused).
+rm -rf -- "$sandbox/p4-root"
+mkdir -p "$sandbox/p4-root/etc/snapper/configs" "$sandbox/p4-root/.snapshots"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/p4-root/etc/snapper/configs/root"
+printf 'user data\n' > "$sandbox/p4-root/.snapshots/keep-me"
+p4_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/p4-root/.snapshots" \
+    run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/p4-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { echo "snapper btrfs-progs"; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED"; return 0; }; promote_target_rw() { :; }; enable_snapshot_config' 2>&1 || true)"
+grep -Fq 'reason:snapshot-store-plain-dir' <<<"$p4_out" \
+    || { echo 'FAIL: P4 — the non-empty plain directory was not refused with the named reason' >&2; printf '%s\n' "$p4_out" >&2; exit 1; }
+grep -Fq 'plain directory with content' <<<"$p4_out" \
+    || { echo 'FAIL: P4 — the refusal did not name the plain-directory-with-content shape' >&2; printf '%s\n' "$p4_out" >&2; exit 1; }
+if grep -Fq 'INSTALLED-PACKAGE' <<<"$p4_out"; then
+    echo 'FAIL: P4 — a package was installed before the pre-CONFIRM refusal' >&2
+    printf '%s\n' "$p4_out" >&2
+    exit 1
+fi
+if grep -Fq 'CONFIRM-FIRED' <<<"$p4_out"; then
+    echo 'FAIL: P4 — the CONFIRM fired despite the pre-CONFIRM refusal' >&2
+    printf '%s\n' "$p4_out" >&2
+    exit 1
+fi
+[[ -f "$sandbox/p4-root/.snapshots/keep-me" ]] \
+    || { echo 'FAIL: P4 — the non-empty plain directory was disturbed' >&2; exit 1; }
+# The preflight's own shape A/B: an EMPTY plain-directory placeholder passes
+# (the replacement case), the non-empty shape refuses.
+mv -- "$sandbox/p4-root/.snapshots/keep-me" "$sandbox/p4-keep-me" 2>/dev/null || true
+p4_empty="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/p4-root/.snapshots" \
+    run_harness 'RUNNING_HOST_MODE=0; snapshot_store_plain_dir_preflight "'"$sandbox/p4-root"'"; echo preflight-rc=$?')"
+grep -Fqx 'preflight-rc=0' <<<"$p4_empty" \
+    || { echo 'FAIL: P4 — the empty-placeholder preflight did not pass' >&2; printf '%s\n' "$p4_empty" >&2; exit 1; }
+mv -- "$sandbox/p4-keep-me" "$sandbox/p4-root/.snapshots/keep-me" 2>/dev/null || true
+p4_refuse="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/p4-root/.snapshots" \
+    run_harness 'RUNNING_HOST_MODE=0; snapshot_store_plain_dir_preflight "'"$sandbox/p4-root"'"' 2>&1 || true)"
+grep -Fq 'reason:snapshot-store-plain-dir' <<<"$p4_refuse" \
+    || { echo 'FAIL: P4 — the preflight itself did not refuse the non-empty plain directory' >&2; printf '%s\n' "$p4_refuse" >&2; exit 1; }
+
 # 2f-5: the home delete transaction — the batch resolves, the mock snapper
 # removes the store entry, the per-id outcome + the scope-qualified marker
 # land, and the root store stays untouched.

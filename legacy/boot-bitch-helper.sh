@@ -15413,18 +15413,18 @@ snapshot_config_file_ok()
 # a plain `-e` presence probe treats that placeholder as a real store (the
 # F1 lie) and the raw snapper `IO error (.snapshots is not a btrfs
 # subvolume)` is what the user then sees.  The proof is `btrfs subvolume
-# show`, which succeeds on a subvolume and fails on a plain directory; with
-# no btrfs tool available the btrfs-progs own definition is applied (a btrfs
-# subvolume's top-level inode is always 256).  Read-only, never fails.
+# show`, which succeeds on a subvolume and fails on a plain directory.
+# Round 231 (P1): with NO btrfs tool available the probe FAILS CLOSED — the
+# round-230 inode-256 fallback is gone (a plain directory whose inode is 256
+# reports ok, and inode 256 occurs naturally); the callers report the honest
+# `unknown` state / the named refusal, never a guessed verdict.  Read-only,
+# never fails.
 snapshot_store_subvolume_ok()
 {
     local store_path="$1"
     [[ -n "$store_path" && -e "$store_path" ]] || return 1
-    if command -v btrfs >/dev/null 2>&1; then
-        btrfs subvolume show "$store_path" >/dev/null 2>&1
-    else
-        [[ "$(stat -c '%i' -- "$store_path" 2>/dev/null || true)" == "256" ]]
-    fi
+    command -v btrfs >/dev/null 2>&1 || return 1
+    btrfs subvolume show "$store_path" >/dev/null 2>&1
 }
 
 # Round 230 (ITEM ...): the ROOT store-state single-truth probe — the
@@ -15454,7 +15454,14 @@ snapshot_root_store_state()
     if snapshot_store_subvolume_ok "$root/.snapshots"; then
         printf 'ok\n'
     elif [[ -e "$root/.snapshots" ]]; then
-        printf 'reason:snapshot-store-plain-dir\n'
+        # Round 231 (P1): without the btrfs tool the store state cannot be
+        # verified — the honest absence is `unknown`, never a guessed
+        # plain-dir verdict (the round-230 inode-256 "ok" lie is gone).
+        if command -v btrfs >/dev/null 2>&1; then
+            printf 'reason:snapshot-store-plain-dir\n'
+        else
+            printf 'unknown\n'
+        fi
     else
         printf 'reason:no-snapshot-store\n'
     fi
@@ -15511,7 +15518,9 @@ snapper_registry_scope_root()
 # the backup/restore via snapper_config_registry_restore; the backup path is
 # exported in SNAPPER_REGISTRY_BACKUP (empty = nothing was written, nothing
 # to restore).  Read-only when the registry is absent or already consistent.
-# Returns 0 on success, 1 on a file-operation failure (the caller fails).
+# Returns 0 on success, 1 on a file-operation failure (the caller fails —
+# NEVER a bare call under set -Eeuo pipefail: that is the round-201 silent-
+# death class; both call sites guard with `|| fail` and the named reason).
 snapper_config_registry_reconcile()
 {
     local root="$1" registry cfgdir value kept="" name changed=0 backup new_line
@@ -15575,8 +15584,14 @@ snapper_config_registry_restore()
 # replaced); a refusal fails.
 snapshot_store_plain_dir_replace()
 {
-    local root="$1" store="$root/.snapshots" backup
+    local root="$1"
+    local store="$root/.snapshots" backup
     [[ -e "$store" ]] || return 0
+    # Round 231 (P1): without the btrfs tool the store state cannot be
+    # verified — fail closed rather than move (or worse, mislabel) the path
+    # on a guess.
+    command -v btrfs >/dev/null 2>&1 \
+        || fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool; refusing to replace it."
     snapshot_store_subvolume_ok "$store" && return 0
     [[ -d "$store" ]] \
         || fail "$(reason snapshot-store-plain-dir). The .snapshots path exists but is not a Btrfs subvolume; refusing to replace it."
@@ -15590,6 +15605,30 @@ snapshot_store_plain_dir_replace()
     mv -- "$store" "$backup" \
         || fail "Moving the empty plain-directory .snapshots placeholder aside failed; refusing to continue."
     msg_log snapshot-store-plain-dir-moved-aside "${backup##*/}"
+    return 0
+}
+
+# Round 231 (P4): the READ-ONLY pre-CONFIRM refusal — a NON-EMPTY plain
+# directory at the .snapshots path is the user's data and refuses HERE, in
+# the caller's preflight, BEFORE the CONFIRM and before any package install
+# (the round-231 P4 finding: the user confirmed a flow that installed the
+# packages and only THEN refused).  An absent path, a real subvolume and an
+# EMPTY plain directory pass (the empty placeholder is the enable's
+# replacement case); a non-empty plain directory fails with the named
+# reason.  With no btrfs tool the state cannot be proven — the preflight
+# passes and the mutation core's step-2 guard refuses with the named
+# cannot-verify reason once the installs land.  Read-only, never mutates.
+snapshot_store_plain_dir_preflight()
+{
+    local root="$1"
+    local store="$root/.snapshots"
+    [[ -e "$store" ]] || return 0
+    snapshot_store_subvolume_ok "$store" && return 0
+    command -v btrfs >/dev/null 2>&1 || return 0
+    [[ -d "$store" ]] || return 0
+    if find "$store" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
+        fail "$(reason snapshot-store-plain-dir). The .snapshots path is a plain directory with content; it is left untouched and no automatic replacement is attempted."
+    fi
     return 0
 }
 
@@ -15615,7 +15654,13 @@ snapshot_home_store_state()
         if host_home_store_path >/dev/null 2>&1; then
             printf 'ok\n'
         elif [[ -e "$(host_home_store_mount_path)" ]]; then
-            printf 'reason:snapshot-store-plain-dir\n'
+            # Round 231 (P1): the tool-less store state is the honest
+            # `unknown`, never a guessed plain-dir verdict.
+            if command -v btrfs >/dev/null 2>&1; then
+                printf 'reason:snapshot-store-plain-dir\n'
+            else
+                printf 'unknown\n'
+            fi
         else
             printf 'reason:no-home-snapshot-store\n'
         fi
@@ -15855,7 +15900,10 @@ snapshot_config_mutation_core()
         # create-config with "config already exists" on a registry entry
         # whose configuration file is absent (the clone-carried stale
         # registry shape).  A create-config failure restores the registry.
-        snapper_config_registry_reconcile "$root"
+        # Round 231 (P2): a reconcile failure fails HERE with the named
+        # reason — never the bare-call silent death (the round-201 class).
+        snapper_config_registry_reconcile "$root" \
+            || fail "$(reason snapshot-config-registry-reconcile-failed). Reconciling the stale SNAPPER_CONFIGS registry failed; the snapshot configuration was not created."
         msg_log snapshot-config-creating
         set +e
         if (( RUNNING_HOST_MODE == 1 )); then
@@ -15988,6 +16036,11 @@ enable_snapshot_config()
         fi
         [[ -n "$missing" ]] && enable_what="the missing prerequisite package(s) ($missing), $enable_what"
     fi
+    # Round 231 (P4): the non-empty plain-directory refusal is a READ-ONLY
+    # pre-CONFIRM preflight — the user never confirms a flow that installs
+    # packages and then refuses (the mutation core's step-2 guard stays as
+    # the post-install backstop for a state that changed mid-flow).
+    snapshot_store_plain_dir_preflight "$TARGET_ROOT"
     if ! confirm_snapshot_config_enable "$enable_what"; then
         repair_change_status enable-snapshot-config "unchanged|$(reason snapshot-config-declined)"
         msg_log snapshot-config-declined
@@ -16084,6 +16137,9 @@ enable_host_snapshot_config()
         fi
         [[ -n "$missing" ]] && enable_what="the missing prerequisite package(s) ($missing), $enable_what"
     fi
+    # Round 231 (P4): the non-empty plain-directory refusal is a READ-ONLY
+    # pre-CONFIRM preflight (the target verb's twin).
+    snapshot_store_plain_dir_preflight ""
     if ! confirm_snapshot_config_enable "$enable_what"; then
         repair_change_status enable-host-snapshot-config "unchanged|$(reason snapshot-config-declined)"
         msg_log snapshot-config-declined
@@ -16358,8 +16414,11 @@ home_snapshot_enable_mutate()
         # (a registry entry for the absent home config would make the
         # scope's own snapper refuse create-config with "config already
         # exists"); a create-config failure restores the registry alongside
-        # the home-enable partial revert.
-        snapper_config_registry_reconcile "$(snapper_registry_scope_root)"
+        # the home-enable partial revert.  Round 231 (P2): a reconcile
+        # failure fails HERE with the named reason — never the bare-call
+        # silent death (the round-201 class).
+        snapper_config_registry_reconcile "$(snapper_registry_scope_root)" \
+            || fail "$(reason snapshot-config-registry-reconcile-failed). Reconciling the stale SNAPPER_CONFIGS registry failed; the home snapshot configuration was not created."
         msg_log home-enable-config-creating
         set +e
         if (( RUNNING_HOST_MODE == 1 )); then
@@ -50712,6 +50771,10 @@ create_snapshot_target()
         if [[ -n "$missing" ]]; then
             enable_what="the missing prerequisite package(s) ($missing), $enable_what"
         fi
+        # Round 231 (P4): the non-empty plain-directory refusal is a
+        # READ-ONLY pre-CONFIRM preflight — no package ever installs before
+        # the refusal (the mutation core's step-2 guard stays the backstop).
+        snapshot_store_plain_dir_preflight "$TARGET_ROOT"
         if ! confirm_snapshot_create "$enable_what"; then
             printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
             msg_log snapshot-create-declined
@@ -50909,6 +50972,10 @@ create_snapshot_host()
             enable_what="the missing prerequisite package(s) ($missing), $enable_what"
         fi
         prepare_host_command_guard
+        # Round 231 (P4): the non-empty plain-directory refusal is a
+        # READ-ONLY pre-CONFIRM preflight — no package ever installs before
+        # the refusal (the mutation core's step-2 guard stays the backstop).
+        snapshot_store_plain_dir_preflight ""
         if ! confirm_snapshot_create "$enable_what"; then
             printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
             msg_log snapshot-create-declined
