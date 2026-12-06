@@ -3601,6 +3601,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "home-not-btrfs", QT_TRANSLATE_NOOP("MainWindow", "/home is not on the scope's Btrfs root filesystem; a Snapper home snapshot configuration can never snapshot it") },
     { "home-not-a-subvolume", QT_TRANSLATE_NOOP("MainWindow", "/home is not a separate Btrfs subvolume; Snapper cannot snapshot a plain directory") },
     { "no-snapshot-store", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no resolvable snapshot store (@.snapshots/.snapshots).") },
+    { "snapshot-store-plain-dir", QT_TRANSLATE_NOOP("MainWindow", "The .snapshots path is a plain directory instead of a Btrfs subvolume; creating a snapshot replaces it through the enablement (an empty placeholder is moved aside, a non-empty directory is refused and left untouched).") },
     { "no-supported-filesystem-type", QT_TRANSLATE_NOOP("MainWindow", "The selected scope has no supported file system type for a read-only check.") },
     { "no-top-level-root", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.") },
     { "not-btrfs-root", QT_TRANSLATE_NOOP("MainWindow", "The selected root filesystem is %1, not Btrfs.") },
@@ -4508,9 +4509,13 @@ const MsgSpec kMsgSpecs[] = {
     { "snapshot-source-unchanged", QT_TRANSLATE_NOOP("MainWindow", "Source snapshot retained unchanged.") },
     { "snapshot-config-already-exists", QT_TRANSLATE_NOOP("MainWindow", "The Snapper root configuration already exists in this scope; no changes were made.") },
     { "snapshot-config-creating", QT_TRANSLATE_NOOP("MainWindow", "Creating the initial Snapper root configuration.") },
+    // Round 230 (F2a): the stale SNAPPER_CONFIGS registry reconciliation.
+    { "snapshot-config-registry-reconciled", QT_TRANSLATE_NOOP("MainWindow", "The stale Snapper configuration registry entry (a config name without its configuration file) was removed so create-config can proceed.") },
     { "snapshot-config-created", QT_TRANSLATE_NOOP("MainWindow", "The initial Snapper root configuration and the .snapshots store were created on %1.") },
     { "snapshot-config-declined", QT_TRANSLATE_NOOP("MainWindow", "Snapshot configuration declined; nothing was changed.") },
     { "snapshot-store-creating", QT_TRANSLATE_NOOP("MainWindow", "Creating the missing .snapshots snapshot store (the Snapper root configuration already exists).") },
+    // Round 230 (F1): the plain-directory placeholder replacement.
+    { "snapshot-store-plain-dir-moved-aside", QT_TRANSLATE_NOOP("MainWindow", "The empty plain-directory .snapshots placeholder was moved aside as %1 (preserved); the real Btrfs snapshot store subvolume is created at the path.") },
     { "snapshot-store-created", QT_TRANSLATE_NOOP("MainWindow", "The .snapshots snapshot store was created on %1 (the Snapper root configuration already existed).") },
     { "snapshot-enable-installing", QT_TRANSLATE_NOOP("MainWindow", "Installing the missing snapshot prerequisite package(s): %1") },
     { "snapshot-first-snapshot-creating", QT_TRANSLATE_NOOP("MainWindow", "Creating the first snapshot in the new store.") },
@@ -22161,7 +22166,12 @@ bool MainWindow::manualSnapshotCreateAvailable(QString *reason) const
             : tr("A manual snapshot can be created on the repair target after the confirmation.");
         if (stateLine == QStringLiteral("ok")
             || stateLine == QStringLiteral("reason:no-snapper-root-config")
-            || stateLine == QStringLiteral("reason:no-snapshot-store")) {
+            || stateLine == QStringLiteral("reason:no-snapshot-store")
+            // Round 230 (F1): the plain-directory placeholder state also
+            // offers the create — the auto-enable replaces it (an empty
+            // placeholder is moved aside; a non-empty one fails closed in
+            // the helper's runtime preflight).
+            || stateLine == QStringLiteral("reason:snapshot-store-plain-dir")) {
             // ok: the plain create; the config/store-missing states: the
             // auto-enable.  Either way only the unenableable/blocking
             // shapes (a missing package, a non-Btrfs root, an unusable
@@ -22365,7 +22375,11 @@ bool MainWindow::manualHomeSnapshotCreateAvailable(QString *reason) const
             : tr("A manual /home snapshot can be created on the repair target after the confirmation.");
         if (stateLine == QStringLiteral("ok")
             || stateLine == QStringLiteral("reason:no-snapper-home-config")
-            || stateLine == QStringLiteral("reason:no-home-snapshot-store")) {
+            || stateLine == QStringLiteral("reason:no-home-snapshot-store")
+            // Round 230 (F1, the pair completion): the plain-directory home
+            // store mountpoint also offers the create — the auto-enable
+            // re-resolves and mounts the real store (the D10 machinery).
+            || stateLine == QStringLiteral("reason:snapshot-store-plain-dir")) {
             // ok: the plain create; the config/store-missing states: the
             // auto-enable.  Only the unenableable shapes (a missing
             // package, a non-Btrfs /home, an unresolvable home scope)

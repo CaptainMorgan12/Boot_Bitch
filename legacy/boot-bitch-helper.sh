@@ -8826,6 +8826,43 @@ run_selected_chroot_modern()
 # there is no filesystem root to enter.  They still execute inside the private
 # mount namespace that makes efivarfs read-only and the hook shim PATH-first,
 # exactly like the guarded branch of run_selected_chroot.
+
+# Round 230 (F2b): the mount-info-isolated chrooted snapper runner.  snapper
+# resolves its subvolume/store paths through /proc/self/mountinfo, and a plain
+# chroot over a fresh /proc mount still reads the RECOVERY HOST's mount
+# namespace — the host's /, /.snapshots and /home leak into the target-side
+# snapper and poison create-config/create (the tester's F2b reproduction: a
+# TUXEDO host that ships /.snapshots by default poisons target-side
+# create-config the same way; the home twin fails with snapper's raw
+# `Invalid subvolume.`).  The mechanism (the existing private-/dev namespace
+# discipline extended to the mount-info source): each chrooted snapper
+# invocation runs in a THROWAWAY private mount namespace
+# (`unshare --mount --propagation private` — the same discipline the host
+# command guard applies to efivarfs) whose root is PIVOTED into the repair
+# chroot (`pivot_root . .` + a lazy umount of the stacked old root — the
+# detach touches ONLY the child namespace's copy of the host tree, never the
+# host's own mounts, and the mountinfo of /proc/self is generated per the
+# READER's mount namespace, so the pivoted namespace presents the TARGET's
+# mount tree as its own), making it impossible for any recovery-host mount to
+# leak into the chrooted snapper.  The namespace dies with the child; the
+# helper's own shell/namespace stay untouched.  When the isolation cannot be
+# established the invocation FAILS CLOSED with a named error — a
+# poisoned-mount-table snapper failure must never reach the user.
+run_chroot_snapper_isolated()
+{
+    if command -v unshare >/dev/null 2>&1 && command -v pivot_root >/dev/null 2>&1; then
+        unshare --mount --propagation private /bin/sh -eu -c '
+            cd "$1" || exit 1
+            pivot_root . . || { echo "Boot Bitch snapshot isolation: pivot_root into the repair root failed." >&2; exit 1; }
+            umount -l . || { echo "Boot Bitch snapshot isolation: detaching the recovery-host mount view failed." >&2; exit 1; }
+            shift
+            exec "$@"
+        ' boot-bitch-snapper-isolation "$TARGET_ROOT" "$@"
+    else
+        fail "The mount-namespace isolation for the chrooted snapshot tooling is unavailable on this system; refusing to run it."
+    fi
+}
+
 # The firmware-variable isolation guard script shared by the direct
 # host-command runner and the interactive shell channel (which embeds the same
 # script in the pty command string).  The guard proves the efivarfs read-only
@@ -15369,6 +15406,27 @@ snapshot_config_file_ok()
     return 0
 }
 
+# Round 230 (F1): the SUBVOLUME-PROOF store presence probe — true only when
+# the given .snapshots path resolves to an ACTUAL btrfs subvolume (snapper's
+# own store shape), never a plain directory.  The Fedora/anaconda standard
+# target ships /.snapshots as a PLAIN DIRECTORY next to the shipped config;
+# a plain `-e` presence probe treats that placeholder as a real store (the
+# F1 lie) and the raw snapper `IO error (.snapshots is not a btrfs
+# subvolume)` is what the user then sees.  The proof is `btrfs subvolume
+# show`, which succeeds on a subvolume and fails on a plain directory; with
+# no btrfs tool available the btrfs-progs own definition is applied (a btrfs
+# subvolume's top-level inode is always 256).  Read-only, never fails.
+snapshot_store_subvolume_ok()
+{
+    local store_path="$1"
+    [[ -n "$store_path" && -e "$store_path" ]] || return 1
+    if command -v btrfs >/dev/null 2>&1; then
+        btrfs subvolume show "$store_path" >/dev/null 2>&1
+    else
+        [[ "$(stat -c '%i' -- "$store_path" 2>/dev/null || true)" == "256" ]]
+    fi
+}
+
 # Round 230 (ITEM ...): the ROOT store-state single-truth probe — the
 # SNAPSHOT_HOME_INVENTORY_STATE-class facts for the ROOT store: the config
 # present / the store present-or-missing, probed READ-ONLY from the scope's
@@ -15376,6 +15434,10 @@ snapshot_config_file_ok()
 # root the state is `unknown`, never a host read).  $1 = the scope root
 # prefix ("" = the running host, "$TARGET_ROOT" = the mounted repair
 # target).  Prints ok / the named reason / unknown; never fails.
+# Round 230 (F1): the store gate is SUBVOLUME-PROOF — a `.snapshots` path
+# that is a plain directory (not a btrfs subvolume) reports the honest
+# `reason:snapshot-store-plain-dir` state (the missing-store class, with the
+# plain-directory replacement shape named), never the lying `ok`.
 snapshot_root_store_state()
 {
     local root="$1"
@@ -15389,11 +15451,145 @@ snapshot_root_store_state()
         printf 'reason:no-snapper-root-config\n'
         return 0
     fi
-    if [[ -e "$root/.snapshots" ]]; then
+    if snapshot_store_subvolume_ok "$root/.snapshots"; then
         printf 'ok\n'
+    elif [[ -e "$root/.snapshots" ]]; then
+        printf 'reason:snapshot-store-plain-dir\n'
     else
         printf 'reason:no-snapshot-store\n'
     fi
+    return 0
+}
+
+# Round 230 (F2a): the SNAPPER_CONFIGS registry path seams — the scope's own
+# /etc/sysconfig/snapper file and /etc/snapper/configs directory ("" = the
+# running host, "$TARGET_ROOT" = the mounted repair target's copy — never
+# the recovery host's live file).  Separate functions so the contract
+# harness can pin the live paths to its sandbox.
+snapper_registry_file()
+{
+    local root="$1"
+    if [[ -z "$root" ]]; then
+        printf '%s\n' "/etc/sysconfig/snapper"
+    else
+        printf '%s\n' "$root/etc/sysconfig/snapper"
+    fi
+}
+
+snapper_configs_dir()
+{
+    local root="$1"
+    if [[ -z "$root" ]]; then
+        printf '%s\n' "/etc/snapper/configs"
+    else
+        printf '%s\n' "$root/etc/snapper/configs"
+    fi
+}
+
+# Round 230 (F2a): the scope root prefix for the registry seams — "" for the
+# running host (the LIVE files), "$TARGET_ROOT" for the mounted repair target
+# (the chroot's own copy, never the recovery host's live file).
+snapper_registry_scope_root()
+{
+    if (( RUNNING_HOST_MODE == 1 )); then
+        printf '\n'
+    else
+        printf '%s\n' "${TARGET_ROOT:-}"
+    fi
+}
+
+# Round 230 (F2a): the stale SNAPPER_CONFIGS registry reconciliation.  snapper
+# 0.13's getConfigs honors /etc/sysconfig/snapper's SNAPPER_CONFIGS registry,
+# so a clone that froze `SNAPPER_CONFIGS="root"` while the configuration FILE
+# is absent makes create-config refuse with "config already exists" — the
+# config-less enable leg dead-ends in snapper's own refusal.  The enable flow
+# reconciles the registry BEFORE create-config: every name whose
+# /etc/snapper/configs/<name> file is absent is removed from the registry line
+# (an emptied registry becomes SNAPPER_CONFIGS=""), and the edit lands in the
+# SCOPE's own sysconfig file — the mounted repair target's file in target
+# mode, never the recovery host's /etc/sysconfig/snapper.  The caller owns
+# the backup/restore via snapper_config_registry_restore; the backup path is
+# exported in SNAPPER_REGISTRY_BACKUP (empty = nothing was written, nothing
+# to restore).  Read-only when the registry is absent or already consistent.
+# Returns 0 on success, 1 on a file-operation failure (the caller fails).
+snapper_config_registry_reconcile()
+{
+    local root="$1" registry cfgdir value kept="" name changed=0 backup new_line
+    SNAPPER_REGISTRY_BACKUP=""
+    registry="$(snapper_registry_file "$root")"
+    cfgdir="$(snapper_configs_dir "$root")"
+    [[ -f "$registry" ]] || return 0
+    value="$(sed -n 's/^[[:space:]]*SNAPPER_CONFIGS=\(.*\)[[:space:]]*$/\1/p' "$registry" 2>/dev/null | head -n1 || true)"
+    [[ -n "$value" ]] || return 0
+    # Drop a trailing comment and the surrounding quotes, then reconcile the
+    # names against the configs directory.
+    value="${value%%#*}"
+    value="${value%"${value##*[![:space:]]}"}"
+    value="${value%\"}"; value="${value#\"}"
+    value="${value%\'}"; value="${value#\'}"
+    [[ -n "$value" ]] || return 0
+    for name in $value; do
+        if [[ -f "$cfgdir/$name" ]]; then
+            kept+="${kept:+ }$name"
+        else
+            changed=1
+        fi
+    done
+    (( changed == 1 )) || return 0
+    backup="${SESSION_DIR:-/tmp}/snapper-registry.$$.backup"
+    cp -- "$registry" "$backup" 2>/dev/null || return 1
+    new_line="SNAPPER_CONFIGS=\"$kept\""
+    if ! sed -i -e "s#^[[:space:]]*SNAPPER_CONFIGS=.*#${new_line}#" "$registry" 2>/dev/null; then
+        cp -- "$backup" "$registry" 2>/dev/null || true
+        rm -f -- "$backup" 2>/dev/null || true
+        return 1
+    fi
+    SNAPPER_REGISTRY_BACKUP="$backup"
+    msg_log snapshot-config-registry-reconciled
+    return 0
+}
+
+# Round 230 (F2a): restore the reconciled registry from the backup taken by
+# snapper_config_registry_reconcile (the caller's failure revert).  A no-op
+# when no reconciliation happened.
+snapper_config_registry_restore()
+{
+    local root="$1" registry
+    [[ -n "${SNAPPER_REGISTRY_BACKUP:-}" ]] || return 0
+    registry="$(snapper_registry_file "$root")"
+    cp -- "$SNAPPER_REGISTRY_BACKUP" "$registry" 2>/dev/null || true
+    rm -f -- "$SNAPPER_REGISTRY_BACKUP" 2>/dev/null || true
+    SNAPPER_REGISTRY_BACKUP=""
+}
+
+# Round 230 (F1): the plain-directory store replacement.  The anaconda/Fedora
+# standard target ships /.snapshots as a PLAIN DIRECTORY (not a btrfs
+# subvolume) next to a shipped config — snapper's own create then fails with
+# the raw `IO error (.snapshots is not a btrfs subvolume)`.  The
+# evidence-driven decision: an EMPTY plain directory is the installer's
+# benign placeholder — it is moved aside (preserved, never deleted; the
+# backup name is reported in the log) so the real store subvolume can land
+# at the path; a NON-EMPTY plain directory is the user's data — refuse with
+# the named reason, never move or delete it.  Returns 0 when the path is
+# usable for the store creation (absent, already a real subvolume, or
+# replaced); a refusal fails.
+snapshot_store_plain_dir_replace()
+{
+    local root="$1" store="$root/.snapshots" backup
+    [[ -e "$store" ]] || return 0
+    snapshot_store_subvolume_ok "$store" && return 0
+    [[ -d "$store" ]] \
+        || fail "$(reason snapshot-store-plain-dir). The .snapshots path exists but is not a Btrfs subvolume; refusing to replace it."
+    if find "$store" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
+        fail "$(reason snapshot-store-plain-dir). The .snapshots path is a plain directory with content; it is left untouched and no automatic replacement is attempted."
+    fi
+    backup="${store}.plain-backup-$(date '+%Y%m%d%H%M%S')"
+    while [[ -e "$backup" ]]; do
+        backup="${store}.plain-backup-$(date '+%Y%m%d%H%M%S')-$RANDOM"
+    done
+    mv -- "$store" "$backup" \
+        || fail "Moving the empty plain-directory .snapshots placeholder aside failed; refusing to continue."
+    msg_log snapshot-store-plain-dir-moved-aside "${backup##*/}"
     return 0
 }
 
@@ -15405,7 +15601,10 @@ snapshot_root_store_state()
 # probe (SNAPSHOT_HOME_STATE), with the probe's reason as the fallback for
 # the unresolved shapes.  $1 = the probe's reason (the capability line's
 # refusal) for the fallback arm.  Prints ok / the named reason / unknown;
-# never fails.
+# never fails.  Round 230 (F1, the pair completion): the HOST arm's store
+# gate is SUBVOLUME-PROOF (host_home_store_path) — a plain-directory store
+# mountpoint reports the honest `reason:snapshot-store-plain-dir` state,
+# never a lying ok.
 snapshot_home_store_state()
 {
     if (( RUNNING_HOST_MODE == 1 )); then
@@ -15415,6 +15614,8 @@ snapshot_home_store_state()
         fi
         if host_home_store_path >/dev/null 2>&1; then
             printf 'ok\n'
+        elif [[ -e "$(host_home_store_mount_path)" ]]; then
+            printf 'reason:snapshot-store-plain-dir\n'
         else
             printf 'reason:no-home-snapshot-store\n'
         fi
@@ -15637,12 +15838,24 @@ snapshot_config_mutation_core()
         fi
     fi
 
-    # Step 2: the configuration and the store.  A proven existing config
+    # Step 2 (F1): replace a plain-directory .snapshots placeholder BEFORE
+    # either create-config or the store creation — the raw snapper
+    # `IO error (.snapshots is not a btrfs subvolume)` class can never fire
+    # (an empty placeholder is moved aside, a non-empty one is refused).
+    snapshot_store_plain_dir_replace "$root"
+
+    # Step 3: the configuration and the store.  A proven existing config
     # with a deleted store creates ONLY the missing .snapshots store with
     # snapper's own naming (nested under the scope's root subvolume),
     # never re-running create-config (which would fail on the existing
     # config).
     if [[ "$config_exists" == false ]]; then
+        # Round 230 (F2a): reconcile the stale SNAPPER_CONFIGS registry first
+        # so the scope's own snapper getConfigs no longer refuses
+        # create-config with "config already exists" on a registry entry
+        # whose configuration file is absent (the clone-carried stale
+        # registry shape).  A create-config failure restores the registry.
+        snapper_config_registry_reconcile "$root"
         msg_log snapshot-config-creating
         set +e
         if (( RUNNING_HOST_MODE == 1 )); then
@@ -15652,7 +15865,10 @@ snapshot_config_mutation_core()
                 LC_ALL=C \
                 snapper --no-dbus -c root create-config / 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
         else
-            run_selected_chroot /usr/bin/env \
+            # Round 230 (F2b): the chrooted create-config runs inside the
+            # mount-info-isolated namespace (the recovery host's mount table
+            # can never leak into it).
+            run_chroot_snapper_isolated /usr/bin/env \
                 HOME=/root \
                 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
                 LC_ALL=C \
@@ -15660,14 +15876,20 @@ snapshot_config_mutation_core()
         fi
         rc=${PIPESTATUS[0]}
         set -e
+        if (( rc != 0 )); then
+            snapper_config_registry_restore "$root"
+            if (( RUNNING_HOST_MODE == 1 )); then
+                fail "snapper create-config failed with exit code $rc on the running host; the snapshot configuration was not created."
+            else
+                fail "The target's snapper create-config failed with exit code $rc; the snapshot configuration was not created."
+            fi
+        fi
         if (( RUNNING_HOST_MODE == 1 )); then
-            ((rc == 0)) || fail "snapper create-config failed with exit code $rc on the running host; the snapshot configuration was not created."
             snapshot_config_file_ok "$root" \
                 || fail "Snapper reported success but the /etc/snapper/configs/root configuration file is not present; refusing to report success."
             [[ -d "$root/.snapshots" ]] \
                 || fail "Snapper reported success but the .snapshots store was not created; refusing to report success."
         else
-            ((rc == 0)) || fail "The target's snapper create-config failed with exit code $rc; the snapshot configuration was not created."
             snapshot_config_file_ok "$root" \
                 || fail "Snapper reported success but the /etc/snapper/configs/root configuration file is not present; refusing to report success."
             [[ -d "$root/.snapshots" ]] \
@@ -15734,16 +15956,19 @@ enable_snapshot_config()
     missing="$(snapshot_enable_missing_packages)"
 
     # Proven existing config AND store AND at least one snapshot -> the honest
-    # unchanged status, no mutation.
-    if snapshot_config_file_ok "$TARGET_ROOT" && [[ -e "$TARGET_ROOT/.snapshots" ]] \
+    # unchanged status, no mutation.  Round 230 (F1): the store must be a
+    # REAL btrfs subvolume for the unchanged state — a plain-directory
+    # placeholder routes to the replacement instead.
+    if snapshot_config_file_ok "$TARGET_ROOT" && snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots" \
        && [[ "$(snapshot_store_snapshot_count "$TARGET_ROOT")" -ge 1 ]]; then
         repair_change_status enable-snapshot-config "unchanged|$(reason config-already-exists)"
         msg_log snapshot-config-already-exists
         return 0
     fi
-    # A pre-existing store WITHOUT a config is never merged or rewritten;
-    # refuse instead of disturbing it.
-    if [[ -e "$TARGET_ROOT/.snapshots" ]] && ! snapshot_config_file_ok "$TARGET_ROOT"; then
+    # A pre-existing REAL store (a btrfs subvolume) WITHOUT a config is never
+    # merged or rewritten; refuse instead of disturbing it.  A plain-directory
+    # placeholder is NOT a store: it routes through the enable's replacement.
+    if snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots" && ! snapshot_config_file_ok "$TARGET_ROOT"; then
         fail "$(reason snapshot-store-exists). The existing .snapshots store is left untouched; no automatic merge is attempted."
     fi
     snapshot_config_file_ok "$TARGET_ROOT" && config_exists=true
@@ -15756,7 +15981,11 @@ enable_snapshot_config()
         enable_what="the missing prerequisite package(s) ($missing), $enable_what"
     fi
     if [[ "$config_exists" == true ]]; then
-        enable_what="the missing .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+        if [[ -e "$TARGET_ROOT/.snapshots" ]] && ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
+            enable_what="the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved), the .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+        else
+            enable_what="the missing .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+        fi
         [[ -n "$missing" ]] && enable_what="the missing prerequisite package(s) ($missing), $enable_what"
     fi
     if ! confirm_snapshot_config_enable "$enable_what"; then
@@ -15776,7 +16005,10 @@ enable_snapshot_config()
     if [[ "$(snapshot_store_snapshot_count "$TARGET_ROOT")" -eq 0 ]]; then
         msg_log snapshot-first-snapshot-creating
         set +e
-        run_selected_chroot /usr/bin/env \
+        # Round 230 (F2b): the chrooted snapper runs inside the
+        # mount-info-isolated namespace (the recovery host's mount table can
+        # never leak into it).
+        run_chroot_snapper_isolated /usr/bin/env \
             HOME=/root \
             PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
             LC_ALL=C \
@@ -15817,15 +16049,18 @@ enable_host_snapshot_config()
     missing="$(snapshot_enable_missing_packages)"
 
     # Proven existing config AND store AND at least one snapshot -> the honest
-    # unchanged status, no mutation.
-    if snapshot_config_file_ok "" && [[ -e /.snapshots ]] \
+    # unchanged status, no mutation.  Round 230 (F1): the store must be a
+    # REAL btrfs subvolume for the unchanged state.
+    if snapshot_config_file_ok "" && snapshot_store_subvolume_ok "/.snapshots" \
        && [[ "$(snapshot_store_snapshot_count "")" -ge 1 ]]; then
         repair_change_status enable-host-snapshot-config "unchanged|$(reason config-already-exists)"
         msg_log snapshot-config-already-exists
         return 0
     fi
-    # A pre-existing store WITHOUT a config is never merged or rewritten.
-    if [[ -e /.snapshots ]] && ! snapshot_config_file_ok ""; then
+    # A pre-existing REAL store (a btrfs subvolume) WITHOUT a config is never
+    # merged or rewritten; a plain-directory placeholder routes through the
+    # enable's replacement.
+    if snapshot_store_subvolume_ok "/.snapshots" && ! snapshot_config_file_ok ""; then
         fail "$(reason snapshot-store-exists). The existing .snapshots store is left untouched; no automatic merge is attempted."
     fi
     if pgrep -x snapper >/dev/null 2>&1; then
@@ -15842,7 +16077,11 @@ enable_host_snapshot_config()
         enable_what="the missing prerequisite package(s) ($missing), $enable_what"
     fi
     if [[ "$config_exists" == true ]]; then
-        enable_what="the missing .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+        if [[ -e /.snapshots ]] && ! snapshot_store_subvolume_ok "/.snapshots"; then
+            enable_what="the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved), the .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+        else
+            enable_what="the missing .snapshots store and the first snapshot (the Snapper root configuration already exists)"
+        fi
         [[ -n "$missing" ]] && enable_what="the missing prerequisite package(s) ($missing), $enable_what"
     fi
     if ! confirm_snapshot_config_enable "$enable_what"; then
@@ -16115,6 +16354,12 @@ home_snapshot_enable_mutate()
 
     # Step 2: the configuration through the scope's own snapper.
     if [[ "$config_exists" == false ]]; then
+        # Round 230 (F2a): reconcile the stale SNAPPER_CONFIGS registry first
+        # (a registry entry for the absent home config would make the
+        # scope's own snapper refuse create-config with "config already
+        # exists"); a create-config failure restores the registry alongside
+        # the home-enable partial revert.
+        snapper_config_registry_reconcile "$(snapper_registry_scope_root)"
         msg_log home-enable-config-creating
         set +e
         if (( RUNNING_HOST_MODE == 1 )); then
@@ -16124,7 +16369,11 @@ home_snapshot_enable_mutate()
                 LC_ALL=C \
                 snapper --no-dbus -c home create-config /home 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
         else
-            run_selected_chroot /usr/bin/env \
+            # Round 230 (F2b): the chrooted create-config runs inside the
+            # mount-info-isolated namespace (the recovery host's mount table
+            # — including the missing host /home — can never leak into it;
+            # the round-230 home `Invalid subvolume.` class).
+            run_chroot_snapper_isolated /usr/bin/env \
                 HOME=/root \
                 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
                 LC_ALL=C \
@@ -16133,6 +16382,7 @@ home_snapshot_enable_mutate()
         rc=${PIPESTATUS[0]}
         set -e
         if (( rc != 0 )); then
+            snapper_config_registry_restore "$(snapper_registry_scope_root)"
             home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
             if (( RUNNING_HOST_MODE == 1 )); then
                 fail "snapper create-config -c home failed with exit code $rc on the running host; the home snapshot configuration was reverted."
@@ -16143,7 +16393,8 @@ home_snapshot_enable_mutate()
         created_config=true
         HOME_ENABLE_CREATED_CONFIG=true
         home_snapshot_snapper_config_ok \
-            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
+            || { snapper_config_registry_restore "$(snapper_registry_scope_root)"; \
+                 home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
                  fail "Snapper reported success but the /etc/snapper/configs/home configuration file is not present; the home snapshot configuration was reverted."; }
     fi
 
@@ -16303,7 +16554,10 @@ enable_home_snapshot_config()
     if [[ "$(home_store_snapshot_count "$home_name")" -eq 0 ]]; then
         msg_log home-enable-first-snapshot-creating
         set +e
-        run_selected_chroot /usr/bin/env \
+        # Round 230 (F2b): the chrooted snapper runs inside the
+        # mount-info-isolated namespace (the recovery host's mount table can
+        # never leak into it).
+        run_chroot_snapper_isolated /usr/bin/env \
             HOME=/root \
             PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
             LC_ALL=C \
@@ -50425,9 +50679,11 @@ create_snapshot_target()
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Snapshot creation requires a Btrfs repair root."
-    # A pre-existing store WITHOUT a config is never merged or rewritten;
-    # refuse instead of disturbing it (the enable machinery's own refusal).
-    if [[ -e "$TARGET_ROOT/.snapshots" ]] && ! snapshot_config_file_ok "$TARGET_ROOT"; then
+    # A pre-existing REAL store (a btrfs subvolume) WITHOUT a config is never
+    # merged or rewritten; refuse instead of disturbing it (the enable
+    # machinery's own refusal).  A plain-directory placeholder is NOT a
+    # store: it routes through the auto-enable's replacement below.
+    if snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots" && ! snapshot_config_file_ok "$TARGET_ROOT"; then
         fail "$(reason snapshot-store-exists). The existing .snapshots store is left untouched; no automatic merge is attempted."
     fi
     # Round 230 (the auto-enable ruling): the config/store presence is
@@ -50435,14 +50691,23 @@ create_snapshot_target()
     # the round-142/143 full-enable machinery BEFORE the snapshot (ONE
     # CONFIRM names the combined flow; the missing prerequisite packages are
     # part of it, the raw snapper failure on a missing store can never
-    # reach the user).  The unenableable shapes keep the named refusals.
-    if ! snapshot_config_file_ok "$TARGET_ROOT" || [[ ! -e "$TARGET_ROOT/.snapshots" ]]; then
+    # reach the user).  Round 230 (F1): the store gate is SUBVOLUME-PROOF —
+    # a plain-directory .snapshots placeholder auto-enables the replacement
+    # instead of lying "ok" and leaking the raw IO error.
+    if ! snapshot_config_file_ok "$TARGET_ROOT" || ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
         auto_enable=1
     fi
 
     local enable_what=""
     if (( auto_enable == 1 )); then
-        enable_what="the initial Snapper root configuration and the .snapshots store"
+        if ! snapshot_config_file_ok "$TARGET_ROOT"; then
+            enable_what="the initial Snapper root configuration"
+        fi
+        if [[ -e "$TARGET_ROOT/.snapshots" ]] && ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
+            enable_what+="${enable_what:+, }the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved) and the .snapshots store subvolume"
+        else
+            enable_what+="${enable_what:+, }the .snapshots store"
+        fi
         missing="$(snapshot_enable_missing_packages)"
         if [[ -n "$missing" ]]; then
             enable_what="the missing prerequisite package(s) ($missing), $enable_what"
@@ -50470,7 +50735,10 @@ create_snapshot_target()
 
     before="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
     set +e
-    run_selected_chroot /usr/bin/env \
+    # Round 230 (F2b): the chrooted snapper runs inside the mount-info-
+    # isolated namespace (the recovery host's mount table can never leak
+    # into it).
+    run_chroot_snapper_isolated /usr/bin/env \
         HOME=/root \
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
         LC_ALL=C \
@@ -50580,8 +50848,10 @@ create_snapshot_host()
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Host snapshot creation requires a Btrfs running host root."
-    # A pre-existing store WITHOUT a config is never merged or rewritten.
-    if [[ -e /.snapshots ]] && ! host_snapshot_snapper_config_ok; then
+    # A pre-existing REAL store (a btrfs subvolume) WITHOUT a config is never
+    # merged or rewritten; a plain-directory placeholder is NOT a store and
+    # routes through the auto-enable's replacement.
+    if snapshot_store_subvolume_ok "/.snapshots" && ! host_snapshot_snapper_config_ok; then
         fail "$(reason snapshot-store-exists). The existing .snapshots store is left untouched; no automatic merge is attempted."
     fi
     # Round 230 (the auto-enable ruling): the config/store presence is
@@ -50600,7 +50870,10 @@ create_snapshot_host()
     # snapshot of the RUNNING root written into the active store).  Any
     # other missing-store state (with an existing config) auto-enables the
     # missing store through the shared machinery instead of refusing.
-    if [[ -d /.snapshots && -z "${FAKE_NO_RUNNING_STORE:-}" ]]; then
+    # Round 230 (F1): the gate is SUBVOLUME-PROOF — a plain-directory
+    # /.snapshots placeholder routes through the auto-enable's replacement,
+    # never into the plain create (the raw IO error class).
+    if snapshot_store_subvolume_ok "/.snapshots" && [[ -z "${FAKE_NO_RUNNING_STORE:-}" ]]; then
         :
     else
         mount_snapshot_top
@@ -50623,7 +50896,14 @@ create_snapshot_host()
     fi
     local enable_what=""
     if (( auto_enable == 1 )); then
-        enable_what="the initial Snapper root configuration and the .snapshots store"
+        if ! host_snapshot_snapper_config_ok; then
+            enable_what="the initial Snapper root configuration"
+        fi
+        if [[ -e /.snapshots ]] && ! snapshot_store_subvolume_ok "/.snapshots"; then
+            enable_what+="${enable_what:+, }the plain-directory .snapshots placeholder replacement (an empty placeholder is moved aside, preserved) and the .snapshots store subvolume"
+        else
+            enable_what+="${enable_what:+, }the .snapshots store"
+        fi
         missing="$(snapshot_enable_missing_packages)"
         if [[ -n "$missing" ]]; then
             enable_what="the missing prerequisite package(s) ($missing), $enable_what"
@@ -50742,7 +51022,10 @@ create_snapshot_target_home()
     fi
 
     set +e
-    run_selected_chroot /usr/bin/env \
+    # Round 230 (F2b): the chrooted snapper runs inside the mount-info-
+    # isolated namespace (the recovery host's mount table can never leak
+    # into it).
+    run_chroot_snapper_isolated /usr/bin/env \
         HOME=/root \
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
         LC_ALL=C \
@@ -50878,9 +51161,24 @@ create_snapshot_host_home()
 # point at its sandbox store.
 host_home_store_path()
 {
-    [[ -d "/home"/.snapshots && -z "${FAKE_NO_RUNNING_HOME_STORE:-}" ]] \
+    # Round 230 (F1, the pair completion): the store presence is
+    # SUBVOLUME-PROOF — a plain-directory home store mountpoint (an
+    # unmounted sibling store's empty mountpoint dir, or a placeholder)
+    # is NOT a store; the honest missing/plain-dir state drives the
+    # create's auto-enable, which re-resolves and mounts the real store.
+    [[ -z "${FAKE_NO_RUNNING_HOME_STORE:-}" ]] \
+        && snapshot_store_subvolume_ok "/home"/.snapshots \
         && { printf '%s/.snapshots\n' "/home"; return 0; }
     return 1
+}
+
+# Round 230 (F1, the pair completion): the /home store mountpoint PATH
+# regardless of the subvolume proof — the plain-directory-vs-missing
+# discrimination for the home store-state line (a real subvolume store is
+# already covered by host_home_store_path above).
+host_home_store_mount_path()
+{
+    printf '%s/.snapshots\n' "/home"
 }
 
 # Round 220 (ITEM 1): the guarded snapshot DELETION (single + batch).  Deletes
@@ -51134,7 +51432,10 @@ snapshot_delete_batch()
                 LC_ALL=C \
                 snapper --no-dbus -c "$config" delete "$id" 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
         else
-            run_selected_chroot /usr/bin/env \
+            # Round 230 (F2b): the chrooted snapper delete runs inside the
+            # mount-info-isolated namespace (the recovery host's mount table
+            # can never leak into it — the same class the create flows fix).
+            run_chroot_snapper_isolated /usr/bin/env \
                 HOME=/root \
                 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
                 LC_ALL=C \

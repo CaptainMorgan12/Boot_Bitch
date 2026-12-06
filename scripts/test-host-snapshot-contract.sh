@@ -152,6 +152,12 @@ case "${1:-}" in
     subvolume)
         case "${2:-}" in
             show)
+                # Round 230 (F1): the subvolume-proof probe seam — the pinned
+                # path models a PLAIN DIRECTORY (show fails); every other
+                # existing directory keeps the historical subvolume stand-in.
+                if [[ -n "${FAKE_SUBVOL_SHOW_FAIL_PATH:-}" && "${3:-}" == "$FAKE_SUBVOL_SHOW_FAIL_PATH" ]]; then
+                    exit 1
+                fi
                 [[ -d "${3:-}" ]] || exit 1
                 printf '        Creation time: 2026-09-20 12:00:00 +0000\n'
                 ;;
@@ -179,7 +185,14 @@ case "${1:-}" in
             create)
                 # D10: the home-enable store creation (the real tool creates
                 # a subvolume; the sandbox stands in with a directory).
+                # Round 230 (F1): the chroot-absolute /.snapshots creation is
+                # pinned to the fixture's sandbox store path (the real chroot
+                # would land it inside the mounted target root).
                 shift 2
+                if [[ "${1:-}" == /.snapshots && -n "${FAKE_ROOT_SNAPSHOTS_DIR:-}" ]]; then
+                    mkdir -p -- "$FAKE_ROOT_SNAPSHOTS_DIR"
+                    exit 0
+                fi
                 mkdir -p -- "${1:-}"
                 ;;
         esac
@@ -191,6 +204,44 @@ esac
 exit 0
 MOCK
 chmod +x "$sandbox/mockbin/btrfs"
+
+# Round 230 (F2b): the mount-info isolation wrapper's tool seams — the mock
+# `unshare` logs its argv and simulates the private namespace by running the
+# inner script directly (the pivot/umount mocks then stand in for the real
+# namespace operations); FAKE_UNSHARE_RC fails the invocation instead.
+cat > "$sandbox/mockbin/unshare" <<'MOCK'
+#!/usr/bin/env bash
+printf 'unshare %s\n' "$*" >> "${FAKE_COMMAND_LOG:-/dev/null}"
+[[ "${FAKE_UNSHARE_RC:-0}" != 0 ]] && exit "${FAKE_UNSHARE_RC}"
+exec "$4" "$5" "$6" "$7" "$8" "${@:9}"
+MOCK
+chmod +x "$sandbox/mockbin/unshare"
+
+cat > "$sandbox/mockbin/pivot_root" <<'MOCK'
+#!/usr/bin/env bash
+printf 'pivot-root %s\n' "$*" >> "${FAKE_COMMAND_LOG:-/dev/null}"
+exit "${FAKE_PIVOT_RC:-0}"
+MOCK
+chmod +x "$sandbox/mockbin/pivot_root"
+
+# The umount mock logs the stacked-old-root detach (fresh /bin/sh children
+# only — the harness's umount() shell function still shadows it in-shell).
+cat > "$sandbox/mockbin/umount" <<'MOCK'
+#!/usr/bin/env bash
+printf 'umount %s\n' "$*" >> "${FAKE_COMMAND_LOG:-/dev/null}"
+exit "${FAKE_UMOUNT_RC:-0}"
+MOCK
+chmod +x "$sandbox/mockbin/umount"
+
+# The snapper binary mock (fresh-process invocations only — the harness's
+# snapper() shell function still shadows it in-shell): the isolation wrapper's
+# inner /bin/sh child reaches THIS one.
+cat > "$sandbox/mockbin/snapper" <<'MOCK'
+#!/usr/bin/env bash
+printf 'snapper %s\n' "$*" >> "${FAKE_COMMAND_LOG:-/dev/null}"
+exit "${FAKE_SNAPPER_BIN_RC:-0}"
+MOCK
+chmod +x "$sandbox/mockbin/snapper"
 
 cat > "$sandbox/harness.sh" <<HARNESS
 #!/usr/bin/env bash
@@ -229,9 +280,27 @@ mountpoint() {
 need() { :; }
 lsblk() { printf '%s\n' "\${FAKE_HOST_FSTYPE:-btrfs}"; }
 snapper() {
+    [[ -n "\${FAKE_LOG_SNAPPER:-}" ]] \
+        && printf 'snapper %s\n' "\$*" >> "\${FAKE_COMMAND_LOG:-/dev/null}"
     if [[ "\${1:-}" == --version ]]; then printf 'snapper 0.10.6\n'; return 0; fi
     if [[ "\${*}" == *--no-dbus*list* && "\${FAKE_SNAPPER_LIST_RC:-0}" != 0 ]]; then
         return "\$FAKE_SNAPPER_LIST_RC"
+    fi
+    # Round 230 (F2a): the root create-config mock — logs the registry state
+    # it sees at that moment (the reconciliation-ordering proof), then writes
+    # the fixture config + store into the pinned sandbox paths.
+    if [[ "\${*}" == *"-c root create-config"* ]]; then
+        if [[ -n "\${FAKE_ROOT_REGISTRY_FILE:-}" && -f "\$FAKE_ROOT_REGISTRY_FILE" ]]; then
+            printf 'snapper-root-create-config registry=[%s]\n' \
+                "\$(tr -d '\n' < "\$FAKE_ROOT_REGISTRY_FILE")" >> "\${FAKE_COMMAND_LOG:-/dev/null}"
+        fi
+        local rcfg="\${FAKE_ROOT_CONFIGS_FILE:?}"
+        mkdir -p -- "\$(dirname -- "\$rcfg")" "\${FAKE_ROOT_SNAPSHOTS_DIR:?}"
+        {
+            printf 'SUBVOLUME="/"\n'
+            printf 'FSTYPE="btrfs"\n'
+        } > "\$rcfg"
+        return "\${FAKE_ROOT_CREATE_CONFIG_RC:-0}"
     fi
     # D10: the home-enable create-config mock — writes the fixture config
     # file, creates the NESTED home store (the real tool's placement) and
@@ -279,6 +348,17 @@ snapper() {
         fi
         return "\${FAKE_HOME_SNAPPER_DELETE_RC:-0}"
     fi
+    # Round 230 (F2b follow-up): the root delete mock (the target-mode delete
+    # routes through the mount-info-isolated runner; the mock removes the
+    # entry from the pinned fixture store).
+    if [[ "\${*}" == *"-c root delete"* ]]; then
+        local id
+        id="\$(sed -n 's/.*delete[[:space:]]\\+\\([0-9][0-9]*\\)[[:space:]]*$/\\1/p' <<<"\${*}")"
+        if [[ -n "\$id" && -n "\${FAKE_ROOT_SNAPSHOTS_DIR:-}" ]]; then
+            rm -rf -- "\$FAKE_ROOT_SNAPSHOTS_DIR/\$id" 2>/dev/null || true
+        fi
+        return "\${FAKE_ROOT_SNAPPER_DELETE_RC:-0}"
+    fi
     return 0
 }
 pgrep() { return "\${FAKE_SNAPPER_PROC_RC:-1}"; }
@@ -304,6 +384,26 @@ snapshot_separate_boot_device() {
     return 1
 }
 host_snapshot_snapper_config_ok() { return "\${FAKE_SNAPPER_CONFIG_RC:-0}"; }
+# Round 230 (F2a): the SNAPPER_CONFIGS registry seams pin to the sandbox (the
+# real bodies would read/write the LIVE /etc/sysconfig/snapper + the live
+# /etc/snapper/configs, which the contract must never touch).  A target-mode
+# scope root already points at the sandbox; the HOST-mode "" root pins to the
+# sandbox defaults below; FAKE_ROOT_REGISTRY_FILE / FAKE_ROOT_CONFIGS_DIR pin
+# explicit fixture paths.
+snapper_registry_file() {
+    if [[ -z "\${1:-}" ]]; then
+        printf '%s\n' "\${FAKE_ROOT_REGISTRY_FILE:-$sandbox/etc-sysconfig/snapper}"
+    else
+        printf '%s\n' "\${FAKE_ROOT_REGISTRY_FILE:-\${1:-}/etc/sysconfig/snapper}"
+    fi
+}
+snapper_configs_dir() {
+    if [[ -z "\${1:-}" ]]; then
+        printf '%s\n' "\${FAKE_ROOT_CONFIGS_DIR:-$sandbox/etc-snapper/configs}"
+    else
+        printf '%s\n' "\${FAKE_ROOT_CONFIGS_DIR:-\${1:-}/etc/snapper/configs}"
+    fi
+}
 # F5 P1: the home-scope detection seams.  The real bodies read the live
 # /etc/snapper/configs/home, /etc/fstab and findmnt — the contract fixture
 # pins them (the store-path ladder step runs for real against the fixture).
@@ -346,6 +446,18 @@ host_home_store_path() {
     [[ -n "\${FAKE_NO_RUNNING_HOME_STORE:-}" ]] && return 1
     printf '%s\n' "$sandbox/home"/.snapshots
     return 0
+}
+# Round 230 (F1, the pair completion): the home store MOUNTPOINT path seam —
+# the plain-directory-vs-missing discrimination for the store-state line,
+# pinned to the sandbox (the real body reads the live /home, which the
+# contract must never touch).  FAKE_HOME_STORE_MOUNT_PRESENT=1 models the
+# plain-directory placeholder at the mountpoint.
+host_home_store_mount_path() {
+    if [[ -n "\${FAKE_HOME_STORE_MOUNT_PRESENT:-}" ]]; then
+        printf '%s\n' "$sandbox/home"/.snapshots
+    else
+        printf '%s\n' "$sandbox/home-missing"/.snapshots
+    fi
 }
 # F5 B2 (P5): the home plan/rollback gate seams — the pin check and the
 # /home fstab entry resolve from the host's LIVE /proc/cmdline and /etc/fstab
@@ -1270,6 +1382,182 @@ grep -Fqx 'reason:no-snapper-home-config' <<<"$home_state_noconfig" \
 home_state_nostore="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_CONFIG_RC=0; FAKE_NO_RUNNING_HOME_STORE=1; snapshot_home_store_state')"
 grep -Fqx 'reason:no-home-snapshot-store' <<<"$home_state_nostore" \
     || { echo 'FAIL: the home store-state probe did not name the missing store' >&2; printf '%s\n' "$home_state_nostore" >&2; exit 1; }
+# Round 230 (F1, the pair completion): a PLAIN-DIRECTORY home store
+# mountpoint (the config present, the store path not a subvolume) reports
+# the honest plain-dir state, never a lying ok.
+build_home_host_fixture
+mkdir -p "$sandbox/home"/.snapshots
+home_state_plain="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_CONFIG_RC=0; FAKE_NO_RUNNING_HOME_STORE=1; FAKE_HOME_STORE_MOUNT_PRESENT=1; snapshot_home_store_state')"
+grep -Fqx 'reason:snapshot-store-plain-dir' <<<"$home_state_plain" \
+    || { echo 'FAIL: the plain-directory home store did not report the honest plain-dir state' >&2; printf '%s\n' "$home_state_plain" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 2k. Round 230 (F1/F2 — the adversarial follow-up): the SUBVOLUME-PROOF
+#     store truth (the plain-directory placeholder is the missing-store
+#     class, never a lying ok), the plain-directory replacement + the
+#     named refusal, the stale SNAPPER_CONFIGS registry reconciliation +
+#     revert, and the mount-info isolation wrapper A/B (the recovery host's
+#     mount table can never leak into the chrooted snapper).
+# ---------------------------------------------------------------------------
+# 2k-1 (F1, the truth line): a plain-directory .snapshots next to a shipped
+# config reports the honest plain-dir state, never ok.
+mkdir -p "$sandbox/root-fixture/.snapshots" "$sandbox/root-fixture/etc/snapper/configs"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/root-fixture/etc/snapper/configs/root"
+root_state_plain="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/root-fixture/.snapshots" \
+    run_harness "RUNNING_HOST_MODE=1; snapshot_root_store_state \"$sandbox/root-fixture\"")"
+grep -Fqx 'reason:snapshot-store-plain-dir' <<<"$root_state_plain" \
+    || { echo 'FAIL: the plain-directory store did not report the honest plain-dir state' >&2; printf '%s\n' "$root_state_plain" >&2; exit 1; }
+# The same fixture WITHOUT the plain-dir pin stays ok (the subvolume model).
+root_state_ok_2="$(run_harness "RUNNING_HOST_MODE=1; snapshot_root_store_state \"$sandbox/root-fixture\"")"
+grep -Fqx 'ok' <<<"$root_state_ok_2" \
+    || { echo 'FAIL: the subvolume store shape no longer reports ok' >&2; printf '%s\n' "$root_state_ok_2" >&2; exit 1; }
+
+# 2k-2 (F1, the auto-enable replacement): a config with an EMPTY
+# plain-directory store routes the mutation core through the replacement —
+# the placeholder is moved aside (preserved, never deleted), the real store
+# lands at the path, and no raw snapper IO error can appear.
+mkdir -p "$sandbox/target-root/etc/snapper/configs" "$sandbox/target-root/.snapshots"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/target-root/etc/snapper/configs/root"
+: > "$sandbox/commands.log"
+plain_replace_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/target-root/.snapshots" \
+    FAKE_ROOT_SNAPSHOTS_DIR="$sandbox/target-root/.snapshots" \
+    run_harness "RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/target-root\"; SESSION_DIR=\"$sandbox/session\"; mkdir -p \"\$SESSION_DIR\"; SESSION_LOG=\"\$SESSION_DIR/session.log\"; : > \"\$SESSION_LOG\"; run_selected_chroot() { shift 4; \"\$@\"; }; run_chroot_snapper_isolated() { shift 4; \"\$@\"; }; snapshot_enable_missing_packages() { :; }; snapshot_config_mutation_core \"\$TARGET_ROOT\"")"
+[[ -d "$sandbox/target-root/.snapshots" ]] \
+    || { echo 'FAIL: the plain-dir auto-enable did not create the store' >&2; printf '%s\n' "$plain_replace_out" >&2; exit 1; }
+compgen -G "$sandbox/target-root/.snapshots.plain-backup-*" >/dev/null \
+    || { echo 'FAIL: the empty plain-directory placeholder was not moved aside (preserved)' >&2; printf '%s\n' "$plain_replace_out" >&2; exit 1; }
+grep -Fq 'msg:snapshot-store-plain-dir-moved-aside' <<<"$plain_replace_out" \
+    || { echo 'FAIL: the moved-aside replacement was not reported' >&2; printf '%s\n' "$plain_replace_out" >&2; exit 1; }
+if grep -Fq 'is not a btrfs subvolume' <<<"$plain_replace_out"; then
+    echo 'FAIL: the plain-dir auto-enable leaked the raw snapper IO error' >&2
+    exit 1
+fi
+
+# 2k-3 (F1, the named refusal): a NON-EMPTY plain-directory store is the
+# user's data — the refusal names it and nothing is moved or deleted.
+rm -rf -- "$sandbox/target-root"
+mkdir -p "$sandbox/target-root/etc/snapper/configs" "$sandbox/target-root/.snapshots"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/target-root/etc/snapper/configs/root"
+printf 'user data\n' > "$sandbox/target-root/.snapshots/keep-me"
+plain_refuse_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/target-root/.snapshots" \
+    run_harness "RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/target-root\"; SESSION_DIR=\"$sandbox/session\"; mkdir -p \"\$SESSION_DIR\"; SESSION_LOG=\"\$SESSION_DIR/session.log\"; : > \"\$SESSION_LOG\"; run_selected_chroot() { shift 4; \"\$@\"; }; run_chroot_snapper_isolated() { shift 4; \"\$@\"; }; snapshot_enable_missing_packages() { :; }; snapshot_config_mutation_core \"\$TARGET_ROOT\"" 2>&1 || true)"
+grep -Fq 'reason:snapshot-store-plain-dir' <<<"$plain_refuse_out" \
+    || { echo 'FAIL: the non-empty plain-directory store was not refused with the named reason' >&2; printf '%s\n' "$plain_refuse_out" >&2; exit 1; }
+[[ -f "$sandbox/target-root/.snapshots/keep-me" ]] \
+    || { echo 'FAIL: the non-empty plain-directory store was disturbed' >&2; exit 1; }
+if compgen -G "$sandbox/target-root/.snapshots.plain-backup-*" >/dev/null; then
+    echo 'FAIL: the non-empty plain-directory store was moved aside' >&2
+    exit 1
+fi
+
+# 2k-4 (F2a, the registry reconciliation): a stale SNAPPER_CONFIGS="root home"
+# registry with the root config FILE absent is reconciled BEFORE create-config
+# (the mock snapper logs the registry state it sees — the ordering proof), the
+# root entry is removed, and the enable completes.
+rm -rf -- "$sandbox/target-root"
+mkdir -p "$sandbox/target-root/etc/snapper/configs" "$sandbox/target-root/etc/sysconfig"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/target-root/etc/snapper/configs/home"
+printf 'SNAPPER_CONFIGS="root home"\n' > "$sandbox/target-root/etc/sysconfig/snapper"
+: > "$sandbox/commands.log"
+registry_out="$(FAKE_ROOT_CONFIGS_FILE="$sandbox/target-root/etc/snapper/configs/root" \
+    FAKE_ROOT_SNAPSHOTS_DIR="$sandbox/target-root/.snapshots" \
+    FAKE_ROOT_REGISTRY_FILE="$sandbox/target-root/etc/sysconfig/snapper" \
+    run_harness "RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/target-root\"; SESSION_DIR=\"$sandbox/session\"; mkdir -p \"\$SESSION_DIR\"; SESSION_LOG=\"\$SESSION_DIR/session.log\"; : > \"\$SESSION_LOG\"; run_selected_chroot() { shift 4; \"\$@\"; }; run_chroot_snapper_isolated() { shift 4; \"\$@\"; }; snapshot_enable_missing_packages() { :; }; snapshot_config_mutation_core \"\$TARGET_ROOT\"")"
+grep -Fq 'msg:snapshot-config-registry-reconciled' <<<"$registry_out" \
+    || { echo 'FAIL: the stale registry reconciliation was not reported' >&2; printf '%s\n' "$registry_out" >&2; exit 1; }
+grep -Fqx 'SNAPPER_CONFIGS="home"' "$sandbox/target-root/etc/sysconfig/snapper" \
+    || { echo 'FAIL: the stale root registry entry was not removed' >&2; cat "$sandbox/target-root/etc/sysconfig/snapper" >&2; exit 1; }
+grep -Fq 'snapper-root-create-config registry=[SNAPPER_CONFIGS="home"]' "$sandbox/commands.log" \
+    || { echo 'FAIL: create-config saw the stale registry (the reconciliation did not precede it)' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+[[ -f "$sandbox/target-root/etc/snapper/configs/root" && -d "$sandbox/target-root/.snapshots" ]] \
+    || { echo 'FAIL: the enable did not complete after the reconciliation' >&2; exit 1; }
+
+# 2k-5 (F2a, the revert): a create-config FAILURE restores the reconciled
+# registry byte-identically (the no-silent-partial contract).
+rm -rf -- "$sandbox/target-root"
+mkdir -p "$sandbox/target-root/etc/snapper/configs" "$sandbox/target-root/etc/sysconfig"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/target-root/etc/snapper/configs/home"
+printf 'SNAPPER_CONFIGS="root home"\n' > "$sandbox/target-root/etc/sysconfig/snapper"
+registry_revert_out="$(FAKE_ROOT_CONFIGS_FILE="$sandbox/target-root/etc/snapper/configs/root" \
+    FAKE_ROOT_SNAPSHOTS_DIR="$sandbox/target-root/.snapshots" \
+    FAKE_ROOT_REGISTRY_FILE="$sandbox/target-root/etc/sysconfig/snapper" \
+    FAKE_ROOT_CREATE_CONFIG_RC=1 \
+    run_harness "RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/target-root\"; SESSION_DIR=\"$sandbox/session\"; mkdir -p \"\$SESSION_DIR\"; SESSION_LOG=\"\$SESSION_DIR/session.log\"; : > \"\$SESSION_LOG\"; run_selected_chroot() { shift 4; \"\$@\"; }; run_chroot_snapper_isolated() { shift 4; \"\$@\"; }; snapshot_enable_missing_packages() { :; }; snapshot_config_mutation_core \"\$TARGET_ROOT\"" 2>&1 || true)"
+grep -Fq 'create-config failed with exit code 1' <<<"$registry_revert_out" \
+    || { echo 'FAIL: the create-config failure was not reported' >&2; printf '%s\n' "$registry_revert_out" >&2; exit 1; }
+grep -Fqx 'SNAPPER_CONFIGS="root home"' "$sandbox/target-root/etc/sysconfig/snapper" \
+    || { echo 'FAIL: the reconciled registry was not restored on the create-config failure' >&2; cat "$sandbox/target-root/etc/sysconfig/snapper" >&2; exit 1; }
+
+# 2k-6 (F2b, the isolation wrapper A/B): the chrooted snapper runs through
+# the throwaway private mount namespace (unshare -> pivot_root -> the lazy
+# stacked-old-root umount -> the command); the isolation failure shapes fail
+# closed BEFORE the snapper can see the poisoned mount table.
+mkdir -p "$sandbox/target-root"
+: > "$sandbox/commands.log"
+isolation_ok="$(run_harness "RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/target-root\"; SESSION_DIR=\"$sandbox/session\"; mkdir -p \"\$SESSION_DIR\"; SESSION_LOG=\"\$SESSION_DIR/session.log\"; : > \"\$SESSION_LOG\"; run_chroot_snapper_isolated snapper --no-dbus -c root list")"
+grep -Fq 'unshare --mount --propagation private' "$sandbox/commands.log" \
+    || { echo 'FAIL: the isolation wrapper did not unshare the private mount namespace' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+grep -Fq 'pivot-root . .' "$sandbox/commands.log" \
+    || { echo 'FAIL: the isolation wrapper did not pivot its root into the repair chroot' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+grep -Fq 'umount -l .' "$sandbox/commands.log" \
+    || { echo 'FAIL: the isolation wrapper did not detach the stacked recovery-host root view' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+grep -q '^snapper --no-dbus -c root list$' "$sandbox/commands.log" \
+    || { echo 'FAIL: the snapper command did not run through the isolated path' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+# The fail-closed shapes: the isolation itself failing (or being unavailable)
+# must never run snapper against the leaked mount table.
+: > "$sandbox/commands.log"
+isolation_fail="$(FAKE_PIVOT_RC=1 run_harness "RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/target-root\"; SESSION_DIR=\"$sandbox/session\"; mkdir -p \"\$SESSION_DIR\"; SESSION_LOG=\"\$SESSION_DIR/session.log\"; : > \"\$SESSION_LOG\"; run_chroot_snapper_isolated snapper --no-dbus -c root list" 2>&1 || true)"
+grep -Fq 'pivot_root into the repair root failed' <<<"$isolation_fail" \
+    || { echo 'FAIL: the failed pivot_root did not fail closed with the named error' >&2; printf '%s\n' "$isolation_fail" >&2; exit 1; }
+if grep -q '^snapper ' "$sandbox/commands.log"; then
+    echo 'FAIL: the failed isolation still ran the snapper command' >&2
+    exit 1
+fi
+: > "$sandbox/commands.log"
+isolation_missing="$(run_harness "RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/target-root\"; SESSION_DIR=\"$sandbox/session\"; mkdir -p \"\$SESSION_DIR\"; SESSION_LOG=\"\$SESSION_DIR/session.log\"; : > \"\$SESSION_LOG\"; PATH=/nonexistent run_chroot_snapper_isolated snapper --no-dbus -c root list" 2>&1 || true)"
+grep -Fq 'mount-namespace isolation for the chrooted snapshot tooling is unavailable' <<<"$isolation_missing" \
+    || { echo 'FAIL: the unavailable isolation did not fail closed with the named error' >&2; printf '%s\n' "$isolation_missing" >&2; exit 1; }
+if grep -q '^snapper ' "$sandbox/commands.log"; then
+    echo 'FAIL: the unavailable isolation still ran the snapper command' >&2
+    exit 1
+fi
+
+# 2k-7 (F2b follow-up): the TARGET-side snapshot delete routes through the
+# mount-info-isolated runner.  run_selected_chroot is deliberately NOT
+# stubbed here — a plain-chroot delete would fail on the sandbox, so SUCCESS
+# proves the delete went through the isolated path (the pinned stub).
+rm -rf -- "$sandbox/target-root"
+mkdir -p "$sandbox/target-root/.snapshots/7/snapshot"
+cat > "$sandbox/target-root/.snapshots/7/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>deletable target snapshot</description>
+</snapshot>
+XML
+delete_isolated="$(FAKE_ROOT_SNAPSHOTS_DIR="$sandbox/target-root/.snapshots" \
+    run_harness "RUNNING_HOST_MODE=0; TARGET_ROOT=\"$sandbox/target-root\"; SESSION_DIR=\"$sandbox/session\"; mkdir -p \"\$SESSION_DIR\"; SESSION_LOG=\"\$SESSION_DIR/session.log\"; : > \"\$SESSION_LOG\"; run_chroot_snapper_isolated() { shift 4; snapper \"\$@\"; }; promote_target_rw() { :; }; snapshot_delete_batch \"\$TARGET_ROOT\" \"the selected repair target\" \"/dev/fixture-disk\" root 7")"
+grep -Fq 'SNAPSHOT_DELETE_RESULT=SUCCESS' <<<"$delete_isolated" \
+    || { echo 'FAIL: the target delete did not succeed through the isolated runner' >&2; printf '%s\n' "$delete_isolated" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=7:deleted' <<<"$delete_isolated" \
+    || { echo 'FAIL: the target delete per-id outcome is missing' >&2; printf '%s\n' "$delete_isolated" >&2; exit 1; }
+[[ ! -e "$sandbox/target-root/.snapshots/7" ]] \
+    || { echo 'FAIL: the target delete left snapshot 7 in the store' >&2; exit 1; }
+
+# 2k-8 (F1, the pair completion): the HOME create on a plain-directory
+# store mountpoint (the home config PRESENT) auto-enables through the D10
+# machinery — the sibling store is created/mounted and the manual snapshot
+# lands in it, never in the plain directory.
+build_home_host_fixture
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/etc-snapper/home"
+home_create_plain="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; FAKE_HOME_STORE_MOUNT_PRESENT=1; run_host_command_isolated() { shift 4; snapper "$@"; }; run_host_snapshots create --scope home')"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS' <<<"$home_create_plain" \
+    || { echo 'FAIL: the plain-dir home create auto-enable did not succeed' >&2; printf '%s\n' "$home_create_plain" >&2; exit 1; }
+[[ -f "$sandbox/top/@home-snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the plain-dir home create did not land the sibling store snapshot' >&2; exit 1; }
+# The fixture owns its sandbox state: the pinned home config must not leak
+# into the later 2g refusal matrix (which proves the no-config refusal).
+rm -f -- "$sandbox/etc-snapper/home"
 
 # 2f-5: the home delete transaction — the batch resolves, the mock snapper
 # removes the store entry, the per-id outcome + the scope-qualified marker

@@ -3904,6 +3904,12 @@ d10_env()
     mount() { printf 'mount %s\n' "$*" >> "$d10_top_root/commands.log"; return 0; }
     umount() { printf 'umount %s\n' "$*" >> "$d10_top_root/commands.log"; return 0; }
     run_selected_chroot() { shift 4; snapper "$@"; }
+    # Round 230 (F2b): the chrooted snapper create runs through the
+    # mount-info-isolated runner — the fixture pins it to the same mocked
+    # snapper transport (the real runner needs a root mount namespace the
+    # unprivileged harness cannot build; its pivot/unshare seam is driven
+    # behaviorally in test-host-snapshot-contract.sh section 2k-6).
+    run_chroot_snapper_isolated() { shift 4; snapper "$@"; }
     snapper() {
         if [[ "${*}" == *"-c home create-config"* ]]; then
             local cfg="$d10_root/etc/snapper/configs/home"
