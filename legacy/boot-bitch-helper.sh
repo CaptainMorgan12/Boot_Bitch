@@ -15437,6 +15437,16 @@ snapshot_config_file_ok()
 # HOST-mode branch stays presence-based on purpose: there is no alternative
 # candidate there, and the callers' three-way proofs classify a broken host
 # tool honestly (the S7-1 contract).
+# T10-B (the deeper exec-proof): `version` alone does not prove the WORK
+# verbs execute — a host btrfs that passes `version` but exec-fails
+# `subvolume show`/`subvolume list` (126/127, the broken-wrapper class)
+# must never shadow a healthy target tool.  The proof adds `subvolume list`
+# on a never-created path: a real tool answers 0/1 (the "cannot access"
+# ENOENT error proves the verb machinery executed), while 126/127 (or any
+# other status) is the cannot-execute class and the resolution walks to
+# the next candidate.  (`subvolume list` is the probe verb on purpose —
+# the enumeration consumers prove it too, and it never touches the real
+# store.)
 # E9-B (the post-detach arm): the rollback transaction detaches the target
 # root (TARGET_ROOT="") before its last btrfs steps; the target's own
 # binary stays reachable inside the top-level subvolume that owns the
@@ -15446,12 +15456,17 @@ snapshot_config_file_ok()
 # end-to-end.
 btrfs_tool_executes()
 {
-    local tool="$1" rc=0
+    local tool="$1" rc=0 probe="/.boot-bitch-exec-probe-$$"
     set +e
     "$tool" version >/dev/null 2>&1
     rc=$?
     set -e
-    (( rc == 0 ))
+    (( rc == 0 )) || return 1
+    set +e
+    "$tool" subvolume list "$probe" >/dev/null 2>&1
+    rc=$?
+    set -e
+    (( rc == 0 || rc == 1 ))
 }
 
 scope_btrfs_tool()
@@ -15490,6 +15505,19 @@ scope_top_btrfs_tool()
     if [[ -n "${SNAPSHOT_TOP:-}" && -n "${SNAPSHOT_ROOT_NAME:-}" ]]; then
         for candidate in "$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}/usr/sbin/btrfs" \
                          "$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}/usr/bin/btrfs"; do
+            [[ -x "$candidate" ]] || continue
+            btrfs_tool_executes "$candidate" && { printf '%s\n' "$candidate"; return 0; }
+        done
+    fi
+    # T10-A (the damaged-root recovery arm): the SELECTED snapshot's OWN
+    # binary — the last-resort candidate.  A damaged current root (no
+    # os-release, the round-143 case) in a host-tool-less session is served
+    # by the snapshot's tool: the only surviving copy, reachable only after
+    # the snapshot-hint name detection resolved SNAPSHOT_ROOT_NAME and the
+    # rollback plan/execute set SNAPSHOT_SELECTED_PATH to the snapshot.
+    if [[ -n "${SNAPSHOT_SELECTED_PATH:-}" ]]; then
+        for candidate in "$SNAPSHOT_SELECTED_PATH/usr/sbin/btrfs" \
+                         "$SNAPSHOT_SELECTED_PATH/usr/bin/btrfs"; do
             [[ -x "$candidate" ]] || continue
             btrfs_tool_executes "$candidate" && { printf '%s\n' "$candidate"; return 0; }
         done
@@ -28610,10 +28638,18 @@ accounts_passwd_record()
 # SUBVOLUME ITSELF was deleted (the content-recovery narrative).
 accounts_backup_sources_resolve()
 {
-    local user="$1" home_name="" name snap label store_base=""
+    local user="$1" home_name="" name snap label store_base="" tool=""
     [[ -n "${SNAPSHOT_TOP:-}" ]] && mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null || return 0
     home_name="${SNAPSHOT_HOME_NAME:-}"
     [[ -n "$home_name" ]] || return 0
+    # T10-C (the scope-aware sweep): the undo-point enumeration resolves the
+    # TOP-LEVEL scope tool once (the host's proven-working tool, else the
+    # target's own) — never the bare host `btrfs` whose absence silently
+    # dropped the undo-point arm in the admitted host-tool-less session.
+    # With no resolving tool the undo points stay unlisted (the honest
+    # absence — the home-store arm above still lists what the directory
+    # test proves).
+    tool="$(scope_top_btrfs_tool || true)"
     store_base="$(snapshot_home_store_base "$home_name" 2>/dev/null || true)"
     for snap in "$store_base"/*/snapshot; do
         [[ -n "$store_base" && -d "$snap" ]] || continue
@@ -28621,12 +28657,13 @@ accounts_backup_sources_resolve()
         printf '%s|home-snapshot|home snapshot %s|%s\n' \
             "$user" "$(basename -- "$(dirname -- "$snap")")" "$snap"
     done
+    [[ -n "$tool" ]] || return 0
     while IFS= read -r name; do
         [[ -n "$name" ]] || continue
         accounts_home_rollback_artifact "$name" || continue
         [[ -d "$SNAPSHOT_TOP/$name/$user" ]] || continue
         printf '%s|undo-point|undo point %s|%s\n' "$user" "$name" "$SNAPSHOT_TOP/$name"
-    done < <(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null \
+    done < <("$tool" subvolume list "$SNAPSHOT_TOP" 2>/dev/null \
         | sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p')
     return 0
 }
@@ -28634,10 +28671,16 @@ accounts_backup_sources_resolve()
 # The creation date of one proven backup source (a btrfs subvolume show
 # read; the CONFIRM names it).  The honest-0 contract: an unreadable date
 # prints nothing and returns 0 — never a silent death under `set -e`.
+# T10-C (the scope-aware sweep): the read resolves the TOP-LEVEL scope
+# tool (the host's proven-working tool, else the target's own) — never the
+# bare host `btrfs` whose absence silently emptied the date in the admitted
+# host-tool-less session.
 accounts_source_created()
 {
-    local path="$1" created=""
-    created="$(btrfs subvolume show "$path" 2>/dev/null \
+    local path="$1" created="" tool=""
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 0
+    created="$("$tool" subvolume show "$path" 2>/dev/null \
         | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1 || true)"
     [[ -n "$created" ]] && printf '%s' "$created"
     return 0
@@ -28967,9 +29010,20 @@ accounts_interactive_menu()
     # no backup option).  The mount is helper-recorded and released by the
     # EXIT cleanup with a plain non-lazy umount, exactly like the snapshot
     # verbs.
-    local fstype=""
+    # T10-C (the scope-aware gate): the tool gate mirrors mount_snapshot_top
+    # — the running host keeps the native check, a repair target passes when
+    # EITHER the recovery host's btrfs OR the TARGET's own tool exists
+    # (snapshot_btrfs_tool_available) — a host-tool-less session whose
+    # target carries its own btrfs must still enumerate the backup sources,
+    # never silently drop the option on the HOST tool alone.
+    local fstype="" scope_tool_ok=0
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
-    if [[ "$fstype" == btrfs ]] && command -v btrfs >/dev/null 2>&1; then
+    if (( RUNNING_HOST_MODE == 1 )); then
+        command -v btrfs >/dev/null 2>&1 && scope_tool_ok=1
+    else
+        snapshot_btrfs_tool_available && scope_tool_ok=1
+    fi
+    if [[ "$fstype" == btrfs ]] && (( scope_tool_ok == 1 )); then
         SNAPSHOT_TOP="$SESSION_DIR/snapshot-top"
         mkdir -p -- "$SNAPSHOT_TOP"
         if ! mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null; then
@@ -49137,6 +49191,44 @@ snapshot_find_path()
     return 1
 }
 
+# T10-A (the damaged-root hint resolution): the readdir-only numeric row
+# resolution — NO subvolume proof (in the damaged-root + host-tool-less
+# session no tool may resolve yet: the surviving tool lives INSIDE the
+# snapshot this resolution is looking for).  Used ONLY as the name-hint
+# source for snapshot_detect_target_root_name; every btrfs-state decision
+# on the resolved path is re-proven through the RESOLVED tool
+# (snapshot_root_valid / the plan reads) before any plan line is emitted or
+# any mutation happens, so the fail-closed contract is unchanged — a row
+# whose subvolume state can never be proven is refused by the tool guard
+# itself.  The store admission mirrors snapshot_paths' ROOT-scope shapes
+# (the same-id cross-store hazard: the root resolver never resolves a home
+# row — the home-shaped stores stay excluded when the root name is
+# unresolved, the round-5 A/B class).  Prints the path or returns 1.
+snapshot_readdir_path()
+{
+    local requested="$1" base rel name snap
+    [[ -n "${SNAPSHOT_TOP:-}" && "$requested" =~ ^[0-9]+$ ]] || return 1
+    while IFS= read -r base; do
+        [[ -d "$base" ]] || continue
+        rel="${base#"$SNAPSHOT_TOP"/}"
+        if [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]]; then
+            case "$rel" in
+                ".snapshots"|"@.snapshots"|"${SNAPSHOT_ROOT_NAME}/.snapshots") : ;;
+                *) continue ;;
+            esac
+        else
+            name="${rel%/*.snapshots}"
+            snapshot_home_name_is_home_shape "$name" && continue
+        fi
+        snap="$base/$requested/snapshot"
+        [[ -d "$snap" ]] || continue
+        printf '%s\n' "$snap"
+        return 0
+    done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 3 -type d \
+        \( -name '@.snapshots' -o -name '.snapshots' \) -print 2>/dev/null | sort -u)
+    return 1
+}
+
 snapshot_root_valid()
 {
     local snap="$1"
@@ -49674,6 +49766,12 @@ btrfs_subvol_id()
 # `root` is handled the same way, honestly — the tool serves the system as the
 # user has it, never requires a developer-renamed layout.
 SNAPSHOT_ROOT_NAME=""
+# T10-A (the damaged-root recovery): the SELECTED snapshot's resolved path,
+# set by the rollback plan/execute before the tool resolution — the
+# last-resort btrfs candidate arm in scope_top_btrfs_tool (the snapshot's
+# own binary serves the session when neither the recovery host nor the
+# mounted root carries a working tool).
+SNAPSHOT_SELECTED_PATH=""
 
 # True when $1 is a usable top-level root subvolume NAME: one path component,
 # non-empty, not '/' (the raw top-level tree itself), not '.'/'..'.  The
@@ -49826,6 +49924,7 @@ host_snapshot_staged_state()
 # caller names the tool-side reason — never a root-side lie).
 snapshot_current_root_path()
 {
+    local path="" tool="" show_rc=0
     SNAPSHOT_CURRENT_ROOT_RC=""
     if [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]]; then
         :
@@ -49835,12 +49934,30 @@ snapshot_current_root_path()
         SNAPSHOT_CURRENT_ROOT_RC=1
         return 1
     fi
-    local path="$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}" tool=""
+    path="$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}"
     [[ -d "$path" ]] || { SNAPSHOT_CURRENT_ROOT_RC=1; return 1; }
     tool="$(scope_top_btrfs_tool || true)"
     [[ -n "$tool" ]] || { SNAPSHOT_CURRENT_ROOT_RC=2; return 2; }
-    "$tool" subvolume show "$path" >/dev/null 2>&1 || { SNAPSHOT_CURRENT_ROOT_RC=1; return 1; }
-    printf '%s\n' "$path"
+    # T10-D1 (the three-way classification): a resolved tool that cannot
+    # EXECUTE the current-root proof (126/127, or any other non-0/1 status —
+    # the resolves-then-degrades class) is the tool-side cannot-verify
+    # (rc 2 → btrfs-tool-cannot-execute), never the root-blamed rc 1
+    # (no-top-level-root).  Only a proven not-a-subvolume answer (rc 1)
+    # stays the root-side verdict.
+    set +e
+    "$tool" subvolume show "$path" >/dev/null 2>&1
+    show_rc=$?
+    set -e
+    if (( show_rc == 0 )); then
+        printf '%s\n' "$path"
+        return 0
+    fi
+    if (( show_rc == 1 )); then
+        SNAPSHOT_CURRENT_ROOT_RC=1
+        return 1
+    fi
+    SNAPSHOT_CURRENT_ROOT_RC=2
+    return 2
 }
 
 # Round 147 (ITEM 5b): true when the selected target's current root carries a
@@ -49907,19 +50024,36 @@ snapshot_separate_subvolumes()
 snapshot_rollback_plan()
 {
     local requested="$1" snap current info pretty created root_id default_line rel root_name tool=""
-    # E9-B (the bare-host-btrfs sweep): the root name is detected FIRST (the
-    # os-release arm needs no btrfs tool) so the PROOF-first tool resolution
-    # can reach the target's own binary through the top-level tree arm — a
-    # host-tool-less session's root is NOT mounted at plan time, so
-    # TARGET_ROOT alone cannot resolve the tool.  The guard then names the
-    # tool-side truth up front (never a snapshot-blamed or root-blamed
-    # refusal later); the full detection with the snapshot hint re-runs
-    # below for the damaged-root case.
+    local meta_rc=0 meta_degraded=0
+    # E9-B + T10-A (the damaged-root ordering): the root name is detected
+    # FIRST (the os-release arm needs no btrfs tool); the snapshot path is
+    # resolved next (the readdir-only fallback covers the damaged-root +
+    # host-tool-less session whose surviving tool lives INSIDE the
+    # snapshot); the snapshot-hint name detection then runs BEFORE the tool
+    # guard — the selected snapshot's own fstab names the root (the
+    # round-143 damaged-root case) and the resolution below can then reach
+    # the snapshot's own binary (the SNAPSHOT_SELECTED_PATH last-resort
+    # arm) instead of refusing a session whose snapshot could prove
+    # everything.  The guard still names the tool-side truth up front when
+    # nothing resolves; the full detection with the snapshot hint re-runs
+    # below as the hard fail for the name.
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name 2>/dev/null || true
+    snap="$(snapshot_find_path "$requested" || true)"
+    if [[ -z "$snap" && "$requested" =~ ^[0-9]+$ ]]; then
+        snap="$(snapshot_readdir_path "$requested" || true)"
+    fi
+    if [[ -z "$snap" ]]; then
+        # A tool that resolves proves the not-found verdict (the row is
+        # genuinely absent); with NO tool resolving, fall through to the
+        # guard below so the refusal names the tool-side truth — and the
+        # plan never proceeds with an empty snapshot path.
+        [[ -z "$(scope_top_btrfs_tool || true)" ]] \
+            || fail "Snapshot $requested was not found on the selected Btrfs filesystem."
+    fi
+    [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name "$snap" 2>/dev/null || true
+    SNAPSHOT_SELECTED_PATH="$snap"
     tool="$(scope_top_btrfs_tool || true)"
     [[ -n "$tool" ]] || fail "$(reason btrfs-tool-cannot-execute). The transactional rollback plan cannot verify the Btrfs subvolume state without a working btrfs tool."
-    snap="$(snapshot_find_path "$requested" || true)"
-    [[ -n "$snap" ]] || fail "Snapshot $requested was not found on the selected Btrfs filesystem."
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name "$snap" \
         || fail "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume."
     root_name="$SNAPSHOT_ROOT_NAME"
@@ -49927,7 +50061,14 @@ snapshot_rollback_plan()
     validate_snapshot_fstab_for_rollback "$snap" "$root_name" || fail "Snapshot $requested fstab is not compatible with a safe $root_name rollback."
     validate_snapshot_crypttab_for_rollback "$snap" || fail "Snapshot $requested crypttab does not resolve safely on the selected target disk."
     current="$(snapshot_current_root_path || true)"
-    [[ -n "$current" ]] || fail "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume."
+    if [[ -z "$current" ]]; then
+        # T10-D1: a tool that resolved but cannot EXECUTE the current-root
+        # proof (rc 2) is the tool-side reason, never the root-blamed one.
+        if [[ "${SNAPSHOT_CURRENT_ROOT_RC:-}" == "2" ]]; then
+            fail "$(reason btrfs-tool-cannot-execute). The transactional rollback plan cannot verify the current root subvolume state without a working btrfs tool."
+        fi
+        fail "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume."
+    fi
     snapshot_free_space_ok || fail "Less than 1 GiB of free Btrfs space is available; refusing transactional rollback."
     # Round 149 (ITEM 1): a separate /boot (the stock anaconda Fedora ext4
     # layout) is supported through the bounded file-level capture; its fstab
@@ -49960,9 +50101,32 @@ snapshot_rollback_plan()
 
     info="$(snapshot_info_file "$snap" || true)"
     pretty="$(awk -F= '$1=="PRETTY_NAME" {sub(/^[^=]*=/, ""); gsub(/^"|"$/, ""); print; exit}' "$snap/etc/os-release")"
+    # T10-D2 (the guarded plan reads): the plan verb runs OUTSIDE a command
+    # substitution, so errexit is ACTIVE here — an unguarded mid-plan tool
+    # degradation (the resolved tool passing the proofs but exec-failing the
+    # metadata reads, 126/127) would kill the whole plan with no honest
+    # marker (the E9-D list fix covers the list rows, which run inside
+    # `$(…)` where bash suspends errexit; the plan has no such shield).
+    # Each read is PIPESTATUS-captured under a set +e bracket and a
+    # tool-side failure renders the honest metadata-unavailable marker,
+    # never a silent omission.
+    set +e
     created="$("$tool" subvolume show "$snap" 2>/dev/null | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -1)"
+    meta_rc=${PIPESTATUS[0]}
+    set -e
+    if (( meta_rc != 0 && meta_rc != 1 )); then
+        meta_degraded=1
+        created=""
+    fi
     root_id="$(btrfs_subvol_id "$current" || true)"
-    default_line="$("$tool" subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
+    set +e
+    default_line="$("$tool" subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null | head -n1)"
+    meta_rc=${PIPESTATUS[0]}
+    set -e
+    if (( meta_rc != 0 && meta_rc != 1 )); then
+        meta_degraded=1
+        default_line=""
+    fi
     rel="${snap#"$SNAPSHOT_TOP"/}"
 
     echo "========================================"
@@ -49971,12 +50135,22 @@ snapshot_rollback_plan()
     echo "Target disk: $TARGET_DISK"
     echo "Btrfs filesystem: $ROOT_DEVICE"
     echo "Current normal root: ${root_name}${root_id:+ (subvolume ID $root_id)}"
-    echo "Current default subvolume: ${default_line:-unknown}"
+    if [[ -n "$default_line" ]]; then
+        echo "Current default subvolume: $default_line"
+    elif (( meta_degraded == 1 )); then
+        echo "Current default subvolume: unknown (btrfs metadata unavailable)"
+    else
+        echo "Current default subvolume: unknown"
+    fi
     echo
     echo "Selected snapshot: $requested"
     echo "Snapshot path: $rel"
     echo "Snapshot OS: ${pretty:-Linux}"
-    [[ -n "$created" ]] && echo "Created: $created"
+    if [[ -n "$created" ]]; then
+        echo "Created: $created"
+    elif (( meta_degraded == 1 )); then
+        echo "Created: unavailable (btrfs metadata unavailable)"
+    fi
     [[ -n "$info" ]] && echo "Snapper type: $(snapshot_xml_value "$info" type || true)"
     [[ -n "$info" ]] && echo "Description: $(snapshot_xml_value "$info" description || true)"
     # Round 147 (ITEM 5b): the nested-child migration is part of the plan —
@@ -50960,21 +51134,36 @@ rollback_snapshot()
     SNAPSHOT_HOME_BACKUP=""
     SNAPSHOT_HOME_SWAPPED=0
 
-    # E9-B (the bare-host-btrfs sweep): the whole transaction — the
+    # E9-B + T10-A (the damaged-root ordering): the whole transaction — the
     # candidate snapshot, the home-swap create, the default re-point and
     # the automatic restore — runs through the RESOLVED scope tool (the
     # host's proven-working tool, else the target's own, including the
-    # post-detach top-level arm), never the bare host `btrfs`.  The root
-    # name is detected FIRST so the resolution can reach the target's
-    # binary through the top-level tree arm (the root is not mounted when
-    # the rollback verb starts); the full detection with the snapshot hint
-    # re-runs below for the damaged-root case.
+    # post-detach top-level arm and the selected snapshot's own binary),
+    # never the bare host `btrfs`.  The root name is detected FIRST, the
+    # snapshot path is resolved next (the readdir-only fallback for the
+    # damaged-root + host-tool-less session), and the snapshot-hint name
+    # detection runs BEFORE the tool guard — the selected snapshot's own
+    # fstab names the root (the round-143 damaged-root case) and the
+    # resolution can then reach the snapshot's own tool instead of
+    # refusing the session; the full detection with the snapshot hint
+    # re-runs below as the hard fail for the name.
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name 2>/dev/null || true
+    snap="$(snapshot_find_path "$requested" || true)"
+    if [[ -z "$snap" && "$requested" =~ ^[0-9]+$ ]]; then
+        snap="$(snapshot_readdir_path "$requested" || true)"
+    fi
+    if [[ -z "$snap" ]]; then
+        # A tool that resolves proves the not-found verdict (the row is
+        # genuinely absent); with NO tool resolving, fall through to the
+        # guard below so the refusal names the tool-side truth — and the
+        # rollback never proceeds with an empty snapshot path.
+        [[ -z "$(scope_top_btrfs_tool || true)" ]] \
+            || fail "Snapshot $requested was not found on the selected Btrfs filesystem."
+    fi
+    [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name "$snap" 2>/dev/null || true
+    SNAPSHOT_SELECTED_PATH="$snap"
     tool="$(scope_top_btrfs_tool || true)"
     [[ -n "$tool" ]] || fail "$(reason btrfs-tool-cannot-execute). The transactional rollback cannot verify or mutate the Btrfs subvolume state without a working btrfs tool."
-
-    snap="$(snapshot_find_path "$requested" || true)"
-    [[ -n "$snap" ]] || fail "Snapshot $requested was not found on the selected Btrfs filesystem."
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name "$snap" \
         || fail "Transactional rollback requires a detectable named top-level root subvolume."
     root_name="$SNAPSHOT_ROOT_NAME"
@@ -50982,7 +51171,14 @@ rollback_snapshot()
     validate_snapshot_fstab_for_rollback "$snap" "$root_name" || fail "Snapshot $requested fstab is not compatible with a safe $root_name rollback."
     validate_snapshot_crypttab_for_rollback "$snap" || fail "Snapshot $requested crypttab does not resolve safely on the selected target disk."
     current="$(snapshot_current_root_path || true)"
-    [[ -n "$current" ]] || fail "Transactional rollback requires a detectable named top-level root subvolume."
+    if [[ -z "$current" ]]; then
+        # T10-D1: a tool that resolved but cannot EXECUTE the current-root
+        # proof (rc 2) is the tool-side reason, never the root-blamed one.
+        if [[ "${SNAPSHOT_CURRENT_ROOT_RC:-}" == "2" ]]; then
+            fail "$(reason btrfs-tool-cannot-execute). The transactional rollback cannot verify the current root subvolume state without a working btrfs tool."
+        fi
+        fail "Transactional rollback requires a detectable named top-level root subvolume."
+    fi
     snapshot_free_space_ok || fail "Less than 1 GiB of free Btrfs space is available; refusing rollback."
     # Round 147 (ITEM 5b): a nested <root>/.snapshots child of the CURRENT
     # root must be migrated into the promoted root (the host-path behaviour
