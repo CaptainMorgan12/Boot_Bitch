@@ -50559,6 +50559,19 @@ snapshot_restore_preserved_root()
         msg_log rollback-cannot-remount
         return 1
     fi
+    # X13-X1 (the restore-entry staleness): the ENTRY capture above can be the
+    # just-mounted promoted root's own tool (the cancel verb mounts the
+    # promoted root as TARGET_ROOT before the restore; the rollback's own
+    # mid-transaction restore can hold the mounted root too), and the
+    # restore's OWN detach just unmounted that filesystem — the capture is
+    # stale from here on, so the pre-rename nested-store check below would
+    # exec-fail silently and the migrated store would ride the tombstone.
+    # Defer the nested-store check whenever the entry capture cannot be
+    # proven still-executing after the detach — exactly the empty-entry rule,
+    # never a silent skip.
+    if (( entry_tool_absent == 0 )) && ! btrfs_tool_executes "$tool"; then
+        entry_tool_absent=1
+    fi
     # Round 150 (ITEM 4): the /home inclusion swap restores BEFORE the root
     # name move (independent moves; the fresh /home subvolume is deleted and
     # the preserved one returns, so the later promoted-root mount sees the
@@ -50625,8 +50638,10 @@ snapshot_restore_preserved_root()
         msg_log rollback-cannot-restore-default
         return 1
     fi
-    # T12-B (the deferred nested-store check): the tool-less entry skipped the
-    # pre-rename check; the promoted candidate now sits at failed_name
+    # T12-B (the deferred nested-store check): a tool-less ENTRY (and the
+    # X13-X1 staled-capture deferral — the entry capture was the mounted
+    # promoted root's tool, which the restore's own detach unmounted) skipped
+    # the pre-rename check; the promoted candidate now sits at failed_name
     # carrying the migrated child (when the transaction migrated one) — move
     # it back into the restored root, the exact pre-rename move with the
     # re-renamed paths.
@@ -51435,7 +51450,12 @@ rollback_snapshot()
     # snapshot-blamed text.
     snapshot_root_valid "$candidate_path" || {
         valid_rc=$?
-        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        # X13-X3 (the delete swallow): a failed candidate delete must be NAMED
+        # — the candidate survives at its -new- staging name while only the
+        # tool-side/snapshot-side refusal below is reported.  Never `|| true`.
+        if ! "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         if (( valid_rc == 2 )); then
             fail "$(reason btrfs-tool-cannot-execute). The writable rollback candidate cannot be verified without a working btrfs tool; current $root_name was not changed."
         fi
@@ -51468,6 +51488,15 @@ rollback_snapshot()
     }
     if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$root_name"; then
         if mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$root_name" 2>/dev/null; then
+            # X13-X2 (the promote-failure leftover): the candidate survives at
+            # its -new- staging name while the message below claims the
+            # original name was restored — the same silent-survivor class the
+            # T12-A mandate closed on the detach/preserve branches.  Attempt
+            # the delete; a delete that cannot run is named, never a silent
+            # survivor.
+            if ! rollback_failure_delete_candidate "$candidate_path" "$tool"; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
             fail "Could not promote rollback candidate to $root_name; original $root_name name was restored."
         fi
         fail "Could not promote rollback candidate or restore the original $root_name name. Do not reboot."
@@ -51921,7 +51950,12 @@ home_rollback_snapshot_target()
     msg_log rollback-creating-candidate "$candidate_name"
     "$tool" subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
     if ! "$tool" subvolume show "$candidate_path" >/dev/null 2>&1; then
-        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        # X13-X3 (the delete swallow, the home twin): a failed candidate
+        # delete is named — the staged home candidate survives at its -new-
+        # staging name while only the refusal below is reported.
+        if ! "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "The writable home rollback candidate failed the Btrfs subvolume check; /home was not changed."
     fi
 
@@ -51958,7 +51992,9 @@ home_rollback_snapshot_target()
         fail "$(reason btrfs-tool-cannot-execute). The home rollback lost its working btrfs tool after the mount detach; /home was not changed."
     fi
     if ! mount -o remount,rw "$SNAPSHOT_TOP" 2>/dev/null; then
-        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        if ! "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "Could not remount the Btrfs top level writable; /home was not changed."
     fi
 
@@ -51969,11 +52005,22 @@ home_rollback_snapshot_target()
     # Preserve the current home subvolume (the automatic undo point).
     msg_log snapshot-home-preserving "$home_name" "$backup_name"
     mv -- "$SNAPSHOT_TOP/$home_name" "$SNAPSHOT_TOP/$backup_name" || {
-        "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        # X13-X3 (the delete swallow, the home preserve twin): name a failed
+        # candidate delete, never a silent -new- survivor.
+        if ! "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "Could not preserve the current $home_name subvolume; home rollback was not performed."
     }
     if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$home_name"; then
         if mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$home_name" 2>/dev/null; then
+            # X13-X2 (the promote-failure leftover, the home twin): the
+            # candidate survives at its -new- staging name while the message
+            # claims the original /home was restored — name the leftover,
+            # never a silent survivor.
+            if ! rollback_failure_delete_candidate "$candidate_path" "$tool"; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
             fail "Could not promote the home rollback candidate to $home_name; the original $home_name was restored."
         fi
         fail "Could not promote the home rollback candidate or restore the original $home_name. Do not reboot."
@@ -54522,7 +54569,11 @@ host_rollback_snapshot()
     # snapshot-blamed text.
     snapshot_root_valid "$candidate_path" || {
         valid_rc=$?
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        # X13-X3 (the delete swallow, the host twin): a failed candidate
+        # delete is named — never a silent -new- survivor.
+        if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         if (( valid_rc == 2 )); then
             fail "$(reason btrfs-tool-cannot-execute). The writable host rollback candidate cannot be verified without a working btrfs tool; the running root was not changed."
         fi
@@ -54544,17 +54595,25 @@ host_rollback_snapshot()
         restore_fn=host_snapshot_restore_preserved_root_chained
         msg_log host-rollback-chained-preserve "$SNAPSHOT_STAGED_RUNNING_NAME" "$backup_name"
         mv -- "$SNAPSHOT_TOP/$SNAPSHOT_STAGED_RUNNING_NAME" "$SNAPSHOT_TOP/$backup_name" || {
-            btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+            # X13-X3 (the delete swallow, the host chained-preserve twin):
+            # name a failed candidate delete, never a silent survivor.
+            if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
             fail "Could not re-preserve the running $SNAPSHOT_STAGED_RUNNING_NAME root under $backup_name; host rollback was not performed."
         }
         if ! mv -- "$SNAPSHOT_TOP/$root_name" "$SNAPSHOT_TOP/$SNAPSHOT_STAGED_RUNNING_NAME"; then
             mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$SNAPSHOT_STAGED_RUNNING_NAME" 2>/dev/null || true
-            btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+            if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
             fail "Could not move the earlier staged $root_name root aside; the running root name was restored and host rollback was not performed."
         fi
     else
         mv -- "$SNAPSHOT_TOP/$root_name" "$SNAPSHOT_TOP/$backup_name" || {
-            btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+            if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
             fail "Could not preserve the running $root_name subvolume; host rollback was not performed."
         }
     fi
@@ -54562,9 +54621,19 @@ host_rollback_snapshot()
         if (( chained == 1 )); then
             if mv -- "$SNAPSHOT_TOP/$SNAPSHOT_STAGED_RUNNING_NAME" "$SNAPSHOT_TOP/$root_name" 2>/dev/null \
                 && mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$SNAPSHOT_STAGED_RUNNING_NAME" 2>/dev/null; then
+                # X13-X2 (the promote-failure leftover, the host twin): the
+                # candidate survives at its -new- staging name while the
+                # message claims the roots were restored — name the leftover,
+                # never a silent survivor.
+                if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                    msg_log rollback-staging-leftover "$candidate_name"
+                fi
                 fail "Could not promote the host rollback candidate to $root_name; the earlier staged root and the re-preserved running root were restored."
             fi
         elif mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$root_name" 2>/dev/null; then
+            if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
             fail "Could not promote the host rollback candidate to $root_name; the original $root_name name was restored."
         fi
         fail "Could not promote the host rollback candidate or restore the original $root_name name. Do not reboot."
@@ -54827,7 +54896,11 @@ host_home_rollback_snapshot()
     msg_log rollback-creating-candidate "$candidate_name"
     btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
     if ! btrfs subvolume show "$candidate_path" >/dev/null 2>&1; then
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        # X13-X3 (the delete swallow, the host home validation twin): name a
+        # failed candidate delete, never a silent -new- survivor.
+        if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "The writable host home rollback candidate failed the Btrfs subvolume check; /home was not changed."
     fi
 
@@ -54839,11 +54912,20 @@ host_home_rollback_snapshot()
     # serving it until the next reboot — the accepted class).
     msg_log snapshot-home-preserving "$home_name" "$backup_name"
     mv -- "$SNAPSHOT_TOP/$home_name" "$SNAPSHOT_TOP/$backup_name" || {
-        btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        # X13-X3 (the delete swallow, the host home preserve twin): name a
+        # failed candidate delete, never a silent -new- survivor.
+        if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "Could not preserve the current $home_name subvolume; host home rollback was not performed."
     }
     if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$home_name"; then
         if mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$home_name" 2>/dev/null; then
+            # X13-X2 (the promote-failure leftover, the host home twin): name
+            # the surviving -new- candidate, never a silent survivor.
+            if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
             fail "Could not promote the host home rollback candidate to $home_name; the original $home_name was restored."
         fi
         fail "Could not promote the host home rollback candidate or restore the original $home_name. Do not reboot."

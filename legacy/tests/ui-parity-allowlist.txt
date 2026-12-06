@@ -708,7 +708,7 @@ Validate running host
 # T12-A (the detach-window staleness): the new rollback-staging-leftover msg
 # key — the legacy GUI shows the helper's msg: line verbatim (the same
 # [helper] bucket as the round-230 entries; Etch has no Btrfs).
-WARNING: the staged rollback candidate %1 could not be removed (no working btrfs tool after the mount detach); it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.
+WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.
 # round 230 (F1/F2): the snapshot plain-directory-store reason + the registry
 # reconciliation + the moved-aside msg keys — Btrfs/snapper reasons the legacy
 # GUI shows verbatim from the helper (Etch has no Btrfs).
