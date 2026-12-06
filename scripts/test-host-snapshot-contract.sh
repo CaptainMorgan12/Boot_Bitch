@@ -182,6 +182,10 @@ case "${1:-}" in
                 fi
                 ;;
             get-default)
+                # S16-1b (the degraded get-default seam): a nonzero pin
+                # models the exec-failing default resolution (126, the
+                # cannot-verify class), never a proven not-staged answer.
+                [[ "${FAKE_GET_DEFAULT_DEGRADED:-0}" == 0 ]] || exit 126
                 printf '%s\n' "${FAKE_DEFAULT_LINE:-ID 5 gen 1 top level 5 path <FS_TREE>}"
                 ;;
             snapshot)
@@ -5584,5 +5588,183 @@ inspect_b="$(FAKE_BTRFS_LIST_RC=126 \
     run_safe_set_harness 'host_snapshot_resolve_target() { printf "/some/snap\n"; }; host_inspect_snapshot some-name' 2>&1 || true)"
 grep -Fq 'Nested @/.snapshots child subvolume: could not be verified (the btrfs tool failed)' <<<"$inspect_b" \
     || { echo 'FAIL: the degraded inspect lacks the honest cannot-verify line' >&2; printf '%s\n' "$inspect_b" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 4p. S16-1 (the staged-state probe's cannot-verify class): the probe is
+#     THREE-WAY — rc 0 the proven staged state, rc 1 only the PROVEN
+#     not-staged state, rc 2 the cannot-verify verdict when the btrfs tool
+#     degrades mid-probe (the get-default/list exec-failing, 126 — never a
+#     false not-staged claim).  A: the healthy staged shape and the healthy
+#     not-staged shape; B: the degraded list and the degraded get-default.
+# ---------------------------------------------------------------------------
+build_staged_probe_fixture() {
+    local top="$sandbox/top"
+    rm -rf -- "$top"
+    mkdir -p "$top/@/etc" "$top/@rollback-before-20261206-120000/etc"
+    : > "$top/@/etc/os-release"
+    : > "$top/@rollback-before-20261206-120000/etc/os-release"
+}
+
+staged_probe_env="SNAPSHOT_TOP=\"$sandbox/top\"; export FAKE_RUNNING_PATH=\"@rollback-before-20261206-120000\"; export FAKE_DEFAULT_LINE=\"ID 200 gen 1 top level 5 path @\"; export FAKE_SUBVOLUME_LIST=\"ID 200 gen 1 top level 5 path @\""
+
+build_staged_probe_fixture
+staged_a1="$(run_harness "$staged_probe_env; _rc=0; host_snapshot_staged_state || _rc=\$?; printf 'STAGED_RC=%s\n' \"\$_rc\"; printf 'STAGED_PROMOTED=%s\n' \"\${SNAPSHOT_STAGED_PROMOTED_NAME:-unset}\"")"
+grep -Fqx 'STAGED_RC=0' <<<"$staged_a1" \
+    || { echo 'FAIL: the healthy staged shape was not classified staged' >&2; printf '%s\n' "$staged_a1" >&2; exit 1; }
+grep -Fqx 'STAGED_PROMOTED=@' <<<"$staged_a1" \
+    || { echo 'FAIL: the healthy staged shape did not resolve the promoted name' >&2; printf '%s\n' "$staged_a1" >&2; exit 1; }
+
+build_staged_probe_fixture
+staged_a2="$(run_harness "SNAPSHOT_TOP=\"$sandbox/top\"; _rc=0; host_snapshot_staged_state || _rc=\$?; printf 'STAGED_RC=%s\n' \"\$_rc\"; printf 'STAGED_PROMOTED=%s\n' \"\${SNAPSHOT_STAGED_PROMOTED_NAME:-unset}\"")"
+grep -Fqx 'STAGED_RC=1' <<<"$staged_a2" \
+    || { echo 'FAIL: the healthy not-staged shape was not classified proven-not-staged' >&2; printf '%s\n' "$staged_a2" >&2; exit 1; }
+grep -Fqx 'STAGED_PROMOTED=unset' <<<"$staged_a2" \
+    || { echo 'FAIL: the not-staged shape recorded a promoted name' >&2; printf '%s\n' "$staged_a2" >&2; exit 1; }
+
+build_staged_probe_fixture
+staged_b1="$(run_harness "$staged_probe_env; export FAKE_SUBVOL_LIST_DEGRADED_PATHS=\"$sandbox/top\"; _rc=0; host_snapshot_staged_state || _rc=\$?; printf 'STAGED_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'STAGED_RC=2' <<<"$staged_b1" \
+    || { echo 'FAIL: a degraded staged-state list was not classified cannot-verify' >&2; printf '%s\n' "$staged_b1" >&2; exit 1; }
+
+build_staged_probe_fixture
+staged_b2="$(run_harness "$staged_probe_env; export FAKE_GET_DEFAULT_DEGRADED=1; _rc=0; host_snapshot_staged_state || _rc=\$?; printf 'STAGED_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'STAGED_RC=2' <<<"$staged_b2" \
+    || { echo 'FAIL: a degraded staged-state get-default was not classified cannot-verify' >&2; printf '%s\n' "$staged_b2" >&2; exit 1; }
+
+# The root-name resolution propagates the class: the healthy staged shape
+# resolves the PROMOTED name; the degraded probe refuses (rc 2) without
+# misattributing the running undo name as the canonical root.
+build_staged_probe_fixture
+staged_c1="$(run_harness "$staged_probe_env; _rc=0; host_snapshot_detect_root_name || _rc=\$?; printf 'DETECT_RC=%s\n' \"\$_rc\"; printf 'ROOT_NAME=%s\n' \"\${SNAPSHOT_ROOT_NAME:-unset}\"")"
+grep -Fqx 'DETECT_RC=0' <<<"$staged_c1" \
+    || { echo 'FAIL: the healthy staged detection did not resolve' >&2; printf '%s\n' "$staged_c1" >&2; exit 1; }
+grep -Fqx 'ROOT_NAME=@' <<<"$staged_c1" \
+    || { echo 'FAIL: the healthy staged detection did not resolve the promoted name' >&2; printf '%s\n' "$staged_c1" >&2; exit 1; }
+
+build_staged_probe_fixture
+staged_c2="$(run_harness "$staged_probe_env; export FAKE_SUBVOL_LIST_DEGRADED_PATHS=\"$sandbox/top\"; _rc=0; host_snapshot_detect_root_name || _rc=\$?; printf 'DETECT_RC=%s\n' \"\$_rc\"; printf 'ROOT_NAME=%s\n' \"\${SNAPSHOT_ROOT_NAME:-unset}\"")"
+grep -Fqx 'DETECT_RC=2' <<<"$staged_c2" \
+    || { echo 'FAIL: the degraded staged detection did not refuse with rc 2' >&2; printf '%s\n' "$staged_c2" >&2; exit 1; }
+grep -Fqx 'ROOT_NAME=unset' <<<"$staged_c2" \
+    || { echo 'FAIL: the degraded staged detection misattributed the running undo name' >&2; printf '%s\n' "$staged_c2" >&2; exit 1; }
+
+# The consumers fail closed with the named tool-side reason, never the
+# root-blamed refusal or the false not-staged claim.
+build_nested_fixture
+if staged_plan="$(run_harness 'host_snapshot_staged_state() { return 2; }; run_host_snapshots plan 1' 2>&1)"; then
+    echo 'FAIL: the cannot-verify staged plan was accepted' >&2
+    printf '%s\n' "$staged_plan" >&2
+    exit 1
+fi
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$staged_plan" \
+    || { echo 'FAIL: the cannot-verify staged plan lacks the named tool-side reason' >&2; printf '%s\n' "$staged_plan" >&2; exit 1; }
+grep -Fq 'cannot verify the root'"'"'s staged state' <<<"$staged_plan" \
+    || { echo 'FAIL: the cannot-verify staged plan lacks the staged-state refusal wording' >&2; printf '%s\n' "$staged_plan" >&2; exit 1; }
+if grep -Fq 'not a top-level root subvolume name' <<<"$staged_plan"; then
+    echo 'FAIL: the cannot-verify staged plan emitted the root-blamed refusal' >&2
+    exit 1
+fi
+
+staged_cap="$(run_harness 'host_snapshot_staged_state() { return 2; }; host_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$staged_cap" \
+    || { echo 'FAIL: the cannot-verify staged capability did not name the tool-side reason' >&2; printf '%s\n' "$staged_cap" >&2; exit 1; }
+
+build_staged_probe_fixture
+if staged_cancel="$(run_harness "SNAPSHOT_TOP=\"$sandbox/top\"; host_snapshot_staged_state() { return 2; }; host_rollback_cancel \"\"" 2>&1)"; then
+    echo 'FAIL: the cannot-verify staged cancel reported success' >&2
+    printf '%s\n' "$staged_cancel" >&2
+    exit 1
+fi
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$staged_cancel" \
+    || { echo 'FAIL: the cannot-verify staged cancel lacks the named tool-side reason' >&2; printf '%s\n' "$staged_cancel" >&2; exit 1; }
+if grep -Fq 'HOST_ROLLBACK_CANCEL_RESULT=NOT_STAGED' <<<"$staged_cancel"; then
+    echo 'FAIL: the cannot-verify staged cancel emitted the false NOT_STAGED claim' >&2
+    exit 1
+fi
+# The healthy staged shape still reaches the staged cancel flow (the B).
+build_staged_probe_fixture
+staged_cancel_b="$(run_harness "SNAPSHOT_TOP=\"$sandbox/top\"; host_snapshot_staged_state() { SNAPSHOT_STAGED_RUNNING_NAME=\"@rollback-before-20261206-120000\"; SNAPSHOT_STAGED_PROMOTED_NAME=\"@\"; return 0; }; confirm_host_rollback_cancel() { return 1; }; host_rollback_cancel \"\"" 2>&1)"
+grep -Fq 'HOST_ROLLBACK_CANCEL_RESULT=DECLINED' <<<"$staged_cancel_b" \
+    || { echo 'FAIL: the healthy staged cancel did not reach the staged decline flow' >&2; printf '%s\n' "$staged_cancel_b" >&2; exit 1; }
+
+# S16 follow-up (the T10-D2 guard on the cancel's already-un-staged check):
+# A degraded default-name list read on a healthy not-staged host is the
+# named tool-side refusal — never the raw 126 death and never the false
+# NOT_STAGED/ALREADY_UNSTAGED claim (A); the healthy check still resolves
+# the honest NOT_STAGED (B).
+build_staged_probe_fixture
+if cancel_already_a="$(run_harness "SNAPSHOT_TOP=\"$sandbox/top\"; export FAKE_SUBVOL_LIST_DEGRADED_PATHS=\"$sandbox/top\"; host_rollback_cancel \"\"" 2>&1)"; then
+    echo 'FAIL: the degraded already-un-staged cancel reported success' >&2
+    printf '%s\n' "$cancel_already_a" >&2
+    exit 1
+fi
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$cancel_already_a" \
+    || { echo 'FAIL: the degraded already-un-staged cancel lacks the named tool-side reason' >&2; printf '%s\n' "$cancel_already_a" >&2; exit 1; }
+grep -Fq 'cannot verify the already-un-staged state' <<<"$cancel_already_a" \
+    || { echo 'FAIL: the degraded already-un-staged cancel lacks the honest refusal wording' >&2; printf '%s\n' "$cancel_already_a" >&2; exit 1; }
+if grep -Fq 'HOST_ROLLBACK_CANCEL_RESULT=NOT_STAGED' <<<"$cancel_already_a" \
+    || grep -Fq 'HOST_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED' <<<"$cancel_already_a"; then
+    echo 'FAIL: the degraded already-un-staged cancel emitted a state claim it could not prove' >&2
+    exit 1
+fi
+
+build_staged_probe_fixture
+cancel_already_b="$(run_harness "SNAPSHOT_TOP=\"$sandbox/top\"; host_rollback_cancel \"\"" 2>&1)"
+grep -Fq 'HOST_ROLLBACK_CANCEL_RESULT=NOT_STAGED' <<<"$cancel_already_b" \
+    || { echo 'FAIL: the healthy not-staged cancel lost the honest NOT_STAGED outcome' >&2; printf '%s\n' "$cancel_already_b" >&2; exit 1; }
+if grep -Fq 'HOST_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED' <<<"$cancel_already_b"; then
+    echo 'FAIL: the healthy not-staged cancel falsely claimed already-un-staged' >&2
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# 4q. S16-12 + S16-9b (the T10-D2 guard on the two remaining plan bodies):
+#     a degraded snapshot-path `subvolume show` renders the honest
+#     metadata-unavailable marker and the plan STILL completes with
+#     PLAN_OK=1 (never the raw 126 death).  A: the degraded shape; B: the
+#     healthy shape.  The host root plan, the host home plan (the shared
+#     body) and the target home plan (the shared body's twin).
+# ---------------------------------------------------------------------------
+build_nested_fixture
+s16_12_a="$(run_harness "snapshot_find_path() { printf '%s\n' \"$sandbox/top/@/.snapshots/1/snapshot\"; }; snapshot_root_valid() { return 0; }; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@/.snapshots/1/snapshot\"; run_host_snapshots plan 1")"
+grep -Fq 'PLAN_OK=1' <<<"$s16_12_a" \
+    || { echo 'FAIL: the degraded host root plan did not complete with PLAN_OK=1' >&2; printf '%s\n' "$s16_12_a" >&2; exit 1; }
+grep -Fq 'Created: unavailable (btrfs metadata unavailable)' <<<"$s16_12_a" \
+    || { echo 'FAIL: the degraded host root plan lacks the Created metadata-unavailable marker' >&2; printf '%s\n' "$s16_12_a" >&2; exit 1; }
+if grep -Fq 'Created: 2026-' <<<"$s16_12_a"; then
+    echo 'FAIL: the degraded host root plan printed a real Created line' >&2
+    exit 1
+fi
+
+build_nested_fixture
+s16_12_b="$(run_harness 'run_host_snapshots plan 1')"
+grep -Fq 'PLAN_OK=1' <<<"$s16_12_b" \
+    || { echo 'FAIL: the healthy host root plan did not complete with PLAN_OK=1' >&2; printf '%s\n' "$s16_12_b" >&2; exit 1; }
+grep -Fq 'Created: 2026-09-20 12:00:00 +0000' <<<"$s16_12_b" \
+    || { echo 'FAIL: the healthy host root plan lost the Created line' >&2; printf '%s\n' "$s16_12_b" >&2; exit 1; }
+
+build_home_host_fixture
+s16_9b_a="$(run_harness "$home_rollback_env; snapshot_find_home_path() { printf '%s\n' \"$sandbox/top/@home/.snapshots/2/snapshot\"; }; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@home/.snapshots/2/snapshot\"; run_host_snapshots plan --scope home 2")"
+grep -Fq 'PLAN_OK=1' <<<"$s16_9b_a" \
+    || { echo 'FAIL: the degraded host home plan did not complete with PLAN_OK=1' >&2; printf '%s\n' "$s16_9b_a" >&2; exit 1; }
+grep -Fq 'Created: unavailable (btrfs metadata unavailable)' <<<"$s16_9b_a" \
+    || { echo 'FAIL: the degraded host home plan lacks the Created metadata-unavailable marker' >&2; printf '%s\n' "$s16_9b_a" >&2; exit 1; }
+grep -Fq 'Migrate the nested @home/.snapshots child' <<<"$s16_9b_a" \
+    || { echo 'FAIL: the degraded host home plan lost the healthy store step' >&2; printf '%s\n' "$s16_9b_a" >&2; exit 1; }
+
+build_home_host_fixture
+s16_9b_b="$(run_harness "$home_rollback_env; run_host_snapshots plan --scope home 2")"
+grep -Fq 'PLAN_OK=1' <<<"$s16_9b_b" \
+    || { echo 'FAIL: the healthy host home plan did not complete with PLAN_OK=1' >&2; printf '%s\n' "$s16_9b_b" >&2; exit 1; }
+grep -Fq 'Created: 2026-09-20 12:00:00 +0000' <<<"$s16_9b_b" \
+    || { echo 'FAIL: the healthy host home plan lost the Created line' >&2; printf '%s\n' "$s16_9b_b" >&2; exit 1; }
+
+build_target_home_fixture
+s16_9b_t="$(run_target_snapshot_harness "$target_code
+$target_home_env; snapshot_find_home_path() { printf '%s\n' \"$sandbox/top/@home/.snapshots/2/snapshot\"; }; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@home/.snapshots/2/snapshot\"; run_snapshots plan --scope home 2")"
+grep -Fq 'PLAN_OK=1' <<<"$s16_9b_t" \
+    || { echo 'FAIL: the degraded target home plan did not complete with PLAN_OK=1' >&2; printf '%s\n' "$s16_9b_t" >&2; exit 1; }
+grep -Fq 'Created: unavailable (btrfs metadata unavailable)' <<<"$s16_9b_t" \
+    || { echo 'FAIL: the degraded target home plan lacks the Created metadata-unavailable marker' >&2; printf '%s\n' "$s16_9b_t" >&2; exit 1; }
 
 echo "PASS: host snapshot rollback helper contract is wired, fail-closed and transactional."

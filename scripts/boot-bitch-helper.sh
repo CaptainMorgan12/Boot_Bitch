@@ -48233,9 +48233,15 @@ snapshot_detect_target_root_name()
 # Host scope: the running root subvolume name, validated as a usable top-level
 # name.  Sets SNAPSHOT_ROOT_NAME and returns 0, or fails closed (a nested
 # running root or the raw top-level tree cannot be renamed safely).
+# S16-1 (the consumer's cannot-verify): a degraded staged-state probe
+# (rc 2) can never prove NOT-staged — the resolution refuses with rc 2 (the
+# callers name the tool-side reason) instead of falling back to the RUNNING
+# root's name, which in the staged state is the preserved
+# <name>-rollback-before-<stamp> undo name (the downstream label
+# misattribution the probe fix eliminates).
 host_snapshot_detect_root_name()
 {
-    local running
+    local running staged_rc=0
     # Round 152.3 (the chained replacement rollback): in the STAGED state the
     # canonical root name is the PROMOTED root (the Btrfs default subvolume),
     # never the running root's staging name.  After a first rollback the
@@ -48247,10 +48253,12 @@ host_snapshot_detect_root_name()
     # second rollback replaces the staged root under the SAME name the first
     # rollback used.  Fail-closed: a half-resolvable staged state returns 1
     # and the callers refuse with their existing reasons.
-    if host_snapshot_staged_state; then
+    host_snapshot_staged_state || staged_rc=$?
+    if (( staged_rc == 0 )); then
         SNAPSHOT_ROOT_NAME="$SNAPSHOT_STAGED_PROMOTED_NAME"
         return 0
     fi
+    (( staged_rc == 2 )) && return 2
     running="$(host_snapshot_running_path 2>/dev/null || true)"
     snapshot_root_name_usable "$running" || return 1
     SNAPSHOT_ROOT_NAME="$running"
@@ -48263,23 +48271,48 @@ host_snapshot_detect_root_name()
 # that first rollback renamed to <name>-rollback-before-<stamp>.  Returns 0
 # and records SNAPSHOT_STAGED_RUNNING_NAME (the running root's current name)
 # and SNAPSHOT_STAGED_PROMOTED_NAME (the promoted root's name, resolved from
-# the Btrfs default subvolume) only when EVERY part resolves; a half-resolvable
-# state returns 1 (the callers treat it as not-staged and their preflights
-# fail closed on the inconsistent names).
+# the Btrfs default subvolume) only when EVERY part resolves.
+# S16-1 (the cannot-verify class): the probe is THREE-WAY — rc 1 is only the
+# PROVEN not-staged state (the running root is not a staging name, the
+# default is the top level, or the promoted name does not resolve from a
+# healthy enumeration); a degraded tool read (the get-default/list resolving
+# the tool but exec-failing it, 126/127 — any non-0/1 status) is the
+# cannot-verify verdict (rc 2), never a false not-staged claim: the callers
+# hear the honest unverifiable state and fail closed with the tool-side
+# reason instead of mislabeling the staged root or claiming NOT_STAGED.
 host_snapshot_staged_state()
 {
-    local running default_line default_id promoted
+    local running default_line default_id promoted list_out="" list_rc=0 default_rc=0
     running="$(host_snapshot_running_path 2>/dev/null || true)"
     [[ -n "$running" ]] || return 1
     # The running root must carry a <name>-rollback-before-<stamp> name.
     host_snapshot_target_is_undo "$running" || return 1
     [[ -n "${SNAPSHOT_TOP:-}" ]] || return 1
-    default_line="$(btrfs subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
+    set +e
+    default_line="$(btrfs subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null)"
+    default_rc=$?
+    set -e
+    if (( default_rc == 0 )); then
+        :
+    elif (( default_rc == 1 )); then
+        return 1
+    else
+        return 2
+    fi
     default_id="$(sed -n 's/^ID[[:space:]]\+\([0-9][0-9]*\).*/\1/p' <<< "$default_line" | head -1)"
     [[ -n "$default_id" && "$default_id" != "5" ]] || return 1
-    promoted="$(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null \
-        | sed -n "s/^ID[[:space:]]\+${default_id}[[:space:]].*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p" \
-        | head -n1)"
+    set +e
+    list_out="$(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null)"
+    list_rc=$?
+    set -e
+    if (( list_rc == 0 )); then
+        :
+    elif (( list_rc == 1 )); then
+        return 1
+    else
+        return 2
+    fi
+    promoted="$(sed -n "s/^ID[[:space:]]\+${default_id}[[:space:]].*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p" <<< "$list_out" | head -n1)"
     snapshot_root_name_usable "$promoted" || return 1
     # The promoted root must NOT itself be a staging name (a staged default
     # would be an inconsistent state; fail closed, never guess).
@@ -50181,6 +50214,7 @@ rollback_snapshot()
 home_snapshot_rollback_plan_body()
 {
     local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc="" store_step="" tool="" store_rc=0
+    local meta_rc=0 meta_degraded=0
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         info="$(snapshot_info_file "$snap" || true)"
         type="$(snapshot_xml_value "$info" type || true)"
@@ -50195,8 +50229,22 @@ home_snapshot_rollback_plan_body()
     # `btrfs` unguarded in the target scope.
     tool="$(scope_top_btrfs_tool || true)"
     if [[ -n "$tool" ]]; then
+        # S16-9b (the T10-D2 guard on the shared home body): the plan verbs
+        # run OUTSIDE a command substitution, so errexit is ACTIVE here — an
+        # unguarded mid-plan tool degradation (the resolved tool passing the
+        # proofs but exec-failing the metadata read, 126/127) killed the
+        # whole plan with a raw exit before any honest line.  The read is
+        # PIPESTATUS-captured under a set +e bracket and a tool-side failure
+        # renders the metadata-unavailable marker (the plan still completes).
+        set +e
         created="$("$tool" subvolume show "$snap" 2>/dev/null \
             | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -n1)"
+        meta_rc=${PIPESTATUS[0]}
+        set -e
+        if (( meta_rc != 0 && meta_rc != 1 )); then
+            meta_degraded=1
+            created=""
+        fi
     fi
     rel="${snap#"$SNAPSHOT_TOP"/}"
 
@@ -50237,7 +50285,11 @@ home_snapshot_rollback_plan_body()
     echo
     echo "Selected home snapshot: $requested"
     echo "Path: $rel"
-    [[ -n "$created" ]] && echo "Created: $created"
+    if [[ -n "$created" ]]; then
+        echo "Created: $created"
+    elif (( meta_degraded == 1 )); then
+        echo "Created: unavailable (btrfs metadata unavailable)"
+    fi
     echo "Snapper type: $type"
     [[ -n "$desc" ]] && echo "Description: $desc"
     echo
@@ -52251,7 +52303,7 @@ host_snapshot_rollback_evidence()
 # prerequisite on stdout.  Read-only and never fails the calling diagnostic.
 host_snapshot_rollback_unavailable_reason()
 {
-    local fstype nested nested_rc=0
+    local fstype nested nested_rc=0 detect_rc=0
 
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     if [[ "$fstype" != "btrfs" ]]; then
@@ -52266,7 +52318,16 @@ host_snapshot_rollback_unavailable_reason()
     # subvolume name (an anaconda Fedora `root` layout rolls back exactly like
     # an @ layout); a nested running root or the raw top-level tree is still
     # refused (the rollback renames the top-level root subvolume).
-    if ! host_snapshot_detect_root_name; then
+    # S16-1 (the consumer's cannot-verify): a degraded staged-state probe
+    # (rc 2) reports the named tool-side reason — never the root-blamed
+    # not-top-level-subvol claim when the tool merely degraded.
+    detect_rc=0
+    host_snapshot_detect_root_name || detect_rc=$?
+    if (( detect_rc == 2 )); then
+        reason btrfs-tool-cannot-execute
+        return 1
+    fi
+    if (( detect_rc == 1 )); then
         reason not-top-level-subvol "$(host_snapshot_running_path 2>/dev/null || true)"
         return 1
     fi
@@ -52592,7 +52653,8 @@ host_snapshot_rollback_plan()
 {
     local requested="$1" snap info type current pretty created root_id default_line rel backup_preview
     local nested_rc=0 other_children_out="" other_children_rc=0
-    local running_id default_id snap_id valid_rc=0
+    local running_id default_id snap_id valid_rc=0 detect_rc=0
+    local meta_rc=0 meta_degraded=0
     local -a other_children=()
 
     snap="$(host_snapshot_resolve_target "$requested" || true)"
@@ -52624,7 +52686,16 @@ host_snapshot_rollback_plan()
     ( host_package_manager_gate ) >/dev/null 2>&1 \
         || fail "A package manager or package-manager lock is active; refusing a concurrent host rollback."
 
-    if ! host_snapshot_detect_root_name; then
+    # S16-1 (the consumer's cannot-verify): a degraded staged-state probe
+    # (rc 2) can never prove NOT-staged — the plan refuses with the named
+    # tool-side reason instead of the root-blamed refusal (never the false
+    # "not a top-level root subvolume" claim when the tool merely degraded).
+    detect_rc=0
+    host_snapshot_detect_root_name || detect_rc=$?
+    if (( detect_rc == 2 )); then
+        fail "$(reason btrfs-tool-cannot-execute). The host rollback plan cannot verify the root's staged state without a working btrfs tool."
+    fi
+    if (( detect_rc == 1 )); then
         current="$(host_snapshot_running_path 2>/dev/null || true)"
         fail "The running root subvolume is '${current:-unknown}' and not a top-level root subvolume name; host rollback renames the top-level root subvolume."
     fi
@@ -52724,7 +52795,20 @@ host_snapshot_rollback_plan()
 
     root_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/${SNAPSHOT_ROOT_NAME}" || true)"
     pretty="$(awk -F= '$1=="PRETTY_NAME" {sub(/^[^=]*=/, ""); gsub(/^"|"$/, ""); print; exit}' "$snap/etc/os-release")"
+    # S16-12 (the T10-D2 guard on the host root plan): the plan verb runs
+    # OUTSIDE a command substitution, so errexit is ACTIVE here — an
+    # unguarded mid-plan tool degradation (126/127) killed the whole plan
+    # with a raw exit before any honest line.  The read is
+    # PIPESTATUS-captured under a set +e bracket and a tool-side failure
+    # renders the metadata-unavailable marker (the plan still completes).
+    set +e
     created="$(btrfs subvolume show "$snap" 2>/dev/null | sed -n 's/^[[:space:]]*Creation time:[[:space:]]*//p' | head -1)"
+    meta_rc=${PIPESTATUS[0]}
+    set -e
+    if (( meta_rc != 0 && meta_rc != 1 )); then
+        meta_degraded=1
+        created=""
+    fi
     rel="${snap#"$SNAPSHOT_TOP"/}"
     backup_preview="$(snapshot_staging_prefix)-before-$(date +%Y%m%d-%H%M%S)"
 
@@ -52755,7 +52839,11 @@ host_snapshot_rollback_plan()
     echo "Selected rollback target: $requested"
     echo "Path: $rel"
     echo "Target OS: ${pretty:-Linux}"
-    [[ -n "$created" ]] && echo "Created: $created"
+    if [[ -n "$created" ]]; then
+        echo "Created: $created"
+    elif (( meta_degraded == 1 )); then
+        echo "Created: unavailable (btrfs metadata unavailable)"
+    fi
     echo "Snapper type: $type"
     [[ -n "$info" ]] && echo "Description: $(snapshot_xml_value "$info" description || true)"
     echo
@@ -54138,7 +54226,8 @@ host_snapshot_cancel_restage_recovery()
 host_rollback_cancel()
 {
     local record_ref="${1:-}" stamp failed_name staged_running staged_promoted
-    local running running_id default_line default_id default_name record_ok=0
+    local running running_id default_line default_id default_name record_ok=0 name_rc=0
+    local staged_probe_rc=0
 
     # The classic (and the round-152.3 chained) PENDING staged state: the
     # running root carries a <name>-rollback-before-<stamp> name and the
@@ -54146,7 +54235,12 @@ host_rollback_cancel()
     # probe is stamp-agnostic, so an OLDER pending staging (an old stamp) and
     # the chained pending shape (a moved-aside -before- sibling beside the
     # running re-preserved root) resolve exactly like a fresh one.
-    if host_snapshot_staged_state 2>/dev/null; then
+    # S16-1 (the consumer's cannot-verify): a degraded probe (rc 2) is never
+    # NOT_STAGED — the record path still gets its chance below, and when
+    # nothing resolves the cancel fails closed with the named tool-side
+    # reason instead of the false not-staged claim.
+    host_snapshot_staged_state 2>/dev/null || staged_probe_rc=$?
+    if (( staged_probe_rc == 0 )); then
         staged_running="${SNAPSHOT_STAGED_RUNNING_NAME:-}"
         staged_promoted="${SNAPSHOT_STAGED_PROMOTED_NAME:-}"
         SNAPSHOT_ROOT_NAME="$staged_promoted"
@@ -54240,9 +54334,24 @@ host_rollback_cancel()
         running_id="$(btrfs_subvol_id / 2>/dev/null || true)"
         default_line="$(btrfs subvolume get-default "$SNAPSHOT_TOP" 2>/dev/null || true)"
         default_id="$(sed -n 's/^ID[[:space:]]\+\([0-9][0-9]*\).*/\1/p' <<< "$default_line" | head -1)"
+        # S16 follow-up (the T10-D2 guard on the cancel's already-un-staged
+        # check): the cancel verb runs OUTSIDE a command substitution, so
+        # errexit is ACTIVE here — an unguarded mid-check tool degradation
+        # (126/127) killed the cancel with a raw exit on a healthy
+        # not-staged host.  The read is PIPESTATUS-captured under a set +e
+        # bracket; a tool-side failure (any non-0/1 status) is the
+        # cannot-verify class — the cancel fails closed with the named
+        # tool-side reason instead of the raw death or a false
+        # already-un-staged/not-staged claim.
+        set +e
         default_name="$(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null \
             | sed -n "s/^ID[[:space:]]\+${default_id}[[:space:]].*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p" \
             | head -n1)"
+        name_rc=${PIPESTATUS[0]}
+        set -e
+        if (( name_rc != 0 && name_rc != 1 )); then
+            fail "$(reason btrfs-tool-cannot-execute). The host rollback cancel cannot verify the already-un-staged state without a working btrfs tool."
+        fi
         if [[ "$default_id" =~ ^[0-9]+$ && "$running_id" =~ ^[0-9]+$ \
             && "$default_id" == "$running_id" \
             && -n "$default_name" && "$default_name" == "$running" ]]; then
@@ -54257,6 +54366,13 @@ host_rollback_cancel()
         fi
     fi
 
+    # S16-1 (the cannot-verify class): the degraded probe can never prove
+    # NOT-staged — the cancel refuses with the named tool-side reason
+    # instead of the false not-staged claim (the GUI's banner and record
+    # stay, nothing is mutated).
+    if (( staged_probe_rc == 2 )); then
+        fail "$(reason btrfs-tool-cannot-execute). The host rollback cancel cannot verify the staged state without a working btrfs tool."
+    fi
     # Genuinely unknown: no staged state, no record evidence, no recognizable
     # shape — the honest refusal (no mutation, exit 0).
     printf 'HOST_ROLLBACK_CANCEL_RESULT=NOT_STAGED\n'
