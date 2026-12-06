@@ -47579,7 +47579,7 @@ snapshot_readdir_path()
 
 snapshot_root_valid()
 {
-    local snap="$1"
+    local snap="$1" proof_rc=0
     [[ -f "$snap/etc/os-release" ]] || return 1
     [[ -f "$snap/etc/fstab" ]] || return 1
     # S7-2: the subvolume proof resolves the TOP-LEVEL scope tool — the
@@ -47588,8 +47588,16 @@ snapshot_root_valid()
     # and the inventory caller (list_rollback_undo_points) keeps the
     # honest classification on a host-tool-less session instead of
     # mislabeling a proven undo point through a missing bare btrfs.
-    scope_top_btrfs_subvolume_proven "$snap" || return 1
-    return 0
+    # E11-B (the seam): the THREE-way classification — a resolved tool
+    # that cannot EXECUTE the subvolume proof (rc 2, the cannot-verify
+    # case) returns 2 so the hard-fail callers name the tool-side reason
+    # (btrfs-tool-cannot-execute) instead of the snapshot-blamed refusal
+    # on a real subvolume whose files exist.  Only the proven
+    # not-a-subvolume answer (rc 1) and the missing-file checks stay the
+    # snapshot-side verdict (return 1).
+    scope_top_btrfs_subvolume_proven "$snap" && return 0
+    proof_rc=$?
+    return "$proof_rc"
 }
 
 snapshot_has_separate_boot()
@@ -48120,6 +48128,11 @@ SNAPSHOT_ROOT_NAME=""
 # own binary serves the session when neither the recovery host nor the
 # mounted root carries a working tool).
 SNAPSHOT_SELECTED_PATH=""
+# E11-F (the rc propagation): the current-root path global, published by
+# snapshot_current_root_path next to SNAPSHOT_CURRENT_ROOT_RC so the
+# caller-shell call sites can consume both without a command-substitution
+# subshell boundary.
+SNAPSHOT_CURRENT_ROOT_PATH=""
 
 # True when $1 is a usable top-level root subvolume NAME: one path component,
 # non-empty, not '/' (the raw top-level tree itself), not '.'/'..'.  The
@@ -48274,6 +48287,13 @@ snapshot_current_root_path()
 {
     local path="" tool="" show_rc=0
     SNAPSHOT_CURRENT_ROOT_RC=""
+    # E11-F (the rc propagation): the successful path is also published
+    # through this global — the plan/execute call sites invoke the
+    # function in the CALLER's shell (never a `$(...)` command
+    # substitution, which would subshell BOTH globals away and kill the
+    # rc-2 classification), so the path travels the same mechanism as
+    # the rc.
+    SNAPSHOT_CURRENT_ROOT_PATH=""
     if [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]]; then
         :
     elif snapshot_detect_target_root_name; then
@@ -48297,6 +48317,7 @@ snapshot_current_root_path()
     show_rc=$?
     set -e
     if (( show_rc == 0 )); then
+        SNAPSHOT_CURRENT_ROOT_PATH="$path"
         printf '%s\n' "$path"
         return 0
     fi
@@ -48371,7 +48392,7 @@ snapshot_separate_subvolumes()
 # DETECTED top-level root subvolume (SNAPSHOT_ROOT_NAME), never a hardcoded @.
 snapshot_rollback_plan()
 {
-    local requested="$1" snap current info pretty created root_id default_line rel root_name tool=""
+    local requested="$1" snap current info pretty created root_id default_line rel root_name tool="" valid_rc=0
     local meta_rc=0 meta_degraded=0
     # E9-B + T10-A (the damaged-root ordering): the root name is detected
     # FIRST (the os-release arm needs no btrfs tool); the snapshot path is
@@ -48405,11 +48426,25 @@ snapshot_rollback_plan()
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name "$snap" \
         || fail "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume."
     root_name="$SNAPSHOT_ROOT_NAME"
-    snapshot_root_valid "$snap" || fail "Snapshot $requested is not a valid Linux root snapshot (/etc/os-release and /etc/fstab are required)."
+    # E11-B (the seam): the three-way snapshot-root refusal — rc 2 is the
+    # tool-side cannot-verify (a real subvolume whose files exist), never
+    # the snapshot-blamed text; rc 1 keeps the historical refusal.
+    snapshot_root_valid "$snap" || valid_rc=$?
+    if (( valid_rc == 2 )); then
+        fail "$(reason btrfs-tool-cannot-execute). The transactional rollback plan cannot verify the snapshot subvolume state without a working btrfs tool."
+    fi
+    (( valid_rc == 0 )) || fail "Snapshot $requested is not a valid Linux root snapshot (/etc/os-release and /etc/fstab are required)."
     validate_snapshot_fstab_for_rollback "$snap" "$root_name" || fail "Snapshot $requested fstab is not compatible with a safe $root_name rollback."
     validate_snapshot_crypttab_for_rollback "$snap" || fail "Snapshot $requested crypttab does not resolve safely on the selected target disk."
-    current="$(snapshot_current_root_path || true)"
-    if [[ -z "$current" ]]; then
+    # E11-F (the rc propagation): the current-root proof runs in the
+    # CALLER's shell — a `$(...)` command substitution subshells the
+    # SNAPSHOT_CURRENT_ROOT_RC global away and leaves the rc-2 branch dead
+    # (the T10-D1 classification unreachable exactly where it was
+    # installed).  The successful path travels the same mechanism via
+    # SNAPSHOT_CURRENT_ROOT_PATH.
+    if snapshot_current_root_path >/dev/null 2>&1; then
+        current="${SNAPSHOT_CURRENT_ROOT_PATH}"
+    else
         # T10-D1: a tool that resolved but cannot EXECUTE the current-root
         # proof (rc 2) is the tool-side reason, never the root-blamed one.
         if [[ "${SNAPSHOT_CURRENT_ROOT_RC:-}" == "2" ]]; then
@@ -48856,6 +48891,23 @@ snapshot_restore_preserved_root()
         fi
     fi
     mv -- "$top/$backup_name" "$top/$root_name" || return 1
+
+    # E11-A (the nested-store re-resolution): the restore's own renames above
+    # moved the promoted candidate away from the canonical name — the entry
+    # resolution's captured path (the candidate's copy) is stale here, and the
+    # default re-point below would exec-fail 127 on it (the
+    # rollback-critical-default class).  Re-resolve the tool at each
+    # post-rename step: the preserved root is back at the canonical name, so
+    # its own tool resolves through the top-level arm, and in the
+    # nested-store shape the migrated-back store resolves the selected
+    # snapshot's binary through the SNAPSHOT_SELECTED_PATH arm.  Without a
+    # working tool the default cannot be re-pointed and the restore fails
+    # closed (never a guessed set-default).
+    tool="$(scope_top_btrfs_tool || true)"
+    if [[ -z "$tool" ]]; then
+        msg_log rollback-cannot-restore-default
+        return 1
+    fi
 
     if [[ "$old_default_id" =~ ^[0-9]+$ ]]; then
         if ! "$tool" subvolume set-default "$old_default_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
@@ -49474,7 +49526,7 @@ snapshot_rollback_cancel()
 rollback_snapshot()
 {
     local requested="$1" snap current stamp candidate_name backup_name failed_name candidate_path
-    local old_default_line old_default_id candidate_id rc output pretty root_name nested=0 tool=""
+    local old_default_line old_default_id candidate_id rc output pretty root_name nested=0 tool="" valid_rc=0
     # Round 150 (ITEM 4): the /home opt-in state (per-request reset; the
     # restore helper reads the same globals).  Default: retain by design.
     SNAPSHOT_HOME_ROLLBACK=0
@@ -49515,11 +49567,24 @@ rollback_snapshot()
     [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name "$snap" \
         || fail "Transactional rollback requires a detectable named top-level root subvolume."
     root_name="$SNAPSHOT_ROOT_NAME"
-    snapshot_root_valid "$snap" || fail "Snapshot $requested is not a valid Linux root snapshot."
+    # E11-B (the seam): the three-way snapshot-root refusal — rc 2 is the
+    # tool-side cannot-verify (a real subvolume whose files exist), never
+    # the snapshot-blamed text; rc 1 keeps the historical refusal.
+    snapshot_root_valid "$snap" || valid_rc=$?
+    if (( valid_rc == 2 )); then
+        fail "$(reason btrfs-tool-cannot-execute). The transactional rollback cannot verify the snapshot subvolume state without a working btrfs tool."
+    fi
+    (( valid_rc == 0 )) || fail "Snapshot $requested is not a valid Linux root snapshot."
     validate_snapshot_fstab_for_rollback "$snap" "$root_name" || fail "Snapshot $requested fstab is not compatible with a safe $root_name rollback."
     validate_snapshot_crypttab_for_rollback "$snap" || fail "Snapshot $requested crypttab does not resolve safely on the selected target disk."
-    current="$(snapshot_current_root_path || true)"
-    if [[ -z "$current" ]]; then
+    # E11-F (the rc propagation): the current-root proof runs in the
+    # CALLER's shell — a `$(...)` command substitution subshells the
+    # SNAPSHOT_CURRENT_ROOT_RC global away and leaves the rc-2 branch dead
+    # (the T10-D1 classification unreachable exactly where it was
+    # installed).
+    if snapshot_current_root_path >/dev/null 2>&1; then
+        current="${SNAPSHOT_CURRENT_ROOT_PATH}"
+    else
         # T10-D1: a tool that resolved but cannot EXECUTE the current-root
         # proof (rc 2) is the tool-side reason, never the root-blamed one.
         if [[ "${SNAPSHOT_CURRENT_ROOT_RC:-}" == "2" ]]; then
@@ -49616,8 +49681,15 @@ rollback_snapshot()
     mount -o remount,rw "$SNAPSHOT_TOP"
     msg_log rollback-creating-candidate "$candidate_name"
     "$tool" subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    # E11-B (the seam): the candidate validation carries the three-way
+    # classification too — rc 2 is the tool-side cannot-verify, never the
+    # snapshot-blamed text.
     snapshot_root_valid "$candidate_path" || {
+        valid_rc=$?
         "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        if (( valid_rc == 2 )); then
+            fail "$(reason btrfs-tool-cannot-execute). The writable rollback candidate cannot be verified without a working btrfs tool; current $root_name was not changed."
+        fi
         fail "Writable rollback candidate failed Linux-root validation; current $root_name was not changed."
     }
 
@@ -49659,6 +49731,22 @@ rollback_snapshot()
             snapshot_restore_preserved_root "$SNAPSHOT_TOP" "$backup_name" "$failed_name" "$old_default_id" || true
             fail "Could not migrate the nested $root_name/.snapshots child subvolume. Original root restoration was attempted."
         fi
+    fi
+
+    # E11-A (the nested-store re-resolution): the T10-A last-resort arm
+    # resolves the tool INSIDE the selected snapshot; in the NESTED-store
+    # shape that path rides the root subvolume the preserve/promote renames
+    # above just moved, so the one-time capture is stale mid-mutation (the
+    # default re-point exec-failed 127 and the auto-restore then re-resolved
+    # the promoted candidate's copy at the canonical name, whose own renames
+    # staled THAT path — the rollback-critical-default class on a
+    # CONFIRM-ACCEPTED rollback).  Re-resolve the tool at each post-rename
+    # step: the promoted candidate's own copy at the canonical name (or the
+    # migrated store's snapshot binary) is the working tool now.
+    tool="$(scope_top_btrfs_tool || true)"
+    if [[ -z "$tool" ]]; then
+        snapshot_restore_preserved_root "$SNAPSHOT_TOP" "$backup_name" "$failed_name" "$old_default_id" || true
+        fail "$(reason btrfs-tool-cannot-execute). The transactional rollback lost its working btrfs tool after the preserve/promote renames; the preserved ${root_name} restoration was attempted."
     fi
 
     candidate_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$root_name" || true)"
@@ -50069,6 +50157,21 @@ home_rollback_snapshot_target()
         "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
         fail "Could not cleanly detach the target; /home was not changed."
     }
+    # E11-A twin (the re-resolve-after-detach cure, the coordinator's
+    # routing): the captured tool may be the TARGET_ROOT path, which the
+    # detach above just unmounted — the one-time capture is stale here: the
+    # nested-store check below would silently skip the home-store migration
+    # (nested=0, the store rides the preserved home and the next boot loses
+    # it) and the ro proof would fail the transaction into the auto-restore.
+    # Re-resolve the tool at each post-detach step: the same binary resolves
+    # through the top-level arm ($SNAPSHOT_TOP/$SNAPSHOT_ROOT_NAME — the plan
+    # ran the full root-name detection in this shell, the §1.5 comment) or
+    # the host tool.  Without a working tool the transaction fails closed
+    # here, before any rename (never a guessed mutation).
+    tool="$(scope_top_btrfs_tool || true)"
+    if [[ -z "$tool" ]]; then
+        fail "$(reason btrfs-tool-cannot-execute). The home rollback lost its working btrfs tool after the mount detach; /home was not changed."
+    fi
     if ! mount -o remount,rw "$SNAPSHOT_TOP" 2>/dev/null; then
         "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1 || true
         fail "Could not remount the Btrfs top level writable; /home was not changed."
@@ -52087,7 +52190,7 @@ host_inspect_snapshot_home()
 host_snapshot_rollback_plan()
 {
     local requested="$1" snap info type current pretty created root_id default_line rel backup_preview
-    local running_id default_id snap_id
+    local running_id default_id snap_id valid_rc=0
     local -a other_children=()
 
     snap="$(host_snapshot_resolve_target "$requested" || true)"
@@ -52146,8 +52249,15 @@ host_snapshot_rollback_plan()
     if host_snapshot_target_is_undo "$requested"; then
         type="rollback-backup"
         info=""
-        snapshot_root_valid "$snap" \
-            || fail "Rollback backup $requested is not a valid Linux root subvolume."
+        # E11-B (the seam): the three-way snapshot-root refusal — rc 2 is the
+        # tool-side cannot-verify (a real subvolume whose files exist),
+        # never the snapshot-blamed text; rc 1 keeps the historical
+        # refusal.
+        snapshot_root_valid "$snap" || valid_rc=$?
+        if (( valid_rc == 2 )); then
+            fail "$(reason btrfs-tool-cannot-execute). The host rollback plan cannot verify the rollback backup subvolume state without a working btrfs tool."
+        fi
+        (( valid_rc == 0 )) || fail "Rollback backup $requested is not a valid Linux root subvolume."
     else
         info="$(snapshot_info_file "$snap" || true)"
         [[ -n "$info" ]] \
@@ -52164,8 +52274,13 @@ host_snapshot_rollback_plan()
             single|pre|post) ;;
             *) fail "Snapshot $requested is a Snapper '$type' snapshot; only single, pre and post snapshots can be promoted to ${SNAPSHOT_ROOT_NAME}." ;;
         esac
-        snapshot_root_valid "$snap" \
-            || fail "Snapshot $requested is not a valid Linux root snapshot (/etc/os-release and /etc/fstab are required)."
+        # E11-B (the seam): the three-way snapshot-root refusal — rc 2 is
+        # the tool-side cannot-verify, never the snapshot-blamed text.
+        snapshot_root_valid "$snap" || valid_rc=$?
+        if (( valid_rc == 2 )); then
+            fail "$(reason btrfs-tool-cannot-execute). The host rollback plan cannot verify the snapshot subvolume state without a working btrfs tool."
+        fi
+        (( valid_rc == 0 )) || fail "Snapshot $requested is not a valid Linux root snapshot (/etc/os-release and /etc/fstab are required)."
     fi
     validate_snapshot_fstab_for_rollback "$snap" "$SNAPSHOT_ROOT_NAME" \
         || fail "Snapshot $requested fstab is not compatible with a safe ${SNAPSHOT_ROOT_NAME} rollback."
@@ -52545,7 +52660,7 @@ host_snapshot_restore_preserved_root_chained()
 host_rollback_snapshot()
 {
     local requested="$1" snap stamp candidate_name backup_name failed_name candidate_path
-    local old_default_line old_default_id candidate_id rc output nested=0
+    local old_default_line old_default_id candidate_id rc output nested=0 valid_rc=0
     local pre_fstab pre_grub pre_cmdline pre_uki path root_name
 
     # The complete read-only preflight runs again here; the helper never trusts
@@ -52612,8 +52727,15 @@ host_rollback_snapshot()
 
     msg_log rollback-creating-candidate "$candidate_name"
     btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    # E11-B (the seam): the candidate validation carries the three-way
+    # classification too — rc 2 is the tool-side cannot-verify, never the
+    # snapshot-blamed text.
     snapshot_root_valid "$candidate_path" || {
+        valid_rc=$?
         btrfs subvolume delete "$candidate_path" >/dev/null 2>&1 || true
+        if (( valid_rc == 2 )); then
+            fail "$(reason btrfs-tool-cannot-execute). The writable host rollback candidate cannot be verified without a working btrfs tool; the running root was not changed."
+        fi
         fail "Writable host rollback candidate failed Linux-root validation; the running root was not changed."
     }
 
