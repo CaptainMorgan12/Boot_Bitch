@@ -13788,6 +13788,113 @@ snapshot_config_file_ok()
     return 0
 }
 
+# A1–A4 (the sixth-pass boundary completion): the SCOPE-AWARE btrfs tool
+# resolutions — TWO policies:
+#   scope_btrfs_tool()      the ROOT-STORE decisions (the .snapshots path
+#                           under the scope root — the A1/A2/A3 + W6/S6-E
+#                           shapes).  HOST mode: the native btrfs on PATH.
+#                           TARGET mode: the repair TARGET's installed tool
+#                           ($TARGET_ROOT/usr/sbin/btrfs, else
+#                           $TARGET_ROOT/usr/bin/btrfs) ONLY — never the
+#                           recovery host's PATH copy (a host without
+#                           btrfs-progs must not degrade a target whose own
+#                           tool exists, and the host's tool must not decide
+#                           the target's store questions).
+#   scope_top_btrfs_tool()  the TOP-LEVEL snapshot decisions (the session
+#                           top-level mount paths — the A4 home twin).
+#                           HOST mode: native.  TARGET mode: the recovery
+#                           host's tool when present (the capability probes'
+#                           pinned host-tool behavior), ELSE the TARGET's
+#                           own tool — a host without btrfs-progs must not
+#                           gate/degrade a target whose tool exists.
+# Each prints the resolved tool and returns 0; prints nothing and returns 1
+# when the scope has none.
+scope_btrfs_tool()
+{
+    if (( RUNNING_HOST_MODE == 1 )); then
+        command -v btrfs >/dev/null 2>&1 && { printf 'btrfs\n'; return 0; }
+        return 1
+    fi
+    [[ -n "${TARGET_ROOT:-}" ]] || return 1
+    [[ -x "$TARGET_ROOT/usr/sbin/btrfs" ]] \
+        && { printf '%s\n' "$TARGET_ROOT/usr/sbin/btrfs"; return 0; }
+    [[ -x "$TARGET_ROOT/usr/bin/btrfs" ]] \
+        && { printf '%s\n' "$TARGET_ROOT/usr/bin/btrfs"; return 0; }
+    return 1
+}
+
+scope_top_btrfs_tool()
+{
+    if (( RUNNING_HOST_MODE == 1 )); then
+        command -v btrfs >/dev/null 2>&1 && { printf 'btrfs\n'; return 0; }
+        return 1
+    fi
+    command -v btrfs >/dev/null 2>&1 && { printf 'btrfs\n'; return 0; }
+    [[ -n "${TARGET_ROOT:-}" ]] || return 1
+    [[ -x "$TARGET_ROOT/usr/sbin/btrfs" ]] \
+        && { printf '%s\n' "$TARGET_ROOT/usr/sbin/btrfs"; return 0; }
+    [[ -x "$TARGET_ROOT/usr/bin/btrfs" ]] \
+        && { printf '%s\n' "$TARGET_ROOT/usr/bin/btrfs"; return 0; }
+    return 1
+}
+
+# A1–A4: the scope-aware `btrfs subvolume show` PROOF with the THREE-way
+# outcome the boundary decision points consume:
+#   0 — proven a Btrfs subvolume
+#   1 — the scope's btrfs tool ran and answered not-a-subvolume
+#   2 — cannot verify (the scope has no tool, or the tool could not be
+#       executed: exit 126/127 or any other non-0/1 status — the A3 seam,
+#       where a foreign/non-executable target binary misclassified a real
+#       subvolume as a plain directory).  A caller must NEVER turn 2 into
+#       a subvolume verdict, a plain-dir verdict or a move-aside.
+# The proof runs the scope's tool on the given path (the subvolume answer
+# is a filesystem ioctl, independent of the binary's provenance); the
+# exec-failure classification replaces the chrooted re-execution where the
+# resolution needs the REAL behavior — a same-arch target tool answers
+# correctly, a tool that cannot execute is the named cannot-verify, never
+# a verdict.  Read-only.
+_scope_btrfs_subvolume_proven_with()
+{
+    local tool="$1" store="$2" rc=0
+    set +e
+    "$tool" subvolume show "$store" >/dev/null 2>&1
+    rc=$?
+    set -e
+    (( rc == 0 )) && return 0
+    (( rc == 1 )) && return 1
+    return 2
+}
+
+scope_btrfs_subvolume_proven()
+{
+    local tool="" rc=0
+    tool="$(scope_btrfs_tool)" || return 2
+    _scope_btrfs_subvolume_proven_with "$tool" "$1" || rc=$?
+    return "$rc"
+}
+
+scope_top_btrfs_subvolume_proven()
+{
+    local tool="" rc=0
+    tool="$(scope_top_btrfs_tool)" || return 2
+    _scope_btrfs_subvolume_proven_with "$tool" "$1" || rc=$?
+    return "$rc"
+}
+
+# A4: the scope-aware btrfs SUBVOLUME mutation runner (create/delete) for
+# the home enable's relocate/create/delete steps.  Resolves the top-level
+# policy's tool (host: native; target: the host's tool when present, else
+# the target's own) and runs the verb on the path; returns the tool's exit
+# code (126/127 included — the callers' failure + revert paths report the
+# honest failure, the revert contract never weakens).  The caller owns the
+# output redirection.
+scope_btrfs_subvolume_mutate()
+{
+    local verb="$1" path="$2" tool=""
+    tool="$(scope_top_btrfs_tool)" || return 127
+    "$tool" subvolume "$verb" "$path"
+}
+
 # Round 230 (F1): the SUBVOLUME-PROOF store presence probe — true only when
 # the given .snapshots path resolves to an ACTUAL btrfs subvolume (snapper's
 # own store shape), never a plain directory.  The Fedora/anaconda standard
@@ -13799,14 +13906,17 @@ snapshot_config_file_ok()
 # Round 231 (P1): with NO btrfs tool available the probe FAILS CLOSED — the
 # round-230 inode-256 fallback is gone (a plain directory whose inode is 256
 # reports ok, and inode 256 occurs naturally); the callers report the honest
-# `unknown` state / the named refusal, never a guessed verdict.  Read-only,
-# never fails.
+# `unknown` state / the named refusal, never a guessed verdict.
+# A1–A4 (the sixth-pass boundary completion): the proof resolves the
+# SCOPE's tool (scope_btrfs_subvolume_proven) — in target mode the
+# TARGET's btrfs decides, never the recovery host's `command -v btrfs`.
+# Read-only, never fails.
 snapshot_store_subvolume_ok()
 {
     local store_path="$1"
     [[ -n "$store_path" && -e "$store_path" ]] || return 1
-    command -v btrfs >/dev/null 2>&1 || return 1
-    btrfs subvolume show "$store_path" >/dev/null 2>&1
+    scope_btrfs_subvolume_proven "$store_path" && return 0
+    return 1
 }
 
 # W5 (the single-moment shape read): the store-path SHAPE verdict — one
@@ -13818,8 +13928,10 @@ snapshot_store_subvolume_ok()
 #   non-dir            a non-directory non-symlink path (file/FIFO/socket)
 #   symlink            a symbolic link
 #   dir-unverified     a directory whose subvolume/emptiness state cannot be
-#                      proven (the btrfs tool is missing — the round-231 P1
-#                      fail-closed honesty: never a guessed verdict)
+#                      proven (the scope's btrfs tool is missing or cannot
+#                      execute — the round-231 P1 fail-closed honesty, now
+#                      SCOPE-resolved: never a guessed verdict, never the
+#                      recovery host's tool deciding the target's store)
 # The non-directory shapes are provable WITHOUT the tool (a subvolume is
 # always a directory — the N1 rule).  Read-only, never fails; a caller that
 # sees an unexpected verdict treats it as a bug and fails closed.
@@ -13839,7 +13951,11 @@ snapshot_store_shape()
         printf 'non-dir\n'
         return 0
     fi
-    command -v btrfs >/dev/null 2>&1 \
+    # A1–A4: the tool-less/cannot-execute verdict resolves the SCOPE's
+    # tool, never the recovery host's PATH (the W5c/W5f dir-unverified
+    # hedge now fires when the TARGET lacks a usable tool even while the
+    # host carries one — the sixth-pass A1/A2 class).
+    scope_btrfs_tool >/dev/null 2>&1 \
         || { printf 'dir-unverified\n'; return 0; }
     if find "$store" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
         printf 'plain-dir-nonempty\n'
@@ -13879,7 +13995,9 @@ snapshot_root_store_state()
         # Round 231 (P1): without the btrfs tool the store state cannot be
         # verified — the honest absence is `unknown`, never a guessed
         # plain-dir verdict (the round-230 inode-256 "ok" lie is gone).
-        if command -v btrfs >/dev/null 2>&1; then
+        # A1–A4: the tool question resolves the SCOPE (the target's own
+        # btrfs in target mode, never the recovery host's PATH copy).
+        if scope_btrfs_tool >/dev/null 2>&1; then
             printf 'reason:snapshot-store-plain-dir\n'
         else
             printf 'unknown\n'
@@ -14007,7 +14125,7 @@ snapper_config_registry_restore()
 snapshot_store_plain_dir_replace()
 {
     local root="$1"
-    local store="$root/.snapshots" backup scope_btrfs=""
+    local store="$root/.snapshots" backup tool="" proof_rc=0
     [[ -e "$store" ]] || return 0
     # Round 231 (P1): without the btrfs tool the store state cannot be
     # verified — fail closed rather than move (or worse, mislabel) the path
@@ -14018,23 +14136,25 @@ snapshot_store_plain_dir_replace()
     # so a host without btrfs-progs cannot spuriously refuse a target whose
     # own tool just landed (and the target's tool, not the host's PATH,
     # decides the refusal).  The host scope keeps the native check.
-    if (( RUNNING_HOST_MODE == 1 )); then
-        command -v btrfs >/dev/null 2>&1 \
-            || fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool; refusing to replace it."
-        snapshot_store_subvolume_ok "$store" && return 0
+    # A3 (the sixth-pass boundary): the proof is THREE-way — a tool that
+    # cannot EXECUTE (a foreign/non-executable target binary, exit 126/127
+    # or any non-0/1 status) is the NAMED cannot-verify refusal, never a
+    # "not a subvolume" verdict and never a move-aside of an unproven
+    # store (the empty-real-subvolume relocation is eliminated).
+    if scope_btrfs_subvolume_proven "$store"; then
+        return 0
     else
-        target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
-            || fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool in the repair target; refusing to replace it."
-        if [[ -x "$root/usr/sbin/btrfs" ]]; then
-            scope_btrfs="$root/usr/sbin/btrfs"
-        elif [[ -x "$root/usr/bin/btrfs" ]]; then
-            scope_btrfs="$root/usr/bin/btrfs"
+        proof_rc=$?
+    fi
+    if (( proof_rc == 2 )); then
+        tool="$(scope_btrfs_tool || true)"
+        if [[ -n "$tool" ]]; then
+            fail "$(reason snapshot-store-cannot-verify). The .snapshots store state cannot be verified: the scope's btrfs tool could not be executed; the path is left untouched and no replacement is attempted."
         fi
-        # The scope's own tool proves the subvolume state on the mounted
-        # path — an unproven store is never moved on a guess.
-        [[ -n "$scope_btrfs" ]] \
-            || fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool in the repair target; refusing to replace it."
-        "$scope_btrfs" subvolume show "$store" >/dev/null 2>&1 && return 0
+        if (( RUNNING_HOST_MODE == 1 )); then
+            fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool; refusing to replace it."
+        fi
+        fail "$(reason missing-btrfs-progs). The .snapshots store state cannot be verified without the btrfs tool in the repair target; refusing to replace it."
     fi
     [[ -d "$store" ]] \
         || fail "$(reason snapshot-store-plain-dir). The .snapshots path exists but is not a Btrfs subvolume; refusing to replace it."
@@ -14184,7 +14304,8 @@ snapshot_home_store_state()
         elif [[ -e "$(host_home_store_mount_path)" ]]; then
             # Round 231 (P1): the tool-less store state is the honest
             # `unknown`, never a guessed plain-dir verdict.
-            if command -v btrfs >/dev/null 2>&1; then
+            # A1–A4: the tool question resolves the SCOPE.
+            if scope_btrfs_tool >/dev/null 2>&1; then
                 printf 'reason:snapshot-store-plain-dir\n'
             else
                 printf 'unknown\n'
@@ -14416,6 +14537,16 @@ snapshot_config_mutation_core()
     # `IO error (.snapshots is not a btrfs subvolume)` class can never fire
     # (an empty placeholder is moved aside, a non-empty one is refused).
     snapshot_store_plain_dir_replace "$root"
+    # A1 (the sixth-pass boundary completion): when the pre-CONFIRM gate
+    # could not prove the store (the scope's tool arrived only with the
+    # installs — the both-tool-less corner), a store that step 2 PROVES to
+    # be a REAL pre-existing subvolume with a MISSING config refuses HERE
+    # with the named reason: create-config never runs over the existing
+    # store (the P4-class "packages install, then die" terminal state).
+    if [[ "$config_exists" == false ]] \
+        && snapshot_store_subvolume_ok "$root/.snapshots"; then
+        fail "$(reason snapshot-store-exists). The existing .snapshots store is left untouched; no automatic merge is attempted."
+    fi
 
     # Step 3: the configuration and the store.  A proven existing config
     # with a deleted store creates ONLY the missing .snapshots store with
@@ -14789,7 +14920,9 @@ home_enable_revert_partial()
         umount -- "$store_mount" 2>/dev/null || true
     fi
     if [[ "$created_store" == true && -n "${SNAPSHOT_TOP:-}" && -n "$store_name" ]]; then
-        btrfs subvolume delete "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1 || true
+        # A4: the revert delete resolves the scope's tool (best-effort, the
+        # revert contract never weakens).
+        scope_btrfs_subvolume_mutate delete "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1 || true
     fi
     if [[ "$created_config" == true ]]; then
         rm -f -- "$(home_enable_config_file 2>/dev/null || true)" 2>/dev/null || true
@@ -14809,7 +14942,7 @@ home_enable_revert_partial()
 # prepare_running_host).
 home_snapshot_enable_preflight()
 {
-    local feasible
+    local feasible proof_rc=0
     HOME_ENABLE_HOME_NAME=""
     HOME_ENABLE_STORE_NAME=""
     HOME_ENABLE_CONFIG_EXISTS=false
@@ -14857,12 +14990,27 @@ home_snapshot_enable_preflight()
     # The top-level SUBVOLUME proof (snapper create-config refuses a plain
     # directory): the name must be a real subvolume on the mounted top
     # level, never just an fstab entry.
-    btrfs subvolume show "$SNAPSHOT_TOP/$feasible" >/dev/null 2>&1 \
-        || { if (( RUNNING_HOST_MODE == 1 )); then
-                 fail "$(reason home-not-a-subvolume). Host home snapshot configuration requires /home to be a separate Btrfs subvolume."
-             else
-                 fail "$(reason home-not-a-subvolume). Snapper home snapshot configuration requires /home to be a separate Btrfs subvolume."
-             fi; }
+    # A4 (the sixth-pass boundary completion — the F1 seam): the proof
+    # resolves the SCOPE's btrfs — the repair target's own tool in target
+    # mode when the recovery host carries none (a host without
+    # btrfs-progs must not spuriously refuse home-not-a-subvolume while
+    # the target's tool exists).  A proven not-a-subvolume keeps the
+    # honest refusal; the cannot-verify outcome (no scope tool / a tool
+    # that cannot execute) PASSES — the enable's installs land the tool
+    # and the mutate core's create-config failure + revert stays the
+    # post-CONFIRM backstop (the root store's dir-unverified twin).
+    if scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$feasible"; then
+        :
+    else
+        proof_rc=$?
+        if (( proof_rc == 1 )); then
+            if (( RUNNING_HOST_MODE == 1 )); then
+                fail "$(reason home-not-a-subvolume). Host home snapshot configuration requires /home to be a separate Btrfs subvolume."
+            else
+                fail "$(reason home-not-a-subvolume). Snapper home snapshot configuration requires /home to be a separate Btrfs subvolume."
+            fi
+        fi
+    fi
     HOME_ENABLE_STORE_NAME="$(snapshot_home_store_subvol_name "$feasible" 2>/dev/null)" \
         || fail "$(reason home-config-name-unknown). The home store name could not be derived."
     # N1 (the third-pass finding): the sibling home store is CREATED by this
@@ -14874,9 +15022,18 @@ home_snapshot_enable_preflight()
     # file-shape hole, applied to the home sibling store; the mutate core's
     # step-3 create failure + revert stays the post-CONFIRM backstop for a
     # state that changed mid-flow).
-    if [[ -e "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME" || -L "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME" ]] \
-        && ! snapshot_store_subvolume_ok "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME"; then
-        fail "$(reason snapshot-store-plain-dir). The home snapshot store path ${HOME_ENABLE_STORE_NAME} exists but is not a Btrfs subvolume; it is left untouched and no automatic replacement is attempted."
+    # A4: the three-way proof — a PROVEN non-subvolume keeps the refusal,
+    # the cannot-verify outcome passes (never a plain-dir verdict on an
+    # unproven path; the step-3 create failure + revert covers it).
+    if [[ -e "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME" || -L "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME" ]]; then
+        if scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$HOME_ENABLE_STORE_NAME"; then
+            :
+        else
+            proof_rc=$?
+            if (( proof_rc == 1 )); then
+                fail "$(reason snapshot-store-plain-dir). The home snapshot store path ${HOME_ENABLE_STORE_NAME} exists but is not a Btrfs subvolume; it is left untouched and no automatic replacement is attempted."
+            fi
+        fi
     fi
     # W5d (the fourth-pass finding — the mountpoint-file residual): the
     # sibling store MOUNTS at the nested /home store mountpoint, so the
@@ -14886,9 +15043,10 @@ home_snapshot_enable_preflight()
     # of installing the packages, creating the sibling store, writing the
     # fstab and only then failing at the mount step with the revert (the
     # F9 shape).  A plain directory passes only when it is proven empty (a
-    # non-empty one would be HIDDEN by the store mount); without the btrfs
-    # tool the directory shapes pass (the mount-failure revert stays the
-    # post-CONFIRM backstop for a state that changed mid-flow).
+    # non-empty one would be HIDDEN by the store mount); without the
+    # scope's btrfs tool the directory shapes pass (the mount-failure
+    # revert stays the post-CONFIRM backstop for a state that changed
+    # mid-flow).
     local store_mount
     store_mount="$(home_enable_store_mount_path)"
     if [[ -e "$store_mount" || -L "$store_mount" ]] && ! snapshot_store_subvolume_ok "$store_mount"; then
@@ -14898,7 +15056,10 @@ home_snapshot_enable_preflight()
         if [[ ! -d "$store_mount" ]]; then
             fail "$(reason snapshot-store-plain-dir). The home snapshot store mountpoint ${store_mount} exists but is not a Btrfs subvolume (it is not a directory); it is left untouched and no store mount is attempted."
         fi
-        if command -v btrfs >/dev/null 2>&1 \
+        # A4: the emptiness proof resolves the SCOPE's tool (the host's
+        # when present, else the target's own — never a host-tool-only
+        # gate in target mode).
+        if scope_top_btrfs_tool >/dev/null 2>&1 \
             && find "$store_mount" -mindepth 1 -print -quit 2>/dev/null | grep -q .; then
             fail "$(reason snapshot-store-plain-dir). The home snapshot store mountpoint ${store_mount} is a plain directory with content; it is left untouched and no store mount is attempted."
         fi
@@ -15021,9 +15182,12 @@ home_snapshot_enable_mutate()
     # transaction uses; the EXIT cleanup still releases it plain).
     mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
     nested_store="$(home_enable_store_mount_path)"
+    # A4 (the sixth-pass boundary completion): the relocate/delete/create
+    # steps resolve the SCOPE's btrfs — the host's tool when present, else
+    # the repair target's own in target mode (never a host-tool-only gate).
     if [[ "$created_config" == true ]] \
-        && btrfs subvolume show "$nested_store" >/dev/null 2>&1; then
-        if ! btrfs subvolume delete "$nested_store" 2>&1 | tee -a "$SESSION_LOG"; then
+        && scope_top_btrfs_subvolume_proven "$nested_store"; then
+        if ! scope_btrfs_subvolume_mutate delete "$nested_store" 2>&1 | tee -a "$SESSION_LOG"; then
             home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
             if (( RUNNING_HOST_MODE == 1 )); then
                 fail "Deleting the just-created nested home snapshot store failed on the running host; the home snapshot configuration was reverted."
@@ -15032,9 +15196,20 @@ home_snapshot_enable_mutate()
             fi
         fi
     fi
-    if ! btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1; then
+    if scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$store_name"; then
+        # A4: a REAL pre-existing sibling store is never adopted — when the
+        # pre-CONFIRM gate could not prove the store (the scope's tool
+        # arrived only with the installs), a store that proves a real
+        # subvolume HERE, with a config created by THIS verb, refuses with
+        # the named reason and reverts (the enable verbs'
+        # pre-existing-store-never-merged contract).
+        if [[ "$created_config" == true ]]; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
+        fi
+    else
         msg_log home-enable-store-creating "$store_name"
-        if ! btrfs subvolume create "$SNAPSHOT_TOP/$store_name" 2>&1 | tee -a "$SESSION_LOG"; then
+        if ! scope_btrfs_subvolume_mutate create "$SNAPSHOT_TOP/$store_name" 2>&1 | tee -a "$SESSION_LOG"; then
             home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
             if (( RUNNING_HOST_MODE == 1 )); then
                 fail "Creating the home snapshot store ${store_name} failed on the running host; the home snapshot configuration was reverted."
@@ -15044,9 +15219,10 @@ home_snapshot_enable_mutate()
         fi
         created_store=true
         HOME_ENABLE_CREATED_STORE=true
-        btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1 \
-            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
-                 fail "The home snapshot store ${store_name} was created but failed the subvolume check; the home snapshot configuration was reverted."; }
+        if ! scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$store_name"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            fail "The home snapshot store ${store_name} was created but failed the subvolume check; the home snapshot configuration was reverted."
+        fi
     fi
     msg_log home-enable-fstab-updating
     if ! home_enable_fstab_write_store "$fstab_file" "$store_name" "$fstab_backup"; then
@@ -46040,7 +46216,19 @@ mount_snapshot_top()
     local fstype
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] || fail "Snapshot inspection requires a Btrfs repair root; detected ${fstype:-unknown}."
-    need btrfs
+    # A4 (the sixth-pass boundary completion): the tool gate is SCOPE-AWARE.
+    # The running host keeps the native check; a repair target passes when
+    # EITHER the recovery host's btrfs or the TARGET's own tool exists — a
+    # host without btrfs-progs must not gate a target whose tool exists
+    # (the decision points above resolve the target's tool; the mount
+    # itself never needs btrfs).
+    if (( RUNNING_HOST_MODE == 1 )); then
+        need btrfs
+    else
+        command -v btrfs >/dev/null 2>&1 \
+            || target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+            || fail "$(reason missing-btrfs-progs). Snapshot inspection requires the btrfs tool, available neither on the recovery host nor in the repair target."
+    fi
 
     SNAPSHOT_TOP="$SESSION_DIR/snapshot-top"
     mkdir -p -- "$SNAPSHOT_TOP"
@@ -46238,13 +46426,18 @@ snapshot_home_store_base()
     local home_name="${1:-}" store_name nested
     [[ -n "${SNAPSHOT_TOP:-}" && -n "$home_name" ]] || return 1
     store_name="$(snapshot_home_store_subvol_name "$home_name" 2>/dev/null)" || return 1
+    # A4: the store proofs resolve the SCOPE's btrfs (the host's tool when
+    # present, else the target's own in target mode — the F2 store-exists
+    # protection is never host-tool-gated; an unverifiable store resolves
+    # as absent and the mutate core's post-install refusal + revert stays
+    # the backstop).
     if [[ -d "$SNAPSHOT_TOP/$store_name" ]] \
-        && btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1; then
+        && scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$store_name"; then
         printf '%s\n' "$SNAPSHOT_TOP/$store_name"
         return 0
     fi
     nested="$SNAPSHOT_TOP/$home_name/.snapshots"
-    if [[ -d "$nested" ]] && btrfs subvolume show "$nested" >/dev/null 2>&1; then
+    if [[ -d "$nested" ]] && scope_top_btrfs_subvolume_proven "$nested"; then
         printf '%s\n' "$nested"
         return 0
     fi

@@ -1632,7 +1632,11 @@ printf 'SNAPPER_CONFIGS="root home"\n' > "$sandbox/p2-root/etc/sysconfig/snapper
 install_target_btrfs_stub "$sandbox/p2-root"
 chmod 555 "$sandbox/p2-root/etc/sysconfig"
 : > "$sandbox/commands.log"
+# A1 (the post-install store-exists refusal): the fixture store must prove a
+# PLAIN directory (the pinned subvolume-show failure) — a subvolume-proven
+# store would refuse snapshot-store-exists before the reconcile gate.
 p2_root_out="$(FAKE_ROOT_REGISTRY_FILE="$sandbox/p2-root/etc/sysconfig/snapper" \
+    FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/p2-root/.snapshots" \
     run_harness 'RUNNING_HOST_MODE=0; TARGET_ROOT="'"$sandbox/p2-root"'"; SESSION_DIR="'"$sandbox/session"'"; mkdir -p "$SESSION_DIR"; SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"; run_selected_chroot() { shift 4; "$@"; }; run_chroot_snapper_isolated() { shift 4; "$@"; }; snapshot_enable_missing_packages() { :; }; snapshot_config_mutation_core "$TARGET_ROOT"; echo core-completed' 2>&1 || true)"
 chmod 755 "$sandbox/p2-root/etc/sysconfig"
 grep -Fq 'reason:snapshot-config-registry-reconcile-failed' <<<"$p2_root_out" \
@@ -1678,6 +1682,10 @@ rm -rf -- "$sandbox/p4-root"
 mkdir -p "$sandbox/p4-root/etc/snapper/configs" "$sandbox/p4-root/.snapshots"
 printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/p4-root/etc/snapper/configs/root"
 printf 'user data\n' > "$sandbox/p4-root/.snapshots/keep-me"
+# A1–A4 (the scope-aware boundary): the pre-CONFIRM shape resolves the
+# TARGET's own tool — the fixture target carries its btrfs stub (the
+# refusal must fire through the scope's tool, never the recovery host's).
+install_target_btrfs_stub "$sandbox/p4-root"
 p4_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/p4-root/.snapshots" \
     run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/p4-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { echo "snapper btrfs-progs"; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED"; return 0; }; promote_target_rw() { :; }; enable_snapshot_config' 2>&1 || true)"
 grep -Fq 'reason:snapshot-store-plain-dir' <<<"$p4_out" \
@@ -1700,12 +1708,12 @@ fi
 # (the replacement case), the non-empty shape refuses.
 mv -- "$sandbox/p4-root/.snapshots/keep-me" "$sandbox/p4-keep-me" 2>/dev/null || true
 p4_empty="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/p4-root/.snapshots" \
-    run_harness 'RUNNING_HOST_MODE=0; snapshot_store_plain_dir_preflight "'"$sandbox/p4-root"'"; echo preflight-rc=$?')"
+    run_harness 'RUNNING_HOST_MODE=0; TARGET_ROOT="'"$sandbox/p4-root"'"; snapshot_store_plain_dir_preflight "'"$sandbox/p4-root"'"; echo preflight-rc=$?')"
 grep -Fqx 'preflight-rc=0' <<<"$p4_empty" \
     || { echo 'FAIL: P4 — the empty-placeholder preflight did not pass' >&2; printf '%s\n' "$p4_empty" >&2; exit 1; }
 mv -- "$sandbox/p4-keep-me" "$sandbox/p4-root/.snapshots/keep-me" 2>/dev/null || true
 p4_refuse="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/p4-root/.snapshots" \
-    run_harness 'RUNNING_HOST_MODE=0; snapshot_store_plain_dir_preflight "'"$sandbox/p4-root"'"' 2>&1 || true)"
+    run_harness 'RUNNING_HOST_MODE=0; TARGET_ROOT="'"$sandbox/p4-root"'"; snapshot_store_plain_dir_preflight "'"$sandbox/p4-root"'"' 2>&1 || true)"
 grep -Fq 'reason:snapshot-store-plain-dir' <<<"$p4_refuse" \
     || { echo 'FAIL: P4 — the preflight itself did not refuse the non-empty plain directory' >&2; printf '%s\n' "$p4_refuse" >&2; exit 1; }
 
@@ -1914,8 +1922,12 @@ rm -f -- "$sandbox/etc-snapper/home"
 # shape-blind "the .snapshots subvolume," promise never appears.
 rm -rf -- "$sandbox/w5e-root"
 mkdir -p "$sandbox/w5e-root/etc/snapper" "$sandbox/w5e-root/.snapshots"
+# A1–A4 (the scope-aware boundary): the shape verdict resolves the TARGET's
+# tool — the fixture target carries its btrfs stub (the placeholder-
+# replacement verdict must come from the scope's tool).
+install_target_btrfs_stub "$sandbox/w5e-root"
 w5e_out="$(FAKE_SUBVOL_SHOW_FAIL_PATH="$sandbox/w5e-root/.snapshots" \
-    run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/w5e-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { :; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED: $1"; return 0; }; promote_target_rw() { :; }; enable_snapshot_config' 2>&1 || true)"
+    run_harness 'RUNNING_HOST_MODE=0; prepare_target() { TARGET_ROOT="'"$sandbox/w5e-root"'"; ROOT_CANONICAL=/dev/fixture-root; ROOT_DEVICE=/dev/fixture-root; SESSION_DIR="'"$sandbox/session"'"; SESSION_LOG="'"$sandbox/session"'/session.log"; mkdir -p "$SESSION_DIR"; : > "$SESSION_LOG"; }; snapshot_enable_missing_packages() { :; }; guarded_install_one_package() { echo "INSTALLED-PACKAGE $1"; }; confirm_snapshot_config_enable() { echo "CONFIRM-FIRED: $1"; return 0; }; promote_target_rw() { :; }; run_chroot_snapper_isolated() { shift 4; "$@"; }; snapper() { return 0; }; enable_snapshot_config' 2>&1 || true)"
 grep -Fq 'CONFIRM-FIRED' <<<"$w5e_out" \
     || { echo 'FAIL: 2m-10 — the config-missing enable CONFIRM never fired' >&2; printf '%s\n' "$w5e_out" >&2; exit 1; }
 grep -Fq 'placeholder replacement' <<<"$w5e_out" \
@@ -2216,7 +2228,7 @@ grep -Fq 'not a valid Linux root' <<<"$home_undo_root" \
 build_home_host_fixture
 mkdir -p "$sandbox/top/@home-rollback-before-20261203-101010/user" \
          "$sandbox/top/@home-rollback-before-20261203-111111/home"
-f6b_rung1_code='FAKE_SUBVOLUME_LIST="ID 999 gen 1 top level 5 path @home-rollback-before-20261203-101010'$'\n''ID 998 gen 1 top level 5 path @home-rollback-before-20261203-111111"'$'\n''export FAKE_SUBVOLUME_LIST'$'\n'"SNAPSHOT_TOP=\"$sandbox/top\""$'\n''SNAPSHOT_HOME_NAME="@home"'$'\n''mountpoint() { [[ "${2:-$1}" == "$SNAPSHOT_TOP" ]] && return 0; return 1; }'$'\n''accounts_backup_sources_resolve user'
+f6b_rung1_code='FAKE_SUBVOLUME_LIST="ID 999 gen 1 top level 5 path @home-rollback-before-20261203-101010'$'\n''ID 998 gen 1 top level 5 path @home-rollback-before-20261203-111111"'$'\n''export FAKE_SUBVOLUME_LIST'$'\n'"SNAPSHOT_TOP=\"$sandbox/top\""$'\n''SNAPSHOT_HOME_NAME="@home"'$'\n''RUNNING_HOST_MODE=1'$'\n''mountpoint() { [[ "${2:-$1}" == "$SNAPSHOT_TOP" ]] && return 0; return 1; }'$'\n''accounts_backup_sources_resolve user'
 f6b_src_list="$(run_harness "$f6b_rung1_code")"
 grep -Fq 'user|undo-point|undo point @home-rollback-before-20261203-101010' <<<"$f6b_src_list" \
     || { echo 'FAIL: the containing home undo point was not listed as a backup source' >&2; printf '%s\n' "$f6b_src_list" >&2; exit 1; }

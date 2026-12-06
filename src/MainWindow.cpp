@@ -3602,6 +3602,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "home-not-a-subvolume", QT_TRANSLATE_NOOP("MainWindow", "/home is not a separate Btrfs subvolume; Snapper cannot snapshot a plain directory") },
     { "no-snapshot-store", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no resolvable snapshot store (@.snapshots/.snapshots).") },
     { "snapshot-store-plain-dir", QT_TRANSLATE_NOOP("MainWindow", "The .snapshots path is a plain directory instead of a Btrfs subvolume; creating a snapshot replaces it through the enablement (an empty placeholder is moved aside, a non-empty directory is refused and left untouched).") },
+    { "snapshot-store-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "The .snapshots store state could not be verified (the scope's btrfs tool is missing or could not be executed); the path is left untouched and no replacement is attempted.") },
     { "no-supported-filesystem-type", QT_TRANSLATE_NOOP("MainWindow", "The selected scope has no supported file system type for a read-only check.") },
     { "no-top-level-root", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.") },
     { "not-btrfs-root", QT_TRANSLATE_NOOP("MainWindow", "The selected root filesystem is %1, not Btrfs.") },

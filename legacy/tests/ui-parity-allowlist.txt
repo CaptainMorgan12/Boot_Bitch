@@ -709,6 +709,9 @@ Validate running host
 # reconciliation + the moved-aside msg keys — Btrfs/snapper reasons the legacy
 # GUI shows verbatim from the helper (Etch has no Btrfs).
 The .snapshots path is a plain directory instead of a Btrfs subvolume; creating a snapshot replaces it through the enablement (an empty placeholder is moved aside, a non-empty directory is refused and left untouched).
+# A1–A4 (the scope-aware boundary): the cannot-verify store-state refusal —
+# a Btrfs/snapper reason the legacy GUI shows verbatim (Etch has no Btrfs).
+The .snapshots store state could not be verified (the scope's btrfs tool is missing or could not be executed); the path is left untouched and no replacement is attempted.
 The stale Snapper configuration registry entry (a config name without its configuration file) was removed so create-config can proceed.
 The empty plain-directory .snapshots placeholder was moved aside as %1 (preserved); the real Btrfs snapshot store subvolume is created at the path.
 # round 231 (P2): the named registry-reconcile-FAILURE reason prose — the
