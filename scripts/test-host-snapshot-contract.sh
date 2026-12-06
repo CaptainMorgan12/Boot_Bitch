@@ -152,6 +152,14 @@ case "${1:-}" in
     subvolume)
         case "${2:-}" in
             show)
+                # Y1/Y2 extended (the degraded-show seam, the script twin of
+                # the preserved-root harness's): a pinned path models the
+                # DEGRADED tool — exit 126 for an absent OR existing path
+                # (the cannot-verify class), never the proven-absent rc 1.
+                if [[ -n "${FAKE_SUBVOL_SHOW_DEGRADED_PATHS:-}" ]] \
+                    && grep -Fxq -- "${3:-}" <<<"$FAKE_SUBVOL_SHOW_DEGRADED_PATHS"; then
+                    exit 126
+                fi
                 # Round 230 (F1): the subvolume-proof probe seam — the pinned
                 # path models a PLAIN DIRECTORY (show fails); every other
                 # existing directory keeps the historical subvolume stand-in.
@@ -180,6 +188,10 @@ case "${1:-}" in
                 printf 'set-default %s\n' "${3:-}" >> "${FAKE_COMMAND_LOG:-/dev/null}"
                 ;;
             delete)
+                # Y6 (the do-not-reboot leftover): the delete-failure seam —
+                # a nonzero pin models a delete that cannot run (the leftover
+                # naming arm), never a silent delete swallow.
+                [[ "${FAKE_BTRFS_DELETE_RC:-0}" == 0 ]] || exit "${FAKE_BTRFS_DELETE_RC}"
                 rm -rf -- "${3:-}"
                 ;;
             create)
@@ -216,6 +228,25 @@ printf 'unshare %s\n' "$*" >> "${FAKE_COMMAND_LOG:-/dev/null}"
 exec "$4" "$5" "$6" "$7" "$8" "${@:9}"
 MOCK
 chmod +x "$sandbox/mockbin/unshare"
+
+# Y6 (the do-not-reboot leftover): the shared mv blocker for the four Y6
+# fixtures — the promote (candidate -> canonical name) and the restore-back
+# (undo -> canonical name) renames fail, everything else passes through.
+y6_mv_blocker='mv() {
+    local _mv_src _mv_dst
+    [[ "${1:-}" == -- ]] || { command mv "$@"; return; }
+    _mv_src="${2##*/}"
+    _mv_dst="${3##*/}"
+    case "$_mv_src" in
+        @rollback-new-*|@rollback-before-*|@home-rollback-new-*|@home-rollback-before-*)
+            if [[ "$_mv_dst" == @ || "$_mv_dst" == @home ]]; then
+                printf "mv-blocked %s -> %s\n" "$2" "$3" >> "${FAKE_COMMAND_LOG:-/dev/null}"
+                return 1
+            fi
+            ;;
+    esac
+    command mv "$@"
+}'
 
 cat > "$sandbox/mockbin/pivot_root" <<'MOCK'
 #!/usr/bin/env bash
@@ -2255,6 +2286,27 @@ fi
 [[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
     || { echo 'FAIL: the host home rollback disturbed the root store' >&2; exit 1; }
 
+# 2g-3b. Y6 (the do-not-reboot leftover, the host home): both the promote and
+#        the restore-back renames fail -> the -new- home candidate still gets
+#        a delete attempt + the named leftover when the delete cannot run.
+build_home_host_fixture
+: > "$sandbox/commands.log"
+if host_home_y6="$(run_harness "$home_rollback_env; $y6_mv_blocker; export FAKE_BTRFS_DELETE_RC=1; run_host_snapshots rollback --scope home 2" 2>&1)"; then
+    echo 'FAIL: the do-not-reboot host home rollback reported success' >&2
+    printf '%s\n' "$host_home_y6" >&2
+    exit 1
+fi
+grep -Fq 'Do not reboot.' <<<"$host_home_y6" \
+    || { echo 'FAIL: the host home do-not-reboot rollback lacks the do-not-reboot wording' >&2; printf '%s\n' "$host_home_y6" >&2; exit 1; }
+grep -Fq 'btrfs subvolume delete '"$sandbox/top/@home-rollback-new-" "$sandbox/commands.log" \
+    || { echo 'FAIL: the host home do-not-reboot branch made no candidate delete attempt' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+grep -Fq 'msg:rollback-staging-leftover' <<<"$host_home_y6" \
+    || { echo 'FAIL: the failed host home candidate delete was not named as a staging leftover' >&2; printf '%s\n' "$host_home_y6" >&2; exit 1; }
+if ! find "$sandbox/top" -maxdepth 1 -type d -name '@home-rollback-new-*' | grep -q .; then
+    echo 'FAIL: the named leftover home candidate is missing from the host top level' >&2
+    exit 1
+fi
+
 # 2g-4: the decline — HOME_ROLLBACK_RESULT=DECLINED, nothing moved.
 build_home_host_fixture
 home_decline="$(run_harness "$home_rollback_env; confirm_home_snapshot_rollback() { return 1; }; run_host_snapshots rollback --scope home 2")"
@@ -2703,6 +2755,111 @@ if grep -qE '^boot-(capture|restore)' "$sandbox/commands.log"; then
     cat "$sandbox/commands.log" >&2
     exit 1
 fi
+
+# ---------------------------------------------------------------------------
+# 4c. Y6 (the do-not-reboot leftover, the host root): both the promote and
+#     the restore-back renames fail -> the -new- candidate still gets a
+#     delete attempt + the named leftover when the delete cannot run.  The
+#     A/B: the delete-success arm removes the candidate; the delete-failure
+#     arm emits rollback-staging-leftover and the candidate survives.
+# ---------------------------------------------------------------------------
+build_nested_fixture
+: > "$sandbox/commands.log"
+if host_y6_a="$(run_harness 'FAKE_NESTED_SNAPSHOTS_RC=0; '"$y6_mv_blocker"'; run_host_snapshots rollback 1' 2>&1)"; then
+    echo 'FAIL: the do-not-reboot host rollback reported success' >&2
+    printf '%s\n' "$host_y6_a" >&2
+    exit 1
+fi
+grep -Fq 'Do not reboot.' <<<"$host_y6_a" \
+    || { echo 'FAIL: the host do-not-reboot rollback lacks the do-not-reboot wording' >&2; printf '%s\n' "$host_y6_a" >&2; exit 1; }
+grep -Fq 'btrfs subvolume delete '"$sandbox/top/@rollback-new-" "$sandbox/commands.log" \
+    || { echo 'FAIL: the host do-not-reboot branch made no candidate delete attempt' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+if grep -Fq 'msg:rollback-staging-leftover' <<<"$host_y6_a"; then
+    echo 'FAIL: a successful host candidate delete still emitted the leftover message' >&2
+    printf '%s\n' "$host_y6_a" >&2
+    exit 1
+fi
+if find "$sandbox/top" -maxdepth 1 -type d -name '@rollback-new-*' | grep -q .; then
+    echo 'FAIL: the deleted -new- candidate survived on the host top level' >&2
+    exit 1
+fi
+
+build_nested_fixture
+: > "$sandbox/commands.log"
+if host_y6_b="$(run_harness 'FAKE_NESTED_SNAPSHOTS_RC=0; '"$y6_mv_blocker"'; export FAKE_BTRFS_DELETE_RC=1; run_host_snapshots rollback 1' 2>&1)"; then
+    echo 'FAIL: the do-not-reboot host rollback (failed delete) reported success' >&2
+    printf '%s\n' "$host_y6_b" >&2
+    exit 1
+fi
+grep -Fq 'msg:rollback-staging-leftover' <<<"$host_y6_b" \
+    || { echo 'FAIL: the failed host candidate delete was not named as a staging leftover' >&2; printf '%s\n' "$host_y6_b" >&2; exit 1; }
+if ! find "$sandbox/top" -maxdepth 1 -type d -name '@rollback-new-*' | grep -q .; then
+    echo 'FAIL: the named leftover candidate is missing from the host top level' >&2
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# 4d. Y1/Y2 extended (the restage ELSE-branch three-way, the HOST twin): the
+#     host restage's `show running && ! show promoted` pair gets the same
+#     three-way classification.  A: the proven pair moves the store back;
+#     B: a degraded promoted-side show fails closed (never a mutation over an
+#     unverified destination); B': a degraded running-side show fails closed
+#     (never a silent skip); C: a proven both-present state stays untouched.
+# ---------------------------------------------------------------------------
+build_host_restage_else_fixture() {
+    rm -rf "$sandbox/top"
+    mkdir -p "$sandbox/top/@/etc" "$sandbox/top/@rollback-before-test/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Staged Root"\n' > "$sandbox/top/@/etc/os-release"
+    : > "$sandbox/top/@rollback-before-test/.snapshots/1/info.xml"
+}
+
+host_restage_else_env='host_snapshot_unmount_scratch() { return 0; }; host_snapshot_staged_state() { return 0; }'
+
+# 4d-A: the move-back runs.
+build_host_restage_else_fixture
+: > "$sandbox/commands.log"
+host_restage_else_a="$(run_harness "$host_restage_else_env; _rc=0; host_snapshot_cancel_restage_recovery \"$sandbox/top\" \"@rollback-failed-test\" \"@rollback-before-test\" \"@\" || _rc=\$?; printf 'HOST_RESTAGE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_RESTAGE_RC=0' <<<"$host_restage_else_a" \
+    || { echo 'FAIL: the host restage else-branch move-back did not report restaged' >&2; printf '%s\n' "$host_restage_else_a" >&2; exit 1; }
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the host restage else-branch did not move the store back under the promoted root' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@rollback-before-test/.snapshots" ]] \
+    || { echo 'FAIL: the host restage else-branch left the store under the preserved root' >&2; exit 1; }
+
+# 4d-B: a degraded PROMOTED-side show fails closed, no mutation.
+build_host_restage_else_fixture
+: > "$sandbox/commands.log"
+host_restage_else_b="$(run_harness "$host_restage_else_env; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@/.snapshots\"; _rc=0; host_snapshot_cancel_restage_recovery \"$sandbox/top\" \"@rollback-failed-test\" \"@rollback-before-test\" \"@\" || _rc=\$?; printf 'HOST_RESTAGE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_RESTAGE_RC=1' <<<"$host_restage_else_b" \
+    || { echo 'FAIL: a degraded promoted-side show did not fail the host restage else-branch closed' >&2; printf '%s\n' "$host_restage_else_b" >&2; exit 1; }
+grep -Fq 'msg:host-rollback-cannot-move-snapshots' <<<"$host_restage_else_b" \
+    || { echo 'FAIL: the degraded promoted-side host restage lacks the named move-back failure' >&2; printf '%s\n' "$host_restage_else_b" >&2; exit 1; }
+[[ -f "$sandbox/top/@rollback-before-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded promoted-side host restage still moved the store (unverified destination)' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@/.snapshots" ]] \
+    || { echo 'FAIL: the degraded promoted-side host restage created a store under @ (mutation over an unverified state)' >&2; exit 1; }
+
+# 4d-B': a degraded RUNNING-side show fails closed, never a silent skip.
+build_host_restage_else_fixture
+: > "$sandbox/commands.log"
+host_restage_else_b2="$(run_harness "$host_restage_else_env; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@rollback-before-test/.snapshots\"; _rc=0; host_snapshot_cancel_restage_recovery \"$sandbox/top\" \"@rollback-failed-test\" \"@rollback-before-test\" \"@\" || _rc=\$?; printf 'HOST_RESTAGE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_RESTAGE_RC=1' <<<"$host_restage_else_b2" \
+    || { echo 'FAIL: a degraded running-side show did not fail the host restage else-branch closed' >&2; printf '%s\n' "$host_restage_else_b2" >&2; exit 1; }
+grep -Fq 'msg:host-rollback-cannot-move-snapshots' <<<"$host_restage_else_b2" \
+    || { echo 'FAIL: the degraded running-side host restage lacks the named move-back failure' >&2; printf '%s\n' "$host_restage_else_b2" >&2; exit 1; }
+
+# 4d-C: a proven both-present state stays untouched.
+build_host_restage_else_fixture
+mkdir -p "$sandbox/top/@/.snapshots/1/snapshot"
+: > "$sandbox/top/@/.snapshots/1/info.xml"
+: > "$sandbox/commands.log"
+host_restage_else_c="$(run_harness "$host_restage_else_env; _rc=0; host_snapshot_cancel_restage_recovery \"$sandbox/top\" \"@rollback-failed-test\" \"@rollback-before-test\" \"@\" || _rc=\$?; printf 'HOST_RESTAGE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_RESTAGE_RC=0' <<<"$host_restage_else_c" \
+    || { echo 'FAIL: the both-stores host restage else-branch did not report restaged' >&2; printf '%s\n' "$host_restage_else_c" >&2; exit 1; }
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the both-stores host restage disturbed the promoted store' >&2; exit 1; }
+[[ -f "$sandbox/top/@rollback-before-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the both-stores host restage moved the running-side store (a proven both-present state must stay untouched)' >&2; exit 1; }
 
 # ---------------------------------------------------------------------------
 # 5. Rollback failure restores the preserved root and reports recovery.
@@ -3554,6 +3711,34 @@ if ! find "$sandbox/top" -maxdepth 1 -type d -name '@home-rollback-failed-*' | g
     exit 1
 fi
 
+# ---------------------------------------------------------------------------
+# Y6 (the do-not-reboot leftover, the target home): the promote AND the
+#     restore-back renames both fail -> the -new- home candidate still gets a
+#     delete attempt + the named leftover when the delete cannot run (the mv
+#     blocker is defined once in the harness setup above).
+# ---------------------------------------------------------------------------
+build_target_home_fixture
+: > "$sandbox/commands.log"
+if target_home_y6="$(run_target_snapshot_harness "$target_code
+$target_home_env
+$y6_mv_blocker
+export FAKE_BTRFS_DELETE_RC=1
+run_snapshots rollback --scope home 2" 2>&1)"; then
+    echo 'FAIL: the do-not-reboot target home rollback reported success' >&2
+    printf '%s\n' "$target_home_y6" >&2
+    exit 1
+fi
+grep -Fq 'Do not reboot.' <<<"$target_home_y6" \
+    || { echo 'FAIL: the target home do-not-reboot rollback lacks the do-not-reboot wording' >&2; printf '%s\n' "$target_home_y6" >&2; exit 1; }
+grep -Fq 'btrfs subvolume delete '"$sandbox/top/@home-rollback-new-" "$sandbox/commands.log" \
+    || { echo 'FAIL: the target home do-not-reboot branch made no candidate delete attempt' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+grep -Fq 'msg:rollback-staging-leftover' <<<"$target_home_y6" \
+    || { echo 'FAIL: the failed home candidate delete was not named as a staging leftover' >&2; printf '%s\n' "$target_home_y6" >&2; exit 1; }
+if ! find "$sandbox/top" -maxdepth 1 -type d -name '@home-rollback-new-*' | grep -q .; then
+    echo 'FAIL: the named leftover home candidate is missing from the target top level' >&2
+    exit 1
+fi
+
 # 10a. list succeeds and reports the intact snapshot without the hard failure.
 build_damaged_target_fixture
 damaged_list="$(run_target_snapshot_harness "$target_code
@@ -3756,6 +3941,74 @@ run_snapshots rollback 1" 2>&1)"; then
 fi
 [[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
     || { echo 'FAIL: the migrated nested child was not moved back into the restored @' >&2; printf '%s\n' "$restored_out" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 10i. Y6 (the do-not-reboot leftover, the target root): when BOTH the
+#     promote and the restore-back renames fail, the -new- candidate still
+#     gets a delete attempt and a NAMED leftover when the delete cannot run —
+#     never a silent -new- survivor beside the do-not-reboot state.  The A/B:
+#     the delete-success arm removes the candidate; the delete-failure arm
+#     emits rollback-staging-leftover and the candidate survives on disk.
+# ---------------------------------------------------------------------------
+build_target_nested_fixture() {
+    rm -rf "$sandbox/top"
+    mkdir -p "$sandbox/top/@/etc" "$sandbox/top/@/.snapshots/1/snapshot/etc"
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/.snapshots/1/snapshot/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@/.snapshots/1/snapshot/etc/fstab"
+    cat > "$sandbox/top/@/.snapshots/1/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>nested-store target snapshot</description>
+</snapshot>
+XML
+    mkdir -p "$sandbox/session-dir/mount"
+}
+
+# 10i-A: the delete succeeds — the candidate is removed, no leftover message.
+build_target_nested_fixture
+: > "$sandbox/commands.log"
+if target_y6_a="$(run_target_snapshot_harness "$target_code
+$y6_mv_blocker
+run_snapshots rollback 1" 2>&1)"; then
+    echo 'FAIL: the do-not-reboot target rollback reported success' >&2
+    printf '%s\n' "$target_y6_a" >&2
+    exit 1
+fi
+grep -Fq 'Do not reboot.' <<<"$target_y6_a" \
+    || { echo 'FAIL: the target do-not-reboot rollback lacks the do-not-reboot wording' >&2; printf '%s\n' "$target_y6_a" >&2; exit 1; }
+grep -Fq 'btrfs subvolume delete '"$sandbox/top/@rollback-new-" "$sandbox/commands.log" \
+    || { echo 'FAIL: the target do-not-reboot branch made no candidate delete attempt' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+if grep -Fq 'msg:rollback-staging-leftover' <<<"$target_y6_a"; then
+    echo 'FAIL: a successful candidate delete still emitted the leftover message' >&2
+    printf '%s\n' "$target_y6_a" >&2
+    exit 1
+fi
+if find "$sandbox/top" -maxdepth 1 -type d -name '@rollback-new-*' | grep -q .; then
+    echo 'FAIL: the deleted -new- candidate survived on the target top level' >&2
+    exit 1
+fi
+
+# 10i-B: the delete cannot run — the leftover is named and the candidate
+#        stays visible on disk (never a silent survivor).
+build_target_nested_fixture
+: > "$sandbox/commands.log"
+if target_y6_b="$(run_target_snapshot_harness "$target_code
+$y6_mv_blocker
+export FAKE_BTRFS_DELETE_RC=1
+run_snapshots rollback 1" 2>&1)"; then
+    echo 'FAIL: the do-not-reboot target rollback (failed delete) reported success' >&2
+    printf '%s\n' "$target_y6_b" >&2
+    exit 1
+fi
+grep -Fq 'msg:rollback-staging-leftover' <<<"$target_y6_b" \
+    || { echo 'FAIL: the failed candidate delete was not named as a staging leftover' >&2; printf '%s\n' "$target_y6_b" >&2; exit 1; }
+if ! find "$sandbox/top" -maxdepth 1 -type d -name '@rollback-new-*' | grep -q .; then
+    echo 'FAIL: the named leftover candidate is missing from the target top level' >&2
+    exit 1
+fi
 
 # ---------------------------------------------------------------------------
 # 10h. E8-3 (the eighth-pass wall-vs-gate fix): the list verb's tool wall is
@@ -4387,11 +4640,29 @@ mountpoint() { return 1; }
 snapshot_unmount_target_keep_top() { printf 'unmount-keep-top\n' >> "$FAKE_COMMAND_LOG"; return 0; }
 btrfs() {
     printf 'btrfs %s\n' "$*" >> "$FAKE_COMMAND_LOG"
+    # Y1/Y2 extended: the restage ELSE-branch re-proof reads the Btrfs default
+    # and the subvolume list through the resolved tool — emit a consistent
+    # default at the canonical root name so the re-proof passes.
+    if [[ "${1:-}" == subvolume && "${2:-}" == get-default ]]; then
+        printf 'ID 200 gen 1 top level 5 path %s\n' "${SNAPSHOT_ROOT_NAME:-@}"
+        return 0
+    fi
+    if [[ "${1:-}" == subvolume && "${2:-}" == list ]]; then
+        printf 'ID 200 gen 1 top level 5 path %s\n' "${SNAPSHOT_ROOT_NAME:-@}"
+        return 0
+    fi
     # Round 147 (ITEM 5b): the restore path probes the migrated nested child
     # with `btrfs subvolume show <path>`; mirror the real tool's semantics
     # (missing path -> nonzero) so the move-back only runs when the child
     # actually exists in the fixture.
     if [[ "${2:-}" == show ]]; then
+        # Y1/Y2 (the degraded-show seam): a pinned path models the DEGRADED
+        # tool — exit 126 for an EXISTING subvolume (the three-way
+        # cannot-verify class), never the proven-absent rc 1.
+        if [[ -n "${FAKE_BTRFS_SHOW_DEGRADED_PATHS:-}" ]] \
+            && grep -Fxq -- "${3:-}" <<<"$FAKE_BTRFS_SHOW_DEGRADED_PATHS"; then
+            return 126
+        fi
         [[ -d "${3:-}" ]] || return 1
     fi
     return 0
@@ -4469,5 +4740,243 @@ if grep -Fq 'MSGLOG:rollback-preserved-root-damaged' <<<"$healthy_preserved"; th
     printf '%s\n' "$healthy_preserved" >&2
     exit 1
 fi
+
+# ---------------------------------------------------------------------------
+# 16c. Y1/Y2 (the nested-store three-way): a nested @/.snapshots store that
+#     was migrated into the promoted root moves BACK into the preserved root
+#     during the restore.  The A control: a working show proves the subvolume
+#     and the pre-rename arm moves the store — the restored @ carries the
+#     store, the -failed- tombstone does not.
+# ---------------------------------------------------------------------------
+build_preserved_root_nested_fixture() {
+    local top="$sandbox/preserved-top"
+    rm -rf -- "$top"
+    mkdir -p "$top/@rollback-before-test/etc" "$top/@/etc" \
+        "$top/@/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Preserved Root"\n' > "$top/@rollback-before-test/etc/os-release"
+    : > "$top/@rollback-before-test/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Failed Candidate"\n' > "$top/@/etc/os-release"
+    : > "$top/@/.snapshots/1/info.xml"
+}
+
+build_preserved_root_nested_fixture
+: > "$sandbox/preserved-commands.log"
+nested_restore="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+_restore_rc=0
+snapshot_restore_preserved_root "$SANDBOX/preserved-top" "@rollback-before-test" "@rollback-failed-test" "375" || _restore_rc=$?
+printf "RESTORE_RC=%s\n" "$_restore_rc"')"
+grep -Fqx 'RESTORE_RC=0' <<<"$nested_restore" \
+    || { echo 'FAIL: nested-store preserved-root restore did not return 0' >&2; printf '%s\n' "$nested_restore" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the nested store did not move back into the restored @' >&2; exit 1; }
+[[ ! -e "$sandbox/preserved-top/@rollback-failed-test/.snapshots" ]] \
+    || { echo 'FAIL: the nested store rode the -failed- tombstone after a successful restore' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16d. Y1 (the degraded pre-rename show DEFERS, never skips): the pre-rename
+#     show degrades (126) on the promoted @ store path, but the post-rename
+#     re-resolved tool proves the store at the tombstone and completes the
+#     move-back — RESTORE_RC=0 with the store restored, never a silent
+#     stranding (the A/B: the degraded pin is ON here, OFF in 16c).
+# ---------------------------------------------------------------------------
+build_preserved_root_nested_fixture
+: > "$sandbox/preserved-commands.log"
+degraded_preserved="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+export FAKE_BTRFS_SHOW_DEGRADED_PATHS="$SANDBOX/preserved-top/@/.snapshots"
+_restore_rc=0
+snapshot_restore_preserved_root "$SANDBOX/preserved-top" "@rollback-before-test" "@rollback-failed-test" "375" || _restore_rc=$?
+printf "RESTORE_RC=%s\n" "$_restore_rc"')"
+grep -Fqx 'RESTORE_RC=0' <<<"$degraded_preserved" \
+    || { echo 'FAIL: the degraded pre-rename show failed the restore instead of deferring' >&2; printf '%s\n' "$degraded_preserved" >&2; exit 1; }
+grep -Fq 'btrfs subvolume show '"$sandbox/preserved-top/@rollback-failed-test/.snapshots" "$sandbox/preserved-commands.log" \
+    || { echo 'FAIL: the degraded pre-rename show did not defer to the post-rename pass' >&2; cat "$sandbox/preserved-commands.log" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the deferred move-back did not restore the store into @' >&2; exit 1; }
+[[ ! -e "$sandbox/preserved-top/@rollback-failed-test/.snapshots" ]] \
+    || { echo 'FAIL: the deferred move-back left the store in the tombstone' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16e. Y2 (the degraded show at BOTH sites FAILS CLOSED): with the tool
+#     degrading on every store show the restore must NOT report restored —
+#     RESTORE_RC=1, the named move-back failure and the store honestly
+#     stranded in the tombstone (the old code reported RESTORE_RC=0 with the
+#     store silently riding the tombstone).
+# ---------------------------------------------------------------------------
+build_preserved_root_nested_fixture
+: > "$sandbox/preserved-commands.log"
+both_degraded="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+export FAKE_BTRFS_SHOW_DEGRADED_PATHS="$SANDBOX/preserved-top/@/.snapshots
+$SANDBOX/preserved-top/@rollback-failed-test/.snapshots"
+_restore_rc=0
+snapshot_restore_preserved_root "$SANDBOX/preserved-top" "@rollback-before-test" "@rollback-failed-test" "375" || _restore_rc=$?
+printf "RESTORE_RC=%s\n" "$_restore_rc"')"
+grep -Fqx 'RESTORE_RC=1' <<<"$both_degraded" \
+    || { echo 'FAIL: the fully degraded restore reported success (RESTORE_RC=1 expected)' >&2; printf '%s\n' "$both_degraded" >&2; exit 1; }
+grep -Fq 'MSGLOG:rollback-cannot-move-snapshots' <<<"$both_degraded" \
+    || { echo 'FAIL: the fully degraded restore lacks the named move-back failure' >&2; printf '%s\n' "$both_degraded" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@rollback-failed-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded-restore fixture did not keep the store stranded in the tombstone' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16f. Y3 (the restage post-rename re-resolution): the restage renames the
+#     restored root and the tombstone; the ENTRY tool capture is stale after
+#     those moves and exec-fails (the stale path).  The post-rename
+#     re-resolution (the E11-A discipline) picks up the working tool, moves
+#     the store back and re-points the default — RESTAGE_RC=0 with the staged
+#     root at the canonical name (the old code exec-failed the set-default
+#     and reported RESTAGE_RC=1 although the staged root was back).
+# ---------------------------------------------------------------------------
+build_restage_fixture() {
+    local top="$sandbox/preserved-top"
+    rm -rf -- "$top"
+    mkdir -p "$top/@rollback-failed-test/etc" "$top/@/etc" "$top/@/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Staged Root"\n' > "$top/@rollback-failed-test/etc/os-release"
+    : > "$top/@rollback-failed-test/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Restored Root"\n' > "$top/@/etc/os-release"
+    : > "$top/@/.snapshots/1/info.xml"
+}
+
+build_restage_fixture
+rm -f "$sandbox/restage-resolved"
+: > "$sandbox/preserved-commands.log"
+restage_healed="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+scope_top_btrfs_tool() {
+    if [[ ! -e "$SANDBOX/restage-resolved" ]]; then
+        : > "$SANDBOX/restage-resolved"
+        printf "%s\n" "$SANDBOX/stale-btrfs-tool"
+        return 0
+    fi
+    printf "btrfs\n"
+    return 0
+}
+_restage_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _restage_rc=$?
+printf "RESTAGE_RC=%s\n" "$_restage_rc"')"
+grep -Fqx 'RESTAGE_RC=0' <<<"$restage_healed" \
+    || { echo 'FAIL: the restage did not re-resolve the tool after its renames' >&2; printf '%s\n' "$restage_healed" >&2; exit 1; }
+grep -Fq 'PRETTY_NAME="Staged Root"' "$sandbox/preserved-top/@/etc/os-release" \
+    || { echo 'FAIL: the restage did not re-promote the staged root at the canonical name' >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the restage did not move the store back under the staged root' >&2; exit 1; }
+[[ ! -e "$sandbox/preserved-top/@rollback-before-test/.snapshots" ]] \
+    || { echo 'FAIL: the restage left the store under the restored-root staging name' >&2; exit 1; }
+grep -Fq 'btrfs subvolume set-default 200' "$sandbox/preserved-commands.log" \
+    || { echo 'FAIL: the restage did not re-point the default with the re-resolved tool' >&2; cat "$sandbox/preserved-commands.log" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16g. Y3 B (the cannot-re-resolve arm): when NO tool resolves after the
+#     renames the restage fails closed with the named default-restore
+#     failure — the staged root is still back at the canonical name (the
+#     renames already ran), never a guessed mutation.
+# ---------------------------------------------------------------------------
+build_restage_fixture
+rm -f "$sandbox/restage-resolved"
+: > "$sandbox/preserved-commands.log"
+restage_unresolvable="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+scope_top_btrfs_tool() {
+    if [[ ! -e "$SANDBOX/restage-resolved" ]]; then
+        : > "$SANDBOX/restage-resolved"
+        printf "%s\n" "$SANDBOX/stale-btrfs-tool"
+        return 0
+    fi
+    return 1
+}
+_restage_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _restage_rc=$?
+printf "RESTAGE_RC=%s\n" "$_restage_rc"')"
+grep -Fqx 'RESTAGE_RC=1' <<<"$restage_unresolvable" \
+    || { echo 'FAIL: the restage with no post-rename tool did not fail closed' >&2; printf '%s\n' "$restage_unresolvable" >&2; exit 1; }
+grep -Fq 'MSGLOG:rollback-cannot-restore-default' <<<"$restage_unresolvable" \
+    || { echo 'FAIL: the unresolvable restage lacks the named default-restore failure' >&2; printf '%s\n' "$restage_unresolvable" >&2; exit 1; }
+grep -Fq 'PRETTY_NAME="Staged Root"' "$sandbox/preserved-top/@/etc/os-release" \
+    || { echo 'FAIL: the unresolvable restage did not leave the staged root back at the canonical name' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16h. Y1/Y2 extended (the restage ELSE-branch three-way, the coordinator's
+#     routing): the staged root was never tombstoned (the restore failed
+#     before its renames) and its store-step moved the store back into the
+#     preserved root — the restage must move it back under the promoted root.
+#     The A control: both shows work, the proven pair (running present,
+#     promoted absent) runs the move-back and reports restaged.
+# ---------------------------------------------------------------------------
+build_restage_else_fixture() {
+    local top="$sandbox/preserved-top"
+    rm -rf -- "$top"
+    mkdir -p "$top/@/etc" "$top/@rollback-before-test/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Staged Root"\n' > "$top/@/etc/os-release"
+    : > "$top/@rollback-before-test/.snapshots/1/info.xml"
+}
+
+build_restage_else_fixture
+: > "$sandbox/preserved-commands.log"
+restage_else_a="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _rc=$?
+printf "RESTAGE_RC=%s\n" "$_rc"')"
+grep -Fqx 'RESTAGE_RC=0' <<<"$restage_else_a" \
+    || { echo 'FAIL: the restage else-branch move-back did not report restaged' >&2; printf '%s\n' "$restage_else_a" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the restage else-branch did not move the store back under the promoted root' >&2; exit 1; }
+[[ ! -e "$sandbox/preserved-top/@rollback-before-test/.snapshots" ]] \
+    || { echo 'FAIL: the restage else-branch left the store under the preserved root' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16i. Y1/Y2 extended B: a DEGRADED PROMOTED-side show (126) must never flip
+#     into a move-back over an unverified destination — the old `! show`
+#     treated it as proven-absent and mutated.  The restage fails closed with
+#     the named move-back failure and the store stays put.
+# ---------------------------------------------------------------------------
+build_restage_else_fixture
+: > "$sandbox/preserved-commands.log"
+restage_else_b="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+export FAKE_BTRFS_SHOW_DEGRADED_PATHS="$SANDBOX/preserved-top/@/.snapshots"
+_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _rc=$?
+printf "RESTAGE_RC=%s\n" "$_rc"')"
+grep -Fqx 'RESTAGE_RC=1' <<<"$restage_else_b" \
+    || { echo 'FAIL: a degraded promoted-side show did not fail the restage else-branch closed' >&2; printf '%s\n' "$restage_else_b" >&2; exit 1; }
+grep -Fq 'MSGLOG:rollback-cannot-move-snapshots' <<<"$restage_else_b" \
+    || { echo 'FAIL: the degraded promoted-side restage lacks the named move-back failure' >&2; printf '%s\n' "$restage_else_b" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@rollback-before-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded promoted-side restage still moved the store (unverified destination)' >&2; exit 1; }
+[[ ! -e "$sandbox/preserved-top/@/.snapshots" ]] \
+    || { echo 'FAIL: the degraded promoted-side restage created a store under @ (mutation over an unverified state)' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16j. Y1/Y2 extended B': a DEGRADED RUNNING-side show must not silently skip
+#     the move-back and still report restaged — the restage fails closed with
+#     the named failure.
+# ---------------------------------------------------------------------------
+build_restage_else_fixture
+: > "$sandbox/preserved-commands.log"
+restage_else_b2="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+export FAKE_BTRFS_SHOW_DEGRADED_PATHS="$SANDBOX/preserved-top/@rollback-before-test/.snapshots"
+_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _rc=$?
+printf "RESTAGE_RC=%s\n" "$_rc"')"
+grep -Fqx 'RESTAGE_RC=1' <<<"$restage_else_b2" \
+    || { echo 'FAIL: a degraded running-side show did not fail the restage else-branch closed' >&2; printf '%s\n' "$restage_else_b2" >&2; exit 1; }
+grep -Fq 'MSGLOG:rollback-cannot-move-snapshots' <<<"$restage_else_b2" \
+    || { echo 'FAIL: the degraded running-side restage lacks the named move-back failure' >&2; printf '%s\n' "$restage_else_b2" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16k. Y1/Y2 extended C: a PROVEN store under BOTH roots keeps the staged
+#     goal state untouched — restaged with NO move-back mutation (the old
+#     code skipped this on assumption; the three-way skips it on proof).
+# ---------------------------------------------------------------------------
+build_restage_else_fixture
+mkdir -p "$sandbox/preserved-top/@/.snapshots/1/snapshot"
+: > "$sandbox/preserved-top/@/.snapshots/1/info.xml"
+: > "$sandbox/preserved-commands.log"
+restage_else_c="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _rc=$?
+printf "RESTAGE_RC=%s\n" "$_rc"')"
+grep -Fqx 'RESTAGE_RC=0' <<<"$restage_else_c" \
+    || { echo 'FAIL: the both-stores restage else-branch did not report restaged' >&2; printf '%s\n' "$restage_else_c" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the both-stores restage disturbed the promoted store' >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@rollback-before-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the both-stores restage moved the running-side store (a proven both-present state must stay untouched)' >&2; exit 1; }
 
 echo "PASS: host snapshot rollback helper contract is wired, fail-closed and transactional."

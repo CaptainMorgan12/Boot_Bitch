@@ -50509,7 +50509,7 @@ rollback_log_tool_exec_reason()
 snapshot_restore_preserved_root()
 {
     local top="$1" backup_name="$2" failed_name="$3" old_default_id="$4" current_id restore_rc=0 tool=""
-    local root_name="${SNAPSHOT_ROOT_NAME:-}" mode="${5:-recovery}" entry_tool_absent=0
+    local root_name="${SNAPSHOT_ROOT_NAME:-}" mode="${5:-recovery}" entry_tool_absent=0 show_rc=0
     # Round 222 (plan §1 item 16): the $5 mode selects the wording —
     # `recovery` (default, the rollback's automatic restore) vs `cancel`
     # (the DELIBERATE un-stage of a staged rollback, which runs the exact
@@ -50600,14 +50600,25 @@ snapshot_restore_preserved_root()
     # restored root is a complete Snapper root again (the host-restore
     # pattern).  T12-B: the check needs the entry tool; the tool-less entry
     # defers it to the post-rename pass below.
-    if (( entry_tool_absent == 0 )) \
-        && "$tool" subvolume show "$top/$root_name/.snapshots" >/dev/null 2>&1; then
-        if [[ -d "$top/$backup_name/.snapshots" ]]; then
-            rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
-        fi
-        if ! mv -- "$top/$root_name/.snapshots" "$top/$backup_name/.snapshots"; then
-            msg_log rollback-cannot-move-snapshots
-            return 1
+    # Y1 (the three-way): a DEGRADED show (126/127) is never proven-absent —
+    # the pre-round `&&` chain short-circuited with NO else and the migrated
+    # store rode the -failed- tombstone silently while the restore reported
+    # restored.  The cannot-verify verdict DEFERS the move-back to the
+    # post-rename pass (the re-resolved tool there may heal the degradation);
+    # only a PROVEN not-a-subvolume answer skips it, never a silent skip.
+    if (( entry_tool_absent == 0 )); then
+        show_rc=0
+        _scope_btrfs_subvolume_proven_with "$tool" "$top/$root_name/.snapshots" || show_rc=$?
+        if (( show_rc == 2 )); then
+            entry_tool_absent=1
+        elif (( show_rc == 0 )); then
+            if [[ -d "$top/$backup_name/.snapshots" ]]; then
+                rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
+            fi
+            if ! mv -- "$top/$root_name/.snapshots" "$top/$backup_name/.snapshots"; then
+                msg_log rollback-cannot-move-snapshots
+                return 1
+            fi
         fi
     fi
     if [[ -e "$top/$root_name" ]]; then
@@ -50645,14 +50656,27 @@ snapshot_restore_preserved_root()
     # carrying the migrated child (when the transaction migrated one) — move
     # it back into the restored root, the exact pre-rename move with the
     # re-renamed paths.
-    if (( entry_tool_absent == 1 )) \
-        && "$tool" subvolume show "$top/$failed_name/.snapshots" >/dev/null 2>&1; then
-        if [[ -d "$top/$root_name/.snapshots" ]]; then
-            rmdir -- "$top/$root_name/.snapshots" 2>/dev/null || true
-        fi
-        if ! mv -- "$top/$failed_name/.snapshots" "$top/$root_name/.snapshots"; then
+    # Y2 (the three-way): a DEGRADED show here is the LAST verification point
+    # for the store — the cannot-verify verdict FAILS the restore closed with
+    # the named tool-side reason (never a silent skip that strands the store
+    # in the tombstone while the caller reports restored); only a PROVEN
+    # not-a-subvolume answer skips the move-back.
+    if (( entry_tool_absent == 1 )); then
+        show_rc=0
+        _scope_btrfs_subvolume_proven_with "$tool" "$top/$failed_name/.snapshots" || show_rc=$?
+        if (( show_rc == 2 )); then
+            rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not verify the nested snapshot store after the restore renames; the store's move-back cannot be proven."
             msg_log rollback-cannot-move-snapshots
             return 1
+        fi
+        if (( show_rc == 0 )); then
+            if [[ -d "$top/$root_name/.snapshots" ]]; then
+                rmdir -- "$top/$root_name/.snapshots" 2>/dev/null || true
+            fi
+            if ! mv -- "$top/$failed_name/.snapshots" "$top/$root_name/.snapshots"; then
+                msg_log rollback-cannot-move-snapshots
+                return 1
+            fi
         fi
     fi
 
@@ -50896,7 +50920,7 @@ snapshot_target_home_undo_name()
 snapshot_cancel_restage_recovery()
 {
     local top="$1" failed_name="$2" running_name="$3" promoted_name="$4"
-    local id restore_rc=0 tool=""
+    local id restore_rc=0 tool="" store_running_rc=0 store_promoted_rc=0
     msg_log rollback-cancel-restage-attempt
     if ! snapshot_unmount_target_keep_top; then
         msg_log rollback-cannot-detach
@@ -50921,6 +50945,22 @@ snapshot_cancel_restage_recovery()
         fi
         if ! mv -- "$top/$failed_name" "$top/$promoted_name"; then
             msg_log rollback-cannot-move-candidate
+            return 1
+        fi
+        # Y3/E11-A (the post-rename re-resolution): the restage's own renames
+        # above moved the restored root off the canonical name and the staged
+        # root back onto it — the ENTRY capture (resolved before those moves)
+        # is stale here: its exec-fail silently skipped the store move-back
+        # below and then failed the default re-point (RECOVERY=failed although
+        # the staged root is back at the canonical name — the
+        # rollback-critical-default class on the recovery path).  Re-resolve
+        # the tool after the renames, exactly the restore function's E11-A
+        # discipline; a still-unresolvable tool fails closed with the staged
+        # root already back.
+        tool="$(scope_top_btrfs_tool || true)"
+        if [[ -z "$tool" ]]; then
+            rollback_log_tool_exec_reason "" "No working btrfs tool resolved after the restage renames; the staged default subvolume could not be restored."
+            msg_log rollback-cannot-restore-default
             return 1
         fi
         # The migrated store moved back into the preserved root during the
@@ -50966,14 +51006,39 @@ snapshot_cancel_restage_recovery()
             msg_log rollback-cancel-restage-unresolvable
             return 1
         fi
-        if "$tool" subvolume show "$top/$running_name/.snapshots" >/dev/null 2>&1 \
-            && ! "$tool" subvolume show "$top/$promoted_name/.snapshots" >/dev/null 2>&1; then
-            if [[ -d "$top/$promoted_name/.snapshots" ]]; then
-                rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
-            fi
-            if ! mv -- "$top/$running_name/.snapshots" "$top/$promoted_name/.snapshots"; then
+        # Y1/Y2 extended (the coordinator's routing): the old
+        # `show running && ! show promoted` chain classified a DEGRADED show
+        # (126/127) as proven-absent — a degraded RUNNING-side show silently
+        # skipped the move-back (the store stranded under the preserved root
+        # while the restage reports restaged), and a degraded PROMOTED-side
+        # show flipped the `!` to TRUE and ran the rmdir/mv over an
+        # UNVERIFIED destination.  Each side gets the three-way: rc 2 is the
+        # named cannot-verify failure (never a mutation over an unverified
+        # state, never a silent skip); only a PROVEN pair (running present,
+        # promoted absent) runs the move-back, and a proven store under BOTH
+        # keeps the staged goal state untouched (the promoted copy is the
+        # store — nothing to move).
+        _scope_btrfs_subvolume_proven_with "$tool" "$top/$running_name/.snapshots" || store_running_rc=$?
+        if (( store_running_rc == 2 )); then
+            rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not verify the nested snapshot store under the running root during the restage; the store's move-back cannot be proven."
+            msg_log rollback-cannot-move-snapshots
+            return 1
+        fi
+        if (( store_running_rc == 0 )); then
+            _scope_btrfs_subvolume_proven_with "$tool" "$top/$promoted_name/.snapshots" || store_promoted_rc=$?
+            if (( store_promoted_rc == 2 )); then
+                rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not verify the nested snapshot store under the promoted root during the restage; the move-back cannot run over an unverified destination."
                 msg_log rollback-cannot-move-snapshots
                 return 1
+            fi
+            if (( store_promoted_rc == 1 )); then
+                if [[ -d "$top/$promoted_name/.snapshots" ]]; then
+                    rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
+                fi
+                if ! mv -- "$top/$running_name/.snapshots" "$top/$promoted_name/.snapshots"; then
+                    msg_log rollback-cannot-move-snapshots
+                    return 1
+                fi
             fi
         fi
         msg_log rollback-cancel-restaged "$promoted_name"
@@ -51499,6 +51564,13 @@ rollback_snapshot()
             fi
             fail "Could not promote rollback candidate to $root_name; original $root_name name was restored."
         fi
+        # X13-X2 (the do-not-reboot twin): the promote AND the restore-back
+        # both failed — the candidate survives at its -new- staging name while
+        # the message below names the do-not-reboot state.  Attempt the
+        # delete; a delete that cannot run is named, never a silent survivor.
+        if ! rollback_failure_delete_candidate "$candidate_path" "$tool"; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "Could not promote rollback candidate or restore the original $root_name name. Do not reboot."
     fi
 
@@ -52022,6 +52094,14 @@ home_rollback_snapshot_target()
                 msg_log rollback-staging-leftover "$candidate_name"
             fi
             fail "Could not promote the home rollback candidate to $home_name; the original $home_name was restored."
+        fi
+        # X13-X2 (the do-not-reboot twin, the home): the promote AND the
+        # restore-back both failed — the candidate survives at its -new-
+        # staging name while the message below names the do-not-reboot state.
+        # Attempt the delete; a delete that cannot run is named, never a
+        # silent survivor.
+        if ! rollback_failure_delete_candidate "$candidate_path" "$tool"; then
+            msg_log rollback-staging-leftover "$candidate_name"
         fi
         fail "Could not promote the home rollback candidate or restore the original $home_name. Do not reboot."
     fi
@@ -54636,6 +54716,14 @@ host_rollback_snapshot()
             fi
             fail "Could not promote the host rollback candidate to $root_name; the original $root_name name was restored."
         fi
+        # X13-X2 (the do-not-reboot twin, the host): the promote AND the
+        # restore-back (chained or plain) both failed — the candidate survives
+        # at its -new- staging name while the message below names the
+        # do-not-reboot state.  Attempt the delete; a delete that cannot run
+        # is named, never a silent survivor.
+        if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
         fail "Could not promote the host rollback candidate or restore the original $root_name name. Do not reboot."
     fi
 
@@ -54927,6 +55015,14 @@ host_home_rollback_snapshot()
                 msg_log rollback-staging-leftover "$candidate_name"
             fi
             fail "Could not promote the host home rollback candidate to $home_name; the original $home_name was restored."
+        fi
+        # X13-X2 (the do-not-reboot twin, the host home): the promote AND the
+        # restore-back both failed — the candidate survives at its -new-
+        # staging name while the message below names the do-not-reboot state.
+        # Attempt the delete; a delete that cannot run is named, never a
+        # silent survivor.
+        if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
         fi
         fail "Could not promote the host home rollback candidate or restore the original $home_name. Do not reboot."
     fi
@@ -55322,7 +55418,7 @@ host_home_rollback_cancel()
 host_snapshot_cancel_restage_recovery()
 {
     local top="$1" failed_name="$2" running_name="$3" promoted_name="$4"
-    local id restore_rc=0
+    local id restore_rc=0 store_running_rc=0 store_promoted_rc=0
     msg_log host-rollback-cancel-restage-attempt
     if ! host_snapshot_unmount_scratch; then
         msg_log host-rollback-cannot-detach
@@ -55372,14 +55468,36 @@ host_snapshot_cancel_restage_recovery()
             msg_log host-rollback-cancel-restage-unresolvable
             return 1
         fi
-        if btrfs subvolume show "$top/$running_name/.snapshots" >/dev/null 2>&1 \
-            && ! btrfs subvolume show "$top/$promoted_name/.snapshots" >/dev/null 2>&1; then
-            if [[ -d "$top/$promoted_name/.snapshots" ]]; then
-                rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
-            fi
-            if ! mv -- "$top/$running_name/.snapshots" "$top/$promoted_name/.snapshots"; then
+        # Y1/Y2 extended (the host twin of the target restage's three-way): a
+        # degraded host btrfs show (126/127, the broken-wrapper class) was
+        # classified as proven-absent here too — a degraded RUNNING-side show
+        # silently skipped the move-back and a degraded PROMOTED-side show
+        # flipped the `!` to TRUE, running the rmdir/mv over an UNVERIFIED
+        # destination.  Each side gets the three-way: rc 2 is the named
+        # cannot-verify failure; only a PROVEN pair (running present,
+        # promoted absent) runs the move-back, and a proven store under BOTH
+        # keeps the staged goal state untouched.
+        _scope_btrfs_subvolume_proven_with btrfs "$top/$running_name/.snapshots" || store_running_rc=$?
+        if (( store_running_rc == 2 )); then
+            rollback_log_tool_exec_reason btrfs "The host btrfs tool could not verify the nested snapshot store under the running root during the restage; the store's move-back cannot be proven."
+            msg_log host-rollback-cannot-move-snapshots
+            return 1
+        fi
+        if (( store_running_rc == 0 )); then
+            _scope_btrfs_subvolume_proven_with btrfs "$top/$promoted_name/.snapshots" || store_promoted_rc=$?
+            if (( store_promoted_rc == 2 )); then
+                rollback_log_tool_exec_reason btrfs "The host btrfs tool could not verify the nested snapshot store under the promoted root during the restage; the move-back cannot run over an unverified destination."
                 msg_log host-rollback-cannot-move-snapshots
                 return 1
+            fi
+            if (( store_promoted_rc == 1 )); then
+                if [[ -d "$top/$promoted_name/.snapshots" ]]; then
+                    rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
+                fi
+                if ! mv -- "$top/$running_name/.snapshots" "$top/$promoted_name/.snapshots"; then
+                    msg_log host-rollback-cannot-move-snapshots
+                    return 1
+                fi
             fi
         fi
         msg_log host-rollback-cancel-restaged "$promoted_name"
