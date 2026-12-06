@@ -48357,15 +48357,29 @@ snapshot_current_root_path()
 # detected root's subvolume id, never by a hardcoded @.
 snapshot_nested_snapshots_child()
 {
-    local root="${SNAPSHOT_ROOT_NAME:-}" root_id line p tool=""
+    local root="${SNAPSHOT_ROOT_NAME:-}" root_id line p tool="" list_out="" list_rc=0
     [[ -n "$root" ]] || snapshot_detect_target_root_name 2>/dev/null || return 1
     snapshot_root_name_usable "$root" || return 1
     # E9-B (the bare-host-btrfs sweep): the subvolume-list enumeration
     # resolves the TOP-LEVEL scope tool — never the bare host `btrfs`.
     tool="$(scope_top_btrfs_tool || true)"
-    [[ -n "$tool" ]] || return 1
+    [[ -n "$tool" ]] || return 2
+    # F15-R (the root twin of the home nested-detection class, the
+    # coordinator's routing): a DEGRADED `subvolume list` (126/127, or any
+    # nonzero exit — the command ran but could not enumerate) produces EMPTY
+    # output, which the pre-round code read as a proven-empty list (nested=0,
+    # the store migration silently skipped).  Capture the list and its exit
+    # code: only a CLEAN enumeration (rc 0, empty or not) is evidence;
+    # anything else is the cannot-verify class (rc 2).  A root id that
+    # cannot be resolved leaves the parent-relative `.snapshots` form
+    # unattributable — also rc 2, never a guessed absent.
     root_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$root" 2>/dev/null || true)"
-    [[ "$root_id" =~ ^[0-9]+$ ]] || return 1
+    [[ "$root_id" =~ ^[0-9]+$ ]] || return 2
+    set +e
+    list_out="$("$tool" subvolume list "$SNAPSHOT_TOP" 2>/dev/null)"
+    list_rc=$?
+    set -e
+    (( list_rc == 0 )) || return 2
     while IFS= read -r line; do
         [[ -n "$line" ]] || continue
         p="$(sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p' <<<"$line")"
@@ -48374,7 +48388,7 @@ snapshot_nested_snapshots_child()
             || { [[ "$p" == ".snapshots" ]] && [[ "$line" == *"top level $root_id "* ]]; }; then
             return 0
         fi
-    done < <("$tool" subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
+    done <<<"$list_out"
     return 1
 }
 
@@ -48406,7 +48420,7 @@ snapshot_separate_subvolumes()
 # DETECTED top-level root subvolume (SNAPSHOT_ROOT_NAME), never a hardcoded @.
 snapshot_rollback_plan()
 {
-    local requested="$1" snap current info pretty created root_id default_line rel root_name tool="" valid_rc=0
+    local requested="$1" snap current info pretty created root_id default_line rel root_name tool="" valid_rc=0 nested_rc=0
     local meta_rc=0 meta_degraded=0
     # E9-B + T10-A (the damaged-root ordering): the root name is detected
     # FIRST (the os-release arm needs no btrfs tool); the snapshot path is
@@ -48552,8 +48566,15 @@ snapshot_rollback_plan()
     [[ -n "$info" ]] && echo "Description: $(snapshot_xml_value "$info" description || true)"
     # Round 147 (ITEM 5b): the nested-child migration is part of the plan —
     # the promoted root carries the store the rollback took its target from.
-    if snapshot_nested_snapshots_child; then
+    # F15-R (the honest plan line): a degraded list is never a proven-absent
+    # omission — the plan names the re-verification instead of dropping the
+    # migration line.
+    nested_rc=0
+    snapshot_nested_snapshots_child || nested_rc=$?
+    if (( nested_rc == 0 )); then
         echo "Nested ${root_name}/.snapshots child subvolume: will be migrated into the promoted ${root_name}."
+    elif (( nested_rc == 2 )); then
+        echo "Nested ${root_name}/.snapshots child subvolume: could not be verified (the btrfs tool failed); the rollback re-verifies it before the swap."
     fi
     echo
     echo "Preflight kernel/initramfs evidence:"
@@ -49313,13 +49334,37 @@ snapshot_cancel_restage_recovery()
         fi
         # The migrated store moved back into the preserved root during the
         # restore; the STAGED state expects it under the promoted root.
-        if "$tool" subvolume show "$top/$running_name/.snapshots" >/dev/null 2>&1; then
-            if [[ -d "$top/$promoted_name/.snapshots" ]]; then
-                rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
-            fi
-            if ! mv -- "$top/$running_name/.snapshots" "$top/$promoted_name/.snapshots"; then
+        # F15-A (the TOMBSTONE arm's three-way): the else arm's three-way
+        # landed, this arm kept the plain `if` — a degraded RUNNING-side show
+        # (126/127) classified as proven-absent and the store silently
+        # stranded under the preserved running name while the restage
+        # reported restaged.  Each side gets the three-way: rc 2 is the named
+        # cannot-verify failure; only a PROVEN pair (running present,
+        # promoted absent) runs the move-back, and a proven store under BOTH
+        # keeps the staged goal state untouched.
+        store_running_rc=0
+        store_promoted_rc=0
+        _scope_btrfs_subvolume_proven_with "$tool" "$top/$running_name/.snapshots" || store_running_rc=$?
+        if (( store_running_rc == 2 )); then
+            rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not verify the nested snapshot store under the running root during the restage; the store's move-back cannot be proven."
+            msg_log rollback-cannot-move-snapshots
+            return 1
+        fi
+        if (( store_running_rc == 0 )); then
+            _scope_btrfs_subvolume_proven_with "$tool" "$top/$promoted_name/.snapshots" || store_promoted_rc=$?
+            if (( store_promoted_rc == 2 )); then
+                rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not verify the nested snapshot store under the promoted root during the restage; the move-back cannot run over an unverified destination."
                 msg_log rollback-cannot-move-snapshots
                 return 1
+            fi
+            if (( store_promoted_rc == 1 )); then
+                if [[ -d "$top/$promoted_name/.snapshots" ]]; then
+                    rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
+                fi
+                if ! mv -- "$top/$running_name/.snapshots" "$top/$promoted_name/.snapshots"; then
+                    msg_log rollback-cannot-move-snapshots
+                    return 1
+                fi
             fi
         fi
         id="$(btrfs_subvol_id "$top/$promoted_name" || true)"
@@ -49703,7 +49748,7 @@ snapshot_rollback_cancel()
 rollback_snapshot()
 {
     local requested="$1" snap current stamp candidate_name backup_name failed_name candidate_path
-    local old_default_line old_default_id candidate_id rc output pretty root_name nested=0 tool="" valid_rc=0
+    local old_default_line old_default_id candidate_id rc output pretty root_name nested=0 tool="" valid_rc=0 nested_rc=0
     # Round 150 (ITEM 4): the /home opt-in state (per-request reset; the
     # restore helper reads the same globals).  Default: retain by design.
     SNAPSHOT_HOME_ROLLBACK=0
@@ -49775,7 +49820,17 @@ rollback_snapshot()
     # extended to the target path) — without it the promoted root carries an
     # empty shadow directory and the real store stays under the preserved
     # root.
-    if snapshot_nested_snapshots_child; then
+    # F15-R (the routed fail-closed, the root twin of the home transaction's
+    # probe): the probe runs pre-CONFIRM, pre-candidate — a degraded list
+    # (rc 2) refuses the rollback with the named tool-side reason before any
+    # mutation; only a PROVEN enumeration decides nested.
+    nested_rc=0
+    snapshot_nested_snapshots_child || nested_rc=$?
+    if (( nested_rc == 2 )); then
+        rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not enumerate the root's nested children; the nested-store state cannot be verified."
+        fail "$(reason btrfs-tool-cannot-execute). The rollback cannot verify the ${root_name:-root} snapshot store location; nothing was changed."
+    fi
+    if (( nested_rc == 0 )); then
         nested=1
     fi
 
@@ -50125,7 +50180,7 @@ rollback_snapshot()
 # both print it; PLAN_OK=1 closes it).
 home_snapshot_rollback_plan_body()
 {
-    local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc="" store_step="" tool=""
+    local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc="" store_step="" tool="" store_rc=0
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         info="$(snapshot_info_file "$snap" || true)"
         type="$(snapshot_xml_value "$info" type || true)"
@@ -50150,9 +50205,21 @@ home_snapshot_rollback_plan_body()
     # rides NO subvolume swap and needs no migration (the honest plan line),
     # while the historical store-rides-home nested child keeps the round-147
     # migration wording.
-    if [[ -n "$tool" ]] \
-        && "$tool" subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
+    # F15 (the honest cannot-verify): a degraded show (126/127) or a
+    # tool-less session is never a proven-absent "lives OUTSIDE" verdict —
+    # the old `&&` chain lied about the store's location in the plan.  The
+    # plan names the re-verification instead (the transaction re-probes and
+    # refuses the swap when the location stays unverifiable).
+    store_rc=0
+    if [[ -n "$tool" ]]; then
+        _scope_btrfs_subvolume_proven_with "$tool" "$SNAPSHOT_TOP/$home_name/.snapshots" || store_rc=$?
+    else
+        store_rc=2
+    fi
+    if (( store_rc == 0 )); then
         store_step="  5. Migrate the nested ${home_name}/.snapshots child (the home snapshot store) into the promoted ${home_name}."
+    elif (( store_rc == 2 )); then
+        store_step="  5. The home snapshot store's location could not be verified (the btrfs tool failed); the rollback re-verifies it and refuses the swap if it stays unverifiable."
     else
         store_step="  5. The home snapshot store lives OUTSIDE ${home_name} (the top-level ${home_name}-snapshots store); no store migration runs."
     fi
@@ -50261,7 +50328,7 @@ home_snapshot_rollback_plan_target()
 snapshot_restore_preserved_home()
 {
     local top="$1" backup_name="$2" failed_name="$3" tool=""
-    local home_name="${SNAPSHOT_HOME_NAME:-}"
+    local home_name="${SNAPSHOT_HOME_NAME:-}" show_rc=0
     msg_log home-rollback-recovery
     snapshot_root_name_usable "$home_name" \
         || { msg_log home-rollback-name-unknown; return 1; }
@@ -50285,8 +50352,19 @@ snapshot_restore_preserved_home()
         return 1
     fi
     # The migrated store moves BACK into the preserved home (the round-147
-    # inverse) before the name moves.
-    if "$tool" subvolume show "$top/$home_name/.snapshots" >/dev/null 2>&1; then
+    # inverse) before the name moves.  F15-E (the three-way): a degraded show
+    # (126/127) is never proven-absent — the old plain `if` silently stranded
+    # the store in the home tombstone while the restore reported restored.
+    # The cannot-verify verdict fails the restore closed with the named
+    # move-back failure; only a PROVEN not-a-subvolume answer skips it.
+    show_rc=0
+    _scope_btrfs_subvolume_proven_with "$tool" "$top/$home_name/.snapshots" || show_rc=$?
+    if (( show_rc == 2 )); then
+        rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not verify the nested home snapshot store before the restore renames; the store's move-back cannot be proven."
+        msg_log home-rollback-cannot-move-snapshots
+        return 1
+    fi
+    if (( show_rc == 0 )); then
         if [[ -d "$top/$backup_name/.snapshots" ]]; then
             rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
         fi
@@ -50319,7 +50397,7 @@ snapshot_restore_preserved_home()
 home_rollback_snapshot_target()
 {
     local requested="$1" snap home_name stamp candidate_name backup_name failed_name candidate_path
-    local promoted_id snap_id ro_prop nested=0 tool=""
+    local promoted_id snap_id ro_prop nested=0 tool="" store_rc=0
 
     CURRENT_STAGE="roll back target home snapshot"
     # The complete read-only preflight + plan run again here; the helper never
@@ -50418,7 +50496,22 @@ home_rollback_snapshot_target()
         fail "Could not remount the Btrfs top level writable; /home was not changed."
     fi
 
-    if "$tool" subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
+    # F15 (the honest cannot-verify, the target home twin): a degraded show
+    # classified as proven-absent and silently skipped the store migration —
+    # the store then rode the preserved home and the next boot lost it.  The
+    # cannot-verify verdict fails the transaction closed BEFORE the preserve
+    # (the candidate deleted, the named leftover when the delete cannot run);
+    # only a PROVEN not-a-subvolume answer skips the migration.
+    store_rc=0
+    _scope_btrfs_subvolume_proven_with "$tool" "$SNAPSHOT_TOP/$home_name/.snapshots" || store_rc=$?
+    if (( store_rc == 2 )); then
+        rollback_log_tool_exec_reason "$tool" "The resolved btrfs tool could not verify whether the home snapshot store is nested under $home_name; the store migration cannot be planned safely."
+        if ! "$tool" subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
+        fail "$(reason btrfs-tool-cannot-execute). The home rollback cannot verify the $home_name snapshot store location; /home was not changed."
+    fi
+    if (( store_rc == 0 )); then
         nested=1
     fi
 
@@ -51820,15 +51913,22 @@ host_snapshot_timeshift_managed()
 # output whose nested paths are relative to their parent subvolume.
 host_snapshot_nested_child_paths()
 {
-    local probe_name="${SNAPSHOT_ROOT_NAME:-}" probe_root_id line p
+    local probe_name="${SNAPSHOT_ROOT_NAME:-}" probe_root_id line p list_out="" list_rc=0
     [[ -n "$probe_name" ]] || probe_name="$(host_snapshot_running_path 2>/dev/null || true)"
     snapshot_root_name_usable "$probe_name" || return 0
     # Without the mounted top-level tree (the capability-preamble context) the
     # probe keeps the pre-round-152.3 shape: the running view's direct
     # children, top-level-relative paths.
     if [[ -z "${SNAPSHOT_TOP:-}" ]]; then
-        btrfs subvolume list -o / 2>/dev/null \
-            | sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p'
+        # F15-R (the clean-enumeration contract, see
+        # snapshot_nested_snapshots_child): a degraded `subvolume list` is the
+        # cannot-verify class (rc 2), never a proven-empty enumeration.
+        set +e
+        list_out="$(btrfs subvolume list -o / 2>/dev/null)"
+        list_rc=$?
+        set -e
+        (( list_rc == 0 )) || return 2
+        printf '%s\n' "$list_out" | sed -n 's/.*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p'
         return 0
     fi
     # Round 152.3 (the chained replacement rollback): in the STAGED state the
@@ -51841,7 +51941,12 @@ host_snapshot_nested_child_paths()
         probe_name="$SNAPSHOT_STAGED_PROMOTED_NAME"
     fi
     probe_root_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$probe_name" 2>/dev/null || true)"
-    [[ "$probe_root_id" =~ ^[0-9]+$ ]] || return 0
+    [[ "$probe_root_id" =~ ^[0-9]+$ ]] || return 2
+    set +e
+    list_out="$(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null)"
+    list_rc=$?
+    set -e
+    (( list_rc == 0 )) || return 2
     # Normalize to the top-level-relative "<name>/<child>" shape: the full
     # subvolume list carries both shapes (the round-147 note — `-o` prints
     # only one level on some kernels), the parent-relative "<child>" lines
@@ -51855,7 +51960,8 @@ host_snapshot_nested_child_paths()
         elif [[ "$line" == *"top level $probe_root_id "* ]]; then
             printf '%s\n' "$probe_name/$p"
         fi
-    done < <(btrfs subvolume list "$SNAPSHOT_TOP" 2>/dev/null)
+    done <<<"$list_out"
+    return 0
 }
 
 # Nested children of the running root subvolume that are not migrated and not
@@ -51869,17 +51975,23 @@ host_snapshot_nested_child_paths()
 # DETECTED running root (SNAPSHOT_ROOT_NAME), never a hardcoded @.
 host_snapshot_other_nested_children()
 {
-    local root="${SNAPSHOT_ROOT_NAME:-}" prefix p
+    local root="${SNAPSHOT_ROOT_NAME:-}" prefix p paths_out="" paths_rc=0
     [[ -n "$root" ]] || root="$(host_snapshot_running_path 2>/dev/null || true)"
     snapshot_root_name_usable "$root" || return 0
     prefix="$root/"
+    # F15-R (the shared producer's three-way): a degraded child-paths
+    # enumeration is the cannot-verify class — the callers (the capability
+    # gate, the plan's nested-subvolumes refusal) must never read it as a
+    # proven-empty "no other nested children" answer.
+    paths_out="$(host_snapshot_nested_child_paths)" || paths_rc=$?
+    (( paths_rc == 2 )) && return 2
     while IFS= read -r p; do
         [[ -n "$p" ]] || continue
         [[ "$p" == "$prefix"* ]] || continue
         [[ "$p" == "$prefix.snapshots" || "$p" == "$prefix.snapshots"/* ]] && continue
         [[ "$p" == "${prefix}var/lib/portables" || "$p" == "${prefix}var/lib/machines" ]] && continue
         printf '%s\n' "$p"
-    done < <(host_snapshot_nested_child_paths)
+    done <<<"$paths_out"
 }
 
 # True when the running root carries a nested <root>/.snapshots child
@@ -51887,14 +51999,18 @@ host_snapshot_other_nested_children()
 # promotion.  Round 143 (ITEM T1): the root name is the detected running root.
 host_snapshot_nested_snapshots_child()
 {
-    local root="${SNAPSHOT_ROOT_NAME:-}" paths
+    local root="${SNAPSHOT_ROOT_NAME:-}" paths path_rc=0
     [[ -n "$root" ]] || root="$(host_snapshot_running_path 2>/dev/null || true)"
     snapshot_root_name_usable "$root" || return 1
     # Round 152.3 (the SIGPIPE class): never pipe the producer into
     # `grep -Fq` under `set -o pipefail` — the -q exit sends SIGPIPE to the
     # still-writing producer, its 141 becomes the pipeline status and a
     # MATCHING store reads as absent.  Capture first, grep the captured text.
-    paths="$(host_snapshot_nested_child_paths)"
+    # F15-R (the coordinator's routing): the paths enumeration now carries the
+    # three-way exit code — rc 2 (a degraded list) must never read as a
+    # proven-empty grep miss.
+    paths="$(host_snapshot_nested_child_paths)" || path_rc=$?
+    (( path_rc == 2 )) && return 2
     printf '%s\n' "$paths" | grep -Fxq "$root/.snapshots"
 }
 
@@ -52098,15 +52214,21 @@ target_home_snapshot_rollback_evidence()
 # Read-only capability detail line; never fails.
 host_snapshot_rollback_evidence()
 {
-    local version running store rel="" root
+    local version running store rel="" root nested_rc=0
     version="$(LC_ALL=C snapper --version 2>/dev/null | head -n1 || true)"
     running="$(host_snapshot_running_path 2>/dev/null || true)"
     # Round 143 (ITEM T1): the nested-store label names the DETECTED running
     # root (SNAPSHOT_ROOT_NAME when set), never a hardcoded @.
     root="${SNAPSHOT_ROOT_NAME:-}"
     [[ -n "$root" ]] || root="$running"
-    if host_snapshot_nested_snapshots_child 2>/dev/null; then
+    nested_rc=0
+    host_snapshot_nested_snapshots_child 2>/dev/null || nested_rc=$?
+    if (( nested_rc == 0 )); then
         store="$root/.snapshots (nested; migration supported)"
+    elif (( nested_rc == 2 )); then
+        # F15-R (the honest evidence label): a degraded list is never a
+        # proven-absent answer — the store state is named unverifiable.
+        store="$root/.snapshots (nested state could not be verified)"
     else
         # Round 142: the same READDIR-based discovery as the target evidence
         # (see snapshot_store_path) — a name lookup of a just-created nested
@@ -52129,7 +52251,7 @@ host_snapshot_rollback_evidence()
 # prerequisite on stdout.  Read-only and never fails the calling diagnostic.
 host_snapshot_rollback_unavailable_reason()
 {
-    local fstype nested
+    local fstype nested nested_rc=0
 
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     if [[ "$fstype" != "btrfs" ]]; then
@@ -52170,7 +52292,15 @@ host_snapshot_rollback_unavailable_reason()
     # names the untouched store instead (host_snapshot_rollback_plan).  The
     # positive-evidence detection (host_snapshot_timeshift_managed) is
     # unchanged.
-    nested="$(host_snapshot_other_nested_children 2>/dev/null || true)"
+    # F15-R (the fail-closed capability gate): a degraded child-paths
+    # enumeration (rc 2) can never prove there are NO other nested children —
+    # the capability refuses with the named tool-side reason instead of
+    # reporting available over an unverified nested-child state.
+    nested="$(host_snapshot_other_nested_children 2>/dev/null)" || nested_rc=$?
+    if (( nested_rc == 2 )); then
+        reason btrfs-tool-cannot-execute
+        return 1
+    fi
     if [[ -n "$nested" ]]; then
         reason nested-subvolumes "$(tr '\n' ' ' <<<"$nested" | sed 's/[[:space:]]*$//')"
         return 1
@@ -52366,7 +52496,7 @@ host_list_snapshots()
 
 host_inspect_snapshot()
 {
-    local requested="$1" snap running default_line root valid_rc=0
+    local requested="$1" snap running default_line root valid_rc=0 nested_rc=0
 
     snap="$(host_snapshot_resolve_target "$requested" || true)"
     [[ -n "$snap" ]] || fail "Snapshot $requested was not found on the running host's Btrfs filesystem."
@@ -52377,8 +52507,14 @@ host_inspect_snapshot()
     echo "Running host context:"
     echo "  Running root subvolume: ${running:-unknown}"
     echo "  Current default subvolume: ${default_line:-unknown}"
-    if host_snapshot_nested_snapshots_child; then
+    nested_rc=0
+    host_snapshot_nested_snapshots_child || nested_rc=$?
+    if (( nested_rc == 0 )); then
         echo "  Nested ${root}/.snapshots child subvolume: present (migrated into the promoted ${root})"
+    elif (( nested_rc == 2 )); then
+        # F15-R (the honest inspect line): a degraded list is never a
+        # proven-absent omission.
+        echo "  Nested ${root}/.snapshots child subvolume: could not be verified (the btrfs tool failed)"
     fi
     echo
 
@@ -52455,6 +52591,7 @@ host_inspect_snapshot_home()
 host_snapshot_rollback_plan()
 {
     local requested="$1" snap info type current pretty created root_id default_line rel backup_preview
+    local nested_rc=0 other_children_out="" other_children_rc=0
     local running_id default_id snap_id valid_rc=0
     local -a other_children=()
 
@@ -52507,7 +52644,22 @@ host_snapshot_rollback_plan()
     host_snapshot_free_space_ok \
         || fail "Less than 1 GiB of free Btrfs space is available; refusing host rollback."
 
-    mapfile -t other_children < <(host_snapshot_other_nested_children)
+    # F15-R (the shared producer's three-way): a degraded child-paths
+    # enumeration (rc 2) can never prove there are NO other nested children —
+    # the plan fails closed with the named tool-side reason instead of
+    # proceeding over an unverified nested-child state.
+    other_children_out="$(host_snapshot_other_nested_children)" || other_children_rc=$?
+    if (( other_children_rc == 2 )); then
+        fail "$(reason btrfs-tool-cannot-execute). The host rollback plan cannot verify the root's nested-child state without a working btrfs tool."
+    fi
+    if [[ -n "$other_children_out" ]]; then
+        mapfile -t other_children <<<"$other_children_out"
+    else
+        # A herestring-fed array fill over an EMPTY string yields ONE empty
+        # element — the proven-empty enumeration must be an empty array,
+        # never a fake child.
+        other_children=()
+    fi
     ((${#other_children[@]} == 0)) \
         || fail "The running ${SNAPSHOT_ROOT_NAME} root contains nested subvolume(s) that this release does not migrate: ${other_children[*]}; refusing host rollback."
 
@@ -52629,8 +52781,14 @@ host_snapshot_rollback_plan()
         echo "files roll back WITH the root (no separate capture is needed)."
     fi
     echo
-    if host_snapshot_nested_snapshots_child; then
+    nested_rc=0
+    host_snapshot_nested_snapshots_child || nested_rc=$?
+    if (( nested_rc == 0 )); then
         echo "Nested ${SNAPSHOT_ROOT_NAME}/.snapshots child subvolume: will be migrated into the promoted ${SNAPSHOT_ROOT_NAME}."
+    elif (( nested_rc == 2 )); then
+        # F15-R (the honest plan line): a degraded list is never a
+        # proven-absent omission — the plan names the re-verification.
+        echo "Nested ${SNAPSHOT_ROOT_NAME}/.snapshots child subvolume: could not be verified (the btrfs tool failed); the rollback re-verifies it before the swap."
     fi
     echo
     echo "Host rollback transaction:"
@@ -52729,7 +52887,7 @@ host_snapshot_mount_promoted_root_rw()
 host_snapshot_restore_preserved_root()
 {
     local top="$1" backup_name="$2" failed_name="$3" old_default_id="$4" current_id restore_rc=0
-    local root_name="${SNAPSHOT_ROOT_NAME:-}" mode="${5:-recovery}"
+    local root_name="${SNAPSHOT_ROOT_NAME:-}" mode="${5:-recovery}" show_rc=0
     if [[ "$mode" == "cancel" ]]; then
         msg_log host-rollback-cancel-restoring
     else
@@ -52751,7 +52909,19 @@ host_snapshot_restore_preserved_root()
 
     # A nested <root>/.snapshots child was migrated into the promoted root;
     # move it back so the preserved root is a complete Snapper root again.
-    if btrfs subvolume show "$top/$root_name/.snapshots" >/dev/null 2>&1; then
+    # F15-C (the three-way, the Y1 class on the host body): a degraded show
+    # (126/127) is never proven-absent — the old plain `if` silently stranded
+    # the store in the tombstone while the restore reported restored.  The
+    # cannot-verify verdict fails the restore closed with the named move-back
+    # failure; only a PROVEN not-a-subvolume answer skips the move-back.
+    show_rc=0
+    _scope_btrfs_subvolume_proven_with btrfs "$top/$root_name/.snapshots" || show_rc=$?
+    if (( show_rc == 2 )); then
+        rollback_log_tool_exec_reason btrfs "The host btrfs tool could not verify the nested snapshot store before the restore renames; the store's move-back cannot be proven."
+        msg_log host-rollback-cannot-move-snapshots
+        return 1
+    fi
+    if (( show_rc == 0 )); then
         if [[ -d "$top/$backup_name/.snapshots" ]]; then
             rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
         fi
@@ -52834,7 +53004,7 @@ host_snapshot_restore_preserved_root()
 host_snapshot_restore_preserved_root_chained()
 {
     local top="$1" backup_name="$2" failed_name="$3" old_default_id="$4" current_id restore_rc=0
-    local root_name="${SNAPSHOT_ROOT_NAME:-}" running_staging="${SNAPSHOT_STAGED_RUNNING_NAME:-}"
+    local root_name="${SNAPSHOT_ROOT_NAME:-}" running_staging="${SNAPSHOT_STAGED_RUNNING_NAME:-}" show_rc=0
     msg_log host-rollback-recovery
     snapshot_root_name_usable "$root_name" \
         || { msg_log rollback-root-name-unknown; return 1; }
@@ -52852,7 +53022,19 @@ host_snapshot_restore_preserved_root_chained()
 
     # The migrated store moves BACK into the demoted staged root (the
     # round-147 ITEM 5b inverse, the chained demote's home for the store).
-    if btrfs subvolume show "$top/$root_name/.snapshots" >/dev/null 2>&1; then
+    # F15-D (the three-way, the chained twin): a degraded show (126/127) is
+    # never proven-absent — the old plain `if` silently stranded the store in
+    # the tombstone while the chained restore reported restored.  The
+    # cannot-verify verdict fails the restore closed with the named move-back
+    # failure; only a PROVEN not-a-subvolume answer skips the move-back.
+    show_rc=0
+    _scope_btrfs_subvolume_proven_with btrfs "$top/$root_name/.snapshots" || show_rc=$?
+    if (( show_rc == 2 )); then
+        rollback_log_tool_exec_reason btrfs "The host btrfs tool could not verify the nested snapshot store before the chained restore renames; the store's move-back cannot be proven."
+        msg_log host-rollback-cannot-move-snapshots
+        return 1
+    fi
+    if (( show_rc == 0 )); then
         if [[ -d "$top/$running_staging/.snapshots" ]]; then
             rmdir -- "$top/$running_staging/.snapshots" 2>/dev/null || true
         fi
@@ -52925,7 +53107,7 @@ host_snapshot_restore_preserved_root_chained()
 host_rollback_snapshot()
 {
     local requested="$1" snap stamp candidate_name backup_name failed_name candidate_path
-    local old_default_line old_default_id candidate_id rc output nested=0 valid_rc=0
+    local old_default_line old_default_id candidate_id rc output nested=0 valid_rc=0 nested_rc=0
     local pre_fstab pre_grub pre_cmdline pre_uki path root_name
 
     # The complete read-only preflight runs again here; the helper never trusts
@@ -52935,7 +53117,17 @@ host_rollback_snapshot()
     snap="$(host_snapshot_resolve_target "$requested" || true)"
     [[ -n "$snap" ]] || fail "Snapshot $requested was not found on the running host's Btrfs filesystem."
 
-    if host_snapshot_nested_snapshots_child; then
+    # F15-R (the routed fail-closed, the host root twin): the probe runs
+    # pre-CONFIRM, pre-candidate — a degraded list (rc 2) refuses the
+    # rollback with the named tool-side reason before any mutation; only a
+    # PROVEN enumeration decides nested.
+    nested_rc=0
+    host_snapshot_nested_snapshots_child || nested_rc=$?
+    if (( nested_rc == 2 )); then
+        rollback_log_tool_exec_reason btrfs "The host btrfs tool could not enumerate the running root's nested children; the nested-store state cannot be verified."
+        fail "$(reason btrfs-tool-cannot-execute). The host rollback cannot verify the ${root_name:-root} snapshot store location; nothing was changed."
+    fi
+    if (( nested_rc == 0 )); then
         nested=1
     fi
 
@@ -53244,7 +53436,7 @@ host_home_snapshot_rollback_plan()
 host_snapshot_restore_preserved_home()
 {
     local top="$1" backup_name="$2" failed_name="$3"
-    local home_name="${SNAPSHOT_HOME_NAME:-}"
+    local home_name="${SNAPSHOT_HOME_NAME:-}" show_rc=0
     msg_log home-rollback-recovery
     snapshot_root_name_usable "$home_name" \
         || { msg_log home-rollback-name-unknown; return 1; }
@@ -53256,7 +53448,19 @@ host_snapshot_restore_preserved_home()
         msg_log rollback-preserved-missing "$backup_name"
         return 1
     fi
-    if btrfs subvolume show "$top/$home_name/.snapshots" >/dev/null 2>&1; then
+    # F15-F (the three-way, the host home twin): a degraded show (126/127) is
+    # never proven-absent — the old plain `if` silently stranded the store in
+    # the home tombstone while the restore reported restored.  The
+    # cannot-verify verdict fails the restore closed with the named move-back
+    # failure; only a PROVEN not-a-subvolume answer skips the move-back.
+    show_rc=0
+    _scope_btrfs_subvolume_proven_with btrfs "$top/$home_name/.snapshots" || show_rc=$?
+    if (( show_rc == 2 )); then
+        rollback_log_tool_exec_reason btrfs "The host btrfs tool could not verify the nested home snapshot store before the restore renames; the store's move-back cannot be proven."
+        msg_log home-rollback-cannot-move-snapshots
+        return 1
+    fi
+    if (( show_rc == 0 )); then
         if [[ -d "$top/$backup_name/.snapshots" ]]; then
             rmdir -- "$top/$backup_name/.snapshots" 2>/dev/null || true
         fi
@@ -53287,7 +53491,7 @@ host_snapshot_restore_preserved_home()
 host_home_rollback_snapshot()
 {
     local requested="$1" snap home_name stamp candidate_name backup_name failed_name candidate_path
-    local promoted_id snap_id ro_prop nested=0
+    local promoted_id snap_id ro_prop nested=0 store_rc=0
 
     # The complete read-only preflight + plan run again here; the helper never
     # trusts the GUI's earlier plan request.  PLAN_OK=1 is printed again as
@@ -53340,7 +53544,22 @@ host_home_rollback_snapshot()
         fail "The writable host home rollback candidate failed the Btrfs subvolume check; /home was not changed."
     fi
 
-    if btrfs subvolume show "$SNAPSHOT_TOP/$home_name/.snapshots" >/dev/null 2>&1; then
+    # F15 (the honest cannot-verify, the host home twin): a degraded show
+    # classified as proven-absent and silently skipped the store migration —
+    # the store then rode the preserved home and the next boot lost it.  The
+    # cannot-verify verdict fails the transaction closed BEFORE the preserve
+    # (the candidate deleted, the named leftover when the delete cannot run);
+    # only a PROVEN not-a-subvolume answer skips the migration.
+    store_rc=0
+    _scope_btrfs_subvolume_proven_with btrfs "$SNAPSHOT_TOP/$home_name/.snapshots" || store_rc=$?
+    if (( store_rc == 2 )); then
+        rollback_log_tool_exec_reason btrfs "The host btrfs tool could not verify whether the home snapshot store is nested under $home_name; the store migration cannot be planned safely."
+        if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+            msg_log rollback-staging-leftover "$candidate_name"
+        fi
+        fail "$(reason btrfs-tool-cannot-execute). The host home rollback cannot verify the $home_name snapshot store location; /home was not changed."
+    fi
+    if (( store_rc == 0 )); then
         nested=1
     fi
 
@@ -53790,13 +54009,36 @@ host_snapshot_cancel_restage_recovery()
         fi
         # The migrated store moved back into the preserved root during the
         # restore; the STAGED state expects it under the promoted root.
-        if btrfs subvolume show "$top/$running_name/.snapshots" >/dev/null 2>&1; then
-            if [[ -d "$top/$promoted_name/.snapshots" ]]; then
-                rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
-            fi
-            if ! mv -- "$top/$running_name/.snapshots" "$top/$promoted_name/.snapshots"; then
+        # F15-B (the TOMBSTONE arm's three-way, the host twin): the plain
+        # `if` classified a degraded show (126/127) as proven-absent and the
+        # store silently stranded under the preserved running name while the
+        # restage reported restaged.  Each side gets the three-way: rc 2 is
+        # the named cannot-verify failure; only a PROVEN pair (running
+        # present, promoted absent) runs the move-back, and a proven store
+        # under BOTH keeps the staged goal state untouched.
+        store_running_rc=0
+        store_promoted_rc=0
+        _scope_btrfs_subvolume_proven_with btrfs "$top/$running_name/.snapshots" || store_running_rc=$?
+        if (( store_running_rc == 2 )); then
+            rollback_log_tool_exec_reason btrfs "The host btrfs tool could not verify the nested snapshot store under the running root during the restage; the store's move-back cannot be proven."
+            msg_log host-rollback-cannot-move-snapshots
+            return 1
+        fi
+        if (( store_running_rc == 0 )); then
+            _scope_btrfs_subvolume_proven_with btrfs "$top/$promoted_name/.snapshots" || store_promoted_rc=$?
+            if (( store_promoted_rc == 2 )); then
+                rollback_log_tool_exec_reason btrfs "The host btrfs tool could not verify the nested snapshot store under the promoted root during the restage; the move-back cannot run over an unverified destination."
                 msg_log host-rollback-cannot-move-snapshots
                 return 1
+            fi
+            if (( store_promoted_rc == 1 )); then
+                if [[ -d "$top/$promoted_name/.snapshots" ]]; then
+                    rmdir -- "$top/$promoted_name/.snapshots" 2>/dev/null || true
+                fi
+                if ! mv -- "$top/$running_name/.snapshots" "$top/$promoted_name/.snapshots"; then
+                    msg_log host-rollback-cannot-move-snapshots
+                    return 1
+                fi
             fi
         fi
         id="$(btrfs_subvol_id "$top/$promoted_name" || true)"

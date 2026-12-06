@@ -170,6 +170,13 @@ case "${1:-}" in
                 printf '        Creation time: 2026-09-20 12:00:00 +0000\n'
                 ;;
             list)
+                # F15-R (the degraded-list seam): a pinned list path models
+                # the DEGRADED enumeration — exit 126 (the cannot-verify
+                # class), never a proven-empty rc 0.
+                if [[ -n "${FAKE_SUBVOL_LIST_DEGRADED_PATHS:-}" ]] \
+                    && grep -Fxq -- "${3:-}" <<<"$FAKE_SUBVOL_LIST_DEGRADED_PATHS"; then
+                    exit 126
+                fi
                 if [[ -n "${FAKE_SUBVOLUME_LIST:-}" ]]; then
                     printf '%s\n' "$FAKE_SUBVOLUME_LIST"
                 fi
@@ -504,7 +511,14 @@ host_snapshot_running_path() { printf '%s\n' "\${FAKE_RUNNING_PATH:-@}"; }
 host_snapshot_subvolid_pinned() { return "\${FAKE_SUBVOLID_RC:-1}"; }
 host_snapshot_has_separate_boot() { return "\${FAKE_BOOT_RC:-1}"; }
 host_snapshot_timeshift_managed() { return "\${FAKE_TIMESHIFT_RC:-1}"; }
-host_snapshot_other_nested_children() { [[ -n "\${FAKE_NESTED_CHILD:-}" ]] && printf '%s\n' "\$FAKE_NESTED_CHILD"; return 0; }
+host_snapshot_other_nested_children() {
+    # F15-R (the consumer-arm seam): FAKE_NESTED_CHILD_RC=2 models the
+    # degraded other-children enumeration (the real function's
+    # discrimination is driven by the safe-set fixtures in 4n).
+    [[ "\${FAKE_NESTED_CHILD_RC:-0}" == 0 ]] || return "\${FAKE_NESTED_CHILD_RC}"
+    [[ -n "\${FAKE_NESTED_CHILD:-}" ]] && printf '%s\n' "\$FAKE_NESTED_CHILD"
+    return 0
+}
 host_snapshot_nested_snapshots_child() {
     if [[ "\${FAKE_NESTED_SNAPSHOTS_RC:-auto}" == "auto" ]]; then
         [[ -n "\${SNAPSHOT_TOP:-}" && -d "\$SNAPSHOT_TOP/@/.snapshots" ]]
@@ -3281,12 +3295,22 @@ btrfs() {
     case "${1:-}" in
         subvolume)
             case "${2:-}" in
-                list) [[ -n "${FAKE_SUBVOLUME_LIST:-}" ]] && printf '%s\n' "$FAKE_SUBVOLUME_LIST" ;;
+                list)
+                    # F15-R (the degraded-list seam): FAKE_BTRFS_LIST_RC models
+                    # the exec-failing enumeration — a nonzero exit is the
+                    # cannot-verify class, never a proven-empty rc 0.
+                    [[ "${FAKE_BTRFS_LIST_RC:-0}" == 0 ]] || return "${FAKE_BTRFS_LIST_RC}"
+                    [[ -n "${FAKE_SUBVOLUME_LIST:-}" ]] && printf '%s\n' "$FAKE_SUBVOLUME_LIST"
+                    ;;
             esac
             ;;
     esac
     return 0
 }
+# F15-R: the top-branch child-paths probe attributes parent-relative entries
+# through the root id — the fixture pins it (the real body reads the live
+# btrfs, which the contract must never depend on).
+btrfs_subvol_id() { printf '%s\n' "${FAKE_SUBVOL_ID:-256}"; }
 lsblk() { printf '%s\n' "${FAKE_HOST_FSTYPE:-btrfs}"; }
 snapper() { [[ "${1:-}" == --version ]] && printf 'snapper 0.10.6\n'; return 0; }
 pgrep() { return 1; }
@@ -4648,7 +4672,18 @@ btrfs() {
         return 0
     fi
     if [[ "${1:-}" == subvolume && "${2:-}" == list ]]; then
-        printf 'ID 200 gen 1 top level 5 path %s\n' "${SNAPSHOT_ROOT_NAME:-@}"
+        # F15-R (the degraded-list seam): a pinned list path models the
+        # DEGRADED enumeration — 126 (the cannot-verify class), never a
+        # proven-empty rc 0.
+        if [[ -n "${FAKE_BTRFS_LIST_DEGRADED_PATHS:-}" ]] \
+            && grep -Fxq -- "${3:-}" <<<"$FAKE_BTRFS_LIST_DEGRADED_PATHS"; then
+            return 126
+        fi
+        if [[ -n "${FAKE_BTRFS_SUBVOLUME_LIST:-}" ]]; then
+            printf '%s\n' "$FAKE_BTRFS_SUBVOLUME_LIST"
+        else
+            printf 'ID 200 gen 1 top level 5 path %s\n' "${SNAPSHOT_ROOT_NAME:-@}"
+        fi
         return 0
     fi
     # Round 147 (ITEM 5b): the restore path probes the migrated nested child
@@ -4670,6 +4705,13 @@ btrfs() {
 btrfs_subvol_id() { printf '200\n'; }
 snapshot_mount_promoted_root_rw() { printf 'mount-promoted\n' >> "$FAKE_COMMAND_LOG"; return 0; }
 snapshot_post_switch_reconcile() { printf 'reconcile\n' >> "$FAKE_COMMAND_LOG"; return 0; }
+# F15 (the target home restore's post-verify seam): the real body reads the
+# live /etc/fstab, which the contract must never depend on — the fixture pins
+# the preserved home name.
+snapshot_home_fstab_subvol() {
+    [[ -n "${FAKE_HOME_FSTAB_SUBVOL:-}" ]] && printf '%s\n' "$FAKE_HOME_FSTAB_SUBVOL"
+    return "${FAKE_HOME_FSTAB_SUBVOL_RC:-1}"
+}
 msg_log() { printf 'MSGLOG:%s\n' "$*"; }
 log() { :; }
 
@@ -4978,5 +5020,569 @@ grep -Fqx 'RESTAGE_RC=0' <<<"$restage_else_c" \
     || { echo 'FAIL: the both-stores restage disturbed the promoted store' >&2; exit 1; }
 [[ -f "$sandbox/preserved-top/@rollback-before-test/.snapshots/1/info.xml" ]] \
     || { echo 'FAIL: the both-stores restage moved the running-side store (a proven both-present state must stay untouched)' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16l. F15-A (the restage TOMBSTONE arm's three-way, the A control): the
+#      else arm's three-way landed, the tombstone arm kept the plain `if`.
+#      The healthy shape: the store moves from the running (preserved) name
+#      back under the staged root at the canonical name — RESTAGE_RC=0 with
+#      the store under @.
+# ---------------------------------------------------------------------------
+build_restage_fixture
+: > "$sandbox/preserved-commands.log"
+restage_tomb_a="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _rc=$?
+printf "RESTAGE_RC=%s\n" "$_rc"')"
+grep -Fqx 'RESTAGE_RC=0' <<<"$restage_tomb_a" \
+    || { echo 'FAIL: the tombstone-arm restage did not report restaged' >&2; printf '%s\n' "$restage_tomb_a" >&2; exit 1; }
+grep -Fq 'MSGLOG:rollback-cancel-restaged' <<<"$restage_tomb_a" \
+    || { echo 'FAIL: the tombstone-arm restage lacks the restaged message' >&2; printf '%s\n' "$restage_tomb_a" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the tombstone-arm restage did not move the store back under the staged root' >&2; exit 1; }
+[[ ! -e "$sandbox/preserved-top/@rollback-before-test/.snapshots" ]] \
+    || { echo 'FAIL: the tombstone-arm restage left the store under the preserved running name' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16m. F15-A B: a DEGRADED RUNNING-side show (126) must not silently skip the
+#      move-back and still report restaged — the restage fails closed with
+#      the named failure and the store honestly stranded under the running
+#      name while the staged root is back at the canonical name.
+# ---------------------------------------------------------------------------
+build_restage_fixture
+: > "$sandbox/preserved-commands.log"
+restage_tomb_b="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+export FAKE_BTRFS_SHOW_DEGRADED_PATHS="$SANDBOX/preserved-top/@rollback-before-test/.snapshots"
+_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _rc=$?
+printf "RESTAGE_RC=%s\n" "$_rc"')"
+grep -Fqx 'RESTAGE_RC=1' <<<"$restage_tomb_b" \
+    || { echo 'FAIL: a degraded running-side show did not fail the tombstone-arm restage closed' >&2; printf '%s\n' "$restage_tomb_b" >&2; exit 1; }
+grep -Fq 'MSGLOG:rollback-cannot-move-snapshots' <<<"$restage_tomb_b" \
+    || { echo 'FAIL: the degraded running-side tombstone-arm restage lacks the named move-back failure' >&2; printf '%s\n' "$restage_tomb_b" >&2; exit 1; }
+grep -Fq 'PRETTY_NAME="Staged Root"' "$sandbox/preserved-top/@/etc/os-release" \
+    || { echo 'FAIL: the degraded tombstone-arm restage did not leave the staged root back at the canonical name' >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@rollback-before-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded tombstone-arm restage lost the honestly stranded store' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16n. F15-A B': a DEGRADED PROMOTED-side show (126) must never run the
+#      rmdir/mv over an unverified destination — the restage fails closed.
+# ---------------------------------------------------------------------------
+build_restage_fixture
+: > "$sandbox/preserved-commands.log"
+restage_tomb_b2="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+export FAKE_BTRFS_SHOW_DEGRADED_PATHS="$SANDBOX/preserved-top/@/.snapshots"
+_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _rc=$?
+printf "RESTAGE_RC=%s\n" "$_rc"')"
+grep -Fqx 'RESTAGE_RC=1' <<<"$restage_tomb_b2" \
+    || { echo 'FAIL: a degraded promoted-side show did not fail the tombstone-arm restage closed' >&2; printf '%s\n' "$restage_tomb_b2" >&2; exit 1; }
+grep -Fq 'MSGLOG:rollback-cannot-move-snapshots' <<<"$restage_tomb_b2" \
+    || { echo 'FAIL: the degraded promoted-side tombstone-arm restage lacks the named move-back failure' >&2; printf '%s\n' "$restage_tomb_b2" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@rollback-before-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded promoted-side tombstone-arm restage still moved the store (unverified destination)' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16o. F15-A C: a PROVEN store under BOTH roots keeps the staged goal state
+#      untouched — restaged with NO move-back mutation.
+# ---------------------------------------------------------------------------
+build_restage_fixture
+mkdir -p "$sandbox/preserved-top/@rollback-failed-test/.snapshots/1/snapshot"
+: > "$sandbox/preserved-top/@rollback-failed-test/.snapshots/1/info.xml"
+: > "$sandbox/preserved-commands.log"
+restage_tomb_c="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+_rc=0
+snapshot_cancel_restage_recovery "$SANDBOX/preserved-top" "@rollback-failed-test" "@rollback-before-test" "@" || _rc=$?
+printf "RESTAGE_RC=%s\n" "$_rc"')"
+grep -Fqx 'RESTAGE_RC=0' <<<"$restage_tomb_c" \
+    || { echo 'FAIL: the both-stores tombstone-arm restage did not report restaged' >&2; printf '%s\n' "$restage_tomb_c" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the both-stores tombstone-arm restage disturbed the promoted store' >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@rollback-before-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the both-stores tombstone-arm restage moved the running-side store (a proven both-present state must stay untouched)' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16p. F15-E (the TARGET home restore's three-way, the A control): the
+#      healthy shape — the store moves from the failed-candidate home back
+#      into the preserved home, the renames restore the preserved name, and
+#      the restore reports restored.
+# ---------------------------------------------------------------------------
+build_home_restore_fixture() {
+    local top="$sandbox/preserved-top"
+    rm -rf -- "$top"
+    mkdir -p "$top/@home-rollback-before-test/etc" "$top/@home/etc" \
+        "$top/@home/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Preserved Home"\n' > "$top/@home-rollback-before-test/etc/os-release"
+    : > "$top/@home-rollback-before-test/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Failed Candidate Home"\n' > "$top/@home/etc/os-release"
+    : > "$top/@home/.snapshots/1/info.xml"
+}
+
+build_home_restore_fixture
+: > "$sandbox/preserved-commands.log"
+home_restore_a="$(run_preserved_root_harness 'SNAPSHOT_HOME_NAME=@home
+export FAKE_HOME_FSTAB_SUBVOL="@home"
+_rc=0
+snapshot_restore_preserved_home "$SANDBOX/preserved-top" "@home-rollback-before-test" "@home-rollback-failed-test" || _rc=$?
+printf "HOME_RESTORE_RC=%s\n" "$_rc"')"
+grep -Fqx 'HOME_RESTORE_RC=0' <<<"$home_restore_a" \
+    || { echo 'FAIL: the healthy target home restore did not report restored' >&2; printf '%s\n' "$home_restore_a" >&2; exit 1; }
+grep -Fq 'MSGLOG:home-rollback-original-restored' <<<"$home_restore_a" \
+    || { echo 'FAIL: the healthy target home restore lacks the restored message' >&2; printf '%s\n' "$home_restore_a" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@home/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the target home restore did not move the store back into the restored home' >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@home-rollback-failed-test/etc/os-release" ]] \
+    || { echo 'FAIL: the target home restore did not tombstone the failed candidate' >&2; exit 1; }
+[[ ! -e "$sandbox/preserved-top/@home-rollback-failed-test/.snapshots" ]] \
+    || { echo 'FAIL: the target home restore left the store in the home tombstone' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 16q. F15-E B: a DEGRADED pre-rename show (126) must not silently strand the
+#      store in the home tombstone while the restore reports restored — the
+#      restore fails closed BEFORE the renames with the named failure.
+# ---------------------------------------------------------------------------
+build_home_restore_fixture
+: > "$sandbox/preserved-commands.log"
+home_restore_b="$(run_preserved_root_harness 'SNAPSHOT_HOME_NAME=@home
+export FAKE_HOME_FSTAB_SUBVOL="@home"
+export FAKE_BTRFS_SHOW_DEGRADED_PATHS="$SANDBOX/preserved-top/@home/.snapshots"
+_rc=0
+snapshot_restore_preserved_home "$SANDBOX/preserved-top" "@home-rollback-before-test" "@home-rollback-failed-test" || _rc=$?
+printf "HOME_RESTORE_RC=%s\n" "$_rc"')"
+grep -Fqx 'HOME_RESTORE_RC=1' <<<"$home_restore_b" \
+    || { echo 'FAIL: the degraded target home restore reported restored (HOME_RESTORE_RC=1 expected)' >&2; printf '%s\n' "$home_restore_b" >&2; exit 1; }
+grep -Fq 'MSGLOG:home-rollback-cannot-move-snapshots' <<<"$home_restore_b" \
+    || { echo 'FAIL: the degraded target home restore lacks the named move-back failure' >&2; printf '%s\n' "$home_restore_b" >&2; exit 1; }
+[[ -f "$sandbox/preserved-top/@home/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded target home restore lost the store' >&2; exit 1; }
+[[ ! -e "$sandbox/preserved-top/@home-rollback-failed-test" ]] \
+    || { echo 'FAIL: the degraded target home restore still ran the renames' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 4e. F15-B (the HOST restage TOMBSTONE arm's three-way): the plain `if`
+#     classified a degraded show as proven-absent.  A: the healthy move-back;
+#     B: a degraded running-side show fails closed; C: a proven both-present
+#     state stays untouched.
+# ---------------------------------------------------------------------------
+build_host_restage_tombstone_fixture() {
+    rm -rf "$sandbox/top"
+    mkdir -p "$sandbox/top/@rollback-failed-test/etc" "$sandbox/top/@/etc" "$sandbox/top/@/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Staged Root"\n' > "$sandbox/top/@rollback-failed-test/etc/os-release"
+    : > "$sandbox/top/@rollback-failed-test/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Restored Root"\n' > "$sandbox/top/@/etc/os-release"
+    : > "$sandbox/top/@/.snapshots/1/info.xml"
+}
+
+build_host_restage_tombstone_fixture
+: > "$sandbox/commands.log"
+host_restage_tomb_a="$(run_harness "mkdir -p \"$sandbox/session\"; SESSION_LOG=\"$sandbox/session/session.log\"; host_snapshot_unmount_scratch() { return 0; }; _rc=0; host_snapshot_cancel_restage_recovery \"$sandbox/top\" \"@rollback-failed-test\" \"@rollback-before-test\" \"@\" || _rc=\$?; printf 'HOST_RESTAGE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_RESTAGE_RC=0' <<<"$host_restage_tomb_a" \
+    || { echo 'FAIL: the host tombstone-arm restage did not report restaged' >&2; printf '%s\n' "$host_restage_tomb_a" >&2; exit 1; }
+grep -Fq 'msg:host-rollback-cancel-restaged' <<<"$host_restage_tomb_a" \
+    || { echo 'FAIL: the host tombstone-arm restage lacks the restaged message' >&2; printf '%s\n' "$host_restage_tomb_a" >&2; exit 1; }
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the host tombstone-arm restage did not move the store back under the staged root' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@rollback-before-test/.snapshots" ]] \
+    || { echo 'FAIL: the host tombstone-arm restage left the store under the preserved running name' >&2; exit 1; }
+
+build_host_restage_tombstone_fixture
+: > "$sandbox/commands.log"
+host_restage_tomb_b="$(run_harness "mkdir -p \"$sandbox/session\"; SESSION_LOG=\"$sandbox/session/session.log\"; host_snapshot_unmount_scratch() { return 0; }; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@rollback-before-test/.snapshots\"; _rc=0; host_snapshot_cancel_restage_recovery \"$sandbox/top\" \"@rollback-failed-test\" \"@rollback-before-test\" \"@\" || _rc=\$?; printf 'HOST_RESTAGE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_RESTAGE_RC=1' <<<"$host_restage_tomb_b" \
+    || { echo 'FAIL: a degraded running-side show did not fail the host tombstone-arm restage closed' >&2; printf '%s\n' "$host_restage_tomb_b" >&2; exit 1; }
+grep -Fq 'msg:host-rollback-cannot-move-snapshots' <<<"$host_restage_tomb_b" \
+    || { echo 'FAIL: the degraded running-side host tombstone-arm restage lacks the named move-back failure' >&2; printf '%s\n' "$host_restage_tomb_b" >&2; exit 1; }
+grep -Fq 'PRETTY_NAME="Staged Root"' "$sandbox/top/@/etc/os-release" \
+    || { echo 'FAIL: the degraded host tombstone-arm restage did not leave the staged root back at the canonical name' >&2; exit 1; }
+[[ -f "$sandbox/top/@rollback-before-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded host tombstone-arm restage lost the honestly stranded store' >&2; exit 1; }
+
+build_host_restage_tombstone_fixture
+mkdir -p "$sandbox/top/@rollback-failed-test/.snapshots/1/snapshot"
+: > "$sandbox/top/@rollback-failed-test/.snapshots/1/info.xml"
+: > "$sandbox/commands.log"
+host_restage_tomb_c="$(run_harness "mkdir -p \"$sandbox/session\"; SESSION_LOG=\"$sandbox/session/session.log\"; host_snapshot_unmount_scratch() { return 0; }; _rc=0; host_snapshot_cancel_restage_recovery \"$sandbox/top\" \"@rollback-failed-test\" \"@rollback-before-test\" \"@\" || _rc=\$?; printf 'HOST_RESTAGE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_RESTAGE_RC=0' <<<"$host_restage_tomb_c" \
+    || { echo 'FAIL: the both-stores host tombstone-arm restage did not report restaged' >&2; printf '%s\n' "$host_restage_tomb_c" >&2; exit 1; }
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the both-stores host tombstone-arm restage disturbed the promoted store' >&2; exit 1; }
+[[ -f "$sandbox/top/@rollback-before-test/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the both-stores host tombstone-arm restage moved the running-side store (a proven both-present state must stay untouched)' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 4f. F15-C (the HOST root restore's pre-rename three-way): A: the healthy
+#     move-back + renames; B: a degraded pre-rename show fails closed with
+#     the named failure BEFORE any rename (the Y1 class on the host body).
+# ---------------------------------------------------------------------------
+build_host_restore_fixture() {
+    rm -rf "$sandbox/top"
+    mkdir -p "$sandbox/top/@rollback-before-test/etc" "$sandbox/top/@/etc" "$sandbox/top/@/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Preserved Root"\n' > "$sandbox/top/@rollback-before-test/etc/os-release"
+    : > "$sandbox/top/@rollback-before-test/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Failed Candidate"\n' > "$sandbox/top/@/etc/os-release"
+    : > "$sandbox/top/@/.snapshots/1/info.xml"
+}
+
+build_host_restore_fixture
+: > "$sandbox/commands.log"
+host_restore_a="$(run_harness "mkdir -p \"$sandbox/session\"; SESSION_LOG=\"$sandbox/session/session.log\"; SNAPSHOT_ROOT_NAME=@; host_snapshot_unmount_scratch() { return 0; }; _rc=0; host_snapshot_restore_preserved_root \"$sandbox/top\" \"@rollback-before-test\" \"@rollback-failed-test\" \"375\" || _rc=\$?; printf 'HOST_RESTORE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_RESTORE_RC=0' <<<"$host_restore_a" \
+    || { echo 'FAIL: the healthy host root restore did not report restored' >&2; printf '%s\n' "$host_restore_a" >&2; exit 1; }
+grep -Fq 'msg:host-rollback-original-restored' <<<"$host_restore_a" \
+    || { echo 'FAIL: the healthy host root restore lacks the restored message' >&2; printf '%s\n' "$host_restore_a" >&2; exit 1; }
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the host root restore did not move the store back into the restored root' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@rollback-failed-test/.snapshots" ]] \
+    || { echo 'FAIL: the host root restore left the store in the tombstone' >&2; exit 1; }
+grep -Fq 'mount-promoted' "$sandbox/commands.log" \
+    || { echo 'FAIL: the healthy host root restore did not proceed to the promoted-root mount' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+
+build_host_restore_fixture
+: > "$sandbox/commands.log"
+host_restore_b="$(run_harness "mkdir -p \"$sandbox/session\"; SESSION_LOG=\"$sandbox/session/session.log\"; SNAPSHOT_ROOT_NAME=@; host_snapshot_unmount_scratch() { return 0; }; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@/.snapshots\"; _rc=0; host_snapshot_restore_preserved_root \"$sandbox/top\" \"@rollback-before-test\" \"@rollback-failed-test\" \"375\" || _rc=\$?; printf 'HOST_RESTORE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_RESTORE_RC=1' <<<"$host_restore_b" \
+    || { echo 'FAIL: the degraded host root restore reported restored (HOST_RESTORE_RC=1 expected)' >&2; printf '%s\n' "$host_restore_b" >&2; exit 1; }
+grep -Fq 'msg:host-rollback-cannot-move-snapshots' <<<"$host_restore_b" \
+    || { echo 'FAIL: the degraded host root restore lacks the named move-back failure' >&2; printf '%s\n' "$host_restore_b" >&2; exit 1; }
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded host root restore lost the store' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@rollback-failed-test" ]] \
+    || { echo 'FAIL: the degraded host root restore still ran the renames' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 4g. F15-D (the HOST CHAINED restore's pre-rename three-way): A: the healthy
+#     move-back + the chained renames; B: a degraded pre-rename show fails
+#     closed with the named failure BEFORE any rename.
+# ---------------------------------------------------------------------------
+build_host_chained_fixture() {
+    rm -rf "$sandbox/top"
+    mkdir -p "$sandbox/top/@rollback-before-test/etc" "$sandbox/top/@rollback-staged-running-test/etc" \
+        "$sandbox/top/@/etc" "$sandbox/top/@/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Running Root"\n' > "$sandbox/top/@rollback-before-test/etc/os-release"
+    : > "$sandbox/top/@rollback-before-test/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Running Root"\n' > "$sandbox/top/@rollback-staged-running-test/etc/os-release"
+    : > "$sandbox/top/@rollback-staged-running-test/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Staged Candidate"\n' > "$sandbox/top/@/etc/os-release"
+    : > "$sandbox/top/@/.snapshots/1/info.xml"
+}
+
+build_host_chained_fixture
+: > "$sandbox/commands.log"
+host_chained_a="$(run_harness "mkdir -p \"$sandbox/session\"; SESSION_LOG=\"$sandbox/session/session.log\"; SNAPSHOT_ROOT_NAME=@; SNAPSHOT_STAGED_RUNNING_NAME=@rollback-staged-running-test; host_snapshot_unmount_scratch() { return 0; }; _rc=0; host_snapshot_restore_preserved_root_chained \"$sandbox/top\" \"@rollback-before-test\" \"@rollback-failed-test\" \"375\" || _rc=\$?; printf 'HOST_CHAINED_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_CHAINED_RC=0' <<<"$host_chained_a" \
+    || { echo 'FAIL: the healthy host chained restore did not report restored' >&2; printf '%s\n' "$host_chained_a" >&2; exit 1; }
+grep -Fq 'msg:host-rollback-original-restored' <<<"$host_chained_a" \
+    || { echo 'FAIL: the healthy host chained restore lacks the restored message' >&2; printf '%s\n' "$host_chained_a" >&2; exit 1; }
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the host chained restore did not move the store back into the restored root' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@rollback-failed-test/.snapshots" ]] \
+    || { echo 'FAIL: the host chained restore left the store in the tombstone' >&2; exit 1; }
+[[ -f "$sandbox/top/@rollback-staged-running-test/etc/os-release" ]] \
+    || { echo 'FAIL: the host chained restore did not move the running root back to its staging name' >&2; exit 1; }
+
+build_host_chained_fixture
+: > "$sandbox/commands.log"
+host_chained_b="$(run_harness "mkdir -p \"$sandbox/session\"; SESSION_LOG=\"$sandbox/session/session.log\"; SNAPSHOT_ROOT_NAME=@; SNAPSHOT_STAGED_RUNNING_NAME=@rollback-staged-running-test; host_snapshot_unmount_scratch() { return 0; }; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@/.snapshots\"; _rc=0; host_snapshot_restore_preserved_root_chained \"$sandbox/top\" \"@rollback-before-test\" \"@rollback-failed-test\" \"375\" || _rc=\$?; printf 'HOST_CHAINED_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_CHAINED_RC=1' <<<"$host_chained_b" \
+    || { echo 'FAIL: the degraded host chained restore reported restored (HOST_CHAINED_RC=1 expected)' >&2; printf '%s\n' "$host_chained_b" >&2; exit 1; }
+grep -Fq 'msg:host-rollback-cannot-move-snapshots' <<<"$host_chained_b" \
+    || { echo 'FAIL: the degraded host chained restore lacks the named move-back failure' >&2; printf '%s\n' "$host_chained_b" >&2; exit 1; }
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded host chained restore lost the store' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@rollback-failed-test" ]] \
+    || { echo 'FAIL: the degraded host chained restore still ran the renames' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 4h. F15-F (the HOST home restore's pre-rename three-way): A: the healthy
+#     move-back + renames; B: a degraded show fails closed with the named
+#     failure BEFORE any rename.
+# ---------------------------------------------------------------------------
+build_host_home_restore_fixture() {
+    rm -rf "$sandbox/top"
+    mkdir -p "$sandbox/top/@home-rollback-before-test/etc" "$sandbox/top/@home/etc" \
+        "$sandbox/top/@home/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Preserved Home"\n' > "$sandbox/top/@home-rollback-before-test/etc/os-release"
+    : > "$sandbox/top/@home-rollback-before-test/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Failed Candidate Home"\n' > "$sandbox/top/@home/etc/os-release"
+    : > "$sandbox/top/@home/.snapshots/1/info.xml"
+}
+
+build_host_home_restore_fixture
+: > "$sandbox/commands.log"
+host_home_restore_a="$(run_harness "mkdir -p \"$sandbox/session\"; SESSION_LOG=\"$sandbox/session/session.log\"; SNAPSHOT_HOME_NAME=@home; FAKE_HOME_FSTAB_SUBVOL=@home; _rc=0; host_snapshot_restore_preserved_home \"$sandbox/top\" \"@home-rollback-before-test\" \"@home-rollback-failed-test\" || _rc=\$?; printf 'HOST_HOME_RESTORE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_HOME_RESTORE_RC=0' <<<"$host_home_restore_a" \
+    || { echo 'FAIL: the healthy host home restore did not report restored' >&2; printf '%s\n' "$host_home_restore_a" >&2; exit 1; }
+grep -Fq 'msg:home-rollback-original-restored' <<<"$host_home_restore_a" \
+    || { echo 'FAIL: the healthy host home restore lacks the restored message' >&2; printf '%s\n' "$host_home_restore_a" >&2; exit 1; }
+[[ -f "$sandbox/top/@home/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the host home restore did not move the store back into the restored home' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@home-rollback-failed-test/.snapshots" ]] \
+    || { echo 'FAIL: the host home restore left the store in the home tombstone' >&2; exit 1; }
+
+build_host_home_restore_fixture
+: > "$sandbox/commands.log"
+host_home_restore_b="$(run_harness "mkdir -p \"$sandbox/session\"; SESSION_LOG=\"$sandbox/session/session.log\"; SNAPSHOT_HOME_NAME=@home; FAKE_HOME_FSTAB_SUBVOL=@home; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@home/.snapshots\"; _rc=0; host_snapshot_restore_preserved_home \"$sandbox/top\" \"@home-rollback-before-test\" \"@home-rollback-failed-test\" || _rc=\$?; printf 'HOST_HOME_RESTORE_RC=%s\n' \"\$_rc\"")"
+grep -Fqx 'HOST_HOME_RESTORE_RC=1' <<<"$host_home_restore_b" \
+    || { echo 'FAIL: the degraded host home restore reported restored (HOST_HOME_RESTORE_RC=1 expected)' >&2; printf '%s\n' "$host_home_restore_b" >&2; exit 1; }
+grep -Fq 'msg:home-rollback-cannot-move-snapshots' <<<"$host_home_restore_b" \
+    || { echo 'FAIL: the degraded host home restore lacks the named move-back failure' >&2; printf '%s\n' "$host_home_restore_b" >&2; exit 1; }
+[[ -f "$sandbox/top/@home/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the degraded host home restore lost the store' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@home-rollback-failed-test" ]] \
+    || { echo 'FAIL: the degraded host home restore still ran the renames' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 4i. F15 (the home plan-body nested-detection probe's honest cannot-verify):
+#     a degraded show (126) on the home store path must NOT classify the
+#     store as living OUTSIDE the home — the plan names the re-verification.
+# ---------------------------------------------------------------------------
+build_home_host_fixture
+home_plan_cv="$(run_harness "$home_rollback_env; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@home/.snapshots\"; run_host_snapshots plan --scope home 2")"
+grep -Fq 'PLAN_OK=1' <<<"$home_plan_cv" \
+    || { echo 'FAIL: the cannot-verify home plan did not pass' >&2; printf '%s\n' "$home_plan_cv" >&2; exit 1; }
+grep -Fq "The home snapshot store's location could not be verified" <<<"$home_plan_cv" \
+    || { echo 'FAIL: the degraded home plan lacks the honest cannot-verify store line' >&2; printf '%s\n' "$home_plan_cv" >&2; exit 1; }
+if grep -Fq 'lives OUTSIDE' <<<"$home_plan_cv"; then
+    echo 'FAIL: the degraded home plan still lies that the store lives OUTSIDE' >&2
+    printf '%s\n' "$home_plan_cv" >&2
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# 4j. F15 (the target home plan's honest cannot-verify, the target twin).
+# ---------------------------------------------------------------------------
+build_target_home_fixture
+target_home_plan_cv="$(run_target_snapshot_harness "$target_code
+$target_home_env; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@home/.snapshots\"; run_snapshots plan --scope home 2")"
+grep -Fq 'PLAN_OK=1' <<<"$target_home_plan_cv" \
+    || { echo 'FAIL: the cannot-verify target home plan did not pass' >&2; printf '%s\n' "$target_home_plan_cv" >&2; exit 1; }
+grep -Fq "The home snapshot store's location could not be verified" <<<"$target_home_plan_cv" \
+    || { echo 'FAIL: the degraded target home plan lacks the honest cannot-verify store line' >&2; printf '%s\n' "$target_home_plan_cv" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 4k. F15 (the target home TRANSACTION's nested-detection probe): a degraded
+#     show must fail the transaction closed BEFORE the preserve — /home
+#     untouched, the candidate deleted, the named tool-side reason.
+# ---------------------------------------------------------------------------
+build_target_home_fixture
+: > "$sandbox/commands.log"
+if target_home_cv="$(run_target_snapshot_harness "$target_code
+$target_home_env; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@home/.snapshots\"; run_snapshots rollback --scope home 2" 2>&1)"; then
+    echo 'FAIL: the cannot-verify target home rollback reported success' >&2
+    printf '%s\n' "$target_home_cv" >&2
+    exit 1
+fi
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$target_home_cv" \
+    || { echo 'FAIL: the cannot-verify target home rollback lacks the named tool-side reason' >&2; printf '%s\n' "$target_home_cv" >&2; exit 1; }
+grep -Fq '/home was not changed.' <<<"$target_home_cv" \
+    || { echo 'FAIL: the cannot-verify target home rollback lacks the untouched-/home evidence' >&2; printf '%s\n' "$target_home_cv" >&2; exit 1; }
+[[ -f "$sandbox/top/@home/.snapshots/2/info.xml" ]] \
+    || { echo 'FAIL: the cannot-verify target home rollback disturbed the live home store' >&2; exit 1; }
+if find "$sandbox/top" -maxdepth 1 -name '@home-rollback-*' | grep -q .; then
+    echo 'FAIL: the cannot-verify target home rollback left staging names behind' >&2
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# 4l. F15 (the HOST home TRANSACTION's nested-detection probe): the same
+#     fail-closed shape, the host twin.
+# ---------------------------------------------------------------------------
+build_home_host_fixture
+: > "$sandbox/commands.log"
+if host_home_cv="$(run_harness "$home_rollback_env; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@home/.snapshots\"; run_host_snapshots rollback --scope home 2" 2>&1)"; then
+    echo 'FAIL: the cannot-verify host home rollback reported success' >&2
+    printf '%s\n' "$host_home_cv" >&2
+    exit 1
+fi
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$host_home_cv" \
+    || { echo 'FAIL: the cannot-verify host home rollback lacks the named tool-side reason' >&2; printf '%s\n' "$host_home_cv" >&2; exit 1; }
+grep -Fq '/home was not changed.' <<<"$host_home_cv" \
+    || { echo 'FAIL: the cannot-verify host home rollback lacks the untouched-/home evidence' >&2; printf '%s\n' "$host_home_cv" >&2; exit 1; }
+[[ -f "$sandbox/top/@home/.snapshots/2/info.xml" ]] \
+    || { echo 'FAIL: the cannot-verify host home rollback disturbed the live home store' >&2; exit 1; }
+if find "$sandbox/top" -maxdepth 1 -name '@home-rollback-*' | grep -q .; then
+    echo 'FAIL: the cannot-verify host home rollback left staging names behind' >&2
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# 4m. F15-R (the routed root-twin, the TARGET probe's empty-vs-degraded
+#     discrimination): `snapshot_nested_snapshots_child` gets the three-way
+#     list contract.  A0: a clean EMPTY enumeration is the proven-absent
+#     verdict (rc 1); A1: a clean enumeration listing the nested child is
+#     proven-present (rc 0); B: a DEGRADED list (126) is the cannot-verify
+#     class (rc 2) — never a proven-empty classification.
+# ---------------------------------------------------------------------------
+build_nested_probe_fixture() {
+    rm -rf "$sandbox/preserved-top"
+    mkdir -p "$sandbox/preserved-top/@/etc" "$sandbox/preserved-top/@/.snapshots/1/snapshot"
+    printf 'ID=test\nPRETTY_NAME="Probe Root"\n' > "$sandbox/preserved-top/@/etc/os-release"
+    : > "$sandbox/preserved-top/@/.snapshots/1/info.xml"
+}
+
+build_nested_probe_fixture
+nested_probe_a0="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+SNAPSHOT_TOP="$SANDBOX/preserved-top"
+_rc=0
+snapshot_nested_snapshots_child || _rc=$?
+printf "PROBE_RC=%s\n" "$_rc"')"
+grep -Fqx 'PROBE_RC=1' <<<"$nested_probe_a0" \
+    || { echo 'FAIL: a clean empty enumeration was not classified proven-absent' >&2; printf '%s\n' "$nested_probe_a0" >&2; exit 1; }
+
+build_nested_probe_fixture
+nested_probe_a1="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+SNAPSHOT_TOP="$SANDBOX/preserved-top"
+export FAKE_BTRFS_SUBVOLUME_LIST="ID 200 gen 1 top level 5 path @/.snapshots"
+_rc=0
+snapshot_nested_snapshots_child || _rc=$?
+printf "PROBE_RC=%s\n" "$_rc"')"
+grep -Fqx 'PROBE_RC=0' <<<"$nested_probe_a1" \
+    || { echo 'FAIL: a clean enumeration listing the nested child was not classified proven-present' >&2; printf '%s\n' "$nested_probe_a1" >&2; exit 1; }
+
+build_nested_probe_fixture
+nested_probe_b="$(run_preserved_root_harness 'SNAPSHOT_ROOT_NAME=@
+SNAPSHOT_TOP="$SANDBOX/preserved-top"
+export FAKE_BTRFS_LIST_DEGRADED_PATHS="$SANDBOX/preserved-top"
+_rc=0
+snapshot_nested_snapshots_child || _rc=$?
+printf "PROBE_RC=%s\n" "$_rc"')"
+grep -Fqx 'PROBE_RC=2' <<<"$nested_probe_b" \
+    || { echo 'FAIL: a degraded list was not classified cannot-verify' >&2; printf '%s\n' "$nested_probe_b" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 4n. F15-R (the HOST probe's empty-vs-degraded discrimination): the running
+#     view (-o /) and the mounted-top view both carry the three-way, and the
+#     shared producer propagates rc 2 through the other-nested-children
+#     probe.
+# ---------------------------------------------------------------------------
+host_probe_a0="$(run_safe_set_harness '_rc=0; host_snapshot_nested_snapshots_child || _rc=$?; printf "PROBE_RC=%s\n" "$_rc"')"
+grep -Fqx 'PROBE_RC=1' <<<"$host_probe_a0" \
+    || { echo 'FAIL: the host clean-empty enumeration was not classified proven-absent' >&2; printf '%s\n' "$host_probe_a0" >&2; exit 1; }
+host_probe_a1="$(FAKE_SUBVOLUME_LIST=$'ID 256 gen 1 top level 5 path @/.snapshots' \
+    run_safe_set_harness '_rc=0; host_snapshot_nested_snapshots_child || _rc=$?; printf "PROBE_RC=%s\n" "$_rc"')"
+grep -Fqx 'PROBE_RC=0' <<<"$host_probe_a1" \
+    || { echo 'FAIL: the host clean enumeration listing the nested child was not classified proven-present' >&2; printf '%s\n' "$host_probe_a1" >&2; exit 1; }
+host_probe_b="$(FAKE_BTRFS_LIST_RC=126 \
+    run_safe_set_harness '_rc=0; host_snapshot_nested_snapshots_child || _rc=$?; printf "PROBE_RC=%s\n" "$_rc"')"
+grep -Fqx 'PROBE_RC=2' <<<"$host_probe_b" \
+    || { echo 'FAIL: the host degraded list was not classified cannot-verify' >&2; printf '%s\n' "$host_probe_b" >&2; exit 1; }
+host_probe_a1_top="$(FAKE_SUBVOLUME_LIST=$'ID 256 gen 1 top level 5 path @/.snapshots' \
+    run_safe_set_harness 'SNAPSHOT_TOP="'"$sandbox/top"'"; host_snapshot_staged_state() { return 1; }; _rc=0; host_snapshot_nested_snapshots_child || _rc=$?; printf "PROBE_RC=%s\n" "$_rc"')"
+grep -Fqx 'PROBE_RC=0' <<<"$host_probe_a1_top" \
+    || { echo 'FAIL: the host mounted-top enumeration listing the nested child was not classified proven-present' >&2; printf '%s\n' "$host_probe_a1_top" >&2; exit 1; }
+host_probe_b_top="$(FAKE_BTRFS_LIST_RC=126 \
+    run_safe_set_harness 'SNAPSHOT_TOP="'"$sandbox/top"'"; host_snapshot_staged_state() { return 1; }; _rc=0; host_snapshot_nested_snapshots_child || _rc=$?; printf "PROBE_RC=%s\n" "$_rc"')"
+grep -Fqx 'PROBE_RC=2' <<<"$host_probe_b_top" \
+    || { echo 'FAIL: the host mounted-top degraded list was not classified cannot-verify' >&2; printf '%s\n' "$host_probe_b_top" >&2; exit 1; }
+# The other-nested-children probe propagates the same class.
+other_cv="$(FAKE_BTRFS_LIST_RC=126 \
+    run_safe_set_harness '_rc=0; host_snapshot_other_nested_children || _rc=$?; printf "OTHER_RC=%s\n" "$_rc"')"
+grep -Fqx 'OTHER_RC=2' <<<"$other_cv" \
+    || { echo 'FAIL: the degraded other-nested-children enumeration was not propagated as cannot-verify' >&2; printf '%s\n' "$other_cv" >&2; exit 1; }
+other_a="$(FAKE_SUBVOLUME_LIST=$'ID 256 gen 1 top level 5 path @/.snapshots\nID 259 gen 1 top level 5 path @/data' \
+    run_safe_set_harness '_rc=0; host_snapshot_other_nested_children || _rc=$?; printf "OTHER_RC=%s\n" "$_rc"')"
+if ! grep -Fqx 'OTHER_RC=0' <<<"$other_a" || ! grep -Fq '@/data' <<<"$other_a"; then
+    echo 'FAIL: the clean other-nested-children enumeration did not report the foreign child' >&2
+    printf '%s\n' "$other_a" >&2
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# 4o. F15-R (the consumer fail-closed + the honest lines): the two ROOT
+#     transactions refuse BEFORE any mutation on the cannot-verify verdict;
+#     the plan/inspect/evidence lines name it; the plan's other-children
+#     refusal and the capability gate fail closed.
+# ---------------------------------------------------------------------------
+build_nested_fixture
+: > "$sandbox/commands.log"
+if host_root_cv="$(run_harness 'FAKE_NESTED_SNAPSHOTS_RC=2; run_host_snapshots rollback 1' 2>&1)"; then
+    echo 'FAIL: the cannot-verify host root rollback reported success' >&2
+    printf '%s\n' "$host_root_cv" >&2
+    exit 1
+fi
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$host_root_cv" \
+    || { echo 'FAIL: the cannot-verify host root rollback lacks the named tool-side reason' >&2; printf '%s\n' "$host_root_cv" >&2; exit 1; }
+grep -Fq 'nothing was changed.' <<<"$host_root_cv" \
+    || { echo 'FAIL: the cannot-verify host root rollback lacks the untouched-state evidence' >&2; printf '%s\n' "$host_root_cv" >&2; exit 1; }
+grep -Fq 'Nested @/.snapshots child subvolume: could not be verified (the btrfs tool failed); the rollback re-verifies it before the swap.' <<<"$host_root_cv" \
+    || { echo 'FAIL: the cannot-verify host root plan lacks the honest nested-child line' >&2; printf '%s\n' "$host_root_cv" >&2; exit 1; }
+if find "$sandbox/top" -maxdepth 1 -name '@rollback-*' | grep -q .; then
+    echo 'FAIL: the cannot-verify host root rollback left staging names behind' >&2
+    exit 1
+fi
+
+build_damaged_target_fixture
+: > "$sandbox/commands.log"
+if target_root_cv="$(run_target_snapshot_harness "$target_code
+export FAKE_SUBVOL_LIST_DEGRADED_PATHS=\"$sandbox/top\"
+run_snapshots rollback 1" 2>&1)"; then
+    echo 'FAIL: the cannot-verify target root rollback reported success' >&2
+    printf '%s\n' "$target_root_cv" >&2
+    exit 1
+fi
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$target_root_cv" \
+    || { echo 'FAIL: the cannot-verify target root rollback lacks the named tool-side reason' >&2; printf '%s\n' "$target_root_cv" >&2; exit 1; }
+grep -Fq 'nothing was changed.' <<<"$target_root_cv" \
+    || { echo 'FAIL: the cannot-verify target root rollback lacks the untouched-state evidence' >&2; printf '%s\n' "$target_root_cv" >&2; exit 1; }
+if grep -Fq 'ROLLBACK_RESULT=SUCCESS' <<<"$target_root_cv"; then
+    echo 'FAIL: the cannot-verify target root rollback emitted the SUCCESS marker' >&2
+    exit 1
+fi
+if find "$sandbox/top" -maxdepth 1 -name '@rollback-*' | grep -q .; then
+    echo 'FAIL: the cannot-verify target root rollback left staging names behind' >&2
+    exit 1
+fi
+
+# The target plan's honest nested-child line (PLAN_OK still emitted — the
+# transaction is what fails closed).
+build_damaged_target_fixture
+: > "$sandbox/commands.log"
+target_plan_cv="$(run_target_snapshot_harness "$target_code
+export FAKE_SUBVOL_LIST_DEGRADED_PATHS=\"$sandbox/top\"
+run_snapshots plan 1")"
+grep -Fq 'PLAN_OK=1' <<<"$target_plan_cv" \
+    || { echo 'FAIL: the cannot-verify target root plan did not pass' >&2; printf '%s\n' "$target_plan_cv" >&2; exit 1; }
+grep -Fq 'Nested @/.snapshots child subvolume: could not be verified (the btrfs tool failed); the rollback re-verifies it before the swap.' <<<"$target_plan_cv" \
+    || { echo 'FAIL: the degraded target root plan lacks the honest nested-child line' >&2; printf '%s\n' "$target_plan_cv" >&2; exit 1; }
+
+# The host plan's other-children refusal fails closed on the degraded list.
+build_nested_fixture
+: > "$sandbox/commands.log"
+if host_plan_cv="$(run_harness "FAKE_NESTED_CHILD_RC=2; run_host_snapshots plan 1" 2>&1)"; then
+    echo 'FAIL: the cannot-verify host plan (other children) was accepted' >&2
+    printf '%s\n' "$host_plan_cv" >&2
+    exit 1
+fi
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$host_plan_cv" \
+    || { echo 'FAIL: the cannot-verify host plan lacks the named tool-side reason' >&2; printf '%s\n' "$host_plan_cv" >&2; exit 1; }
+grep -Fq 'cannot verify the root'"'"'s nested-child state' <<<"$host_plan_cv" \
+    || { echo 'FAIL: the cannot-verify host plan lacks the nested-child refusal wording' >&2; printf '%s\n' "$host_plan_cv" >&2; exit 1; }
+if grep -Fq 'PLAN_OK=1' <<<"$host_plan_cv"; then
+    echo 'FAIL: the cannot-verify host plan emitted PLAN_OK=1' >&2
+    exit 1
+fi
+
+# The capability gate refuses with the tool-side reason on the degraded list.
+cap_cv="$(FAKE_BTRFS_LIST_RC=126 run_safe_set_harness 'host_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+grep -Fq 'reason:btrfs-tool-cannot-execute' <<<"$cap_cv" \
+    || { echo 'FAIL: the degraded capability gate did not refuse with the tool-side reason' >&2; printf '%s\n' "$cap_cv" >&2; exit 1; }
+
+# The evidence line and the inspect line name the cannot-verify state.
+ev_a="$(FAKE_SUBVOLUME_LIST=$'ID 256 gen 1 top level 5 path @/.snapshots' \
+    run_safe_set_harness 'host_snapshot_rollback_evidence')"
+grep -Fq '@/.snapshots (nested; migration supported)' <<<"$ev_a" \
+    || { echo 'FAIL: the clean evidence line lost the nested label' >&2; printf '%s\n' "$ev_a" >&2; exit 1; }
+ev_b="$(FAKE_BTRFS_LIST_RC=126 run_safe_set_harness 'host_snapshot_rollback_evidence')"
+grep -Fq '@/.snapshots (nested state could not be verified)' <<<"$ev_b" \
+    || { echo 'FAIL: the degraded evidence line lacks the unverifiable label' >&2; printf '%s\n' "$ev_b" >&2; exit 1; }
+inspect_a="$(FAKE_SUBVOLUME_LIST=$'ID 256 gen 1 top level 5 path @/.snapshots' \
+    run_safe_set_harness 'host_snapshot_resolve_target() { printf "/some/snap\n"; }; host_inspect_snapshot some-name' 2>&1 || true)"
+grep -Fq 'Nested @/.snapshots child subvolume: present (migrated into the promoted @)' <<<"$inspect_a" \
+    || { echo 'FAIL: the clean inspect lost the nested-child present line' >&2; printf '%s\n' "$inspect_a" >&2; exit 1; }
+inspect_b="$(FAKE_BTRFS_LIST_RC=126 \
+    run_safe_set_harness 'host_snapshot_resolve_target() { printf "/some/snap\n"; }; host_inspect_snapshot some-name' 2>&1 || true)"
+grep -Fq 'Nested @/.snapshots child subvolume: could not be verified (the btrfs tool failed)' <<<"$inspect_b" \
+    || { echo 'FAIL: the degraded inspect lacks the honest cannot-verify line' >&2; printf '%s\n' "$inspect_b" >&2; exit 1; }
 
 echo "PASS: host snapshot rollback helper contract is wired, fail-closed and transactional."
