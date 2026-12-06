@@ -15369,6 +15369,71 @@ snapshot_config_file_ok()
     return 0
 }
 
+# Round 230 (ITEM ...): the ROOT store-state single-truth probe — the
+# SNAPSHOT_HOME_INVENTORY_STATE-class facts for the ROOT store: the config
+# present / the store present-or-missing, probed READ-ONLY from the scope's
+# own files (never the recovery host's: in target mode with no mounted
+# root the state is `unknown`, never a host read).  $1 = the scope root
+# prefix ("" = the running host, "$TARGET_ROOT" = the mounted repair
+# target).  Prints ok / the named reason / unknown; never fails.
+snapshot_root_store_state()
+{
+    local root="$1"
+    if (( RUNNING_HOST_MODE == 1 )); then
+        :
+    elif [[ -z "$root" || ! -d "$root" ]]; then
+        printf 'unknown\n'
+        return 0
+    fi
+    if ! snapshot_config_file_ok "$root"; then
+        printf 'reason:no-snapper-root-config\n'
+        return 0
+    fi
+    if [[ -e "$root/.snapshots" ]]; then
+        printf 'ok\n'
+    else
+        printf 'reason:no-snapshot-store\n'
+    fi
+    return 0
+}
+
+# Round 230 (ITEM ...): the HOME store-state twin — the home config/store
+# facts surfaced on the diagnostic evidence line (the same vocabulary the
+# list's SNAPSHOT_HOME_INVENTORY_STATE marker uses).  Host scope: the live
+# config gate + the live home-store path (works in a subshell — no global
+# reads).  Target scope: the resolved home-scope state from the caller-shell
+# probe (SNAPSHOT_HOME_STATE), with the probe's reason as the fallback for
+# the unresolved shapes.  $1 = the probe's reason (the capability line's
+# refusal) for the fallback arm.  Prints ok / the named reason / unknown;
+# never fails.
+snapshot_home_store_state()
+{
+    if (( RUNNING_HOST_MODE == 1 )); then
+        if ! home_snapshot_snapper_config_ok; then
+            printf 'reason:no-snapper-home-config\n'
+            return 0
+        fi
+        if host_home_store_path >/dev/null 2>&1; then
+            printf 'ok\n'
+        else
+            printf 'reason:no-home-snapshot-store\n'
+        fi
+        return 0
+    fi
+    case "${SNAPSHOT_HOME_STATE:-}" in
+        ok) printf 'ok\n' ;;
+        no-snapper-home-config) printf 'reason:no-snapper-home-config\n' ;;
+        home-config-name-unknown) printf 'reason:home-config-name-unknown\n' ;;
+        *)
+            case "${1:-}" in
+                reason:*) printf '%s\n' "$1" ;;
+                *) printf 'unknown\n' ;;
+            esac
+            ;;
+    esac
+    return 0
+}
+
 # Confirm the initial Snapper enablement over the shared PROMPT/ANSWER
 # session channel, BEFORE any mutation (the round-134 pattern): the read-only
 # preflights (Btrfs root, the config/store state) have already run and passed.
@@ -15532,6 +15597,112 @@ home_enable_side_channels()
     fi
 }
 
+# Round 230 (ITEM ...): the shared ROOT config/store mutation core — the
+# enable verbs' package-install + create-config / store-only steps with
+# their post-proofs, WITHOUT the CONFIRM, the first-snapshot step or the
+# change-status lines (the caller owns all three).  The enable verbs and
+# the manual create verbs (the create auto-enables the proven-missing
+# config/store through this same machinery) both reuse it.  $1 = the scope
+# root prefix ("" = the running host, "$TARGET_ROOT" = the mounted repair
+# target); chroot vs native dispatch follows RUNNING_HOST_MODE.  The
+# caller owns the promotion/mount state and the host command guard.
+snapshot_config_mutation_core()
+{
+    local root="$1" config_exists=false missing="" pkg rc
+    [[ -z "$root" || -d "$root" ]] \
+        || fail "snapshot_config_mutation_core: the scope root prefix is not usable."
+    missing="$(snapshot_enable_missing_packages)"
+    snapshot_config_file_ok "$root" && config_exists=true
+
+    # Step 1: the missing prerequisite packages through the guarded
+    # backends (simulation-first, fail-closed; the caller's CONFIRM
+    # authorized the complete flow).  Profiled here so the create verbs'
+    # auto-enable needs no separate backend probe.
+    if [[ -n "$missing" ]]; then
+        profile_target_backends
+        msg_log snapshot-enable-installing "$missing"
+        for pkg in $missing; do
+            guarded_install_one_package "$pkg" || true
+        done
+        if (( RUNNING_HOST_MODE == 1 )); then
+            command -v snapper >/dev/null 2>&1 \
+                || fail "snapper is still not installed on the running host after the guarded install; refusing to continue."
+            command -v btrfs >/dev/null 2>&1 \
+                || fail "btrfs is still not installed on the running host after the guarded install; refusing to continue."
+        else
+            target_has_executable /usr/sbin/snapper /usr/bin/snapper \
+                || fail "snapper is still not executable in the repair target after the guarded install; refusing to continue."
+            target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+                || fail "btrfs is still not executable in the repair target after the guarded install; refusing to continue."
+        fi
+    fi
+
+    # Step 2: the configuration and the store.  A proven existing config
+    # with a deleted store creates ONLY the missing .snapshots store with
+    # snapper's own naming (nested under the scope's root subvolume),
+    # never re-running create-config (which would fail on the existing
+    # config).
+    if [[ "$config_exists" == false ]]; then
+        msg_log snapshot-config-creating
+        set +e
+        if (( RUNNING_HOST_MODE == 1 )); then
+            run_host_command_isolated /usr/bin/env \
+                HOME=/root \
+                PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                LC_ALL=C \
+                snapper --no-dbus -c root create-config / 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        else
+            run_selected_chroot /usr/bin/env \
+                HOME=/root \
+                PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                LC_ALL=C \
+                snapper --no-dbus -c root create-config / 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        fi
+        rc=${PIPESTATUS[0]}
+        set -e
+        if (( RUNNING_HOST_MODE == 1 )); then
+            ((rc == 0)) || fail "snapper create-config failed with exit code $rc on the running host; the snapshot configuration was not created."
+            snapshot_config_file_ok "$root" \
+                || fail "Snapper reported success but the /etc/snapper/configs/root configuration file is not present; refusing to report success."
+            [[ -d "$root/.snapshots" ]] \
+                || fail "Snapper reported success but the .snapshots store was not created; refusing to report success."
+        else
+            ((rc == 0)) || fail "The target's snapper create-config failed with exit code $rc; the snapshot configuration was not created."
+            snapshot_config_file_ok "$root" \
+                || fail "Snapper reported success but the /etc/snapper/configs/root configuration file is not present; refusing to report success."
+            [[ -d "$root/.snapshots" ]] \
+                || fail "Snapper reported success but the .snapshots store was not created; refusing to report success."
+        fi
+    elif [[ ! -e "$root/.snapshots" ]] \
+        || { (( RUNNING_HOST_MODE == 1 )) && [[ -n "${FAKE_NO_RUNNING_STORE:-}" ]]; }; then
+        msg_log snapshot-store-creating
+        set +e
+        if (( RUNNING_HOST_MODE == 1 )); then
+            run_host_command_isolated /usr/bin/env \
+                HOME=/root \
+                PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                LC_ALL=C \
+                btrfs subvolume create /.snapshots 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        else
+            run_selected_chroot /usr/bin/env \
+                HOME=/root \
+                PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                LC_ALL=C \
+                btrfs subvolume create /.snapshots 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        fi
+        rc=${PIPESTATUS[0]}
+        set -e
+        if (( RUNNING_HOST_MODE == 1 )); then
+            ((rc == 0)) || fail "Creating the missing .snapshots store failed with exit code $rc on the running host; the store was not created."
+        else
+            ((rc == 0)) || fail "Creating the missing .snapshots store failed with exit code $rc; the store was not created."
+        fi
+        [[ -d "$root/.snapshots" ]] \
+            || fail "btrfs reported success but the .snapshots store was not created; refusing to report success."
+    fi
+    return 0
+}
+
 # enable-snapshot-config verb: the FULL snapshot enablement on the selected
 # repair target — install the missing prerequisite packages (snapper and/or
 # btrfs-progs when the target lacks them, through the guarded package
@@ -15559,10 +15730,6 @@ enable_snapshot_config()
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Snapper snapshot configuration requires a Btrfs root."
-
-    # The guarded package installs below dispatch through the detected
-    # backends (install_target_packages' profile), so profile them here too.
-    profile_target_backends
 
     missing="$(snapshot_enable_missing_packages)"
 
@@ -15600,56 +15767,9 @@ enable_snapshot_config()
 
     promote_target_rw
 
-    # Step 1: install the missing prerequisite packages through the guarded
-    # backends (simulation-first, fail-closed; the CONFIRM above authorized
-    # the complete flow).
-    if [[ -n "$missing" ]]; then
-        msg_log snapshot-enable-installing "$missing"
-        for pkg in $missing; do
-            guarded_install_one_package "$pkg" || true
-        done
-        target_has_executable /usr/sbin/snapper /usr/bin/snapper \
-            || fail "snapper is still not executable in the repair target after the guarded install; refusing to continue."
-        target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
-            || fail "btrfs is still not executable in the repair target after the guarded install; refusing to continue."
-    fi
-
-    # Step 2: the configuration and the store.  A proven existing config with
-    # a deleted store creates ONLY the missing .snapshots store with snapper's
-    # own naming (nested under the scope's root subvolume), never re-running
-    # create-config (which would fail on the existing config).
-    if [[ "$config_exists" == false ]]; then
-        msg_log snapshot-config-creating
-        set +e
-        run_selected_chroot /usr/bin/env \
-            HOME=/root \
-            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            LC_ALL=C \
-            snapper --no-dbus -c root create-config / 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
-        rc=${PIPESTATUS[0]}
-        set -e
-        ((rc == 0)) || fail "The target's snapper create-config failed with exit code $rc; the snapshot configuration was not created."
-
-        # Post-proof: snapper reported success — the config and the store must
-        # both be present or the success is refused.
-        snapshot_config_file_ok "$TARGET_ROOT" \
-            || fail "Snapper reported success but the /etc/snapper/configs/root configuration file is not present; refusing to report success."
-        [[ -d "$TARGET_ROOT/.snapshots" ]] \
-            || fail "Snapper reported success but the .snapshots store was not created; refusing to report success."
-    elif [[ ! -e "$TARGET_ROOT/.snapshots" ]]; then
-        msg_log snapshot-store-creating
-        set +e
-        run_selected_chroot /usr/bin/env \
-            HOME=/root \
-            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            LC_ALL=C \
-            btrfs subvolume create /.snapshots 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
-        rc=${PIPESTATUS[0]}
-        set -e
-        ((rc == 0)) || fail "Creating the missing .snapshots store failed with exit code $rc; the store was not created."
-        [[ -d "$TARGET_ROOT/.snapshots" ]] \
-            || fail "btrfs reported success but the .snapshots store was not created; refusing to report success."
-    fi
+    # Round 230: steps 1–2 (the packages + the config/store) run through the
+    # shared mutation core (the create verbs' auto-enable reuses it).
+    snapshot_config_mutation_core "$TARGET_ROOT"
 
     # Step 3: the FIRST snapshot — the enablement is complete only when the
     # store actually holds a snapshot the rollback can promote.
@@ -15694,10 +15814,6 @@ enable_host_snapshot_config()
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Snapper snapshot configuration requires a Btrfs root."
 
-    # The guarded package installs below dispatch through the detected
-    # backends (install_host_packages' profile), so profile them here too.
-    profile_target_backends
-
     missing="$(snapshot_enable_missing_packages)"
 
     # Proven existing config AND store AND at least one snapshot -> the honest
@@ -15735,50 +15851,9 @@ enable_host_snapshot_config()
         return 0
     fi
 
-    # Step 1: the missing prerequisite packages through the guarded backends.
-    if [[ -n "$missing" ]]; then
-        msg_log snapshot-enable-installing "$missing"
-        for pkg in $missing; do
-            guarded_install_one_package "$pkg" || true
-        done
-        command -v snapper >/dev/null 2>&1 \
-            || fail "snapper is still not installed on the running host after the guarded install; refusing to continue."
-        command -v btrfs >/dev/null 2>&1 \
-            || fail "btrfs is still not installed on the running host after the guarded install; refusing to continue."
-    fi
-
-    # Step 2: the configuration and the store (the round-142 store-only path
-    # when the config already exists).
-    if [[ "$config_exists" == false ]]; then
-        msg_log snapshot-config-creating
-        set +e
-        run_host_command_isolated /usr/bin/env \
-            HOME=/root \
-            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            LC_ALL=C \
-            snapper --no-dbus -c root create-config / 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
-        rc=${PIPESTATUS[0]}
-        set -e
-        ((rc == 0)) || fail "snapper create-config failed with exit code $rc on the running host; the snapshot configuration was not created."
-
-        snapshot_config_file_ok "" \
-            || fail "Snapper reported success but the /etc/snapper/configs/root configuration file is not present; refusing to report success."
-        [[ -d /.snapshots ]] \
-            || fail "Snapper reported success but the .snapshots store was not created; refusing to report success."
-    elif [[ ! -e /.snapshots ]]; then
-        msg_log snapshot-store-creating
-        set +e
-        run_host_command_isolated /usr/bin/env \
-            HOME=/root \
-            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            LC_ALL=C \
-            btrfs subvolume create /.snapshots 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
-        rc=${PIPESTATUS[0]}
-        set -e
-        ((rc == 0)) || fail "Creating the missing .snapshots store failed with exit code $rc on the running host; the store was not created."
-        [[ -d /.snapshots ]] \
-            || fail "btrfs reported success but the .snapshots store was not created; refusing to report success."
-    fi
+    # Step 1–2: the missing packages + the configuration/store run through
+    # the shared mutation core (the create verbs' auto-enable reuses it).
+    snapshot_config_mutation_core ""
 
     # Step 3: the FIRST snapshot.
     if [[ "$(snapshot_store_snapshot_count "")" -eq 0 ]]; then
@@ -15910,6 +15985,231 @@ home_enable_revert_partial()
     fi
 }
 
+# Round 230 (ITEM ...): the shared HOME-enablement PREFLIGHT ladder — the
+# enable verbs' /home-subvolume + name + store-name + config-state probes
+# with the honest refusals (the unenableable shapes: home-not-btrfs /
+# home-not-a-subvolume / home-config-name-unknown / home-fstab-entry-missing,
+# plus the snapper-running gate).  The manual home create's auto-enable
+# reuses it, so a create on a proven config-less/store-less /home enables
+# through EXACTLY the enable verb's own gates.  Sets the
+# HOME_ENABLE_HOME_NAME / HOME_ENABLE_STORE_NAME / HOME_ENABLE_CONFIG_EXISTS
+# / HOME_ENABLE_MISSING globals (the mutate core consumes them).  The
+# caller owns the scope preparation (prepare_target /
+# prepare_running_host).
+home_snapshot_enable_preflight()
+{
+    local feasible
+    HOME_ENABLE_HOME_NAME=""
+    HOME_ENABLE_STORE_NAME=""
+    HOME_ENABLE_CONFIG_EXISTS=false
+    HOME_ENABLE_MISSING="$(snapshot_enable_missing_packages)"
+
+    # The /home-subvolume preflight (the enable's own ladder — the config
+    # does not exist yet): the fstab + live-mount names must resolve and
+    # agree, and the name must be a REAL top-level subvolume.  The honest
+    # refusals name the Sparky ext4-home class and the no-separate-subvolume
+    # class.  (A caller that already resolved the store may have mounted
+    # the top level — never double-mount it.)
+    if [[ -z "${SNAPSHOT_TOP:-}" ]]; then
+        mount_snapshot_top
+    fi
+    if ! feasible="$(home_scope_snapshot_feasible)"; then
+        case "$feasible" in
+            home-not-btrfs)
+                if (( RUNNING_HOST_MODE == 1 )); then
+                    fail "$(reason home-not-btrfs). Host home snapshot configuration requires /home on the running host's Btrfs root filesystem."
+                else
+                    fail "$(reason home-not-btrfs). Snapper home snapshot configuration requires /home on the scope's Btrfs root filesystem."
+                fi
+                ;;
+            home-not-a-subvolume)
+                if (( RUNNING_HOST_MODE == 1 )); then
+                    fail "$(reason home-not-a-subvolume). Host home snapshot configuration requires /home to be a separate Btrfs subvolume."
+                else
+                    fail "$(reason home-not-a-subvolume). Snapper home snapshot configuration requires /home to be a separate Btrfs subvolume."
+                fi
+                ;;
+            home-config-name-unknown)
+                fail "$(reason home-config-name-unknown). The /home subvolume name could not be resolved."
+                ;;
+            *)
+                if (( RUNNING_HOST_MODE == 1 )); then
+                    fail "$(reason home-fstab-entry-missing). No btrfs /home fstab entry resolves on the running host."
+                else
+                    fail "$(reason home-fstab-entry-missing). No btrfs /home fstab entry resolves in this scope."
+                fi
+                ;;
+        esac
+    fi
+    HOME_ENABLE_HOME_NAME="$feasible"
+    SNAPSHOT_HOME_NAME="$feasible"
+    # The top-level SUBVOLUME proof (snapper create-config refuses a plain
+    # directory): the name must be a real subvolume on the mounted top
+    # level, never just an fstab entry.
+    btrfs subvolume show "$SNAPSHOT_TOP/$feasible" >/dev/null 2>&1 \
+        || { if (( RUNNING_HOST_MODE == 1 )); then
+                 fail "$(reason home-not-a-subvolume). Host home snapshot configuration requires /home to be a separate Btrfs subvolume."
+             else
+                 fail "$(reason home-not-a-subvolume). Snapper home snapshot configuration requires /home to be a separate Btrfs subvolume."
+             fi; }
+    HOME_ENABLE_STORE_NAME="$(snapshot_home_store_subvol_name "$feasible" 2>/dev/null)" \
+        || fail "$(reason home-config-name-unknown). The home store name could not be derived."
+    home_snapshot_snapper_config_ok && HOME_ENABLE_CONFIG_EXISTS=true
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+    return 0
+}
+
+# Round 230 (ITEM ...): the shared HOME-enablement MUTATION core — the
+# enable verbs' steps 1–4 (the missing packages, the create-config, the
+# store relocation to the top-level sibling, the fstab entry and the store
+# mount) with the internal partial-state reverts, WITHOUT the CONFIRM, the
+# first-snapshot step or the change-status lines.  Consumes the preflight
+# globals (HOME_ENABLE_HOME_NAME / HOME_ENABLE_STORE_NAME /
+# HOME_ENABLE_CONFIG_EXISTS / HOME_ENABLE_MISSING) and exposes the revert
+# bookkeeping (HOME_ENABLE_FSTAB_FILE / HOME_ENABLE_FSTAB_BACKUP /
+# HOME_ENABLE_CREATED_CONFIG / HOME_ENABLE_CREATED_STORE) so a caller can
+# revert on its OWN snapshot-step failure (the no-silent-partial contract).
+# The caller owns the promotion and the host command guard.
+home_snapshot_enable_mutate()
+{
+    local rc pkg nested_store store_mount fstab_file fstab_backup created_config created_store
+    created_config=false
+    created_store=false
+    HOME_ENABLE_CREATED_CONFIG=false
+    HOME_ENABLE_CREATED_STORE=false
+    HOME_ENABLE_FSTAB_FILE=""
+    HOME_ENABLE_FSTAB_BACKUP=""
+    local home_name="${HOME_ENABLE_HOME_NAME:?home preflight missing}" \
+        store_name="${HOME_ENABLE_STORE_NAME:?home preflight missing}" \
+        config_exists="${HOME_ENABLE_CONFIG_EXISTS:-false}"
+
+    # Step 1: the missing prerequisite packages through the guarded
+    # backends (simulation-first, fail-closed).
+    if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
+        profile_target_backends
+        msg_log snapshot-enable-installing "${HOME_ENABLE_MISSING}"
+        for pkg in ${HOME_ENABLE_MISSING}; do
+            guarded_install_one_package "$pkg" || true
+        done
+        if (( RUNNING_HOST_MODE == 1 )); then
+            command -v snapper >/dev/null 2>&1 \
+                || fail "snapper is still not installed on the running host after the guarded install; refusing to continue."
+            command -v btrfs >/dev/null 2>&1 \
+                || fail "btrfs is still not installed on the running host after the guarded install; refusing to continue."
+        else
+            target_has_executable /usr/sbin/snapper /usr/bin/snapper \
+                || fail "snapper is still not executable in the repair target after the guarded install; refusing to continue."
+            target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+                || fail "btrfs is still not executable in the repair target after the guarded install; refusing to continue."
+        fi
+    fi
+
+    # The fstab backup (the revert contract's base) before ANY fstab touch.
+    fstab_file="$(home_enable_fstab_file)"
+    fstab_backup="$SESSION_DIR/home-enable-fstab.backup"
+    cp -- "$fstab_file" "$fstab_backup" 2>/dev/null || fstab_backup=""
+    HOME_ENABLE_FSTAB_FILE="$fstab_file"
+    HOME_ENABLE_FSTAB_BACKUP="$fstab_backup"
+
+    # Step 2: the configuration through the scope's own snapper.
+    if [[ "$config_exists" == false ]]; then
+        msg_log home-enable-config-creating
+        set +e
+        if (( RUNNING_HOST_MODE == 1 )); then
+            run_host_command_isolated /usr/bin/env \
+                HOME=/root \
+                PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                LC_ALL=C \
+                snapper --no-dbus -c home create-config /home 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        else
+            run_selected_chroot /usr/bin/env \
+                HOME=/root \
+                PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                LC_ALL=C \
+                snapper --no-dbus -c home create-config /home 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        fi
+        rc=${PIPESTATUS[0]}
+        set -e
+        if (( rc != 0 )); then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            if (( RUNNING_HOST_MODE == 1 )); then
+                fail "snapper create-config -c home failed with exit code $rc on the running host; the home snapshot configuration was reverted."
+            else
+                fail "The target's snapper create-config -c home failed with exit code $rc; the home snapshot configuration was reverted."
+            fi
+        fi
+        created_config=true
+        HOME_ENABLE_CREATED_CONFIG=true
+        home_snapshot_snapper_config_ok \
+            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
+                 fail "Snapper reported success but the /etc/snapper/configs/home configuration file is not present; the home snapshot configuration was reverted."; }
+    fi
+
+    # Step 3: the store relocation (the D10 ruling) — snapper's create-config
+    # made the nested home store a NESTED subvolume (the store riding /home); the
+    # D10 location is the top-level sibling.  Delete the just-created empty
+    # nested child, create the sibling store, and point the fstab entry at
+    # it (the config-exists case never had a store and skips the delete).
+    # The top level was mounted READ-ONLY by mount_snapshot_top — remount it
+    # writable for the store creation (the same window the home rollback's
+    # transaction uses; the EXIT cleanup still releases it plain).
+    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
+    nested_store="$(home_enable_store_mount_path)"
+    if [[ "$created_config" == true ]] \
+        && btrfs subvolume show "$nested_store" >/dev/null 2>&1; then
+        if ! btrfs subvolume delete "$nested_store" 2>&1 | tee -a "$SESSION_LOG"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            if (( RUNNING_HOST_MODE == 1 )); then
+                fail "Deleting the just-created nested home snapshot store failed on the running host; the home snapshot configuration was reverted."
+            else
+                fail "Deleting the just-created nested home snapshot store failed; the home snapshot configuration was reverted."
+            fi
+        fi
+    fi
+    if ! btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1; then
+        msg_log home-enable-store-creating "$store_name"
+        if ! btrfs subvolume create "$SNAPSHOT_TOP/$store_name" 2>&1 | tee -a "$SESSION_LOG"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            if (( RUNNING_HOST_MODE == 1 )); then
+                fail "Creating the home snapshot store ${store_name} failed on the running host; the home snapshot configuration was reverted."
+            else
+                fail "Creating the home snapshot store ${store_name} failed; the home snapshot configuration was reverted."
+            fi
+        fi
+        created_store=true
+        HOME_ENABLE_CREATED_STORE=true
+        btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1 \
+            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
+                 fail "The home snapshot store ${store_name} was created but failed the subvolume check; the home snapshot configuration was reverted."; }
+    fi
+    msg_log home-enable-fstab-updating
+    if ! home_enable_fstab_write_store "$fstab_file" "$store_name" "$fstab_backup"; then
+        home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+        fail "The fstab home-store entry could not be written to name the sibling store; the home snapshot configuration was reverted."
+    fi
+
+    # Step 4: mount the sibling store at the /home store mountpoint (the
+    # repair chroot path / the live host path) so the scope's own snapper
+    # writes the snapshot into the store.  The mount is helper-owned (the
+    # EXIT cleanup detaches it with a plain non-lazy umount); from the next
+    # boot the fstab entry mounts it.
+    store_mount="$(home_enable_store_mount_path)"
+    mkdir -p -- "$store_mount" 2>/dev/null || true
+    if ! mountpoint -q "$store_mount" 2>/dev/null; then
+        if ! mount_recorded "$ROOT_DEVICE" "$store_mount" -o "rw,subvol=$store_name,nosuid,nodev"; then
+            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
+            if (( RUNNING_HOST_MODE == 1 )); then
+                fail "Mounting the home snapshot store failed on the running host; the home snapshot configuration was reverted."
+            else
+                fail "Mounting the home snapshot store failed; the home snapshot configuration was reverted."
+            fi
+        fi
+    fi
+    return 0
+}
+
 # The home enable's CONFIRM (the round-134 channel) — names the COMPLETE
 # enablement and the store location.  Without an interactive channel the
 # verb is itself the explicit intent (the round-134 no-channel rule).
@@ -15946,8 +16246,7 @@ confirm_home_snapshot_config_enable()
 # round-141/143 fail-closed rule).
 enable_home_snapshot_config()
 {
-    local fstype rc config_exists=false missing="" pkg home_name="" store_name="" \
-        nested_store="" fstab_file="" fstab_backup="" store_mount="" created_config=false created_store=false
+    local fstype rc
     (($# == 0)) || fail "enable-home-snapshot-config does not accept extra arguments."
     CURRENT_STAGE="enable home snapshot config"
     prepare_target ro
@@ -15955,61 +16254,36 @@ enable_home_snapshot_config()
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Snapper home snapshot configuration requires a Btrfs root."
-    profile_target_backends
 
-    missing="$(snapshot_enable_missing_packages)"
-
-    # The /home-subvolume preflight (the enable's own ladder — the config
-    # does not exist yet): the fstab + live-mount names must resolve and
-    # agree, and the name must be a REAL top-level subvolume.  The honest
-    # refusals name the Sparky ext4-home class and the no-separate-subvolume
-    # class.
-    mount_snapshot_top
-    if ! home_name="$(home_scope_snapshot_feasible)"; then
-        case "$home_name" in
-            home-not-btrfs) fail "$(reason home-not-btrfs). Snapper home snapshot configuration requires /home on the scope's Btrfs root filesystem." ;;
-            home-not-a-subvolume) fail "$(reason home-not-a-subvolume). Snapper home snapshot configuration requires /home to be a separate Btrfs subvolume." ;;
-            home-config-name-unknown) fail "$(reason home-config-name-unknown). The /home subvolume name could not be resolved." ;;
-            *) fail "$(reason home-fstab-entry-missing). No btrfs /home fstab entry resolves in this scope." ;;
-        esac
-    fi
-    SNAPSHOT_HOME_NAME="$home_name"
-    # The top-level SUBVOLUME proof (snapper create-config refuses a plain
-    # directory): the name must be a real subvolume on the mounted top
-    # level, never just an fstab entry.
-    btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1 \
-        || fail "$(reason home-not-a-subvolume). Snapper home snapshot configuration requires /home to be a separate Btrfs subvolume."
-    store_name="$(snapshot_home_store_subvol_name "$home_name" 2>/dev/null)" \
-        || fail "$(reason home-config-name-unknown). The home store name could not be derived."
-    home_snapshot_snapper_config_ok && config_exists=true
-    if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
-    fi
+    # Round 230: the shared preflight ladder (the /home-subvolume feasibility,
+    # the subvolume proof, the store-name derivation, the config state and
+    # the snapper-running gate).
+    home_snapshot_enable_preflight
 
     # The pre-existing state honesty: a proven config+store+snapshot state
     # reports the honest unchanged status; a pre-existing store WITHOUT a
     # config is never merged or rewritten.
-    if [[ "$config_exists" == true ]] \
-        && snapshot_home_store_base "$home_name" >/dev/null 2>&1 \
-        && [[ "$(home_store_snapshot_count "$home_name")" -ge 1 ]]; then
+    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]] \
+        && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1 \
+        && [[ "$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")" -ge 1 ]]; then
         repair_change_status enable-home-snapshot-config "unchanged|$(reason config-already-exists)"
         msg_log home-enable-already-exists
         return 0
     fi
-    if [[ "$config_exists" == false ]] \
-        && snapshot_home_store_base "$home_name" >/dev/null 2>&1; then
+    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == false ]] \
+        && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
         fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
     fi
 
     # The CONFIRM names the COMPLETE enablement (the round-134 channel).
     local enable_what="the /etc/snapper/configs/home configuration file, the home snapshot store (outside /home) and the first snapshot"
-    if [[ -n "$missing" ]]; then
-        enable_what="the missing prerequisite package(s) ($missing), $enable_what"
+    if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
+        enable_what="the missing prerequisite package(s) (${HOME_ENABLE_MISSING}), $enable_what"
     fi
-    if [[ "$config_exists" == true ]]; then
+    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]]; then
         enable_what="the missing home snapshot store and the first snapshot (the Snapper home configuration already exists)"
     fi
-    if ! confirm_home_snapshot_config_enable "$enable_what" "$store_name"; then
+    if ! confirm_home_snapshot_config_enable "$enable_what" "${HOME_ENABLE_STORE_NAME}"; then
         repair_change_status enable-home-snapshot-config "unchanged|$(reason snapshot-config-declined)"
         msg_log home-enable-declined
         return 0
@@ -16017,95 +16291,15 @@ enable_home_snapshot_config()
 
     promote_target_rw
 
-    # Step 1: the missing prerequisite packages through the guarded
-    # backends (simulation-first, fail-closed).
-    if [[ -n "$missing" ]]; then
-        msg_log snapshot-enable-installing "$missing"
-        for pkg in $missing; do
-            guarded_install_one_package "$pkg" || true
-        done
-        target_has_executable /usr/sbin/snapper /usr/bin/snapper \
-            || fail "snapper is still not executable in the repair target after the guarded install; refusing to continue."
-        target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
-            || fail "btrfs is still not executable in the repair target after the guarded install; refusing to continue."
-    fi
-
-    # The fstab backup (the revert contract's base) before ANY fstab touch.
-    fstab_file="$(home_enable_fstab_file)"
-    fstab_backup="$SESSION_DIR/home-enable-fstab.backup"
-    cp -- "$fstab_file" "$fstab_backup" 2>/dev/null || fstab_backup=""
-
-    # Step 2: the configuration through the target's own snapper.
-    if [[ "$config_exists" == false ]]; then
-        msg_log home-enable-config-creating
-        set +e
-        run_selected_chroot /usr/bin/env \
-            HOME=/root \
-            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            LC_ALL=C \
-            snapper --no-dbus -c home create-config /home 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
-        rc=${PIPESTATUS[0]}
-        set -e
-        if (( rc != 0 )); then
-            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-            fail "The target's snapper create-config -c home failed with exit code $rc; the home snapshot configuration was reverted."
-        fi
-        created_config=true
-        home_snapshot_snapper_config_ok \
-            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
-                 fail "Snapper reported success but the /etc/snapper/configs/home configuration file is not present; the home snapshot configuration was reverted."; }
-    fi
-
-    # Step 3: the store relocation (the D10 ruling) — snapper's create-config
-    # made the nested home store a NESTED subvolume (the store riding /home); the
-    # D10 location is the top-level sibling.  Delete the just-created empty
-    # nested child, create the sibling store, and point the fstab entry at
-    # it (the config-exists case never had a store and skips the delete).
-    # The top level was mounted READ-ONLY by mount_snapshot_top — remount it
-    # writable for the store creation (the same window the home rollback's
-    # transaction uses; the EXIT cleanup still releases it plain).
-    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
-    nested_store="$(home_enable_store_mount_path)"
-    if [[ "$created_config" == true ]] \
-        && btrfs subvolume show "$nested_store" >/dev/null 2>&1; then
-        if ! btrfs subvolume delete "$nested_store" 2>&1 | tee -a "$SESSION_LOG"; then
-            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-            fail "Deleting the just-created nested home snapshot store failed; the home snapshot configuration was reverted."
-        fi
-    fi
-    if ! btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1; then
-        msg_log home-enable-store-creating "$store_name"
-        if ! btrfs subvolume create "$SNAPSHOT_TOP/$store_name" 2>&1 | tee -a "$SESSION_LOG"; then
-            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-            fail "Creating the home snapshot store ${store_name} failed; the home snapshot configuration was reverted."
-        fi
-        created_store=true
-        btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1 \
-            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
-                 fail "The home snapshot store ${store_name} was created but failed the subvolume check; the home snapshot configuration was reverted."; }
-    fi
-    msg_log home-enable-fstab-updating
-    if ! home_enable_fstab_write_store "$fstab_file" "$store_name" "$fstab_backup"; then
-        home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-        fail "The fstab home-store entry could not be written to name the sibling store; the home snapshot configuration was reverted."
-    fi
-
-    # Step 4: mount the sibling store at the /home store mountpoint (the
-    # repair chroot path) so the target's own snapper writes the first snapshot into the
-    # store.  The mount is helper-owned (the EXIT cleanup detaches it with a
-    # plain non-lazy umount); at the target's next boot the fstab entry
-    # mounts it.
-    store_mount="$(home_enable_store_mount_path)"
-    mkdir -p -- "$store_mount" 2>/dev/null || true
-    if ! mountpoint -q "$store_mount" 2>/dev/null; then
-        if ! mount_recorded "$ROOT_DEVICE" "$store_mount" -o "rw,subvol=$store_name,nosuid,nodev"; then
-            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-            fail "Mounting the home snapshot store failed; the home snapshot configuration was reverted."
-        fi
-    fi
+    # Round 230: steps 1–4 (the packages + the config + the store relocation)
+    # run through the shared mutation core.
+    home_snapshot_enable_mutate
 
     # Step 5: the FIRST snapshot — the enablement is complete only when the
     # store actually holds a snapshot the rollback can promote.
+    local home_name="${HOME_ENABLE_HOME_NAME}" store_name="${HOME_ENABLE_STORE_NAME}" \
+        fstab_file="${HOME_ENABLE_FSTAB_FILE}" fstab_backup="${HOME_ENABLE_FSTAB_BACKUP}" \
+        created_config="${HOME_ENABLE_CREATED_CONFIG}" created_store="${HOME_ENABLE_CREATED_STORE}"
     if [[ "$(home_store_snapshot_count "$home_name")" -eq 0 ]]; then
         msg_log home-enable-first-snapshot-creating
         set +e
@@ -16135,8 +16329,7 @@ enable_home_snapshot_config()
 # the next boot; the session mount is helper-owned and released.
 enable_host_home_snapshot_config()
 {
-    local fstype rc config_exists=false missing="" pkg home_name="" store_name="" \
-        nested_store="" fstab_file="" fstab_backup="" store_mount="" created_config=false created_store=false
+    local fstype rc
     (($# == 0)) || fail "enable-host-home-snapshot-config does not accept extra arguments."
     CURRENT_STAGE="enable host home snapshot config"
     RUNNING_HOST_MODE=1
@@ -16145,143 +16338,47 @@ enable_host_home_snapshot_config()
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Host home snapshot configuration requires a Btrfs running host root."
-    profile_target_backends
 
-    missing="$(snapshot_enable_missing_packages)"
-
-    # The /home-subvolume preflight (the enable's own ladder — the config
-    # does not exist yet).
-    mount_snapshot_top
-    if ! home_name="$(home_scope_snapshot_feasible)"; then
-        case "$home_name" in
-            home-not-btrfs) fail "$(reason home-not-btrfs). Host home snapshot configuration requires /home on the running host's Btrfs root filesystem." ;;
-            home-not-a-subvolume) fail "$(reason home-not-a-subvolume). Host home snapshot configuration requires /home to be a separate Btrfs subvolume." ;;
-            home-config-name-unknown) fail "$(reason home-config-name-unknown). The /home subvolume name could not be resolved." ;;
-            *) fail "$(reason home-fstab-entry-missing). No btrfs /home fstab entry resolves on the running host." ;;
-        esac
-    fi
-    SNAPSHOT_HOME_NAME="$home_name"
-    # The top-level SUBVOLUME proof (the target verb's twin).
-    btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1 \
-        || fail "$(reason home-not-a-subvolume). Host home snapshot configuration requires /home to be a separate Btrfs subvolume."
-    store_name="$(snapshot_home_store_subvol_name "$home_name" 2>/dev/null)" \
-        || fail "$(reason home-config-name-unknown). The home store name could not be derived."
-    home_snapshot_snapper_config_ok && config_exists=true
-    if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
-    fi
+    # Round 230: the shared preflight ladder (the target verb's twin).
+    home_snapshot_enable_preflight
     ( host_package_manager_gate ) >/dev/null 2>&1 \
         || fail "A package manager or package-manager lock is active; refusing a concurrent host home snapshot enablement."
     prepare_host_command_guard
 
     # The pre-existing state honesty (the target verb's twin).
-    if [[ "$config_exists" == true ]] \
-        && snapshot_home_store_base "$home_name" >/dev/null 2>&1 \
-        && [[ "$(home_store_snapshot_count "$home_name")" -ge 1 ]]; then
+    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]] \
+        && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1 \
+        && [[ "$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")" -ge 1 ]]; then
         repair_change_status enable-host-home-snapshot-config "unchanged|$(reason config-already-exists)"
         msg_log home-enable-already-exists
         return 0
     fi
-    if [[ "$config_exists" == false ]] \
-        && snapshot_home_store_base "$home_name" >/dev/null 2>&1; then
+    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == false ]] \
+        && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
         fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
     fi
 
     # The CONFIRM names the COMPLETE enablement (the round-134 channel).
     local enable_what="the /etc/snapper/configs/home configuration file, the home snapshot store (outside /home) and the first snapshot"
-    if [[ -n "$missing" ]]; then
-        enable_what="the missing prerequisite package(s) ($missing), $enable_what"
+    if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
+        enable_what="the missing prerequisite package(s) (${HOME_ENABLE_MISSING}), $enable_what"
     fi
-    if [[ "$config_exists" == true ]]; then
+    if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]]; then
         enable_what="the missing home snapshot store and the first snapshot (the Snapper home configuration already exists)"
     fi
-    if ! confirm_home_snapshot_config_enable "$enable_what" "$store_name"; then
+    if ! confirm_home_snapshot_config_enable "$enable_what" "${HOME_ENABLE_STORE_NAME}"; then
         repair_change_status enable-host-home-snapshot-config "unchanged|$(reason snapshot-config-declined)"
         msg_log home-enable-declined
         return 0
     fi
 
-    # Step 1: the missing prerequisite packages through the guarded
-    # backends (simulation-first, fail-closed).
-    if [[ -n "$missing" ]]; then
-        msg_log snapshot-enable-installing "$missing"
-        for pkg in $missing; do
-            guarded_install_one_package "$pkg" || true
-        done
-        command -v snapper >/dev/null 2>&1 \
-            || fail "snapper is still not installed on the running host after the guarded install; refusing to continue."
-        command -v btrfs >/dev/null 2>&1 \
-            || fail "btrfs is still not installed on the running host after the guarded install; refusing to continue."
-    fi
-
-    # The fstab backup (the revert contract's base) before ANY fstab touch.
-    fstab_file="$(home_enable_fstab_file)"
-    fstab_backup="$SESSION_DIR/home-enable-fstab.backup"
-    cp -- "$fstab_file" "$fstab_backup" 2>/dev/null || fstab_backup=""
-
-    # Step 2: the configuration through the host's own snapper.
-    if [[ "$config_exists" == false ]]; then
-        msg_log home-enable-config-creating
-        set +e
-        run_host_command_isolated /usr/bin/env \
-            HOME=/root \
-            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            LC_ALL=C \
-            snapper --no-dbus -c home create-config /home 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
-        rc=${PIPESTATUS[0]}
-        set -e
-        if (( rc != 0 )); then
-            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-            fail "snapper create-config -c home failed with exit code $rc on the running host; the home snapshot configuration was reverted."
-        fi
-        created_config=true
-        home_snapshot_snapper_config_ok \
-            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
-                 fail "Snapper reported success but the /etc/snapper/configs/home configuration file is not present; the home snapshot configuration was reverted."; }
-    fi
-
-    # Step 3: the store relocation (the D10 ruling — the target verb's twin).
-    # The top level was mounted READ-ONLY by mount_snapshot_top — remount it
-    # writable for the store creation.
-    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
-    nested_store="$(home_enable_store_mount_path)"
-    if [[ "$created_config" == true ]] \
-        && btrfs subvolume show "$nested_store" >/dev/null 2>&1; then
-        if ! btrfs subvolume delete "$nested_store" 2>&1 | tee -a "$SESSION_LOG"; then
-            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-            fail "Deleting the just-created nested home snapshot store failed on the running host; the home snapshot configuration was reverted."
-        fi
-    fi
-    if ! btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1; then
-        msg_log home-enable-store-creating "$store_name"
-        if ! btrfs subvolume create "$SNAPSHOT_TOP/$store_name" 2>&1 | tee -a "$SESSION_LOG"; then
-            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-            fail "Creating the home snapshot store ${store_name} failed on the running host; the home snapshot configuration was reverted."
-        fi
-        created_store=true
-        btrfs subvolume show "$SNAPSHOT_TOP/$store_name" >/dev/null 2>&1 \
-            || { home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"; \
-                 fail "The home snapshot store ${store_name} was created but failed the subvolume check; the home snapshot configuration was reverted."; }
-    fi
-    msg_log home-enable-fstab-updating
-    if ! home_enable_fstab_write_store "$fstab_file" "$store_name" "$fstab_backup"; then
-        home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-        fail "The fstab home-store entry could not be written to name the sibling store; the home snapshot configuration was reverted."
-    fi
-
-    # Step 4: mount the sibling store at the live /home store mountpoint (the
-    # session-owned transaction mount; the fstab entry makes it permanent
-    # from the next boot).
-    store_mount="$(home_enable_store_mount_path)"
-    mkdir -p -- "$store_mount" 2>/dev/null || true
-    if ! mountpoint -q "$store_mount" 2>/dev/null; then
-        if ! mount_recorded "$ROOT_DEVICE" "$store_mount" -o "rw,subvol=$store_name,nosuid,nodev"; then
-            home_enable_revert_partial "$fstab_file" "$fstab_backup" "$store_name" "$created_store" "$created_config"
-            fail "Mounting the home snapshot store failed on the running host; the home snapshot configuration was reverted."
-        fi
-    fi
+    # Round 230: steps 1–4 run through the shared mutation core.
+    home_snapshot_enable_mutate
 
     # Step 5: the FIRST snapshot.
+    local home_name="${HOME_ENABLE_HOME_NAME}" store_name="${HOME_ENABLE_STORE_NAME}" \
+        fstab_file="${HOME_ENABLE_FSTAB_FILE}" fstab_backup="${HOME_ENABLE_FSTAB_BACKUP}" \
+        created_config="${HOME_ENABLE_CREATED_CONFIG}" created_store="${HOME_ENABLE_CREATED_STORE}"
     if [[ "$(home_store_snapshot_count "$home_name")" -eq 0 ]]; then
         msg_log home-enable-first-snapshot-creating
         set +e
@@ -31600,6 +31697,12 @@ diagnostic_repair_capabilities_modern()
             printf 'Host snapshot rollback: unavailable|%s\n' "$host_reason"
         fi
         printf 'Host snapshot rollback evidence: %s\n' "$(host_snapshot_rollback_evidence)"
+        # Round 230: the per-scope store-state single-truth lines — the ROOT
+        # store's config/store facts (the config present / the store
+        # present-or-missing) plus the HOME twin, both consumed by the manual
+        # create gates (the create auto-enables the missing config/store on
+        # the evidence, never on an assumption).
+        printf 'Host snapshot root store state: %s\n' "$(snapshot_root_store_state "")"
         # F5 B1 (D9): the SECOND snapshot capability row — the /home store's
         # own scope-qualified line.  The two stores carry independent states,
         # so the home line is never merged into the root line (one store's
@@ -31611,6 +31714,9 @@ diagnostic_repair_capabilities_modern()
             printf 'Host home snapshot rollback: unavailable|%s\n' "$host_reason"
         fi
         printf 'Host home snapshot rollback evidence: %s\n' "$(host_home_snapshot_rollback_evidence)"
+        # Round 230: the HOME store-state line (the ROOT line's twin — the
+        # config/store facts the home create gate consumes).
+        printf 'Host snapshot home store state: %s\n' "$(snapshot_home_store_state "$host_reason")"
         # D10: the home-style FULL-ENABLE side-channels for the /home row
         # (the round-146 root-row pattern: emitted in EVERY host state so the
         # Packages cell always names the complete derived set; the
@@ -31667,6 +31773,10 @@ diagnostic_repair_capabilities_modern()
             printf 'Snapshot rollback: unavailable|%s\n' "${TARGET_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
         fi
         printf 'Snapshot rollback evidence: %s\n' "$(target_snapshot_rollback_evidence)"
+        # Round 230: the ROOT store-state single-truth line (the host line's
+        # twin — the config/store facts the create gate consumes; the
+        # mounted-root probe above makes the config/store read possible).
+        printf 'Snapshot root store state: %s\n' "$(snapshot_root_store_state "${TARGET_ROOT:-}")"
         # F5 B1 (D9): the SECOND snapshot capability row — the /home store's
         # own scope-qualified line (the host-block pattern above).
         if target_home_snapshot_rollback_unavailable_reason; then
@@ -31675,6 +31785,10 @@ diagnostic_repair_capabilities_modern()
             printf 'Home snapshot rollback: unavailable|%s\n' "${TARGET_HOME_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
         fi
         printf 'Home snapshot rollback evidence: %s\n' "$(target_home_snapshot_rollback_evidence)"
+        # Round 230: the HOME store-state line (the ROOT line's twin; the
+        # caller-shell probe above resolved the home scope, so the state
+        # globals carry the facts).
+        printf 'Snapshot home store state: %s\n' "$(snapshot_home_store_state "${TARGET_HOME_SNAPSHOT_ROLLBACK_REASON:-}")"
         # D10: the home-style FULL-ENABLE side-channels for the /home row
         # (the host-row pattern above; emitted in EVERY target state).
         home_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
@@ -50303,7 +50417,7 @@ home_rollback_snapshot_target()
 # Target scope: create the manual snapshot in the selected repair target.
 create_snapshot_target()
 {
-    local fstype rc before=0 after=0
+    local fstype rc before=0 after=0 auto_enable=0 missing=""
     (($# == 0)) || fail "snapshots create does not accept extra arguments."
     CURRENT_STAGE="create target snapshot"
     prepare_target ro
@@ -50311,25 +50425,50 @@ create_snapshot_target()
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Snapshot creation requires a Btrfs repair root."
-    target_has_executable /usr/sbin/snapper /usr/bin/snapper \
-        || fail "$(reason missing-snapper). Snapper is the required snapshot producer; enable snapshot configuration (Boot capabilities) first."
-    target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
-        || fail "$(reason missing-btrfs-progs). Snapshot creation requires btrfs-progs."
-    snapshot_config_file_ok "$TARGET_ROOT" \
-        || fail "$(reason no-snapper-root-config). The Snapper root configuration does not exist; enable snapshot configuration (Boot capabilities) first."
-    [[ -d "$TARGET_ROOT/.snapshots" ]] \
-        || fail "$(reason no-snapshot-store). The .snapshots store does not exist; enable snapshot configuration (Boot capabilities) first."
-    before="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
-
-    # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
-    # preflights and BEFORE any mutation.
-    if ! confirm_snapshot_create; then
-        printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
-        msg_log snapshot-create-declined
-        return 0
+    # A pre-existing store WITHOUT a config is never merged or rewritten;
+    # refuse instead of disturbing it (the enable machinery's own refusal).
+    if [[ -e "$TARGET_ROOT/.snapshots" ]] && ! snapshot_config_file_ok "$TARGET_ROOT"; then
+        fail "$(reason snapshot-store-exists). The existing .snapshots store is left untouched; no automatic merge is attempted."
+    fi
+    # Round 230 (the auto-enable ruling): the config/store presence is
+    # PROBED read-only — the proven-missing config or store routes through
+    # the round-142/143 full-enable machinery BEFORE the snapshot (ONE
+    # CONFIRM names the combined flow; the missing prerequisite packages are
+    # part of it, the raw snapper failure on a missing store can never
+    # reach the user).  The unenableable shapes keep the named refusals.
+    if ! snapshot_config_file_ok "$TARGET_ROOT" || [[ ! -e "$TARGET_ROOT/.snapshots" ]]; then
+        auto_enable=1
     fi
 
-    promote_target_rw
+    local enable_what=""
+    if (( auto_enable == 1 )); then
+        enable_what="the initial Snapper root configuration and the .snapshots store"
+        missing="$(snapshot_enable_missing_packages)"
+        if [[ -n "$missing" ]]; then
+            enable_what="the missing prerequisite package(s) ($missing), $enable_what"
+        fi
+        if ! confirm_snapshot_create "$enable_what"; then
+            printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
+        promote_target_rw
+        snapshot_config_mutation_core "$TARGET_ROOT"
+    else
+        target_has_executable /usr/sbin/snapper /usr/bin/snapper \
+            || fail "$(reason missing-snapper). Snapper is the required snapshot producer; enable snapshot configuration (Boot capabilities) first."
+        target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+            || fail "$(reason missing-btrfs-progs). Snapshot creation requires btrfs-progs."
+        before="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
+        if ! confirm_snapshot_create; then
+            printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
+        promote_target_rw
+    fi
+
+    before="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
     set +e
     run_selected_chroot /usr/bin/env \
         HOME=/root \
@@ -50433,7 +50572,7 @@ create_snapshot_host_staged()
 
 create_snapshot_host()
 {
-    local fstype rc before=0 after=0 staged=0
+    local fstype rc before=0 after=0 staged=0 auto_enable=0 missing=""
     CURRENT_STAGE="create host snapshot"
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
@@ -50441,12 +50580,17 @@ create_snapshot_host()
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Host snapshot creation requires a Btrfs running host root."
-    command -v snapper >/dev/null 2>&1 \
-        || fail "$(reason missing-snapper). Snapper is the required snapshot producer; enable snapshot configuration (Boot capabilities) first."
-    command -v btrfs >/dev/null 2>&1 \
-        || fail "$(reason missing-btrfs-progs). Host snapshot creation requires btrfs-progs."
-    host_snapshot_snapper_config_ok \
-        || fail "$(reason no-snapper-root-config). No Snapper root configuration manages /; enable snapshot configuration (Boot capabilities) first."
+    # A pre-existing store WITHOUT a config is never merged or rewritten.
+    if [[ -e /.snapshots ]] && ! host_snapshot_snapper_config_ok; then
+        fail "$(reason snapshot-store-exists). The existing .snapshots store is left untouched; no automatic merge is attempted."
+    fi
+    # Round 230 (the auto-enable ruling): the config/store presence is
+    # PROBED read-only — a proven-missing config routes through the
+    # full-enable machinery before the snapshot (ONE CONFIRM names the
+    # combined flow).
+    if ! host_snapshot_snapper_config_ok; then
+        auto_enable=1
+    fi
     # Round 152.4 (ITEM 1): in the STAGED state the nested .snapshots store
     # was migrated into the promoted root by the rollback — the running
     # view's /.snapshots is gone BY DESIGN, so the store gate must resolve
@@ -50454,7 +50598,8 @@ create_snapshot_host()
     # and probe; when staged AND the promoted root carries the store, the
     # creation routes through the staged create below (a read-only btrfs
     # snapshot of the RUNNING root written into the active store).  Any
-    # other missing-store state keeps the honest refusal.
+    # other missing-store state (with an existing config) auto-enables the
+    # missing store through the shared machinery instead of refusing.
     if [[ -d /.snapshots && -z "${FAKE_NO_RUNNING_STORE:-}" ]]; then
         :
     else
@@ -50462,8 +50607,8 @@ create_snapshot_host()
         if host_snapshot_staged_state 2>/dev/null \
             && [[ -d "$SNAPSHOT_TOP/$SNAPSHOT_STAGED_PROMOTED_NAME/.snapshots" ]]; then
             staged=1
-        else
-            fail "$(reason no-snapshot-store). The /.snapshots store does not exist; enable snapshot configuration (Boot capabilities) first."
+        elif (( auto_enable == 0 )); then
+            auto_enable=1
         fi
     fi
     if pgrep -x snapper >/dev/null 2>&1; then
@@ -50476,17 +50621,34 @@ create_snapshot_host()
         create_snapshot_host_staged
         return 0
     fi
-    before="$(snapshot_store_snapshot_count "")"
-
-    prepare_host_command_guard
-
-    # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
-    # preflights and BEFORE any mutation.
-    if ! confirm_snapshot_create; then
-        printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
-        msg_log snapshot-create-declined
-        return 0
+    local enable_what=""
+    if (( auto_enable == 1 )); then
+        enable_what="the initial Snapper root configuration and the .snapshots store"
+        missing="$(snapshot_enable_missing_packages)"
+        if [[ -n "$missing" ]]; then
+            enable_what="the missing prerequisite package(s) ($missing), $enable_what"
+        fi
+        prepare_host_command_guard
+        if ! confirm_snapshot_create "$enable_what"; then
+            printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
+        snapshot_config_mutation_core ""
+    else
+        command -v snapper >/dev/null 2>&1 \
+            || fail "$(reason missing-snapper). Snapper is the required snapshot producer; enable snapshot configuration (Boot capabilities) first."
+        command -v btrfs >/dev/null 2>&1 \
+            || fail "$(reason missing-btrfs-progs). Host snapshot creation requires btrfs-progs."
+        before="$(snapshot_store_snapshot_count "")"
+        prepare_host_command_guard
+        if ! confirm_snapshot_create; then
+            printf 'SNAPSHOT_CREATE_RESULT=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
     fi
+    before="$(snapshot_store_snapshot_count "")"
 
     set +e
     run_host_command_isolated /usr/bin/env \
@@ -50518,7 +50680,7 @@ create_snapshot_host()
 # lesson — the home marker is never the root marker).
 create_snapshot_target_home()
 {
-    local fstype rc before=0 after=0
+    local fstype rc before=0 after=0 auto_enable=0
     CURRENT_STAGE="create target home snapshot"
     prepare_target ro
 
@@ -50529,30 +50691,56 @@ create_snapshot_target_home()
         || fail "$(reason missing-snapper). Snapper is the required snapshot producer."
     target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
         || fail "$(reason missing-btrfs-progs). Home snapshot creation requires btrfs-progs."
-    # The home preflight ladder: the home config gate (the mounted root's
-    # copy — the create verb mounts the root, unlike the list), the detected
-    # home name and the home store reachability on the mounted /home.
-    home_snapshot_snapper_config_ok \
-        || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing home snapshot creation."
-    mount_snapshot_top
-    snapshot_resolve_home_scope \
-        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing home snapshot creation."
-    [[ -d "$TARGET_ROOT/home"/.snapshots ]] \
-        || fail "$(reason no-home-snapshot-store). The /home snapshot store does not exist; refusing home snapshot creation."
     if pgrep -x snapper >/dev/null 2>&1; then
         fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
     fi
-    before="$(snapshot_store_snapshot_count "$TARGET_ROOT/home")"
 
-    # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
-    # preflights and BEFORE any mutation.
-    if ! confirm_home_snapshot_create; then
-        printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
-        msg_log snapshot-create-declined
-        return 0
+    # Round 230 (the auto-enable ruling): the config/store presence is
+    # PROBED read-only — a proven-missing home config or home store
+    # auto-enables through the D10 home enable machinery BEFORE the
+    # snapshot (ONE CONFIRM names the combined flow).  The unenableable
+    # shapes keep the named refusals: an unresolvable home scope
+    # (home-config-name-unknown), a pre-existing store without a config
+    # (never merged) and the enable machinery's own /home-subvolume
+    # refusals.
+    if ! home_snapshot_snapper_config_ok; then
+        auto_enable=1
+    else
+        mount_snapshot_top
+        snapshot_resolve_home_scope \
+            || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing home snapshot creation."
+        [[ -d "$TARGET_ROOT/home"/.snapshots ]] || auto_enable=1
+    fi
+    if (( auto_enable == 1 )); then
+        home_snapshot_enable_preflight
+        if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == false ]] \
+            && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+            fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
+        fi
+        local enable_what="the /etc/snapper/configs/home configuration file and the home snapshot store (outside /home)"
+        [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]] \
+            && enable_what="the missing home snapshot store (the Snapper home configuration already exists)"
+        if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
+            enable_what="the missing prerequisite package(s) (${HOME_ENABLE_MISSING}), $enable_what"
+        fi
+        if ! confirm_home_snapshot_create "$enable_what" "${HOME_ENABLE_STORE_NAME}"; then
+            printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
+        promote_target_rw
+        home_snapshot_enable_mutate
+        before="$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")"
+    else
+        before="$(snapshot_store_snapshot_count "$TARGET_ROOT/home")"
+        if ! confirm_home_snapshot_create; then
+            printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
+        promote_target_rw
     fi
 
-    promote_target_rw
     set +e
     run_selected_chroot /usr/bin/env \
         HOME=/root \
@@ -50561,11 +50749,25 @@ create_snapshot_target_home()
         snapper --no-dbus -c home create --type single --description 'Boot Bitch manual home snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
     rc=${PIPESTATUS[0]}
     set -e
-    ((rc == 0)) || fail "The target's snapper failed to create the manual home snapshot with exit code $rc; no snapshot was created."
+    if (( rc != 0 )); then
+        if (( auto_enable == 1 )); then
+            home_enable_revert_partial "${HOME_ENABLE_FSTAB_FILE}" "${HOME_ENABLE_FSTAB_BACKUP}" "${HOME_ENABLE_STORE_NAME}" "${HOME_ENABLE_CREATED_STORE}" "${HOME_ENABLE_CREATED_CONFIG}"
+            fail "The target's snapper failed to create the manual home snapshot with exit code $rc; the home snapshot configuration was reverted."
+        fi
+        fail "The target's snapper failed to create the manual home snapshot with exit code $rc; no snapshot was created."
+    fi
 
-    after="$(snapshot_store_snapshot_count "$TARGET_ROOT/home")"
+    if (( auto_enable == 1 )); then
+        after="$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")"
+    else
+        after="$(snapshot_store_snapshot_count "$TARGET_ROOT/home")"
+    fi
     [[ "$after" -gt "$before" ]] \
-        || fail "Snapper reported success but the home store's snapshot count did not increase; refusing to report success."
+        || { if (( auto_enable == 1 )); then
+                 home_enable_revert_partial "${HOME_ENABLE_FSTAB_FILE}" "${HOME_ENABLE_FSTAB_BACKUP}" "${HOME_ENABLE_STORE_NAME}" "${HOME_ENABLE_CREATED_STORE}" "${HOME_ENABLE_CREATED_CONFIG}"
+                 fail "Snapper reported success but the home store's snapshot count did not increase; the home snapshot configuration was reverted."
+             fi
+             fail "Snapper reported success but the home store's snapshot count did not increase; refusing to report success."; }
     repair_change_status snapshots-create changed
     msg_log snapshot-create-complete "$ROOT_DEVICE"
     printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
@@ -50577,7 +50779,7 @@ create_snapshot_target_home()
 # scope-qualified marker as the target verb.
 create_snapshot_host_home()
 {
-    local fstype rc before=0 after=0 home_store=""
+    local fstype rc before=0 after=0 auto_enable=0 home_store=""
     CURRENT_STAGE="create host home snapshot"
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
@@ -50589,29 +50791,53 @@ create_snapshot_host_home()
         || fail "$(reason missing-snapper). Snapper is the required snapshot producer."
     command -v btrfs >/dev/null 2>&1 \
         || fail "$(reason missing-btrfs-progs). Host home snapshot creation requires btrfs-progs."
-    home_snapshot_snapper_config_ok \
-        || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing host home snapshot creation."
-    mount_snapshot_top
-    snapshot_resolve_home_scope \
-        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing host home snapshot creation."
-    home_store="$(host_home_store_path)" \
-        || fail "$(reason no-home-snapshot-store). The /home snapshot store does not exist; refusing host home snapshot creation."
     if pgrep -x snapper >/dev/null 2>&1; then
         fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
     fi
     ( host_package_manager_gate ) >/dev/null 2>&1 \
         || fail "A package manager or package-manager lock is active; refusing a concurrent host home snapshot creation."
 
-    before="$(snapshot_store_snapshot_count "${home_store%/.snapshots}")"
-
-    prepare_host_command_guard
-
-    # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
-    # preflights and BEFORE any mutation.
-    if ! confirm_home_snapshot_create; then
-        printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
-        msg_log snapshot-create-declined
-        return 0
+    # Round 230 (the auto-enable ruling): the config/store presence is
+    # PROBED read-only — a proven-missing home config or home store
+    # auto-enables through the D10 home enable machinery BEFORE the
+    # snapshot (ONE CONFIRM names the combined flow); the unenableable
+    # shapes keep the named refusals (the target verb's twin).
+    if ! home_snapshot_snapper_config_ok; then
+        auto_enable=1
+    else
+        mount_snapshot_top
+        snapshot_resolve_home_scope \
+            || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing host home snapshot creation."
+        home_store="$(host_home_store_path)" || auto_enable=1
+    fi
+    if (( auto_enable == 1 )); then
+        home_snapshot_enable_preflight
+        if [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == false ]] \
+            && snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" >/dev/null 2>&1; then
+            fail "$(reason snapshot-store-exists). The existing home snapshot store is left untouched; no automatic merge is attempted."
+        fi
+        local enable_what="the /etc/snapper/configs/home configuration file and the home snapshot store (outside /home)"
+        [[ "${HOME_ENABLE_CONFIG_EXISTS:-false}" == true ]] \
+            && enable_what="the missing home snapshot store (the Snapper home configuration already exists)"
+        if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
+            enable_what="the missing prerequisite package(s) (${HOME_ENABLE_MISSING}), $enable_what"
+        fi
+        prepare_host_command_guard
+        if ! confirm_home_snapshot_create "$enable_what" "${HOME_ENABLE_STORE_NAME}"; then
+            printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
+        home_snapshot_enable_mutate
+        before="$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")"
+    else
+        before="$(snapshot_store_snapshot_count "${home_store%/.snapshots}")"
+        prepare_host_command_guard
+        if ! confirm_home_snapshot_create; then
+            printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
     fi
 
     set +e
@@ -50622,11 +50848,25 @@ create_snapshot_host_home()
         snapper --no-dbus -c home create --type single --description 'Boot Bitch manual home snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
     rc=${PIPESTATUS[0]}
     set -e
-    ((rc == 0)) || fail "snapper failed to create the manual home snapshot with exit code $rc on the running host; no snapshot was created."
+    if (( rc != 0 )); then
+        if (( auto_enable == 1 )); then
+            home_enable_revert_partial "${HOME_ENABLE_FSTAB_FILE}" "${HOME_ENABLE_FSTAB_BACKUP}" "${HOME_ENABLE_STORE_NAME}" "${HOME_ENABLE_CREATED_STORE}" "${HOME_ENABLE_CREATED_CONFIG}"
+            fail "snapper failed to create the manual home snapshot with exit code $rc on the running host; the home snapshot configuration was reverted."
+        fi
+        fail "snapper failed to create the manual home snapshot with exit code $rc on the running host; no snapshot was created."
+    fi
 
-    after="$(snapshot_store_snapshot_count "${home_store%/.snapshots}")"
+    if (( auto_enable == 1 )); then
+        after="$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")"
+    else
+        after="$(snapshot_store_snapshot_count "${home_store%/.snapshots}")"
+    fi
     [[ "$after" -gt "$before" ]] \
-        || fail "Snapper reported success but the home store's snapshot count did not increase; refusing to report success."
+        || { if (( auto_enable == 1 )); then
+                 home_enable_revert_partial "${HOME_ENABLE_FSTAB_FILE}" "${HOME_ENABLE_FSTAB_BACKUP}" "${HOME_ENABLE_STORE_NAME}" "${HOME_ENABLE_CREATED_STORE}" "${HOME_ENABLE_CREATED_CONFIG}"
+                 fail "Snapper reported success but the home store's snapshot count did not increase; the home snapshot configuration was reverted."
+             fi
+             fail "Snapper reported success but the home store's snapshot count did not increase; refusing to report success."; }
     repair_change_status snapshots-create changed
     msg_log snapshot-create-complete "$ROOT_DEVICE"
     printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
@@ -54593,13 +54833,22 @@ snapshot_separate_home_subvol()
 # creation is a mutation on the scope's own Btrfs root.
 confirm_snapshot_create()
 {
-    local prompt_text scope="the selected repair target"
+    local enable_what="${1:-}" prompt_text scope="the selected repair target"
     shell_interactive_ready || return 0
     (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
     prompt_text="CONFIRM CREATE SNAPSHOT"$'\n'
     prompt_text+="Scope: $scope"$'\n'
-    prompt_text+="One Snapper snapshot (type single, description 'Boot Bitch manual snapshot') is about to be created on the scope's own Btrfs root."$'\n'
-    prompt_text+="Answer: type y or yes to create the snapshot; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
+    if [[ -n "$enable_what" ]]; then
+        # Round 230 (the auto-enable ruling): ONE CONFIRM names the COMBINED
+        # flow — the missing snapshot configuration pieces are enabled first
+        # (through the same guarded machinery the Boot capabilities Enable
+        # runs), then the manual snapshot is created.
+        prompt_text+="The initial Snapper snapshot functionality is about to be enabled: $enable_what will be written on the scope's own Btrfs root."$'\n'
+        prompt_text+="Then one Snapper snapshot (type single, description 'Boot Bitch manual snapshot') is about to be created in the new store."$'\n'
+    else
+        prompt_text+="One Snapper snapshot (type single, description 'Boot Bitch manual snapshot') is about to be created on the scope's own Btrfs root."$'\n'
+    fi
+    prompt_text+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
         return 1
     fi
@@ -54653,16 +54902,26 @@ confirm_snapshot_delete()
 
 # F5 B1 (P4): the HOME create CONFIRM (the round-134 channel, 120 s window)
 # — the confirm_snapshot_create twin naming the home store and the home
-# description.
+# description.  Round 230 (the auto-enable ruling): with $1 the ONE CONFIRM
+# names the COMBINED flow — the missing home snapshot configuration pieces
+# are enabled first (through the D10 enable machinery, the store outside
+# /home, $2 naming it), then the manual home snapshot is created.
 confirm_home_snapshot_create()
 {
-    local prompt_text scope="the selected repair target"
+    local enable_what="${1:-}" store_name="${2:-}" prompt_text scope="the selected repair target"
     shell_interactive_ready || return 0
     (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
     prompt_text="CONFIRM CREATE HOME SNAPSHOT"$'\n'
     prompt_text+="Scope: $scope"$'\n'
-    prompt_text+="One Snapper snapshot of /home (type single, description 'Boot Bitch manual home snapshot') is about to be created through the home Snapper configuration."$'\n'
-    prompt_text+="Answer: type y or yes to create the snapshot; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
+    if [[ -n "$enable_what" ]]; then
+        prompt_text+="The initial Snapper /home snapshot functionality is about to be enabled: $enable_what will be written on the scope's own Btrfs root filesystem."$'\n'
+        [[ -n "$store_name" ]] \
+            && prompt_text+="The home snapshot store lives OUTSIDE /home (the ${store_name} subvolume, mounted at "/home"/.snapshots), so the home snapshots survive a /home deletion."$'\n'
+        prompt_text+="Then one Snapper snapshot of /home (type single, description 'Boot Bitch manual home snapshot') is about to be created in the new store."$'\n'
+    else
+        prompt_text+="One Snapper snapshot of /home (type single, description 'Boot Bitch manual home snapshot') is about to be created through the home Snapper configuration."$'\n'
+    fi
+    prompt_text+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
         return 1
     fi

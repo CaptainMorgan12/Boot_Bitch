@@ -22082,11 +22082,14 @@ bool MainWindow::snapshotRollbackAvailable(QString *reason) const
 
 // The reason keys that block the manual snapshot CREATION (a prerequisite the
 // creation needs is missing); every other rollback refusal allows creating.
+// Round 230 (the create auto-enable): the missing config/store reasons are
+// no longer blocking — the create verb auto-provisions them through the
+// round-142/143 enable machinery (ONE CONFIRM names the combined flow), so
+// those states offer the create instead of pointing at the Enable button.
 static bool manualSnapshotCreationBlockedByReason(const QString &detail)
 {
     static const char *const blockingReasons[] = {
         "reason:missing-snapper", "reason:missing-btrfs-progs",
-        "reason:no-snapper-root-config", "reason:no-snapshot-store",
         "reason:not-btrfs-root", "reason:no-top-level-root",
         "reason:insufficient-btrfs-space",
     };
@@ -22112,6 +22115,9 @@ bool MainWindow::manualSnapshotCreateAvailable(QString *reason) const
     const QString prefix = m_hostMaintenanceMode
         ? QStringLiteral("Host snapshot rollback: ")
         : QStringLiteral("Snapshot rollback: ");
+    const QString statePrefix = m_hostMaintenanceMode
+        ? QStringLiteral("Host snapshot root store state: ")
+        : QStringLiteral("Snapshot root store state: ");
     auto reject = [reason](const QString &text) {
         if (reason) {
             *reason = text;
@@ -22125,7 +22131,55 @@ bool MainWindow::manualSnapshotCreateAvailable(QString *reason) const
         && m_targetDiagnosticCacheIdentity != currentTargetDiagnosticCacheIdentity()) {
         return reject(tr("Diagnostic evidence belongs to a different target. Run diagnostics for the selected target."));
     }
+
+    // Round 230 (the store-state single truth): the ROOT store-state line is
+    // the create gate's primary evidence — the proven-missing config/store
+    // states AUTO-ENABLE inside the create (the helper's combined flow), so
+    // they offer the create; only the unenableable shapes block.  The
+    // rollback-line reason stays the fail-closed fallback (older caches,
+    // missing-package-only states, the unknown state).
+    QString stateLine;
+    QString rollbackDetail;
     bool hadEvidence = false;
+    for (const QString &evidence : cache) {
+        for (const QString &line : evidence.split(QLatin1Char('\n'))) {
+            if (line.startsWith(statePrefix) && stateLine.isEmpty()) {
+                stateLine = line.mid(statePrefix.size()).trimmed();
+            }
+            if (line.startsWith(prefix)) {
+                hadEvidence = true;
+                const QString state = line.mid(prefix.size()).trimmed();
+                if (state.startsWith(QStringLiteral("unavailable|"))) {
+                    rollbackDetail = state.mid(QStringLiteral("unavailable|").size()).trimmed();
+                }
+            }
+        }
+    }
+    if (!stateLine.isEmpty() && stateLine != QStringLiteral("unknown")) {
+        const QString availableText = m_hostMaintenanceMode
+            ? tr("A manual snapshot can be created on the running host after the confirmation.")
+            : tr("A manual snapshot can be created on the repair target after the confirmation.");
+        if (stateLine == QStringLiteral("ok")
+            || stateLine == QStringLiteral("reason:no-snapper-root-config")
+            || stateLine == QStringLiteral("reason:no-snapshot-store")) {
+            // ok: the plain create; the config/store-missing states: the
+            // auto-enable.  Either way only the unenableable/blocking
+            // shapes (a missing package, a non-Btrfs root, an unusable
+            // layout or insufficient space) refuse — the same set the
+            // rollback-line fallback uses.
+            if (!rollbackDetail.isEmpty()
+                && manualSnapshotCreationBlockedByReason(rollbackDetail)) {
+                return reject(localizedReason(rollbackDetail));
+            }
+            if (reason) {
+                *reason = availableText;
+            }
+            return true;
+        }
+        return reject(localizedReason(stateLine));
+    }
+    // No usable state evidence: the legacy reason-based gate (the cached
+    // capability lines), fail closed.
     for (const QString &evidence : cache) {
         for (const QString &line : evidence.split(QLatin1Char('\n'))) {
             if (!line.startsWith(prefix)) {
@@ -22173,12 +22227,16 @@ bool MainWindow::manualSnapshotCreateAvailable(QString *reason) const
 
 // The home reason keys that block the home create/delete (a prerequisite the
 // home actions need is missing); every other refusal allows them.
+// Round 230 (the create auto-enable): the missing home config/store reasons
+// are no longer blocking — the home create verb auto-provisions them
+// through the D10 home enable machinery, so those states offer the create.
 static bool manualHomeSnapshotCreationBlockedByReason(const QString &detail)
 {
     static const char *const blockingReasons[] = {
         "reason:missing-snapper", "reason:missing-btrfs-progs",
-        "reason:no-snapper-home-config", "reason:home-config-name-unknown",
-        "reason:no-home-snapshot-store", "reason:not-btrfs-root",
+        "reason:home-not-btrfs", "reason:home-not-a-subvolume",
+        "reason:home-config-name-unknown", "reason:home-fstab-entry-missing",
+        "reason:not-btrfs-root",
     };
     for (const char *key : blockingReasons) {
         if (detail.contains(QLatin1String(key))) {
@@ -22262,6 +22320,9 @@ bool MainWindow::manualHomeSnapshotCreateAvailable(QString *reason) const
     const QString prefix = m_hostMaintenanceMode
         ? QStringLiteral("Host home snapshot rollback: ")
         : QStringLiteral("Home snapshot rollback: ");
+    const QString statePrefix = m_hostMaintenanceMode
+        ? QStringLiteral("Host snapshot home store state: ")
+        : QStringLiteral("Snapshot home store state: ");
     auto reject = [reason](const QString &text) {
         if (reason) {
             *reason = text;
@@ -22275,7 +22336,52 @@ bool MainWindow::manualHomeSnapshotCreateAvailable(QString *reason) const
         && m_targetDiagnosticCacheIdentity != currentTargetDiagnosticCacheIdentity()) {
         return reject(tr("Diagnostic evidence belongs to a different target. Run diagnostics for the selected target."));
     }
+
+    // Round 230 (the store-state single truth): the HOME store-state line is
+    // the create gate's primary evidence — the proven-missing home
+    // config/store states AUTO-ENABLE inside the create (the D10 machinery),
+    // so they offer the create; only the unenableable shapes block.  The
+    // rollback-line reason stays the fail-closed fallback.
+    QString stateLine;
+    QString rollbackDetail;
     bool hadEvidence = false;
+    for (const QString &evidence : cache) {
+        for (const QString &line : evidence.split(QLatin1Char('\n'))) {
+            if (line.startsWith(statePrefix) && stateLine.isEmpty()) {
+                stateLine = line.mid(statePrefix.size()).trimmed();
+            }
+            if (line.startsWith(prefix)) {
+                hadEvidence = true;
+                const QString state = line.mid(prefix.size()).trimmed();
+                if (state.startsWith(QStringLiteral("unavailable|"))) {
+                    rollbackDetail = state.mid(QStringLiteral("unavailable|").size()).trimmed();
+                }
+            }
+        }
+    }
+    if (!stateLine.isEmpty() && stateLine != QStringLiteral("unknown")) {
+        const QString availableText = m_hostMaintenanceMode
+            ? tr("A manual /home snapshot can be created on the running host after the confirmation.")
+            : tr("A manual /home snapshot can be created on the repair target after the confirmation.");
+        if (stateLine == QStringLiteral("ok")
+            || stateLine == QStringLiteral("reason:no-snapper-home-config")
+            || stateLine == QStringLiteral("reason:no-home-snapshot-store")) {
+            // ok: the plain create; the config/store-missing states: the
+            // auto-enable.  Only the unenableable shapes (a missing
+            // package, a non-Btrfs /home, an unresolvable home scope)
+            // refuse — the same set the rollback-line fallback uses.
+            if (!rollbackDetail.isEmpty()
+                && manualHomeSnapshotCreationBlockedByReason(rollbackDetail)) {
+                return reject(localizedReason(rollbackDetail));
+            }
+            if (reason) {
+                *reason = availableText;
+            }
+            return true;
+        }
+        return reject(localizedReason(stateLine));
+    }
+    // No usable state evidence: the legacy reason-based gate, fail closed.
     for (const QString &evidence : cache) {
         for (const QString &line : evidence.split(QLatin1Char('\n'))) {
             if (!line.startsWith(prefix)) {
@@ -27708,9 +27814,11 @@ void MainWindow::splitDiagnosticCapabilityPreamble(const QString &captured,
     // The preamble is the contiguous run of `Repair ...` lines plus the
     // scope-neutral `Storage ...` inspection lines, the repair-target
     // `Snapshot rollback:`/`Snapshot rollback evidence:` and (F5 B1, D9)
-    // `Home snapshot rollback:`/`Home snapshot rollback evidence:` lines and
-    // the running-host `Host ...` evidence lines that starts at the header
-    // and ends at the first blank or unrelated line.
+    // `Home snapshot rollback:`/`Home snapshot rollback evidence:` lines,
+    // (round 230) the per-scope store-state lines
+    // (`Snapshot root/home store state:`), and the running-host `Host ...`
+    // evidence lines that starts at the header and ends at the first blank
+    // or unrelated line.
     int end = start;
     while (end < lines.size()) {
         const QString line = lines.at(end).trimmed();
@@ -27719,6 +27827,8 @@ void MainWindow::splitDiagnosticCapabilityPreamble(const QString &captured,
                 && !line.startsWith(QStringLiteral("Host "))
                 && !line.startsWith(QStringLiteral("Snapshot rollback"))
                 && !line.startsWith(QStringLiteral("Home snapshot rollback"))
+                && !line.startsWith(QStringLiteral("Snapshot root store state"))
+                && !line.startsWith(QStringLiteral("Snapshot home store state"))
                 && !line.startsWith(QStringLiteral("Storage lvm inspection"))
                 && !line.startsWith(QStringLiteral("Storage software raid")))) {
             break;

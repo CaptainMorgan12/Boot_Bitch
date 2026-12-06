@@ -87,6 +87,19 @@ grep -Fq 'Home rollback backup (undo point)' "$HELPER"
 grep -Fq 'snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" home' "$HELPER"
 grep -Fq 'snapshot_staged_source_resolve "$canonical" home' "$HELPER"
 
+# Round 230 (the create auto-enable + the store-state single truth): the
+# shared cores, the store-state probes and the diagnostic evidence lines
+# must exist in the helper.
+grep -q '^snapshot_root_store_state()' "$HELPER"
+grep -q '^snapshot_home_store_state()' "$HELPER"
+grep -q '^snapshot_config_mutation_core()' "$HELPER"
+grep -q '^home_snapshot_enable_preflight()' "$HELPER"
+grep -q '^home_snapshot_enable_mutate()' "$HELPER"
+grep -Fq 'Host snapshot root store state:' "$HELPER"
+grep -Fq 'Host snapshot home store state:' "$HELPER"
+grep -Fq 'Snapshot root store state:' "$HELPER"
+grep -Fq 'Snapshot home store state:' "$HELPER"
+
 # Host-only capability lines never become a Repair tool key; the storage-stack
 # markers are scope-neutral and must be present for every scope.
 grep -Fq 'Host snapshot rollback: available' "$HELPER"
@@ -971,6 +984,19 @@ XML
 XML
 }
 
+# Round 230: defined here (before the 2f create fixtures drive it); the
+# 2h enable fixtures reuse the same builder + env.
+home_enable_env='FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_CONFIG_RC=1; run_host_command_isolated() { shift 4; snapper "$@"; }'
+build_home_enable_fixture() {
+    build_home_host_fixture
+    # The fresh pre-enable state: NO home config/store (the F5 fixture's
+    # store-rides-home shape is removed — the enable creates the sibling).
+    rm -rf -- "$sandbox/top/@home/.snapshots" "$sandbox/home"/.snapshots
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$sandbox/fstab"
+    rm -rf -- "$sandbox/etc-snapper"
+    rm -rf -- "$sandbox/top/@home-snapshots"
+}
+
 # 2e-1 (host): the home inspect body + the A/B discrimination.  Flag-on
 # resolves the home row with the home context; flag-off routes the ROOT verb,
 # which must NEVER resolve the home row (the same-id cross-store hazard).
@@ -1098,16 +1124,18 @@ grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED' <<<"$home_create_decline" \
 [[ ! -e "$sandbox/home"/.snapshots/8 ]] \
     || { echo 'FAIL: the home create decline still created snapshot 8' >&2; exit 1; }
 
-# 2f-3: the home create/delete preflight refusals (the honest reasons).
-home_refuse 'home create without config' \
-    'FAKE_HOME_CONFIG_RC=1; run_host_snapshots create --scope home' \
-    'reason:no-snapper-home-config'
+# 2f-3: the home create preflight refusals (the honest reasons).  Round 230
+# (the auto-enable ruling): a proven-missing home config or home store
+# auto-provisions through the D10 machinery (2f-1b/2f-1c below), so the
+# refusals name only the unenableable shapes — an unresolvable home scope,
+# a scope whose /home has no usable btrfs entry, the concurrent-snapper
+# gate and the package lock.
 home_refuse 'home create with unknown name' \
     "rm -rf \"$sandbox/top/@home\"; FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; run_host_snapshots create --scope home" \
     'reason:home-config-name-unknown'
-home_refuse 'home create without store' \
-    'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; run_host_snapshots create --scope home' \
-    'reason:no-home-snapshot-store'
+home_refuse 'home create auto-enable without a usable btrfs /home entry' \
+    'FAKE_HOME_CONFIG_RC=1; run_host_snapshots create --scope home' \
+    'reason:home-fstab-entry-missing'
 home_refuse 'home create with concurrent snapper' \
     'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_SNAPPER_PROC_RC=0; run_host_snapshots create --scope home' \
     'reason:snapper-running'
@@ -1121,19 +1149,127 @@ home_refuse 'home delete of a non-numeric id' \
     'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_snapshots delete --scope home @home-rollback-before-20260101-000000' \
     'reason:snapshot-delete-invalid-id'
 
-# 2f-4: the A/B (round 5) — flag-off routes the ROOT verb's own store gate,
-# flag-on routes the HOME verb's gate, never the other store's.
+# 2f-1b (round 230, the auto-enable): a scope with NO home config and NO
+# home store auto-provisions through the D10 machinery inside the SAME
+# create request (ONE CONFIRM names the combined flow) — the config, the
+# top-level sibling store and the manual snapshot all land, and the root
+# store stays untouched.
+build_home_enable_fixture
+home_create_autoenable="$(run_harness "$home_enable_env; run_host_snapshots create --scope home")"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS' <<<"$home_create_autoenable" \
+    || { echo 'FAIL: the home create auto-enable did not succeed' >&2; printf '%s\n' "$home_create_autoenable" >&2; exit 1; }
+grep -Fq 'SUBVOLUME="/home"' "$sandbox/etc-snapper/home" \
+    || { echo 'FAIL: the home create auto-enable did not create the home config' >&2; exit 1; }
+[[ -f "$sandbox/top/@home-snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the home create auto-enable did not write the manual snapshot into the sibling store' >&2; exit 1; }
+grep -Fq '<description>Boot Bitch manual home snapshot</description>' "$sandbox/top/@home-snapshots/1/info.xml" \
+    || { echo 'FAIL: the home create auto-enable snapshot lacks the manual description' >&2; exit 1; }
+grep -Fq 'subvol=@home-snapshots' "$sandbox/fstab" \
+    || { echo 'FAIL: the home create auto-enable did not write the sibling-store fstab entry' >&2; exit 1; }
+grep -Fq 'Repair change status snapshots-create: changed' <<<"$home_create_autoenable" \
+    || { echo 'FAIL: the home create auto-enable change status is missing' >&2; printf '%s\n' "$home_create_autoenable" >&2; exit 1; }
+if grep -Fq 'SNAPSHOT_CREATE_RESULT=SUCCESS' <<<"$home_create_autoenable"; then
+    echo 'FAIL: the home create auto-enable emitted the ROOT result marker' >&2
+    exit 1
+fi
+[[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
+    || { echo 'FAIL: the home create auto-enable disturbed the root store' >&2; exit 1; }
+
+# 2f-1c (round 230, the auto-enable decline): the ONE CONFIRM declined —
+# the config/store/snapshot are all left uncreated (the combined flow is
+# one transaction).
+build_home_enable_fixture
+home_create_autoenable_decline="$(run_harness "$home_enable_env; confirm_home_snapshot_create() { return 1; }; run_host_snapshots create --scope home")"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED' <<<"$home_create_autoenable_decline" \
+    || { echo 'FAIL: the home create auto-enable decline was not reported' >&2; printf '%s\n' "$home_create_autoenable_decline" >&2; exit 1; }
+[[ ! -e "$sandbox/etc-snapper/home" && ! -e "$sandbox/top/@home-snapshots" ]] \
+    || { echo 'FAIL: the home create auto-enable decline still created the config/store' >&2; exit 1; }
+if grep -Fq "/home"/.snapshots "$sandbox/fstab"; then
+    echo 'FAIL: the home create auto-enable decline still touched the fstab' >&2
+    exit 1
+fi
+
+# 2f-1d (round 230, the auto-enable failure revert): the manual snapshot
+# fails after the auto-enable — the no-silent-partial contract reverts the
+# fstab, the sibling store and the created config.
+build_home_enable_fixture
+cp -- "$sandbox/fstab" "$sandbox/fstab.before"
+home_create_autoenable_countfail="$(run_harness "$home_enable_env; FAKE_HOME_SNAPPER_CREATE_RC=1; run_host_snapshots create --scope home" 2>&1 || true)"
+grep -Fq 'snapper failed to create the manual home snapshot' <<<"$home_create_autoenable_countfail" \
+    || { echo 'FAIL: the home create auto-enable snapshot failure was not reported' >&2; printf '%s\n' "$home_create_autoenable_countfail" >&2; exit 1; }
+diff -q "$sandbox/fstab.before" "$sandbox/fstab" >/dev/null \
+    || { echo 'FAIL: the home create auto-enable snapshot failure did not restore the fstab' >&2; exit 1; }
+[[ ! -e "$sandbox/top/@home-snapshots" && ! -e "$sandbox/etc-snapper/home" ]] \
+    || { echo 'FAIL: the home create auto-enable snapshot failure left the created store/config behind' >&2; exit 1; }
+
+# 2f-4: the A/B (round 5) — flag-off routes the ROOT verb's own
+# auto-enable (the root store-only machinery), flag-on routes the HOME
+# verb's auto-enable (the home machinery).  The flag-off shape drives the
+# config-without-store state with a failing store creation: the NAMED
+# store-creation failure fires and snapper never runs — the raw snapper
+# IO error can never reach the user.
 build_home_host_fixture
-root_create_route="$(run_harness 'FAKE_NO_RUNNING_STORE=1; FAKE_HOME_CONFIG_RC=1; run_host_snapshots create' 2>&1 || true)"
-grep -Fq 'reason:no-snapshot-store' <<<"$root_create_route" \
-    || { echo 'FAIL: the flag-off create did not route the ROOT verb' >&2; printf '%s\n' "$root_create_route" >&2; exit 1; }
-home_create_route="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; run_host_snapshots create --scope home' 2>&1 || true)"
-grep -Fq 'reason:no-home-snapshot-store' <<<"$home_create_route" \
-    || { echo 'FAIL: the flag-on create did not route the HOME verb' >&2; printf '%s\n' "$home_create_route" >&2; exit 1; }
+: > "$sandbox/commands.log"
+root_create_route="$(run_harness 'FAKE_NO_RUNNING_STORE=1; FAKE_HOME_CONFIG_RC=1; run_host_command_isolated() { shift 4; "$@"; }; btrfs() { case "${2:-}" in create) return 1 ;; esac; return 0; }; run_host_snapshots create' 2>&1 || true)"
+grep -Fq 'Creating the missing .snapshots store failed' <<<"$root_create_route" \
+    || { echo 'FAIL: the flag-off create did not route the ROOT verb auto-enable' >&2; printf '%s\n' "$root_create_route" >&2; exit 1; }
+if grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME' <<<"$root_create_route"; then
+    echo 'FAIL: the flag-off create emitted the HOME marker' >&2
+    exit 1
+fi
+if grep -Fq 'is not a btrfs subvolume' <<<"$root_create_route"; then
+    echo 'FAIL: the flag-off create leaked the raw snapper IO error' >&2
+    exit 1
+fi
+build_home_host_fixture
+printf '/dev/test-root / btrfs subvol=@ 0 1\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$sandbox/fstab"
+home_create_route="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; run_host_command_isolated() { shift 4; snapper "$@"; }; run_host_snapshots create --scope home' 2>&1 || true)"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS' <<<"$home_create_route" \
+    || { echo 'FAIL: the flag-on create did not route the HOME verb auto-enable' >&2; printf '%s\n' "$home_create_route" >&2; exit 1; }
 build_home_host_fixture
 root_delete_route="$(run_harness 'FAKE_NO_RUNNING_STORE=1; FAKE_HOME_CONFIG_RC=1; run_host_snapshots delete 7' 2>&1 || true)"
 grep -Fq 'reason:no-snapshot-store' <<<"$root_delete_route" \
     || { echo 'FAIL: the flag-off delete did not route the ROOT verb' >&2; printf '%s\n' "$root_delete_route" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 2j. Round 230 (the store-state single truth): the ROOT/HOME store-state
+#     probes the create gates consume — the config/store facts per scope,
+#     probed read-only (the diagnostics' evidence lines use the same
+#     probes).  The root probe reads the scope root prefix (a sandbox
+#     fixture here, the mounted target root / the live host root in the
+#     real flows); the home probe reads the config gate + the live store
+#     path seams.
+# ---------------------------------------------------------------------------
+build_home_host_fixture
+mkdir -p "$sandbox/root-fixture/etc/snapper/configs" "$sandbox/root-fixture/.snapshots"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/root-fixture/etc/snapper/configs/root"
+root_state_ok="$(run_harness "RUNNING_HOST_MODE=1; snapshot_root_store_state \"$sandbox/root-fixture\"")"
+grep -Fqx 'ok' <<<"$root_state_ok" \
+    || { echo 'FAIL: the root store-state probe did not report ok for a config+store' >&2; printf '%s\n' "$root_state_ok" >&2; exit 1; }
+rm -rf -- "$sandbox/root-fixture/.snapshots"
+root_state_nostore="$(run_harness "RUNNING_HOST_MODE=1; snapshot_root_store_state \"$sandbox/root-fixture\"")"
+grep -Fqx 'reason:no-snapshot-store' <<<"$root_state_nostore" \
+    || { echo 'FAIL: the root store-state probe did not name the missing store' >&2; printf '%s\n' "$root_state_nostore" >&2; exit 1; }
+rm -f -- "$sandbox/root-fixture/etc/snapper/configs/root"
+root_state_noconfig="$(run_harness "RUNNING_HOST_MODE=1; snapshot_root_store_state \"$sandbox/root-fixture\"")"
+grep -Fqx 'reason:no-snapper-root-config' <<<"$root_state_noconfig" \
+    || { echo 'FAIL: the root store-state probe did not name the missing config' >&2; printf '%s\n' "$root_state_noconfig" >&2; exit 1; }
+# The target-mode probe fails closed (unknown) with no mounted root — never
+# a recovery-host read.
+root_state_unmounted="$(run_harness 'RUNNING_HOST_MODE=0; TARGET_ROOT=""; snapshot_root_store_state ""')"
+grep -Fqx 'unknown' <<<"$root_state_unmounted" \
+    || { echo 'FAIL: the unmounted-root store-state probe did not fail closed with unknown' >&2; printf '%s\n' "$root_state_unmounted" >&2; exit 1; }
+# The home twin: ok / missing-config / missing-store through the seams.
+build_home_host_fixture
+home_state_ok="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; snapshot_home_store_state')"
+grep -Fqx 'ok' <<<"$home_state_ok" \
+    || { echo 'FAIL: the home store-state probe did not report ok' >&2; printf '%s\n' "$home_state_ok" >&2; exit 1; }
+home_state_noconfig="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_CONFIG_RC=1; snapshot_home_store_state')"
+grep -Fqx 'reason:no-snapper-home-config' <<<"$home_state_noconfig" \
+    || { echo 'FAIL: the home store-state probe did not name the missing config' >&2; printf '%s\n' "$home_state_noconfig" >&2; exit 1; }
+home_state_nostore="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_CONFIG_RC=0; FAKE_NO_RUNNING_HOME_STORE=1; snapshot_home_store_state')"
+grep -Fqx 'reason:no-home-snapshot-store' <<<"$home_state_nostore" \
+    || { echo 'FAIL: the home store-state probe did not name the missing store' >&2; printf '%s\n' "$home_state_nostore" >&2; exit 1; }
 
 # 2f-5: the home delete transaction — the batch resolves, the mock snapper
 # removes the store entry, the per-id outcome + the scope-qualified marker
@@ -1416,16 +1552,8 @@ printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$scratch_fstab"
 #     contract, plus the store-location A/B (the sibling store admitted;
 #     the historical nested store stays the B control).
 # ---------------------------------------------------------------------------
-home_enable_env='FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_CONFIG_RC=1; run_host_command_isolated() { shift 4; snapper "$@"; }'
-build_home_enable_fixture() {
-    build_home_host_fixture
-    # The fresh pre-enable state: NO home config/store (the F5 fixture's
-    # store-rides-home shape is removed — the enable creates the sibling).
-    rm -rf -- "$sandbox/top/@home/.snapshots" "$sandbox/home"/.snapshots
-    printf '/dev/test-root / btrfs subvol=@ 0 1\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$sandbox/fstab"
-    rm -rf -- "$sandbox/etc-snapper"
-    rm -rf -- "$sandbox/top/@home-snapshots"
-}
+# (build_home_enable_fixture + home_enable_env are defined in section 2f,
+# before the create auto-enable fixtures that also drive them.)
 
 # 2h-1: the happy path — the complete enablement lands: the config, the
 # sibling store with the first snapshot, the rewritten fstab entry (never
