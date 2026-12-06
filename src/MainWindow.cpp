@@ -3600,9 +3600,17 @@ const ReasonSpec kReasonSpecs[] = {
     // Sparky LUKS2-ext4 class and the no-separate-subvolume class).
     { "home-not-btrfs", QT_TRANSLATE_NOOP("MainWindow", "/home is not on the scope's Btrfs root filesystem; a Snapper home snapshot configuration can never snapshot it") },
     { "home-not-a-subvolume", QT_TRANSLATE_NOOP("MainWindow", "/home is not a separate Btrfs subvolume; Snapper cannot snapshot a plain directory") },
+    // E8-4 (the eighth-pass boundary): the home enumeration's named
+    // cannot-verify state (a store candidate exists but the scope's btrfs
+    // could not prove it — never a false ok, never the no-store lie).
+    { "home-store-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "The /home snapshot store's subvolume state could not be verified (the scope's btrfs tool is missing or could not be executed); no home snapshot verdict is reported.") },
     { "no-snapshot-store", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no resolvable snapshot store (@.snapshots/.snapshots).") },
     { "snapshot-store-plain-dir", QT_TRANSLATE_NOOP("MainWindow", "The .snapshots path is a plain directory instead of a Btrfs subvolume; creating a snapshot replaces it through the enablement (an empty placeholder is moved aside, a non-empty directory is refused and left untouched).") },
     { "snapshot-store-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "The .snapshots store state could not be verified (the scope's btrfs tool is missing or could not be executed); the path is left untouched and no replacement is attempted.") },
+    // E8-4 follow-up (the coordinator's routing): the inventory-row
+    // three-way proof's named cannot-verify state — a row the scope's btrfs
+    // could not prove is never silently dropped.
+    { "snapshot-inventory-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "The snapshot inventory could not be verified (the scope's btrfs tool could not be executed); only the rows the tool could prove are listed.") },
     { "no-supported-filesystem-type", QT_TRANSLATE_NOOP("MainWindow", "The selected scope has no supported file system type for a read-only check.") },
     { "no-top-level-root", QT_TRANSLATE_NOOP("MainWindow", "The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.") },
     { "not-btrfs-root", QT_TRANSLATE_NOOP("MainWindow", "The selected root filesystem is %1, not Btrfs.") },

@@ -1327,6 +1327,13 @@ Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.
 Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.
 no Snapper home configuration manages /home with FSTYPE=btrfs in this scope
 the Snapper home configuration could not be resolved to a usable home subvolume name
+# E8-4 (the eighth-pass boundary): the named cannot-verify home-store state
+# (helper OUTPUT localisation — the legacy GUI shows it verbatim, the same
+# F5 reason-key pattern).
+The /home snapshot store's subvolume state could not be verified (the scope's btrfs tool is missing or could not be executed); no home snapshot verdict is reported.
+# E8-4 follow-up (the coordinator's routing): the named cannot-verify
+# inventory state (helper OUTPUT localisation — same pattern).
+The snapshot inventory could not be verified (the scope's btrfs tool could not be executed); only the rows the tool could prove are listed.
 Snapshot inventory skipped: %1 is not Btrfs.
 Source items: %1
 Source snapshot retained unchanged.

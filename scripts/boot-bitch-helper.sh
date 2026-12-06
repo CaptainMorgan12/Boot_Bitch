@@ -13838,6 +13838,18 @@ scope_top_btrfs_tool()
     return 1
 }
 
+# E8-3 follow-up (the coordinator's routing): the shared scope-aware snapshot
+# btrfs AVAILABILITY gate — the recovery host's tool OR the repair target's
+# own tool (the mount_snapshot_top A4 resolution, one place for the fact) —
+# consumed by the list verb's wall and the target capability probes, so a
+# host-tool-less session whose target carries its own btrfs is never refused
+# with the host-blamed reason.  True (0) when either scope has the tool.
+snapshot_btrfs_tool_available()
+{
+    command -v btrfs >/dev/null 2>&1 \
+        || target_has_executable /usr/sbin/btrfs /usr/bin/btrfs
+}
+
 # A1–A4: the scope-aware `btrfs subvolume show` PROOF with the THREE-way
 # outcome the boundary decision points consume:
 #   0 — proven a Btrfs subvolume
@@ -14307,13 +14319,15 @@ snapshot_enable_wording()
 # list's SNAPSHOT_HOME_INVENTORY_STATE marker uses).  Host scope: the live
 # config gate + the live home-store path (works in a subshell — no global
 # reads).  Target scope: the resolved home-scope state from the caller-shell
-# probe (SNAPSHOT_HOME_STATE), with the probe's reason as the fallback for
-# the unresolved shapes.  $1 = the probe's reason (the capability line's
-# refusal) for the fallback arm.  Prints ok / the named reason / unknown;
+# probe (SNAPSHOT_HOME_STATE).  Prints ok / the named reason / unknown;
 # never fails.  Round 230 (F1, the pair completion): the HOST arm's store
 # gate is SUBVOLUME-PROOF (host_home_store_path) — a plain-directory store
 # mountpoint reports the honest `reason:snapshot-store-plain-dir` state,
-# never a lying ok.
+# never a lying ok.  E8-4 (the eighth-pass boundary): the target arm names
+# the cannot-verify state (reason:home-store-cannot-verify), and the
+# unresolved fallback prints the honest `unknown` — it never echoes a
+# capability/rollback-gate reason (the E8-3 host-blamed reason included)
+# into the STORE-state line; those facts belong to their own lines.
 snapshot_home_store_state()
 {
     local proof_rc=0
@@ -14352,12 +14366,8 @@ snapshot_home_store_state()
         ok) printf 'ok\n' ;;
         no-snapper-home-config) printf 'reason:no-snapper-home-config\n' ;;
         home-config-name-unknown) printf 'reason:home-config-name-unknown\n' ;;
-        *)
-            case "${1:-}" in
-                reason:*) printf '%s\n' "$1" ;;
-                *) printf 'unknown\n' ;;
-            esac
-            ;;
+        home-store-cannot-verify) printf 'reason:home-store-cannot-verify\n' ;;
+        *) printf 'unknown\n' ;;
     esac
     return 0
 }
@@ -30897,8 +30907,11 @@ diagnostic_repair_capabilities()
         printf 'Home snapshot rollback evidence: %s\n' "$(target_home_snapshot_rollback_evidence)"
         # Round 230: the HOME store-state line (the ROOT line's twin; the
         # caller-shell probe above resolved the home scope, so the state
-        # globals carry the facts).
-        printf 'Snapshot home store state: %s\n' "$(snapshot_home_store_state "${TARGET_HOME_SNAPSHOT_ROLLBACK_REASON:-}")"
+        # globals carry the facts).  E8-4 (the eighth-pass minor): the line
+        # consumes ONLY the resolved home-store state — never the capability
+        # probe's refusal (a host-blamed reason must not echo into the
+        # target's store-state line; the honest fallback is `unknown`).
+        printf 'Snapshot home store state: %s\n' "$(snapshot_home_store_state)"
         # D10: the home-style FULL-ENABLE side-channels for the /home row
         # (the host-row pattern above; emitted in EVERY target state).
         home_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
@@ -46254,12 +46267,13 @@ mount_snapshot_top()
     # EITHER the recovery host's btrfs or the TARGET's own tool exists — a
     # host without btrfs-progs must not gate a target whose tool exists
     # (the decision points above resolve the target's tool; the mount
-    # itself never needs btrfs).
+    # itself never needs btrfs).  E8-3 follow-up: the shared
+    # snapshot_btrfs_tool_available is the one place for the fact (the
+    # verb wall and the target capability probes consume it too).
     if (( RUNNING_HOST_MODE == 1 )); then
         need btrfs
     else
-        command -v btrfs >/dev/null 2>&1 \
-            || target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+        snapshot_btrfs_tool_available \
             || fail "$(reason missing-btrfs-progs). Snapshot inspection requires the btrfs tool, available neither on the recovery host nor in the repair target."
     fi
 
@@ -46305,6 +46319,10 @@ snapshot_store_path()
 #   no-snapper-home-config (no home snapper configuration exists),
 #   home-config-name-unknown (the config exists but no usable name resolved
 #   or a store contradicts the fstab),
+#   home-store-cannot-verify (a home-store candidate exists whose subvolume
+#   state the scope's btrfs tool could not verify — the enumeration never
+#   silently drops a candidate, and the ladder never concludes ok on an
+#   unprovable store),
 #   none (the target list cannot read the config — the root is not mounted —
 #   and no home-shaped store exists; the honest "nothing found" state).
 SNAPSHOT_HOME_NAME=""
@@ -46541,9 +46559,16 @@ home_scope_snapshot_feasible()
 # Enable's location — a subvolume, never a dir, so it rides its own
 # enumeration arm) names the home subvolume directly (strip the
 # -snapshots suffix).  Prints one candidate name per line.
+# E8-4 (the eighth-pass boundary): the sibling proof is THREE-way — a proven
+# not-a-subvolume (rc 1) is dropped (never a store), but a candidate the
+# scope tool CANNOT VERIFY (rc 2 — a tool that resolves but cannot execute,
+# the foreign/non-executable class) is NEVER a silent drop: the enumeration
+# RETURNS 2 so the ladder reports the named cannot-verify state instead of
+# flipping a false ok (the store under a contradicting name still exists on
+# disk).  Return codes: 0 complete, 1 no top level, 2 cannot-verify.
 snapshot_home_store_names()
 {
-    local base rel name sib sib_rel
+    local base rel name sib sib_rel proof_rc=0 cannot_verify=0
     [[ -n "${SNAPSHOT_TOP:-}" ]] || return 1
     while IFS= read -r base; do
         [[ -d "$base" ]] || continue
@@ -46564,6 +46589,12 @@ snapshot_home_store_names()
     # S7-2: the proof resolves the TOP-LEVEL scope tool (never a bare host
     # `btrfs` — a host-tool-less session must still attribute the target's
     # sibling store through the target's own tool).
+    # E8-4 (the eighth-pass boundary): the proof is THREE-way — a proven
+    # not-a-subvolume (rc 1) is dropped (never a store), but a candidate the
+    # scope tool CANNOT VERIFY (rc 2 — a tool that resolves but cannot
+    # execute) is never silently dropped: the enumeration returns 2 for the
+    # ladder (a dropped candidate would flip the home verdict to a false ok
+    # — the store under a contradicting name still exists on disk).
     while IFS= read -r sib; do
         [[ -d "$sib" ]] || continue
         sib_rel="${sib#"$SNAPSHOT_TOP"/}"
@@ -46571,9 +46602,17 @@ snapshot_home_store_names()
         name="${sib_rel%-snapshots}"
         snapshot_root_name_usable "$name" || continue
         [[ -n "${SNAPSHOT_ROOT_NAME:-}" && "$name" == "${SNAPSHOT_ROOT_NAME}" ]] && continue
-        scope_top_btrfs_subvolume_proven "$sib" || continue
-        printf '%s\n' "$name"
+        if scope_top_btrfs_subvolume_proven "$sib"; then
+            printf '%s\n' "$name"
+        else
+            proof_rc=$?
+            (( proof_rc == 2 )) && cannot_verify=1
+        fi
     done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d -name '*-snapshots' 2>/dev/null | sort -u)
+    if (( cannot_verify == 1 )); then
+        return 2
+    fi
+    return 0
 }
 
 # F5 P1: resolve the home scope for the list verbs.  Host scope: the config
@@ -46591,10 +46630,14 @@ snapshot_home_store_names()
 snapshot_resolve_home_scope()
 {
     local fstab_name="" mount_name="" store_list name shape_name="" full_ladder=0
+    local enum_rc=0
     SNAPSHOT_HOME_NAME=""
     SNAPSHOT_HOME_STATE="none"
 
-    store_list="$(snapshot_home_store_names 2>/dev/null || true)"
+    # E8-4: the enumeration's exit code carries the cannot-verify class (rc
+    # 2 — a sibling candidate the scope tool could not prove; the class can
+    # never travel through a command substitution as a global).
+    store_list="$(snapshot_home_store_names 2>/dev/null)" || enum_rc=$?
 
     if (( RUNNING_HOST_MODE == 1 )); then
         full_ladder=1
@@ -46619,6 +46662,17 @@ snapshot_resolve_home_scope()
         if (( RUNNING_HOST_MODE == 1 )); then
             mount_name="$(snapshot_home_name_from_live_mount 2>/dev/null || true)"
         fi
+    fi
+
+    # E8-4 (the eighth-pass boundary): a candidate store the enumeration
+    # could not verify (rc 2 — the named cannot-verify class, never a silent
+    # drop) is the honest home-store-cannot-verify state: the ladder must
+    # never conclude ok while an unverifiable candidate exists on disk (the
+    # fstab-vs-store agreement cannot be proven, and the store under a
+    # contradicting name is invisible to the proof).
+    if (( enum_rc == 2 )); then
+        SNAPSHOT_HOME_STATE="home-store-cannot-verify"
+        return 1
     fi
 
     # The shape-based store candidate (ladder step 1, the standalone form).
@@ -46799,7 +46853,7 @@ snapshot_undo_name_belongs_to_home()
 snapshot_paths()
 {
     local base id snap root_name="" home_name="" rel scope="" entry sibling_authoritative=0
-    local sib sib_rel tool=""
+    local sib sib_rel tool="" out="" proof_rc=0 cannot_verify=0
     local -a bases=()
 
     # S7-2 (the seventh-pass inventory boundary): the per-row subvolume
@@ -46906,16 +46960,38 @@ snapshot_paths()
             # The proof keeps the fail-closed semantics: a session with NO
             # scope tool lists nothing (the verb-level wall reports the
             # reason); a session whose scope tool resolves lists exactly the
-            # proven subvolumes.
-            [[ -n "$tool" ]] && "$tool" subvolume show "$snap" >/dev/null 2>&1 \
-                || continue
-            printf '%s\t%s\t%s\n' "$id" "$snap" "$scope"
+            # proven subvolumes.  E8-4 follow-up (the coordinator's
+            # routing): the per-row proof is THREE-way — a proven
+            # not-a-subvolume (rc 1) is dropped, but a row the scope tool
+            # CANNOT VERIFY (rc 2 — a tool that resolves but cannot execute)
+            # is never a silent drop: the enumeration returns 2 and the list
+            # verb fails with the named snapshot-inventory-cannot-verify
+            # reason (never a silently empty inventory).
+            if [[ -z "$tool" ]]; then
+                continue
+            elif "$tool" subvolume show "$snap" >/dev/null 2>&1; then
+                :
+            else
+                proof_rc=$?
+                # rc 1 = the tool ran and answered not-a-subvolume (a real
+                # verdict — the row is dropped); any OTHER non-zero status
+                # (126/127, the foreign/non-executable class) is the
+                # cannot-verify class, never a silent drop.
+                (( proof_rc == 1 )) || cannot_verify=1
+                continue
+            fi
+            out+="$(printf '%s\t%s\t%s' "$id" "$snap" "$scope")"$'\n'
         done
+    done
     # F5 P1: the sort key gains the scope so a numeric id that exists in BOTH
     # stores (id 7 root + id 7 home — the common shape) keeps both rows; the
     # same-id-same-scope collapse is the historical dedupe (unchanged for the
     # root-only inventory).
-    done | sort -k1,1n -k3,3 -u
+    printf '%s' "$out" | sort -k1,1n -k3,3 -u
+    if (( cannot_verify == 1 )); then
+        return 2
+    fi
+    return 0
 }
 
 snapshot_info_file()
@@ -46943,15 +47019,20 @@ list_snapshots()
     # currently executing from (or that is the Btrfs default) so host scope
     # never offers it as a rollback target.
     local active_id="${1:-}" id snap scope info created type desc status ro_prop rel tool=""
+    local paths_out="" paths_rc=0
 
     # S7-2 (the seventh-pass inventory boundary): the creation-time and
     # ro-property reads resolve the TOP-LEVEL scope tool once (the host's
     # native btrfs, else the TARGET's own tool in target mode) — never a
     # bare host `btrfs` (the snapshot_paths twin; the rows arrive already
     # proven by that same resolution, so a host-tool-less session still
-    # renders the rows the target's tool proved).
+    # renders the rows the target's tool proved).  E8-4 follow-up: the
+    # enumeration's rc 2 (a row the scope tool could not verify — never a
+    # silent drop) propagates to the list verbs, which fail with the named
+    # reason.
     tool="$(scope_top_btrfs_tool || true)"
 
+    paths_out="$(snapshot_paths)" || paths_rc=$?
     while IFS=$'\t' read -r id snap scope; do
         [[ -n "$id" && -n "$snap" ]] || continue
         scope="${scope:-root}"
@@ -46989,7 +47070,11 @@ list_snapshots()
             "$(snapshot_b64 "$status")" \
             "$(snapshot_b64 "$rel")" \
             "$(snapshot_b64 "$scope")"
-    done < <(snapshot_paths)
+    done <<<"$paths_out"
+    if (( paths_rc == 2 )); then
+        return 2
+    fi
+    return 0
 }
 
 # Emit one base64-encoded SNAPSHOT protocol record per Boot Bitch rollback
@@ -47010,19 +47095,35 @@ list_snapshots()
 list_rollback_undo_points()
 {
     local name path created ro_prop status rel scope_tag desc home_name="" tool=""
+    local proof_rc=0 cannot_verify=0
     [[ -n "${SNAPSHOT_HOME_NAME:-}" ]] && home_name="$SNAPSHOT_HOME_NAME"
 
     # S7-2 (the seventh-pass inventory boundary): the per-row proof and the
     # creation/ro-property reads resolve the TOP-LEVEL scope tool once (the
     # snapshot_paths/list_snapshots twins) — never a bare host `btrfs`
-    # whose absence would silently drop every undo row.
+    # whose absence would silently drop every undo row.  E8-4 follow-up:
+    # the per-row proof is THREE-way — a row the scope tool cannot verify
+    # (rc 2, a tool that resolves but cannot execute) is never a silent
+    # drop: the enumeration returns 2 and the list verb fails with the
+    # named snapshot-inventory-cannot-verify reason.
     tool="$(scope_top_btrfs_tool || true)"
 
     while IFS= read -r path; do
         [[ -n "$path" ]] || continue
         name="${path##*/}"
-        [[ -n "$tool" ]] && "$tool" subvolume show "$path" >/dev/null 2>&1 \
-            || continue
+        if [[ -z "$tool" ]]; then
+            continue
+        elif "$tool" subvolume show "$path" >/dev/null 2>&1; then
+            :
+        else
+            proof_rc=$?
+            # rc 1 = the tool ran and answered not-a-subvolume (a real
+            # verdict — the row is dropped); any OTHER non-zero status
+            # (126/127, the foreign/non-executable class) is the
+            # cannot-verify class, never a silent drop.
+            (( proof_rc == 1 )) || cannot_verify=1
+            continue
+        fi
         created=""
         if [[ -n "$tool" ]]; then
             created="$("$tool" subvolume show "$path" 2>/dev/null \
@@ -47061,6 +47162,10 @@ list_rollback_undo_points()
             "$(snapshot_b64 "$scope_tag")"
     done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d \
         \( -name '@rollback-before-*' -o -name '*-rollback-before-*' \) 2>/dev/null | sort)
+    if (( cannot_verify == 1 )); then
+        return 2
+    fi
+    return 0
 }
 
 # Target-scope snapshot inventory: the numeric Snapper/Btrfs snapshots PLUS
@@ -47070,13 +47175,17 @@ list_rollback_undo_points()
 target_list_snapshots()
 {
     local output undo_output root_count home_count undo_count scope_rows
+    local output_rc=0 undo_rc=0
 
     # F5 P1: resolve the home scope BEFORE the enumeration (the command
     # substitution below would hide a here-set global).
     snapshot_resolve_home_scope || true
 
-    output="$(list_snapshots)"
-    undo_output="$(list_rollback_undo_points)"
+    # E8-4 follow-up (the coordinator's routing): the enumerations' rc 2 (a
+    # row the scope tool could not verify — never a silent drop) fails the
+    # load with the truthful marker, never a silently empty inventory.
+    output="$(list_snapshots)" || output_rc=$?
+    undo_output="$(list_rollback_undo_points)" || undo_rc=$?
 
     # F5 P1 (D4): the optional `--scope root|home` list argument narrows the
     # emitted rows (root keeps the undo points and any untagged row); a
@@ -47094,6 +47203,10 @@ target_list_snapshots()
             ;;
     esac
     printf '%s\n' "$scope_rows"
+    if (( output_rc == 2 || undo_rc == 2 )); then
+        printf 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON=reason:snapshot-inventory-cannot-verify\n'
+        fail "Snapshot inventory verification failed: the scope's btrfs tool could not be executed; the inventory reports only the rows the tool could prove."
+    fi
 
     # F5 P1: the per-scope counts from the scope column (the base64 tags:
     # root=cm9vdA== home=aG9tZQ== undo-point=dW5kby1wb2ludA==).  An untagged
@@ -47109,6 +47222,7 @@ target_list_snapshots()
         ok) printf 'SNAPSHOT_HOME_INVENTORY_STATE=ok\n' ;;
         no-snapper-home-config) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:no-snapper-home-config\n' ;;
         home-config-name-unknown) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:home-config-name-unknown\n' ;;
+        home-store-cannot-verify) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:home-store-cannot-verify\n' ;;
     esac
 
     # Round 31 (U6): the completion summary splits per class — the Snapper
@@ -47663,11 +47777,13 @@ snapshot_find_home_path()
 # honest home-scope state the list reports (no-snapper-home-config /
 # home-config-name-unknown) or the unresolved-store reason.  The caller fails
 # with the key so the GUI's reason registry renders the localized text.
+# E8-4: the cannot-verify state names itself — never the no-store lie.
 home_snapshot_action_reason()
 {
     case "${SNAPSHOT_HOME_STATE:-}" in
         no-snapper-home-config) reason no-snapper-home-config ;;
         home-config-name-unknown) reason home-config-name-unknown ;;
+        home-store-cannot-verify) reason home-store-cannot-verify ;;
         *) reason no-home-snapshot-store ;;
     esac
 }
@@ -50705,9 +50821,16 @@ run_snapshots()
     # inventory failed" error when the honest reason is the missing
     # btrfs-progs package (the same fact the capability row reports as
     # reason:missing-btrfs-progs).
-    if ! command -v btrfs >/dev/null 2>&1; then
+    # E8-3 (the eighth-pass wall-vs-gate fix): the wall is SCOPE-AWARE — the
+    # SAME resolution mount_snapshot_top's A4 gate admits (the shared
+    # snapshot_btrfs_tool_available: the recovery host's tool, else the
+    # TARGET's own tool) — a host-tool-less session whose target carries its
+    # own btrfs never gets the host-blamed refusal; only a session where
+    # NEITHER scope has the tool refuses, and the reason then names both
+    # scopes.
+    if ! snapshot_btrfs_tool_available; then
         printf 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON=reason:missing-btrfs-progs\n'
-        fail "Required host command not found: btrfs"
+        fail "Snapshot inspection requires the btrfs tool, available neither on the recovery host nor in the repair target."
     fi
     mount_snapshot_top
 
@@ -50989,7 +51112,12 @@ target_snapshot_rollback_unavailable_reason()
         TARGET_SNAPSHOT_ROLLBACK_REASON="$(reason not-btrfs-root "${fstype:-unknown}")"
         return 1
     fi
-    command -v btrfs >/dev/null 2>&1 || {
+    # E8-3 follow-up (the coordinator's routing): the btrfs gate is
+    # SCOPE-AWARE — the shared snapshot_btrfs_tool_available (the verb
+    # wall's resolution) — a host-tool-less session whose target carries its
+    # own tool proceeds; only a session where NEITHER scope has the tool
+    # reports the missing-package reason.
+    snapshot_btrfs_tool_available || {
         TARGET_SNAPSHOT_ROLLBACK_REASON="$(reason missing-btrfs-progs)"
         return 1
     }
@@ -51059,7 +51187,12 @@ target_home_snapshot_rollback_unavailable_reason()
         TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason not-btrfs-root "${fstype:-unknown}")"
         return 1
     fi
-    command -v btrfs >/dev/null 2>&1 || {
+    # E8-3 follow-up (the coordinator's routing): the btrfs gate is
+    # SCOPE-AWARE — the shared snapshot_btrfs_tool_available (the verb
+    # wall's resolution) — a host-tool-less session whose target carries its
+    # own tool proceeds; only a session where NEITHER scope has the tool
+    # reports the missing-package reason.
+    snapshot_btrfs_tool_available || {
         TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason missing-btrfs-progs)"
         return 1
     }
@@ -51070,10 +51203,12 @@ target_home_snapshot_rollback_unavailable_reason()
     # The target scope resolves the home name from the store path on the
     # mounted top level (the §1.5 list semantics — the config cannot be read
     # with the root unmounted); a fail-closed state names the honest reason.
+    # E8-4: the cannot-verify state names itself — never the no-store lie.
     if ! snapshot_resolve_home_scope; then
         case "${SNAPSHOT_HOME_STATE:-}" in
             no-snapper-home-config) TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-snapper-home-config)" ;;
             home-config-name-unknown) TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-config-name-unknown)" ;;
+            home-store-cannot-verify) TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-store-cannot-verify)" ;;
             *) TARGET_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-home-snapshot-store)" ;;
         esac
         return 1
@@ -51247,10 +51382,12 @@ host_home_snapshot_rollback_unavailable_reason()
     fi
     SNAPSHOT_HOME_NAME="$feasible"
     home_snapshot_snapper_config_ok || { reason no-snapper-home-config; return 1; }
+    # E8-4: the cannot-verify state names itself — never the no-store lie.
     if ! snapshot_resolve_home_scope; then
         case "${SNAPSHOT_HOME_STATE:-}" in
             no-snapper-home-config) reason no-snapper-home-config ;;
             home-config-name-unknown) reason home-config-name-unknown ;;
+            home-store-cannot-verify) reason home-store-cannot-verify ;;
             *) reason no-home-snapshot-store ;;
         esac
         return 1
@@ -51304,6 +51441,7 @@ host_reboot_unavailable_reason()
 host_list_snapshots()
 {
     local active_id output undo_output root_count home_count undo_count scope_rows
+    local output_rc=0 undo_rc=0
 
     active_id="$(btrfs_subvol_id / 2>/dev/null || true)"
 
@@ -51311,8 +51449,11 @@ host_list_snapshots()
     # substitution below would hide a here-set global).
     snapshot_resolve_home_scope || true
 
-    output="$(list_snapshots "$active_id")"
-    undo_output="$(list_rollback_undo_points)"
+    # E8-4 follow-up (the coordinator's routing): the enumerations' rc 2 (a
+    # row the scope tool could not verify — never a silent drop) fails the
+    # load with the truthful marker, never a silently empty inventory.
+    output="$(list_snapshots "$active_id")" || output_rc=$?
+    undo_output="$(list_rollback_undo_points)" || undo_rc=$?
 
     # F5 P1 (D4): the optional `--scope root|home` list argument narrows the
     # emitted rows (root keeps the undo points and any untagged row); a
@@ -51330,6 +51471,10 @@ host_list_snapshots()
             ;;
     esac
     printf '%s\n' "$scope_rows"
+    if (( output_rc == 2 || undo_rc == 2 )); then
+        printf 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON=reason:snapshot-inventory-cannot-verify\n'
+        fail "Host snapshot inventory verification failed: the host's btrfs tool could not be executed; the inventory reports only the rows the tool could prove."
+    fi
 
     # F5 P1: the per-scope counts from the scope column (the base64 tags:
     # root=cm9vdA== home=aG9tZQ== undo-point=dW5kby1wb2ludA==).  An untagged
@@ -51343,6 +51488,7 @@ host_list_snapshots()
         ok) printf 'SNAPSHOT_HOME_INVENTORY_STATE=ok\n' ;;
         no-snapper-home-config) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:no-snapper-home-config\n' ;;
         home-config-name-unknown) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:home-config-name-unknown\n' ;;
+        home-store-cannot-verify) printf 'SNAPSHOT_HOME_INVENTORY_STATE=reason:home-store-cannot-verify\n' ;;
     esac
 
     # Round 31 (U6): the per-class split (the target list's twin).

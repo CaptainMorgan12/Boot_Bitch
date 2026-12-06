@@ -1664,7 +1664,7 @@ rm -f -- "$sandbox/etc-snapper/home"
 # harness's mockbin PATH always carries the btrfs mock — the state probe must
 # see the honest tool-less environment).
 mkdir -p "$sandbox/nobtrfs"
-for t in bash env grep sed find head cut sort tr date cp mv rm mkdir printf dirname basename uname cat echo true false id wc sleep tee awk base64; do
+for t in bash env grep sed find head cut sort tr date cp mv rm mkdir printf dirname basename uname cat echo true false id wc sleep tee awk base64 touch; do
     r=$(command -v "$t") && ln -sf "$r" "$sandbox/nobtrfs/$t"
 done
 
@@ -3756,6 +3756,190 @@ run_snapshots rollback 1" 2>&1)"; then
 fi
 [[ -f "$sandbox/top/@/.snapshots/1/info.xml" ]] \
     || { echo 'FAIL: the migrated nested child was not moved back into the restored @' >&2; printf '%s\n' "$restored_out" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 10h. E8-3 (the eighth-pass wall-vs-gate fix): the list verb's tool wall is
+#     SCOPE-AWARE.  ONE host-tool-less session whose target root carries its
+#     own btrfs is ADMITTED by the wall — the same resolution
+#     mount_snapshot_top's A4 gate admits — and the list still enumerates
+#     through the target's tool; only a session where NEITHER the recovery
+#     host NOR the target has the tool refuses, with the truthful marker and
+#     the both-scopes-named message (never the host-blamed refusal).
+# ---------------------------------------------------------------------------
+rm -rf "$sandbox/top" "$sandbox/e83-root"
+mkdir -p "$sandbox/top/@.snapshots/1/snapshot/etc" "$sandbox/e83-root"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@.snapshots/1/snapshot/etc/os-release"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@.snapshots/1/snapshot/etc/fstab"
+cat > "$sandbox/top/@.snapshots/1/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>wall fixture snapshot</description>
+</snapshot>
+XML
+install_target_btrfs_stub "$sandbox/e83-root"
+e83_out="$(run_target_snapshot_harness "$target_code
+PATH=\"$sandbox/nobtrfs\"; export PATH;
+TARGET_ROOT=\"$sandbox/e83-root\";
+run_snapshots list")"
+grep -Fq $'SNAPSHOT\t1\t' <<<"$e83_out" \
+    || { echo 'FAIL: E8-3 — the wall refused a host-tool-less session whose target carries its own btrfs' >&2; printf '%s\n' "$e83_out" >&2; exit 1; }
+if grep -Fq 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON' <<<"$e83_out"; then
+    echo 'FAIL: E8-3 — the admitted session emitted the unavailable marker' >&2
+    exit 1
+fi
+# The refusal shape: NEITHER scope has the tool -> the marker + the
+# both-scopes message.
+rm -f "$sandbox/e83-root/usr/sbin/btrfs"
+if e83_refuse="$(run_target_snapshot_harness "$target_code
+PATH=\"$sandbox/nobtrfs\"; export PATH;
+TARGET_ROOT=\"$sandbox/e83-root\";
+run_snapshots list" 2>&1)"; then
+    echo 'FAIL: E8-3 — the wall admitted a session with no btrfs tool in either scope' >&2
+    exit 1
+fi
+grep -Fq 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON=reason:missing-btrfs-progs' <<<"$e83_refuse" \
+    || { echo 'FAIL: E8-3 — the both-scopes-tool-less refusal lacks the truthful marker' >&2; printf '%s\n' "$e83_refuse" >&2; exit 1; }
+grep -Fq 'neither on the recovery host nor in the repair target' <<<"$e83_refuse" \
+    || { echo 'FAIL: E8-3 — the refusal does not name both scopes' >&2; printf '%s\n' "$e83_refuse" >&2; exit 1; }
+# The capability-row probes carry the SAME scope-aware gate (the shared
+# snapshot_btrfs_tool_available): a host-tool-less session whose target
+# carries the tool proceeds past the btrfs gate to the honest store fact —
+# the ROOT probe names no-snapshot-store (never the host-blamed
+# missing-btrfs-progs) — and the both-scopes-tool-less control keeps the
+# missing-package reason.
+rm -rf "$sandbox/top" "$sandbox/e83-root"
+mkdir -p "$sandbox/top" "$sandbox/e83-root"
+install_target_btrfs_stub "$sandbox/e83-root"
+e83_probe="$(run_target_snapshot_harness "$target_code
+PATH=\"$sandbox/nobtrfs\"; export PATH;
+TARGET_ROOT=\"$sandbox/e83-root\";
+SNAPSHOT_TOP=\"$sandbox/top\";
+target_snapshot_rollback_unavailable_reason && printf 'AVAILABLE\n' || printf 'REASON %s\n' \"\$TARGET_SNAPSHOT_ROLLBACK_REASON\"")"
+grep -Fq 'REASON reason:no-snapshot-store' <<<"$e83_probe" \
+    || { echo 'FAIL: E8-3 — the ROOT capability probe is still host-gated (expected reason:no-snapshot-store)' >&2; printf '%s\n' "$e83_probe" >&2; exit 1; }
+e83_probe_home="$(run_target_snapshot_harness "$target_code
+PATH=\"$sandbox/nobtrfs\"; export PATH;
+TARGET_ROOT=\"$sandbox/e83-root\";
+SNAPSHOT_TOP=\"$sandbox/top\"; SNAPSHOT_ROOT_NAME=@;
+target_home_snapshot_rollback_unavailable_reason && printf 'AVAILABLE\n' || printf 'REASON %s\n' \"\$TARGET_HOME_SNAPSHOT_ROLLBACK_REASON\"")"
+grep -Fq 'REASON reason:no-snapper-home-config' <<<"$e83_probe_home" \
+    || { echo 'FAIL: E8-3 — the HOME capability probe is still host-gated (expected reason:no-snapper-home-config)' >&2; printf '%s\n' "$e83_probe_home" >&2; exit 1; }
+rm -f "$sandbox/e83-root/usr/sbin/btrfs"
+e83_probe_ctl="$(run_target_snapshot_harness "$target_code
+PATH=\"$sandbox/nobtrfs\"; export PATH;
+TARGET_ROOT=\"$sandbox/e83-root\";
+SNAPSHOT_TOP=\"$sandbox/top\";
+target_snapshot_rollback_unavailable_reason && printf 'AVAILABLE\n' || printf 'REASON %s\n' \"\$TARGET_SNAPSHOT_ROLLBACK_REASON\"")"
+grep -Fq 'REASON reason:missing-btrfs-progs' <<<"$e83_probe_ctl" \
+    || { echo 'FAIL: E8-3 — the both-scopes-tool-less ROOT probe lost the missing-package reason' >&2; printf '%s\n' "$e83_probe_ctl" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 10i. E8-4 (the eighth-pass boundary): the TOP-policy inventory body's
+#     THREE-way classification.  A host-tool-less session whose target btrfs
+#     RESOLVES but cannot EXECUTE (exit 126, the foreign/non-executable
+#     class) must never silently drop the sibling-store candidate: the home
+#     ladder reports the named home-store-cannot-verify state, never the
+#     false ok (the dropped candidate would hide the fstab-vs-store
+#     contradiction).  The A/B control proves the discriminator is the
+#     exec-failing tool alone: the same fixture with the executable target
+#     tool reports the honest home-config-name-unknown contradiction.
+# ---------------------------------------------------------------------------
+rm -rf "$sandbox/top" "$sandbox/e84-root"
+mkdir -p "$sandbox/e84-root/etc/snapper/configs" "$sandbox/e84-root/usr/sbin" \
+         "$sandbox/top/@other-snapshots/3/snapshot"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/e84-root/etc/snapper/configs/home"
+printf '#!/bin/sh\nexit 126\n' > "$sandbox/e84-root/usr/sbin/btrfs"
+chmod +x "$sandbox/e84-root/usr/sbin/btrfs"
+e84_code="$target_code
+PATH=\"$sandbox/nobtrfs\"; export PATH;
+TARGET_ROOT=\"$sandbox/e84-root\";
+SNAPSHOT_TOP=\"$sandbox/top\"; SNAPSHOT_ROOT_NAME=@;
+FAKE_HOME_FSTAB=@home; FAKE_HOME_FSTAB_RC=0;
+snapshot_resolve_home_scope || true;
+printf 'STATE=%s NAME=%s\n' \"\${SNAPSHOT_HOME_STATE:-none}\" \"\${SNAPSHOT_HOME_NAME:-}\""
+e84_out="$(run_target_snapshot_harness "$e84_code")"
+grep -Fq 'STATE=home-store-cannot-verify' <<<"$e84_out" \
+    || { echo 'FAIL: E8-4 — the exec-failing target tool did not report the named cannot-verify state' >&2; printf '%s\n' "$e84_out" >&2; exit 1; }
+grep -Fq 'STATE=home-store-cannot-verify NAME=' <<<"$e84_out" \
+    || { echo 'FAIL: E8-4 — the cannot-verify state resolved a home name (the unprovable store must never name the home)' >&2; printf '%s\n' "$e84_out" >&2; exit 1; }
+# Control: the executable target tool proves the sibling store -> the
+# fstab-vs-store contradiction fires (home-config-name-unknown, never ok).
+install_target_btrfs_stub "$sandbox/e84-root"
+e84_ctl="$(run_target_snapshot_harness "$e84_code")"
+grep -Fq 'STATE=home-config-name-unknown' <<<"$e84_ctl" \
+    || { echo 'FAIL: E8-4 control — the executable tool did not report the contradiction' >&2; printf '%s\n' "$e84_ctl" >&2; exit 1; }
+if grep -Fq 'STATE=ok' <<<"$e84_ctl"; then
+    echo 'FAIL: E8-4 control — the ladder reported ok through the contradicting store name' >&2
+    exit 1
+fi
+# The state-line rendering (the E8-4 minor): the cannot-verify state names
+# itself, and the unresolved fallback prints the honest `unknown` — the
+# host-blamed capability reason can never echo into the store-state line
+# (the function takes no reason argument anymore).
+e84_state="$(run_target_snapshot_harness "$target_code
+TARGET_ROOT=\"$sandbox/e84-root\";
+SNAPSHOT_HOME_STATE=home-store-cannot-verify;
+snapshot_home_store_state")"
+grep -Fqx 'reason:home-store-cannot-verify' <<<"$e84_state" \
+    || { echo 'FAIL: E8-4 — the cannot-verify state did not name itself on the state line' >&2; printf '%s\n' "$e84_state" >&2; exit 1; }
+e84_state_none="$(run_target_snapshot_harness "$target_code
+TARGET_ROOT=\"$sandbox/e84-root\";
+SNAPSHOT_HOME_STATE=none;
+snapshot_home_store_state")"
+grep -Fqx 'unknown' <<<"$e84_state_none" \
+    || { echo 'FAIL: E8-4 — the unresolved fallback state line is not the honest unknown' >&2; printf '%s\n' "$e84_state_none" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 10j. E8-4 follow-up (the coordinator's routing): the inventory ROW proofs
+#     are THREE-way too.  A host-tool-less session whose target btrfs
+#     RESOLVES but cannot EXECUTE (exit 126) must never list a silently
+#     empty inventory: the list verb fails with the named
+#     snapshot-inventory-cannot-verify marker (the proven rows stay
+#     emitted).  The A/B control proves the discriminator is the
+#     exec-failing tool alone: the executable target tool lists the row
+#     with no marker.
+# ---------------------------------------------------------------------------
+rm -rf "$sandbox/top" "$sandbox/e83-root"
+mkdir -p "$sandbox/top/@.snapshots/1/snapshot/etc" "$sandbox/e83-root/usr/sbin"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@.snapshots/1/snapshot/etc/os-release"
+printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$sandbox/top/@.snapshots/1/snapshot/etc/fstab"
+cat > "$sandbox/top/@.snapshots/1/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>row-proof fixture snapshot</description>
+</snapshot>
+XML
+printf '#!/bin/sh\nexit 126\n' > "$sandbox/e83-root/usr/sbin/btrfs"
+chmod +x "$sandbox/e83-root/usr/sbin/btrfs"
+if e83_rows_out="$(run_target_snapshot_harness "$target_code
+PATH=\"$sandbox/nobtrfs\"; export PATH;
+TARGET_ROOT=\"$sandbox/e83-root\";
+run_snapshots list" 2>&1)"; then
+    echo 'FAIL: E8-4-follow-up — the exec-failing row proofs did not fail the list verb (the silent-empty inventory)' >&2
+    exit 1
+fi
+grep -Fq 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON=reason:snapshot-inventory-cannot-verify' <<<"$e83_rows_out" \
+    || { echo 'FAIL: E8-4-follow-up — the exec-failing row proofs did not name the cannot-verify reason' >&2; printf '%s\n' "$e83_rows_out" >&2; exit 1; }
+if grep -Fq $'SNAPSHOT\t1\t' <<<"$e83_rows_out"; then
+    echo 'FAIL: E8-4-follow-up — an unproven row leaked into the inventory' >&2
+    printf '%s\n' "$e83_rows_out" >&2
+    exit 1
+fi
+# Control: the executable target tool proves the row -> the list succeeds
+# with the row and no marker.
+install_target_btrfs_stub "$sandbox/e83-root"
+e83_rows_ctl="$(run_target_snapshot_harness "$target_code
+PATH=\"$sandbox/nobtrfs\"; export PATH;
+TARGET_ROOT=\"$sandbox/e83-root\";
+run_snapshots list")"
+grep -Fq $'SNAPSHOT\t1\t' <<<"$e83_rows_ctl" \
+    || { echo 'FAIL: E8-4-follow-up control — the executable tool did not list the row' >&2; printf '%s\n' "$e83_rows_ctl" >&2; exit 1; }
+if grep -Fq 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON' <<<"$e83_rows_ctl"; then
+    echo 'FAIL: E8-4-follow-up control — the verified list emitted the unavailable marker' >&2
+    exit 1
+fi
 
 # ---------------------------------------------------------------------------
 # 11. Damaged-target reduced recovery report.  run_target_diagnostic must

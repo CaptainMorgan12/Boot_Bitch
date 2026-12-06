@@ -3307,3 +3307,10 @@ Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal)."
 之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。提升的 /home 在修复目标下次启动时生效——准备就绪后正常重启目标（恢复主机从不重启它）。
 
 可随时在快照选项卡中撤销 /home 回滚（取消）。"
+# E8-4 / E8-4 follow-up (2026-12-06): the named cannot-verify reason keys —
+# the de cells are curated (terse style, the Snapshot term verbatim), the zh
+# cells are hand-written; the remaining columns fall through to the Argos
+# fill and any gate-rejected candidates get hand-written cells below.
+source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
+The /home snapshot store's subvolume state could not be verified (the scope's btrfs tool is missing or could not be executed); no home snapshot verdict is reported.	Zustand des /home-Snapshot-Speichers nicht verifizierbar (btrfs-Tool fehlt oder nicht ausführbar); kein Home-Snapshot-Urteil gemeldet.					تعذّر التحقق من حالة المجلد الفرعي لمخزن Snapshot لـ /home (أداة btrfs مفقودة أو لا يمكن تنفيذها)؛ لا يتم الإبلاغ عن أي نتيجة لـ Snapshot الخاص بـ home.													Starea subvolumului magazinului Snapshot /home nu a putut fi verificată (instrumentul btrfs lipsește sau nu poate fi executat); nu se raportează nicio concluzie pentru Snapshot-urile home.				无法验证 /home 快照存储的子卷状态（范围内的 btrfs 工具缺失或无法执行）；不报告任何 home 快照结论。
+The snapshot inventory could not be verified (the scope's btrfs tool could not be executed); only the rows the tool could prove are listed.	Snapshot-Inventar nicht verifizierbar (btrfs-Tool nicht ausführbar); nur nachweisbare Einträge gelistet.					تعذّر التحقق من جرد Snapshot (تعذّر تنفيذ أداة btrfs)؛ تُسرد فقط الصفوف التي أمكن للأداة إثباتها.																	无法验证快照清单（范围内的 btrfs 工具无法执行）；仅列出经 btrfs 工具证明的快照行。
