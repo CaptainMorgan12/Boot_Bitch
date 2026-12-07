@@ -187,7 +187,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="656" />
         <source>Refreshes APT metadata without upgrades</source>
-        <translation>Refreshes apt metadata without upgrades</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="657" />
@@ -958,7 +958,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3405" />
         <source>dnf4 is not supported by the guarded rpm backend.</source>
-        <translation>Dnf4 is not supported by the guarded rpm backend.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3406" />
@@ -1753,7 +1753,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3598" />
         <source>no btrfs /home fstab entry resolves in this scope; the promoted home would not mount at /home on the next boot</source>
-        <translation>No btrfs /home fstab entry resolves in this scope; the promoted home would not mount at /home on the next boot</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3601" />
@@ -2753,7 +2753,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3875" />
         <source>WARNING: apt-get update refused a repository release metadata change for: %1</source>
-        <translation>WARNING: Apt-get update refused a repository release metadata change for: %1</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3876" />
@@ -3101,7 +3101,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3947" />
         <source>DKMS preflight: no modules are registered to rebuild; nothing to do.</source>
-        <translation>dkms preflight: no modules are registered to rebuild; nothing to do.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3948" />
@@ -3216,7 +3216,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3972" />
         <source>Enabling %1 in the offline target (it will NOT be started inside the repair chroot).</source>
-        <translation>Enabling %1 in the offline target (it will not be started inside the repair chroot).</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3973" />
@@ -3251,7 +3251,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3979" />
         <source>WARNING: no explicit command= was found for %1; sh -n and rc-service -e still passed.</source>
-        <translation>WARNING: No explicit command= was found for %1; sh -n and rc-service -e still passed.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3980" />
@@ -3986,7 +3986,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4146" />
         <source>File Copy %1: %2</source>
-        <translation>File copy %1: %2</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4147" />
@@ -4374,7 +4374,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4224" />
         <source>RUNNING-HOST SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
-        <translation>RUNNING-HOST SNAPSHOT ROLLBACK SKIPPED: The confirmation prompt was declined or expired; no changes were made.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4225" />
@@ -4391,7 +4391,7 @@
         <location filename="../src/MainWindow.cpp" line="4227" />
         <location filename="../src/MainWindow.cpp" line="4387" />
         <source>CRITICAL: the recovery could not restore the separate /boot capture.</source>
-        <translation>CRITICAL: The recovery could not restore the separate /boot capture.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4228" />
@@ -4416,12 +4416,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4232" />
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: The staged rollback was already un-staged — the running %1 root is the btrfs default root again; nothing was pending and nothing was changed.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233" />
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: The confirmation prompt was declined or expired; the staged rollback remains in effect.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234" />
@@ -4475,12 +4475,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4246" />
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLBACK CANCEL COMPLETE: The staged %1 root was un-staged; the repair target starts the original root the next time it boots.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4247" />
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: The staged rollback was already un-staged — the restored original %1 root is the btrfs default root again; nothing was pending and nothing was changed.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248" />
@@ -4752,7 +4752,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4313" />
         <source>The DKMS lineage sweep for kernel %1 hit its bound; the remaining DKMS entries were left for review.</source>
-        <translation>The dkms lineage sweep for kernel %1 hit its bound; the remaining dkms entries were left for review.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4314" />
@@ -4777,7 +4777,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4319" />
         <source>PASS: lsinitramfs verified /boot/initrd.img-%1</source>
-        <translation>PASS: Lsinitramfs verified /boot/initrd.img-%1</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4320" />
@@ -4992,12 +4992,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4362" />
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
-        <translation>Arch pacman transaction Sandbox prepared under %1; the target package database will not be used for preflight.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4363" />
         <source>SIMULATE/PREFLIGHT: full Arch pacman transaction (sandboxed database/cache; no target packages will be changed)</source>
-        <translation>SIMULATE/PREFLIGHT: Full Arch pacman transaction (sandboxed database/cache; no target packages will be changed)</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4364" />
@@ -5042,7 +5042,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4372" />
         <source>PREVIEW: target destination directory would be created: %1</source>
-        <translation>PREVIEW: Target destination directory would be created: %1</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4373" />
@@ -5192,7 +5192,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4407" />
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation type="unfinished" />
+        <translation>تحذير: تعذّرت إزالة مرشّح التراجع المُرحَّل %1؛ يبقى تحت اسم التجهيز -new- المعروف، الذي لا يعتمده اكتشاف اللقطات أبدًا كجذر.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4408" />
@@ -5307,7 +5307,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432" />
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>/home retained by DESIGN: the separate /home subvolume %1 is not part of this rollback.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4436" />
@@ -5327,7 +5327,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4439" />
         <source>HOME SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
-        <translation>HOME SNAPSHOT ROLLBACK SKIPPED: The confirmation prompt was declined or expired; no changes were made.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4440" />
@@ -5417,7 +5417,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4459" />
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>HOME ROLLBACK CANCELLED: The preserved home subvolume %1 is restored; the staged home rollback will not take effect.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460" />
@@ -5442,7 +5442,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4464" />
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: The staged home subvolume %1 is re-promoted; the staged home rollback stands.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465" />
@@ -5647,12 +5647,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4510" />
         <source>SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
-        <translation>SNAPSHOT ROLLBACK SKIPPED: The confirmation prompt was declined or expired; no changes were made.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4511" />
         <source>MANUAL SNAPSHOT SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
-        <translation>MANUAL SNAPSHOT SKIPPED: The confirmation prompt was declined or expired; no changes were made.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4512" />
@@ -5662,7 +5662,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4515" />
         <source>SNAPSHOT DELETE SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
-        <translation>SNAPSHOT DELETE SKIPPED: The confirmation prompt was declined or expired; no changes were made.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4516" />
@@ -5792,7 +5792,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4548" />
         <source>The Alpine mkinitfs initramfs carries no boot-time hook mechanism; the Num Lock payload is included but the initrd-side execution has no supported hook point — the console stage rides the OpenRC fallback instead.</source>
-        <translation>The Alpine mkinitfs initramfs carries no boot-time hook mechanism; the Num Lock payload is included but the initrd-side execution has no supported hook point — the console stage rides the openrc fallback instead.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4549" />
@@ -5807,7 +5807,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4551" />
         <source>The OpenRC numlock service is enabled and started — the console login shows Num Lock on from the next login.</source>
-        <translation>The openrc numlock service is enabled and started — the console login shows Num Lock on from the next login.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4552" />
@@ -6494,7 +6494,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4705" />
         <source>Install missing kernel headers required by DKMS</source>
-        <translation>Install missing kernel headers required by dkms</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4706" />
@@ -6735,7 +6735,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4760" />
         <source>WARNING: %1 is a user-supplied file that was NOT downloaded or verified by Boot Bitch; only the package-manager checks below apply.</source>
-        <translation>WARNING: %1 is a user-supplied file that was not downloaded or verified by Boot Bitch; only the package-manager checks below apply.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4762" />
@@ -6810,17 +6810,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4968" />
         <source>Btrfs filesystem:</source>
-        <translation>btrfs filesystem:</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4969" />
         <source>Btrfs filesystem usage:</source>
-        <translation>btrfs filesystem usage:</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4970" />
         <source>Btrfs subvolumes:</source>
-        <translation>btrfs subvolumes:</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4971" />
@@ -6895,7 +6895,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4985" />
         <source>GRUB environment (saved/next selection):</source>
-        <translation>GRUB Environment (saved/next selection):</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4986" />
@@ -6960,7 +6960,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4998" />
         <source>TUXEDO EFI-side GRUB handoff (/boot/efi/EFI/TUXEDO/grub.cfg):</source>
-        <translation>TUXEDO EFI-side GRUB handoff (/boot/EFI/EFI/TUXEDO/GRUB.cfg):</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4999" />
@@ -7197,12 +7197,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="11022" />
         <source>Pre snapshots</source>
-        <translation>Pre Snapshots</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11023" />
         <source>Post snapshots</source>
-        <translation>Post Snapshots</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11025" />
@@ -8671,17 +8671,17 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="20582" />
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
-        <translation>Loading running-host btrfs snapshots read-only for %1 (%2).</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20584" />
         <source>Loading Btrfs snapshots read-only for %1 (%2).</source>
-        <translation>Loading btrfs snapshots read-only for %1 (%2).</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20617" />
         <source>Discarded the Btrfs snapshot inventory for %1 (%2) because the active scope changed while the request was running.</source>
-        <translation>Discarded the btrfs snapshot inventory for %1 (%2) because the active scope changed while the request was running.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20639" />
@@ -8701,7 +8701,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="20837" />
         <source>Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.</source>
-        <translation>Loaded %1 btrfs snapshot(s) read-only for the selected repair target.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21254" />
@@ -8726,7 +8726,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="21624" />
         <source>Preparing read-only transactional rollback plan for Btrfs snapshot %1.</source>
-        <translation>Preparing read-only transactional rollback plan for btrfs snapshot %1.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21638" />
@@ -9447,12 +9447,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="3366" />
         <source>akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.</source>
-        <translation>AKMS preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3367" />
         <source>akms preflight found no build tree for kernel %1: the installed %2 headers are newer (version %3). Reboot into the kernel matching the installed headers, or install headers matching %1 if they are still available.</source>
-        <translation>AKMS preflight found no build tree for kernel %1: the installed %2 headers are newer (version %3). Reboot into the kernel matching the installed headers, or install headers matching %1 if they are still available.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3444" />
@@ -9477,12 +9477,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="3607" />
         <source>The selected Btrfs filesystem has no resolvable snapshot store (@.snapshots/.snapshots).</source>
-        <translation>The selected btrfs filesystem has no resolvable snapshot store (@.snapshots/.snapshots).</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3622" />
         <source>The selected root filesystem is %1, not Btrfs.</source>
-        <translation>The selected root filesystem is %1, not btrfs.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8850" />
@@ -10120,7 +10120,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10745" />
         <source>Btrfs snapshots</source>
-        <translation>Btrfs Snapshots</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10747" />
@@ -11514,7 +11514,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4305" />
         <source>Kernel %1 is still fully installed (the removal removed nothing); leaving it intact for a clean reinstall or removal.</source>
-        <translation>kernel %1 is still fully installed (the removal removed nothing); leaving it intact for a clean reinstall or removal.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4308" />
@@ -11820,7 +11820,7 @@ No snapshot or target file was modified.</source>
         <location filename="../src/MainWindow.cpp" line="22619" />
         <location filename="../src/MainWindow.cpp" line="23932" />
         <source>snapshot %1</source>
-        <translation>Snapshot %1</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22620" />
@@ -12352,7 +12352,7 @@ Retry command:
     <message>
         <location filename="../src/MainWindow.cpp" line="26213" />
         <source>Confirm File Copy</source>
-        <translation>Confirm File copy</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26214" />
@@ -13128,17 +13128,17 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21253" />
         <source>Inspecting running-host /home Btrfs snapshot %1 read-only.</source>
-        <translation>Inspecting running-host /home btrfs snapshot %1 read-only.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21256" />
         <source>Inspecting /home Btrfs snapshot %1 read-only.</source>
-        <translation>Inspecting /home btrfs snapshot %1 read-only.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21268" />
         <source>Inspect running-host /home Btrfs snapshot %1</source>
-        <translation>Inspect running-host /home btrfs snapshot %1</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21271" />
@@ -13422,7 +13422,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="23192" />
         <source>Deleting %1 running-host /home Btrfs snapshot(s): %2.</source>
-        <translation>Deleting %1 running-host /home btrfs snapshot(s): %2.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23197" />
@@ -14054,7 +14054,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="28482" />
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
-        <translation>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host maintenance, and update Boot Bitch if the helper format changed.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28483" />
@@ -14609,7 +14609,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <location filename="../src/MainWindow.cpp" line="29642" />
         <location filename="../src/MainWindow.cpp" line="29656" />
         <source>see the stage lines for %1</source>
-        <translation>See the stage lines for %1</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29628" />
@@ -16254,7 +16254,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="37061" />
         <source>The detected Fedora GRUB2/BLS backend repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
-        <translation>The detected Fedora GRUB2/BLS backend repairs the boot code on a BIOS layout, leaving /boot/grub2/GRUB.cfg and the BLS entries intact.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37064" />
@@ -16629,7 +16629,7 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="23199" />
         <source>Deleting %1 Btrfs snapshot(s) for the repair target: %2.</source>
-        <translation>Deleting %1 btrfs snapshot(s) for the repair target: %2.</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23205" />
@@ -16649,7 +16649,7 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="23263" />
         <source>Deleted: %1 · Already gone: %2 · Failed: %3</source>
-        <translation>Deleted: %1 · already gone: %2 · Failed: %3</translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23285" />
