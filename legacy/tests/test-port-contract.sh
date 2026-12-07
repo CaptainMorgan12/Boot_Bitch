@@ -196,6 +196,10 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # candidate/source/status arrays add thirty-two array [@] expansions
 # (1236 -> 1268 — the candidates/sources/pairs/labels/stages/kept collectors
 # and their loops). No other audited count changed.
+# Freeze-hunt honesty (the boot-history freeze-signature class): the
+# freeze-line emission loop adds one array [@] expansion (1268 -> 1269 —
+# the BOOT_HISTORY_FREEZE_LINES loop in diagnostic_errors). No other audited
+# count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -225,7 +229,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1268' \
+    'array \[@\] expansions \(all forms\) +1269' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

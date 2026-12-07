@@ -219,6 +219,98 @@ grep -q '^Boot reached: desktop$' <<<"$out" \
 grep -q '^Boot failure markers: none$' <<<"$out" \
     || fail "diagnostic_errors must emit 'Boot failure markers: none' when clean; got: $out"
 
+# ---- freeze-signature evidence (the TUXEDO freeze hunt) --------------------
+# The boot-history diagnostic names the freeze class — the nvidia-drm NVKMS
+# allocation failure + the kwin EGL/GBM swapchain collapse + the abrupt boot
+# end (no shutdown sequence in the boot tail: a hard power-off).  Diagnostic
+# wording only: the signature must NOT add a boot-history failure line and
+# must NOT mark the kernel broken (no repair gate consumes it).
+FREEZE_SANDBOX="$sandbox/freeze"
+mkdir -p "$FREEZE_SANDBOX"
+SESSION_DIR="$FREEZE_SANDBOX/session"
+mkdir -p "$SESSION_DIR"
+
+# The frozen prior boot (-b -1): SDDM started (login-manager reached — so the
+# classifier alone sees a "fine" boot), the nvidia-drm NVKMS allocation failed,
+# kwin's gbm swapchain collapsed, and the boot ended without a shutdown
+# sequence (the freeze lines ARE the boot's last entries).
+FREEZE_HEAD='{"__REALTIME_TIMESTAMP":"1765000001000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"Started sddm.service - Simple Desktop Display Manager."}
+{"__REALTIME_TIMESTAMP":"1765000002000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"Linux version 6.14.4-tuxedo-1 (gcc) #1 SMP"}
+{"__REALTIME_TIMESTAMP":"1765000003000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"nvidia-drm","MESSAGE":"[nvidia-drm] [GPU ID 0x00000100] Failed to allocate NvKmsKapiDevice"}
+{"__REALTIME_TIMESTAMP":"1765000004000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"kwin_wayland_drm","MESSAGE":"Creating gbm swapchain failed: Invalid argument"}'
+# The same boot without the driver-runtime-state lines (a plain hard
+# power-off — no freeze class).
+FREEZE_HEAD_PLAIN='{"__REALTIME_TIMESTAMP":"1765000001000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"Started sddm.service - Simple Desktop Display Manager."}
+{"__REALTIME_TIMESTAMP":"1765000002000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"Linux version 6.14.4-tuxedo-1 (gcc) #1 SMP"}
+{"__REALTIME_TIMESTAMP":"1765000003000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"kwin_wayland","MESSAGE":"OpenGL context initialized"}'
+# Abrupt tail: the freeze lines are the last entries, no shutdown sequence.
+FREEZE_TAIL_ABRUPT='{"__REALTIME_TIMESTAMP":"1765000100000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"nvidia-drm","MESSAGE":"[nvidia-drm] [GPU ID 0x00000100] Failed to allocate NvKmsKapiDevice"}
+{"__REALTIME_TIMESTAMP":"1765000101000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"kwin_wayland_drm","MESSAGE":"eglSwapBuffers failed"}'
+# A plain abrupt tail: the boot ends without a shutdown sequence but carries
+# NO driver-runtime-state lines.
+FREEZE_TAIL_ABRUPT_PLAIN='{"__REALTIME_TIMESTAMP":"1765000100000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"Started Session c1 of user guest."}
+{"__REALTIME_TIMESTAMP":"1765000101000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"dbus-daemon","MESSAGE":"[system] Successfully activated service org.freedesktop.login1"}'
+# Clean tail: the shutdown sequence of a properly powered-off boot.
+FREEZE_TAIL_CLEAN='{"__REALTIME_TIMESTAMP":"1765000200000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"Reached target Shutdown."}
+{"__REALTIME_TIMESTAMP":"1765000201000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd-shutdown","MESSAGE":"Powering off."}'
+
+FREEZE_HEAD_SERVED="$FREEZE_HEAD"
+FREEZE_TAIL_SERVED="$FREEZE_TAIL_ABRUPT"
+journalctl() {
+    local boot="" n="" arg
+    while (( $# > 0 )); do
+        case "$1" in
+            -b) boot="$2"; shift 2 ;;
+            -n) n="$2"; shift 2 ;;
+            *) shift ;;
+        esac
+    done
+    [[ "$boot" == "-1" ]] || return 0
+    if [[ -n "$n" ]]; then
+        printf '%s\n' "$FREEZE_TAIL_SERVED"
+    else
+        printf '%s\n' "$FREEZE_HEAD_SERVED"
+    fi
+}
+journal_cached_boot_ids() {
+    printf '%s\n' '-1 deadbeef0001 Sun 2026-12-06 18:00:00 CET host'
+}
+
+freeze_run() {
+    BOOT_HISTORY_COLLECTED=0
+    BOOT_FAILURE_CLASSIFIED=0
+    evidence_cache_invalidate
+    diagnostic_errors
+}
+
+# A: the frozen boot — the named freeze-signature finding, no boot-history
+# failure line (the boot reached login-manager), no broken-kernel marking.
+FREEZE_HEAD_SERVED="$FREEZE_HEAD"
+FREEZE_TAIL_SERVED="$FREEZE_TAIL_ABRUPT"
+out="$(freeze_run)"
+grep -Fq 'Boot history freeze signature: 6.14.4-tuxedo-1 (boot -1): nvidia-drm NVKMS allocation failure; kwin EGL/GBM swapchain failure; boot ended abruptly (no shutdown sequence)' <<<"$out" \
+    || fail "the frozen boot must report the named freeze signature; got: $out"
+! grep -q '^Boot history failure:' <<<"$out" \
+    || fail "the frozen boot (login-manager reached) must not add a boot-history failure line: $out"
+[[ "${#BOOT_HISTORY_FAILED_KERNELS[@]}" -eq 0 ]] \
+    || fail "the freeze signature must not mark the kernel broken (no repair gate): ${BOOT_HISTORY_FAILED_KERNELS[*]}"
+
+# B: the healthy control — the same runtime-state lines but a clean shutdown
+# sequence: no freeze signature (the abrupt end is part of the signature).
+FREEZE_HEAD_SERVED="$FREEZE_HEAD"
+FREEZE_TAIL_SERVED="$FREEZE_TAIL_CLEAN"
+out="$(freeze_run)"
+! grep -q '^Boot history freeze signature:' <<<"$out" \
+    || fail "a cleanly shut-down boot must not report a freeze signature: $out"
+
+# C: the abrupt end alone (a plain hard power-off without the
+# driver-runtime-state lines) is not a freeze: positive evidence only.
+FREEZE_HEAD_SERVED="$FREEZE_HEAD_PLAIN"
+FREEZE_TAIL_SERVED="$FREEZE_TAIL_ABRUPT_PLAIN"
+out="$(freeze_run)"
+! grep -q '^Boot history freeze signature:' <<<"$out" \
+    || fail "an abrupt end without the NVKMS/kwin lines must not report a freeze signature: $out"
+
 # ---- non-journald path: scan the current boot slice, not a fixed tail --------
 # On a long-lived messages file the boot markers sit far above a tail window;
 # the classifier must scan from the last kernel "Command line:" marker so the

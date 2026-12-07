@@ -18426,6 +18426,40 @@ dkms_repair_failure_resolution()
     return 0
 }
 
+# Post-repair dkms honesty (the TUXEDO freeze hunt): a successful
+# `dkms autoinstall` must NOT pass while the post-repair `dkms status`
+# transcript still shows a module incomplete — `broken` (dkms's own
+# "Manual intervention is required!" state) or installed with differences
+# between the built and installed modules (the on-disk build no longer
+# matches the installed module set).  Prints the "<module>/<version>" list
+# of the incomplete modules (comma-joined, one line, deduplicated);
+# nothing when the transcript proves every module complete.  Read-only
+# parsing of the already-captured status transcript, never a fresh probe.
+dkms_status_incomplete_modules()
+{
+    local output="$1" line mod result=""
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ -n "$line" ]] || continue
+        # The module token leads every dkms status line:
+        # "<module>/<version>[, <kver>, <arch>: <status>]" (dkms 2.x)
+        # or "<module>/<version>: <status>" (dkms 3.x).
+        mod="${line%%,*}"
+        mod="${mod%%:*}"
+        [[ "$mod" == */* ]] || continue
+        if [[ "$line" != *": broken"* ]] \
+            && [[ "$line" != *"Differences between built and installed modules"* ]] \
+            && [[ "$line" != *"Diff between built and installed module"* ]]; then
+            continue
+        fi
+        case ", $result, " in
+            *", $mod, "*) ;;
+            *) result="${result:+$result, }$mod" ;;
+        esac
+    done <<<"$output"
+    printf '%s\n' "$result"
+}
+
 adaptive_dkms_repair_backend()
 {
     local target_kver=""
@@ -18469,8 +18503,20 @@ adaptive_dkms_repair_backend()
         dkms_repair_failure_resolution "$CHROOT_TRY_OUTPUT" "$target_kver"
         return 0
     fi
-    msg_log dkms-pass
     run_chroot_try "$(msg post-repair-dkms-status)" dkms status
+    # The post-verification: a successful autoinstall must not PASS while the
+    # fresh dkms status still shows a module broken ("Manual intervention is
+    # required!") or installed with differences between built and installed
+    # modules.  The verdict names the incomplete module(s) — never a bare
+    # changed on a module the autoinstall left broken/mismatched.
+    local incomplete=""
+    incomplete="$(dkms_status_incomplete_modules "${CHROOT_TRY_OUTPUT:-}" 2>/dev/null || true)"
+    if [[ -n "$incomplete" ]]; then
+        msg_log dkms-incomplete-verdict "$incomplete"
+        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+        return 0
+    fi
+    msg_log dkms-pass
     # DKMS rebuilds cannot be proven byte-identical without hashing every
     # module tree and its side effects; stay changed (fail safe).
     repair_change_status dkms changed
@@ -37132,7 +37178,12 @@ boot_failure_classification()
 BOOT_HISTORY_COLLECTED=0
 BOOT_HISTORY_FAILED_KERNELS=()
 BOOT_HISTORY_FAILURE_LINES=()
+BOOT_HISTORY_FREEZE_LINES=()
 BOOT_HISTORY_MAX_PRIOR_BOOTS="${BOOT_HISTORY_MAX_PRIOR_BOOTS:-4}"
+# Bounded tail captured per prior boot for the freeze-signature check (the
+# shutdown sequence of a cleanly-ended boot and the driver-runtime-state
+# failure lines of a frozen boot both live in the boot's last entries).
+BOOT_HISTORY_FREEZE_TAIL_LINES="${BOOT_HISTORY_FREEZE_TAIL_LINES:-400}"
 
 # Reached level of one boot's journal text, using the same systemd boot markers
 # as boot_failure_classification (highest marker wins, default grub).  Kept as a
@@ -37180,11 +37231,12 @@ boot_history_collect()
     BOOT_HISTORY_COLLECTED=1
     BOOT_HISTORY_FAILED_KERNELS=()
     BOOT_HISTORY_FAILURE_LINES=()
+    BOOT_HISTORY_FREEZE_LINES=()
     command -v journalctl >/dev/null 2>&1 || return 0
     [[ "$(target_logging_backend)" == journald ]] || return 0
     target_journal_evidence_present || return 0
 
-    local line offset rest count i boot_text kernel level
+    local line offset rest count i boot_raw boot_text boot_tail kernel level freeze_evidence
     local -a offsets=()
     # Enumerate prior boots from the cached boot-ID inventory (never a fresh
     # --list-boots spawn): journalctl lists boots oldest-first, so collect the
@@ -37206,10 +37258,14 @@ boot_history_collect()
         count=$((count + 1))
         # Bounded boot-head capture: the boot-complete markers land early, so the
         # first 8000 journal entries cover them; journalctl stops on the broken
-        # pipe so this stays cheap.  Read-only.
-        boot_text="$(journalctl --root="$TARGET_ROOT" -b "$offset" -o json --no-pager 2>/dev/null \
-            | head -n 8000 | journal_cancel_guard | journal_boot_relevant_filter 2>/dev/null || true)"
-        [[ -n "$boot_text" ]] || continue
+        # pipe so this stays cheap.  Read-only.  The RAW capture is kept (the
+        # freeze-signature check below reads the unfiltered stream — the kwin
+        # user-session lines are excluded by the boot-relevant filter upstream)
+        # and the classifier consumes the filtered projection.
+        boot_raw="$(journalctl --root="$TARGET_ROOT" -b "$offset" -o json --no-pager 2>/dev/null \
+            | head -n 8000 | journal_cancel_guard || true)"
+        [[ -n "$boot_raw" ]] || continue
+        boot_text="$(printf '%s\n' "$boot_raw" | journal_boot_relevant_filter 2>/dev/null || true)"
         kernel="$(boot_kernel_version_for_journal "$boot_text" || true)"
         [[ -n "$kernel" ]] || continue
         level="$(boot_reached_level_for_journal "$boot_text")"
@@ -37217,11 +37273,54 @@ boot_history_collect()
         # means no evidence (skipped fail-closed).  Only tty/kernel count as a
         # prior boot that failed to reach graphical.
         case "$level" in
-            desktop|login-manager|grub) continue ;;
+            desktop|login-manager|grub) ;;
+            *)
+                BOOT_HISTORY_FAILURE_LINES+=("Boot history failure: $kernel reached $level (boot $offset)")
+                kernel_in_list "$kernel" "${BOOT_HISTORY_FAILED_KERNELS[@]:-}" || BOOT_HISTORY_FAILED_KERNELS+=("$kernel")
+                ;;
         esac
-        BOOT_HISTORY_FAILURE_LINES+=("Boot history failure: $kernel reached $level (boot $offset)")
-        kernel_in_list "$kernel" "${BOOT_HISTORY_FAILED_KERNELS[@]:-}" || BOOT_HISTORY_FAILED_KERNELS+=("$kernel")
+        # Freeze-signature detection (the TUXEDO freeze hunt — diagnostic
+        # wording only, never a repair gate): the tail of a COMPLETE prior
+        # boot carries a clean shutdown sequence unless the boot ended
+        # abruptly (a hard power-off).  Combined with the driver-runtime-state
+        # lines (the nvidia-drm NVKMS allocation failure + the kwin EGL/GBM
+        # swapchain collapse) it names the freeze class.  Read-only.
+        boot_tail="$(journalctl --root="$TARGET_ROOT" -b "$offset" -n "$BOOT_HISTORY_FREEZE_TAIL_LINES" -o json --no-pager 2>/dev/null \
+            | journal_cancel_guard || true)"
+        freeze_evidence="$(boot_freeze_signature "$boot_raw" "$boot_tail" 2>/dev/null || true)"
+        if [[ -n "$freeze_evidence" ]]; then
+            BOOT_HISTORY_FREEZE_LINES+=("Boot history freeze signature: $kernel (boot $offset): $freeze_evidence")
+        fi
     done
+}
+
+# Freeze-signature evidence for one COMPLETE boot (the TUXEDO freeze hunt —
+# diagnostic wording only, never a repair gate or a boot-failure level): the
+# driver-runtime-state freeze class — the nvidia-drm NVKMS allocation failure
+# (the kernel's "Failed to allocate NvKmsKapiDevice" line) + the kwin EGL/GBM
+# swapchain collapse (the compositor's gbm swapchain / eglSwapBuffers
+# failure) + an abrupt boot end (the boot tail carries no shutdown sequence —
+# a hard power-off).  Positive evidence only: ALL THREE parts must be present
+# (and the boot tail must be readable — an unreadable tail proves nothing);
+# anything less prints nothing, never a guess.
+boot_freeze_signature()
+{
+    local boot_text="$1" boot_tail="$2" parts="" count=0
+    [[ -n "$boot_tail" ]] || return 0
+    if grep -Eiq 'nvidia-drm.*Failed to allocate NvKmsKapiDevice' <<<"${boot_text}${boot_tail}"; then
+        parts="${parts:+$parts; }nvidia-drm NVKMS allocation failure"
+        count=$((count + 1))
+    fi
+    if grep -Eiq 'kwin.*(gbm swapchain|eglSwapBuffers)' <<<"${boot_text}${boot_tail}"; then
+        parts="${parts:+$parts; }kwin EGL/GBM swapchain failure"
+        count=$((count + 1))
+    fi
+    if ! grep -Eiq 'Shutting down|Powering off|Rebooting|Sending SIGTERM|Reached target (Shutdown|Power-Off|Reboot)|systemd-shutdown' <<<"$boot_tail"; then
+        parts="${parts:+$parts; }boot ended abruptly (no shutdown sequence)"
+        count=$((count + 1))
+    fi
+    (( count == 3 )) || return 0
+    printf '%s\n' "$parts"
 }
 
 # Count of actionable journal driver-error lines (read-only).
@@ -46947,6 +47046,11 @@ diagnostic_errors()
     boot_history_collect
     for boot_line in "${BOOT_HISTORY_FAILURE_LINES[@]:-}"; do
         printf '%s\n' "$boot_line"
+    done
+    # The freeze-signature evidence lines (the TUXEDO freeze hunt — a named
+    # diagnostic finding, never a repair gate or a boot-failure level).
+    for freeze_line in "${BOOT_HISTORY_FREEZE_LINES[@]:-}"; do
+        printf '%s\n' "$freeze_line"
     done
     if ! command -v journalctl >/dev/null 2>&1 || ! target_journal_evidence_present; then
         if non_journald_log_fallback_ready; then

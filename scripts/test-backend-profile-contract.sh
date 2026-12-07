@@ -3098,6 +3098,48 @@ grep -Fq 'adaptive_arch_pacman_repair "$(msg pacman-upgrade-apply)" "Upgrade ins
     change_out="$(adaptive_dkms_repair)"
     assert_single_change_status "$change_out" dkms 'changed'
 
+    # Freeze-hunt honesty (the dkms-incomplete post-verification): a
+    # successful autoinstall must NOT pass while the post-repair dkms status
+    # still shows a module broken ("Manual intervention is required!") or
+    # installed with differences between built and installed modules.  The
+    # verdict names the incomplete module(s) — the healthy control above
+    # (empty post-status) keeps the bare changed PASS.
+    (
+        module_build_system() { printf 'dkms\n'; }
+        preflight_dkms_backend() { :; }
+        run_chroot_try() {
+            CHROOT_TRY_RC=0
+            CHROOT_TRY_OUTPUT=$'tuxedo-drivers/4.25.0, 6.14.4-tuxedo-1, x86_64: broken (Manual intervention is required!)'
+        }
+        change_out="$(adaptive_dkms_repair)"
+        assert_single_change_status "$change_out" dkms 'changed|reason:dkms-incomplete|param:tuxedo-drivers/4.25.0'
+    )
+    (
+        # The built-vs-installed differences shape (a module the autoinstall
+        # left mismatched) is the same incomplete verdict.
+        module_build_system() { printf 'dkms\n'; }
+        preflight_dkms_backend() { :; }
+        run_chroot_try() {
+            CHROOT_TRY_RC=0
+            CHROOT_TRY_OUTPUT=$'tuxedo-drivers/4.25.2, 6.14.4-tuxedo-1, x86_64: installed (Differences between built and installed modules)'
+        }
+        change_out="$(adaptive_dkms_repair)"
+        assert_single_change_status "$change_out" dkms 'changed|reason:dkms-incomplete|param:tuxedo-drivers/4.25.2'
+    )
+    (
+        # Both classes at once: the module list is comma-joined and
+        # deduplicated (the dkms 3.x bare "<mod>/<ver>: <status>" shape is
+        # accepted on the same line-by-line basis).
+        module_build_system() { printf 'dkms\n'; }
+        preflight_dkms_backend() { :; }
+        run_chroot_try() {
+            CHROOT_TRY_RC=0
+            CHROOT_TRY_OUTPUT=$'tuxedo-drivers/4.25.0, 6.14.4-tuxedo-1, x86_64: broken (Manual intervention is required!)\ntuxedo-drivers/4.25.0, 6.15.0-tuxedo-1, x86_64: broken\ntuxedo-drivers/4.25.2: installed (Differences between built and installed modules)'
+        }
+        change_out="$(adaptive_dkms_repair)"
+        assert_single_change_status "$change_out" dkms 'changed|reason:dkms-incomplete|param:tuxedo-drivers/4.25.0, tuxedo-drivers/4.25.2'
+    )
+
     # akmods and akms rebuilds keep the same `dkms` change-status contract.
     # Each dispatch is scoped in its own subshell so the repair_kernel_versions
     # stub cannot leak into the initramfs/grub checks below.
