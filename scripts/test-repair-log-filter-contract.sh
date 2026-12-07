@@ -44,12 +44,15 @@ fail_test() { echo "FAIL: $*" >&2; exit 1; }
 # run through the filter, so the count moved 18 -> 20; D10: the two HOME
 # enable verbs' snapper create-config + first-snapshot transcripts per scope
 # (the target chroot pair and the native host pair) run through the filter,
-# so the count moved 20 -> 24).
+# so the count moved 20 -> 24; round 234: the capture-and-parse package-stage
+# runner's two session-log feeds (the live tee branch and the buffered
+# fallback of run_chroot_capture_streaming) run through the filter, so the
+# count moved 24 -> 26).
 # ---------------------------------------------------------------------------
 grep -q '^repair_log_filter()' "$HELPER" || fail_test 'missing repair_log_filter helper'
 filtered_pipelines="$(grep -c 'repair_log_filter | tee -a "\$SESSION_LOG"' "$HELPER" || true)"
-[[ "$filtered_pipelines" -eq 24 ]] \
-    || fail_test "expected 24 filtered transcript pipelines, found $filtered_pipelines"
+[[ "$filtered_pipelines" -eq 26 ]] \
+    || fail_test "expected 26 filtered transcript pipelines, found $filtered_pipelines"
 
 # ---------------------------------------------------------------------------
 # Fixture: the exact verbose block shape observed in the TUXEDO repair log,

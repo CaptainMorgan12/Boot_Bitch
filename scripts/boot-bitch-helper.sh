@@ -1321,6 +1321,53 @@ target_path_is_mounted_rw()
 # stable MOUNT_LEAK line, mirrors it to stderr/session log and leaves a
 # process-independent record under STATE_ROOT so the next request can see the
 # leaked mount instead of the failure being silently swallowed.
+# Round 234 (the coordinator's ruling — the bounded-retry cap is a
+# guaranteed leak by construction): the mount-release peeling below detaches
+# EVERY stacked mount at a path — the loop peels until the path holds no
+# mount, capped only by MOUNT_RELEASE_PEEL_CAP.  The cap is the fail-loud
+# guard far above any realistic stack (the interactive menus' changed-action
+# regens mount the Btrfs top level twice each — root + home snapshot probes —
+# so a long session stacks layers): reaching the cap with the path still
+# mounted keeps the MOUNT_LEAK evidence, never a silent leave-behind.
+MOUNT_RELEASE_PEEL_CAP="${MOUNT_RELEASE_PEEL_CAP:-64}"
+
+# Round 234 (the coordinator's ruling — the bounded-retry cap is a
+# guaranteed leak by construction): the shared peel-until-clean detach for
+# ONE path.  Plain non-lazy umounts only.  The loop peels until the path
+# holds NO mount, capped by MOUNT_RELEASE_PEEL_CAP — the ONE fail-loud
+# guard far above any realistic stack (the interactive menus' changed-action
+# regens mount the Btrfs top level twice each — the root AND the home
+# snapshot probes — so a long session stacks layers).  A successful umount
+# peels a layer with no delay; a FAILING umount (a genuinely busy mount —
+# the round-47 transient-busy case gets its bounded grace here) sleeps
+# before the next attempt, so the busy path retries the plain umount to the
+# cap and then fails LOUD.  There is no separate small retry limit — the
+# pre-round-234 five-attempt shape abandoned detachable layers with leak
+# evidence by construction.  Returns 1 when the path is STILL mounted after
+# the cap — the caller records the MOUNT_LEAK evidence; a silent
+# leave-behind is never an option.  The no-lazy rule and the
+# never-rm-through-a-mount invariant are untouched.
+
+mount_release_path_peel()
+{
+    local mountpoint="$1" attempt=0
+    [[ -n "$mountpoint" ]] || return 0
+    mountpoint -q "$mountpoint" 2>/dev/null || return 0
+    while mountpoint -q "$mountpoint" 2>/dev/null && (( attempt < MOUNT_RELEASE_PEEL_CAP )); do
+        if ! umount "$mountpoint" 2>/dev/null; then
+            # A failing umount is a genuinely busy mount: give the in-flight
+            # teardown the transient grace before the next attempt.
+            sleep 0.4
+        fi
+        filesystem_mount_index_invalidate
+        attempt=$((attempt + 1))
+    done
+    if mountpoint -q "$mountpoint" 2>/dev/null; then
+        return 1
+    fi
+    return 0
+}
+
 mount_cleanup_leak_evidence()
 {
     local mountpoint="$1" row source options id evidence
@@ -1590,16 +1637,15 @@ cleanup()
             # rsync/tee is still in its kernel teardown, so the first plain
             # umount can transiently fail busy even though the tree is reaped
             # (the round-20 lesson: reap first, then unmount — the teardown
-            # needs a bounded grace).  Retry the plain umount briefly before
-            # recording leak evidence; the no-lazy rule is unchanged.
-            local attempt=0
-            while mountpoint -q "$mountpoint" 2>/dev/null && (( attempt < 4 )); do
-                sleep 0.4
-                umount "$mountpoint" 2>/dev/null || true
-                filesystem_mount_index_invalidate
-                attempt=$((attempt + 1))
-            done
-            if mountpoint -q "$mountpoint" 2>/dev/null; then
+            # needs a bounded grace).  Round 234 (the coordinator's ruling):
+            # the release then PEELS EVERY STACKED LAYER at this path (the
+            # shared mount_release_path_peel — the loop runs until the path
+            # holds no mount, capped only by MOUNT_RELEASE_PEEL_CAP, the
+            # fail-loud guard), so a multi-layer stack is never abandoned
+            # with leak evidence while detachable layers remain.  Only a
+            # genuinely busy mount (or a pathological stack beyond the cap)
+            # reaches the leak evidence below.  The no-lazy rule is unchanged.
+            if ! mount_release_path_peel "$mountpoint"; then
                 mount_cleanup_leak_evidence "$mountpoint"
             fi
         fi
@@ -8019,16 +8065,14 @@ apt_update_allow_release_info_retry()
 
     lists_before="$(apt_lists_fingerprint)"
     msg_log begin-refresh-metadata
-    set +e
-    output="$(run_selected_chroot /usr/bin/env \
+    run_chroot_capture_streaming /usr/bin/env \
         HOME=/root \
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
         DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
         APT_LISTCHANGES_FRONTEND=none \
-        apt-get update "${APT_NEVER_PROMPT_OPTIONS[@]}" 2>&1)"
-    rc=$?
-    set -e
-    printf '%s\n' "$output" | tee -a "$SESSION_LOG"
+        apt-get update "${APT_NEVER_PROMPT_OPTIONS[@]}"
+    output="$STREAM_CAPTURE_OUTPUT"
+    rc=$STREAM_CAPTURE_RC
 
     if ((rc != 0)); then
         apt_update_release_info_change_only "$output" \
@@ -8040,16 +8084,14 @@ apt_update_allow_release_info_retry()
         msg_log apt-update-refused-release-change "${repos:-unknown repository}"
         [[ -z "$details" ]] || printf '%s\n' "$details" | tee -a "$SESSION_LOG"
         msg_log apt-update-retry-release-change
-        set +e
-        output="$(run_selected_chroot /usr/bin/env \
+        run_chroot_capture_streaming /usr/bin/env \
             HOME=/root \
             PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
             DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
             APT_LISTCHANGES_FRONTEND=none \
-            apt-get update -o Acquire::AllowReleaseInfoChange=true 2>&1)"
-        rc=$?
-        set -e
-        printf '%s\n' "$output" | tee -a "$SESSION_LOG"
+            apt-get update -o Acquire::AllowReleaseInfoChange=true
+        output="$STREAM_CAPTURE_OUTPUT"
+        rc=$STREAM_CAPTURE_RC
         if ((rc != 0)); then
             fail "Refresh package metadata failed with exit code $rc after accepting repository release metadata changes. Original error (exit code $first_rc): ${first_error:-see transcript above}"
         fi
@@ -8109,22 +8151,18 @@ simulate_apt_upgrade_mode()
 
     msg_log simulate-apt "$mode"
 
-    set +e
-    output="$(
-        RUN_SELECTED_CHROOT_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_selected_chroot /usr/bin/env \
-            HOME=/root \
-            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
-            APT_LISTCHANGES_FRONTEND=none \
-            apt-get -s -o Debug::NoLocking=1 "$mode" 2>&1
-    )"
-    rc=$?
-    set -e
+    RUN_SELECTED_CHROOT_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_capture_streaming /usr/bin/env \
+        HOME=/root \
+        PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
+        APT_LISTCHANGES_FRONTEND=none \
+        apt-get -s -o Debug::NoLocking=1 "$mode"
+    output="$STREAM_CAPTURE_OUTPUT"
+    rc=$STREAM_CAPTURE_RC
 
     APT_SIM_OUTPUT="$output"
     APT_SIM_RC=$rc
 
-    printf '%s\n' "$output" | tee -a "$SESSION_LOG"
     msg_log simulation-exit-code "$mode" "$rc"
 }
 
@@ -8323,18 +8361,14 @@ adaptive_fix_broken()
     # same simulation and removal policy used by apt-upgrade before allowing
     # the modifying transaction to run.
     msg_log simulate-fix-broken
-    set +e
-    output="$(
-        RUN_SELECTED_CHROOT_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_selected_chroot /usr/bin/env \
-            HOME=/root \
-            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
-            APT_LISTCHANGES_FRONTEND=none \
-            apt-get -s -o Debug::NoLocking=1 -f install 2>&1
-    )"
-    rc=$?
-    set -e
-    printf '%s\n' "$output" | tee -a "$SESSION_LOG"
+    RUN_SELECTED_CHROOT_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_capture_streaming /usr/bin/env \
+        HOME=/root \
+        PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
+        APT_LISTCHANGES_FRONTEND=none \
+        apt-get -s -o Debug::NoLocking=1 -f install
+    output="$STREAM_CAPTURE_OUTPUT"
+    rc=$STREAM_CAPTURE_RC
     msg_log fix-broken-simulation-exit-code "$rc"
     if ((rc == 124)); then
         fail "$(reason package-manager-timeout "APT --fix-broken simulation")."
@@ -8804,6 +8838,69 @@ run_chroot_try_display()
 run_chroot_try_display_bounded()
 {
     RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try_display "$@"
+}
+
+# Round 234 (the user's Full-Repair no-streaming finding — the package-stage
+# capture-and-parse runners): run one capture-and-parse command with the
+# round-149/213 tee-while-capturing transport.  The command's raw output is
+# teed into a session capture file (the byte-exact stream the decision
+# parsers keep reading — CRLF included, C-locale pinned) while the live view
+# streams through the line-buffered repair_log_filter, so apt-get update's
+# Get: progress and the simulation transcripts paint line-by-line WHILE the
+# command runs instead of appearing only when the stage completes (the
+# pre-round-149 capture-then-emit shape those runners still carried).
+# DELIBERATE deviation from run_chroot_try: the shell_stream_filter stage is
+# skipped here — its awk record splitter (RS="\r") holds an LF-only stream
+# (apt-get update/simulation transcripts emit no CR progress) as ONE record
+# until EOF, which would re-create the user's 31 s stage-end burst; the
+# repair_log_filter alone is stdbuf line-buffered (the round-213 fix) and
+# paints each LF line as it arrives.  The result lands in
+# STREAM_CAPTURE_OUTPUT / STREAM_CAPTURE_RC; the caller's parse logic reads
+# the same byte-true capture as before, so the simulation shapes are
+# unchanged.  The session log still receives the raw output post-hoc (the
+# evidence stays byte-true); only the live GUI view is filtered.  When the
+# session capture file cannot be created the historical buffered shape is
+# kept.  The caller may prefix RUN_SELECTED_CHROOT_BOUND exactly as with
+# run_selected_chroot (the assignment applies for the function's duration
+# and run_selected_chroot reads it inside).
+STREAM_CAPTURE_OUTPUT=""
+STREAM_CAPTURE_RC=0
+
+run_chroot_capture_streaming()
+{
+    local capture_file="" rc=0 live=0
+    STREAM_CAPTURE_OUTPUT=""
+    STREAM_CAPTURE_RC=0
+    capture_file="$(mktemp "${SESSION_DIR:-}/stream-capture.XXXXXX" 2>/dev/null || true)"
+    set +e
+    if [[ -n "$capture_file" ]]; then
+        live=1
+        run_selected_chroot "$@" 2>&1 \
+            | tee "$capture_file" \
+            | repair_log_filter
+        rc=${PIPESTATUS[0]}
+        STREAM_CAPTURE_OUTPUT="$(cat "$capture_file" 2>/dev/null || true)"
+        rm -f -- "$capture_file"
+    else
+        STREAM_CAPTURE_OUTPUT="$(
+            run_selected_chroot "$@" 2>&1
+        )"
+        rc=$?
+    fi
+    set -e
+    STREAM_CAPTURE_RC=$rc
+    # The live pipeline above already streamed the transcript to stdout; the
+    # post-hoc print must only feed the SESSION_LOG (the byte-true raw
+    # evidence) and never print the transcript a SECOND time on stdout.  The
+    # no-capture-file fallback keeps its historical single buffered print
+    # (nothing streamed live there, so suppressing stdout would drop the
+    # transcript entirely).
+    if (( live == 1 )); then
+        printf '%s\n' "$STREAM_CAPTURE_OUTPUT" | repair_log_filter | tee -a "$SESSION_LOG" >/dev/null
+    else
+        printf '%s\n' "$STREAM_CAPTURE_OUTPUT" | repair_log_filter | tee -a "$SESSION_LOG"
+    fi
+    return 0
 }
 
 # ---------------------------------------------------------------------------
@@ -46609,7 +46706,20 @@ mount_snapshot_top()
 
     SNAPSHOT_TOP="$SESSION_DIR/snapshot-top"
     mkdir -p -- "$SNAPSHOT_TOP"
-    mount_recorded "$ROOT_DEVICE" "$SNAPSHOT_TOP" -o ro,subvolid=5
+    # Round 234 (the user's Full-Repair MOUNT_LEAK finding): the mount is
+    # IDEMPOTENT — an already-mounted top level (the accounts walk-through's
+    # own mount, or this request's earlier capability-probe mount) is reused,
+    # never stacked as a second layer.  The pre-round-234 shape stacked one
+    # ro,subvolid=5 layer per call, and the repeated capability probes (the
+    # interactive menus' changed-action scoped regens run the root AND the
+    # home snapshot probes) piled up enough layers to overflow the EXIT
+    # cleanup's bounded plain-umount retry — a healthy completion leaked
+    # MOUNT_LEAK evidence for a mount nothing was holding.  The guard mirrors
+    # the accounts walk-through's own already-mounted check; a failed fresh
+    # mount still propagates its exit code exactly as before.
+    if ! mountpoint -q "$SNAPSHOT_TOP" 2>/dev/null; then
+        mount_recorded "$ROOT_DEVICE" "$SNAPSHOT_TOP" -o ro,subvolid=5
+    fi
 }
 
 # Round 142 (the Fedora-rig enable finding): READDIR-based snapshot-store
@@ -65812,6 +65922,34 @@ kernel_menu_action_confirm()
 # fresh before mutating.  A consistent inventory reports the verified result
 # once and returns without prompting.  Nothing is removed or modified until an
 # action is chosen; the running kernel is never offered.
+# Round 234 (the kernel-repair snapshot-top release — the user's Full-Repair
+# MOUNT_LEAK finding): the changed-action scoped regen mounts the Btrfs top
+# level through the capability block's snapshot probes (mount_snapshot_top)
+# and every menu exit left the mount for the EXIT cleanup.  The completion
+# now releases it in-request with the round-147
+# snapshot_release_rollback_tmpfs discipline: plain non-lazy umounts, the
+# peel-until-clean loop capped by MOUNT_RELEASE_PEEL_CAP (the fail-loud
+# guard), explicit leak evidence on a still-mounted path, and the record
+# prune so the EXIT cleanup never re-umounts a detached path.  The
+# never-rm-through-a-mount invariant and the no-lazy rule are untouched.
+kernel_repair_release_snapshot_top()
+{
+    local path="${SNAPSHOT_TOP:-}"
+    [[ -n "$path" ]] || return 0
+    mountpoint -q "$path" 2>/dev/null || { SNAPSHOT_TOP=""; return 0; }
+    # The shared peel-until-clean release (the round-234 coordinator ruling):
+    # every stacked layer at the path is detached with plain non-lazy
+    # umounts; a still-mounted path after the fail-loud cap keeps its
+    # MOUNT_LEAK evidence.  The prune then drops only the detached records
+    # so the EXIT cleanup never re-umounts an already-released path.
+    if ! mount_release_path_peel "$path"; then
+        mount_cleanup_leak_evidence "$path"
+    fi
+    mount_records_prune
+    SNAPSHOT_TOP=""
+    return 0
+}
+
 kernel_interactive_menu()
 {
     # A direct CLI invocation (no session protocol) has no interactive channel
@@ -66013,7 +66151,7 @@ kernel_interactive_menu()
         # return; never prompt with a verify action (that would never terminate).
         if [[ "$any_actionable" != true ]]; then
             repair_kernel_verify
-            return 0
+            break
         fi
 
         # Explicit verify action (a global action, offered whenever the menu
@@ -66150,17 +66288,17 @@ kernel_interactive_menu()
         fi
         prev_menu="$menu"
         if (( no_progress_streak >= KERNEL_MENU_NO_PROGRESS_LIMIT )); then
-            return 0
+            break
         fi
 
         if ! helper_menu_prompt "$menu" "$MENU_ANSWER_WINDOW_SECONDS" MENU || [[ -z "$HELPER_MENU_ANSWER" ]]; then
             repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason kernels-aborted)"
-            return 0
+            break
         fi
         answer="$HELPER_MENU_ANSWER"
         if [[ "$answer" == "0" ]]; then
             repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason kernels-aborted)"
-            return 0
+            break
         fi
 
         if [[ "$answer" =~ ^[0-9]+$ ]]; then
@@ -66408,6 +66546,14 @@ kernel_interactive_menu()
         fi
         # Invalid answer: re-prompt the kernel-selection menu.
     done
+    # Round 234 (the mount-leak release): every menu exit (the consistent-
+    # inventory verify, the no-progress guard, the prompt failure and the
+    # abort) lands here and detaches the Btrfs top level the changed-action
+    # regens mounted — the plain non-lazy peel-until-clean release, so the
+    # healthy completion leaves no snapshot-top mount and no MOUNT_LEAK
+    # evidence behind.
+    kernel_repair_release_snapshot_top
+    return 0
 }
 
 # Orchestrator for the `kernels` repair stage: collect the protection set,

@@ -2419,8 +2419,17 @@ trap cleanup_browse_layout EXIT
     umount() { umount_calls=$((umount_calls + 1)); printf 'umount:%s\n' "$*" >> "$mount_root/calls"; return 1; }
     mountpoint() { [[ "${2:-}" == "$SESSION_DIR/mount" ]] && return 0; return 1; }
     (cleanup) > "$mount_root/output" 2>&1 || true
-    [[ "$(grep -c '^umount:' "$mount_root/calls")" == 5 ]] \
-        || { echo 'FAIL: the persistent-busy path must keep the initial attempt plus four bounded retries' >&2; cat "$mount_root/calls" >&2; exit 1; }
+    # Round 234 (the coordinator's peel-until-none ruling — the user's
+    # MOUNT_LEAK finding): the persistent-busy path keeps the cheap initial
+    # attempt, the holder sweep, and then the shared peel runs until the
+    # path holds NO mount, capped ONLY by the far-above-realistic guard cap
+    # (MOUNT_RELEASE_PEEL_CAP).  The pre-round-234 pin (the initial attempt
+    # plus four bounded retries) was the silent 5-cap the ruling replaced:
+    # a persistent-busy mount must now retry the plain umount to the guard
+    # cap and then FAIL LOUD with the MOUNT_LEAK evidence — never a small
+    # silent retry limit.
+    [[ "$(grep -c '^umount:' "$mount_root/calls")" == "$((MOUNT_RELEASE_PEEL_CAP + 1))" ]] \
+        || { echo 'FAIL: the persistent-busy path must retry the plain umount to the guard cap and fail loud' >&2; cat "$mount_root/calls" >&2; exit 1; }
     grep -q 'MOUNT_LEAK path='"$SESSION_DIR/mount" "$mount_root/output" \
         || { echo 'FAIL: a permanently busy mount lost its MOUNT_LEAK evidence' >&2; cat "$mount_root/output" >&2; exit 1; }
     [[ -f "$SESSION_DIR/mount/must-survive" ]] \
