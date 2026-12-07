@@ -1710,10 +1710,14 @@ grep -Fq 'SNAPSHOT_DELETE_OUTCOME=7:deleted' <<<"$delete_isolated" \
 # 2k-8 (F1, the pair completion): the HOME create on a plain-directory
 # store mountpoint (the home config PRESENT) auto-enables through the D10
 # machinery — the sibling store is created/mounted and the manual snapshot
-# lands in it, never in the plain directory.
+# lands in it, never in the plain directory.  The missing-tools probe is
+# stubbed (the sibling auto-enable shape): the real derivation reads the
+# HOST's snapper/btrfs tools — present on TUXEDO, absent on Alpine — and a
+# derived non-empty set would run the install leg (no sandbox backend) and
+# kill the unguarded fixture substitution.
 build_home_host_fixture
 printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/etc-snapper/home"
-home_create_plain="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; FAKE_HOME_STORE_MOUNT_PRESENT=1; run_host_command_isolated() { shift 4; snapper "$@"; }; run_host_snapshots create --scope home')"
+home_create_plain="$(run_harness 'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; FAKE_HOME_STORE_MOUNT_PRESENT=1; snapshot_enable_missing_packages() { :; }; run_host_command_isolated() { shift 4; snapper "$@"; }; run_host_snapshots create --scope home')"
 grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS' <<<"$home_create_plain" \
     || { echo 'FAIL: the plain-dir home create auto-enable did not succeed' >&2; printf '%s\n' "$home_create_plain" >&2; exit 1; }
 [[ -f "$sandbox/top/@home-snapshots/1/info.xml" ]] \
