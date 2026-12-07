@@ -853,7 +853,7 @@
     </message>
     <message>
         <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Restaurați moștenirea managerului de afișare sysv configurată pentru sistemul selectat: intrarea /etc/X11/default-display-manager și veriga lipsă S-simlink, cu o copie de rezervă și rollback, fără a porni GUI. Atunci când boot-ul se așteaptă la un prompt disk-unlock, rutarea consolei este, de asemenea, reparată: consolă=ty0 este anexată ultima pe linia de comandă bootloader (menu.lst pe acest GRUB moștenirea; consola serială rămâne) astfel încât prompt rămâne pe ecranul vizibil în loc de a merge negru. Disponibil pentru gazda care rulează și o țintă de reparații angajate.</translation>
+        <translation>Restaurați moștenirea managerului de afișare sysv configurată pentru sistemul selectat: intrarea /etc/X11/default-display-manager și veriga lipsă S-simlink, cu o copie de rezervă și rollback, fără a porni GUI. Atunci când boot-ul se așteaptă la un prompt disk-unlock, rutarea consolei este, de asemenea, reparată: consolă=ty0 este anexată ultima pe linia de comandă bootloader (menu.lst pe acest GRUB moștenirea; consola serială rămâne) astfel încât prompt rămâne pe ecranul vizibil în loc de a merge negru. Disponibil pentru gazda care rulează și o țintă de reparații selectate.</translation>
     </message>
     <message>
         <source>Restores the configured display manager and its startup link without starting the GUI</source>
@@ -1689,7 +1689,7 @@ Indisponibil: %1</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>O reparație păzită este de funcționare; așteptați pentru a termina înainte de a comite o țintă de reparații.</translation>
+        <translation>O reparație păzită este de funcționare; așteptați pentru a termina înainte de a selecta o țintă de reparații.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Indisponibil: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Un diagnostic de citire-doar se execută; anularea acestuia pentru a comite ținta de reparații. Reparaţiile mutante nu sunt anulate niciodată.</translation>
+        <translation>Un diagnostic de citire-doar se execută; anularea acestuia pentru a selecta ținta de reparații. Reparaţiile mutante nu sunt anulate niciodată.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Introduceți parola pentru %2 (sudo). Acesta este utilizat numai pentru această
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Autorizaţia de administrare este necesară; apăsaţi pe Autorizaţie pe fila Sisteme sau Reparaţii (sau reintraţi în întreţinerea gazdelor/recomandaţi ţinta de reparaţii) pentru a autoriza această sesiune.</translation>
+        <translation>Autorizaţia de administrare este necesară; apăsaţi pe Autorizaţie pe fila Sisteme sau Reparaţii (sau reintraţi în întreţinerea gazdelor/selectați din nou ținta de reparații) pentru a autoriza această sesiune.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Introduceți parola pentru %2 (sudo). Acesta este utilizat numai pentru această
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Instalația automată va necesita cartografierea explicită a pachetelor și autorizarea privilegiilor; instalează pachetul de capacități lipsă selectat pe domeniul actual de aplicare (o gazdă sau o țintă de reparații angajate) prin ajutorul păzit.</translation>
+        <translation>Instalația automată va necesita cartografierea explicită a pachetelor și autorizarea privilegiilor; instalează pachetul de capacități lipsă selectat pe domeniul actual de aplicare (o gazdă sau o țintă de reparații selectate) prin ajutorul păzit.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1941,11 +1941,11 @@ Introduceți parola pentru %2 (sudo). Acesta este utilizat numai pentru această
     </message>
     <message>
         <source>Boot Bitch legacy GUI ready. Every privileged command runs through the ported helper; actions stay disabled until a repair target is committed (or Host Maintenance is active) and diagnostics report their capability line.</source>
-        <translation>Boot Bitch moștenire GUI gata. Fiecare comandă privilegiată trece prin ajutorul portat; acțiunile rămân dezactivate până când este angajată o țintă de reparații (sau Host Maintenance este activă) și diagnosticele raportează linia lor de capacitate.</translation>
+        <translation>Boot Bitch moștenire GUI gata. Fiecare comandă privilegiată trece prin ajutorul portat; acțiunile rămân dezactivate până când este selectată o țintă de reparații (sau Host Maintenance este activă) și diagnosticele raportează linia lor de capacitate.</translation>
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>Boot Bitch trebuie să ruleze dintr-un mediu Linux diferit de sistemul reparat. Utilizați un mediu Linux live sau un alt sistem Linux pe o unitate fizică diferită. Gazda care rulează este protejată împotriva selecţiei obişnuite de reparaţii-ţintă, dar poate fi selectată explicit prin &lt;b&gt;Host Mentenanţă&lt;/b&gt; pentru diagnosticarea nativă păzită şi etapele de întreţinere susţinute. Diagnosticul urmează pagina Systems: unitatea de reparații comisă în timp ce Host Maintenance este oprit sau gazda de funcționare protejată în timp ce este activă. Prima acțiune privilegiată solicită autorizarea administratorului o dată pentru această fereastră Boot Bitch; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; se încheie imediat sesiunea de ajutor. Fiecare reparaţie păstrează propriile precursoare.</translation>
+        <translation>Boot Bitch trebuie să ruleze dintr-un mediu Linux diferit de sistemul reparat. Utilizați un mediu Linux live sau un alt sistem Linux pe o unitate fizică diferită. Gazda care rulează este protejată împotriva selecţiei obişnuite de reparaţii-ţintă, dar poate fi selectată explicit prin &lt;b&gt;Host Mentenanţă&lt;/b&gt; pentru diagnosticarea nativă păzită şi etapele de întreţinere susţinute. Diagnosticul urmează pagina Systems: unitatea de reparații selectată în timp ce Host Maintenance este oprit sau gazda de funcționare protejată în timp ce este activă. Prima acțiune privilegiată solicită autorizarea administratorului o dată pentru această fereastră Boot Bitch; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; se încheie imediat sesiunea de ajutor. Fiecare reparaţie păstrează propriile precursoare.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2093,15 +2093,15 @@ Introduceți parola pentru %2 (sudo). Acesta este utilizat numai pentru această
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>Comite %1 ca țintă de reparații; aceasta lasă Host Maintenance și comută domeniul de aplicare pe unitatea selectată.</translation>
+        <translation>Selectați %1 ca țintă de reparații; aceasta lasă Host Maintenance și comută domeniul de aplicare pe unitatea selectată.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
-        <translation>Comite o ţintă de reparaţii offline mai întâi.</translation>
+        <translation>Selectați mai întâi o țintă de reparații offline.</translation>
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Comite această unitate fizică ca țintă de reparații.</translation>
+        <translation>Selectați această unitate fizică ca țintă de reparații.</translation>
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
@@ -2297,7 +2297,7 @@ Asistentul îşi păstrează direcţia şi calea de control de izolare; o destin
     </message>
     <message>
         <source>Diagnostics follow the committed repair target, or the protected running host while Host Maintenance is active.</source>
-        <translation>Diagnosticul urmează ținta de reparații comise, sau gazda care rulează protejat în timp ce Host Maintenance este activ.</translation>
+        <translation>Diagnosticul urmează ținta de reparații selectate, sau gazda care rulează protejat în timp ce Host Maintenance este activ.</translation>
     </message>
     <message>
         <source>Diagnostics scope required</source>
@@ -2325,11 +2325,11 @@ Asistentul îşi păstrează direcţia şi calea de control de izolare; o destin
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Drive-urile sunt enumerate de inventarul numai pentru citire. Selectaţi un rând pentru a-l inspecta; Selectaţi Target se angajează unitatea aleasă non-host cu componenta sa Linux rădăcină auto-rezolvată.</translation>
+        <translation>Drive-urile sunt enumerate de inventarul numai pentru citire. Selectaţi un rând pentru a-l inspecta; Selectați Target selectează unitatea aleasă non-host cu componenta sa Linux rădăcină auto-rezolvată.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>ERROR: Autorizaţia de administrare este necesară pentru %1; apăsaţi Autorizaţie (Systems or Reparation tab), introduceţi Host Mentainment sau angajaţi o ţintă de reparaţie pentru a autoriza această sesiune.</translation>
+        <translation>ERROR: Autorizaţia de administrare este necesară pentru %1; apăsaţi Autorizaţie (Systems or Reparation tab), introduceţi Host Mentainment sau selectați o țintă de reparații pentru a autoriza această sesiune.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ Acesta este trimis doar pentru a cripta peste intrare standard de ajutor și nu 
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>Host Întreținere nu are nici o editare fișier țintă; comite o țintă de reparații offline mai întâi.</translation>
+        <translation>Host Întreținere nu are nici o editare fișier țintă; selectați o țintă de reparații offline mai întâi.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2573,7 +2573,7 @@ Acesta este trimis doar pentru a cripta peste intrare standard de ajutor și nu 
     </message>
     <message>
         <source>Host Maintenance left; the committed repair target is now the active scope.</source>
-        <translation>Host Întreținere stânga; ținta de reparații angajate este acum domeniul de aplicare activ.</translation>
+        <translation>Host Întreținere stânga; ținta de reparații selectate este acum domeniul de aplicare activ.</translation>
     </message>
     <message>
         <source>Host Maintenance unavailable</source>
@@ -2699,7 +2699,7 @@ Ajutorul reverifică independent că discul selectat se întoarce /, /boot și /
     </message>
     <message>
         <source>LUKS volume unlocked; the committed target topology changed, so cached diagnostics were invalidated. Run diagnostics again.</source>
-        <translation>Volumul LUKS deblocat; topologia țintă comis schimbat, astfel încât diagnosticele cache au fost invalidate. Rulați din nou diagnostice.</translation>
+        <translation>Volumul LUKS deblocat; topologia țintă selectată schimbat, astfel încât diagnosticele cache au fost invalidate. Rulați din nou diagnostice.</translation>
     </message>
     <message>
         <source>LUKS volume:</source>
@@ -2879,7 +2879,7 @@ Ajutorul verifică /boot/grub/meniu.lst, stabileşte directiva de intrare canoni
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>Nicio sesiune de administrare nu este activă pentru %1.
 
-Apăsați Autorizați pe fila Sisteme sau reparații pentru a stabili sesiunea acum, sau introduceți Host Maintenance / comiteți o țintă de reparații pe tab-ul Sisteme; diagnostice și reparații apoi reutilizarea autorizației cached.</translation>
+Apăsați Autorizați pe fila Sisteme sau reparații pentru a stabili sesiunea acum, sau introduceți Host Maintenance / selectați o țintă de reparații pe tab-ul Sisteme; diagnostice și reparații apoi reutilizarea autorizației cached.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2887,7 +2887,7 @@ Apăsați Autorizați pe fila Sisteme sau reparații pentru a stabili sesiunea a
 Press Authorize on the Systems or Repair tab to establish the session, or enter Host Maintenance / commit a repair target on the Systems tab; the chroot shell then reuses the cached authorization.</source>
         <translation>Nicio sesiune a administratorului nu este activă.
 
-Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sau introduceți Host Maintenance / comiteți o țintă de reparații pe tab-ul Systems; scoica Chroot refolosi apoi autorizația cached.</translation>
+Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sau introduceți Host Maintenance / selectați o țintă de reparații pe tab-ul Systems; scoica Chroot refolosi apoi autorizația cached.</translation>
     </message>
     <message>
         <source>No administrator session is active; press Authorize first.</source>
@@ -2899,7 +2899,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Nici o sesiune de administrator este activ; apăsați Autorizați sau re-intrați Host Întreținere / comiteți o țintă de reparații.</translation>
+        <translation>Nici o sesiune de administrator este activ; apăsați Autorizați sau re-intrați Host Întreținere / selectați o țintă de reparații.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -2947,7 +2947,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>No repair target is committed. Choose Select Target on the Systems tab (or Host Maintenance for the protected running host) first.</source>
-        <translation>Nicio ţintă de reparaţie nu este angajată. Alegeți Selectați ținta pe tab-ul Systems (sau Host Mentenanță pentru gazda protejată care rulează).</translation>
+        <translation>Nicio țintă de reparații nu este selectată. Alegeți Selectați ținta pe tab-ul Systems (sau Host Mentenanță pentru gazda protejată care rulează).</translation>
     </message>
     <message>
         <source>No repair tool is selected.</source>
@@ -3255,7 +3255,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>Repair target committed: %1 + %2. Diagnostics and gated repairs now target this scope.</source>
-        <translation>Ţinta de reparaţie angajată: %1 + %2. Diagnosticul şi reparaţiile la poartă ţintesc acum acest domeniu de aplicare.</translation>
+        <translation>Ținta de reparații selectată: %1 + %2. Diagnosticul şi reparaţiile la poartă ţintesc acum acest domeniu de aplicare.</translation>
     </message>
     <message>
         <source>Repair target required</source>
@@ -3475,7 +3475,7 @@ Ajutorul își păstrează pre-zborurile; comanda este transmisă ca un argument
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Întreținere Running-host deselectat; comite o țintă de reparații offline pentru a rula diagnostice.</translation>
+        <translation>Întreținere Running-host deselectat; selectați o țintă de reparații offline pentru a rula diagnostice.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>Editarea fișierului țintă are nevoie de o țintă de reparații angajate. Întreținerea Running-host nu are nici o editare fișier țintă; comite o țintă offline mai întâi.</translation>
+        <translation>Editarea fișierului țintă are nevoie de o țintă de reparații selectate. Întreținerea Running-host nu are nici o editare fișier țintă; selectați o țintă offline mai întâi.</translation>
     </message>
     <message>
         <source>Target:
@@ -4049,7 +4049,7 @@ Apăsați Autorizați pe fila Sisteme sau reparații pentru a restabili sesiunea
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>Ţinta gazdă care rulează nu a putut fi rezolvată; utilizaţi Dispozitive Refresh şi angajaţi o ţintă de reparaţie sau reintraţi în întreţinerea gazdelor.</translation>
+        <translation>Ţinta gazdă care rulează nu a putut fi rezolvată; utilizaţi Dispozitive Refresh şi selectați o țintă de reparații sau reintraţi în întreţinerea gazdelor.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4065,15 +4065,15 @@ Apăsați Autorizați pe fila Sisteme sau reparații pentru a restabili sesiunea
     </message>
     <message>
         <source>The selected root component (%1) belongs to the running system and cannot be committed as a repair target. Use Host Maintenance for the protected running host.</source>
-        <translation>Componenta rădăcină selectată (%1) aparține sistemului de funcționare și nu poate fi angajată ca țintă de reparații. Utilizați Host Întreținere pentru gazda care rulează protejat.</translation>
+        <translation>Componenta rădăcină selectată (%1) aparține sistemului de funcționare și nu poate fi selectată ca țintă de reparații. Utilizați Host Întreținere pentru gazda care rulează protejat.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
-        <translation>Domeniul de aplicare selectat nu a rezolvat componenta rădăcină Linux; Reîmprospătați Dispozitivele și angajați din nou ținta de reparații.</translation>
+        <translation>Domeniul de aplicare selectat nu a rezolvat componenta rădăcină Linux; Reîmprospătați Dispozitivele și selectați din nou ținta de reparații.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>Domeniul de aplicare selectat nu are nicio componentă rădăcină rezolvată; utilizați Dispozitive Reîmprospătare și angajați din nou ținta de reparații.</translation>
+        <translation>Domeniul de aplicare selectat nu are nicio componentă rădăcină rezolvată; utilizați Dispozitive Reîmprospătare și selectați din nou ținta de reparații.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4081,7 +4081,7 @@ Apăsați Autorizați pe fila Sisteme sau reparații pentru a restabili sesiunea
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Selecţia s-a schimbat după ce ţinta a fost angajată. Alegeţi din nou ţinta.</translation>
+        <translation>Selecţia s-a schimbat după ce ținta a fost selectată. Alegeţi din nou ţinta.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4301,7 +4301,7 @@ Ajutorul deschide o cartografiere temporară a dispozitivului-mapper cu cryptset
     </message>
     <message>
         <source>no committed scope</source>
-        <translation>fără domeniu de aplicare angajat</translation>
+        <translation>fără domeniu de aplicare selectat</translation>
     </message>
     <message>
         <source>no repair was needed; cached diagnostics remain valid.</source>
@@ -4325,11 +4325,11 @@ Ajutorul deschide o cartografiere temporară a dispozitivului-mapper cu cryptset
     </message>
     <message>
         <source>repair target commit</source>
-        <translation>comiterea obiectivului de reparare</translation>
+        <translation>selectarea țintei de reparații</translation>
     </message>
     <message>
         <source>repair target committed</source>
-        <translation>obiectiv de reparații angajat</translation>
+        <translation>obiectiv de reparații selectat</translation>
     </message>
     <message>
         <source>running host</source>
@@ -4621,7 +4621,7 @@ Comanda nu a început.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries (the running host&apos;s NVRAM) are listed read-only here. In Host Maintenance you see the running host&apos;s own entries; with a repair target committed you see the NVRAM entries whose partition points at that drive&apos;s EFI system partition. This view never changes the firmware; a BIOS-only host (Etch) has no firmware boot entries and lists none. The GRUB boot menu (the list of kernels inside GRUB) is separate and is regenerated by the GRUB or boot-stack repair.</source>
-        <translation>Intrările de boot UEFI firmware (tra51X gazdei care rulează) sunt enumerate doar aici. În Host Mentainment vedeți propriile intrări ale gazdei care rulează; cu o țintă de reparații angajată vedeți intrările NVRAM ale căror puncte de partiție sunt partiția sistemului EFI. Acest punct de vedere nu schimbă niciodată firmware-ul; o gazdă numai BIOS (Etch) nu are intrări de boot firmware și nu enumeră nici unul. Meniul de boot GRUB (lista de nuclee din cadrul GRUB) este separat și este regenerat prin repararea GRUB sau boot-stack.</translation>
+        <translation>Intrările de boot UEFI firmware (tra51X gazdei care rulează) sunt enumerate doar aici. În Host Mentainment vedeți propriile intrări ale gazdei care rulează; cu o țintă de reparații selectată vedeți intrările NVRAM ale căror puncte de partiție sunt partiția sistemului EFI. Acest punct de vedere nu schimbă niciodată firmware-ul; o gazdă numai BIOS (Etch) nu are intrări de boot firmware și nu enumeră nici unul. Meniul de boot GRUB (lista de nuclee din cadrul GRUB) este separat și este regenerat prin repararea GRUB sau boot-stack.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries in BootOrder, listed read-only.</source>

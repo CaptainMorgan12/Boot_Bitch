@@ -1689,7 +1689,7 @@ Niet beschikbaar: %1</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>Een bewaakte reparatie loopt; wacht tot het klaar is voordat u een reparatie doel.</translation>
+        <translation>Een bewaakte reparatie loopt; wacht tot het klaar is voordat u een reparatiedoel vastlegt.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Niet beschikbaar: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Een alleen-lezen diagnostische wordt uitgevoerd; annuleren om de reparatie doel. Gemuteerde reparaties worden nooit geannuleerd.</translation>
+        <translation>Een alleen-lezen diagnostische wordt uitgevoerd; annuleren om het reparatiedoel vast te leggen. Gemuteerde reparaties worden nooit geannuleerd.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Administrator autorisatie is vereist; druk op Authorization on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) om deze sessie te autoriseren.</translation>
+        <translation>Administrator autorisatie is vereist; druk op Authorization on the Systems or Repair tab (or re-enter Host Maintenance / het reparatiedoel opnieuw vastleggen) om deze sessie te autoriseren.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Automatische installatie vereist expliciete pakket mapping en privilege autorisatie; installeert de geselecteerde ontbrekende mogelijkheden voorgesteld pakket op de huidige scope (lopende host of commit reparatie doel) via de bewaakte helper.</translation>
+        <translation>Automatische installatie vereist expliciete pakket mapping en privilege autorisatie; installeert de geselecteerde ontbrekende mogelijkheden voorgesteld pakket op de huidige scope (lopende host of vastgelegd reparatiedoel) via de bewaakte helper.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1945,7 +1945,7 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>Boot Bitch moet draaien vanuit een andere opgestarte Linux omgeving dan het systeem dat wordt gerepareerd. Gebruik een Linux live medium of een andere Linux installatie op een andere fysieke schijf.&lt;br&gt;&lt;br&gt; De lopende host is beschermd tegen gewone reparatie-doel selectie, maar het kan expliciet worden geselecteerd via &lt;b&gt;Host Maintenance&lt;/b&gt; voor bewaakte inheemse diagnostiek en ondersteunde onderhoudsfasen.&lt;br&gt;&lt;br&gt; Diagnostics volg de Systems pagina: de toegewijde reparatie schijf terwijl Host Maintenance is uitgeschakeld, of de beschermde lopende host terwijl het actief is.&lt;br&gt;&lt;br&gt; De eerste geprivilegieerde actie vraagt toestemming voor beheerder eenmaal voor dit Boot Bitch venster; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; eindigt die helper sessie onmiddellijk. Elke reparatie houdt de helper zijn eigen vluchttijd voor vluchten.</translation>
+        <translation>Boot Bitch moet draaien vanuit een andere opgestarte Linux omgeving dan het systeem dat wordt gerepareerd. Gebruik een Linux live medium of een andere Linux installatie op een andere fysieke schijf.&lt;br&gt;&lt;br&gt; De lopende host is beschermd tegen gewone reparatie-doel selectie, maar het kan expliciet worden geselecteerd via &lt;b&gt;Host Maintenance&lt;/b&gt; voor bewaakte inheemse diagnostiek en ondersteunde onderhoudsfasen.&lt;br&gt;&lt;br&gt; Diagnostics volg de Systems pagina: de vastgelegde reparatieschijf terwijl Host Maintenance is uitgeschakeld, of de beschermde lopende host terwijl het actief is.&lt;br&gt;&lt;br&gt; De eerste geprivilegieerde actie vraagt toestemming voor beheerder eenmaal voor dit Boot Bitch venster; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; eindigt die helper sessie onmiddellijk. Elke reparatie houdt de helper zijn eigen vluchttijd voor vluchten.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2093,7 +2093,7 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>Commit %1 als het reparatiedoel; dit laat Host Maintenance en schakelt de scope naar de geselecteerde schijf.</translation>
+        <translation>Leg %1 vast als het reparatiedoel; dit laat Host Maintenance en schakelt de scope naar de geselecteerde schijf.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
@@ -2325,11 +2325,11 @@ De helper behoudt zijn richting en pad insluiting controles; een gevoelige repar
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Drives worden vermeld door de alleen-lezen inventaris. Selecteer een rij om het te inspecteren; Selecteer Target commit de geselecteerde niet-host drive met de auto-opgeloste Linux root component.</translation>
+        <translation>Drives worden vermeld door de alleen-lezen inventaris. Selecteer een rij om het te inspecteren; Selecteer Target legt de geselecteerde niet-host drive vast met de auto-opgeloste Linux root component.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>FOUT: beheerder autorisatie is vereist voor %1; druk op Authorize (Systems or Repair tabblad), voer Host Maintenance of commit een reparatie doel om deze sessie te autoriseren.</translation>
+        <translation>FOUT: beheerder autorisatie is vereist voor %1; druk op Authorize (Systems or Repair tabblad), voer Host Maintenance of leg een reparatiedoel vast om deze sessie te autoriseren.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ Het wordt alleen verzonden naar cryptsetup via de standaard invoer van de helper
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>Host Maintenance heeft geen doel-bestand bewerken; commit eerst een offline reparatiedoel.</translation>
+        <translation>Host Maintenance heeft geen doel-bestand bewerken; leg eerst een offline reparatiedoel vast.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2879,7 +2879,7 @@ De helper overtuigt /boot/grub/menu.lst, stelt de richtlijn &quot;instant &lt;N&
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>Geen beheerdersessie is actief voor %1.
 
-Druk op Autoriseren op het tabblad Systems of Repair om de sessie nu vast te stellen, of voer Host Maintenance / commit een reparatie doel op het tabblad Systems; diagnostiek en reparaties vervolgens hergebruiken de cached autorisatie.</translation>
+Druk op Autoriseren op het tabblad Systems of Repair om de sessie nu vast te stellen, of voer Host Maintenance / leg een reparatiedoel vast op het tabblad Systems; diagnostiek en reparaties vervolgens hergebruiken de cached autorisatie.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2887,7 +2887,7 @@ Druk op Autoriseren op het tabblad Systems of Repair om de sessie nu vast te ste
 Press Authorize on the Systems or Repair tab to establish the session, or enter Host Maintenance / commit a repair target on the Systems tab; the chroot shell then reuses the cached authorization.</source>
         <translation>Er is geen beheerdersessie actief.
 
-Druk op Machtigen op het tabblad Systems of Repair om de sessie vast te stellen, of voer Host Maintenance / commit een reparatie doel op het tabblad Systems; de chroot shell hergebruikt vervolgens de cache-vergunning.</translation>
+Druk op Machtigen op het tabblad Systems of Repair om de sessie vast te stellen, of voer Host Maintenance / leg een reparatiedoel vast op het tabblad Systems; de chroot shell hergebruikt vervolgens de cache-vergunning.</translation>
     </message>
     <message>
         <source>No administrator session is active; press Authorize first.</source>
@@ -2899,7 +2899,7 @@ Druk op Machtigen op het tabblad Systems of Repair om de sessie vast te stellen,
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Geen beheerdersessie is actief; druk op Autoriseren of opnieuw invoeren Host Maintenance / commit een reparatiedoel.</translation>
+        <translation>Geen beheerdersessie is actief; druk op Autoriseren of opnieuw invoeren Host Maintenance / leg een reparatiedoel vast.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -3475,7 +3475,7 @@ De helper houdt zijn runtime preflights; het commando wordt doorgegeven als éé
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Running-host onderhoud gedeselecteerd; commit een offline reparatie doel om diagnostiek uit te voeren.</translation>
+        <translation>Running-host onderhoud gedeselecteerd; leg een offline reparatiedoel vast om diagnostiek uit te voeren.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ De running host wordt onafhankelijk opnieuw gecontroleerd en geweigerd door de b
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>Doel bestand bewerken moet een vastgelegde reparatie doel. Het uitvoeren van-host onderhoud heeft geen doel-bestand bewerken; commit eerst een offline doel.</translation>
+        <translation>Doel bestand bewerken moet een vastgelegde reparatie doel. Het uitvoeren van-host onderhoud heeft geen doel-bestand bewerken; leg eerst een offline doel vast.</translation>
     </message>
     <message>
         <source>Target:
@@ -4049,7 +4049,7 @@ Druk op Authorize op het tabblad Systems of Repair om de sessie te herstellen en
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>De lopende host target kon niet worden opgelost; gebruik Vernieuw apparaten en commit een reparatie doel of opnieuw invoeren Host Maintenance.</translation>
+        <translation>De lopende host target kon niet worden opgelost; gebruik Vernieuw apparaten en leg een reparatiedoel vast of opnieuw invoeren Host Maintenance.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4069,11 +4069,11 @@ Druk op Authorize op het tabblad Systems of Repair om de sessie te herstellen en
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
-        <translation>De geselecteerde scope heeft geen opgelost Linux root component; Vernieuw apparaten en commit het reparatiedoel opnieuw.</translation>
+        <translation>De geselecteerde scope heeft geen opgelost Linux root component; Vernieuw apparaten en leg het reparatiedoel opnieuw vast.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>De geselecteerde scope heeft geen opgelost root component; gebruik Refresh Devices en commit het reparatiedoel opnieuw.</translation>
+        <translation>De geselecteerde scope heeft geen opgelost root component; gebruik Refresh Devices en leg het reparatiedoel opnieuw vast.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4325,7 +4325,7 @@ De helper opent een tijdelijke apparaat-mapper mapping met cryptsetup en houdt h
     </message>
     <message>
         <source>repair target commit</source>
-        <translation>repareren doel commit</translation>
+        <translation>reparatiedoel vastleggen</translation>
     </message>
     <message>
         <source>repair target committed</source>

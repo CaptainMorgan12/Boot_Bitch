@@ -15599,7 +15599,7 @@ Se guardaron cambios pendientes para que puedas volver a entrar. La salida compl
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Componente raíz de blanco confirmado por evidencia privilegiada: %1 (fue %2). El objetivo comprometido ahora utiliza el componente resuelto.</translation>
+        <translation>Componente raíz de blanco confirmado por evidencia privilegiada: %1 (fue %2). El objetivo seleccionado ahora utiliza el componente resuelto.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

@@ -853,7 +853,7 @@
     </message>
     <message>
         <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Palauta valitulle järjestelmälle määritetty perintö-SysV-näytönhallinta: /etc/X11/default-display-manager-merkintä ja puuttuva runlevel-S-symlinkki, varmuuskopioineen ja palautuksineen, käynnistämättä GUI:ta. Kun käynnistys odottaa levyn avauskehottetta, myös konsolin ohjaus korjataan: console=tty0 lisätään viimeiseksi käynnistyslataajan komentoriville (menu.lst tässä perintö-GRUBissa; sarjakonsoli säilyy), jotta kehote pysyy näkyvällä ruudulla eikä mene mustaksi. Saatavilla käynnissä olevalle isännälle ja sitoutuneelle korjauskohteelle.</translation>
+        <translation>Palauta valitulle järjestelmälle määritetty perintö-SysV-näytönhallinta: /etc/X11/default-display-manager-merkintä ja puuttuva runlevel-S-symlinkki, varmuuskopioineen ja palautuksineen, käynnistämättä GUI:ta. Kun käynnistys odottaa levyn avauskehottetta, myös konsolin ohjaus korjataan: console=tty0 lisätään viimeiseksi käynnistyslataajan komentoriville (menu.lst tässä perintö-GRUBissa; sarjakonsoli säilyy), jotta kehote pysyy näkyvällä ruudulla eikä mene mustaksi. Saatavilla käynnissä olevalle isännälle ja valitulle korjauskohteelle.</translation>
     </message>
     <message>
         <source>Restores the configured display manager and its startup link without starting the GUI</source>
@@ -1689,7 +1689,7 @@ Ei saatavilla: %1</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>Vartioitu korjaus on käynnissä; odota, että se päättyy ennen kuin tekee korjauskohde.</translation>
+        <translation>Vartioitu korjaus on käynnissä; odota, että se päättyy ennen kuin valitset korjauskohteen.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Ei saatavilla: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Vain lukudiagnoosi on käynnissä; peruuttaa sen suorittaa korjauskohde. Korjauksia ei peruta koskaan.</translation>
+        <translation>Vain lukudiagnoosi on käynnissä; peruuttaa sen valita korjauskohde. Korjauksia ei peruta koskaan.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Anna %2:n (sudo) salasana. Sitä käytetään vain tähän sudo-tunnistukseen, l
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Administrator authority is required; paina Authorize on the Systems or Repair sale (tai re-enter Isäntä Huolto / uudelleen sitoutua korjauskohde) jotta tämä istunto.</translation>
+        <translation>Administrator authority is required; paina Authorize on the Systems or Repair sale (tai re-enter Isäntä Huolto / valita korjauskohde uudelleen) jotta tämä istunto.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Anna %2:n (sudo) salasana. Sitä käytetään vain tähän sudo-tunnistukseen, l
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Automaattinen asennus vaatii nimenomaisen pakettikartoituksen ja etuoikeuden luvan; asentaa valitun puuttuvan toiminnon ehdotetun paketin nykyiseen ulottuvuuteen (käyttää isäntää tai sitoutunutta korjauskohdetta) vartioidun apurin kautta.</translation>
+        <translation>Automaattinen asennus vaatii nimenomaisen pakettikartoituksen ja etuoikeuden luvan; asentaa valitun puuttuvan toiminnon ehdotetun paketin nykyiseen ulottuvuuteen (käyttää isäntää tai valittua korjauskohdetta) vartioidun apurin kautta.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1941,11 +1941,11 @@ Anna %2:n (sudo) salasana. Sitä käytetään vain tähän sudo-tunnistukseen, l
     </message>
     <message>
         <source>Boot Bitch legacy GUI ready. Every privileged command runs through the ported helper; actions stay disabled until a repair target is committed (or Host Maintenance is active) and diagnostics report their capability line.</source>
-        <translation>Boot Bitch:n perintökäyttöliittymä valmiina. Jokainen etuoikeutettu komento kulkee välitetyn apurin kautta; toimet pysyvät pois käytöstä, kunnes korjauskohde on tehty (tai isäntähuolto on aktiivinen) ja diagnostiikka ilmoittaa valmiuslinjansa.</translation>
+        <translation>Boot Bitch:n perintökäyttöliittymä valmiina. Jokainen etuoikeutettu komento kulkee välitetyn apurin kautta; toimet pysyvät pois käytöstä, kunnes korjauskohde on valittu (tai isäntähuolto on aktiivinen) ja diagnostiikka ilmoittaa valmiuslinjansa.</translation>
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>Boot Bitch:n on oltava erilaisessa Linux-käyttöympäristössä kuin korjattavassa järjestelmässä. Käytä Linux live medium tai muuta Linux asennus eri fyysisellä asemalla. &lt;br &gt; &lt;br&gt; &gt; Juokseva isäntä on suojattu tavanomaiselta korjauskohdevalinnalta, mutta se voidaan nimenomaisesti valita &lt;b&gt;Host Maintenance &lt;/b&gt; -toiminnolla vartioidulle omalle diagnostiikalle ja tuetuille huoltovaiheille. &lt;br&gt;&gt;&lt;br&gt; Diagnostiikka seuraa Systems-sivua: sitoutunut korjausasema, kun isäntähuolto on pois päältä, tai suojattu juoksun isäntä, kun se on aktiivinen. &lt;br&gt;&lt;br&gt; Ensimmäinen etuoikeutettu toiminto pyytää järjestelmänvalvojan valtuutusta kerran tähän Boot Bitch-ikkunaan; &lt;b&gt;Tieto - Lukituksen ylläpitäjän istunto &lt;/b&gt; lopettaa tämän auttajan istunnon välittömästi. Jokainen korjaus pitää auttajalle oman ajoajan ennen lentoa.</translation>
+        <translation>Boot Bitch:n on oltava erilaisessa Linux-käyttöympäristössä kuin korjattavassa järjestelmässä. Käytä Linux live medium tai muuta Linux asennus eri fyysisellä asemalla. &lt;br &gt; &lt;br&gt; &gt; Juokseva isäntä on suojattu tavanomaiselta korjauskohdevalinnalta, mutta se voidaan nimenomaisesti valita &lt;b&gt;Host Maintenance &lt;/b&gt; -toiminnolla vartioidulle omalle diagnostiikalle ja tuetuille huoltovaiheille. &lt;br&gt;&gt;&lt;br&gt; Diagnostiikka seuraa Systems-sivua: valittu korjausasema, kun isäntähuolto on pois päältä, tai suojattu juoksun isäntä, kun se on aktiivinen. &lt;br&gt;&lt;br&gt; Ensimmäinen etuoikeutettu toiminto pyytää järjestelmänvalvojan valtuutusta kerran tähän Boot Bitch-ikkunaan; &lt;b&gt;Tieto - Lukituksen ylläpitäjän istunto &lt;/b&gt; lopettaa tämän auttajan istunnon välittömästi. Jokainen korjaus pitää auttajalle oman ajoajan ennen lentoa.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2093,15 +2093,15 @@ Anna %2:n (sudo) salasana. Sitä käytetään vain tähän sudo-tunnistukseen, l
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>Toimita %1 korjauskohteena; tämä jättää isäntähuollon ja siirtää soveltamisalan valitulle asemalle.</translation>
+        <translation>Valitse %1 korjauskohteeksi; tämä jättää isäntähuollon ja siirtää soveltamisalan valitulle asemalle.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
-        <translation>Toimita offline-korjauskohde ensin.</translation>
+        <translation>Valitse offline-korjauskohde ensin.</translation>
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Toimita tämä fyysinen asema korjauskohteena.</translation>
+        <translation>Valitse tämä fyysinen asema korjauskohteeksi.</translation>
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
@@ -2297,7 +2297,7 @@ Auttaja pitää suunnistus- ja reittirajoitustarkistuksensa; herkkä korjausjär
     </message>
     <message>
         <source>Diagnostics follow the committed repair target, or the protected running host while Host Maintenance is active.</source>
-        <translation>Diagnostiikka seuraa sitoutunut korjauskohde, tai suojattu käynnissä isäntä, kun isäntä huolto on aktiivinen.</translation>
+        <translation>Diagnostiikka seuraa valittu korjauskohde, tai suojattu käynnissä isäntä, kun isäntä huolto on aktiivinen.</translation>
     </message>
     <message>
         <source>Diagnostics scope required</source>
@@ -2325,11 +2325,11 @@ Auttaja pitää suunnistus- ja reittirajoitustarkistuksensa; herkkä korjausjär
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Asemat on lueteltu vain luku-inventaariossa. Valitse rivi tarkastaaksesi sen; Valitse Target sitoutuu valittuun ei-host-asemaan, jossa on automaattisesti ratkaistu Linuxin juurikomponentti.</translation>
+        <translation>Asemat on lueteltu vain luku-inventaariossa. Valitse rivi tarkastaaksesi sen; Valitse Target valitsee valitun ei-host-asemaan, jossa on automaattisesti ratkaistu Linuxin juurikomponentti.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>ERROR: järjestelmänvalvojan valtuutus vaaditaan %1:lle; paina Authorize (Systems or Repair sale), kirjoita isäntähuolto tai toimita korjauskohde tämän istunnon käyttöön.</translation>
+        <translation>ERROR: järjestelmänvalvojan valtuutus vaaditaan %1:lle; paina Authorize (Systems or Repair sale), kirjoita isäntähuolto tai valitse korjauskohde tämän istunnon käyttöön.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ Se lähetetään vain kryptaukseen auttimen vakiosyötteen yli eikä sitä koska
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>Isäntä Kunnossapito ei ole kohde-tiedoston editointi; tee offline-korjauksen kohde ensin.</translation>
+        <translation>Isäntä Kunnossapito ei ole kohde-tiedoston editointi; valitse offline-korjauskohde ensin.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2573,7 +2573,7 @@ Se lähetetään vain kryptaukseen auttimen vakiosyötteen yli eikä sitä koska
     </message>
     <message>
         <source>Host Maintenance left; the committed repair target is now the active scope.</source>
-        <translation>Isäntä Huolto vasemmalla; sitoutunut korjauskohde on nyt aktiivinen.</translation>
+        <translation>Isäntä Huolto vasemmalla; valittu korjauskohde on nyt aktiivinen.</translation>
     </message>
     <message>
         <source>Host Maintenance unavailable</source>
@@ -2699,7 +2699,7 @@ Auttaja itse tarkistaa uudelleen, että valitut levyn taustat /, /boot ja /boot/
     </message>
     <message>
         <source>LUKS volume unlocked; the committed target topology changed, so cached diagnostics were invalidated. Run diagnostics again.</source>
-        <translation>LUKS-taltio avattu; sitoutuneen kohteen topologia muuttui, joten välimuistissa olleet diagnoosit mitätöitiin. Suorita diagnostiikka uudelleen.</translation>
+        <translation>LUKS-taltio avattu; valitun kohteen topologia muuttui, joten välimuistissa olleet diagnoosit mitätöitiin. Suorita diagnostiikka uudelleen.</translation>
     </message>
     <message>
         <source>LUKS volume:</source>
@@ -2879,7 +2879,7 @@ Auttaja tarkistaa /boot/grub/menu.lst, asettaa ...oletus &lt;N&gt;...-direktiivi
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>%1:n ylläpitäjäistunto ei ole aktiivinen.
 
-Paina Authorize on Systems tai Korjaa välilehti perustaa istunnon nyt, tai kirjoita isännän huolto / tee korjauskohde Systems välilehden; diagnostiikka ja korjaukset sitten uudelleen välimuistin valtuutus.</translation>
+Paina Authorize on Systems tai Korjaa välilehti perustaa istunnon nyt, tai kirjoita isännän huolto / valitse korjauskohde Systems välilehden; diagnostiikka ja korjaukset sitten uudelleen välimuistin valtuutus.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2887,7 +2887,7 @@ Paina Authorize on Systems tai Korjaa välilehti perustaa istunnon nyt, tai kirj
 Press Authorize on the Systems or Repair tab to establish the session, or enter Host Maintenance / commit a repair target on the Systems tab; the chroot shell then reuses the cached authorization.</source>
         <translation>Mikään ylläpitäjän istunto ei ole aktiivinen.
 
-Lehdistölle Authorize on Systems or Repair välilehden perustaa istunnon, tai syöttää Host Huolto / toimittaa korjauskohteen Systems välilehden; Chroot kuori sitten uudelleenkäyttää välimuistin valtuutus.</translation>
+Lehdistölle Authorize on Systems or Repair välilehden perustaa istunnon, tai syöttää Host Huolto / valita korjauskohteen Systems välilehden; Chroot kuori sitten uudelleenkäyttää välimuistin valtuutus.</translation>
     </message>
     <message>
         <source>No administrator session is active; press Authorize first.</source>
@@ -2899,7 +2899,7 @@ Lehdistölle Authorize on Systems or Repair välilehden perustaa istunnon, tai s
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Ei ylläpitäjän istunto on aktiivinen; paina Authorize or re-enter Host Maintenance / tee korjauskohde.</translation>
+        <translation>Ei ylläpitäjän istunto on aktiivinen; paina Authorize or re-enter Host Maintenance / valitse korjauskohde.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -3475,7 +3475,7 @@ Auttaja pitää ajoaikansa ennen lentoa; komentoa käytetään yhtenä argumentt
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Running-host huolto deschocked; tee offline korjauskohde suorittaa diagnostiikka.</translation>
+        <translation>Running-host huolto deschocked; valitse offline-korjauskohde suorittaaksesi diagnostiikka.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ Juokseva isäntä tarkastetaan itsenäisesti uudelleen ja etuoikeutettu avustaja
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>Kohdetiedoston muokkaus tarvitsee sidotun korjauskohteen. Running-host huolto ei ole kohde-tiedoston editointi; tee offline kohde ensin.</translation>
+        <translation>Kohdetiedoston muokkaus tarvitsee valitun korjauskohteen. Running-host huolto ei ole kohde-tiedoston editointi; valitse offline-kohde ensin.</translation>
     </message>
     <message>
         <source>Target:
@@ -4041,7 +4041,7 @@ Paina Authorize on Systems tai Korjaa välilehti palauttaa istunnon, sitten ajaa
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a committed repair target or a detected running host.</source>
-        <translation>Juoksevaa isäntäkohdetta ei voitu havaita; diagnostiikkaan tarvitaan sitoutunut korjauskohde tai havaittu käynnissä oleva isäntä.</translation>
+        <translation>Juoksevaa isäntäkohdetta ei voitu havaita; diagnostiikkaan tarvitaan valittu korjauskohde tai havaittu käynnissä oleva isäntä.</translation>
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a repair target.</source>
@@ -4049,7 +4049,7 @@ Paina Authorize on Systems tai Korjaa välilehti palauttaa istunnon, sitten ajaa
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>Juoksevaa isäntäkohdetta ei voitu ratkaista; käytä Päivitä laitteita ja tee korjauskohde tai palaa isäntähuoltoon.</translation>
+        <translation>Juoksevaa isäntäkohdetta ei voitu ratkaista; käytä Päivitä laitteita ja valitse korjauskohde tai palaa isäntähuoltoon.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4065,15 +4065,15 @@ Paina Authorize on Systems tai Korjaa välilehti palauttaa istunnon, sitten ajaa
     </message>
     <message>
         <source>The selected root component (%1) belongs to the running system and cannot be committed as a repair target. Use Host Maintenance for the protected running host.</source>
-        <translation>Valittu juurikomponentti (%1) kuuluu ajojärjestelmään eikä sitä voida tehdä korjauskohteena. Käytä palvelinta suojatussa käyttöisännässä.</translation>
+        <translation>Valittu juurikomponentti (%1) kuuluu ajojärjestelmään eikä sitä voida valita korjauskohteeksi. Käytä palvelinta suojatussa käyttöisännässä.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
-        <translation>Valitulla soveltamisalalla ei ole ratkaistua Linuxin juurikomponenttia; Päivitä laitteet ja toimita korjauskohde uudelleen.</translation>
+        <translation>Valitulla soveltamisalalla ei ole ratkaistua Linuxin juurikomponenttia; Päivitä laitteet ja valitse korjauskohde uudelleen.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>Valitulla soveltamisalalla ei ole ratkaistua juurikomponenttia; käytä Päivitä laitteita ja toimita korjauskohde uudelleen.</translation>
+        <translation>Valitulla soveltamisalalla ei ole ratkaistua juurikomponenttia; käytä Päivitä laitteita ja valitse korjauskohde uudelleen.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4081,7 +4081,7 @@ Paina Authorize on Systems tai Korjaa välilehti palauttaa istunnon, sitten ajaa
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Valinta muuttui kohteen sitomisen jälkeen. Valitse kohde uudelleen.</translation>
+        <translation>Valinta muuttui kohteen valitsemisen jälkeen. Valitse kohde uudelleen.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4301,7 +4301,7 @@ Auttaja avaa väliaikaisen laite-mapper-kartoituksen kryptalla ja pitää sen au
     </message>
     <message>
         <source>no committed scope</source>
-        <translation>ei sitoumuksia</translation>
+        <translation>ei valittua kohdetta</translation>
     </message>
     <message>
         <source>no repair was needed; cached diagnostics remain valid.</source>
@@ -4325,7 +4325,7 @@ Auttaja avaa väliaikaisen laite-mapper-kartoituksen kryptalla ja pitää sen au
     </message>
     <message>
         <source>repair target commit</source>
-        <translation>korjauskohteen toimitus</translation>
+        <translation>korjauskohteen valinta</translation>
     </message>
     <message>
         <source>repair target committed</source>

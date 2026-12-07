@@ -15599,7 +15599,7 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Composant racine cible confirmé par une preuve privilégiée : %1 (était %2). La cible engagée utilise maintenant le composant résolu.</translation>
+        <translation>Composant racine cible confirmé par une preuve privilégiée : %1 (était %2). La cible sélectionnée utilise maintenant le composant résolu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

@@ -853,7 +853,7 @@
     </message>
     <message>
         <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Gendan den gamle sysv display manager indstillet til det valgte system: / etc / X11 / default- display- manager indgang og den manglende runlevel S- symlink, med en backup og rollback, aldrig starte GUI. Når boot forventer en disk- loop prompt, er konsol routing også repareret: konsol = tty0 er vedhæftet sidst til bootloader kommandolinjen (menu.lst på denne arv GRUB; den serielle konsol forbliver), så prompten forbliver på den synlige skærm i stedet for at gå sort. Fås til den løbende vært og et engageret reparationsmål.</translation>
+        <translation>Gendan den gamle sysv display manager indstillet til det valgte system: / etc / X11 / default- display- manager indgang og den manglende runlevel S- symlink, med en backup og rollback, aldrig starte GUI. Når boot forventer en disk- loop prompt, er konsol routing også repareret: konsol = tty0 er vedhæftet sidst til bootloader kommandolinjen (menu.lst på denne arv GRUB; den serielle konsol forbliver), så prompten forbliver på den synlige skærm i stedet for at gå sort. Fås til den løbende vært og et valgt reparationsmål.</translation>
     </message>
     <message>
         <source>Restores the configured display manager and its startup link without starting the GUI</source>
@@ -1689,7 +1689,7 @@ Utilgængelig: %1</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>En bevogtet reparation kører; vent til det slutter, før du begår en reparation mål.</translation>
+        <translation>En bevogtet reparation kører; vent til det slutter, før du vælger et reparationsmål.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Utilgængelig: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>En read- only diagnose kører; annullere det at forpligte reparation mål. Mutering reparationer er aldrig aflyst.</translation>
+        <translation>En read- only diagnose kører; annullere det at vælge et reparationsmål. Mutering reparationer er aldrig aflyst.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Administrator godkendelse er påkrævet; tryk på Godkend på Systemer eller Reparation fanen (eller re- indtaste Værts Vedligeholdelse / re- forpligte reparation mål) for at tillade denne session.</translation>
+        <translation>Administrator godkendelse er påkrævet; tryk på Godkend på Systemer eller Reparation fanen (eller re- indtaste Værts Vedligeholdelse / vælge et reparationsmål igen) for at tillade denne session.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Automatisk installation vil kræve eksplicit pakkekortlægning og privilegeret godkendelse; installerer den valgte manglende kapacitet foreslåede pakke på det nuværende omfang (kører vært eller forpligtet reparation mål) gennem den bevogtede hjælper.</translation>
+        <translation>Automatisk installation vil kræve eksplicit pakkekortlægning og privilegeret godkendelse; installerer den valgte manglende kapacitet foreslåede pakke på det nuværende omfang (kører vært eller valgt reparationsmål) gennem den bevogtede hjælper.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1941,11 +1941,11 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Boot Bitch legacy GUI ready. Every privileged command runs through the ported helper; actions stay disabled until a repair target is committed (or Host Maintenance is active) and diagnostics report their capability line.</source>
-        <translation>Boot Bitch arv GUI klar. Hver privilegeret kommando kører gennem den porterede hjælper; handlinger forblive deaktiveret indtil en reparation mål er forpligtet (eller Vært Vedligeholdelse er aktiv) og diagnostik rapportere deres kapacitet linje.</translation>
+        <translation>Boot Bitch arv GUI klar. Hver privilegeret kommando kører gennem den porterede hjælper; handlinger forblive deaktiveret indtil et reparationsmål er valgt (eller Vært Vedligeholdelse er aktiv) og diagnostik rapportere deres kapacitet linje.</translation>
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>Boot Bitch skal køre fra et andet startet Linux-miljø end det system, der repareres. Brug et Linux levende medie eller en anden Linux-installation på et andet fysisk drev. &lt; br &gt; &lt; br &gt; Den kørende vært er beskyttet mod almindelige valg af reparations- mål, men den kan eksplicit vælges gennem &lt; b &gt; Vært Vedligeholdelse &lt; / b &gt; for bevogtet indfødte diagnostik og understøttede vedligeholdelsesstadier. &lt; br &gt; &lt; br &gt; Diagnostik følger siden Systemer: den engagerede reparation drev, mens Vært Vedligeholdelse er slukket, eller den beskyttede kører vært, mens det er aktivt. &lt; br &gt; &lt; br &gt; Den første privilegerede handling anmoder administrator godkendelse én gang for dette Boot Bitch vindue; &lt; b &gt; File - Lock Administrator Session &lt; / b &gt; slutter denne hjælper session med det samme. Hver reparation holder hjælperens egne runtime-fly.</translation>
+        <translation>Boot Bitch skal køre fra et andet startet Linux-miljø end det system, der repareres. Brug et Linux levende medie eller en anden Linux-installation på et andet fysisk drev. &lt; br &gt; &lt; br &gt; Den kørende vært er beskyttet mod almindelige valg af reparations- mål, men den kan eksplicit vælges gennem &lt; b &gt; Vært Vedligeholdelse &lt; / b &gt; for bevogtet indfødte diagnostik og understøttede vedligeholdelsesstadier. &lt; br &gt; &lt; br &gt; Diagnostik følger siden Systemer: det valgte reparationsdrev, mens Vært Vedligeholdelse er slukket, eller den beskyttede kører vært, mens det er aktivt. &lt; br &gt; &lt; br &gt; Den første privilegerede handling anmoder administrator godkendelse én gang for dette Boot Bitch vindue; &lt; b &gt; File - Lock Administrator Session &lt; / b &gt; slutter denne hjælper session med det samme. Hver reparation holder hjælperens egne runtime-fly.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2093,11 +2093,11 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>Commit %1 som reparationsmål; dette efterlader Vært Vedligeholdelse og skifter anvendelsesområdet til det valgte drev.</translation>
+        <translation>Vælg %1 som reparationsmål; dette efterlader Vært Vedligeholdelse og skifter anvendelsesområdet til det valgte drev.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
-        <translation>Lav et offline reparationsmål først.</translation>
+        <translation>Vælg et offline-reparationsmål først.</translation>
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
@@ -2297,7 +2297,7 @@ Hjælpen holder sin retning og sti indeslutning kontrol; en følsom repair-syste
     </message>
     <message>
         <source>Diagnostics follow the committed repair target, or the protected running host while Host Maintenance is active.</source>
-        <translation>Diagnostik følger det engagerede reparationsmål, eller den beskyttede løbende vært, mens Vært Vedligeholdelse er aktiv.</translation>
+        <translation>Diagnostik følger det valgte reparationsmål, eller den beskyttede løbende vært, mens Vært Vedligeholdelse er aktiv.</translation>
     </message>
     <message>
         <source>Diagnostics scope required</source>
@@ -2325,11 +2325,11 @@ Hjælpen holder sin retning og sti indeslutning kontrol; en følsom repair-syste
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Driver er opført på den read- only inventar. Vælg en række til at inspicere den; Vælg Target forpligter den valgte ikke-vært drev med sin autoløst Linux root komponent.</translation>
+        <translation>Driver er opført på den read- only inventar. Vælg en række til at inspicere den; Vælg Target vælger den valgte ikke-vært drev med sin autoløst Linux root komponent.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>ERROR: Administrator godkendelse er påkrævet til %1; tryk på Godkend (Systemer eller Reparer fanen), indtast Værtsvedligeholdelse eller begå en reparation mål for at godkende denne session.</translation>
+        <translation>ERROR: Administrator godkendelse er påkrævet til %1; tryk på Godkend (Systemer eller Reparer fanen), indtast Værtsvedligeholdelse eller vælg et reparationsmål for at godkende denne session.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ Det sendes kun til kryptsetup over hjælperens standard input og er aldrig logge
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>Vært Vedligeholdelse har ingen target- fil redigering; begå en offline reparation mål først.</translation>
+        <translation>Vært Vedligeholdelse har ingen target- fil redigering; vælg et offline-reparationsmål først.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2573,7 +2573,7 @@ Det sendes kun til kryptsetup over hjælperens standard input og er aldrig logge
     </message>
     <message>
         <source>Host Maintenance left; the committed repair target is now the active scope.</source>
-        <translation>Værtsvedligeholdelse venstre; den forpligtede reparation mål er nu det aktive omfang.</translation>
+        <translation>Værtsvedligeholdelse venstre; det valgte reparationsmål er nu det aktive omfang.</translation>
     </message>
     <message>
         <source>Host Maintenance unavailable</source>
@@ -2699,7 +2699,7 @@ Hjælpen kontrollerer uafhængigt, at de valgte disk backs /, / boot og / boot /
     </message>
     <message>
         <source>LUKS volume unlocked; the committed target topology changed, so cached diagnostics were invalidated. Run diagnostics again.</source>
-        <translation>LUKS volumen ulåst; den forpligtede mål topologi ændret, så cachet diagnostik blev ugyldiggjort. Kør diagnostik igen.</translation>
+        <translation>LUKS volumen ulåst; den valgte måltopologi ændret, så cachet diagnostik blev ugyldiggjort. Kør diagnostik igen.</translation>
     </message>
     <message>
         <source>LUKS volume:</source>
@@ -2879,7 +2879,7 @@ Hjælpen verificerer / boot / grub / menu1, sætter &quot;standard &lt; N &gt;&q
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>Ingen administrator session er aktiv for %1.
 
-Tryk på Godkend på fanebladet Systemer eller Reparer for at etablere sessionen nu, eller indtast Værtsvedligeholdelse / commit en reparation mål på fanebladet Systemer; diagnostik og reparationer derefter genbruge den cache godkendelse.</translation>
+Tryk på Godkend på fanebladet Systemer eller Reparer for at etablere sessionen nu, eller indtast Værtsvedligeholdelse / vælg et reparationsmål på fanebladet Systemer; diagnostik og reparationer derefter genbruge den cache godkendelse.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2899,7 +2899,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Ingen administrator session er aktiv; tryk på Godkend eller genindtast Vært Vedligeholdelse / begå en reparation mål.</translation>
+        <translation>Ingen administrator session er aktiv; tryk på Godkend eller genindtast Vært Vedligeholdelse / vælg et reparationsmål.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -3255,7 +3255,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Repair target committed: %1 + %2. Diagnostics and gated repairs now target this scope.</source>
-        <translation>Reparation mål forpligtet: %1 + %2. Diagnostikerne og reparationerne er nu rettet mod dette område.</translation>
+        <translation>Reparationsmål valgt: %1 + %2. Diagnostikerne og reparationerne er nu rettet mod dette område.</translation>
     </message>
     <message>
         <source>Repair target required</source>
@@ -3475,7 +3475,7 @@ Hjælpen holder sine runtime forflyvninger; kommandoen er bestået som et argume
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Running- host vedligeholdelse fravalgt; begå en offline reparation mål for at køre diagnostik.</translation>
+        <translation>Running- host vedligeholdelse fravalgt; vælg et offline-reparationsmål for at køre diagnostik.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ Den løbende vært bliver uafhængigt genkontrolleret og afvist af den privilege
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>Målfil redigering har brug for en engageret reparation mål. Running- host vedligeholdelse har ingen target- fil redigering; begå et offline mål først.</translation>
+        <translation>Målfil redigering har brug for et valgt reparationsmål. Running- host vedligeholdelse har ingen target- fil redigering; vælg et offline-mål først.</translation>
     </message>
     <message>
         <source>Target:
@@ -4041,7 +4041,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at genetablere sessio
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a committed repair target or a detected running host.</source>
-        <translation>Det kørende værtsmål kunne ikke detekteres; diagnostik har brug for et engageret reparationsmål eller en detekteret kørende vært.</translation>
+        <translation>Det kørende værtsmål kunne ikke detekteres; diagnostik har brug for et valgt reparationsmål eller en detekteret kørende vært.</translation>
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a repair target.</source>
@@ -4049,7 +4049,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at genetablere sessio
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>Den kørende vært mål kunne ikke løses; bruge Genopfrisk enheder og begå en reparation mål eller re- indtaste Vært Vedligeholdelse.</translation>
+        <translation>Den kørende vært mål kunne ikke løses; bruge Genopfrisk enheder og vælg et reparationsmål eller re- indtaste Vært Vedligeholdelse.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4069,11 +4069,11 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at genetablere sessio
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
-        <translation>Det valgte anvendelsesområde har ingen løst Linux root komponent; Genopfrisk enheder og begå reparation mål igen.</translation>
+        <translation>Det valgte anvendelsesområde har ingen løst Linux root komponent; Genopfrisk enheder og vælg reparationsmål igen.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>Det valgte anvendelsesområde har ingen løst rodkomponent; brug Genopfrisk enheder og begå reparation mål igen.</translation>
+        <translation>Det valgte anvendelsesområde har ingen løst rodkomponent; brug Genopfrisk enheder og vælg reparationsmål igen.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4081,7 +4081,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at genetablere sessio
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Udvælgelsen blev ændret, efter at målet var indgået. Vælg Vælg mål igen.</translation>
+        <translation>Udvælgelsen blev ændret, efter at målet var valgt. Vælg Vælg mål igen.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4301,7 +4301,7 @@ Hjælpen åbner en midlertidig device- mapper kortlægning med cryptsetup og hol
     </message>
     <message>
         <source>no committed scope</source>
-        <translation>ingen forpligtelse</translation>
+        <translation>intet valgt omfang</translation>
     </message>
     <message>
         <source>no repair was needed; cached diagnostics remain valid.</source>
@@ -4325,11 +4325,11 @@ Hjælpen åbner en midlertidig device- mapper kortlægning med cryptsetup og hol
     </message>
     <message>
         <source>repair target commit</source>
-        <translation>reparation mål engagement</translation>
+        <translation>valg af reparationsmål</translation>
     </message>
     <message>
         <source>repair target committed</source>
-        <translation>reparationsmål forpligtet</translation>
+        <translation>reparationsmål valgt</translation>
     </message>
     <message>
         <source>running host</source>
@@ -4621,7 +4621,7 @@ Kommandoen var ikke startet.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries (the running host&apos;s NVRAM) are listed read-only here. In Host Maintenance you see the running host&apos;s own entries; with a repair target committed you see the NVRAM entries whose partition points at that drive&apos;s EFI system partition. This view never changes the firmware; a BIOS-only host (Etch) has no firmware boot entries and lists none. The GRUB boot menu (the list of kernels inside GRUB) is separate and is regenerated by the GRUB or boot-stack repair.</source>
-        <translation>UEFI firmware boot-indgange (den løbende værts NVRAM) er kun opført her. I Vært Vedligeholdelse ser du den kørende værts egne poster; med en reparation mål forpligtet du se NVRAM poster, hvis partition punkter på dette drev er EFI systempartition. Denne visning ændrer aldrig firmware; en BIOS- only vært (Etch) har ingen firmware boot poster og lister ingen. Den GRUB boot menu (listen over kerner inde GRUB) er adskilt og regenereres af GRUB eller boot- stack reparation.</translation>
+        <translation>UEFI firmware boot-indgange (den løbende værts NVRAM) er kun opført her. I Vært Vedligeholdelse ser du den kørende værts egne poster; med et valgt reparationsmål du se NVRAM poster, hvis partition punkter på dette drev er EFI systempartition. Denne visning ændrer aldrig firmware; en BIOS- only vært (Etch) har ingen firmware boot poster og lister ingen. Den GRUB boot menu (listen over kerner inde GRUB) er adskilt og regenereres af GRUB eller boot- stack reparation.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries in BootOrder, listed read-only.</source>

@@ -15542,7 +15542,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Корневой компонент цели, подтвержденный привилегированными доказательствами: %1 (был %2). Выполненная цель теперь использует разрешенный компонент.</translation>
+        <translation>Корневой компонент цели, подтвержденный привилегированными доказательствами: %1 (был %2). Выбранная цель теперь использует разрешенный компонент.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

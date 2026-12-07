@@ -853,7 +853,7 @@
     </message>
     <message>
         <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Restaurar o gerenciador de exibição sysv legado configurado para o sistema selecionado: a entrada /etc/X11/default-display-manager e o runlevel S-symlink faltando, com backup e rollback, nunca iniciando a GUI. Quando o boot espera um prompt de desbloqueio de disco, o roteamento do console também é reparado: console=tty0 é adicionado por último à linha de comando bootloader (menu.lst neste legendário GRUB; o console serial permanece) para que o prompt permaneça na tela visível em vez de ficar preto. Disponível para o host em execução e um alvo de reparo comprometido.</translation>
+        <translation>Restaurar o gerenciador de exibição sysv legado configurado para o sistema selecionado: a entrada /etc/X11/default-display-manager e o runlevel S-symlink faltando, com backup e rollback, nunca iniciando a GUI. Quando o boot espera um prompt de desbloqueio de disco, o roteamento do console também é reparado: console=tty0 é adicionado por último à linha de comando bootloader (menu.lst neste legendário GRUB; o console serial permanece) para que o prompt permaneça na tela visível em vez de ficar preto. Disponível para o host em execução e um alvo de reparo selecionado.</translation>
     </message>
     <message>
         <source>Restores the configured display manager and its startup link without starting the GUI</source>
@@ -1689,7 +1689,7 @@ Indisponível: %1</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>Um reparo vigiado está em execução; espere que ele termine antes de cometer um alvo de reparo.</translation>
+        <translation>Um reparo vigiado está em execução; espere que ele termine antes de selecionar um alvo de reparo.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Indisponível: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Um diagnóstico somente de leitura está em execução; cancelando-o para commit o alvo de reparo. Reparações mutantes nunca são canceladas.</translation>
+        <translation>Um diagnóstico somente de leitura está em execução; cancelando-o para selecionar o alvo de reparo. Reparações mutantes nunca são canceladas.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Digite a senha para %2 (sudo). Ele é usado apenas para esta autenticação sudo
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Autorização do administrador é necessária; pressione Autorizar na guia Sistemas ou Reparar (ou re-entrar Host Maintenance / re-commit o alvo de reparo) para autorizar esta sessão.</translation>
+        <translation>Autorização do administrador é necessária; pressione Autorizar na guia Sistemas ou Reparar (ou re-entrar Host Maintenance / selecionar novamente o alvo de reparo) para autorizar esta sessão.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Digite a senha para %2 (sudo). Ele é usado apenas para esta autenticação sudo
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>A instalação automática exigirá mapeamento explícito de pacotes e autorização de privilégios; instala o pacote sugerido da capacidade em falta selecionada no escopo atual (host em execução ou alvo de reparo comprometido) através do helper vigiado.</translation>
+        <translation>A instalação automática exigirá mapeamento explícito de pacotes e autorização de privilégios; instala o pacote sugerido da capacidade em falta selecionada no escopo atual (host em execução ou alvo de reparo selecionado) através do helper vigiado.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1941,11 +1941,11 @@ Digite a senha para %2 (sudo). Ele é usado apenas para esta autenticação sudo
     </message>
     <message>
         <source>Boot Bitch legacy GUI ready. Every privileged command runs through the ported helper; actions stay disabled until a repair target is committed (or Host Maintenance is active) and diagnostics report their capability line.</source>
-        <translation>GUI legado Boot Bitch pronto. Todos os comandos privilegiados passam pelo auxiliar portado; as ações permanecem desativadas até que um alvo de reparo seja comprometido (ou a Manutenção do Host esteja ativa) e os diagnósticos relatam sua linha de capacidade.</translation>
+        <translation>GUI legado Boot Bitch pronto. Todos os comandos privilegiados passam pelo auxiliar portado; as ações permanecem desativadas até que um alvo de reparo seja selecionado (ou a Manutenção do Host esteja ativa) e os diagnósticos relatam sua linha de capacidade.</translation>
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>Boot Bitch deve ser executado a partir de um ambiente Linux inicializado diferente do sistema que está sendo reparado. Use uma mídia Linux live ou outra instalação Linux em uma unidade física diferente.&lt;br&gt;&lt;br&gt; O host em execução é protegido da seleção comum de reparo-alvo, mas pode ser explicitamente selecionado através de &lt;b&gt;Manutenção de Host&lt;/b&gt; para diagnósticos nativos guardados e estágios de manutenção suportados. Os diagnósticos seguem a página Sistemas: a unidade de reparo comprometida enquanto Host Maintenance está desligada, ou o host em execução protegido enquanto está ativo.&lt;br&gt;&lt;br&gt; A primeira ação privilegiada solicita autorização de administrador uma vez para esta janela Boot Bitch; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; termina essa sessão de helper imediatamente. Cada reparação mantém os pré-vôos do ajudante.</translation>
+        <translation>Boot Bitch deve ser executado a partir de um ambiente Linux inicializado diferente do sistema que está sendo reparado. Use uma mídia Linux live ou outra instalação Linux em uma unidade física diferente.&lt;br&gt;&lt;br&gt; O host em execução é protegido da seleção comum de reparo-alvo, mas pode ser explicitamente selecionado através de &lt;b&gt;Manutenção de Host&lt;/b&gt; para diagnósticos nativos guardados e estágios de manutenção suportados. Os diagnósticos seguem a página Sistemas: a unidade de reparo selecionada enquanto Host Maintenance está desligada, ou o host em execução protegido enquanto está ativo.&lt;br&gt;&lt;br&gt; A primeira ação privilegiada solicita autorização de administrador uma vez para esta janela Boot Bitch; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; termina essa sessão de helper imediatamente. Cada reparação mantém os pré-vôos do ajudante.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2093,15 +2093,15 @@ Digite a senha para %2 (sudo). Ele é usado apenas para esta autenticação sudo
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>Commit %1 como o alvo de reparo; isso deixa Host Manutenção e muda o escopo para a unidade selecionada.</translation>
+        <translation>Selecione %1 como o alvo de reparo; isso deixa Host Manutenção e muda o escopo para a unidade selecionada.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
-        <translation>Transmita um alvo de reparo offline primeiro.</translation>
+        <translation>Selecione primeiro um alvo de reparo offline.</translation>
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Transmita esta unidade física como alvo de reparação.</translation>
+        <translation>Selecione esta unidade física como alvo de reparação.</translation>
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
@@ -2297,7 +2297,7 @@ O helper mantém suas verificações de direção e caminho de contenção; um d
     </message>
     <message>
         <source>Diagnostics follow the committed repair target, or the protected running host while Host Maintenance is active.</source>
-        <translation>Os diagnósticos seguem o alvo de reparo comprometido, ou o hospedeiro em execução protegido enquanto a Manutenção do Host está ativa.</translation>
+        <translation>Os diagnósticos seguem o alvo de reparo selecionado, ou o hospedeiro em execução protegido enquanto a Manutenção do Host está ativa.</translation>
     </message>
     <message>
         <source>Diagnostics scope required</source>
@@ -2325,11 +2325,11 @@ O helper mantém suas verificações de direção e caminho de contenção; um d
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>As unidades são listadas pelo inventário somente de leitura. Selecione uma linha para inspecioná- la; Selecione Target commits a unidade não- host selecionada com seu componente de raiz Linux resolvido automaticamente.</translation>
+        <translation>As unidades são listadas pelo inventário somente de leitura. Selecione uma linha para inspecioná- la; Selecione Target seleciona a unidade não- host selecionada com seu componente de raiz Linux resolvido automaticamente.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>ERRO: autorização do administrador é necessária para %1; pressione Autorizar (Systems or Repair tab), digite Manutenção do Host ou commit um alvo de reparo para autorizar esta sessão.</translation>
+        <translation>ERRO: autorização do administrador é necessária para %1; pressione Autorizar (Systems or Repair tab), digite Manutenção do Host ou selecione um alvo de reparo para autorizar esta sessão.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ Ele é enviado apenas para cryptsetup sobre a entrada padrão do helper e nunca 
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>A manutenção do host não tem edição de arquivo-alvo; commit um alvo de reparo offline primeiro.</translation>
+        <translation>A manutenção do host não tem edição de arquivo-alvo; selecione um alvo de reparo offline primeiro.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2573,7 +2573,7 @@ Ele é enviado apenas para cryptsetup sobre a entrada padrão do helper e nunca 
     </message>
     <message>
         <source>Host Maintenance left; the committed repair target is now the active scope.</source>
-        <translation>Host Manutenção esquerda; o alvo de reparo comprometido é agora o escopo ativo.</translation>
+        <translation>Host Manutenção esquerda; o alvo de reparo selecionado é agora o escopo ativo.</translation>
     </message>
     <message>
         <source>Host Maintenance unavailable</source>
@@ -2699,7 +2699,7 @@ O helper verifica de forma independente que o disco selecionado retrocede /, /bo
     </message>
     <message>
         <source>LUKS volume unlocked; the committed target topology changed, so cached diagnostics were invalidated. Run diagnostics again.</source>
-        <translation>Volume LUKS desbloqueado; a topologia alvo comprometida mudou, portanto os diagnósticos em cache foram invalidados. Faz diagnósticos outra vez.</translation>
+        <translation>Volume LUKS desbloqueado; a topologia do alvo selecionado mudou, portanto os diagnósticos em cache foram invalidados. Faz diagnósticos outra vez.</translation>
     </message>
     <message>
         <source>LUKS volume:</source>
@@ -2879,7 +2879,7 @@ O helper verifica /boot/grub/menu.lst, configura a diretiva `default &lt;N&gt;` 
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>Nenhuma sessão de administrador está ativa para %1.
 
-Pressione Autorizar na aba Sistemas ou Reparar para estabelecer a sessão agora, ou insira Manutenção Host / commit um alvo de reparo na guia Sistemas; diagnósticos e reparos então reutilizar a autorização em cache.</translation>
+Pressione Autorizar na aba Sistemas ou Reparar para estabelecer a sessão agora, ou insira Manutenção Host / selecione um alvo de reparo na guia Sistemas; diagnósticos e reparos então reutilizar a autorização em cache.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2887,7 +2887,7 @@ Pressione Autorizar na aba Sistemas ou Reparar para estabelecer a sessão agora,
 Press Authorize on the Systems or Repair tab to establish the session, or enter Host Maintenance / commit a repair target on the Systems tab; the chroot shell then reuses the cached authorization.</source>
         <translation>Nenhuma sessão de administrador está ativa.
 
-Pressione Autorizar na guia Sistemas ou Reparar para estabelecer a sessão, ou insira Manutenção do Host / commit um alvo de reparo na guia Sistemas; o shell chroot então reutiliza a autorização em cache.</translation>
+Pressione Autorizar na guia Sistemas ou Reparar para estabelecer a sessão, ou insira Manutenção do Host / selecione um alvo de reparo na guia Sistemas; o shell chroot então reutiliza a autorização em cache.</translation>
     </message>
     <message>
         <source>No administrator session is active; press Authorize first.</source>
@@ -2899,7 +2899,7 @@ Pressione Autorizar na guia Sistemas ou Reparar para estabelecer a sessão, ou i
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Nenhuma sessão de administrador está ativa; pressione Autorizar ou reentrar Manutenção do Host / commit um alvo de reparo.</translation>
+        <translation>Nenhuma sessão de administrador está ativa; pressione Autorizar ou reentrar Manutenção do Host / selecione um alvo de reparo.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -2947,7 +2947,7 @@ Pressione Autorizar na guia Sistemas ou Reparar para estabelecer a sessão, ou i
     </message>
     <message>
         <source>No repair target is committed. Choose Select Target on the Systems tab (or Host Maintenance for the protected running host) first.</source>
-        <translation>Nenhum alvo de reparação está comprometido. Escolha Selecionar Alvo na aba Sistemas (ou Manutenção do Host para o host em execução protegido) primeiro.</translation>
+        <translation>Nenhum alvo de reparação está selecionado. Escolha Selecionar Alvo na aba Sistemas (ou Manutenção do Host para o host em execução protegido) primeiro.</translation>
     </message>
     <message>
         <source>No repair tool is selected.</source>
@@ -3255,7 +3255,7 @@ Pressione Autorizar na guia Sistemas ou Reparar para estabelecer a sessão, ou i
     </message>
     <message>
         <source>Repair target committed: %1 + %2. Diagnostics and gated repairs now target this scope.</source>
-        <translation>Alvo de reparo comprometido: %1 + %2. Diagnósticos e reparos fechados agora alvo deste escopo.</translation>
+        <translation>Alvo de reparo selecionado: %1 + %2. Diagnósticos e reparos fechados agora alvo deste escopo.</translation>
     </message>
     <message>
         <source>Repair target required</source>
@@ -3475,7 +3475,7 @@ O ajudante mantém seus pré-voos em tempo de execução; o comando é passado c
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Manutenção de máquina de execução desselecionada; commit um alvo de reparo offline para executar diagnósticos.</translation>
+        <translation>Manutenção de máquina de execução desselecionada; selecione um alvo de reparo offline para executar diagnósticos.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ O host em execução é verificado de forma independente e recusado pelo ajudant
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>A edição de arquivo alvo precisa de um alvo de reparo comprometido. A manutenção da máquina em execução não tem edição de ficheiros de destino; primeiro, commit um alvo offline.</translation>
+        <translation>A edição de arquivo alvo precisa de um alvo de reparo selecionado. A manutenção da máquina em execução não tem edição de ficheiros de destino; primeiro, selecione um alvo offline.</translation>
     </message>
     <message>
         <source>Target:
@@ -4041,7 +4041,7 @@ Pressione Autorizar na aba Sistemas ou Reparar para restabelecer a sessão e ent
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a committed repair target or a detected running host.</source>
-        <translation>O alvo do host em execução não pôde ser detectado; os diagnósticos precisam de um alvo de reparo comprometido ou um host em execução detectado.</translation>
+        <translation>O alvo do host em execução não pôde ser detectado; os diagnósticos precisam de um alvo de reparo selecionado ou um host em execução detectado.</translation>
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a repair target.</source>
@@ -4049,7 +4049,7 @@ Pressione Autorizar na aba Sistemas ou Reparar para restabelecer a sessão e ent
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>O alvo da máquina em execução não pôde ser resolvido; use Atualizar Dispositivos e commit um alvo de reparo ou reinserir Manutenção da Máquina.</translation>
+        <translation>O alvo da máquina em execução não pôde ser resolvido; use Atualizar Dispositivos e selecione um alvo de reparo ou reinserir Manutenção da Máquina.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4065,15 +4065,15 @@ Pressione Autorizar na aba Sistemas ou Reparar para restabelecer a sessão e ent
     </message>
     <message>
         <source>The selected root component (%1) belongs to the running system and cannot be committed as a repair target. Use Host Maintenance for the protected running host.</source>
-        <translation>O componente root selecionado (%1) pertence ao sistema de execução e não pode ser comprometido como um alvo de reparo. Use a manutenção da máquina para a máquina em execução protegida.</translation>
+        <translation>O componente root selecionado (%1) pertence ao sistema de execução e não pode ser selecionado como um alvo de reparo. Use a manutenção da máquina para a máquina em execução protegida.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
-        <translation>O escopo selecionado não tem componente raiz do Linux resolvido; Atualizar dispositivos e commit o alvo de reparo novamente.</translation>
+        <translation>O escopo selecionado não tem componente raiz do Linux resolvido; Atualizar dispositivos e selecione o alvo de reparo novamente.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>O escopo selecionado não tem componente root resolvido; use Atualizar dispositivos e commit o alvo de reparo novamente.</translation>
+        <translation>O escopo selecionado não tem componente root resolvido; use Atualizar dispositivos e selecione o alvo de reparo novamente.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4081,7 +4081,7 @@ Pressione Autorizar na aba Sistemas ou Reparar para restabelecer a sessão e ent
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>A seleção mudou depois que o alvo foi comprometido. Escolha Selecionar Alvo novamente.</translation>
+        <translation>A seleção mudou depois que o alvo foi selecionado. Escolha Selecionar Alvo novamente.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4325,7 +4325,7 @@ O helper abre um mapeamento temporário dispositivo-mapper com criptsetup e o ma
     </message>
     <message>
         <source>repair target commit</source>
-        <translation>reparar o compromisso de destino</translation>
+        <translation>selecionar o alvo de reparo</translation>
     </message>
     <message>
         <source>repair target committed</source>
@@ -4621,7 +4621,7 @@ O comando não foi iniciado.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries (the running host&apos;s NVRAM) are listed read-only here. In Host Maintenance you see the running host&apos;s own entries; with a repair target committed you see the NVRAM entries whose partition points at that drive&apos;s EFI system partition. This view never changes the firmware; a BIOS-only host (Etch) has no firmware boot entries and lists none. The GRUB boot menu (the list of kernels inside GRUB) is separate and is regenerated by the GRUB or boot-stack repair.</source>
-        <translation>As entradas de inicialização de firmware UEFI ( NVRAM da máquina em execução) estão listadas somente para leitura aqui. Na manutenção do host você vê as entradas próprias do host em execução; com um alvo de reparo comprometido você vê as entradas NVRAM cuja partição aponta para a partição do sistema EFI dessa unidade. Esta visão nunca muda o firmware; uma máquina BIOS-only (Etch) não tem entradas de inicialização de firmware e não lista nenhuma. O menu de inicialização GRUB (a lista de kernels dentro GRUB) é separado e é regenerado pelo reparo GRUB ou boot-stack.</translation>
+        <translation>As entradas de inicialização de firmware UEFI ( NVRAM da máquina em execução) estão listadas somente para leitura aqui. Na manutenção do host você vê as entradas próprias do host em execução; com um alvo de reparo selecionado você vê as entradas NVRAM cuja partição aponta para a partição do sistema EFI dessa unidade. Esta visão nunca muda o firmware; uma máquina BIOS-only (Etch) não tem entradas de inicialização de firmware e não lista nenhuma. O menu de inicialização GRUB (a lista de kernels dentro GRUB) é separado e é regenerado pelo reparo GRUB ou boot-stack.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries in BootOrder, listed read-only.</source>

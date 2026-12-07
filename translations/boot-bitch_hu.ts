@@ -15537,7 +15537,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Cél root komponens által megerősített kiváltságos bizonyíték: %1 (volt %2). Az elkötelezett cél most a megoldott komponenst használja.</translation>
+        <translation>Cél root komponens által megerősített kiváltságos bizonyíték: %1 (volt %2). A kiválasztott cél most a megoldott komponenst használja.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

@@ -15542,7 +15542,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Cílová kořenová složka potvrzena výsadními důkazy: %1 (byl %2). Oddaný cíl nyní používá vyřešenou složku.</translation>
+        <translation>Cílová kořenová složka potvrzena výsadními důkazy: %1 (byl %2). Zadaný cíl nyní používá vyřešenou složku.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

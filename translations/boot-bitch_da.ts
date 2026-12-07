@@ -15542,7 +15542,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Målrodskomponent bekræftet af privilegeret dokumentation: %1 (var %2). Det forpligtede mål bruger nu den løste komponent.</translation>
+        <translation>Målrodskomponent bekræftet af privilegeret dokumentation: %1 (var %2). Det valgte mål bruger nu den løste komponent.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

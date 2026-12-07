@@ -1689,7 +1689,7 @@ Un available: %1</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>Bir bekçi onarımı çalışır; onarım hedefi yapmadan önce bitirmek için bekleyin.</translation>
+        <translation>Bir bekçi onarımı çalışır; onarım hedefi seçmeden önce bitirmek için bekleyin.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Un available: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Sadece bir tanı çalışıyor; onarım hedefi işlemesini iptal ediyor. Bağışlama onarımları asla iptal edilmez.</translation>
+        <translation>Sadece bir tanı çalışıyor; onarım hedefi seçmek için iptal ediyor. Bağışlama onarımları asla iptal edilmez.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Yönetici izni gereklidir; Sistem veya Onarım sekmesinde Authorize (veya Host Bakım / onarım hedefine yeniden giriş) bu seansı yazarken.</translation>
+        <translation>Yönetici izni gereklidir; Sistem veya Onarım sekmesinde Authorize (veya Host Bakım / onarım hedefini yeniden seçme) bu seansı yazarken.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Otomatik yükleme, açık paket haritasını haritalama ve ayrıcalık izni gerektirecektir; seçilen eksik kapasitesin önerilen paketi mevcut alanda (resmi ev sahibi veya onarım hedefi) korumalı yardımcı aracılığıyla yükleyin.</translation>
+        <translation>Otomatik yükleme, açık paket haritasını haritalama ve ayrıcalık izni gerektirecektir; seçilen eksik kapasitesin önerilen paketi mevcut alanda (çalışan ev sahibi veya seçilmiş onarım hedefi) korumalı yardımcı aracılığıyla yükleyin.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -2093,11 +2093,11 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>Komit %1 onarım hedefi olarak; Bu ev sahibi bakım bırakıyor ve seçilen sürücüye kapsamı kilitliyor.</translation>
+        <translation>%1 onarım hedefi olarak seçin; Bu ev sahibi bakım bırakıyor ve seçilen sürücüye kapsamı kilitliyor.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
-        <translation>İlk önce çevrimdışı bir onarım hedefi.</translation>
+        <translation>İlk önce çevrimdışı bir onarım hedefi seçin.</translation>
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
@@ -2297,7 +2297,7 @@ helper yönünü tutar ve yol kontrollerini tutar; yardımlayıcının onayladı
     </message>
     <message>
         <source>Diagnostics follow the committed repair target, or the protected running host while Host Maintenance is active.</source>
-        <translation>Tanılar kararlı onarım hedefi takip eder veya Host Bakım aktifken korunan koşu hostunu takip eder.</translation>
+        <translation>Tanılar seçilmiş onarım hedefini takip eder veya Host Bakım aktifken korunan koşu hostunu takip eder.</translation>
     </message>
     <message>
         <source>Diagnostics scope required</source>
@@ -2325,11 +2325,11 @@ helper yönünü tutar ve yol kontrollerini tutar; yardımlayıcının onayladı
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Sürücüler okuma-sadece envanter tarafından listelenmiştir. Bunu denetlemek için bir sıra seçin; Hedef, otomatik olarak çözülmemiş Linux kök bileşeni ile seçilmiş olmayan sürüşü taahhüt eder.</translation>
+        <translation>Sürücüler okuma-sadece envanter tarafından listelenmiştir. Bunu denetlemek için bir sıra seçin; Hedef, otomatik olarak çözülmemiş Linux kök bileşeni ile seçilmiş olmayan sürüşü seçer.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>ERROR: yönetici izni %1 için gereklidir; basın Authorize (Sistemler veya Onarım sekmesi), Host Bakım&apos;ya girmek veya bu seansı yazarlaştırmak için bir onarım hedefi yapmak.</translation>
+        <translation>ERROR: yönetici izni %1 için gereklidir; basın Authorize (Sistemler veya Onarım sekmesi), Host Bakım&apos;ya girmek veya bu seansı yazarlaştırmak için bir onarım hedefi seçmek.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ Sadece yardımcı standart girişi üzerinden şifrelenmek için gönderilir ve 
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>Host Bakım&apos;nın hedefi yoktur; ilk önce çevrimdışı bir onarım hedefi uygulayın.</translation>
+        <translation>Host Bakım&apos;nın hedefi yoktur; ilk önce çevrimdışı bir onarım hedefi seçin.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2573,7 +2573,7 @@ Sadece yardımcı standart girişi üzerinden şifrelenmek için gönderilir ve 
     </message>
     <message>
         <source>Host Maintenance left; the committed repair target is now the active scope.</source>
-        <translation>Host Bakım ayrıldı; kararlı onarım hedefi şimdi aktif kapsamı.</translation>
+        <translation>Host Bakım ayrıldı; seçilmiş onarım hedefi şimdi aktif kapsamı.</translation>
     </message>
     <message>
         <source>Host Maintenance unavailable</source>
@@ -2699,7 +2699,7 @@ Seçilmiş diskin geri döndüğünü bağımsız olarak tekrar kontrol eder /, 
     </message>
     <message>
         <source>LUKS volume unlocked; the committed target topology changed, so cached diagnostics were invalidated. Run diagnostics again.</source>
-        <translation>LUKS hacmi ortaya çıktı; kararlı hedef topoloji değişti, bu nedenle önbellekli tanılar geçersiz oldu. Tekrar tanın.</translation>
+        <translation>LUKS hacmi ortaya çıktı; seçilmiş hedef topoloji değişti, bu nedenle önbellekli tanılar geçersiz oldu. Tekrar tanın.</translation>
     </message>
     <message>
         <source>LUKS volume:</source>
@@ -2879,7 +2879,7 @@ Destekleyici /boot/grub/menu.lst, &quot;default &lt;N&gt;&quot; yönergesini ilk
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>Hiçbir yönetici oturumu %1 için aktif değildir.
 
-Oturumu kurmak için Sistem veya Onarım sekmesine Yazarlık edin, ya da Host Bakım / Sistem sekmesinde bir onarım hedefi yapar; teşhisler ve onarımlar sonra önbellekli izni tekrarlar.</translation>
+Oturumu kurmak için Sistem veya Onarım sekmesine Yazarlık edin, ya da Host Bakım / Sistem sekmesinde bir onarım hedefi seçin; teşhisler ve onarımlar sonra önbellekli izni tekrarlar.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2887,7 +2887,7 @@ Oturumu kurmak için Sistem veya Onarım sekmesine Yazarlık edin, ya da Host Ba
 Press Authorize on the Systems or Repair tab to establish the session, or enter Host Maintenance / commit a repair target on the Systems tab; the chroot shell then reuses the cached authorization.</source>
         <translation>Hiçbir yönetici oturumu aktif değildir.
 
-Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım&apos;a girmek / Sistem sekmesine bir onarım hedefi uygulamak; o zaman önbelleği yeniden kullanın.</translation>
+Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım&apos;a girmek / Sistem sekmesine bir onarım hedefi seçmek; o zaman önbelleği yeniden kullanın.</translation>
     </message>
     <message>
         <source>No administrator session is active; press Authorize first.</source>
@@ -2899,7 +2899,7 @@ Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Hiçbir yönetici oturumu aktif değildir; basın Authorize veya re-enter Host Bakım / bir onarım hedefi yapar.</translation>
+        <translation>Hiçbir yönetici oturumu aktif değildir; basın Authorize veya re-enter Host Bakım / bir onarım hedefi seçer.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -2947,7 +2947,7 @@ Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım
     </message>
     <message>
         <source>No repair target is committed. Choose Select Target on the Systems tab (or Host Maintenance for the protected running host) first.</source>
-        <translation>Hiçbir onarım hedefi işlemez. İlk önce korunan koşu ev sahibi için (veya Host Bakım) için Hedef seçin.</translation>
+        <translation>Hiçbir onarım hedefi seçilmemiş. İlk önce korunan koşu ev sahibi için (veya Host Bakım) için Hedef seçin.</translation>
     </message>
     <message>
         <source>No repair tool is selected.</source>
@@ -3255,7 +3255,7 @@ Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım
     </message>
     <message>
         <source>Repair target committed: %1 + %2. Diagnostics and gated repairs now target this scope.</source>
-        <translation>Onarım hedefi kararlı: %1 + %2. Tanılar ve kapılı onarımlar şimdi bu kapsamı hedefliyor.</translation>
+        <translation>Onarım hedefi seçildi: %1 + %2. Tanılar ve kapılı onarımlar şimdi bu kapsamı hedefliyor.</translation>
     </message>
     <message>
         <source>Repair target required</source>
@@ -3475,7 +3475,7 @@ helper runtime preflights tutuyor; komut bir argüman olarak geçti ve hiçbir z
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Run-host maintenance des seçilir; teşhisleri çalıştırmak için çevrimdışı bir onarım hedefi uygulayın.</translation>
+        <translation>Run-host maintenance des seçilir; teşhisleri çalıştırmak için çevrimdışı bir onarım hedefi seçin.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>Hedef dosya düzenlemenin kararlı bir onarım hedefine ihtiyacı vardır. Run-host maintenance&apos;in hedef-file düzenlemesi yoktur; önce çevrimdışı bir hedef yapın.</translation>
+        <translation>Hedef dosya düzenlemenin seçilmiş bir onarım hedefine ihtiyacı vardır. Run-host maintenance&apos;in hedef-file düzenlemesi yoktur; önce çevrimdışı bir hedef seçin.</translation>
     </message>
     <message>
         <source>Target:
@@ -4041,7 +4041,7 @@ Oturumu yeniden kurmak için Sistem veya Onarım sekmesini Yazarlaştırın, son
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a committed repair target or a detected running host.</source>
-        <translation>Koşu ev sahibi hedefi tespit edilemeyebilir; tanıların kararlı bir onarım hedefine veya tespit edilen bir ev sahibine ihtiyacı vardır.</translation>
+        <translation>Koşu ev sahibi hedefi tespit edilemeyebilir; tanıların seçilmiş bir onarım hedefine veya tespit edilen bir ev sahibine ihtiyacı vardır.</translation>
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a repair target.</source>
@@ -4049,7 +4049,7 @@ Oturumu yeniden kurmak için Sistem veya Onarım sekmesini Yazarlaştırın, son
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>Koşu ev sahibi hedefi çözülmedi; Yenileme Cihazları kullanın ve bir onarım hedefi veya yeniden giriş Host Bakım&apos;ı işleyebilir.</translation>
+        <translation>Koşu ev sahibi hedefi çözülmedi; Yenileme Cihazları kullanın ve bir onarım hedefi veya yeniden giriş Host Bakım&apos;ı seçebilir.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4069,11 +4069,11 @@ Oturumu yeniden kurmak için Sistem veya Onarım sekmesini Yazarlaştırın, son
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
-        <translation>Seçilmiş kapsamın Linux kök bileşenini çözmedi; Yenileme cihazları ve onarım hedefi tekrar işliyor.</translation>
+        <translation>Seçilmiş kapsamın Linux kök bileşenini çözmedi; Yenileme cihazları ve onarım hedefini tekrar seçin.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>Seçilen kapsamın bir kök bileşeni yoktur; Yenileme Cihazları kullanın ve yeniden onarım hedefi işlemeyin.</translation>
+        <translation>Seçilen kapsamın bir kök bileşeni yoktur; Yenileme Cihazları kullanın ve onarım hedefini yeniden seçin.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4081,7 +4081,7 @@ Oturumu yeniden kurmak için Sistem veya Onarım sekmesini Yazarlaştırın, son
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Hedef işlendikten sonra seçim değişti. Hedefi tekrar seçin.</translation>
+        <translation>Hedef seçildikten sonra seçim değişti. Hedefi tekrar seçin.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4301,7 +4301,7 @@ Yardımcı, şifrele geçici bir cihaz-mapper haritasını açar ve bu kurtarma 
     </message>
     <message>
         <source>no committed scope</source>
-        <translation>Hiçbir taahhüt kapsamı yok</translation>
+        <translation>Seçilmiş kapsam yok</translation>
     </message>
     <message>
         <source>no repair was needed; cached diagnostics remain valid.</source>
@@ -4329,7 +4329,7 @@ Yardımcı, şifrele geçici bir cihaz-mapper haritasını açar ve bu kurtarma 
     </message>
     <message>
         <source>repair target committed</source>
-        <translation>onarım hedefi kararlı</translation>
+        <translation>onarım hedefi seçildi</translation>
     </message>
     <message>
         <source>running host</source>

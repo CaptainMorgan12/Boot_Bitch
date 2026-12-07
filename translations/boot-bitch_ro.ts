@@ -15542,7 +15542,7 @@ Până la schimbări au fost păstrate astfel încât să puteți încerca din n
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Componenta rădăcină țintă confirmată de dovezi privilegiate: %1 (a fost %2). Ţinta angajată foloseşte acum componenta rezolvată.</translation>
+        <translation>Componenta rădăcină țintă confirmată de dovezi privilegiate: %1 (a fost %2). Ţinta selectată foloseşte acum componenta rezolvată.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

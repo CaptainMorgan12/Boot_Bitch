@@ -853,7 +853,7 @@
     </message>
     <message>
         <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Відновити менеджер з відображення спадщини sysv, налаштований на обрану систему: запис /etc/X11/default-displaymanager та відсутній рівень S-symlink, з резервною та зворотним зв&apos;язком, ніколи не відпускаючи GUI. При бажанні завантаження диск-розблоку також відремонтовано консолі: консоль=tty0 приділено останнім до командного рядка завантажувача (menu.lst on this legacy GRUB; послідовна консоль залишається) так що підказка залишається на видимому екрані замість того, що йде чорний. Доступно для ходового хосту та скоєного ремонту.</translation>
+        <translation>Відновити менеджер з відображення спадщини sysv, налаштований на обрану систему: запис /etc/X11/default-displaymanager та відсутній рівень S-symlink, з резервною та зворотним зв&apos;язком, ніколи не відпускаючи GUI. При бажанні завантаження диск-розблоку також відремонтовано консолі: консоль=tty0 приділено останнім до командного рядка завантажувача (menu.lst on this legacy GRUB; послідовна консоль залишається) так що підказка залишається на видимому екрані замість того, що йде чорний. Доступно для ходового хосту та вибраної цілі ремонту.</translation>
     </message>
     <message>
         <source>Restores the configured display manager and its startup link without starting the GUI</source>
@@ -1689,7 +1689,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>Ведуться роботи з ремонтом, чекаючи на його обробку перед виконанням завдання ремонту.</translation>
+        <translation>Ведуться роботи з ремонтом, чекаючи на його обробку перед вибором цілі ремонту.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Проводиться діагностика чителю-навколо діагностичних робіт; скасовує його на виконання поставлених завдань. Здійснення ремонту не скасовано.</translation>
+        <translation>Проводиться діагностика чителю-навколо діагностичних робіт; скасовує його, щоб вибрати ціль ремонту. Здійснення ремонту не скасовано.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Авторизація адміністратора; натиснути Авторизації на вкладці Системи або Ремонт (або ре-enter Hostservice / перезвітати попередню ціль) для авторизації цієї сесії.</translation>
+        <translation>Авторизація адміністратора; натиснути Авторизації на вкладці Системи або Ремонт (або ре-enter Hostservice / повторно вибрати ціль ремонту) для авторизації цієї сесії.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Автоматична інсталяція вимагає явного пакету картування та дозволу привілеїв; встановлює вибраний пакет, що не передбачено можливості на поточний об&apos;єкт (виконавець або погодження) через захищений помічник.</translation>
+        <translation>Автоматична інсталяція вимагає явного пакету картування та дозволу привілеїв; встановлює вибраний пакет, що не передбачено можливості на поточний об&apos;єкт (виконуваний хост або вибрана ціль ремонту) через захищений помічник.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1941,11 +1941,11 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Boot Bitch legacy GUI ready. Every privileged command runs through the ported helper; actions stay disabled until a repair target is committed (or Host Maintenance is active) and diagnostics report their capability line.</source>
-        <translation>Boot Bitch Legacy GUI готовий. Кожна привілейована команда працює через портативний помічник; дії, що залишаються відключені до моменту здійснення ремонтної мети (або Хост Обслуговування є активним) і діагностичним звітом про свою можливість лінії.</translation>
+        <translation>Boot Bitch Legacy GUI готовий. Кожна привілейована команда працює через портативний помічник; дії, що залишаються відключені до моменту вибору цілі ремонту (або Хост Обслуговування є активним) і діагностичним звітом про свою можливість лінії.</translation>
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>Boot Bitch повинен працювати з різних завантажених Linux середовища, ніж система, яка буде відновлена. Використовуйте Linux живу середню або іншу установку Linux на іншому фізичному диску.&lt;br&gt;&lt;br&gt; Ведуться роботи з звичайного вибору зубного знака, але його можна явно вибрати через &lt;b&gt;Host Обслуговування&lt;/b&gt; для охорони рідної діагностики та підтримуваних етапів технічного обслуговування.&lt;br&gt;&lt;br&gt;&lt;br&gt; Діагностика слідувати за сторінкою Системи: скоєний ремонт при проведенні технічного обслуговування, або захищений ходовий господар, при цьому він активний.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt; Перша привілейована авторизація запитів адміністратора після цього вікна Boot Bitch; &lt;b&gt;File - Сесія адміністратора блокування&lt;/b&gt; закінчується, що помічник негайно. Кожен ремонт зберігає власні фари маніпулятора.</translation>
+        <translation>Boot Bitch повинен працювати з різних завантажених Linux середовища, ніж система, яка буде відновлена. Використовуйте Linux живу середню або іншу установку Linux на іншому фізичному диску.&lt;br&gt;&lt;br&gt; Ведуться роботи з звичайного вибору зубного знака, але його можна явно вибрати через &lt;b&gt;Host Обслуговування&lt;/b&gt; для охорони рідної діагностики та підтримуваних етапів технічного обслуговування.&lt;br&gt;&lt;br&gt;&lt;br&gt; Діагностика слідувати за сторінкою Системи: вибрана ціль ремонту при проведенні технічного обслуговування, або захищений ходовий господар, при цьому він активний.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt; Перша привілейована авторизація запитів адміністратора після цього вікна Boot Bitch; &lt;b&gt;File - Сесія адміністратора блокування&lt;/b&gt; закінчується, що помічник негайно. Кожен ремонт зберігає власні фари маніпулятора.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2093,15 +2093,15 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>Commit %1 як кінцева робота з ремонтом; це листове обслуговування та переключає обсяг до вибраного приводу.</translation>
+        <translation>Виберіть %1 як ціль ремонту; це листове обслуговування та переключає обсяг до вибраного приводу.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
-        <translation>Прийміть в автономному ремонті мішень першим.</translation>
+        <translation>Спочатку виберіть ціль автономного ремонту.</translation>
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Прийміть цей фізичний привід як кінцевий ремонт.</translation>
+        <translation>Виберіть цей фізичний диск як ціль ремонту.</translation>
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
@@ -2297,7 +2297,7 @@ The helper keeps its direction and path containment checks; a sensitive repair-s
     </message>
     <message>
         <source>Diagnostics follow the committed repair target, or the protected running host while Host Maintenance is active.</source>
-        <translation>Діагностика слідувати за вказаним ремонтом або захищеним ходовим хостом під час роботи.</translation>
+        <translation>Діагностика слідувати за вибраною ціллю ремонту або захищеним ходовим хостом під час роботи.</translation>
     </message>
     <message>
         <source>Diagnostics scope required</source>
@@ -2325,11 +2325,11 @@ The helper keeps its direction and path containment checks; a sensitive repair-s
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Приводи зазначені чителювальним інвентарем. Виберіть рядок, щоб перевірити його; Виберіть Ціль, координує вибраний непристойний диск з його автоматично вилученим компонентом кореня Linux.</translation>
+        <translation>Приводи зазначені чителювальним інвентарем. Виберіть рядок, щоб перевірити його; Виберіть Ціль, вибирає вибраний непристойний диск з його автоматично вилученим компонентом кореня Linux.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>ERROR: авторизація адміністратора необхідна для %1; натиснення авторизації (Системи або вкладки ремонту), введіть службу підтримки хосту або впорядковуйте налаштування ремонту для авторизації цієї сесії.</translation>
+        <translation>ERROR: авторизація адміністратора необхідна для %1; натиснення авторизації (Системи або вкладки ремонту), введіть службу підтримки хосту або виберіть ціль ремонту для авторизації цієї сесії.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ It is sent only to cryptsetup over the helper&apos;s standard input and is never
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>Ведуться роботи з технічного обслуговування, які не мають цільового редагування; впорядковуються в автономному режимі.</translation>
+        <translation>Ведуться роботи з технічного обслуговування, які не мають цільового редагування; спочатку виберіть офлайн-ціль ремонту.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2573,7 +2573,7 @@ It is sent only to cryptsetup over the helper&apos;s standard input and is never
     </message>
     <message>
         <source>Host Maintenance left; the committed repair target is now the active scope.</source>
-        <translation>Ведуться роботи з технічного обслуговування, виходячи з діючих цілей ремонту.</translation>
+        <translation>Обслуговування хоста залишено; вибрана ціль ремонту тепер є активним обсягом.</translation>
     </message>
     <message>
         <source>Host Maintenance unavailable</source>
@@ -2699,7 +2699,7 @@ The helper independently re-checks that the selected disk backs /, /boot and /bo
     </message>
     <message>
         <source>LUKS volume unlocked; the committed target topology changed, so cached diagnostics were invalidated. Run diagnostics again.</source>
-        <translation>Розблоковано об’єм LUKS; змінено хибну діагностику цільових топологій, тому недійсно діагностику. Проведення діагностики знову.</translation>
+        <translation>Том LUKS розблоковано; топологія вибраної цілі змінилася, тому кешовані діагностичні дані визнано недійсними. Запустіть діагностику знову.</translation>
     </message>
     <message>
         <source>LUKS volume:</source>
@@ -2879,7 +2879,7 @@ The helper verifies /boot/grub/menu.lst, sets the `default &lt;N&gt;` directive 
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>Немає сеансу адміністратора для %1.
 
-Натиснути авторизації на вкладці Системи або ремонту, щоб встановити сеанс зараз, або ввести технічне обслуговування хосту / внести на вкладку Системи; діагностику та ремонт, після чого повторно зловживати заставу.</translation>
+Натиснути авторизації на вкладці Системи або ремонту, щоб встановити сеанс зараз, або ввести технічне обслуговування хосту / вибрати ціль ремонту на вкладці Системи; діагностику та ремонт, після чого повторно зловживати заставу.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2887,7 +2887,7 @@ Press Authorize on the Systems or Repair tab to establish the session now, or en
 Press Authorize on the Systems or Repair tab to establish the session, or enter Host Maintenance / commit a repair target on the Systems tab; the chroot shell then reuses the cached authorization.</source>
         <translation>Не працює сеанс адміністратора.
 
-Натиснути авторизації на вкладці Системи або ремонту, щоб встановити сеанс, або ввести службу підтримки хосту / впорядкувати цільову на вкладці Системи; оболонку хроот, потім повторно застосує заставу.</translation>
+Натиснути авторизації на вкладці Системи або ремонту, щоб встановити сеанс, або ввести службу підтримки хосту / вибрати ціль ремонту на вкладці Системи; оболонку хроот, потім повторно застосує заставу.</translation>
     </message>
     <message>
         <source>No administrator session is active; press Authorize first.</source>
@@ -2899,7 +2899,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Не активовано сеанс адміністратора, натиснути Авторизацію або повторно-enter Хост Обслуговування / впорядкувати завдання ремонту.</translation>
+        <translation>Не активовано сеанс адміністратора, натиснути Авторизацію або повторно-enter Хост Обслуговування / вибрати ціль ремонту.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -2947,7 +2947,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>No repair target is committed. Choose Select Target on the Systems tab (or Host Maintenance for the protected running host) first.</source>
-        <translation>Відправка не здійснюється. Виберіть Ціль на вкладці Системи (або Обслуговування хостів для захищеного хосту)</translation>
+        <translation>Жодна ціль ремонту не вибрана. Виберіть Ціль на вкладці Системи (або Обслуговування хостів для захищеного хосту)</translation>
     </message>
     <message>
         <source>No repair tool is selected.</source>
@@ -3255,7 +3255,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Repair target committed: %1 + %2. Diagnostics and gated repairs now target this scope.</source>
-        <translation>Призначення платежу: %1 + %2. Діагностика і ремонт в даний час ціль.</translation>
+        <translation>Ціль ремонту вибрана: %1 + %2. Діагностика і ремонт в даний час ціль.</translation>
     </message>
     <message>
         <source>Repair target required</source>
@@ -3475,7 +3475,7 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Виконано роботи з технічного обслуговування; впорядковуйте офлайн-ремонтні цілі для проведення діагностики.</translation>
+        <translation>Виконано роботи з технічного обслуговування; виберіть ціль офлайн-ремонту для проведення діагностики.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ The running host is independently re-checked and refused by the privileged helpe
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>Цільове редагування файлів потребує цільової мети ремонту. Запускне обслуговування не має цільового редагування; виконайте офлайн цілі першим.</translation>
+        <translation>Цільове редагування файлів потребує вибраної цілі ремонту. Запускне обслуговування не має цільового редагування; виберіть офлайн-ціль першим.</translation>
     </message>
     <message>
         <source>Target:
@@ -4041,7 +4041,7 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a committed repair target or a detected running host.</source>
-        <translation>Мета роботи не може бути виявлена; діагностику потрібно виконати відремонтовану ціль або виявлений ходовий господар.</translation>
+        <translation>Мета роботи не може бути виявлена; діагностику потрібна вибрана ціль ремонту або виявлений ходовий господар.</translation>
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a repair target.</source>
@@ -4049,7 +4049,7 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>Ціль ходового хосту не може бути вирішена; використовувати пристрої Refresh і впорядковувати цільову або повторну роботу.</translation>
+        <translation>Ціль ходового хосту не може бути вирішена; використовувати пристрої Refresh і вибрати ціль ремонту або повторну роботу.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4065,15 +4065,15 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>The selected root component (%1) belongs to the running system and cannot be committed as a repair target. Use Host Maintenance for the protected running host.</source>
-        <translation>Вибраний компонент кореневого компонента (%1) належить до системи, що працює, і не може бути здійснений в якості технічного завдання. Використовуйте службу хост для захищеного хосту.</translation>
+        <translation>Вибраний компонент кореневого компонента (%1) належить до системи, що працює, і не може бути вибрана як ціль ремонту. Використовуйте службу хост для захищеного хосту.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
-        <translation>Вибраний обсяг не вирішується кореневим компонентом Linux; перезавантажити пристрої і знову заблокувати поставлену задачу ремонту.</translation>
+        <translation>Вибраний обсяг не вирішується кореневим компонентом Linux; перезавантажити пристрої і знову вибрати ціль ремонту.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>Вибраний обсяг не врегульований кореневим компонентом; використовувати Refresh Devices і знову заблокувати поставлену задачу ремонту.</translation>
+        <translation>Вибраний обсяг не врегульований кореневим компонентом; використовувати Refresh Devices і знову вибрати ціль ремонту.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4081,7 +4081,7 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Підбір змінено після виконання поставлених цілей. Виберіть ще раз.</translation>
+        <translation>Підбір змінено після вибору цілі. Виберіть ще раз.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4301,7 +4301,7 @@ The helper opens a temporary device-mapper mapping with cryptsetup and keeps it 
     </message>
     <message>
         <source>no committed scope</source>
-        <translation>не скоєний обсяг</translation>
+        <translation>немає вибраного обсягу</translation>
     </message>
     <message>
         <source>no repair was needed; cached diagnostics remain valid.</source>
@@ -4325,11 +4325,11 @@ The helper opens a temporary device-mapper mapping with cryptsetup and keeps it 
     </message>
     <message>
         <source>repair target commit</source>
-        <translation>ремонт цільового коміту</translation>
+        <translation>вибір цілі ремонту</translation>
     </message>
     <message>
         <source>repair target committed</source>
-        <translation>робота по ремонту</translation>
+        <translation>ціль ремонту вибрана</translation>
     </message>
     <message>
         <source>running host</source>

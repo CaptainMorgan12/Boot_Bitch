@@ -15542,7 +15542,7 @@ I väntan på förändringar hölls så att du kan retry. Full helper output fin
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Målrotkomponent bekräftad av privilegierade bevis: %1 (var %2). Det engagerade målet använder nu den lösta komponenten.</translation>
+        <translation>Målrotkomponent bekräftad av privilegierade bevis: %1 (var %2). Det kommitterade målet använder nu den lösta komponenten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

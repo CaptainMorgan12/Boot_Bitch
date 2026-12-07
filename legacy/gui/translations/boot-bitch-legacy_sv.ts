@@ -853,7 +853,7 @@
     </message>
     <message>
         <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Återställ den äldre SysV-skärmhanteraren som är konfigurerad för det valda systemet: /etc/X11/default-display-manager-posten och den saknade runlevel-S-symlänken, med säkerhetskopia och återställning, utan att någonsin starta GUI:t. När uppstarten förväntar sig en disklåsningsprompt repareras även konsolroutningen: console=tty0 läggs till sist på starthanterarens kommandorad (menu.lst på denna äldre GRUB; seriekonsolen behålls) så att prompten stannar på den synliga skärmen i stället för att bli svart. Tillgänglig för den löpande värden och ett förpliktat reparationsmål.</translation>
+        <translation>Återställ den äldre SysV-skärmhanteraren som är konfigurerad för det valda systemet: /etc/X11/default-display-manager-posten och den saknade runlevel-S-symlänken, med säkerhetskopia och återställning, utan att någonsin starta GUI:t. När uppstarten förväntar sig en disklåsningsprompt repareras även konsolroutningen: console=tty0 läggs till sist på starthanterarens kommandorad (menu.lst på denna äldre GRUB; seriekonsolen behålls) så att prompten stannar på den synliga skärmen i stället för att bli svart. Tillgänglig för den löpande värden och ett kommitterat reparationsmål.</translation>
     </message>
     <message>
         <source>Restores the configured display manager and its startup link without starting the GUI</source>
@@ -1689,7 +1689,7 @@ Otillgänglig: %1</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>En bevakad reparation körs; vänta på att den slutförs innan du begår ett reparationsmål.</translation>
+        <translation>En bevakad reparation körs; vänta på att den slutförs innan du väljer ett reparationsmål.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Otillgänglig: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>En lätt diagnostisk körs; avbryta den för att begå reparationsmålet. Muterande reparationer avbryts aldrig.</translation>
+        <translation>En lätt diagnostisk körs; avbryta den för att välja reparationsmålet. Muterande reparationer avbryts aldrig.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Ange lösenordet för %2 (sudo). Den används endast för denna sudo autentiseri
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Administratörstillstånd krävs; tryck på Auktorisera på fliken System eller Repair (eller återinträda Värd Underhåll / återbetala reparationsmålet) för att godkänna denna session.</translation>
+        <translation>Administratörstillstånd krävs; tryck på Auktorisera på fliken System eller Repair (eller återinträda Värd Underhåll / välja reparationsmålet igen) för att godkänna denna session.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Ange lösenordet för %2 (sudo). Den används endast för denna sudo autentiseri
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Automatisk installation kommer att kräva explicit paketkartläggning och privilegieringstillstånd; installerar den valda försvunna kapacitetens föreslagna paket på den nuvarande omfattningen (kör värd eller engagerade reparationsmål) genom den skyddade hjälparen.</translation>
+        <translation>Automatisk installation kommer att kräva explicit paketkartläggning och privilegieringstillstånd; installerar den valda försvunna kapacitetens föreslagna paket på den nuvarande omfattningen (kör värd eller kommitterade reparationsmål) genom den skyddade hjälparen.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1941,11 +1941,11 @@ Ange lösenordet för %2 (sudo). Den används endast för denna sudo autentiseri
     </message>
     <message>
         <source>Boot Bitch legacy GUI ready. Every privileged command runs through the ported helper; actions stay disabled until a repair target is committed (or Host Maintenance is active) and diagnostics report their capability line.</source>
-        <translation>Boot Bitch arv GUI redo. Varje privilegierad kommando löper genom den porterade hjälparen; åtgärder förblir funktionshindrade tills ett reparationsmål begås (eller Host Maintenance är aktiv) och diagnostik rapporterar sin kapacitetslinje.</translation>
+        <translation>Boot Bitch arv GUI redo. Varje privilegierad kommando löper genom den porterade hjälparen; åtgärder förblir funktionshindrade tills ett reparationsmål väljs (eller Host Maintenance är aktiv) och diagnostik rapporterar sin kapacitetslinje.</translation>
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>Boot Bitch måste köras från en annan startad Linux-miljö än systemet som repareras. Använd ett Linux live-medium eller en annan Linux-installation på en annan fysisk enhet.&lt;br&gt;&lt;br&gt; Den löpande värden är skyddad från vanliga reparationsmål val, men det kan uttryckligen väljas genom &lt;b&gt;Host Maintenance&lt;/b&gt; för bevakad infödd diagnostik och understödda underhållssteg.&lt;br&gt;&lt;br&gt; Diagnostik följer sidan System: den engagerade reparationsenheten medan Värd Underhåll är avstängd, eller den skyddade körvärden medan den är aktiv.&lt;br&gt;&lt;br&gt; Den första privilegierade åtgärden begär administratörstillstånd en gång för detta Boot Bitch-fönster; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; slutar att hjälparsessionen omedelbart. Varje reparation håller hjälparens egna runtime preflights.</translation>
+        <translation>Boot Bitch måste köras från en annan startad Linux-miljö än systemet som repareras. Använd ett Linux live-medium eller en annan Linux-installation på en annan fysisk enhet.&lt;br&gt;&lt;br&gt; Den löpande värden är skyddad från vanliga reparationsmål val, men det kan uttryckligen väljas genom &lt;b&gt;Host Maintenance&lt;/b&gt; för bevakad infödd diagnostik och understödda underhållssteg.&lt;br&gt;&lt;br&gt; Diagnostik följer sidan System: den kommitterade reparationsenheten medan Värd Underhåll är avstängd, eller den skyddade körvärden medan den är aktiv.&lt;br&gt;&lt;br&gt; Den första privilegierade åtgärden begär administratörstillstånd en gång för detta Boot Bitch-fönster; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; slutar att hjälparsessionen omedelbart. Varje reparation håller hjälparens egna runtime preflights.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2093,15 +2093,15 @@ Ange lösenordet för %2 (sudo). Den används endast för denna sudo autentiseri
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>Begå %1 som reparationsmål; detta lämnar Värd Underhåll och byter omfattningen till den valda enheten.</translation>
+        <translation>Välj %1 som reparationsmål; detta lämnar Värd Underhåll och byter omfattningen till den valda enheten.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
-        <translation>Skicka ett offline reparationsmål först.</translation>
+        <translation>Välj ett offline-reparationsmål först.</translation>
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Skicka denna fysiska enhet som reparationsmål.</translation>
+        <translation>Välj denna fysiska enhet som reparationsmål.</translation>
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
@@ -2297,7 +2297,7 @@ Hjälparen håller sina riktnings- och väginnehållskontroller; en känslig rep
     </message>
     <message>
         <source>Diagnostics follow the committed repair target, or the protected running host while Host Maintenance is active.</source>
-        <translation>Diagnostik följer det engagerade reparationsmålet, eller den skyddade körvärden medan värdunderhåll är aktiv.</translation>
+        <translation>Diagnostik följer det kommitterade reparationsmålet, eller den skyddade körvärden medan värdunderhåll är aktiv.</translation>
     </message>
     <message>
         <source>Diagnostics scope required</source>
@@ -2325,11 +2325,11 @@ Hjälparen håller sina riktnings- och väginnehållskontroller; en känslig rep
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Körningar listas av den lätta inventeringen. Välj en rad för att inspektera den; Välj Target begår den valda icke-värdenheten med sin auto-upplösta Linux-rotkomponent.</translation>
+        <translation>Körningar listas av den lätta inventeringen. Välj en rad för att inspektera den; Välj Target väljer den valda icke-värdenheten med sin auto-upplösta Linux-rotkomponent.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>ERROR: administratörstillstånd krävs för %1; tryck på Authorize (Systems eller Repair-fliken), ange värdunderhåll eller begå ett reparationsmål för att godkänna denna session.</translation>
+        <translation>ERROR: administratörstillstånd krävs för %1; tryck på Authorize (Systems eller Repair-fliken), ange värdunderhåll eller välja ett reparationsmål för att godkänna denna session.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ Det skickas bara för att kryptera över hjälparens standardinmatning och är a
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>Värd underhåll har ingen målfil redigering; begå ett offline reparation mål först.</translation>
+        <translation>Värd underhåll har ingen målfil redigering; välj ett offline-reparationsmål först.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2573,7 +2573,7 @@ Det skickas bara för att kryptera över hjälparens standardinmatning och är a
     </message>
     <message>
         <source>Host Maintenance left; the committed repair target is now the active scope.</source>
-        <translation>Värd Underhåll kvar; det engagerade reparationsmålet är nu den aktiva omfattningen.</translation>
+        <translation>Värd Underhåll kvar; det kommitterade reparationsmålet är nu den aktiva omfattningen.</translation>
     </message>
     <message>
         <source>Host Maintenance unavailable</source>
@@ -2699,7 +2699,7 @@ Hjälparen kontrollerar självständigt att den valda disken ryggar /, /boot och
     </message>
     <message>
         <source>LUKS volume unlocked; the committed target topology changed, so cached diagnostics were invalidated. Run diagnostics again.</source>
-        <translation>LUKS volymen upplåst; den engagerade mål topologin förändrades, så cachade diagnostik ogiltigförklarades. Kör diagnostik igen.</translation>
+        <translation>LUKS volymen upplåst; den kommitterade måltopologin förändrades, så cachade diagnostik ogiltigförklarades. Kör diagnostik igen.</translation>
     </message>
     <message>
         <source>LUKS volume:</source>
@@ -2879,7 +2879,7 @@ Hjälparen verifierar /boot / grub /menu.lst, ställer in &quot;standard &lt;N&g
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>Ingen administratörssession är aktiv för %1.
 
-Tryck på Auktorisera på fliken Systems eller Repair för att etablera sessionen nu, eller ange värdunderhåll / begå ett reparationsmål på fliken Systems; diagnostik och reparationer återanvänd sedan det cachade tillståndet.</translation>
+Tryck på Auktorisera på fliken Systems eller Repair för att etablera sessionen nu, eller ange värdunderhåll / välja ett reparationsmål på fliken Systems; diagnostik och reparationer återanvänd sedan det cachade tillståndet.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2887,7 +2887,7 @@ Tryck på Auktorisera på fliken Systems eller Repair för att etablera sessione
 Press Authorize on the Systems or Repair tab to establish the session, or enter Host Maintenance / commit a repair target on the Systems tab; the chroot shell then reuses the cached authorization.</source>
         <translation>Ingen administratörssession är aktiv.
 
-Tryck på Auktorisera på fliken System eller Repair för att upprätta sessionen, eller ange värdunderhåll / begå ett reparationsmål på fliken Systems; krotskalet återanvänder sedan det cachade tillståndet.</translation>
+Tryck på Auktorisera på fliken System eller Repair för att upprätta sessionen, eller ange värdunderhåll / välja ett reparationsmål på fliken Systems; krotskalet återanvänder sedan det cachade tillståndet.</translation>
     </message>
     <message>
         <source>No administrator session is active; press Authorize first.</source>
@@ -2899,7 +2899,7 @@ Tryck på Auktorisera på fliken System eller Repair för att upprätta sessione
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Ingen administratörssession är aktiv; tryck på Auktorisera eller återinträda värdunderhåll / begå ett reparationsmål.</translation>
+        <translation>Ingen administratörssession är aktiv; tryck på Auktorisera eller återinträda värdunderhåll / välja ett reparationsmål.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -2947,7 +2947,7 @@ Tryck på Auktorisera på fliken System eller Repair för att upprätta sessione
     </message>
     <message>
         <source>No repair target is committed. Choose Select Target on the Systems tab (or Host Maintenance for the protected running host) first.</source>
-        <translation>Inget reparationsmål begås. Välj Välj Mål på fliken System (eller Värd Underhåll för den skyddade körvärden) först.</translation>
+        <translation>Inget reparationsmål är valt. Välj Välj Mål på fliken System (eller Värd Underhåll för den skyddade körvärden) först.</translation>
     </message>
     <message>
         <source>No repair tool is selected.</source>
@@ -3475,7 +3475,7 @@ Hjälparen håller sina runtime preflights; kommandot överförs som ett argumen
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Running-host underhåll avmarkerat; begå ett offline reparationsmål för att köra diagnostik.</translation>
+        <translation>Running-host underhåll avmarkerat; välj ett offline-reparationsmål för att köra diagnostik.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ Den löpande värden är självständigt kontrolleras och vägras av den privile
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>Målfilredigering behöver ett engagerat reparationsmål. Running-host underhåll har ingen målfil redigering; begå ett offline mål först.</translation>
+        <translation>Målfilredigering behöver ett kommitterat reparationsmål. Running-host underhåll har ingen målfil redigering; välj ett offline-mål först.</translation>
     </message>
     <message>
         <source>Target:
@@ -4041,7 +4041,7 @@ Tryck på Auktorisera på fliken Systems or Repair för att återställa session
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a committed repair target or a detected running host.</source>
-        <translation>Den löpande värdmålet kunde inte upptäckas; diagnostik behöver ett engagerat reparationsmål eller en upptäckt körvärd.</translation>
+        <translation>Den löpande värdmålet kunde inte upptäckas; diagnostik behöver ett kommitterat reparationsmål eller en upptäckt körvärd.</translation>
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a repair target.</source>
@@ -4049,7 +4049,7 @@ Tryck på Auktorisera på fliken Systems or Repair för att återställa session
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>Det löpande värdmålet kunde inte lösas; använd Refresh Devices och begå ett reparationsmål eller återinträda värdunderhåll.</translation>
+        <translation>Det löpande värdmålet kunde inte lösas; använd Refresh Devices och välja ett reparationsmål eller återinträda värdunderhåll.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4065,15 +4065,15 @@ Tryck på Auktorisera på fliken Systems or Repair för att återställa session
     </message>
     <message>
         <source>The selected root component (%1) belongs to the running system and cannot be committed as a repair target. Use Host Maintenance for the protected running host.</source>
-        <translation>Den valda rotkomponenten (%1) tillhör operativsystemet och kan inte begås som ett reparationsmål. Använd Host Maintenance för den skyddade körvärden.</translation>
+        <translation>Den valda rotkomponenten (%1) tillhör operativsystemet och kan inte väljas som ett reparationsmål. Använd Host Maintenance för den skyddade körvärden.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
-        <translation>Den valda omfattningen har ingen löst Linux-rotkomponent; Uppdatera enheter och begå reparationsmålet igen.</translation>
+        <translation>Den valda omfattningen har ingen löst Linux-rotkomponent; Uppdatera enheter och välj reparationsmålet igen.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>Den valda omfattningen har ingen löst rotkomponent; använd Uppfriskningsenheter och begå reparationsmålet igen.</translation>
+        <translation>Den valda omfattningen har ingen löst rotkomponent; använd Uppfriskningsenheter och välj reparationsmålet igen.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4081,7 +4081,7 @@ Tryck på Auktorisera på fliken Systems or Repair för att återställa session
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Urvalet ändrades efter att målet begicks. Välj Välj Target igen.</translation>
+        <translation>Urvalet ändrades efter att målet valdes. Välj Välj Target igen.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4301,7 +4301,7 @@ Hjälparen öppnar en tillfällig kartläggning av enheten-mapper med kryptering
     </message>
     <message>
         <source>no committed scope</source>
-        <translation>Ingen engagerad omfattning</translation>
+        <translation>Ingen kommitterad omfattning</translation>
     </message>
     <message>
         <source>no repair was needed; cached diagnostics remain valid.</source>
@@ -4621,7 +4621,7 @@ Kommandot startades inte.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries (the running host&apos;s NVRAM) are listed read-only here. In Host Maintenance you see the running host&apos;s own entries; with a repair target committed you see the NVRAM entries whose partition points at that drive&apos;s EFI system partition. This view never changes the firmware; a BIOS-only host (Etch) has no firmware boot entries and lists none. The GRUB boot menu (the list of kernels inside GRUB) is separate and is regenerated by the GRUB or boot-stack repair.</source>
-        <translation>UEFI firmware boot-poster (den löpande värdens NVRAM) listas endast här. I Host Maintenance ser du den löpande värdens egna poster; med ett reparationsmål som begåtts ser du NVRAM-posterna vars partitionspunkter på den drivningens EFI-systempartition. Denna vy ändrar aldrig firmware; en BIOS-endast värd (Etch) har inga firmware startposter och listar ingen. GRUB startmenyn (listan över kärnor inuti GRUB) är separat och regenereras av GRUB eller boot-stack reparation.</translation>
+        <translation>UEFI firmware boot-poster (den löpande värdens NVRAM) listas endast här. I Host Maintenance ser du den löpande värdens egna poster; med ett kommitterat reparationsmål ser du NVRAM-posterna vars partitionspunkter på den drivningens EFI-systempartition. Denna vy ändrar aldrig firmware; en BIOS-endast värd (Etch) har inga firmware startposter och listar ingen. GRUB startmenyn (listan över kärnor inuti GRUB) är separat och regenereras av GRUB eller boot-stack reparation.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries in BootOrder, listed read-only.</source>

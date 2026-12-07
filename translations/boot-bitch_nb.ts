@@ -15657,7 +15657,7 @@ Hjelpeutgangen bærer HOME ROLLBACK CANCEL RECOVERY og alle Kritiske linjer ordr
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Målrotkomponent bekreftet av privilegert bevis: %1 (var %2). Det forpliktede målet bruker nå den løste komponenten.</translation>
+        <translation>Målrotkomponent bekreftet av privilegert bevis: %1 (var %2). Det valgte målet bruker nå den løste komponenten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

@@ -11163,7 +11163,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>أحمل هذا القرص الفيزيائي كهدف للإصلاح</translation>
+        <translation>حدد هذا القرص الفيزيائي كهدف للإصلاح</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>
@@ -15540,7 +15540,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="34513"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>العنصر الجذري المستهدف الذي تؤكده الأدلة المميزة: %1 (was %2). ويستخدم الهدف الملتزم به الآن العنصر المسوي.</translation>
+        <translation>العنصر الجذري المستهدف الذي تؤكده الأدلة المميزة: %1 (was %2). ويستخدم الهدف المحدد الآن العنصر المسوي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34763"/>

@@ -1805,7 +1805,7 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Administratorautorisierung ist erforderlich; drücken Sie auf der Registerkarte Systeme oder Reparatur Autorisieren (oder geben Sie die Hostwartung erneut ein / übertragen Sie das Reparaturziel erneut), um diese Sitzung zu autorisieren.</translation>
+        <translation>Administratorautorisierung ist erforderlich; drücken Sie auf der Registerkarte Systeme oder Reparatur Autorisieren (oder geben Sie die Hostwartung erneut ein / legen Sie das Reparaturziel erneut fest), um diese Sitzung zu autorisieren.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Die automatische Installation erfordert eine explizite Paketzuordnung und Berechtigungsberechtigung; installiert das vorgeschlagene Paket der ausgewählten fehlenden Fähigkeit über den bewachten Helfer auf dem aktuellen Umfang (laufender Host oder engagiertes Reparaturziel).</translation>
+        <translation>Die automatische Installation erfordert eine explizite Paketzuordnung und Berechtigungsberechtigung; installiert das vorgeschlagene Paket der ausgewählten fehlenden Fähigkeit über den bewachten Helfer auf dem aktuellen Umfang (laufender Host oder festgelegtes Reparaturziel).</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1945,7 +1945,7 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>Boot Bitch muss aus einer anderen gestarteten Linux-Umgebung laufen als das System, das repariert wird. Verwenden Sie ein Linux-Live-Medium oder eine andere Linux-Installation auf einem anderen physischen Laufwerk.&lt;br&gt;&lt;br&gt; Der laufende Host ist vor der gewöhnlichen Reparaturzielauswahl geschützt, kann jedoch explizit durch &lt;b&gt;Host Maintenance&lt;/b&gt; für geschützte native Diagnosen und unterstützte Wartungsschritte ausgewählt werden.&lt;br&gt;&lt;br&gt; Die Diagnose folgt der Systemseite: die engagierte Reparaturfahrt, während die Host-Wartung ausgeschaltet ist, oder der geschützte laufende Host, während er aktiv ist.&lt;br&gt;&lt;br&gt; Die erste privilegierte Aktion fordert die Administratorautorisierung einmal für dieses Boot Bitch-Fenster an; &lt;b&gt;Datei - Sperren der Administratorsitzung&lt;/b&gt; beendet diese Helfersitzung sofort. Jede Reparatur behält die eigenen Laufzeit-Preflights des Helfers.</translation>
+        <translation>Boot Bitch muss aus einer anderen gestarteten Linux-Umgebung laufen als das System, das repariert wird. Verwenden Sie ein Linux-Live-Medium oder eine andere Linux-Installation auf einem anderen physischen Laufwerk.&lt;br&gt;&lt;br&gt; Der laufende Host ist vor der gewöhnlichen Reparaturzielauswahl geschützt, kann jedoch explizit durch &lt;b&gt;Host Maintenance&lt;/b&gt; für geschützte native Diagnosen und unterstützte Wartungsschritte ausgewählt werden.&lt;br&gt;&lt;br&gt; Die Diagnose folgt der Systemseite: das festgelegte Reparaturlaufwerk, während die Host-Wartung ausgeschaltet ist, oder der geschützte laufende Host, während er aktiv ist.&lt;br&gt;&lt;br&gt; Die erste privilegierte Aktion fordert die Administratorautorisierung einmal für dieses Boot Bitch-Fenster an; &lt;b&gt;Datei - Sperren der Administratorsitzung&lt;/b&gt; beendet diese Helfersitzung sofort. Jede Reparatur behält die eigenen Laufzeit-Preflights des Helfers.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2097,11 +2097,11 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
-        <translation>Begehen Sie zuerst ein Offline-Reparaturziel.</translation>
+        <translation>Legen Sie zuerst ein Offline-Reparaturziel fest.</translation>
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Begehen Sie diesen physischen Antrieb als Reparaturziel.</translation>
+        <translation>Legen Sie dieses physische Laufwerk als Reparaturziel fest.</translation>
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
@@ -2325,7 +2325,7 @@ Der Helfer behält seine Richtungs- und Pfadeindämmungsüberprüfungen bei; ein
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Laufwerke werden im Read-Only-Inventar aufgeführt. Wählen Sie eine Zeile aus, um sie zu überprüfen; Select Target verpflichtet das ausgewählte Nicht-Host-Laufwerk mit seiner automatisch aufgelösten Linux-Root-Komponente.</translation>
+        <translation>Laufwerke werden im Read-Only-Inventar aufgeführt. Wählen Sie eine Zeile aus, um sie zu überprüfen; Select Target legt das ausgewählte Nicht-Host-Laufwerk mit seiner automatisch aufgelösten Linux-Root-Komponente.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
@@ -2561,7 +2561,7 @@ Es wird nur über die Standardeingabe des Helfers an cryptsetup gesendet und nie
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>Host Maintenance hat keine Zieldateibearbeitung; Begehen Sie zuerst ein Offline-Reparaturziel.</translation>
+        <translation>Host Maintenance hat keine Zieldateibearbeitung; Legen Sie zuerst ein Offline-Reparaturziel fest.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2573,7 +2573,7 @@ Es wird nur über die Standardeingabe des Helfers an cryptsetup gesendet und nie
     </message>
     <message>
         <source>Host Maintenance left; the committed repair target is now the active scope.</source>
-        <translation>Host Maintenance links; das engagierte Reparaturziel ist jetzt der aktive Bereich.</translation>
+        <translation>Host Maintenance links; das festgelegte Reparaturziel ist jetzt der aktive Bereich.</translation>
     </message>
     <message>
         <source>Host Maintenance unavailable</source>
@@ -3475,7 +3475,7 @@ Der Helfer behält seine Laufzeit-Preflights; der Befehl wird als ein Argument �
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Running-Host-Wartung deaktiviert; Beauftragung eines Offline-Reparaturziels zur Durchführung der Diagnose.</translation>
+        <translation>Running-Host-Wartung deaktiviert; Legen Sie ein Offline-Reparaturziel fest, um die Diagnose auszuführen.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ Der laufende Host wird unabhängig überprüft und vom privilegierten Helfer abg
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>Die Bearbeitung von Zieldateien erfordert ein festgelegtes Reparaturziel. Running-Host-Wartung hat keine Zieldateibearbeitung; Begehen Sie zuerst ein Offline-Ziel.</translation>
+        <translation>Die Bearbeitung von Zieldateien erfordert ein festgelegtes Reparaturziel. Running-Host-Wartung hat keine Zieldateibearbeitung; Legen Sie zuerst ein Offline-Ziel fest.</translation>
     </message>
     <message>
         <source>Target:
@@ -4049,7 +4049,7 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>Das laufende Host-Ziel konnte nicht gelöst werden; Verwenden Sie Refresh-Geräte und begehen Sie ein Reparaturziel oder geben Sie die Host-Wartung erneut ein.</translation>
+        <translation>Das laufende Host-Ziel konnte nicht gelöst werden; Verwenden Sie Refresh-Geräte und legen Sie ein Reparaturziel fest oder geben Sie die Host-Wartung erneut ein.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4073,7 +4073,7 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>Der ausgewählte Scope hat keine aufgelöste Root-Komponente; Verwenden Sie Refresh Devices und verpflichten Sie das Reparaturziel erneut.</translation>
+        <translation>Der ausgewählte Scope hat keine aufgelöste Root-Komponente; Verwenden Sie Refresh Devices und legen Sie das Reparaturziel erneut fest.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4301,7 +4301,7 @@ Der Helfer öffnet ein temporäres Geräte-Mapper-Mapping mit cryptsetup und hä
     </message>
     <message>
         <source>no committed scope</source>
-        <translation>kein verbindlicher Bereich</translation>
+        <translation>kein festgelegter Bereich</translation>
     </message>
     <message>
         <source>no repair was needed; cached diagnostics remain valid.</source>
@@ -4325,11 +4325,11 @@ Der Helfer öffnet ein temporäres Geräte-Mapper-Mapping mit cryptsetup und hä
     </message>
     <message>
         <source>repair target commit</source>
-        <translation>Reparaturzielbindung</translation>
+        <translation>Reparaturziel festlegen</translation>
     </message>
     <message>
         <source>repair target committed</source>
-        <translation>Zugesagtes Reparaturziel</translation>
+        <translation>Festgelegtes Reparaturziel</translation>
     </message>
     <message>
         <source>running host</source>

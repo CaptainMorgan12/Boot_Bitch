@@ -853,7 +853,7 @@
     </message>
     <message>
         <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>A kijelölt rendszerre konfigurált sysv kijelző manager visszaállítása: az / etc / X11 / default- display- manager bejegyzés és a hiányzó Runlevel S- szimlink mentéssel és visszafordítással, a GUI elindítása nélkül. Amikor a boot egy disk-display prompt-ot vár, a konzol routing is javításra kerül: konzol = tty0 van csatolva utoljára a bootloader parancssorhoz (menu.lst ezen a hagyatékon GRUB; a soros konzol marad), így a prompt a látható képernyőn marad a fekete helyett. Elérhető a futó host és egy elkötelezett javítási cél.</translation>
+        <translation>A kijelölt rendszerre konfigurált sysv kijelző manager visszaállítása: az / etc / X11 / default- display- manager bejegyzés és a hiányzó Runlevel S- szimlink mentéssel és visszafordítással, a GUI elindítása nélkül. Amikor a boot egy disk-display prompt-ot vár, a konzol routing is javításra kerül: konzol = tty0 van csatolva utoljára a bootloader parancssorhoz (menu.lst ezen a hagyatékon GRUB; a soros konzol marad), így a prompt a látható képernyőn marad a fekete helyett. Elérhető a futó host és egy kiválasztott javítási cél.</translation>
     </message>
     <message>
         <source>Restores the configured display manager and its startup link without starting the GUI</source>
@@ -1689,7 +1689,7 @@ Nem elérhető: %1</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>Egy őrzött javítás fut; várja meg, amíg befejeződik, mielőtt a javítási cél.</translation>
+        <translation>Egy őrzött javítás fut; várja meg, amíg befejeződik, mielőtt kiválasztja a javítási célt.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Nem elérhető: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Egy read- only diagnosztika fut, törölve a javítási célpontot. A mutálódó javításokat sosem törlik.</translation>
+        <translation>Egy read- only diagnosztika fut, törölve a javítási célpont kiválasztásához. A mutálódó javításokat sosem törlik.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Administrator authorisation is need; press Authorize on the Systems or Repair tab (or reenter Host Maintenance / re- comment the repair target) to authorisation this session.</translation>
+        <translation>Administrator authorisation is need; press Authorize on the Systems or Repair tab (or reenter Host Maintenance / újra kiválasztja a javítási célt) to authorisation this session.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Az automatikus telepítéshez explicit csomag feltérképezésre és kiváltságokra van szükség; a kiválasztott hiányzó képesség javasolt csomagját az őrzött segítőn keresztül telepíti az aktuális hatókörre (futtató host vagy elkötelezett javítási cél).</translation>
+        <translation>Az automatikus telepítéshez explicit csomag feltérképezésre és kiváltságokra van szükség; a kiválasztott hiányzó képesség javasolt csomagját az őrzött segítőn keresztül telepíti az aktuális hatókörre (futtató host vagy kiválasztott javítási cél).</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1941,11 +1941,11 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Boot Bitch legacy GUI ready. Every privileged command runs through the ported helper; actions stay disabled until a repair target is committed (or Host Maintenance is active) and diagnostics report their capability line.</source>
-        <translation>Boot Bitch hagyaték GUI kész. Minden kiváltságos parancs fut keresztül a portált helper; akciók tiltva maradnak, amíg a javítási cél (vagy a host Maintenance aktív), és diagnosztika jelenti a képesség vonal.</translation>
+        <translation>Boot Bitch hagyaték GUI kész. Minden kiváltságos parancs fut keresztül a portált helper; akciók tiltva maradnak, amíg ki nem választják a javítási célt (vagy a host Maintenance aktív), és diagnosztika jelenti a képesség vonal.</translation>
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>A Boot Bitch-nek máshonnan kell futnia, mint a javított rendszernek. Linux élő médium vagy más Linux telepítés használata egy másik fizikai meghajtón. &lt; br &gt; &lt; br &gt; A futó gazdatest védett a közönséges javítástól, de kifejezetten kiválasztható &lt; b &gt; Host Maintenance &lt; / b &gt; segítségével őrzött natív diagnosztikákhoz és támogatott karbantartási fázisokhoz. &lt; br &gt; &lt; br &gt; Diagnosztika követi a Systems oldalt: az elkötelezett javítási meghajtó, amíg a host karbantartás kikapcsolt, vagy a védett futó host, amíg aktív. &lt; br &gt; &lt; br &gt; Az első privilegizált akció egyszer kér rendszergazdai engedélyt erre a Boot Bitch ablakra; &lt; b &gt; Fájl - Lock Administrator Session &lt; / b &gt; azonnal befejeződik. Minden javításnál ott van a segítő saját kifutó lámpája.</translation>
+        <translation>A Boot Bitch-nek máshonnan kell futnia, mint a javított rendszernek. Linux élő médium vagy más Linux telepítés használata egy másik fizikai meghajtón. &lt; br &gt; &lt; br &gt; A futó gazdatest védett a közönséges javítástól, de kifejezetten kiválasztható &lt; b &gt; Host Maintenance &lt; / b &gt; segítségével őrzött natív diagnosztikákhoz és támogatott karbantartási fázisokhoz. &lt; br &gt; &lt; br &gt; Diagnosztika követi a Systems oldalt: a kiválasztott javítási meghajtó, amíg a host karbantartás kikapcsolt, vagy a védett futó host, amíg aktív. &lt; br &gt; &lt; br &gt; Az első privilegizált akció egyszer kér rendszergazdai engedélyt erre a Boot Bitch ablakra; &lt; b &gt; Fájl - Lock Administrator Session &lt; / b &gt; azonnal befejeződik. Minden javításnál ott van a segítő saját kifutó lámpája.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2093,7 +2093,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>A %1 a javítási cél, így a Host Maintenance a kiválasztott meghajtóra váltja a hatókört.</translation>
+        <translation>%1 kiválasztása javítási célként; így a Host Maintenance a kiválasztott meghajtóra váltja a hatókört.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
@@ -2101,7 +2101,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Ezt a fizikai meghajtót a javítási célpontnak.</translation>
+        <translation>Válassza ki ezt a fizikai meghajtót javítási célpontként.</translation>
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
@@ -2297,7 +2297,7 @@ A segítő fenntartja az irányt és az útvonal-elszigetelési ellenőrzéseket
     </message>
     <message>
         <source>Diagnostics follow the committed repair target, or the protected running host while Host Maintenance is active.</source>
-        <translation>Diagnosztika kövesse az elkötelezett javítási cél, vagy a védett futó host, amíg a host karbantartás aktív.</translation>
+        <translation>Diagnosztika kövesse a kiválasztott javítási célt, vagy a védett futó host, amíg a host karbantartás aktív.</translation>
     </message>
     <message>
         <source>Diagnostics scope required</source>
@@ -2325,11 +2325,11 @@ A segítő fenntartja az irányt és az útvonal-elszigetelési ellenőrzéseket
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>A meghajtókat csak az olvasott leltár sorolja fel. Válasszon ki egy sort, hogy ellenőrizze azt; A Select Target a kiválasztott non-host meghajtót az automatikus megoldású Linux root komponensével.</translation>
+        <translation>A meghajtókat csak az olvasott leltár sorolja fel. Válasszon ki egy sort, hogy ellenőrizze azt; A Select Target kiválasztja a non-host meghajtót az automatikus megoldású Linux root komponensével.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>ERROR: A rendszergazdai engedély szükséges a %1-hez; nyomja meg az engedélyezést (Systems or Repair tab), írja be a Host Maintenance-t vagy kötelezzen el egy javítási célt, hogy engedélyezze ezt az ülést.</translation>
+        <translation>ERROR: A rendszergazdai engedély szükséges a %1-hez; nyomja meg az engedélyezést (Systems or Repair tab), írja be a Host Maintenance-t vagy válasszon ki egy javítási célt, hogy engedélyezze ezt az ülést.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ Ez csak a cryptsetting felett a helper standard bemenet, és soha nem naplózza,
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>A Host Maintenance-nek nincs cél- fájlszerkesztése; először egy offline javítási célt végezzen el.</translation>
+        <translation>A Host Maintenance-nek nincs cél- fájlszerkesztése; először válasszon ki egy offline javítási célt.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2879,7 +2879,7 @@ A segéd ellenőrzi a / boot / grub / menu.lst-et, az &quot;alapértelmezett &lt
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>A %1-hez egyetlen rendszergazdai munkamenet sem aktív.
 
-Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet most, vagy adja meg a Host Maintenance / kötelezze a javítási cél a Systems fülre; diagnosztika és javítások, majd újra a tárolt engedély.</translation>
+Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet most, vagy adja meg a Host Maintenance / válassza ki a javítási célt a Systems fülre; diagnosztika és javítások, majd újra a tárolt engedély.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2887,7 +2887,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet most, vagy a
 Press Authorize on the Systems or Repair tab to establish the session, or enter Host Maintenance / commit a repair target on the Systems tab; the chroot shell then reuses the cached authorization.</source>
         <translation>Nincs adminisztrátor munkamenet aktív.
 
-Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja be a Host Maintenance / kötelezze a javítási cél a Systems tab; a chroot shell majd újrahasználja a tárolt engedély.</translation>
+Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja be a Host Maintenance / válassza ki a javítási célt a Systems tab; a chroot shell majd újrahasználja a tárolt engedély.</translation>
     </message>
     <message>
         <source>No administrator session is active; press Authorize first.</source>
@@ -2899,7 +2899,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Nincs adminisztrátor munkamenet aktív; nyomja meg a Host Maintenance engedélyezését vagy újranépesítését / a javítási cél lekötését.</translation>
+        <translation>Nincs adminisztrátor munkamenet aktív; nyomja meg a Host Maintenance engedélyezését vagy újranépesítését / a javítási cél kiválasztását.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -3475,7 +3475,7 @@ A segítő megőrzi a futási idejét, a parancsot egy érvként fogadják el, �
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Running-host karbantartási megválasztott; kötelezze el egy offline javítási cél futtatni diagnosztikait.</translation>
+        <translation>Running-host karbantartási megválasztott; válasszon ki egy offline javítási célt a diagnosztika futtatásához.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>A célfájlszerkesztéshez egy elkötelezett javítási cél kell. Running- host karbantartás nincs Target- fájl szerkesztés; elkötelezettség offline cél először.</translation>
+        <translation>A célfájlszerkesztéshez egy kiválasztott javítási cél kell. Running- host karbantartás nincs Target- fájl szerkesztés; válasszon ki egy offline célt először.</translation>
     </message>
     <message>
         <source>Target:
@@ -4041,7 +4041,7 @@ Nyomja meg a Systems vagy Javító lap újra létrehozni a munkamenet, majd futt
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a committed repair target or a detected running host.</source>
-        <translation>A futó gazdatestet nem lehetett észlelni; a diagnosztikának szüksége van egy elkötelezett javítási célpontra vagy egy érzékelt futtató gazdatestre.</translation>
+        <translation>A futó gazdatestet nem lehetett észlelni; a diagnosztikának szüksége van egy kiválasztott javítási célpontra vagy egy érzékelt futtató gazdatestre.</translation>
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a repair target.</source>
@@ -4049,7 +4049,7 @@ Nyomja meg a Systems vagy Javító lap újra létrehozni a munkamenet, majd futt
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>A futó host cél nem sikerült megoldani; használja a Frissítő eszközök, és kötelezze el a javítási cél vagy újra be host karbantartás.</translation>
+        <translation>A futó host cél nem sikerült megoldani; használja a Frissítő eszközök, és válassza ki a javítási célt vagy újra be host karbantartás.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4065,15 +4065,15 @@ Nyomja meg a Systems vagy Javító lap újra létrehozni a munkamenet, majd futt
     </message>
     <message>
         <source>The selected root component (%1) belongs to the running system and cannot be committed as a repair target. Use Host Maintenance for the protected running host.</source>
-        <translation>A kiválasztott root komponens (%1) a futó rendszerhez tartozik, és javítási célként nem követhető el. Használja Host Karbantartás a védett futó host.</translation>
+        <translation>A kiválasztott root komponens (%1) a futó rendszerhez tartozik, és nem választható ki javítási célként. Használja Host Karbantartás a védett futó host.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
-        <translation>A kijelölt szkópnak nincs megoldott Linux root komponense; Frissítse az eszközöket és hajtsa végre újra a javítási célt.</translation>
+        <translation>A kijelölt szkópnak nincs megoldott Linux root komponense; Frissítse az eszközöket és válassza ki újra a javítási célt.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>A kiválasztott alkalmazási kör nem rendelkezik megoldott root komponens; használja a Frissítő eszközök és a javítási cél újra.</translation>
+        <translation>A kiválasztott alkalmazási kör nem rendelkezik megoldott root komponens; használja a Frissítő eszközök és válassza ki újra a javítási célt.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4081,7 +4081,7 @@ Nyomja meg a Systems vagy Javító lap újra létrehozni a munkamenet, majd futt
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>A kiválasztás megváltozott, miután a célpontot elkövettük. Válassza ki újra a Célpontot.</translation>
+        <translation>A kiválasztás megváltozott, miután kiválasztották a célpontot. Válassza ki újra a Célpontot.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4301,7 +4301,7 @@ A segítő megnyit egy ideiglenes device- mapper feltérképezést cryptsetup-al
     </message>
     <message>
         <source>no committed scope</source>
-        <translation>nincs kötelezettségvállalás hatálya</translation>
+        <translation>nincs kiválasztott hatókör</translation>
     </message>
     <message>
         <source>no repair was needed; cached diagnostics remain valid.</source>

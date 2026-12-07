@@ -853,7 +853,7 @@
     </message>
     <message>
         <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Επαναφορά της κληρονομιάς του διαχειριστή εμφάνισης sysv που έχει ρυθμιστεί για το επιλεγμένο σύστημα: η καταχώρηση /etc/X11/default-display-manager και το χαμένο runlevel S-symlink, με ένα αντίγραφο ασφαλείας και rollback, δεν ξεκινά ποτέ το GUI. Όταν η εκκίνηση περιμένει μια προτροπή διαγραφής δίσκου, η δρομολόγηση κονσόλας επιδιορθώνεται επίσης: η κονσόλα=tty0 προσαρτάται τελευταία στη γραμμή εντολών bootloader (menu.lst σε αυτή την κληρονομιά GRUB; η σειριακή κονσόλα παραμένει) έτσι η προτροπή παραμένει στην ορατή οθόνη αντί να γίνει μαύρη. Διατίθεται για τον τρέχοντα ξενιστή και έναν αφοσιωμένο στόχο επισκευής.</translation>
+        <translation>Επαναφορά της κληρονομιάς του διαχειριστή εμφάνισης sysv που έχει ρυθμιστεί για το επιλεγμένο σύστημα: η καταχώρηση /etc/X11/default-display-manager και το χαμένο runlevel S-symlink, με ένα αντίγραφο ασφαλείας και rollback, δεν ξεκινά ποτέ το GUI. Όταν η εκκίνηση περιμένει μια προτροπή διαγραφής δίσκου, η δρομολόγηση κονσόλας επιδιορθώνεται επίσης: η κονσόλα=tty0 προσαρτάται τελευταία στη γραμμή εντολών bootloader (menu.lst σε αυτή την κληρονομιά GRUB; η σειριακή κονσόλα παραμένει) έτσι η προτροπή παραμένει στην ορατή οθόνη αντί να γίνει μαύρη. Διατίθεται για τον τρέχοντα ξενιστή και έναν επιλεγμένο στόχο επισκευής.</translation>
     </message>
     <message>
         <source>Restores the configured display manager and its startup link without starting the GUI</source>
@@ -1689,7 +1689,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
-        <translation>Μια φρουρούμενη επισκευή εκτελείται · περιμένετε να τελειώσει προτού διαπράξετε έναν στόχο επισκευής.</translation>
+        <translation>Μια φρουρούμενη επισκευή εκτελείται · περιμένετε να τελειώσει προτού επιλέξετε έναν στόχο επισκευής.</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before switching scope.</source>
@@ -1705,7 +1705,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Ένα διαγνωστικό μόνο ανάγνωσης εκτελείται? ακύρωση να δεσμεύσει το στόχο επισκευής. Οι επισκευές δεν ακυρώνονται ποτέ.</translation>
+        <translation>Ένα διαγνωστικό μόνο ανάγνωσης εκτελείται? ακύρωση για να επιλέξει τον στόχο επισκευής. Οι επισκευές δεν ακυρώνονται ποτέ.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1805,7 +1805,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab (or re-enter Host Maintenance / re-commit the repair target) to authorize this session.</source>
-        <translation>Απαιτείται άδεια διαχειριστή.Πιέστε το Eγγραφή στην καρτέλα Συστημάτων ή Επισκευής (ή επανεισαγάγετε Συντήρηση υπολογιστή / re-commit τον στόχο επισκευής) για να εξουσιοδοτήσετε αυτή τη συνεδρία.</translation>
+        <translation>Απαιτείται άδεια διαχειριστή.Πιέστε το Eγγραφή στην καρτέλα Συστημάτων ή Επισκευής (ή επανεισαγάγετε Συντήρηση υπολογιστή / επιλέξετε ξανά τον στόχο επισκευής) για να εξουσιοδοτήσετε αυτή τη συνεδρία.</translation>
     </message>
     <message>
         <source>Administrator authorization is required; press Authorize on the Systems or Repair tab to establish the session.</source>
@@ -1893,7 +1893,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Automatic installation will require explicit package mapping and privilege authorization; installs the selected missing capability&apos;s suggested package on the current scope (running host or committed repair target) through the guarded helper.</source>
-        <translation>Η αυτόματη εγκατάσταση θα απαιτήσει σαφή χαρτογράφηση πακέτων και εξουσιοδότηση προνομίων. Εγκαθιστά το επιλεγμένο πακέτο της δυνατότητας που λείπει στο τρέχον πεδίο εφαρμογής (τρέχοντας τον υπολογιστή ή δεσμευμένο στόχο επισκευής) μέσω του φυλασσόμενου βοηθού.</translation>
+        <translation>Η αυτόματη εγκατάσταση θα απαιτήσει σαφή χαρτογράφηση πακέτων και εξουσιοδότηση προνομίων. Εγκαθιστά το επιλεγμένο πακέτο της δυνατότητας που λείπει στο τρέχον πεδίο εφαρμογής (τρέχοντας τον υπολογιστή ή επιλεγμένο στόχο επισκευής) μέσω του φυλασσόμενου βοηθού.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
@@ -1941,11 +1941,11 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Boot Bitch legacy GUI ready. Every privileged command runs through the ported helper; actions stay disabled until a repair target is committed (or Host Maintenance is active) and diagnostics report their capability line.</source>
-        <translation>Boot Bitch κληρονομιά GUI έτοιμη. Κάθε προνομιακή εντολή τρέχει μέσω του θυρωρού βοηθού· οι ενέργειες παραμένουν απενεργοποιημένες μέχρι να δεσμευτεί ένας στόχος επισκευής (ή η συντήρηση Host είναι ενεργή) και τα διαγνωστικά αναφέρουν τη γραμμή ικανότητας τους.</translation>
+        <translation>Boot Bitch κληρονομιά GUI έτοιμη. Κάθε προνομιακή εντολή τρέχει μέσω του θυρωρού βοηθού· οι ενέργειες παραμένουν απενεργοποιημένες μέχρι να επιλεγεί ένας στόχος επισκευής (ή η συντήρηση Host είναι ενεργή) και τα διαγνωστικά αναφέρουν τη γραμμή ικανότητας τους.</translation>
     </message>
     <message>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live medium or another Linux installation on a different physical drive.&lt;br&gt;&lt;br&gt;The running host is protected from ordinary repair-target selection, but it can be explicitly selected through &lt;b&gt;Host Maintenance&lt;/b&gt; for guarded native diagnostics and supported maintenance stages.&lt;br&gt;&lt;br&gt;Diagnostics follow the Systems page: the committed repair drive while Host Maintenance is off, or the protected running host while it is active.&lt;br&gt;&lt;br&gt;The first privileged action requests administrator authorization once for this Boot Bitch window; &lt;b&gt;File - Lock Administrator Session&lt;/b&gt; ends that helper session immediately. Every repair keeps the helper&apos;s own runtime preflights.</source>
-        <translation>Boot Bitch πρέπει να τρέξει από ένα διαφορετικό περιβάλλον Linux εκκίνησης από το σύστημα που επισκευάζεται. Χρησιμοποιήστε ένα Linux ζωντανό μέσο ή μια άλλη εγκατάσταση Linux σε μια διαφορετική φυσική κίνηση.&lt;br&gt;&lt;br&gt; Ο τρέχοντας υπολογιστής προστατεύεται από τη συνηθισμένη επιλογή επιδιόρθωσης-στόχου, αλλά μπορεί να επιλεγεί ρητά μέσω της συντήρησης &lt;b&gt;Host &lt;/b&gt; για φυλασσόμενα τοπικά διαγνωστικά και υποστηριζόμενα στάδια συντήρησης.&lt;br&gt;&lt;br&gt; Τα διαγνωστικά ακολουθούν τη σελίδα των Συστημάτων: η αφοσιωμένη μονάδα επισκευής ενώ η συντήρηση του υπολογιστή είναι εκτός λειτουργίας, ή ο προστατευόμενος τρέχοντας υπολογιστής ενώ είναι ενεργός.&lt;br&gt;&lt;br&gt; Η πρώτη προνομιακή ενέργεια ζητά εξουσιοδότηση διαχειριστή μία φορά για αυτό το παράθυρο Boot Bitch? &lt;b&gt;Αρχείο - Κλείδωμα συνεδρία διαχειριστή&lt;/b&gt; τελειώνει αμέσως αυτή τη συνεδρία βοηθού. Κάθε επισκευή κρατάει το δικό του χρόνο πτήσης.</translation>
+        <translation>Boot Bitch πρέπει να τρέξει από ένα διαφορετικό περιβάλλον Linux εκκίνησης από το σύστημα που επισκευάζεται. Χρησιμοποιήστε ένα Linux ζωντανό μέσο ή μια άλλη εγκατάσταση Linux σε μια διαφορετική φυσική κίνηση.&lt;br&gt;&lt;br&gt; Ο τρέχοντας υπολογιστής προστατεύεται από τη συνηθισμένη επιλογή επιδιόρθωσης-στόχου, αλλά μπορεί να επιλεγεί ρητά μέσω της συντήρησης &lt;b&gt;Host &lt;/b&gt; για φυλασσόμενα τοπικά διαγνωστικά και υποστηριζόμενα στάδια συντήρησης.&lt;br&gt;&lt;br&gt; Τα διαγνωστικά ακολουθούν τη σελίδα των Συστημάτων: η επιλεγμένη μονάδα επισκευής ενώ η συντήρηση του υπολογιστή είναι εκτός λειτουργίας, ή ο προστατευόμενος τρέχοντας υπολογιστής ενώ είναι ενεργός.&lt;br&gt;&lt;br&gt; Η πρώτη προνομιακή ενέργεια ζητά εξουσιοδότηση διαχειριστή μία φορά για αυτό το παράθυρο Boot Bitch? &lt;b&gt;Αρχείο - Κλείδωμα συνεδρία διαχειριστή&lt;/b&gt; τελειώνει αμέσως αυτή τη συνεδρία βοηθού. Κάθε επισκευή κρατάει το δικό του χρόνο πτήσης.</translation>
     </message>
     <message>
         <source>Browse Target Folders</source>
@@ -2093,15 +2093,15 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Commit %1 as the repair target; this leaves Host Maintenance and switches the scope to the selected drive.</source>
-        <translation>Συμπεριλάβετε το %1 ως στόχο επισκευής· αυτό αφήνει τη συντήρηση του υπολογιστή και αλλάζει το πεδίο εφαρμογής στην επιλεγμένη κίνηση.</translation>
+        <translation>Επιλέξτε το %1 ως στόχο επισκευής· αυτό αφήνει τη συντήρηση του υπολογιστή και αλλάζει το πεδίο εφαρμογής στην επιλεγμένη κίνηση.</translation>
     </message>
     <message>
         <source>Commit an offline repair target first.</source>
-        <translation>Διαθέστε έναν εκτός σύνδεσης στόχο επισκευής πρώτα.</translation>
+        <translation>Επιλέξτε πρώτα έναν στόχο επισκευής εκτός σύνδεσης.</translation>
     </message>
     <message>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Δέσε αυτή τη φυσική κίνηση ως στόχο επισκευής.</translation>
+        <translation>Επιλέξτε αυτόν τον φυσικό δίσκο ως στόχο επισκευής.</translation>
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
@@ -2297,7 +2297,7 @@ The helper keeps its direction and path containment checks; a sensitive repair-s
     </message>
     <message>
         <source>Diagnostics follow the committed repair target, or the protected running host while Host Maintenance is active.</source>
-        <translation>Τα διαγνωστικά ακολουθούν τον δεσμευμένο στόχο επισκευής, ή τον προστατευμένο τρέχοντα ξενιστή ενώ η συντήρηση υποδοχής είναι ενεργή.</translation>
+        <translation>Τα διαγνωστικά ακολουθούν τον επιλεγμένο στόχο επισκευής, ή τον προστατευμένο τρέχοντα ξενιστή ενώ η συντήρηση υποδοχής είναι ενεργή.</translation>
     </message>
     <message>
         <source>Diagnostics scope required</source>
@@ -2325,11 +2325,11 @@ The helper keeps its direction and path containment checks; a sensitive repair-s
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Οι οδηγοί παρατίθενται από την απογραφή μόνο για ανάγνωση. Επιλέξτε μια γραμμή για να την επιθεωρήσετε.Επιλέξτε το Target δεσμεύει την επιλεγμένη μη-ξενιστή μονάδα με το αυτόματο-διαλυμένο ριζικό συστατικό του Linux.</translation>
+        <translation>Οι οδηγοί παρατίθενται από την απογραφή μόνο για ανάγνωση. Επιλέξτε μια γραμμή για να την επιθεωρήσετε.Επιλέξτε το Target επιλέγει την επιλεγμένη μη-ξενιστή μονάδα με το αυτόματο-διαλυμένο ριζικό συστατικό του Linux.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
-        <translation>ΣΦΑΛΜΑ: Άδεια διαχειριστή απαιτείται για %1; Πατήστε Authorize (Σύστημα ή καρτέλα επισκευής), εισάγετε Συντήρηση υπολογιστή ή να δεσμεύσει έναν στόχο επισκευής για να εξουσιοδοτήσετε αυτή τη συνεδρία.</translation>
+        <translation>ΣΦΑΛΜΑ: Άδεια διαχειριστή απαιτείται για %1; Πατήστε Authorize (Σύστημα ή καρτέλα επισκευής), εισάγετε Συντήρηση υπολογιστή ή να επιλέξετε έναν στόχο επισκευής για να εξουσιοδοτήσετε αυτή τη συνεδρία.</translation>
     </message>
     <message>
         <source>ERROR: cannot read the session log %1</source>
@@ -2561,7 +2561,7 @@ It is sent only to cryptsetup over the helper&apos;s standard input and is never
     </message>
     <message>
         <source>Host Maintenance has no target-file editing; commit an offline repair target first.</source>
-        <translation>Συντήρηση Host δεν έχει επεξεργασία αρχείου στόχου? Διαπράττετε ένα offline στόχο επισκευής πρώτα.</translation>
+        <translation>Συντήρηση Host δεν έχει επεξεργασία αρχείου στόχου? Επιλέξτε πρώτα έναν στόχο επισκευής εκτός σύνδεσης.</translation>
     </message>
     <message>
         <source>Host Maintenance is active; diagnostics and gated repairs target the protected running host.</source>
@@ -2699,7 +2699,7 @@ The helper independently re-checks that the selected disk backs /, /boot and /bo
     </message>
     <message>
         <source>LUKS volume unlocked; the committed target topology changed, so cached diagnostics were invalidated. Run diagnostics again.</source>
-        <translation>Ο όγκος LUKS ξεκλείδωτος· η δεσμευμένη τοπολογία στόχου άλλαξε, οπότε τα κρυμμένα διαγνωστικά ακυρώθηκαν. Εκτελέστε τα διαγνωστικά πάλι.</translation>
+        <translation>Ο όγκος LUKS ξεκλείδωτος· η επιλεγμένη τοπολογία στόχου άλλαξε, οπότε τα κρυμμένα διαγνωστικά ακυρώθηκαν. Εκτελέστε τα διαγνωστικά πάλι.</translation>
     </message>
     <message>
         <source>LUKS volume:</source>
@@ -2879,7 +2879,7 @@ The helper verifies /boot/grub/menu.lst, sets the `default &lt;N&gt;` directive 
 Press Authorize on the Systems or Repair tab to establish the session now, or enter Host Maintenance / commit a repair target on the Systems tab; diagnostics and repairs then reuse the cached authorization.</source>
         <translation>Καμία συνεδρία διαχειριστή δεν είναι ενεργή για %1.
 
-Πατήστε Εξουσιοδότηση στην καρτέλα Συστημάτων ή Επισκευής για να καθιερώσετε τη συνεδρία τώρα, ή εισάγετε Συντήρηση Οικοδεσπιστή / δεσμέψτε έναν στόχο επισκευής στην καρτέλα Συστημάτων; Διαγνωστικά και επισκευές στη συνέχεια επαναχρησιμοποιήστε την κρυφή εξουσιοδότηση.</translation>
+Πατήστε Εξουσιοδότηση στην καρτέλα Συστημάτων ή Επισκευής για να καθιερώσετε τη συνεδρία τώρα, ή εισάγετε Συντήρηση Οικοδεσπιστή / επιλέξτε έναν στόχο επισκευής στην καρτέλα Συστημάτων; Διαγνωστικά και επισκευές στη συνέχεια επαναχρησιμοποιήστε την κρυφή εξουσιοδότηση.</translation>
     </message>
     <message>
         <source>No administrator session is active.
@@ -2887,7 +2887,7 @@ Press Authorize on the Systems or Repair tab to establish the session now, or en
 Press Authorize on the Systems or Repair tab to establish the session, or enter Host Maintenance / commit a repair target on the Systems tab; the chroot shell then reuses the cached authorization.</source>
         <translation>Καμία συνεδρία διαχειριστή δεν είναι ενεργή.
 
-Πατήστε Εξουσιοδότηση στην καρτέλα Συστημάτων ή Επισκευής για να καθιερώσετε τη συνεδρία, ή εισάγετε Συντήρηση υπολογιστή / να κάνετε έναν στόχο επισκευής στην καρτέλα Συστήματα; το κέλυφος chroot στη συνέχεια επαναχρησιμοποιεί την λανθάνουσα εξουσιοδότηση.</translation>
+Πατήστε Εξουσιοδότηση στην καρτέλα Συστημάτων ή Επισκευής για να καθιερώσετε τη συνεδρία, ή εισάγετε Συντήρηση υπολογιστή / να επιλέξετε έναν στόχο επισκευής στην καρτέλα Συστήματα; το κέλυφος chroot στη συνέχεια επαναχρησιμοποιεί την λανθάνουσα εξουσιοδότηση.</translation>
     </message>
     <message>
         <source>No administrator session is active; press Authorize first.</source>
@@ -2899,7 +2899,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>No administrator session is active; press Authorize or re-enter Host Maintenance / commit a repair target.</source>
-        <translation>Καμία συνεδρία διαχειριστή δεν είναι ενεργή; πατήστε Εξουσιοδότηση ή επανεισαγάγετε Συντήρηση υπολογιστή / δεσμευθείτε έναν στόχο επισκευής.</translation>
+        <translation>Καμία συνεδρία διαχειριστή δεν είναι ενεργή; πατήστε Εξουσιοδότηση ή επανεισαγάγετε Συντήρηση υπολογιστή / επιλέξτε έναν στόχο επισκευής.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
@@ -3255,7 +3255,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Repair target committed: %1 + %2. Diagnostics and gated repairs now target this scope.</source>
-        <translation>Στόχος επισκευής δεσμευμένος: %1 + %2. Τα διαγνωστικά και οι κλειστές επισκευές στοχεύουν αυτό το πεδίο.</translation>
+        <translation>Στόχος επισκευής επιλεγμένος: %1 + %2. Τα διαγνωστικά και οι κλειστές επισκευές στοχεύουν αυτό το πεδίο.</translation>
     </message>
     <message>
         <source>Repair target required</source>
@@ -3475,7 +3475,7 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Running-host maintenance deselected; commit an offline repair target to run diagnostics.</source>
-        <translation>Εκτέλεση-ξενιστή συντήρηση deselected; δεσμεύουν ένα offline στόχο επισκευής για να εκτελέσετε τα διαγνωστικά.</translation>
+        <translation>Εκτέλεση-ξενιστή συντήρηση deselected; επιλέξτε έναν στόχο επισκευής εκτός σύνδεσης για να εκτελέσετε τα διαγνωστικά.</translation>
     </message>
     <message>
         <source>Running...</source>
@@ -3907,7 +3907,7 @@ The running host is independently re-checked and refused by the privileged helpe
     </message>
     <message>
         <source>Target file editing needs a committed repair target. Running-host maintenance has no target-file editing; commit an offline target first.</source>
-        <translation>Η επεξεργασία αρχείων στόχου χρειάζεται έναν αφοσιωμένο στόχο επισκευής. Η συντήρηση του Running-host δεν έχει επεξεργασία αρχείου στόχου.</translation>
+        <translation>Η επεξεργασία αρχείων στόχου χρειάζεται έναν επιλεγμένο στόχο επισκευής. Η συντήρηση του Running-host δεν έχει επεξεργασία αρχείου στόχου; επιλέξτε πρώτα έναν στόχο εκτός σύνδεσης.</translation>
     </message>
     <message>
         <source>Target:
@@ -4041,7 +4041,7 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a committed repair target or a detected running host.</source>
-        <translation>Ο τρέχοντας στόχος του ξενιστή δεν ήταν δυνατόν να ανιχνευθεί· τα διαγνωστικά χρειάζονται έναν δεσμευμένο στόχο επισκευής ή έναν ανιχνευμένο τρέχοντα ξενιστή.</translation>
+        <translation>Ο τρέχοντας στόχος του ξενιστή δεν ήταν δυνατόν να ανιχνευθεί· τα διαγνωστικά χρειάζονται έναν επιλεγμένο στόχο επισκευής ή έναν ανιχνευμένο τρέχοντα ξενιστή.</translation>
     </message>
     <message>
         <source>The running host target could not be detected; diagnostics need a repair target.</source>
@@ -4049,7 +4049,7 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>The running host target could not be resolved; use Refresh Devices and commit a repair target or re-enter Host Maintenance.</source>
-        <translation>Ο τρέχοντας στόχος host δεν μπορούσε να επιλυθεί.Χρησιμοποιήστε Refresh Devices και δεσμεύστε έναν στόχο επισκευής ή ξαναμπείτε στη συντήρηση host.</translation>
+        <translation>Ο τρέχοντας στόχος host δεν μπορούσε να επιλυθεί.Χρησιμοποιήστε Refresh Devices και επιλέξτε έναν στόχο επισκευής ή ξαναμπείτε στη συντήρηση host.</translation>
     </message>
     <message>
         <source>The running system cannot be selected as a repair target. Use Host Maintenance for the protected running host or choose another disk.</source>
@@ -4065,7 +4065,7 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>The selected root component (%1) belongs to the running system and cannot be committed as a repair target. Use Host Maintenance for the protected running host.</source>
-        <translation>Το επιλεγμένο ριζικό συστατικό (%1) ανήκει στο λειτουργικό σύστημα και δεν μπορεί να δεσμευτεί ως στόχος επισκευής. Χρησιμοποιήστε Συντήρηση υπολογιστή για τον προστατευμένο τρέχοντα ξενιστή.</translation>
+        <translation>Το επιλεγμένο ριζικό συστατικό (%1) ανήκει στο λειτουργικό σύστημα και δεν μπορεί να επιλεγεί ως στόχος επισκευής. Χρησιμοποιήστε Συντήρηση υπολογιστή για τον προστατευμένο τρέχοντα ξενιστή.</translation>
     </message>
     <message>
         <source>The selected scope has no resolved Linux root component; Refresh Devices and commit the repair target again.</source>
@@ -4073,7 +4073,7 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>The selected scope has no resolved root component; use Refresh Devices and commit the repair target again.</source>
-        <translation>Το επιλεγμένο πεδίο εφαρμογής δεν έχει επιλυμένο συστατικό ρίζας.Χρησιμοποιήστε Refresh Devices και δεσμεύστε ξανά τον στόχο επισκευής.</translation>
+        <translation>Το επιλεγμένο πεδίο εφαρμογής δεν έχει επιλυμένο συστατικό ρίζας.Χρησιμοποιήστε Refresh Devices και επιλέξτε ξανά τον στόχο επισκευής.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s disk and root component could not be resolved.</source>
@@ -4081,7 +4081,7 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Η επιλογή άλλαξε μετά τη δέσμευση του στόχου. Επιλέξτε ξανά τον στόχο επιλογής.</translation>
+        <translation>Η επιλογή άλλαξε μετά την επιλογή του στόχου. Επιλέξτε ξανά τον στόχο επιλογής.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4301,7 +4301,7 @@ The helper opens a temporary device-mapper mapping with cryptsetup and keeps it 
     </message>
     <message>
         <source>no committed scope</source>
-        <translation>χωρίς δεσμευμένο πεδίο εφαρμογής</translation>
+        <translation>χωρίς επιλεγμένο πεδίο εφαρμογής</translation>
     </message>
     <message>
         <source>no repair was needed; cached diagnostics remain valid.</source>
@@ -4325,11 +4325,11 @@ The helper opens a temporary device-mapper mapping with cryptsetup and keeps it 
     </message>
     <message>
         <source>repair target commit</source>
-        <translation>δέσμευση στόχου επισκευής</translation>
+        <translation>επιλογή στόχου επισκευής</translation>
     </message>
     <message>
         <source>repair target committed</source>
-        <translation>στόχος επισκευής δεσμευμένος</translation>
+        <translation>στόχος επισκευής επιλεγμένος</translation>
     </message>
     <message>
         <source>running host</source>
@@ -4621,7 +4621,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>The UEFI firmware boot entries (the running host&apos;s NVRAM) are listed read-only here. In Host Maintenance you see the running host&apos;s own entries; with a repair target committed you see the NVRAM entries whose partition points at that drive&apos;s EFI system partition. This view never changes the firmware; a BIOS-only host (Etch) has no firmware boot entries and lists none. The GRUB boot menu (the list of kernels inside GRUB) is separate and is regenerated by the GRUB or boot-stack repair.</source>
-        <translation>Οι καταχωρήσεις εκκίνησης firmware UEFI (το NVRAM του εκτελούμενου υπολογιστή) παρατίθενται μόνο για ανάγνωση εδώ. Στο Host Maintenance βλέπετε τις καταχωρήσεις του τρέχοντα host? με έναν στόχο επισκευής δεσμευμένο βλέπετε τις καταχωρήσεις NVRAM των οποίων τα σημεία κατάτμησης στο χώρισμα του συστήματος EFI της κίνησης. Αυτή η προβολή δεν αλλάζει ποτέ το firmware.Ένας υπολογιστής μόνο BIOS (Etch) δεν έχει καταχωρήσεις εκκίνησης firmware και δεν απαριθμεί κανένα. Το μενού εκκίνησης GRUB (η λίστα με τους πυρήνες μέσα στο GRUB) είναι ξεχωριστό και αναγεννάται από την επισκευή GRUB ή την επισκευή μποτών.</translation>
+        <translation>Οι καταχωρήσεις εκκίνησης firmware UEFI (το NVRAM του εκτελούμενου υπολογιστή) παρατίθενται μόνο για ανάγνωση εδώ. Στο Host Maintenance βλέπετε τις καταχωρήσεις του τρέχοντα host? με έναν επιλεγμένο στόχο επισκευής βλέπετε τις καταχωρήσεις NVRAM των οποίων τα σημεία κατάτμησης στο χώρισμα του συστήματος EFI της κίνησης. Αυτή η προβολή δεν αλλάζει ποτέ το firmware.Ένας υπολογιστής μόνο BIOS (Etch) δεν έχει καταχωρήσεις εκκίνησης firmware και δεν απαριθμεί κανένα. Το μενού εκκίνησης GRUB (η λίστα με τους πυρήνες μέσα στο GRUB) είναι ξεχωριστό και αναγεννάται από την επισκευή GRUB ή την επισκευή μποτών.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries in BootOrder, listed read-only.</source>

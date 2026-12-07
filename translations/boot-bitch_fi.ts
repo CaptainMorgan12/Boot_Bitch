@@ -15542,7 +15542,7 @@ Odotettaessa muutoksia pidettiin, jotta voit yrittää uudelleen. Täysi apuri t
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Kohde juurikomponentti vahvistettu etuoikeutettu näyttö: %1 (oli %2). Sitoutunut kohde käyttää nyt ratkaistua osaa.</translation>
+        <translation>Kohde juurikomponentti vahvistettu etuoikeutettu näyttö: %1 (oli %2). Valittu kohde käyttää nyt ratkaistua osaa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

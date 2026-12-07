@@ -11172,7 +11172,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Δέσε αυτή τη φυσική κίνηση ως στόχο επισκευής.</translation>
+        <translation>Επιλέξτε αυτόν τον φυσικό δίσκο ως στόχο επισκευής.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>
