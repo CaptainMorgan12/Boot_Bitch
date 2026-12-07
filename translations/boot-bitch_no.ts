@@ -8477,7 +8477,7 @@ Bruk Reboot Nå for å omstarte umiddelbart, eller senere for å fortsette å fu
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Betalte reparasjonsmål. Reparasjon, diagnostikk, Snapshots og fil Kopier målrett denne stasjonen til Velg mål velger en annen.</translation>
+        <translation>Valgt reparasjonsmål. Reparasjon, diagnostikk, Snapshots og fil Kopier målrett denne stasjonen til Velg mål velger en annen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9833,7 +9833,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Besvart mål: ingen</translation>
+        <translation>Valgt mål: ingen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11542,7 +11542,7 @@ Full hjelpeutgang er tilgjengelig i Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>Besvart mål: %1</translation>
+        <translation>Valgt mål: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15145,7 +15145,7 @@ I ventetiden ble endringer holdt slik at du kan prøve igjen. Full hjelpeutgang 
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>Besvart reparasjonsmål: %1</translation>
+        <translation>Valgt reparasjonsmål: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16176,7 +16176,7 @@ Den løpende verten er uavhengig re-kontrollert og nektet av den privilegerte hj
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Besvart reparasjonsmål: Reparasjon, diagnostikk, Snapshots og fil Kopier målrette denne stasjonen til Velg mål velger en annen. %1</translation>
+        <translation>Valgt reparasjonsmål: Reparasjon, diagnostikk, Snapshots og fil Kopier målrette denne stasjonen til Velg mål velger en annen. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

@@ -9789,7 +9789,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Țintă angajată: niciuna</translation>
+        <translation>Țintă selectată: niciuna</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11498,7 +11498,7 @@ Ieșirea completă a ajutorului este disponibilă în jurnale.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>Țintă angajată: %1</translation>
+        <translation>Țintă selectată: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -16176,7 +16176,7 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Tinta de reparatie angajata: Reparatii, Diagnostice, Snapshots si File Copy tinta aceasta unitate pana cand Select Target alege alta. %1</translation>
+        <translation>Tinta de reparatie selectata: Reparatii, Diagnostice, Snapshots si File Copy tinta aceasta unitate pana cand Select Target alege alta. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

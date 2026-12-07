@@ -8433,7 +8433,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>onarım hedefi. Onarım, Tanılar, Snapshots ve File Copy bu sürücüyü Hedef&apos;i seçmeye kadar hedef alır.</translation>
+        <translation>Seçilmiş onarım hedefi. Onarım, Tanılar, Snapshots ve File Copy bu sürücüyü Hedef&apos;i seçmeye kadar hedef alır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9789,7 +9789,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Müthiş hedef: Hiçbir şey</translation>
+        <translation>Seçilmiş hedef: yok</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11498,7 +11498,7 @@ Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>Katılımcı hedef: %1</translation>
+        <translation>Seçilmiş hedef: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15145,7 +15145,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>onarım hedefi: %1</translation>
+        <translation>Seçilmiş onarım hedefi: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16176,7 +16176,7 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Uygulamalı onarım hedefi: Onarım, Teşhis, Snapshots ve Dosya Kopyası, Hedefi Seçene kadar bu sürücüyü hedefletir. %1</translation>
+        <translation>Seçilmiş onarım hedefi: Onarım, Teşhis, Snapshots ve Dosya Kopyası, Hedefi Seçene kadar bu sürücüyü hedefletir. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

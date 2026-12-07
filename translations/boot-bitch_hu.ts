@@ -8433,7 +8433,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Megjavított célpont. Javítás, Diagnosztika, Snapshots és File Másolás cél ez a meghajtó, amíg Válassza ki Célpont választ egy másik.</translation>
+        <translation>Kiválasztott javítási cél. Javítás, Diagnosztika, Snapshots és File Másolás cél ez a meghajtó, amíg Válassza ki Célpont választ egy másik.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9789,7 +9789,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Elkötelezett cél: nincs</translation>
+        <translation>Célpont: nincs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -15145,7 +15145,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>Rögzített javítási cél: %1</translation>
+        <translation>Kiválasztott javítási cél: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16171,7 +16171,7 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Elkötelezett javítási cél: Javítás, Diagnosztika, Snapshots és File Másolás cél ez a meghajtó, amíg a Select Target választ egy másik. %1</translation>
+        <translation>Kiválasztott javítási cél: Javítás, Diagnosztika, Snapshots és File Másolás cél ez a meghajtó, amíg a Select Target választ egy másik. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

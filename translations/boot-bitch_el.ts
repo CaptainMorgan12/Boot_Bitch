@@ -8433,7 +8433,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Δεσμευμένος στόχος επισκευής. Επισκευή, διαγνωστικά, στιγμιότυπα και Αντιγραφή αρχείων στόχο αυτή η κίνηση μέχρι να επιλέξετε στόχο επιλέγει ένα άλλο.</translation>
+        <translation>Επιλεγμένος στόχος επισκευής. Επισκευή, διαγνωστικά, στιγμιότυπα και Αντιγραφή αρχείων στόχο αυτή η κίνηση μέχρι να επιλέξετε στόχο επιλέγει ένα άλλο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9789,7 +9789,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Δεσμευμένος στόχος: κανένας</translation>
+        <translation>Επιλεγμένος στόχος: κανένας</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11498,7 +11498,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>Δεσμευμένος στόχος: %1</translation>
+        <translation>Επιλεγμένος στόχος: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15145,7 +15145,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>Δεσμευμένος στόχος επισκευής: %1</translation>
+        <translation>Επιλεγμένος στόχος επισκευής: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16176,7 +16176,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Δεσμευμένος στόχος επισκευής: Επισκευή, Διαγνωστικά, Στιγμιότυπα και Αντιγραφή αρχείου στόχο αυτή η κίνηση μέχρι να επιλέξετε στόχο επιλέγει ένα άλλο. %1</translation>
+        <translation>Επιλεγμένος στόχος επισκευής: Επισκευή, Διαγνωστικά, Στιγμιότυπα και Αντιγραφή αρχείου στόχο αυτή η κίνηση μέχρι να επιλέξετε στόχο επιλέγει ένα άλλο. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

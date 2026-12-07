@@ -8433,7 +8433,7 @@ Use Reboot Ahora para reiniciar inmediatamente, o más tarde para seguir trabaja
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Objetivo de reparación comprometido. Reparación, Diagnósticos, instantáneas y archivo Copiar el objetivo de esta unidad hasta que Select Target seleccione otro.</translation>
+        <translation>Destino de reparación seleccionado. Reparación, Diagnósticos, instantáneas y archivo Copiar el objetivo de esta unidad hasta que Select Target seleccione otro.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9876,7 +9876,7 @@ Paquete: %1
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Destino confirmado: ninguno</translation>
+        <translation>Destino seleccionado: ninguno</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11585,7 +11585,7 @@ La salida completa del ayudante está disponible en Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>Objetivo comprometido: %1</translation>
+        <translation>Destino seleccionado: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15202,7 +15202,7 @@ Se guardaron cambios pendientes para que puedas volver a entrar. La salida compl
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>Objetivo de reparación comprometido: %1</translation>
+        <translation>Destino de reparación seleccionado: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16233,7 +16233,7 @@ El anfitrión en marcha es re-controlado independientemente y rechazado por el a
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Destino de reparación confirmado: Reparación, Diagnóstico, Instantáneas y Copia de archivos se dirigen a esta unidad hasta que Seleccionar destino elija otra. %1</translation>
+        <translation>Destino de reparación seleccionado: Reparación, Diagnóstico, Instantáneas y Copia de archivos se dirigen a esta unidad hasta que Seleccionar destino elija otra. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

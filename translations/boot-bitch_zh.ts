@@ -8477,7 +8477,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>准备修复目标 修复、诊断、快照和文件复制都瞄准这个驱动器,直到选择目标选择另一个目标。</translation>
+        <translation>选定的修复目标。修复、诊断、快照和文件复制以该驱动器为目标，直到「选择目标」选择另一个驱动器。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9833,7 +9833,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>承诺目标:无</translation>
+        <translation>选定目标:无</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11542,7 +11542,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>承诺目标:%1</translation>
+        <translation>选定目标:%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15145,7 +15145,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>已承诺修理目标:%1</translation>
+        <translation>选定修复目标:%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16171,7 +16171,7 @@ Linux 根: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>已执行的修复目标 : 修复、 诊断、 快照和文件复制目标 , 直到选择目标选择另一个目标 。 %1 导弹</translation>
+        <translation>选定的修复目标：修复、诊断、快照和文件复制以该驱动器为目标，直到「选择目标」选择另一个驱动器。%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

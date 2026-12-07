@@ -8433,7 +8433,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Oddaný opravářský cíl. Opravy, diagnostika, Snapshots a Kopírování souborů zacílí na tento disk, dokud nezvolí jiný.</translation>
+        <translation>Zadaný cíl opravy. Opravy, diagnostika, Snapshots a Kopírování souborů zacílí na tento disk, dokud nezvolí jiný.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>

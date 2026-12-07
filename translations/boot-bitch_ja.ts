@@ -8433,7 +8433,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>修理対象を通した。 選択ターゲットが別を選ぶまで、このドライブを修復、診断、スナップショット、ファイルコピーターゲットを修復します。</translation>
+        <translation>選択した修理対象。 選択ターゲットが別を選ぶまで、このドライブを修復、診断、スナップショット、ファイルコピーターゲットを修復します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9789,7 +9789,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>禁止対象:なし</translation>
+        <translation>選択したターゲット:なし</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11498,7 +11498,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>合わせられたターゲット:%1</translation>
+        <translation>選択したターゲット:%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15145,7 +15145,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>通された修理ターゲット:%1</translation>
+        <translation>選択した修理ターゲット:%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16171,7 +16171,7 @@ Linux ルート: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>完了した修復対象: 修復、診断、スナップショット、ファイルコピーの対象をこのドライブから選択する ターゲットが別のものを選ぶまで。 %1の</translation>
+        <translation>選択した修復対象: 修復、診断、スナップショット、ファイルコピーの対象をこのドライブから選択する ターゲットが別のものを選ぶまで。 %1の</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

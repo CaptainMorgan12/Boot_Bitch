@@ -9789,7 +9789,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Обязательная цель: нет</translation>
+        <translation>Цель: нет</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>

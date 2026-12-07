@@ -8433,7 +8433,7 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>공급 업체 Repair, Diagnostics, Snapshots 및 File Copy Target 이 드라이브를 클릭하여 대상을 선택하세요.</translation>
+        <translation>선택된 수리 대상. Repair, Diagnostics, Snapshots 및 File Copy Target 이 드라이브를 클릭하여 대상을 선택하세요.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9789,7 +9789,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Committed 대상: 없음</translation>
+        <translation>선택된 대상: 없음</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11498,7 +11498,7 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>Committed 표적: %1</translation>
+        <translation>선택된 대상: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15145,7 +15145,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>설치된 수선 표적: %1</translation>
+        <translation>선택된 수리 대상: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>

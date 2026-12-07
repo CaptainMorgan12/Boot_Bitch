@@ -8477,7 +8477,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Udstyret reparationsmål. Reparation, Diagnostik, Snapshots og Fil Kopiér mål dette drev, indtil Select Target vælger en anden.</translation>
+        <translation>Valgt reparationsmål. Reparation, Diagnostik, Snapshots og Fil Kopiér mål dette drev, indtil Select Target vælger en anden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9833,7 +9833,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Målsætning: ingen</translation>
+        <translation>Valgt mål: ingen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11542,7 +11542,7 @@ Fuld hjælp output er tilgængelig i Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>Målsætning: %1</translation>
+        <translation>Valgt mål: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15145,7 +15145,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>Komplet reparationsmål: %1</translation>
+        <translation>Valgt reparationsmål: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16176,7 +16176,7 @@ Den løbende vært bliver uafhængigt genkontrolleret og afvist af den privilege
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Komplet reparation mål: Reparation, Diagnostik, Snapshots og Fil Kopiér mål dette drev, indtil Vælg Mål vælger en anden. %1</translation>
+        <translation>Valgt reparationsmål: Reparation, Diagnostik, Snapshots og Fil Kopiér mål dette drev, indtil Vælg Mål vælger en anden. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

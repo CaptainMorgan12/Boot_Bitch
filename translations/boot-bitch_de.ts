@@ -8433,7 +8433,7 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiter zu arb
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Verpflichtetes Reparaturziel. Reparatur, Diagnose, Snapshots und File Copy zielen auf dieses Laufwerk, bis Select Target ein anderes auswählt.</translation>
+        <translation>Ausgewähltes Reparaturziel. Reparatur, Diagnose, Snapshots und File Copy zielen auf dieses Laufwerk, bis Select Target ein anderes auswählt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9876,7 +9876,7 @@ Paket: %1
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Festgelegtes Ziel: keines</translation>
+        <translation>Ausgewähltes Ziel: keines</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11585,7 +11585,7 @@ Die vollständige Helferausgabe ist in Logs verfügbar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>Engagiertes Ziel: %1</translation>
+        <translation>Ausgewähltes Ziel: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15202,7 +15202,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>Engagiertes Reparaturziel: %1</translation>
+        <translation>Ausgewähltes Reparaturziel: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16233,7 +16233,7 @@ Der laufende Host wird unabhängig überprüft und vom privilegierten Helfer abg
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Engagiertes Reparaturziel: Reparatur, Diagnose, Snapshots und Dateikopie zielen auf dieses Laufwerk, bis Select Target ein anderes auswählt. %1</translation>
+        <translation>Ausgewähltes Reparaturziel: Reparatur, Diagnose, Snapshots und Dateikopie zielen auf dieses Laufwerk, bis Select Target ein anderes auswählt. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

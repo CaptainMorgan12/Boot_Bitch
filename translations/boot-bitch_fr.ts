@@ -8433,7 +8433,7 @@ Utilisez Reboot Now pour redémarrer immédiatement, ou Plus tard pour continuer
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Cible de réparation engagée. Réparer, Diagnostics, Snapshots et Copier un fichier cible ce lecteur jusqu&apos;à ce que Select Target en choisisse un autre.</translation>
+        <translation>Cible de réparation sélectionnée. Réparer, Diagnostics, Snapshots et Copier un fichier cible ce lecteur jusqu&apos;à ce que Select Target en choisisse un autre.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -9876,7 +9876,7 @@ Paquet: %1
         <location filename="../src/MainWindow.cpp" line="9916"/>
         <location filename="../src/MainWindow.cpp" line="19809"/>
         <source>Committed target: none</source>
-        <translation>Cible validée : aucune</translation>
+        <translation>Cible sélectionnée : aucune</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9922"/>
@@ -11585,7 +11585,7 @@ La sortie complète de l&apos;aide est disponible dans Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19810"/>
         <source>Committed target: %1</source>
-        <translation>Objectif engagé : %1</translation>
+        <translation>Cible sélectionnée : %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
@@ -15202,7 +15202,7 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>
         <source>Committed repair target: %1</source>
-        <translation>Cible de réparation engagée : %1</translation>
+        <translation>Cible de réparation sélectionnée : %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20000"/>
@@ -16233,7 +16233,7 @@ L&apos;hôte en course est revérifié et refusé par l&apos;assistant privilég
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Cible de réparation engagée: Réparation, Diagnostics, Snapshots et File Copy cible ce lecteur jusqu&apos;à ce que Select Target en choisi un autre. %1</translation>
+        <translation>Cible de réparation sélectionnée: Réparation, Diagnostics, Snapshots et File Copy cible ce lecteur jusqu&apos;à ce que Select Target en choisi un autre. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>
