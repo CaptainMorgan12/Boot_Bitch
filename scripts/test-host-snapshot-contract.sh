@@ -4264,17 +4264,23 @@ fi
 #     dir (every preserved-root copy carries the mountpoint) is a rollback
 #     artifact, NEVER a home store.  The A shape reproduces the TUXEDO
 #     target — @home + a home config + a MISSING home store + leftover
-#     <name>-rollback-* subvolumes — and the ladder must resolve ok/@home
-#     (the store-missing auto-enable state the create offers), never the
-#     false home-config-name-unknown.  The B control proves the
-#     discriminator: the SAME staging dirs + a REAL store under a
-#     contradicting name still fail closed (the agreement check survives
-#     the staging exclusion — the round-176 contradiction contract).
+#     <name>-rollback-* subvolumes whose `.snapshots` dirs are the EMPTY
+#     mountpoint artifacts — and the ladder must resolve ok/@home (the
+#     store-missing auto-enable state the create offers), never the false
+#     home-config-name-unknown.  The B control proves the discriminator:
+#     the SAME staging dirs + a REAL store under a contradicting name still
+#     fail closed (the agreement check survives the staging exclusion — the
+#     round-176 contradiction contract).  The C shape (the adversarial
+#     review's over-exclusion finding, the E8-4 never-silently-drop-a-store
+#     contract): a REAL nested store riding a preserved home-rollback copy
+#     (`@home-rollback-before-*/.snapshots/5/snapshot`) is NON-EMPTY, so it
+#     stays a candidate and must fail closed — never the false ok/@home
+#     that would auto-enable a SECOND store next to the surviving one.
 # ---------------------------------------------------------------------------
 rm -rf "$sandbox/top" "$sandbox/e84-root"
 mkdir -p "$sandbox/e84-root/etc/snapper/configs" \
          "$sandbox/top/@home" \
-         "$sandbox/top/@home-rollback-before-20261111-172438/.snapshots/1/snapshot" \
+         "$sandbox/top/@home-rollback-before-20261111-172438/.snapshots" \
          "$sandbox/top/@rollback-failed-20261107-131351/.snapshots"
 printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/e84-root/etc/snapper/configs/home"
 s234_code="$target_code
@@ -4300,6 +4306,20 @@ if grep -Fq 'STATE=ok' <<<"$s234_b"; then
     echo 'FAIL: Round 234 B — the ladder resolved ok through the contradicting store name' >&2
     exit 1
 fi
+# C (the review's over-exclusion finding): remove the B store, then give the
+# STAGING-named `.snapshots` real content — the preserved home-rollback's
+# store (the E8-4 class).  A non-empty staging-named store is a REAL store:
+# the ladder must fail closed with home-config-name-unknown, never the false
+# ok/@home that silently drops it.
+rm -rf "$sandbox/top/@homex"
+mkdir -p "$sandbox/top/@home-rollback-before-20261111-172438/.snapshots/5/snapshot"
+s234_c="$(run_target_snapshot_harness "$s234_code")"
+grep -Fq 'STATE=home-config-name-unknown' <<<"$s234_c" \
+    || { echo 'FAIL: Round 234 C — the real staging-named store was silently dropped (expected home-config-name-unknown)' >&2; printf '%s\n' "$s234_c" >&2; exit 1; }
+if grep -Fq 'STATE=ok' <<<"$s234_c"; then
+    echo 'FAIL: Round 234 C — the ladder resolved the false ok through the staging-named store' >&2
+    exit 1
+fi
 
 # ---------------------------------------------------------------------------
 # 10k2. Round 235 (the create-vs-capability divergence — the user's TUXEDO
@@ -4315,7 +4335,10 @@ fi
 #     (@ + @/.snapshots + @home + a home config + a MISSING home store +
 #     leftover staging subvolumes) in CREATE order (no preset) and resolves
 #     ok/@home — the pre-fix build yields home-config-name-unknown here, the
-#     capability order (the A2 arm) being the control.  The B control proves
+#     capability order (the A2 arm) being the control.  The staging dirs are
+#     the EMPTY mountpoint artifacts (the round-234 discrimination: a
+#     non-empty staging-named store is a REAL store and fails closed — see
+#     the Round 234 C arm).  The B control proves
 #     the discriminator survives: the root nested store + the staging dirs +
 #     a REAL store under a contradicting name still fail closed.  The C
 #     control drives the CREATE VERB on the genuinely unresolvable shape
@@ -4327,7 +4350,7 @@ mkdir -p "$sandbox/e85-root/etc/snapper/configs" \
          "$sandbox/top/@/etc" \
          "$sandbox/top/@/.snapshots/1/snapshot" \
          "$sandbox/top/@home" \
-         "$sandbox/top/@home-rollback-before-20261111-172438/.snapshots/1/snapshot" \
+         "$sandbox/top/@home-rollback-before-20261111-172438/.snapshots" \
          "$sandbox/top/@rollback-before-20261111-172438/.snapshots" \
          "$sandbox/top/@rollback-failed-20261107-131351/.snapshots"
 printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/etc/os-release"
@@ -4397,15 +4420,17 @@ fi
 # 10k2-E. Round 235 (the auto-enable route, behavioral): on the user's exact
 #     shape (the home config PRESENT, the store MISSING) the target create
 #     verb must reach the ONE CONFIRM and provision the sibling store + the
-#     fstab entry + the first snapshot — the root-enable parity.  The decline
-#     arm proves the CONFIRM is the gate: nothing is provisioned.
+#     fstab entry + the first snapshot — the root-enable parity.  The
+#     staging dirs are the EMPTY mountpoint artifacts (the round-234
+#     discrimination).  The decline arm proves the CONFIRM is the gate:
+#     nothing is provisioned.
 # ---------------------------------------------------------------------------
 rm -rf "$sandbox/r235-full-root" "$sandbox/r235-top" "$sandbox/session" "$sandbox/commands.log"
 mkdir -p "$sandbox/r235-full-root/etc/snapper/configs" \
          "$sandbox/r235-top/@/etc" \
          "$sandbox/r235-top/@/.snapshots/1/snapshot" \
          "$sandbox/r235-top/@home" \
-         "$sandbox/r235-top/@home-rollback-before-20261111-172438/.snapshots/1/snapshot" \
+         "$sandbox/r235-top/@home-rollback-before-20261111-172438/.snapshots" \
          "$sandbox/r235-top/@rollback-failed-20261107-131351/.snapshots"
 printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/r235-top/@/etc/os-release"
 printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/r235-full-root/etc/snapper/configs/home"

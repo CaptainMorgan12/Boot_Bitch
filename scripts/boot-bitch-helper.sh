@@ -46854,6 +46854,25 @@ home_scope_snapshot_feasible()
     return 0
 }
 
+# The adversarial-review over-exclusion finding (the E8-4 boundary): a
+# rollback-staging subvolume's nested `.snapshots` is a drop-safe rollback
+# ARTIFACT only when it is an EMPTY mountpoint dir (every preserved-root
+# copy carries the bare mountpoint; nothing rides it).  A staging-named
+# store that holds ANY entry is a REAL store preserved by a rollback (the
+# classic preserved home-rollback's nested store) — the enumeration must
+# keep it a candidate so the ladder's agreement check fails closed
+# (`home-config-name-unknown`) instead of silently dropping it (E8-4: a
+# silently dropped store flipped a false ok/@home and let the create
+# auto-enable a SECOND store next to the surviving one).
+snapshot_store_mountpoint_empty()
+{
+    local dir="${1:-}"
+    [[ -n "$dir" && -d "$dir" ]] || return 1
+    # Any entry at depth 1 (a snapshot id dir, info.xml, anything) proves a
+    # real store; the bare mountpoint dir lists nothing.
+    [[ -z "$(find "$dir" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null)" ]]
+}
+
 # Ladder step 1 (plan §1.2): the home store's own path names the home
 # subvolume — enumerate every `<name>/.snapshots` / `<name>/@.snapshots`
 # store on the mounted top level whose parent is a usable single-component
@@ -46894,7 +46913,15 @@ snapshot_home_store_names()
         # The anchored staging gate (the round-189 single truth, evidence-
         # only) excludes the family; a REAL store under a contradicting name
         # still fails closed through the same agreement check.
-        snapshot_rollback_staging_name_usable "$name" && continue
+        if snapshot_rollback_staging_name_usable "$name"; then
+            # The review's over-exclusion refinement (the E8-4
+            # never-silently-drop-a-store contract): the staging exclusion
+            # drops ONLY the empty mountpoint-dir artifact — a staging-named
+            # `.snapshots` holding ANY content is a REAL store preserved by
+            # a rollback, so it stays a contradicting-name candidate and the
+            # agreement check fails closed.
+            snapshot_store_mountpoint_empty "$base" && continue
+        fi
         printf '%s\n' "$name"
     done < <(find "$SNAPSHOT_TOP" -mindepth 2 -maxdepth 3 -type d \
         \( -name '@.snapshots' -o -name '.snapshots' \) -print 2>/dev/null | sort -u)

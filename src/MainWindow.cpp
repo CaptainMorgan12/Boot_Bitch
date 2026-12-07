@@ -15704,6 +15704,14 @@ void MainWindow::selectHostForMaintenance()
             m_lastShownDetailsPath.clear();
             m_lastShownDetailsInspectedPath.clear();
             m_deviceTree->clearSelection();
+            // The review's HM-exit finding: the selection clear is a NO-OP
+            // on this path — Host Maintenance entry already cleared the tree
+            // selection (showHostDetails()), so no selection-change re-render
+            // fires and the pane would keep showing the protected
+            // running-host card in ordinary repair-target mode.  Render the
+            // placeholder pane directly.  Display-only: no diagnostics run
+            // and no cache is touched.
+            clearDeviceDetailsPane();
         }
         return;
     }
