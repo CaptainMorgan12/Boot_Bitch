@@ -48469,6 +48469,18 @@ snapshot_home_store_names()
         # The root's own nested store is the root scope, never a home
         # candidate.
         [[ -n "${SNAPSHOT_ROOT_NAME:-}" && "$name" == "${SNAPSHOT_ROOT_NAME}" ]] && continue
+        # Round 234 (the staging-poison gate gap — the user's TUXEDO-target
+        # finding): a rollback-staging subvolume's nested `.snapshots`
+        # mountpoint dir (every preserved-root copy carries the mountpoint)
+        # is a rollback artifact, NEVER a home store.  Admitting it poisoned
+        # the ladder's agreement check — a target with @home + a home config
+        # + a MISSING home store + leftover <name>-rollback-* subvolumes
+        # resolved the false `home-config-name-unknown` instead of the
+        # auto-enable store-missing state, greying the target home create.
+        # The anchored staging gate (the round-189 single truth, evidence-
+        # only) excludes the family; a REAL store under a contradicting name
+        # still fails closed through the same agreement check.
+        snapshot_rollback_staging_name_usable "$name" && continue
         printf '%s\n' "$name"
     done < <(find "$SNAPSHOT_TOP" -mindepth 2 -maxdepth 3 -type d \
         \( -name '@.snapshots' -o -name '.snapshots' \) -print 2>/dev/null | sort -u)

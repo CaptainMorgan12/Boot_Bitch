@@ -4259,6 +4259,49 @@ if grep -Fq 'SNAPSHOT_INVENTORY_UNAVAILABLE_REASON' <<<"$e83_rows_ctl"; then
 fi
 
 # ---------------------------------------------------------------------------
+# 10k. Round 234 (the staging-poison gate gap — the user's TUXEDO-target
+#     finding): a rollback-staging subvolume's nested `.snapshots` mountpoint
+#     dir (every preserved-root copy carries the mountpoint) is a rollback
+#     artifact, NEVER a home store.  The A shape reproduces the TUXEDO
+#     target — @home + a home config + a MISSING home store + leftover
+#     <name>-rollback-* subvolumes — and the ladder must resolve ok/@home
+#     (the store-missing auto-enable state the create offers), never the
+#     false home-config-name-unknown.  The B control proves the
+#     discriminator: the SAME staging dirs + a REAL store under a
+#     contradicting name still fail closed (the agreement check survives
+#     the staging exclusion — the round-176 contradiction contract).
+# ---------------------------------------------------------------------------
+rm -rf "$sandbox/top" "$sandbox/e84-root"
+mkdir -p "$sandbox/e84-root/etc/snapper/configs" \
+         "$sandbox/top/@home" \
+         "$sandbox/top/@home-rollback-before-20261111-172438/.snapshots/1/snapshot" \
+         "$sandbox/top/@rollback-failed-20261107-131351/.snapshots"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/e84-root/etc/snapper/configs/home"
+s234_code="$target_code
+TARGET_ROOT=\"$sandbox/e84-root\";
+SNAPSHOT_TOP=\"$sandbox/top\"; SNAPSHOT_ROOT_NAME=@;
+FAKE_HOME_FSTAB=@home; FAKE_HOME_FSTAB_RC=0;
+snapshot_resolve_home_scope || true;
+printf 'STATE=%s NAME=%s\n' \"\${SNAPSHOT_HOME_STATE:-none}\" \"\${SNAPSHOT_HOME_NAME:-}\""
+s234_a="$(run_target_snapshot_harness "$s234_code")"
+grep -Fq 'STATE=ok NAME=@home' <<<"$s234_a" \
+    || { echo 'FAIL: Round 234 A — the staging subvolumes still poison the ladder (expected ok/@home)' >&2; printf '%s\n' "$s234_a" >&2; exit 1; }
+if grep -Fq 'home-config-name-unknown' <<<"$s234_a"; then
+    echo 'FAIL: Round 234 A — the ladder reported the false home-config-name-unknown through the staging-only top level' >&2
+    exit 1
+fi
+# B control: the same staging dirs + a REAL home store under a contradicting
+# name — the agreement check must still fail closed (never ok).
+mkdir -p "$sandbox/top/@homex/.snapshots/7/snapshot"
+s234_b="$(run_target_snapshot_harness "$s234_code")"
+grep -Fq 'STATE=home-config-name-unknown' <<<"$s234_b" \
+    || { echo 'FAIL: Round 234 B — the real contradicting store stopped failing closed' >&2; printf '%s\n' "$s234_b" >&2; exit 1; }
+if grep -Fq 'STATE=ok' <<<"$s234_b"; then
+    echo 'FAIL: Round 234 B — the ladder resolved ok through the contradicting store name' >&2
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
 # 11. Damaged-target reduced recovery report.  run_target_diagnostic must
 #     detect the damaged-but-recoverable Btrfs target (no /etc/os-release
 #     anywhere in the top-level tree, but an intact @.snapshots store) and emit
