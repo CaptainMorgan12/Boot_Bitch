@@ -3438,6 +3438,7 @@ const ReasonSpec kReasonSpecs[] = {
     // Round 79 (plan-boot-menu-reorder): the boot menu reorder refusals.
     { "grub-reorder-not-grub", QT_TRANSLATE_NOOP("MainWindow", "The boot menu reorder applies to a conventional GRUB menu only; this scope has %1 (no reorderable GRUB menu).") },
     { "grub-reorder-verify-mismatch", QT_TRANSLATE_NOOP("MainWindow", "The reordered GRUB configuration did not verify after the write; the previous configuration was restored.") },
+    { "grub-saved-entry-repointed", QT_TRANSLATE_NOOP("MainWindow", "grubenv saved_entry re-pointed from %1 to %2 (all other keys preserved).") },
     { "gpu-aborted", QT_TRANSLATE_NOOP("MainWindow", "The GPU driver repair was cancelled; no changes were made.") },
     { "gpu-blacklist-identical", QT_TRANSLATE_NOOP("MainWindow", "The conflicting module blacklist is already byte-identical.") },
     { "gpu-driver-unknown", QT_TRANSLATE_NOOP("MainWindow", "No expected GPU driver could be derived from hardware, package recommendations or the OEM flavour.") },
@@ -4675,6 +4676,7 @@ const MsgSpec kMsgSpecs[] = {
     { "rpm-file-ownership-mapping", QT_TRANSLATE_NOOP("MainWindow", "RPM file ownership mapping (rpm -qf, %1 missing files)") },
     { "rpm-package-file-verification", QT_TRANSLATE_NOOP("MainWindow", "RPM package file verification (rpm -Va --nofiledigest, read-only)") },
     { "set-fedora-grub2-default-bls", QT_TRANSLATE_NOOP("MainWindow", "Set Fedora GRUB2 default BLS entry (%1)") },
+    { "set-host-grub-saved-entry", QT_TRANSLATE_NOOP("MainWindow", "Re-point the running host's GRUB saved entry to %1") },
     { "set-one-boot-nomodeset", QT_TRANSLATE_NOOP("MainWindow", "Set one-boot nomodeset next_entry") },
     { "stage-confirmation-declined", QT_TRANSLATE_NOOP("MainWindow", "Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues") },
     { "syntax-check-openrc-init", QT_TRANSLATE_NOOP("MainWindow", "Syntax-check %1 OpenRC init script") },

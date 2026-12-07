@@ -31053,6 +31053,15 @@ diagnostic_repair_capabilities()
             printf 'Host default: unavailable|%s\n' "$host_reason"
         fi
         host_default_diagnostic_evidence || true
+        # The stale-saved_entry marker (read-only): when the host grubenv holds
+        # GRUB_DEFAULT=saved with a saved_entry naming no installed kernel (the
+        # shared classification the diagnostic WARNING uses), the host-default
+        # capability evidence names the stale state at a glance.  The Make
+        # Default action re-points the value; diagnostics never write.
+        marker="$(host_default_stale_saved_entry_marker || true)"
+        if [[ -n "$marker" ]]; then
+            printf 'Host default: stale-saved-entry=%s\n' "$marker"
+        fi
     fi
 
     # Snapshot rollback is available in BOTH scopes.  The running host keeps its
@@ -33459,6 +33468,43 @@ diagnostic_uki()
     echo "Uki decision: layout=$(efi_loader_layout_classification) esp_source=${esp_source:-unresolved} esp_fstype=${esp_fstype:-unresolved} ownership=${lead_ownership:-none} bootorder_lead=${bootorder_lead:-none}"
 }
 
+# Shared non-BLS GRUB saved_entry classification — the single grubenv-state
+# reader for the diagnostic verdict, the host-default capability marker and
+# the Make Default re-point (never a second divergent parser).  Prints one of
+#   stale\t<value>               GRUB_DEFAULT=saved + no installed kernel matches
+#   unmatched\t<value>\t<default> no installed kernel matches + GRUB_DEFAULT != saved
+#   resolved\t<value>\t<kver>     the value matches installed kernel <kver>
+# and nothing when the grubenv or the saved_entry is absent, or when the
+# Fedora/RHEL BLS layout decides the entry (its own paths).  Read-only.
+grubenv_saved_entry_classification()
+{
+    local grubenv saved_entry default_setting kver found=""
+    grubenv="$TARGET_ROOT$(grub_env_path)"
+    [[ -f "$grubenv" ]] || return 0
+    if grub2_layout_detected && [[ -d "$TARGET_ROOT/boot/loader/entries" ]]; then
+        return 0
+    fi
+    saved_entry="$(strings "$grubenv" 2>/dev/null | sed -nE 's/^saved_entry=(.*)$/\1/p' | head -n1 || true)"
+    [[ -n "$saved_entry" ]] || return 0
+    default_setting="$(sed -nE 's/^[[:space:]]*GRUB_DEFAULT[[:space:]]*=[[:space:]]*"?([^"#[:space:]]+)"?.*/\1/p' \
+        "$TARGET_ROOT/etc/default/grub" 2>/dev/null | head -n1 || true)"
+    while IFS= read -r kver; do
+        [[ -n "$kver" ]] || continue
+        if [[ "$saved_entry" == *"$kver"* ]]; then
+            found="$kver"
+            break
+        fi
+    done < <(installed_kernel_versions)
+    if [[ -n "$found" ]]; then
+        printf 'resolved\t%s\t%s\n' "$saved_entry" "$found"
+    elif [[ "$default_setting" == saved ]]; then
+        printf 'stale\t%s\n' "$saved_entry"
+    else
+        printf 'unmatched\t%s\t%s\n' "$saved_entry" "${default_setting:-unset}"
+    fi
+    return 0
+}
+
 # Read-only verdict for the GRUB saved entry.  With GRUB_DEFAULT=saved a
 # saved_entry that no longer resolves to an installed kernel makes GRUB stop at
 # the visible menu on the next fallback boot (and, with GRUB_ENABLE_CRYPTODISK,
@@ -33467,19 +33513,20 @@ diagnostic_uki()
 # evidence only: grubenv is never rewritten here.
 grubenv_saved_entry_evidence()
 {
-    local scope_label="target" grubenv saved_entry kver default_setting found=""
+    local scope_label="target" grubenv saved_entry default_setting
     local running_id="" first_id=""
+    local kind="" value="" extra=""
     (( RUNNING_HOST_MODE == 1 )) && scope_label="running host"
     grubenv="$TARGET_ROOT$(grub_env_path)"
     [[ -f "$grubenv" ]] || return 0
-    saved_entry="$(strings "$grubenv" 2>/dev/null | sed -nE 's/^saved_entry=(.*)$/\1/p' | head -n1 || true)"
-    default_setting="$(sed -nE 's/^[[:space:]]*GRUB_DEFAULT[[:space:]]*=[[:space:]]*"?([^"#[:space:]]+)"?.*/\1/p' \
-        "$TARGET_ROOT/etc/default/grub" 2>/dev/null | head -n1 || true)"
 
     # Fedora/RHEL BLS layout: saved_entry is the BLS filename id.  A missing or
     # stale id is a degraded default that GRUB silently replaces with the first
     # BLS entry, so the verdict names both the recorded and the effective entry.
     if grub2_layout_detected && [[ -d "$TARGET_ROOT/boot/loader/entries" ]]; then
+        saved_entry="$(strings "$grubenv" 2>/dev/null | sed -nE 's/^saved_entry=(.*)$/\1/p' | head -n1 || true)"
+        default_setting="$(sed -nE 's/^[[:space:]]*GRUB_DEFAULT[[:space:]]*=[[:space:]]*"?([^"#[:space:]]+)"?.*/\1/p' \
+            "$TARGET_ROOT/etc/default/grub" 2>/dev/null | head -n1 || true)"
         first_id="$(fedora_bls_newest_id 2>/dev/null || true)"
         if [[ -z "$saved_entry" ]]; then
             if [[ "$default_setting" == saved ]]; then
@@ -33506,22 +33553,23 @@ grubenv_saved_entry_evidence()
         return 0
     fi
 
-    [[ -n "$saved_entry" ]] || return 0
-    while IFS= read -r kver; do
-        [[ -n "$kver" ]] || continue
-        if [[ "$saved_entry" == *"$kver"* ]]; then
-            found="$kver"
-            break
-        fi
-    done < <(installed_kernel_versions)
-    if [[ -n "$found" ]]; then
-        printf 'PASS: grubenv saved_entry %s resolves to installed kernel %s.\n' "'$saved_entry'" "$found"
-    elif [[ "$default_setting" == saved ]]; then
-        printf 'WARNING: stale grubenv saved_entry %s does not match any installed kernel; GRUB_DEFAULT=saved will stop at the GRUB menu on the next %s fallback boot. This is read-only evidence; grubenv is not modified.\n' \
-            "'$saved_entry'" "$scope_label"
-    else
-        printf 'INFO: grubenv saved_entry %s does not match an installed kernel (GRUB_DEFAULT=%s).\n' \
-            "'$saved_entry'" "${default_setting:-unset}"
+    # Non-BLS GRUB shape: the shared classification decides the verdict (the
+    # same reader the host-default capability marker and the Make Default
+    # re-point consume — the output lines below stay byte-identical).
+    if IFS=$'\t' read -r kind value extra < <(grubenv_saved_entry_classification || true); then
+        case "$kind" in
+            resolved)
+                printf 'PASS: grubenv saved_entry %s resolves to installed kernel %s.\n' "'$value'" "$extra"
+                ;;
+            stale)
+                printf 'WARNING: stale grubenv saved_entry %s does not match any installed kernel; GRUB_DEFAULT=saved will stop at the GRUB menu on the next %s fallback boot. This is read-only evidence; grubenv is not modified.\n' \
+                    "'$value'" "$scope_label"
+                ;;
+            unmatched)
+                printf 'INFO: grubenv saved_entry %s does not match an installed kernel (GRUB_DEFAULT=%s).\n' \
+                    "'$value'" "${extra:-unset}"
+                ;;
+        esac
     fi
 }
 
@@ -35698,15 +35746,19 @@ boot_freeze_signature()
 {
     local boot_text="$1" boot_tail="$2" parts="" count=0
     [[ -n "$boot_tail" ]] || return 0
-    if printf '%s\n%s\n' "$boot_text" "$boot_tail" \
-        | grep -Ei 'NVKMS' | grep -Ei 'alloc' | grep -Eiq 'memory|GEM'; then
+    # The token chains end in grep -c (never grep -q): under the helper's
+    # `set -o pipefail` a `-q` last stage exits at its first match while the
+    # upstream greps are still streaming a multi-MB capture, dies on SIGPIPE
+    # and poisons the pipeline status, silently dropping the part.
+    if [[ $(printf '%s\n%s\n' "$boot_text" "$boot_tail" \
+            | grep -Ei 'NVKMS' | grep -Ei 'alloc' | grep -Eic 'memory|GEM') -gt 0 ]]; then
         parts="${parts:+$parts; }nvidia-drm NVKMS memory-allocation failure"
         count=$((count + 1))
     fi
-    if printf '%s\n%s\n' "$boot_text" "$boot_tail" \
-        | grep -Ei 'kwin|wayland|gnome-shell|mutter|sway|weston|wlroots|wayfire|hyprland|compositor' \
-        | grep -Ei 'gbm|egl' \
-        | grep -Eiq 'buffer|swapchain|alloc'; then
+    if [[ $(printf '%s\n%s\n' "$boot_text" "$boot_tail" \
+            | grep -Ei 'kwin|wayland|gnome-shell|mutter|sway|weston|wlroots|wayfire|hyprland|compositor' \
+            | grep -Ei 'gbm|egl' \
+            | grep -Eic 'buffer|swapchain|alloc') -gt 0 ]]; then
         parts="${parts:+$parts; }compositor EGL/GBM buffer-allocation failure"
         count=$((count + 1))
     fi
@@ -68199,6 +68251,130 @@ host_default_generic_apply()
     trap - EXIT
 }
 
+# ---------------------------------------------------------------------------
+# The stale-saved_entry marker and re-point (the user's "re-point during make
+# primary" ruling).  The host grubenv saved_entry that names no installed
+# kernel while GRUB_DEFAULT=saved (the shared classification the diagnostic
+# WARNING uses) is surfaced on the host-default capability evidence as a
+# read-only marker, and the Make Default action re-points it to the running
+# kernel's resolved menuentry id through the guarded grubenv write (the
+# round-72/Fedora default-entry pattern: only saved_entry is written, every
+# other key must survive, the read-back must name the target, and any failure
+# restores the pre-write block byte-identically).
+# ---------------------------------------------------------------------------
+
+# The host-default capability marker value: the stale saved_entry (empty when
+# none).  Read-only; consumes the shared classification, never a second read.
+host_default_stale_saved_entry_marker()
+{
+    local kind="" value=""
+    if IFS=$'\t' read -r kind value _ < <(grubenv_saved_entry_classification || true); then
+        [[ "$kind" == stale ]] && printf '%s\n' "$value"
+    fi
+    return 0
+}
+
+# The stale-saved_entry re-point availability: `available|<menu-id>` or
+# `host-repoint-unavailable|<reason>`.  The write is evidence-gated exactly
+# like the round-72 switch: a valid 1024-byte GRUB environment block, the
+# host's own grubenv editor, and the running kernel's menuentry id resolved
+# from the host's grub.cfg (GRUB_DEFAULT=saved is already proven by the stale
+# classification itself).
+host_default_saved_entry_repoint_availability()
+{
+    local menu_id=""
+    grub_env_block_valid \
+        || { printf 'host-repoint-unavailable|reason:invalid-grubenv\n'; return 1; }
+    grub_editenv_tool >/dev/null 2>&1 \
+        || { printf 'host-repoint-unavailable|reason:no-grub-editenv\n'; return 1; }
+    menu_id="$(grub_menuentry_id_for_kernel "$(running_kernel_version)" 2>/dev/null || true)"
+    [[ -n "$menu_id" ]] \
+        || { printf 'host-repoint-unavailable|reason:no-menu-entry|param:%s\n' "$(running_kernel_version)"; return 1; }
+    printf 'available|%s\n' "$menu_id"
+}
+
+# The stale-saved_entry re-point CONFIRM (the M-class rule): Make Default's
+# re-point asks through the round-134 channel BEFORE the first mutation,
+# naming the from→to (the stale saved_entry value and the running kernel's
+# resolved menuentry id).  Only an explicit y/Y/yes proceeds; a
+# decline/expiry leaves the grubenv untouched while the primary default
+# action still runs (a per-action decline, never a session abort).  Without
+# an interactive channel (a direct CLI drive) the verb is itself the
+# explicit intent (the round-134 no-channel rule).
+host_default_saved_entry_repoint_confirm()
+{
+    local stale="$1" target="$2" prompt_text
+    shell_interactive_ready || return 0
+    prompt_text="CONFIRM RE-POINT STALE GRUB SAVED ENTRY"$'\n'
+    prompt_text+="Scope: the running host"$'\n'
+    prompt_text+="Make Default will re-point the stale GRUB saved_entry '${stale}' — it names no installed kernel, so the GRUB fallback menu would stop at the menu on the next fallback boot — to the running kernel's menu entry '${target}'."$'\n'
+    prompt_text+="Only saved_entry is written; every other GRUB environment key is preserved, and any failure restores the previous grubenv byte-identically."$'\n'
+    prompt_text+="Answer: type y or yes to re-point the saved entry as part of Make Default; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to leave the grubenv unchanged while the default entry action still runs."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# The guarded stale-saved_entry re-point write (the Fedora default-entry
+# pattern): only saved_entry is written through the host's own grub-editenv;
+# every other grubenv key must survive and the read-back must name the target
+# menuentry id.  Idempotent: an already-correct saved_entry performs zero
+# writes.  Any failure restores the pre-write grubenv byte-identically and
+# fails loudly.  Records the machine outcome in HOST_REPOINT_OUTCOME
+# (`repoint-changed|saved_entry=<id>` / `repoint-unchanged|saved_entry=<id>`).
+host_default_saved_entry_repoint_ensure()
+{
+    local stale="$1" grubenv editenv menu_id current
+    local backup before_sha keys_before keys_after
+    HOST_REPOINT_OUTCOME=""
+    [[ -n "$stale" ]] || return 1
+    grubenv="$(grub_env_path)"
+    editenv="$(grub_editenv_tool)"
+    menu_id="$(grub_menuentry_id_for_kernel "$(running_kernel_version)" 2>/dev/null || true)"
+    [[ -n "$menu_id" ]] || return 1
+    current="$(fedora_default_grubenv_saved_entry "$TARGET_ROOT$grubenv")"
+    if [[ -n "$current" && "$current" == "$menu_id" ]]; then
+        log "Host default entry: grubenv saved_entry='$current' resolves=yes target='$menu_id' action=unchanged" | tee -a "$SESSION_LOG"
+        HOST_REPOINT_OUTCOME="repoint-unchanged|saved_entry=$current"
+        return 0
+    fi
+    log "Host default entry: grubenv saved_entry='${current:-unset}' resolves=no target='$menu_id' action=repoint" | tee -a "$SESSION_LOG"
+    backup="$SESSION_DIR/host-default-stale-grubenv-before"
+    cp -a -- "$TARGET_ROOT$grubenv" "$backup" \
+        || fail "Unable to back up grubenv before re-pointing the stale saved entry."
+    before_sha="$(repair_file_fingerprint "$TARGET_ROOT$grubenv")"
+    keys_before="$(grubenv_keys_except_saved_entry "$TARGET_ROOT$grubenv")"
+    run_chroot_try "$(msg set-host-grub-saved-entry "$menu_id")" \
+        "$editenv" "$grubenv" set "saved_entry=$menu_id"
+    if (( CHROOT_TRY_RC != 0 )); then
+        if fedora_default_restore_grubenv "$backup" "$grubenv" "$before_sha"; then
+            fail "The GRUB environment editor could not re-point saved_entry to $menu_id; the previous grubenv was restored byte-identical."
+        fi
+        fail "The GRUB environment editor could not re-point saved_entry to $menu_id and the grubenv restore could not be proven."
+    fi
+    current="$(fedora_default_grubenv_saved_entry "$TARGET_ROOT$grubenv")"
+    keys_after="$(grubenv_keys_except_saved_entry "$TARGET_ROOT$grubenv")"
+    if [[ "$current" != "$menu_id" ]]; then
+        if fedora_default_restore_grubenv "$backup" "$grubenv" "$before_sha"; then
+            fail "grubenv read-back names '${current:-unset}' instead of $menu_id; the previous grubenv was restored byte-identical."
+        fi
+        fail "grubenv read-back names '${current:-unset}' instead of $menu_id and the restore could not be proven."
+    fi
+    if [[ "$keys_before" != "$keys_after" ]]; then
+        if fedora_default_restore_grubenv "$backup" "$grubenv" "$before_sha"; then
+            fail "re-pointing saved_entry changed another grubenv key; the previous grubenv was restored byte-identical."
+        fi
+        fail "re-pointing saved_entry changed another grubenv key and the restore could not be proven."
+    fi
+    log "Host default entry: grubenv keys other than saved_entry preserved (sha256 ${before_sha:0:12}…)." | tee -a "$SESSION_LOG"
+    HOST_REPOINT_OUTCOME="repoint-changed|saved_entry=$menu_id"
+    return 0
+}
+
 # host-default entry point: ensure exactly one running-host default entry
 # (verified TUXEDO UKI, canonical vendor GRUB loader, or Fedora BLS grubenv
 # saved_entry), promote it and reconcile labels/duplicates while proving the
@@ -68209,6 +68385,8 @@ run_host_default()
 {
     local raw_disk="$1" raw_root="$2" pre reason
     local layout_state candidate nvram_map
+    local avail="" repoint_words=""
+    HOST_REPOINT_OUTCOME=""
 
     CURRENT_STAGE="host default EFI entry"
     RUNNING_HOST_MODE=1
@@ -68234,6 +68412,38 @@ run_host_default()
 
     if ! reason="$(host_default_unavailable_reason)"; then
         fail "Host default selection is not available: $reason."
+    fi
+
+    # The stale-saved_entry re-point (the "re-point during make primary"
+    # ruling): when the running host's grubenv saved_entry is stale
+    # (GRUB_DEFAULT=saved + the value names no installed kernel), the Make
+    # Default action re-points saved_entry to the running kernel's resolved
+    # menuentry id — the guarded round-72/Fedora default-entry write.  The
+    # read-only probe and the from→to CONFIRM run BEFORE the first mutation;
+    # the write runs after the primary transaction succeeds.
+    HOST_REPOINT_STALE="$(host_default_stale_saved_entry_marker || true)"
+    HOST_REPOINT_STATE="none"
+    HOST_REPOINT_TARGET=""
+    if [[ -n "$HOST_REPOINT_STALE" ]]; then
+        if avail="$(host_default_saved_entry_repoint_availability 2>/dev/null || true)" \
+            && [[ "$avail" == available\|* ]]; then
+            HOST_REPOINT_TARGET="${avail#available|}"
+            if host_default_saved_entry_repoint_confirm "$HOST_REPOINT_STALE" "$HOST_REPOINT_TARGET"; then
+                HOST_REPOINT_STATE="confirmed"
+            else
+                HOST_REPOINT_STATE="declined"
+                log "Host default entry: the stale grubenv saved_entry '$HOST_REPOINT_STALE' was not re-pointed (user declined); the default entry action still runs." | tee -a "$SESSION_LOG"
+            fi
+        else
+            HOST_REPOINT_STATE="unavailable"
+            case "${avail#*reason:}" in
+                invalid-grubenv*) repoint_words="the GRUB environment block is not a valid block" ;;
+                no-grub-editenv*) repoint_words="the running host lacks the GRUB environment editor" ;;
+                no-menu-entry*) repoint_words="the running kernel has no resolved GRUB menu entry" ;;
+                *) repoint_words="the re-point could not be proven" ;;
+            esac
+            log "Host default entry: the stale grubenv saved_entry '$HOST_REPOINT_STALE' was not re-pointed ($repoint_words); the default entry action still runs." | tee -a "$SESSION_LOG"
+        fi
     fi
 
     pre="$SESSION_DIR/efi-nvram-host-default-before.txt"
@@ -68266,11 +68476,24 @@ run_host_default()
         fi
     fi
 
+    # The guarded re-point write (after the primary default transaction
+    # succeeded; a write failure restores the grubenv byte-identically and
+    # fails the request loudly — the Fedora default-entry discipline).  The
+    # outcome lands in HOST_REPOINT_OUTCOME (the ensure records it).
+    if [[ "$HOST_REPOINT_STATE" == confirmed ]]; then
+        host_default_saved_entry_repoint_ensure "$HOST_REPOINT_STALE"
+    fi
+
     # The pre-change NVRAM capture is the proof: an identical firmware state
     # after all reconciliation means BootOrder, labels and registrations
-    # already matched what the operation would have written.
+    # already matched what the operation would have written.  A re-pointed
+    # grubenv is a real change and must never report `unchanged`.
     if [[ -s "$pre" ]] && cmp -s "$pre" <(efibootmgr -v 2>/dev/null || true); then
-        repair_change_status host-default "unchanged|$(reason host-default-already-correct)"
+        if [[ "${HOST_REPOINT_OUTCOME:-}" == repoint-changed* ]]; then
+            repair_change_status host-default "changed|$(reason grub-saved-entry-repointed "$HOST_REPOINT_STALE" "$HOST_REPOINT_TARGET")"
+        else
+            repair_change_status host-default "unchanged|$(reason host-default-already-correct)"
+        fi
     else
         repair_change_status host-default changed
     fi

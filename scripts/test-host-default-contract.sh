@@ -28,6 +28,10 @@ for fn in host_secure_boot_state host_uki_signature_verified host_uki_file_path 
     fedora_bls_entry_exists fedora_default_entry_target_id \
     fedora_default_entry_unavailable_reason fedora_default_entry_ensure \
     grubenv_keys_except_saved_entry grubenv_saved_entry_evidence \
+    grubenv_saved_entry_classification host_default_stale_saved_entry_marker \
+    host_default_saved_entry_repoint_availability \
+    host_default_saved_entry_repoint_confirm \
+    host_default_saved_entry_repoint_ensure \
     host_default_write_state host_default_created_id host_default_rollback \
     host_default_verify_preserved_ids run_host_default_uki_body \
     host_default_uki_apply efi_label_updater_path \
@@ -145,6 +149,22 @@ grep -Fq 'cmp -s "$pre" <(efibootmgr -v 2>/dev/null || true)' <<<"$run_default_b
     || fail_test 'run_host_default lost the pre/post NVRAM comparison'
 grep -Fq 'host_default_uki_apply' <<<"$run_default_body" \
     || fail_test 'run_host_default does not run the rollback transaction wrapper'
+# The stale-saved_entry marker sits on the host-default capability evidence,
+# and the re-point rides the Make Default action: the read-only probe and the
+# from->to CONFIRM precede the first mutation, the guarded write follows the
+# primary transaction, and the final status folds the re-point outcome.
+grep -Fq 'Host default: stale-saved-entry=' <<<"$(sed -n '/^diagnostic_repair_capabilities()/,/^}/p' "$HELPER")" \
+    || fail_test 'diagnostic_repair_capabilities does not emit the stale-saved-entry marker'
+grep -Fq 'host_default_stale_saved_entry_marker' <<<"$run_default_body" \
+    || fail_test 'run_host_default does not probe the stale-saved-entry marker'
+grep -Fq 'host_default_saved_entry_repoint_availability' <<<"$run_default_body" \
+    || fail_test 'run_host_default does not probe the re-point availability'
+grep -Fq 'host_default_saved_entry_repoint_confirm' <<<"$run_default_body" \
+    || fail_test 'run_host_default does not CONFIRM the re-point before the first mutation'
+grep -Fq 'host_default_saved_entry_repoint_ensure' <<<"$run_default_body" \
+    || fail_test 'run_host_default does not run the guarded re-point write'
+grep -Fq 'grub-saved-entry-repointed' <<<"$run_default_body" \
+    || fail_test 'run_host_default does not fold the re-point into the change status'
 
 # ---------------------------------------------------------------------------
 # Fixture harness: stub efibootmgr/objcopy and the host/ESP probes.
@@ -1863,5 +1883,236 @@ grep -Fq 'msg:fedora-default-set|param:machine-0-rescue|param:no|param:machine-6
     || fail_test 'F9 did not treat the rescue entry as a stale default'
 grep -q '^saved_entry=machine-6.8.0-300.fc44.x86_64$' "$TARGET_ROOT/boot/grub2/grubenv" \
     || fail_test 'F9 did not set the running-kernel saved_entry'
+
+# ---------------------------------------------------------------------------
+# RS1 (the stale-saved_entry marker A/B): the host-default capability evidence
+# carries the read-only `stale-saved-entry=<value>` marker when the host
+# grubenv holds GRUB_DEFAULT=saved with a saved_entry naming no installed
+# kernel (the diagnostic's WARNING shape), and omits it when the value
+# resolves or GRUB_DEFAULT is not `saved`.
+# ---------------------------------------------------------------------------
+reset_fixture
+mkdir -p "$TARGET_ROOT/etc/default" "$TARGET_ROOT/boot/grub"
+printf 'GRUB_DEFAULT=saved\n' > "$TARGET_ROOT/etc/default/grub"
+{
+    printf '# GRUB Environment Block\n'
+    printf 'saved_entry=TUXEDO OS GNU/Linux\n'
+} > "$TARGET_ROOT/boot/grub/grubenv"
+truncate -s 1024 "$TARGET_ROOT/boot/grub/grubenv"
+rs_caps="$(
+    filesystem_scope_resolve() { :; }
+    filesystem_scope_tools() { :; }
+    diagnostic_repair_capabilities
+)"
+grep -Fqx 'Host default: stale-saved-entry=TUXEDO OS GNU/Linux' <<<"$rs_caps" \
+    || fail_test 'RS1 the stale grubenv did not surface the stale-saved-entry marker'
+grep -q '^saved_entry=TUXEDO OS GNU/Linux$' "$TARGET_ROOT/boot/grub/grubenv" \
+    || fail_test 'RS1 the marker emission mutated the grubenv'
+
+# B1: the value resolves to an installed kernel -> no marker.
+{
+    printf '# GRUB Environment Block\n'
+    printf 'saved_entry=gnulinux-%s-advanced-1234\n' "$DEFAULT_UKI_UNAME"
+} > "$TARGET_ROOT/boot/grub/grubenv"
+truncate -s 1024 "$TARGET_ROOT/boot/grub/grubenv"
+rs_caps="$(
+    filesystem_scope_resolve() { :; }
+    filesystem_scope_tools() { :; }
+    diagnostic_repair_capabilities
+)"
+if grep -Fq 'Host default: stale-saved-entry=' <<<"$rs_caps"; then
+    fail_test 'RS1 a resolving saved_entry still carried the stale marker'
+fi
+
+# B2: GRUB_DEFAULT is not `saved` -> no marker.
+{
+    printf '# GRUB Environment Block\n'
+    printf 'saved_entry=TUXEDO OS GNU/Linux\n'
+} > "$TARGET_ROOT/boot/grub/grubenv"
+truncate -s 1024 "$TARGET_ROOT/boot/grub/grubenv"
+printf 'GRUB_DEFAULT=0\n' > "$TARGET_ROOT/etc/default/grub"
+rs_caps="$(
+    filesystem_scope_resolve() { :; }
+    filesystem_scope_tools() { :; }
+    diagnostic_repair_capabilities
+)"
+if grep -Fq 'Host default: stale-saved-entry=' <<<"$rs_caps"; then
+    fail_test 'RS1 a non-saved GRUB_DEFAULT still carried the stale marker'
+fi
+
+# The TUXEDO-shape host GRUB fixture for the re-point: an already-correct
+# firmware state (so the grubenv is the only real change), a stale saved_entry
+# naming a removed kernel, the running kernel's menuentry in grub.cfg and the
+# host's own grub-env editor.
+reset_host_grub_repoint_fixture()
+{
+    reset_fixture
+    EFI_TEST_RUNNING_KERNEL="$DEFAULT_UKI_UNAME"
+    mkdir -p "$TARGET_ROOT/etc/default" "$TARGET_ROOT/boot/grub" "$TARGET_ROOT/usr/bin"
+    printf 'GRUB_DEFAULT=saved\n' > "$TARGET_ROOT/etc/default/grub"
+    cat > "$TARGET_ROOT/boot/grub/grub.cfg" <<EOF
+menuentry 'TUXEDO OS GNU/Linux, with TUXEDO 7.1.8.2' --class tuxedo {
+    linux /vmlinuz-7.1.8.2-tuxedo-amd64
+}
+menuentry 'TUXEDO OS GNU/Linux, with TUXEDO $DEFAULT_UKI_UNAME' --class tuxedo {
+    linux /vmlinuz-$DEFAULT_UKI_UNAME
+}
+EOF
+    {
+        printf '# GRUB Environment Block\n'
+        printf 'saved_entry=gnulinux-7.1.8.2-tuxedo-amd64-advanced-1234\n'
+        printf 'menu_auto_hide=1\n'
+        printf 'boot_success=1\n'
+    } > "$TARGET_ROOT/boot/grub/grubenv"
+    truncate -s 1024 "$TARGET_ROOT/boot/grub/grubenv"
+    printf '#!/bin/sh\n' > "$TARGET_ROOT/usr/bin/grub-editenv"
+    chmod +x "$TARGET_ROOT/usr/bin/grub-editenv"
+    cat > "$EFI_TEST_STATE" <<EOF
+BootCurrent: 0009
+BootOrder: 0009,0002,0001
+Boot0001* tuxedo HD(1,GPT,$FOREIGN_PARTUUID,0x1000,0x200000)/\\EFI\\tuxedo\\shimx64.efi
+Boot0002* UEFI OS TestModel HD(1,GPT,$HOST_PARTUUID,0x1000,0x200000)/\\EFI\\BOOT\\BOOTX64.EFI
+Boot0009* TUXEDO UKI TestModel HD(1,GPT,$HOST_PARTUUID,0x1000,0x200000)/\\EFI\\BOOT\\TUX.EFI
+EOF
+    EFI_TEST_EDITENV_FAIL=0
+    EFI_TEST_EDITENV_CALLS="$WORK_ROOT/host-grub-editenv.calls"
+    : > "$EFI_TEST_EDITENV_CALLS"
+    : > "$EFI_TEST_CALLS"
+}
+
+# ---------------------------------------------------------------------------
+# RS2 (the stale->re-pointed A/B): Make Default re-points the stale saved_entry
+# to the running kernel's resolved menuentry id — only saved_entry written,
+# every other grubenv key preserved, the read-back named, the evidence lines
+# emitted and the change status folded into host-default.
+# ---------------------------------------------------------------------------
+reset_host_grub_repoint_fixture
+cp -a -- "$EFI_TEST_STATE" "$WORK_ROOT/rs2-nvram-before.txt"
+if ! ( run_host_default /dev/fakenvme /dev/fakeroot ) > "$WORK_ROOT/rs2.out" 2>&1; then
+    cat "$WORK_ROOT/rs2.out" >&2
+    fail_test 'RS2 run_host_default failed'
+fi
+grep -q '^saved_entry=TUXEDO OS GNU/Linux, with TUXEDO 6.8.2-tuxedo-amd64$' "$TARGET_ROOT/boot/grub/grubenv" \
+    || fail_test 'RS2 did not re-point saved_entry to the running kernel menu entry'
+for key in 'menu_auto_hide=1' 'boot_success=1'; do
+    grep -q "^${key}$" "$TARGET_ROOT/boot/grub/grubenv" \
+        || fail_test "RS2 grubenv key was not preserved: $key"
+done
+grep -Fq "Host default entry: grubenv saved_entry='gnulinux-7.1.8.2-tuxedo-amd64-advanced-1234' resolves=no target='TUXEDO OS GNU/Linux, with TUXEDO 6.8.2-tuxedo-amd64' action=repoint" "$WORK_ROOT/rs2.out" \
+    || fail_test 'RS2 did not report the stale-to-target transition'
+grep -Fq 'Host default entry: grubenv keys other than saved_entry preserved (sha256 ' "$WORK_ROOT/rs2.out" \
+    || fail_test 'RS2 did not report the preserved-keys proof'
+grep -Fq 'Repair change status host-default: changed|reason:grub-saved-entry-repointed|param:gnulinux-7.1.8.2-tuxedo-amd64-advanced-1234|param:TUXEDO OS GNU/Linux, with TUXEDO 6.8.2-tuxedo-amd64' "$WORK_ROOT/rs2.out" \
+    || fail_test 'RS2 change status does not fold the re-point'
+[[ "$(grep -c '^Repair change status ' "$WORK_ROOT/rs2.out" || true)" -eq 1 ]] \
+    || fail_test 'RS2 did not emit exactly one change status line'
+grep -Fq ' set saved_entry=TUXEDO OS GNU/Linux, with TUXEDO 6.8.2-tuxedo-amd64' "$EFI_TEST_EDITENV_CALLS" \
+    || fail_test 'RS2 did not write only saved_entry through grub-editenv'
+[[ "$(wc -l < "$EFI_TEST_EDITENV_CALLS" | tr -d '[:space:]')" -eq 1 ]] \
+    || fail_test 'RS2 issued more than the single saved_entry write'
+cmp -s "$WORK_ROOT/rs2-nvram-before.txt" "$EFI_TEST_STATE" \
+    || fail_test 'RS2 changed the already-correct firmware state'
+
+# ---------------------------------------------------------------------------
+# RS3 (the write-failure restore): a failing grub-env editor write restores
+# the pre-write grubenv byte-identically and fails the request loudly with no
+# change status (the Fedora F5 discipline).
+# ---------------------------------------------------------------------------
+reset_host_grub_repoint_fixture
+cp -a -- "$TARGET_ROOT/boot/grub/grubenv" "$WORK_ROOT/rs3-before.txt"
+EFI_TEST_EDITENV_FAIL=1
+if ( run_host_default /dev/fakenvme /dev/fakeroot ) > "$WORK_ROOT/rs3.out" 2>&1; then
+    cat "$WORK_ROOT/rs3.out" >&2
+    fail_test 'RS3 accepted a failing re-point write'
+fi
+grep -Fq 'the previous grubenv was restored byte-identical' "$WORK_ROOT/rs3.out" \
+    || fail_test 'RS3 did not report the grubenv rollback'
+cmp -s "$WORK_ROOT/rs3-before.txt" "$TARGET_ROOT/boot/grub/grubenv" \
+    || fail_test 'RS3 rollback was not byte-identical'
+[[ "$(grep -c '^Repair change status ' "$WORK_ROOT/rs3.out" || true)" -eq 0 ]] \
+    || fail_test 'RS3 emitted a change status after the failed re-point'
+
+# ---------------------------------------------------------------------------
+# RS4 (the CONFIRM shapes): the from->to CONFIRM fires through the interactive
+# channel; a decline leaves the grubenv untouched while the default entry
+# action still runs, an accept drives the guarded write.
+# ---------------------------------------------------------------------------
+reset_host_grub_repoint_fixture
+if ! (
+    shell_interactive_ready() { return 0; }
+    helper_menu_prompt()
+    {
+        printf '%s\n' "$1" > "$WORK_ROOT/rs4-prompt.txt"
+        HELPER_MENU_ANSWER="${EFI_TEST_MENU_ANSWER:-}"
+        case "$HELPER_MENU_ANSWER" in
+            y|Y|yes) return 0 ;;
+            *) return 1 ;;
+        esac
+    }
+    EFI_TEST_MENU_ANSWER=n
+    run_host_default /dev/fakenvme /dev/fakeroot
+) > "$WORK_ROOT/rs4.out" 2>&1; then
+    cat "$WORK_ROOT/rs4.out" >&2
+    fail_test 'RS4 decline run failed'
+fi
+grep -Fq 'CONFIRM RE-POINT STALE GRUB SAVED ENTRY' "$WORK_ROOT/rs4-prompt.txt" \
+    || fail_test 'RS4 decline did not fire the re-point CONFIRM'
+grep -Fq 'gnulinux-7.1.8.2-tuxedo-amd64-advanced-1234' "$WORK_ROOT/rs4-prompt.txt" \
+    || fail_test 'RS4 CONFIRM did not name the stale value (the from)'
+grep -Fq "TUXEDO OS GNU/Linux, with TUXEDO $DEFAULT_UKI_UNAME" "$WORK_ROOT/rs4-prompt.txt" \
+    || fail_test 'RS4 CONFIRM did not name the target menu entry (the to)'
+grep -Fq 'was not re-pointed (user declined); the default entry action still runs.' "$WORK_ROOT/rs4.out" \
+    || fail_test 'RS4 decline was not reported honestly'
+[[ ! -s "$EFI_TEST_EDITENV_CALLS" ]] \
+    || fail_test 'RS4 decline wrote the grubenv'
+grep -q '^saved_entry=gnulinux-7.1.8.2' "$TARGET_ROOT/boot/grub/grubenv" \
+    || fail_test 'RS4 decline changed the stale saved_entry'
+grep -Fq 'Repair change status host-default: unchanged' "$WORK_ROOT/rs4.out" \
+    || fail_test 'RS4 decline changed the default entry status'
+
+reset_host_grub_repoint_fixture
+if ! (
+    shell_interactive_ready() { return 0; }
+    helper_menu_prompt()
+    {
+        printf '%s\n' "$1" > "$WORK_ROOT/rs4b-prompt.txt"
+        HELPER_MENU_ANSWER="${EFI_TEST_MENU_ANSWER:-}"
+        case "$HELPER_MENU_ANSWER" in
+            y|Y|yes) return 0 ;;
+            *) return 1 ;;
+        esac
+    }
+    EFI_TEST_MENU_ANSWER=y
+    run_host_default /dev/fakenvme /dev/fakeroot
+) > "$WORK_ROOT/rs4b.out" 2>&1; then
+    cat "$WORK_ROOT/rs4b.out" >&2
+    fail_test 'RS4 accept run failed'
+fi
+grep -Fq 'CONFIRM RE-POINT STALE GRUB SAVED ENTRY' "$WORK_ROOT/rs4b-prompt.txt" \
+    || fail_test 'RS4 accept did not fire the re-point CONFIRM'
+grep -Fq 'Repair change status host-default: changed|reason:grub-saved-entry-repointed' "$WORK_ROOT/rs4b.out" \
+    || fail_test 'RS4 accept did not apply the re-point'
+grep -q '^saved_entry=TUXEDO OS GNU/Linux, with TUXEDO ' "$TARGET_ROOT/boot/grub/grubenv" \
+    || fail_test 'RS4 accept did not re-point the saved_entry'
+
+# ---------------------------------------------------------------------------
+# RS5 (the unavailable gate): a stale saved_entry without the host grub-env
+# editor is reported honestly — the default entry action still runs and the
+# grubenv is never touched.
+# ---------------------------------------------------------------------------
+reset_host_grub_repoint_fixture
+rm -f -- "$TARGET_ROOT/usr/bin/grub-editenv"
+if ! ( run_host_default /dev/fakenvme /dev/fakeroot ) > "$WORK_ROOT/rs5.out" 2>&1; then
+    cat "$WORK_ROOT/rs5.out" >&2
+    fail_test 'RS5 run_host_default failed'
+fi
+grep -Fq 'was not re-pointed (the running host lacks the GRUB environment editor); the default entry action still runs.' "$WORK_ROOT/rs5.out" \
+    || fail_test 'RS5 did not name the unavailable re-point'
+[[ ! -s "$EFI_TEST_EDITENV_CALLS" ]] \
+    || fail_test 'RS5 wrote the grubenv without the editor'
+grep -q '^saved_entry=gnulinux-7.1.8.2' "$TARGET_ROOT/boot/grub/grubenv" \
+    || fail_test 'RS5 changed the stale saved_entry'
+grep -Fq 'Repair change status host-default: unchanged' "$WORK_ROOT/rs5.out" \
+    || fail_test 'RS5 changed the default entry status'
 
 echo "PASS: running-host TUXEDO UKI default contract is wired and fail-closed."

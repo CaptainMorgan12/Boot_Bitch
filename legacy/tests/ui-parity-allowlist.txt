@@ -614,6 +614,7 @@ Partition
 Preview File Copy
 Protected running-system storage
 Re-probe the available repair capabilities.
+Re-point the running host's GRUB saved entry to %1
 Re-scan connected storage and repair targets.
 Read or edit the selected target configuration file.
 Read recent boot error-priority journal entries.
@@ -1553,6 +1554,7 @@ grub2-install is not installed in the target.
 grub2-mkconfig is not installed in the target.
 grubenv is already byte-identical; no nomodeset one-boot entry was written.
 grubenv saved_entry already names the running kernel BLS entry %1.
+grubenv saved_entry re-pointed from %1 to %2 (all other keys preserved).
 grubenv saved_entry set to %1 (all other keys preserved).
 iPXE/WebFAI EFI loader is absent on selected system ESP; no recovery firmware entry was created.
 iPXE/WebFAI EFI loader is present on the selected system ESP, but firmware variables are not writable; no recovery firmware entry was created.

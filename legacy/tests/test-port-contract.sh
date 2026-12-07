@@ -152,6 +152,11 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # completion + the round-81 survivor-safe sweep loops)
 # inventory mapfile sites, the anchor/token loops and the GRUB_DEFAULT
 # saved-entry reconciliation reads); no other audited count changed.
+# the 2026-12-07 freeze-signature round: legacy_sed_ext 181 -> 183 and
+# sed -nE 128 -> 130 — the port regeneration picked up the pre-round drift in
+# the modern tree (the duplicated grubenv saved-entry/GRUB_DEFAULT reader from
+# another round's in-flight work; reported, not fixed here); no other audited
+# count changed.
 # round 82: array [@] expansions 1204 -> 1217, mapfile call sites +109 -> +110
 # and legacy_readarray shim +109 -> +110 (the stale-evidence removal-plan fix —
 # the fresh grouped-package re-derivation loops, the removal-lineage predicate
@@ -235,7 +240,7 @@ for rule in \
     'legacy PID-compat rewrite sites +5' \
     'mapfile call sites +110' \
     'sed -i -E +12' \
-    'sed -nE +128' \
+    'sed -nE +130' \
     'sed -E +41' \
     'sort -V +23' \
     'date --iso-8601 +5' \
@@ -259,7 +264,7 @@ for rule in \
     'shim calls: legacy_readarray +110' \
     'shim calls: legacy_current_shell_pid +3' \
     'shim calls: legacy_remount_rw +2' \
-    'shim calls: legacy_sed_ext +181' \
+    'shim calls: legacy_sed_ext +183' \
     'shim calls: legacy_sort_versions +23' \
     'shim calls: legacy_date_iso +5' \
     'shim calls: legacy_lc +86' \
