@@ -543,6 +543,19 @@ private:
     void addDeviceItem(QTreeWidgetItem *parent, const DeviceNode &node);
     void indexDevice(const DeviceNode &node);
     void updateDeviceDetails();
+    // The Selected-drive-details pane is STICKY (the 2026-12 systems-details
+    // ruling): it keeps the last shown drive across tab round-trips and
+    // device-tree rebuilds, and only an explicit user selection change or a
+    // scope transition re-points it.  A rebuild (a background re-scan or a
+    // Settings filter toggle, which can run while another tab is current)
+    // therefore re-renders the pane from the recorded identity instead of
+    // wiping it to the placeholder state.  Pure display state — never
+    // diagnostic evidence; a preview/details render triggers no diagnostics
+    // and touches no cache.
+    void resyncDeviceDetailsAfterRebuild();
+    // The empty-selection placeholder render (labels "—", Select Target and
+    // Unlock disabled, the unlock-status hint).
+    void clearDeviceDetailsPane();
     // Round 152.1 (Item B): the helper-confirmed tree-row status for a
     // top-level disk ("Linux detected — %1" when the round-152 target facts
     // exist for that disk, empty otherwise — the caller keeps the inventory
@@ -2149,6 +2162,15 @@ private:
     QLabel *m_detailMounts = nullptr;
     QLabel *m_detailStatus = nullptr;
     QLabel *m_detailProtection = nullptr;
+    // The sticky details identity: the last drive (top-level path) rendered
+    // in the Selected-drive-details pane plus the inspected child row when
+    // the user drilled into one.  Recorded by showDeviceDetails(), consumed
+    // by resyncDeviceDetailsAfterRebuild() so a device-tree rebuild can
+    // never empty the pane; cleared by an explicit scope transition that
+    // leaves no selection (exiting Host Maintenance with no committed
+    // target).  Display state only — never diagnostic evidence.
+    QString m_lastShownDetailsPath;
+    QString m_lastShownDetailsInspectedPath;
     QGroupBox *m_selectedDriveDetailsBox = nullptr;
 
     QLabel *m_repairTargetLabel = nullptr;

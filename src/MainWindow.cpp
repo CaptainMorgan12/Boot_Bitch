@@ -15280,7 +15280,11 @@ void MainWindow::populateDeviceTree(const QList<DeviceNode> &devices)
     updateCommittedTargetVisual();
     m_deviceTree->collapseAll();
     updateDeviceTreeHeight();
-    updateDeviceDetails();
+    // The rebuild dropped every row and its selection; re-sync the details
+    // pane from the sticky identity instead of the old unconditional
+    // updateDeviceDetails(), which rendered the placeholder state whenever
+    // the re-scan ran while the Systems page was hidden.
+    resyncDeviceDetailsAfterRebuild();
     updateSnapshotControls();
 
     statusBar()->showMessage(
@@ -15479,22 +15483,15 @@ void MainWindow::updateDeviceDetails()
 {
     const QList<QTreeWidgetItem *> selected = m_deviceTree->selectedItems();
     if (selected.isEmpty()) {
-        const QList<QLabel *> labels = {
-            m_detailPath, m_detailResolvedTarget, m_detailModel, m_detailSize, m_detailTransport,
-            m_detailFilesystem, m_detailUuid, m_detailMounts, m_detailStatus, m_detailProtection
-        };
-        for (QLabel *label : labels) {
-            label->setText(QStringLiteral("—"));
-        }
-        m_setTargetButton->setEnabled(false);
-        if (m_unlockTargetButton) {
-            m_unlockTargetButton->setText(tr("Unlock"));
-            m_unlockTargetButton->setEnabled(false);
-            m_unlockTargetButton->setToolTip(tr("Select a drive whose detected target is a locked LUKS volume."));
-        }
-        if (m_unlockStatusView) {
-            m_unlockStatusView->setPlainText(tr("Select a drive to see unlock status."));
-        }
+        // The pane is sticky: an empty selection is not itself a reason to
+        // show the placeholder state.  The tree can lose its selection
+        // while the Systems page is hidden (a background re-scan rebuilds
+        // the tree and drops every row), and re-rendering the placeholders
+        // there is exactly the stale/empty-details state that followed a
+        // scope switch plus a tab round-trip.  Re-sync from the recorded
+        // identity instead; the placeholder state is reached only when
+        // there is genuinely nothing to show.
+        resyncDeviceDetailsAfterRebuild();
         return;
     }
 
@@ -15517,6 +15514,72 @@ void MainWindow::updateDeviceDetails()
 
     const DeviceNode disk = m_deviceIndex.value(diskPath);
     showDeviceDetails(disk, true, &inspectedNode);
+}
+
+void MainWindow::clearDeviceDetailsPane()
+{
+    const QList<QLabel *> labels = {
+        m_detailPath, m_detailResolvedTarget, m_detailModel, m_detailSize, m_detailTransport,
+        m_detailFilesystem, m_detailUuid, m_detailMounts, m_detailStatus, m_detailProtection
+    };
+    for (QLabel *label : labels) {
+        label->setText(QStringLiteral("—"));
+    }
+    m_setTargetButton->setEnabled(false);
+    if (m_unlockTargetButton) {
+        m_unlockTargetButton->setText(tr("Unlock"));
+        m_unlockTargetButton->setEnabled(false);
+        m_unlockTargetButton->setToolTip(tr("Select a drive whose detected target is a locked LUKS volume."));
+    }
+    if (m_unlockStatusView) {
+        m_unlockStatusView->setPlainText(tr("Select a drive to see unlock status."));
+    }
+}
+
+void MainWindow::resyncDeviceDetailsAfterRebuild()
+{
+    // A surviving tree selection wins: the pane follows the user's actual
+    // selection exactly like the selection-change path.
+    if (m_deviceTree && !m_deviceTree->selectedItems().isEmpty()) {
+        updateDeviceDetails();
+        return;
+    }
+    // The sticky identity: the last drive the user chose (a tree row, the
+    // host card or the committed target) is re-rendered from the freshly
+    // rebuilt inventory, so a background re-scan — which can run while
+    // another tab is current — can never empty the pane into the
+    // placeholder state.  The render is pure display: the inventory view
+    // plus the cached unlock-status text; no diagnostics are triggered and
+    // no cache is touched.
+    if (!m_lastShownDetailsPath.isEmpty()
+        && m_deviceIndex.contains(m_lastShownDetailsPath)) {
+        const DeviceNode disk = m_deviceIndex.value(m_lastShownDetailsPath);
+        const DeviceNode *inspectedNode = nullptr;
+        DeviceNode inspectedValue;
+        if (!m_lastShownDetailsInspectedPath.isEmpty()
+            && m_deviceIndex.contains(m_lastShownDetailsInspectedPath)) {
+            inspectedValue = m_deviceIndex.value(m_lastShownDetailsInspectedPath);
+            inspectedNode = &inspectedValue;
+        }
+        showDeviceDetails(disk, !disk.protectedDevice, inspectedNode);
+        return;
+    }
+    // Fallback: the current scope's drive (the running host in Host
+    // Maintenance, the committed target otherwise); without either, the
+    // placeholder state.
+    if (m_hostMaintenanceMode && !m_hostPrimaryPath.isEmpty()
+        && m_deviceIndex.contains(m_hostPrimaryPath)) {
+        showDeviceDetails(m_deviceIndex.value(m_hostPrimaryPath), false);
+        return;
+    }
+    if (!m_hostMaintenanceMode && !m_previewTargetPath.isEmpty()
+        && m_deviceIndex.contains(m_previewTargetPath)) {
+        showDeviceDetails(m_deviceIndex.value(m_previewTargetPath), true);
+        return;
+    }
+    m_lastShownDetailsPath.clear();
+    m_lastShownDetailsInspectedPath.clear();
+    clearDeviceDetailsPane();
 }
 
 void MainWindow::showHostDetails()
@@ -15632,6 +15695,12 @@ void MainWindow::selectHostForMaintenance()
         if (!m_previewTargetPath.isEmpty() && m_deviceIndex.contains(m_previewTargetPath)) {
             showDeviceDetails(m_deviceIndex.value(m_previewTargetPath), true);
         } else if (m_deviceTree) {
+            // Exiting Host Maintenance with no committed target is a scope
+            // transition that leaves no selection: drop the sticky details
+            // identity BEFORE the selection clear so the pane reaches the
+            // placeholder state instead of resurrecting the host card.
+            m_lastShownDetailsPath.clear();
+            m_lastShownDetailsInspectedPath.clear();
             m_deviceTree->clearSelection();
         }
         return;
@@ -15911,6 +15980,13 @@ void MainWindow::showDeviceDetails(const DeviceNode &disk, bool allowRepairTarge
 
     const bool inspectingChild = inspectedNode && !inspectedNode->path.isEmpty() && inspectedNode->path != disk.path;
     const DeviceNode *detailNode = inspectingChild ? inspectedNode : (preferred ? preferred : &disk);
+
+    // Record the sticky details identity: every populate path funnels
+    // through here (tree selection, the host card, the committed target),
+    // so the pane can be re-rendered from this identity when a later
+    // device-tree rebuild drops the selection (the 2026-12 sticky rule).
+    m_lastShownDetailsPath = disk.path;
+    m_lastShownDetailsInspectedPath = inspectingChild ? inspectedNode->path : QString();
 
     // Round 152 (Item B): a successful read-only "Repair Target" diagnostic
     // stores the helper-confirmed facts (the environment section's
