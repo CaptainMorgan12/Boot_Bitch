@@ -135,6 +135,20 @@ grep -qF '{ "bootstack", "boot-stack",' <<<"$ACTION_BLOCK" \
     || fail "bootstack tool is not wired to the legacy boot-stack stage"
 grep -qF '{ "accounts", "accounts",' <<<"$ACTION_BLOCK" \
     || fail "accounts tool is not wired to the legacy accounts walk-through stage"
+# F6 chunk-B W1 pin (the wire-arg parity): the baseline-serializer predicate
+# must NOT carry `environment` (the modern serializer excludes it too) — the
+# accounts dispatch appends `--evidence environment` explicitly, so a generic
+# widening can never leak the environment baseline into `validate`'s (or any
+# other tool's) wire args.
+PREDICATE_BLOCK="$(sed -n '/^bool repairToolSerializesBaselineSection(const QString &section)/,/^}/p' "$WINDOW")"
+[[ -n "$PREDICATE_BLOCK" ]] || fail "baseline-serializer predicate not found"
+grep -q '"environment"' <<<"$PREDICATE_BLOCK" \
+    && fail "the baseline-serializer predicate was widened to environment (W1 regression)"
+grep -q '"accounts"' <<<"$PREDICATE_BLOCK" \
+    && fail "the baseline-serializer predicate special-cases accounts (W1 regression)"
+RUN_TOOL_BLOCK="$(sed -n '/^void LegacyMainWindow::runSelectedTool()/,/^}/p' "$WINDOW")"
+grep -q 'toolKey == QString::fromLatin1("accounts")' <<<"$RUN_TOOL_BLOCK" \
+    || fail "the accounts dispatch lost its explicit --evidence environment serialization (W1)"
 for marker in 'Full Repair plan: Manual recovery tool' 'Reconcile Boot Stack' \
     'm_hostDefaultButton' 'Make Default' 'host-default' \
     'm_fileCopyDirectionCombo' 'Add Files...' 'Add Folder...' \

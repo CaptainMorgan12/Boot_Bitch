@@ -3017,16 +3017,19 @@ void LegacyMainWindow::accumulateRepairPlanInvalidation(const ParsedTranscript &
 // Ported from MainWindow::repairToolSerializesBaselineSection: the sections
 // with a helper-side `--evidence` consumer. The legacy helper's
 // store_evidence_baseline accepts exactly kernel, gpu, input, network,
-// display, uki, grub, boot-evidence, environment and report; the individual
-// repair path serializes the gpu baseline as `--evidence gpu` (the helper
-// routes it to GPU_BASELINE_B64, the same store the modern runGpuRepairSession
-// feeds via --gpu-baseline), the input/network sessions as `--evidence input` /
+// display, uki, grub, boot-evidence and report; the individual repair path
+// serializes the gpu baseline as `--evidence gpu` (the helper routes it to
+// GPU_BASELINE_B64, the same store the modern runGpuRepairSession feeds via
+// --gpu-baseline), the input/network sessions as `--evidence input` /
 // `--evidence network` (INPUT_BASELINE_B64 / NETWORK_BASELINE_B64, the same
 // stores the modern runInputDevicesRepairSession/runNetworkRepairSession
-// feed via --input-baseline/--network-baseline), the accounts walk-through as
-// `--evidence environment` (ENVIRONMENT_BASELINE_B64, the same store the
-// modern runAccountsRepairSession feeds), and report has no consumer, so
-// only this set is serialized, exactly like modern.
+// feed via --input-baseline/--network-baseline), and report has no consumer,
+// so only this set is serialized, exactly like modern.  `environment` is
+// DELIBERATELY not in this set (the W1 fix): the modern predicate excludes
+// it too — the accounts walk-through appends `--evidence environment`
+// explicitly at its dispatch site (the modern runAccountsRepairSession
+// parity), so a generic widening can never leak the environment baseline
+// into every other tool's wire args.
 bool repairToolSerializesBaselineSection(const QString &section)
 {
     return section == QString::fromLatin1("kernel")
@@ -3036,8 +3039,7 @@ bool repairToolSerializesBaselineSection(const QString &section)
         || section == QString::fromLatin1("display")
         || section == QString::fromLatin1("uki")
         || section == QString::fromLatin1("grub")
-        || section == QString::fromLatin1("boot-evidence")
-        || section == QString::fromLatin1("environment");
+        || section == QString::fromLatin1("boot-evidence");
 }
 
 // Ported from MainWindow::splitDiagnosticCapabilityPreamble and extended for
@@ -11074,6 +11076,18 @@ void LegacyMainWindow::runSelectedTool()
             args << QString::fromLatin1("--evidence") << *it
                  << legacyBase64Encode(cached);
         }
+    }
+    // F6 chunk B (the W1 fix — the modern runAccountsRepairSession parity):
+    // the accounts walk-through appends its cached environment baseline
+    // EXPLICITLY here — `environment` is deliberately absent from the shared
+    // predicate above (the modern serializer excludes it too), so only the
+    // accounts dispatch ever carries `--evidence environment` and no other
+    // tool's wire args change.  The run gate above guarantees the
+    // environment section is cached for this tool (the map's requires).
+    if (toolKey == QString::fromLatin1("accounts")) {
+        args << QString::fromLatin1("--evidence") << QString::fromLatin1("environment")
+             << legacyBase64Encode(mapValue(m_diagnosticSections,
+                                            QString::fromLatin1("environment")));
     }
     // The GPU, kernel, input-device, network and accounts repairs drive the
     // helper's interactive menus over the PROMPT/ANSWER channel; startCommand

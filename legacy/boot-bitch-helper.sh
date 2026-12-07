@@ -29044,6 +29044,17 @@ accounts_interactive_menu()
             candidates+=("$entry")
         done
         if ((${#candidates[@]} == 0)); then
+            if [[ "$ACCOUNTS_CACHED_SUMMARY" == unavailable* ]]; then
+                # W3 (the honest unavailable terminal): a census that could
+                # not run (`User account summary: unavailable|reason:…`) ends
+                # with the NAMED reason — never the all-repaired verdict for
+                # evidence that was never read (the review's finding; the
+                # GUI capability gate normally refuses first, the direct-CLI
+                # live path and a hand-made baseline still reach here).
+                accounts_record_status "unchanged|reason:${ACCOUNTS_CACHED_SUMMARY#unavailable|reason:}"
+                accounts_walkthrough_final_status
+                return 0
+            fi
             if (( first_display == 1 )); then
                 accounts_record_status "unchanged|$(reason accounts-no-missing-homes)"
             fi
