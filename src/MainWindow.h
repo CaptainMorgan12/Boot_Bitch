@@ -825,7 +825,8 @@ private:
     // (the shared verb + the BusyOperationScope discipline) and the PURE
     // snapshot details (the round-229 presentation).  The create resolves
     // the newest "Boot Bitch manual snapshot" row; the delete resolves the
-    // LATEST remaining snapshot.  The failure paths are HONEST — the
+    // SELECTED sibling (the visible row above the deleted range — the pane
+    // renders the row the list highlights).  The failure paths are HONEST — the
     // concise outcome plus a one-line note (unresolvable / inspect-failed /
     // empty store), never a fabricated dump, never a blocking popup.
     void scheduleSnapshotAutoInspect(const QString &outcomeText,

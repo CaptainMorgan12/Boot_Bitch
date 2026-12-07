@@ -10473,8 +10473,10 @@ run_chroot_try_display_bounded()
 # paints each LF line as it arrives.  The result lands in
 # STREAM_CAPTURE_OUTPUT / STREAM_CAPTURE_RC; the caller's parse logic reads
 # the same byte-true capture as before, so the simulation shapes are
-# unchanged.  The session log still receives the raw output post-hoc (the
-# evidence stays byte-true); only the live GUI view is filtered.  When the
+# unchanged.  The session log receives the transcript post-hoc through
+# the same repair_log_filter (the durable log and the live view both hold
+# the filtered transcript; the byte-true evidence is the capture the
+# parsers read).  When the
 # session capture file cannot be created the historical buffered shape is
 # kept.  The caller may prefix RUN_SELECTED_CHROOT_BOUND exactly as with
 # run_selected_chroot (the assignment applies for the function's duration
@@ -11121,10 +11123,36 @@ rpm_preflight()
 RPM_SIM_OUTPUT=""
 RPM_SIM_RC=0
 
+# Round 75 (dnf5 simulation noise): the --assumeno simulation ends by design
+# with dnf5's own "Operation aborted by the user." wording (exit 1 = the
+# confirmation answered "no").  The byte-true capture (RPM_SIM_OUTPUT) keeps
+# the exact dnf5 wording for the fail-closed safety checks; every USER-FACING
+# feed of a simulation transcript — the live stream and the session log —
+# rewords that one line (and the "Transaction aborted…" variant) into a
+# neutral evidence line, so the user never reads a confusing "aborted by the
+# user" right before the real CONFIRM prompt.  The genuine apply phase never
+# runs through this filter, so a real user abort there keeps its unmodified
+# output.  The awk runs LINE-BUFFERED via stdbuf (the round-213 pattern) so
+# the reworded lines paint live instead of arriving in block-buffer bursts,
+# and awk (never sed) keeps the port verbatim on bash 3.1 (legacy_sed_ext
+# is a function — stdbuf cannot wrap it).
+rpm_simulation_reword()
+{
+    local awk_runner=(awk)
+    command -v stdbuf >/dev/null 2>&1 && awk_runner=(stdbuf -oL -eL awk)
+    "${awk_runner[@]:-}" '
+        $0 == "Operation aborted by the user." || $0 == "Transaction aborted by the user." {
+            print "(simulation declined by --assumeno; expected)"
+            next
+        }
+        { print }
+    '
+}
+
 rpm_transaction_try()
 {
     local label="$1"; shift
-    local output rc
+    local output rc live=0 capture_file=""
     local -a rpm_args=("$@")
     # A repair target shares the recovery host's kernel (uname(2) cannot be
     # chrooted), so dnf5's running-kernel protection is disabled for target
@@ -11133,33 +11161,58 @@ rpm_transaction_try()
         rpm_args=(--setopt=protect_running_kernel=False "${rpm_args[@]:-}")
     fi
     msg_log try-label "$label"
+    # Round 234 (the user's Full-Repair no-streaming finding, the rpm/dnf
+    # port): the same tee-while-capturing transport as
+    # run_chroot_capture_streaming.  The simulation's raw output is teed
+    # into a session capture file (the byte-exact stream the RPM_SIM_OUTPUT
+    # safety parsers keep reading) while the live view streams through the
+    # round-75 reword and the line-buffered repair_log_filter, so the dnf5
+    # transcript paints line-by-line WHILE the simulation runs instead of
+    # appearing only when it completes.  The session log receives the same
+    # reworded/filtered transcript post-hoc; the byte-true capture is what
+    # the decision parsers read.  When the session capture file cannot be
+    # created the historical buffered shape is kept.
+    capture_file="$(mktemp "${SESSION_DIR:-}/rpm-sim.XXXXXX" 2>/dev/null || true)"
     set +e
-    output="$(
+    if [[ -n "$capture_file" ]]; then
+        live=1
         run_selected_chroot /usr/bin/env \
             HOME=/root \
             LC_ALL=C \
             DNF5_FORCE_INTERACTIVE=0 \
             PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            "${RPM_DNF_TOOL:-dnf5}" "${rpm_args[@]:-}" 2>&1
-    )"
-    rc=$?
+            "${RPM_DNF_TOOL:-dnf5}" "${rpm_args[@]:-}" 2>&1 \
+        | tee "$capture_file" \
+        | rpm_simulation_reword \
+        | repair_log_filter
+        rc=${PIPESTATUS[0]}
+        output="$(cat "$capture_file" 2>/dev/null || true)"
+        rm -f -- "$capture_file"
+    else
+        output="$(
+            run_selected_chroot /usr/bin/env \
+                HOME=/root \
+                LC_ALL=C \
+                DNF5_FORCE_INTERACTIVE=0 \
+                PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                "${RPM_DNF_TOOL:-dnf5}" "${rpm_args[@]:-}" 2>&1
+        )"
+        rc=$?
+    fi
     set -e
     RPM_SIM_OUTPUT="$output"
     RPM_SIM_RC=$rc
-    # Round 75 (dnf5 simulation noise): the --assumeno simulation ends by
-    # design with dnf5's own "Operation aborted by the user." wording (exit 1
-    # = the confirmation answered "no").  The raw output (RPM_SIM_OUTPUT)
-    # keeps the exact dnf5 wording for the fail-closed safety checks; the
-    # session transcript the user reads must never show a confusing
-    # "aborted by the user" right before the real CONFIRM prompt, so that one
-    # line is reworded into a neutral evidence line here.  The genuine apply
-    # phase never runs through this function, so a real user abort there
-    # keeps its unmodified output.
-    printf '%s\n' "$output" |
-        legacy_sed_ext \
-            -e 's/^Operation aborted by the user\.$/(simulation declined by --assumeno; expected)/' \
-            -e 's/^Transaction aborted by the user\.$/(simulation declined by --assumeno; expected)/' |
-        tee -a "$SESSION_LOG"
+    # The live pipeline above already streamed the transcript to stdout; the
+    # post-hoc print must only feed the SESSION_LOG (the reworded/filtered
+    # transcript) and never print the transcript a SECOND time on stdout.
+    # The no-capture-file fallback keeps its historical single buffered print
+    # (nothing streamed live there, so suppressing stdout would drop the
+    # transcript entirely).
+    if (( live == 1 )); then
+        printf '%s\n' "$output" | rpm_simulation_reword | repair_log_filter | tee -a "$SESSION_LOG" >/dev/null
+    else
+        printf '%s\n' "$output" | rpm_simulation_reword | repair_log_filter | tee -a "$SESSION_LOG"
+    fi
     msg_log try-exit-code "$rc" "$label"
     return 0
 }
@@ -11220,36 +11273,11 @@ rpm_available_version_of()
     return 0
 }
 
-# Round 149 (ITEM 2): the honest reason for a `dnf5 reinstall` whose package
-# version is no longer available in the enabled repositories (the "Packages
-# for argument <x> installed, but not available." class, still present after
-# the bare-name re-resolution).  Names the requested package and the NEWEST
-# available version, so the user sees exactly what moved — never the false
-# "failed Boot Bitch safety checks" error and never a raw dnf5 exit code.
-rpm_reinstall_obsolete_unavailable_reason()
-{
-    local output="$1" line name version
-    while IFS= read -r line; do
-        [[ -n "$line" ]] || continue
-        name="$(rpm_unavailable_argument "$line")"
-        [[ -n "$name" ]] || continue
-        name="$(rpm_nevra_name_component "$name")"
-        break
-    done <<<"$output"
-    [[ -n "$name" ]] || name="the requested package"
-    version="$(rpm_available_version_of "$name" 2>/dev/null || true)"
-    if [[ -n "$version" ]]; then
-        reason dnf5-reinstall-obsolete-unavailable "$name" "$version"
-    else
-        reason dnf5-reinstall-obsolete-no-version "$name"
-    fi
-}
-
-# The one-sentence user-facing prose for the same refusal (the user's Fedora
-# finding — the machine `reason:` key above reads cryptic in the transcript).
-# Names the package, the newest available version and the upgrade direction,
-# so the user sees exactly what the fix would be.  The machine reason stays
-# registered for the GUI's localized surfaces; this is the ERROR-line wording.
+# Round 149 (ITEM 2): the one-sentence user-facing prose for the obsolete
+# reinstall refusal (the user's Fedora finding — the machine `reason:` key
+# read cryptic in the transcript).  Names the package, the newest available
+# version and the upgrade direction, so the user sees exactly what the fix
+# would be.  This is the ERROR-line wording the reinstall fail path emits.
 rpm_reinstall_obsolete_unavailable_reason_prose()
 {
     local output="$1" line name version

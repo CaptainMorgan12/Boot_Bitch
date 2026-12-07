@@ -205,6 +205,12 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # freeze-line emission loop adds one array [@] expansion (1268 -> 1269 —
 # the BOOT_HISTORY_FREEZE_LINES loop in diagnostic_errors). No other audited
 # count changed.
+# the 2026-12-07 review-close round: array [@] expansions 1269 -> 1271 (the
+# rpm_simulation_reword stdbuf runner + the locked batch's pre-existing
+# +1 drift folded into this regeneration) and sed -E 41 -> 40 (the
+# rpm_transaction_try streaming port reworded via a stdbuf awk runner — the
+# removed sed site also cancels the batch's +1 drift; legacy_sed_ext stays
+# 183).  No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -234,14 +240,14 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1269' \
+    'array \[@\] expansions \(all forms\) +1271' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
     'mapfile call sites +110' \
     'sed -i -E +12' \
     'sed -nE +130' \
-    'sed -E +41' \
+    'sed -E +40' \
     'sort -V +23' \
     'date --iso-8601 +5' \
     '=~ regex literal hoists +15' \

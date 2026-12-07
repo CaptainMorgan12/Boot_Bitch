@@ -3407,8 +3407,6 @@ const ReasonSpec kReasonSpecs[] = {
     { "dnf5-fixbroken-clean", QT_TRANSLATE_NOOP("MainWindow", "No missing package files were detected; dnf5 check is reported as evidence.") },
     { "dnf5-metadata-identical", QT_TRANSLATE_NOOP("MainWindow", "The dnf5 repository metadata cache is byte-identical.") },
     { "dnf5-no-changes", QT_TRANSLATE_NOOP("MainWindow", "dnf5 simulated no package changes and the rpm database is byte-identical.") },
-    { "dnf5-reinstall-obsolete-no-version", QT_TRANSLATE_NOOP("MainWindow", "The installed version of %1 is no longer in the enabled repositories; the reinstall cannot restore it. Upgrade the system to the currently available version instead.") },
-    { "dnf5-reinstall-obsolete-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The installed version of %1 is no longer in the enabled repositories (newest available: %2); the reinstall cannot restore it. Upgrade the system to the currently available version instead.") },
     { "dpkg-half-configured", QT_TRANSLATE_NOOP("MainWindow", "The target carries half-configured package(s) %1 whose postinst failed (%2). The dependency repair cannot fix a module build failure: install the prior compatible kernel or update the incompatible module's package, then run the Fix Broken Packages repair again.") },
     { "dpkg-module-incompatible", QT_TRANSLATE_NOOP("MainWindow", "The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module's own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the tool also switches the next-boot default to it), or update the module's package to a version that builds against kernel %3 when the repositories offer one. Run the Fix Broken Packages repair again afterwards.") },
     { "dpkg-nothing-pending", QT_TRANSLATE_NOOP("MainWindow", "dpkg reported no packages pending configuration.") },
@@ -21465,12 +21463,13 @@ void MainWindow::selectLatestVisibleSnapshotAndInspect()
 // reload is scheduled; this bounded poll waits for the reload, resolves the
 // snapshot id — the newest "Boot Bitch manual snapshot" row for the CREATE
 // completion (the create just succeeded, so the newest matching row IS the
-// new snapshot) or the LATEST remaining snapshot for the DELETE completion
-// (any type, the highest numeric id) — and runs the read-only inspect
-// through the shared verb.  The pane then renders the PURE snapshot details
-// (the round-229 presentation).  The failure paths are HONEST: the concise
-// outcome plus a one-line note (unresolvable / inspect-failed / empty
-// store), never a fabricated detail dump, never a blocking popup.
+// new snapshot) or the SELECTED sibling for the DELETE completion (the
+// visible row above the deleted range — the pane renders the row the list
+// highlights) — and runs the read-only inspect through the shared verb.
+// The pane then renders the PURE snapshot details (the round-229
+// presentation).  The failure paths are HONEST: the concise outcome plus a
+// one-line note (unresolvable / inspect-failed / empty store), never a
+// fabricated detail dump, never a blocking popup.
 void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
                                              bool resolveLatestRemaining,
                                              const QString &unresolvedNote,
@@ -21549,67 +21548,55 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
                 + QStringLiteral("\n\n") + emptyNote);
             return;
         }
-        // Resolve the snapshot id from the reloaded inventory: the newest
-        // matching "Boot Bitch manual snapshot" row (create) or the latest
-        // remaining row of any type (delete).  Round 14 (item 1, the
-        // Sparky 300-vs-299 finding): ONLY the VISIBLE rows count —
-        // filter-hidden rows (setRowHidden hides without removing) must
-        // never win over the snapshot the user actually sees.  F5 B1 (P4):
-        // the expected description parameterizes the create match (the home
-        // create writes 'Boot Bitch manual home snapshot'), and the resolved
-        // row's scope tag routes the inspect — a home row is inspected
-        // through `--scope home`, never the root verb.
+        // Resolve the snapshot id from the reloaded inventory — the row the
+        // INSPECT renders and the list highlights is always the SAME row.
+        // The CREATE completion (resolveLatestRemaining=false) takes the
+        // newest matching "Boot Bitch manual snapshot" row (the create just
+        // succeeded, so the newest matching row IS the new snapshot).  The
+        // DELETE completion (the wave-B decision) takes the SELECTED
+        // sibling — the visible row that sat directly above the deleted
+        // range's topmost row, matched by its snapshot id in the reloaded
+        // table; with no sibling (the range started at the top, or the
+        // sibling vanished) the FIRST remaining visible row takes it — never
+        // the newest remaining row, which could differ from the selection
+        // and leave the pane rendering a different snapshot than the
+        // highlighted row.  Round 14 (item 1, the Sparky 300-vs-299
+        // finding): ONLY the VISIBLE rows count — filter-hidden rows
+        // (setRowHidden hides without removing) must never win over the
+        // snapshot the user actually sees.  F5 B1 (P4): the expected
+        // description parameterizes the create match (the home create
+        // writes 'Boot Bitch manual home snapshot'), and the resolved row's
+        // scope tag routes the inspect — a home row is inspected through
+        // `--scope home`, never the root verb.
         QString resolvedId;
         QString resolvedScope;
         int resolvedRowIndex = -1;
-        quint64 newest = 0;
-        for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
-            if (m_snapshotTable->isRowHidden(row)) {
-                continue;
-            }
-            const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
-            const QTableWidgetItem *descItem = m_snapshotTable->item(row, 3);
-            if (!idItem || !descItem) {
-                continue;
-            }
-            if (!resolveLatestRemaining
-                && descItem->text() != expectedDescription) {
-                continue;
-            }
-            bool numeric = false;
-            const quint64 number = idItem->data(Qt::UserRole).toString().toULongLong(&numeric);
-            if (!numeric) {
-                continue;
-            }
-            if (number >= newest) {
-                newest = number;
-                resolvedId = idItem->data(Qt::UserRole).toString();
-                resolvedScope = idItem->data(Qt::UserRole + 2).toString();
-                resolvedRowIndex = row;
-            }
-        }
-        if (resolvedId.isEmpty()) {
-            m_snapshotDetails->setPlainText(outcomeText
-                + QStringLiteral("\n\n") + unresolvedNote);
-            return;
-        }
-        // The round-12b intent: the CREATE completion selects the new
-        // snapshot's row once the reloaded inventory backs it — the row is
-        // resolved FROM the reloaded table, never faked.  The DELETE
-        // completion (the wave-B decision) selects the PREVIOUS SIBLING —
-        // the visible row that sat directly above the deleted range's
-        // topmost row, matched by its snapshot id in the reloaded table;
-        // with no sibling (the range started at the top, or the sibling
-        // vanished) the FIRST remaining visible row takes the selection;
-        // an empty list already landed on the honest empty note above.
-        // The selection signal re-evaluates the controls; because the
-        // readiness gate above consumed the pending capability
-        // regeneration, that evaluation sees the fresh evidence and the
-        // Roll Back button lands enabled.  A miss still fails honestly
-        // above with no selection.
-        int selectionRow = -1;
         if (!resolveLatestRemaining) {
-            selectionRow = resolvedRowIndex;
+            quint64 newest = 0;
+            for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
+                if (m_snapshotTable->isRowHidden(row)) {
+                    continue;
+                }
+                const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
+                const QTableWidgetItem *descItem = m_snapshotTable->item(row, 3);
+                if (!idItem || !descItem) {
+                    continue;
+                }
+                if (descItem->text() != expectedDescription) {
+                    continue;
+                }
+                bool numeric = false;
+                const quint64 number = idItem->data(Qt::UserRole).toString().toULongLong(&numeric);
+                if (!numeric) {
+                    continue;
+                }
+                if (number >= newest) {
+                    newest = number;
+                    resolvedId = idItem->data(Qt::UserRole).toString();
+                    resolvedScope = idItem->data(Qt::UserRole + 2).toString();
+                    resolvedRowIndex = row;
+                }
+            }
         } else {
             for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
                 if (m_snapshotTable->isRowHidden(row)) {
@@ -21621,24 +21608,47 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
                         && rowIdItem->data(Qt::UserRole).toString() != previousSiblingId)) {
                     continue;
                 }
-                selectionRow = row;
+                resolvedRowIndex = row;
                 break;
             }
-            if (selectionRow < 0) {
+            if (resolvedRowIndex < 0) {
                 // No sibling match (an empty sibling id or a sibling the
                 // reload no longer carries): the first remaining visible row.
                 for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
                     if (!m_snapshotTable->isRowHidden(row)) {
-                        selectionRow = row;
+                        resolvedRowIndex = row;
                         break;
                     }
                 }
             }
+            if (resolvedRowIndex >= 0) {
+                const QTableWidgetItem *idItem = m_snapshotTable->item(resolvedRowIndex, 0);
+                if (idItem) {
+                    resolvedId = idItem->data(Qt::UserRole).toString();
+                    resolvedScope = idItem->data(Qt::UserRole + 2).toString();
+                }
+            }
         }
-        if (selectionRow >= 0) {
-            m_snapshotTable->selectRow(selectionRow);
-            m_snapshotTable->setCurrentCell(selectionRow, 0);
-            m_snapshotTable->scrollToItem(m_snapshotTable->item(selectionRow, 0));
+        if (resolvedId.isEmpty()) {
+            m_snapshotDetails->setPlainText(outcomeText
+                + QStringLiteral("\n\n") + unresolvedNote);
+            return;
+        }
+        // The round-12b intent: the CREATE completion selects the new
+        // snapshot's row once the reloaded inventory backs it — the row is
+        // resolved FROM the reloaded table, never faked.  The DELETE
+        // completion selects the previous sibling (the wave-B decision) —
+        // the resolved row above — so the inspect below renders the exact
+        // snapshot the list highlights (the details-vs-selection
+        // alignment).  The selection signal re-evaluates the controls;
+        // because the readiness gate above consumed the pending capability
+        // regeneration, that evaluation sees the fresh evidence and the
+        // Roll Back button lands enabled.  A miss still fails honestly
+        // above with no selection.
+        if (resolvedRowIndex >= 0) {
+            m_snapshotTable->selectRow(resolvedRowIndex);
+            m_snapshotTable->setCurrentCell(resolvedRowIndex, 0);
+            m_snapshotTable->scrollToItem(m_snapshotTable->item(resolvedRowIndex, 0));
         }
         // The read-only inspect through the shared verb; the pane renders
         // the PURE details on success.  A failed or line-less inspect keeps
