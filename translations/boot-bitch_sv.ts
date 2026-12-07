@@ -11547,7 +11547,7 @@ Full helper output finns i Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
         <source>✓ SELECTED TARGET  •  %1</source>
-        <translation>✓ SELECTED TARGET • %1</translation>
+        <translation>✓ Valt mål • %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19992"/>

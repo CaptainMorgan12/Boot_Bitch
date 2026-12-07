@@ -11033,7 +11033,7 @@ Full hjelpeutgang er tilgjengelig i Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
         <source>✓ SELECTED TARGET  •  %1</source>
-        <translation>✓ TARGET • %1</translation>
+        <translation>✓ Valgt mål • %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19910"/>

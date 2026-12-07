@@ -16233,7 +16233,7 @@ L&apos;hôte en course est revérifié et refusé par l&apos;assistant privilég
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>Cible de réparation sélectionnée: Réparation, Diagnostics, Snapshots et File Copy cible ce lecteur jusqu&apos;à ce que Select Target en choisi un autre. %1</translation>
+        <translation>Cible de réparation sélectionnée : Réparation, Diagnostics, Snapshots et File Copy cible ce lecteur jusqu&apos;à ce que Select Target en choisisse un autre. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>

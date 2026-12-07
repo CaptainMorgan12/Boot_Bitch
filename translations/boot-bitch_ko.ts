@@ -11503,7 +11503,7 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
         <source>✓ SELECTED TARGET  •  %1</source>
-        <translation>✓는 TARGET • %1를 선택했습니다</translation>
+        <translation>✓ 선택된 대상 • %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19992"/>
@@ -12826,7 +12826,7 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="11912"/>
         <source>✓ marks the current GRUB default: the grubenv saved_entry under GRUB_DEFAULT=saved, the entry GRUB_DEFAULT names, or the first menu entry.</source>
-        <translation>✓는 현재 GRUB 디폴트를 나타냅니다: GRUB DEFAULT=saved의 밑에 grubenv save entry, 입구 GRUB DEFAULT 이름, 또는 첫번째 메뉴 입장.</translation>
+        <translation>✓ 현재 GRUB 기본 항목을 표시합니다: GRUB_DEFAULT=saved일 때 grubenv saved_entry, GRUB_DEFAULT가 지정한 항목 또는 첫 번째 메뉴 항목입니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13081"/>

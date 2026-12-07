@@ -8433,7 +8433,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="15995"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Seçilmiş onarım hedefi. Onarım, Tanılar, Snapshots ve File Copy bu sürücüyü Hedef&apos;i seçmeye kadar hedef alır.</translation>
+        <translation>Seçilmiş onarım hedefi. Onarım, Tanılar, Snapshots ve File Copy bu sürücüyü Hedefi seçmeye kadar hedef alır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16560"/>
@@ -11503,7 +11503,7 @@ Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
         <source>✓ SELECTED TARGET  •  %1</source>
-        <translation>Glo4X SEED TARGET • %1</translation>
+        <translation>✓ Seçilmiş hedef • %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19992"/>
@@ -12826,7 +12826,7 @@ Kaynaklar:
     <message>
         <location filename="../src/MainWindow.cpp" line="11912"/>
         <source>✓ marks the current GRUB default: the grubenv saved_entry under GRUB_DEFAULT=saved, the entry GRUB_DEFAULT names, or the first menu entry.</source>
-        <translation>Glo4X şu anki GRUB varsayılanı işaret ediyor: grubenv GRUB DEFAULT=saved, giriş GRUB DEFAULT isimleri veya ilk menü girişi altında kurtardı.</translation>
+        <translation>✓ şu anki GRUB varsayılanını işaret eder: GRUB_DEFAULT=saved iken grubenv saved_entry, GRUB_DEFAULT&apos;ın adlandırdığı girdi ya da ilk menü girdisi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13081"/>

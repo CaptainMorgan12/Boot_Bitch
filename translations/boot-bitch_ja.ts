@@ -11503,7 +11503,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="19899"/>
         <source>✓ SELECTED TARGET  •  %1</source>
-        <translation>✓ SELECTEDのターゲット• %1</translation>
+        <translation>✓ 選択したターゲット• %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19992"/>
@@ -16171,7 +16171,7 @@ Linux ルート: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
-        <translation>選択した修復対象: 修復、診断、スナップショット、ファイルコピーの対象をこのドライブから選択する ターゲットが別のものを選ぶまで。 %1の</translation>
+        <translation>選択した修理ターゲット: 修理、診断、スナップショット、ファイルコピーは、このドライブを対象にします。「ターゲットを選択」で別のドライブを選ぶまで有効です。%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27228"/>
