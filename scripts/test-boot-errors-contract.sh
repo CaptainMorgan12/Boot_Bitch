@@ -221,31 +221,53 @@ grep -q '^Boot failure markers: none$' <<<"$out" \
 
 # ---- freeze-signature evidence (the TUXEDO freeze hunt) --------------------
 # The boot-history diagnostic names the freeze class — the nvidia-drm NVKMS
-# allocation failure + the kwin EGL/GBM swapchain collapse + the abrupt boot
-# end (no shutdown sequence in the boot tail: a hard power-off).  Diagnostic
-# wording only: the signature must NOT add a boot-history failure line and
-# must NOT mark the kernel broken (no repair gate consumes it).
+# memory-allocation failure + the compositor EGL/GBM buffer-allocation
+# collapse + the abrupt boot end (no shutdown sequence in the boot tail: a
+# hard power-off).  Class-level, not vendor-worded: the fixture pins the REAL
+# TUXEDO journal line shapes (captured 2026-12-07 from the freeze boots) plus
+# the differently-worded same-class variants and the unrelated lines.
+# Diagnostic wording only: the signature must NOT add a boot-history failure
+# line and must NOT mark the kernel broken (no repair gate consumes it).
 FREEZE_SANDBOX="$sandbox/freeze"
 mkdir -p "$FREEZE_SANDBOX"
 SESSION_DIR="$FREEZE_SANDBOX/session"
 mkdir -p "$SESSION_DIR"
 
-# The frozen prior boot (-b -1): SDDM started (login-manager reached — so the
-# classifier alone sees a "fine" boot), the nvidia-drm NVKMS allocation failed,
-# kwin's gbm swapchain collapsed, and the boot ended without a shutdown
-# sequence (the freeze lines ARE the boot's last entries).
+# The frozen prior boot (-b -1) in the REAL line shapes: SDDM started
+# (login-manager reached — so the classifier alone sees a "fine" boot), the
+# real nvidia-drm line ("[drm:nv_drm_gem_alloc_nvkms_memory_ioctl
+# [nvidia_drm]] *ERROR* [nvidia-drm] … Failed to allocate NVKMS memory for GEM
+# object", SYSLOG_IDENTIFIER "kernel"), the real kwin line ("kwin_scene_opengl:
+# Failed to allocate an egl gbm swapchain graphics buffer", identifier
+# "kwin_wayland_wrapper"), and the boot ends without a shutdown sequence.
 FREEZE_HEAD='{"__REALTIME_TIMESTAMP":"1765000001000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"Started sddm.service - Simple Desktop Display Manager."}
 {"__REALTIME_TIMESTAMP":"1765000002000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"Linux version 6.14.4-tuxedo-1 (gcc) #1 SMP"}
-{"__REALTIME_TIMESTAMP":"1765000003000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"nvidia-drm","MESSAGE":"[nvidia-drm] [GPU ID 0x00000100] Failed to allocate NvKmsKapiDevice"}
-{"__REALTIME_TIMESTAMP":"1765000004000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"kwin_wayland_drm","MESSAGE":"Creating gbm swapchain failed: Invalid argument"}'
+{"__REALTIME_TIMESTAMP":"1765000003000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"[drm:nv_drm_gem_alloc_nvkms_memory_ioctl [nvidia_drm]] *ERROR* [nvidia-drm] [GPU ID 0x00000100] Failed to allocate NVKMS memory for GEM object"}
+{"__REALTIME_TIMESTAMP":"1765000004000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"kwin_wayland_wrapper","MESSAGE":"kwin_scene_opengl: Failed to allocate an egl gbm swapchain graphics buffer"}'
+# The same class, DIFFERENTLY WORDED (the coordinator's 2026-12-07 ruling —
+# a reworded line of the same class must fire): the allocation tokens
+# re-ordered and a different compositor (gnome-shell) collapsing on gbm.
+FREEZE_HEAD_VARIANT='{"__REALTIME_TIMESTAMP":"1765000001000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"Started sddm.service - Simple Desktop Display Manager."}
+{"__REALTIME_TIMESTAMP":"1765000002000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"Linux version 6.14.4-tuxedo-1 (gcc) #1 SMP"}
+{"__REALTIME_TIMESTAMP":"1765000003000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"[drm] [nvidia-drm] [GPU ID 0x00000100] allocation of NVKMS GEM memory failed"}
+{"__REALTIME_TIMESTAMP":"1765000004000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"gnome-shell","MESSAGE":"meta: failed to allocate gbm buffer for output surface"}'
 # The same boot without the driver-runtime-state lines (a plain hard
 # power-off — no freeze class).
 FREEZE_HEAD_PLAIN='{"__REALTIME_TIMESTAMP":"1765000001000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"Started sddm.service - Simple Desktop Display Manager."}
 {"__REALTIME_TIMESTAMP":"1765000002000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"Linux version 6.14.4-tuxedo-1 (gcc) #1 SMP"}
 {"__REALTIME_TIMESTAMP":"1765000003000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"kwin_wayland","MESSAGE":"OpenGL context initialized"}'
-# Abrupt tail: the freeze lines are the last entries, no shutdown sequence.
-FREEZE_TAIL_ABRUPT='{"__REALTIME_TIMESTAMP":"1765000100000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"nvidia-drm","MESSAGE":"[nvidia-drm] [GPU ID 0x00000100] Failed to allocate NvKmsKapiDevice"}
-{"__REALTIME_TIMESTAMP":"1765000101000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"kwin_wayland_drm","MESSAGE":"eglSwapBuffers failed"}'
+# Unrelated lines (must NOT fire): the first carries alloc+memory but NO NVKMS
+# token (the class requires the token combination), the second is the REAL
+# boot -1 shape that matches the compositor token chain alone — a ghostty
+# EGL-extension INFO line — never a collapse, and never enough for the trio.
+FREEZE_HEAD_UNRELATED='{"__REALTIME_TIMESTAMP":"1765000001000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"Started sddm.service - Simple Desktop Display Manager."}
+{"__REALTIME_TIMESTAMP":"1765000002000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"Linux version 6.14.4-tuxedo-1 (gcc) #1 SMP"}
+{"__REALTIME_TIMESTAMP":"1765000003000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"allocated 262144 KiB of system memory"}
+{"__REALTIME_TIMESTAMP":"1765000004000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"ghostty","MESSAGE":"info(opengl): EGL extensions=EGL_ANDROID_native_fence_sync EGL_EXT_buffer_age EGL_EXT_create_context EGL_WL_bind_wayland_display EGL_WL_wayland_eglstream"}'
+# Abrupt tail in the REAL line shapes: the freeze lines are the last entries,
+# no shutdown sequence.
+FREEZE_TAIL_ABRUPT='{"__REALTIME_TIMESTAMP":"1765000100000000","_HOSTNAME":"host","_TRANSPORT":"kernel","SYSLOG_IDENTIFIER":"kernel","MESSAGE":"[drm:nv_drm_gem_alloc_nvkms_memory_ioctl [nvidia_drm]] *ERROR* [nvidia-drm] [GPU ID 0x00000100] Failed to allocate NVKMS memory for GEM object"}
+{"__REALTIME_TIMESTAMP":"1765000101000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"kwin_wayland_wrapper","MESSAGE":"kwin_scene_opengl: Failed to allocate an egl gbm swapchain graphics buffer"}'
 # A plain abrupt tail: the boot ends without a shutdown sequence but carries
 # NO driver-runtime-state lines.
 FREEZE_TAIL_ABRUPT_PLAIN='{"__REALTIME_TIMESTAMP":"1765000100000000","_HOSTNAME":"host","SYSLOG_IDENTIFIER":"systemd","MESSAGE":"Started Session c1 of user guest."}
@@ -283,17 +305,26 @@ freeze_run() {
     diagnostic_errors
 }
 
-# A: the frozen boot — the named freeze-signature finding, no boot-history
-# failure line (the boot reached login-manager), no broken-kernel marking.
+# A: the frozen boot in the REAL line shapes — the named freeze-signature
+# finding, no boot-history failure line (the boot reached login-manager), no
+# broken-kernel marking.
 FREEZE_HEAD_SERVED="$FREEZE_HEAD"
 FREEZE_TAIL_SERVED="$FREEZE_TAIL_ABRUPT"
 out="$(freeze_run)"
-grep -Fq 'Boot history freeze signature: 6.14.4-tuxedo-1 (boot -1): nvidia-drm NVKMS allocation failure; kwin EGL/GBM swapchain failure; boot ended abruptly (no shutdown sequence)' <<<"$out" \
+grep -Fq 'Boot history freeze signature: 6.14.4-tuxedo-1 (boot -1): nvidia-drm NVKMS memory-allocation failure; compositor EGL/GBM buffer-allocation failure; boot ended abruptly (no shutdown sequence)' <<<"$out" \
     || fail "the frozen boot must report the named freeze signature; got: $out"
 ! grep -q '^Boot history failure:' <<<"$out" \
     || fail "the frozen boot (login-manager reached) must not add a boot-history failure line: $out"
 [[ "${#BOOT_HISTORY_FAILED_KERNELS[@]}" -eq 0 ]] \
     || fail "the freeze signature must not mark the kernel broken (no repair gate): ${BOOT_HISTORY_FAILED_KERNELS[*]}"
+
+# A2: the same class DIFFERENTLY WORDED must still fire (the class-level
+# patterns are order-tolerant and cover kwin or any Wayland compositor).
+FREEZE_HEAD_SERVED="$FREEZE_HEAD_VARIANT"
+FREEZE_TAIL_SERVED="$FREEZE_TAIL_ABRUPT"
+out="$(freeze_run)"
+grep -Fq 'Boot history freeze signature: 6.14.4-tuxedo-1 (boot -1): nvidia-drm NVKMS memory-allocation failure; compositor EGL/GBM buffer-allocation failure; boot ended abruptly (no shutdown sequence)' <<<"$out" \
+    || fail "a reworded line of the same class must still fire the freeze signature; got: $out"
 
 # B: the healthy control — the same runtime-state lines but a clean shutdown
 # sequence: no freeze signature (the abrupt end is part of the signature).
@@ -309,7 +340,17 @@ FREEZE_HEAD_SERVED="$FREEZE_HEAD_PLAIN"
 FREEZE_TAIL_SERVED="$FREEZE_TAIL_ABRUPT_PLAIN"
 out="$(freeze_run)"
 ! grep -q '^Boot history freeze signature:' <<<"$out" \
-    || fail "an abrupt end without the NVKMS/kwin lines must not report a freeze signature: $out"
+    || fail "an abrupt end without the NVKMS/compositor lines must not report a freeze signature: $out"
+
+# D: unrelated lines must not fire — the token subsets (alloc+memory without
+# the NVKMS token; the ghostty EGL-extension INFO line matching the
+# compositor chain alone — the real boot -1 shape) never complete the trio,
+# even on an abruptly-ended boot.
+FREEZE_HEAD_SERVED="$FREEZE_HEAD_UNRELATED"
+FREEZE_TAIL_SERVED="$FREEZE_TAIL_ABRUPT_PLAIN"
+out="$(freeze_run)"
+! grep -q '^Boot history freeze signature:' <<<"$out" \
+    || fail "unrelated lines must not report a freeze signature: $out"
 
 # ---- non-journald path: scan the current boot slice, not a fixed tail --------
 # On a long-lived messages file the boot markers sit far above a tail window;

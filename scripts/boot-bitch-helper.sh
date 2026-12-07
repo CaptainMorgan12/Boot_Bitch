@@ -35676,24 +35676,38 @@ boot_history_collect()
 }
 
 # Freeze-signature evidence for one COMPLETE boot (the TUXEDO freeze hunt —
-# diagnostic wording only, never a repair gate or a boot-failure level): the
-# driver-runtime-state freeze class — the nvidia-drm NVKMS allocation failure
-# (the kernel's "Failed to allocate NvKmsKapiDevice" line) + the kwin EGL/GBM
-# swapchain collapse (the compositor's gbm swapchain / eglSwapBuffers
-# failure) + an abrupt boot end (the boot tail carries no shutdown sequence —
-# a hard power-off).  Positive evidence only: ALL THREE parts must be present
-# (and the boot tail must be readable — an unreadable tail proves nothing);
-# anything less prints nothing, never a guess.
+# diagnostic wording only, never a repair gate or a boot-failure level).
+# Class-level detection, not vendor-worded (the coordinator's 2026-12-07
+# ruling — the log parsing must be flexible, geared to the freeze class, not
+# the exact TUXEDO wording): (a) the nvidia-drm NVKMS memory-allocation-failure
+# class — ONE line combining the NVKMS token with an allocation verb and a
+# memory/GEM noun, case-insensitive and order-tolerant (the real TUXEDO line
+# is "[nvidia-drm] … Failed to allocate NVKMS memory for GEM object"); (b) the
+# compositor/session collapse class — ONE line carrying a Wayland
+# compositor/session marker (kwin or any compositor) with a gbm/egl
+# buffer/swapchain/allocation failure (the real kwin line is
+# "kwin_scene_opengl: Failed to allocate an egl gbm swapchain graphics
+# buffer"; "eglSwapBuffers failed" counts too); (c) an abrupt boot end (the
+# boot tail carries no shutdown sequence — a hard power-off).  Positive
+# evidence only: ALL THREE parts must be present (and the boot tail must be
+# readable — an unreadable tail proves nothing); anything less prints
+# nothing, never a guess.  The (a)/(b) token chains are per-line (the same
+# line must carry the tokens), so a differently-worded line of the same class
+# fires while an unrelated line does not.
 boot_freeze_signature()
 {
     local boot_text="$1" boot_tail="$2" parts="" count=0
     [[ -n "$boot_tail" ]] || return 0
-    if grep -Eiq 'nvidia-drm.*Failed to allocate NvKmsKapiDevice' <<<"${boot_text}${boot_tail}"; then
-        parts="${parts:+$parts; }nvidia-drm NVKMS allocation failure"
+    if printf '%s\n%s\n' "$boot_text" "$boot_tail" \
+        | grep -Ei 'NVKMS' | grep -Ei 'alloc' | grep -Eiq 'memory|GEM'; then
+        parts="${parts:+$parts; }nvidia-drm NVKMS memory-allocation failure"
         count=$((count + 1))
     fi
-    if grep -Eiq 'kwin.*(gbm swapchain|eglSwapBuffers)' <<<"${boot_text}${boot_tail}"; then
-        parts="${parts:+$parts; }kwin EGL/GBM swapchain failure"
+    if printf '%s\n%s\n' "$boot_text" "$boot_tail" \
+        | grep -Ei 'kwin|wayland|gnome-shell|mutter|sway|weston|wlroots|wayfire|hyprland|compositor' \
+        | grep -Ei 'gbm|egl' \
+        | grep -Eiq 'buffer|swapchain|alloc'; then
+        parts="${parts:+$parts; }compositor EGL/GBM buffer-allocation failure"
         count=$((count + 1))
     fi
     if ! grep -Eiq 'Shutting down|Powering off|Rebooting|Sending SIGTERM|Reached target (Shutdown|Power-Off|Reboot)|systemd-shutdown' <<<"$boot_tail"; then
