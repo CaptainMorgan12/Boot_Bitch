@@ -21476,7 +21476,8 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
                                              const QString &unresolvedNote,
                                              const QString &inspectFailedNote,
                                              const QString &emptyNote,
-                                             const QString &expectedDescription)
+                                             const QString &expectedDescription,
+                                             const QString &previousSiblingId)
 {
     cancelSnapshotAutoInspect();
     if (!m_snapshotTable || !m_snapshotDetails) {
@@ -21488,7 +21489,7 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
     m_snapshotAutoInspectTimer->setInterval(50);
     connect(m_snapshotAutoInspectTimer, &QTimer::timeout, this,
             [this, outcomeText, resolveLatestRemaining, unresolvedNote,
-             inspectFailedNote, emptyNote, expectedDescription] {
+             inspectFailedNote, emptyNote, expectedDescription, previousSiblingId] {
         ++m_snapshotAutoInspectTicks;
         // A scope change while the reload was in flight belongs to the NEW
         // scope's pane state — drop the pending auto-inspect silently (the
@@ -21594,16 +21595,50 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
         }
         // The round-12b intent: the CREATE completion selects the new
         // snapshot's row once the reloaded inventory backs it — the row is
-        // resolved FROM the reloaded table, never faked.  The selection
-        // signal re-evaluates the controls; because the readiness gate
-        // above consumed the pending capability regeneration, that
-        // evaluation sees the fresh evidence and the Roll Back button
-        // lands enabled.  A miss still fails honestly above with no
-        // selection, and the delete completion keeps its exact behaviour.
-        if (!resolveLatestRemaining && resolvedRowIndex >= 0) {
-            m_snapshotTable->selectRow(resolvedRowIndex);
-            m_snapshotTable->setCurrentCell(resolvedRowIndex, 0);
-            m_snapshotTable->scrollToItem(m_snapshotTable->item(resolvedRowIndex, 0));
+        // resolved FROM the reloaded table, never faked.  The DELETE
+        // completion (the wave-B decision) selects the PREVIOUS SIBLING —
+        // the visible row that sat directly above the deleted range's
+        // topmost row, matched by its snapshot id in the reloaded table;
+        // with no sibling (the range started at the top, or the sibling
+        // vanished) the FIRST remaining visible row takes the selection;
+        // an empty list already landed on the honest empty note above.
+        // The selection signal re-evaluates the controls; because the
+        // readiness gate above consumed the pending capability
+        // regeneration, that evaluation sees the fresh evidence and the
+        // Roll Back button lands enabled.  A miss still fails honestly
+        // above with no selection.
+        int selectionRow = -1;
+        if (!resolveLatestRemaining) {
+            selectionRow = resolvedRowIndex;
+        } else {
+            for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
+                if (m_snapshotTable->isRowHidden(row)) {
+                    continue;
+                }
+                const QTableWidgetItem *rowIdItem = m_snapshotTable->item(row, 0);
+                if (!rowIdItem
+                    || (!previousSiblingId.isEmpty()
+                        && rowIdItem->data(Qt::UserRole).toString() != previousSiblingId)) {
+                    continue;
+                }
+                selectionRow = row;
+                break;
+            }
+            if (selectionRow < 0) {
+                // No sibling match (an empty sibling id or a sibling the
+                // reload no longer carries): the first remaining visible row.
+                for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
+                    if (!m_snapshotTable->isRowHidden(row)) {
+                        selectionRow = row;
+                        break;
+                    }
+                }
+            }
+        }
+        if (selectionRow >= 0) {
+            m_snapshotTable->selectRow(selectionRow);
+            m_snapshotTable->setCurrentCell(selectionRow, 0);
+            m_snapshotTable->scrollToItem(m_snapshotTable->item(selectionRow, 0));
         }
         // The read-only inspect through the shared verb; the pane renders
         // the PURE details on success.  A failed or line-less inspect keeps
@@ -23246,6 +23281,7 @@ void MainWindow::deleteSelectedSnapshots()
     // reason and re-evaluates the button state.  F5 B1 (P4): the Home scope
     // collects the selected HOME rows only.
     QStringList ids;
+    int firstDeletedRow = -1;
     for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
         if (m_snapshotTable->isRowHidden(row)) {
             continue;
@@ -23270,6 +23306,9 @@ void MainWindow::deleteSelectedSnapshots()
             continue;
         }
         if (!ids.contains(id)) {
+            if (firstDeletedRow < 0) {
+                firstDeletedRow = row;
+            }
             ids.append(id);
         }
     }
@@ -23278,6 +23317,25 @@ void MainWindow::deleteSelectedSnapshots()
                     tr("Select one or more snapshots first; rollback undo points cannot be deleted."));
         updateSnapshotControls();
         return;
+    }
+
+    // The delete-completion selection (the coordinator's wave-B decision):
+    // after the reload the completion selects the PREVIOUS SIBLING — the
+    // visible row directly above the deleted range's topmost row — so the
+    // Roll Back button lands enabled exactly like the create side selects
+    // the created row.  The sibling is identified by its snapshot id (the
+    // reload re-sorts and re-filters; the id survives), and an empty id
+    // falls back to the first remaining row after the reload.
+    QString previousSiblingId;
+    for (int row = firstDeletedRow - 1; row >= 0; --row) {
+        if (m_snapshotTable->isRowHidden(row)) {
+            continue;
+        }
+        const QTableWidgetItem *siblingItem = m_snapshotTable->item(row, 0);
+        if (siblingItem) {
+            previousSiblingId = siblingItem->data(Qt::UserRole).toString();
+            break;
+        }
     }
 
     BusyOperationScope busy(this, hostScope
@@ -23401,7 +23459,9 @@ void MainWindow::deleteSelectedSnapshots()
             /*resolveLatestRemaining=*/true,
             tr("The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected."),
             tr("The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected."),
-            tr("No snapshots remain in the store; there is no snapshot to inspect."));
+            tr("No snapshots remain in the store; there is no snapshot to inspect."),
+            QStringLiteral("Boot Bitch manual snapshot"),
+            previousSiblingId);
         return;
     }
     if (output.contains(resultMarker + QStringLiteral("=DECLINED"))) {
@@ -23456,7 +23516,9 @@ void MainWindow::deleteSelectedSnapshots()
             /*resolveLatestRemaining=*/true,
             tr("The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected."),
             tr("The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected."),
-            tr("No snapshots remain in the store; there is no snapshot to inspect."));
+            tr("No snapshots remain in the store; there is no snapshot to inspect."),
+            QStringLiteral("Boot Bitch manual snapshot"),
+            previousSiblingId);
         return;
     }
     if (m_lastPrivilegedRequestUserCancelled) {

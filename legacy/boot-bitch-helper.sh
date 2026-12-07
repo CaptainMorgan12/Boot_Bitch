@@ -11148,6 +11148,30 @@ rpm_reinstall_obsolete_unavailable_reason()
     fi
 }
 
+# The one-sentence user-facing prose for the same refusal (the user's Fedora
+# finding — the machine `reason:` key above reads cryptic in the transcript).
+# Names the package, the newest available version and the upgrade direction,
+# so the user sees exactly what the fix would be.  The machine reason stays
+# registered for the GUI's localized surfaces; this is the ERROR-line wording.
+rpm_reinstall_obsolete_unavailable_reason_prose()
+{
+    local output="$1" line name version
+    while IFS= read -r line; do
+        [[ -n "$line" ]] || continue
+        name="$(rpm_unavailable_argument "$line")"
+        [[ -n "$name" ]] || continue
+        name="$(rpm_nevra_name_component "$name")"
+        break
+    done <<<"$output"
+    [[ -n "$name" ]] || name="the requested package"
+    version="$(rpm_available_version_of "$name" 2>/dev/null || true)"
+    if [[ -n "$version" ]]; then
+        printf 'The installed version of %s is no longer in the enabled repositories (newest available: %s), so a same-version reinstall is impossible — upgrade the system to the currently available version instead.' "$name" "$version"
+    else
+        printf 'The installed version of %s is no longer in the enabled repositories, so a same-version reinstall is impossible — upgrade the system to the currently available version instead.' "$name"
+    fi
+}
+
 # Fail-closed output policy for a dnf5 simulation/apply transcript.  The
 # --assumeno simulation exits 1 by design after "Operation aborted by the
 # user."; every other nonzero status and every removal, downgrade, untrusted
@@ -11494,11 +11518,14 @@ adaptive_rpm_apply()
     fi
     # When even the re-resolved transaction still reports the unavailable
     # class, the installed version itself is no longer in the repositories:
-    # fail with the HONEST reason naming the currently available version,
+    # fail with the HONEST one-sentence reason naming the package, the
+    # currently available version and the upgrade direction (the user's
+    # Fedora finding — the raw reason key read like a broken tool; the
+    # same-version reinstall is impossible and the upgrade is the fix),
     # never the misleading safety-check failure.
     if [[ "${rpm_command[0]:-}" == reinstall ]] \
         && grep -Eiq 'Packages? for argument .* installed, but not available\.' <<<"$RPM_SIM_OUTPUT"; then
-        fail "$(rpm_reinstall_obsolete_unavailable_reason "$RPM_SIM_OUTPUT")"
+        fail "$(rpm_reinstall_obsolete_unavailable_reason_prose "$RPM_SIM_OUTPUT")"
     fi
     rpm_simulation_is_safe "$RPM_SIM_OUTPUT" "$RPM_SIM_RC" "${reinstall_names[@]:-}" \
         || fail "The simulated dnf5 ${rpm_command[*]} transaction failed Boot Bitch safety checks."
@@ -54352,10 +54379,25 @@ host_home_snapshot_rollback_unavailable_reason()
 # never fails.
 host_home_snapshot_rollback_evidence()
 {
-    local version
+    local version feasible home_name
     version="$(LC_ALL=C snapper --version 2>/dev/null | head -n1 || true)"
+    # The evidence line runs inside a command substitution, so the home
+    # probe's here-set SNAPSHOT_HOME_NAME global never survives into it (a
+    # here-set global dies with the substitution's subshell — the user's
+    # TUXEDO log printed "home subvolume not detected" directly below the
+    # available row).  Derive the DETECTED home name through the same stdout
+    # publication the reason probe uses (the captured
+    # home_scope_snapshot_feasible value, which survives the substitution),
+    # so the line carries the name; an infeasible /home keeps the honest
+    # not-detected wording.
+    home_name="${SNAPSHOT_HOME_NAME:-}"
+    if [[ -z "$home_name" ]]; then
+        if feasible="$(home_scope_snapshot_feasible)"; then
+            home_name="$feasible"
+        fi
+    fi
     printf 'snapper %s; home subvolume %s' \
-        "${version:-not detected}" "${SNAPSHOT_HOME_NAME:-not detected}"
+        "${version:-not detected}" "${home_name:-not detected}"
 }
 
 # Probe-based reason for the `Host reboot:` capability line.

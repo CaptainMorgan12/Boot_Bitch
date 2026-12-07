@@ -834,7 +834,8 @@ private:
                                      const QString &inspectFailedNote,
                                      const QString &emptyNote,
                                      const QString &expectedDescription
-                                         = QStringLiteral("Boot Bitch manual snapshot"));
+                                         = QStringLiteral("Boot Bitch manual snapshot"),
+                                     const QString &previousSiblingId = QString());
     void cancelSnapshotAutoInspect();
     // Round 14 (item 3): the explicit Load Snapshots press completes with the
     // newest VISIBLE row selected (the table's presentation order — the row
