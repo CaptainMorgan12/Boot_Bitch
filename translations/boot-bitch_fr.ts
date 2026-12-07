@@ -11259,7 +11259,7 @@ La sortie complète de l&apos;aide est disponible dans Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Commettez ce disque physique comme cible de réparation.</translation>
+        <translation>Sélectionnez ce disque physique comme cible de réparation.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>

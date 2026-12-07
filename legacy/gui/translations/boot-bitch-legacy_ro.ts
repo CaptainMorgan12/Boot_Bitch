@@ -2109,15 +2109,15 @@ Introduceți parola pentru %2 (sudo). Acesta este utilizat numai pentru această
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Țintă angajată: %1 + %2</translation>
+        <translation>Țintă selectată: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Țintă angajată: niciuna</translation>
+        <translation>Țintă selectată: niciuna</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Țintă angajată: niciuna (selecție modificată)</translation>
+        <translation>Țintă selectată: niciuna (selecție modificată)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

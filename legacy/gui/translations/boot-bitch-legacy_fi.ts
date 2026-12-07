@@ -2105,15 +2105,15 @@ Anna %2:n (sudo) salasana. Sitä käytetään vain tähän sudo-tunnistukseen, l
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Korjattu kohde. Korjaa, Diagnostics ja Tiedostokopio kohdistaa tämän fyysisen aseman kunnes toinen asema on nimenomaisesti valittu Valitse Target.</translation>
+        <translation>Korjauskohde. Korjaa, Diagnostics ja Tiedostokopio kohdistaa tämän fyysisen aseman kunnes toinen asema on nimenomaisesti valittu Valitse Target.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Sitoutunut tavoite: %1 + %2</translation>
+        <translation>Kohde: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Sitoutunut tavoite: ei ole</translation>
+        <translation>Kohde: ei ole</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>

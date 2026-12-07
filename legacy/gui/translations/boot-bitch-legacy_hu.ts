@@ -2105,7 +2105,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Megjavított célpont. Javítás, diagnosztika és fájl másolás cél ez a fizikai meghajtó, amíg egy másik meghajtó kifejezetten kiválasztják a Select Target.</translation>
+        <translation>Kiválasztott javítási cél. Javítás, diagnosztika és fájl másolás cél ez a fizikai meghajtó, amíg egy másik meghajtó kifejezetten kiválasztják a Select Target.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
@@ -2113,11 +2113,11 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Elkötelezett cél: nincs</translation>
+        <translation>Célpont: nincs</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Elkötelezett cél: nincs (a kiválasztás megváltozott)</translation>
+        <translation>Célpont: nincs (a kiválasztás megváltozott)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

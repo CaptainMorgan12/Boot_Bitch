@@ -11172,7 +11172,7 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>이 물리적 드라이브를 수리 대상으로 시작합니다.</translation>
+        <translation>이 물리적 드라이브를 수리 대상으로 선택합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>

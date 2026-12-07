@@ -2105,19 +2105,19 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Udstyret reparationsmål. Reparation, diagnosticering og fil Kopiér mål dette fysiske drev, indtil et andet drev er udtrykkeligt valgt med Select Target.</translation>
+        <translation>Valgt reparationsmål. Reparation, diagnosticering og fil Kopiér mål dette fysiske drev, indtil et andet drev er udtrykkeligt valgt med Select Target.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Målsætning: %1 + %2</translation>
+        <translation>Valgt mål: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Målsætning: ingen</translation>
+        <translation>Valgt mål: ingen</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Indsendt mål: ingen (markering ændret)</translation>
+        <translation>Valgt mål: ingen (markering ændret)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

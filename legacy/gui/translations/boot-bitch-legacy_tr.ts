@@ -2105,19 +2105,19 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>onarım hedefi. Onarım, Tanılar ve Dosya Kopyası, bu fiziksel sürüşü başka bir sürücüye açıkça seçilmiş olana kadar hedef alır.</translation>
+        <translation>Seçilmiş onarım hedefi. Onarım, Tanılar ve Dosya Kopyası, bu fiziksel sürüşü başka bir sürücüye açıkça seçilmiş olana kadar hedef alır.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Uygulamalı hedef: %1 + %2</translation>
+        <translation>Seçilmiş hedef: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Müthiş hedef: Hiçbir şey</translation>
+        <translation>Seçilmiş hedef: yok</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Müthiş hedef: Hiçbir şey (seleksiyon değişti)</translation>
+        <translation>Seçilmiş hedef: yok (seleksiyon değişti)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

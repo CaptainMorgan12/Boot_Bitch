@@ -11259,7 +11259,7 @@ La salida completa del ayudante está disponible en Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Compromete esta unidad física como el objetivo de reparación.</translation>
+        <translation>Establezca esta unidad física como objetivo de reparación.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>

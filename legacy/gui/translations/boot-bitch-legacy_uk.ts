@@ -2105,19 +2105,19 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Призначення ремонту товарів. Відновлення, діагностика та копіювання файлів, ціль цей фізичний диск, доки інший диск явно вибрано з Виберіть Ціль.</translation>
+        <translation>Вибрана ціль ремонту. Відновлення, діагностика та копіювання файлів, ціль цей фізичний диск, доки інший диск явно вибрано з Виберіть Ціль.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Призначення товару: %1 + %2</translation>
+        <translation>Вибрана ціль: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Призначення товару: немає</translation>
+        <translation>Вибрана ціль: немає</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Прийнята мета: немає (змінюється виділення)</translation>
+        <translation>Вибрана ціль: немає (змінюється виділення)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

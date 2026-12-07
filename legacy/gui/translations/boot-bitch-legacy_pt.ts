@@ -2109,7 +2109,7 @@ Digite a senha para %2 (sudo). Ele é usado apenas para esta autenticação sudo
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Alvo comprometido: %1 + %2</translation>
+        <translation>Alvo autorizado: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>

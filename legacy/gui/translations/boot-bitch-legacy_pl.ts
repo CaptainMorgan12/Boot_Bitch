@@ -2117,7 +2117,7 @@ Wprowadź hasło dla %2 (sudo). Jest używany tylko do uwierzytelniania sudo, je
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Zaangażowany cel: brak (zmiana wyboru)</translation>
+        <translation>Cel: brak (zmiana wyboru)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

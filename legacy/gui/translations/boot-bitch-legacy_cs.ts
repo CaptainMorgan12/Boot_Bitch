@@ -2105,7 +2105,7 @@ Zadejte heslo pro %2 (sudo). Používá se pouze pro toto sudo ověření, je od
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Oddaný opravářský cíl. Opravy, diagnostika a kopírování souborů zacílí na tento fyzický disk, dokud není explicitně vybrán jiný disk s Vybrat cíl.</translation>
+        <translation>Zadaný cíl opravy. Opravy, diagnostika a kopírování souborů zacílí na tento fyzický disk, dokud není explicitně vybrán jiný disk s Vybrat cíl.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>

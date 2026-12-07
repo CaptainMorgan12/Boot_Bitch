@@ -11216,7 +11216,7 @@ Full helper output finns i Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Skicka denna fysiska enhet som reparationsmål.</translation>
+        <translation>Välj denna fysiska enhet som reparationsmål.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>

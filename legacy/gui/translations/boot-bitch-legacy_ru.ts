@@ -2113,11 +2113,11 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Обязательная цель: нет</translation>
+        <translation>Цель: нет</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Заявленная цель: нет (отбор изменен)</translation>
+        <translation>Цель: нет (отбор изменен)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

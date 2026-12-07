@@ -11259,7 +11259,7 @@ Die vollständige Helferausgabe ist in Logs verfügbar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Begehen Sie diesen physischen Antrieb als Reparaturziel.</translation>
+        <translation>Dieses physische Laufwerk als Reparaturziel festlegen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>
@@ -15599,7 +15599,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="34516"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Zielwurzelkomponente durch privilegierte Beweise bestätigt: %1 (war %2). Das engagierte Ziel verwendet nun die aufgelöste Komponente.</translation>
+        <translation>Zielwurzelkomponente durch privilegierte Beweise bestätigt: %1 (war %2). Das ausgewählte Ziel verwendet nun die aufgelöste Komponente.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34766"/>

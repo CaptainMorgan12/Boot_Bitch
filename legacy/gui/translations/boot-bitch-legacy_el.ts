@@ -2105,19 +2105,19 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Δεσμευμένος στόχος επισκευής. Επισκευή, Διαγνωστικά και Αντιγραφή αρχείων στοχοθετούν αυτή τη φυσική κίνηση μέχρι μια άλλη κίνηση να επιλεγεί ρητά με τον επιλεγμένο στόχο.</translation>
+        <translation>Επιλεγμένος στόχος επισκευής. Επισκευή, Διαγνωστικά και Αντιγραφή αρχείων στοχοθετούν αυτή τη φυσική κίνηση μέχρι μια άλλη κίνηση να επιλεγεί ρητά με τον επιλεγμένο στόχο.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Δεσμευμένος στόχος: %1 + %2</translation>
+        <translation>Επιλεγμένος στόχος: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Δεσμευμένος στόχος: κανένας</translation>
+        <translation>Επιλεγμένος στόχος: κανένας</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Δεσμευμένος στόχος: καμία (αλλαγή επιλογής)</translation>
+        <translation>Επιλεγμένος στόχος: καμία (αλλαγή επιλογής)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

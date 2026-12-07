@@ -11172,7 +11172,7 @@ Pełne wyjście pomocnika jest dostępne w logach.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Podajcie ten napęd fizyczny jako cel naprawczy.</translation>
+        <translation>Wybierz ten dysk fizyczny jako cel naprawy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>

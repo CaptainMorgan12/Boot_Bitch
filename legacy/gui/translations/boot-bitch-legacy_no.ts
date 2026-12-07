@@ -2105,19 +2105,19 @@ Skriv passordet til %2 (sudo). Den brukes kun for denne sudo-autentiseringen, se
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Betalte reparasjonsmål. Reparasjon, diagnostikk og filkopi mål denne fysiske enheten til en annen enhet er eksplisitt valgt med Velg mål.</translation>
+        <translation>Valgt reparasjonsmål. Reparasjon, diagnostikk og filkopi mål denne fysiske enheten til en annen enhet er eksplisitt valgt med Velg mål.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Belagt mål: %1 + %2</translation>
+        <translation>Valgt mål: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Besvart mål: ingen</translation>
+        <translation>Valgt mål: ingen</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Interessert mål: ingen (valg endret)</translation>
+        <translation>Valgt mål: ingen (valg endret)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

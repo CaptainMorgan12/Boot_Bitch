@@ -2105,19 +2105,19 @@ Introduzca la contraseña para %2 (sudo). Se utiliza sólo para esta autenticaci
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Objetivo de reparación comprometido. Reparación, diagnósticos y copia de archivo apuntan esta unidad física hasta que otra unidad se selecciona explícitamente con Select Target.</translation>
+        <translation>Destino de reparación seleccionado. Reparación, diagnósticos y copia de archivo apuntan esta unidad física hasta que otra unidad se selecciona explícitamente con Select Target.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Objetivo comprometido: %1 + %2</translation>
+        <translation>Destino seleccionado: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Destino confirmado: ninguno</translation>
+        <translation>Destino seleccionado: ninguno</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Objetivo comprometido: ninguno (cambió la elección)</translation>
+        <translation>Destino seleccionado: ninguno (cambió la elección)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

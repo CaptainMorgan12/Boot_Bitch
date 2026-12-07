@@ -11172,7 +11172,7 @@ Saída helper completa está disponível em Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Transmita esta unidade física como alvo de reparação.</translation>
+        <translation>Selecione esta unidade física como alvo de reparação.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>

@@ -11172,7 +11172,7 @@ Ieșirea completă a ajutorului este disponibilă în jurnale.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
         <source>Commit this physical drive as the repair target.</source>
-        <translation>Comite această unitate fizică ca țintă de reparații.</translation>
+        <translation>Selectați această unitate fizică ca țintă de reparații.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16000"/>

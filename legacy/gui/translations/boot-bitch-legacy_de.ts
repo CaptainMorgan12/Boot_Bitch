@@ -2105,19 +2105,19 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Verpflichtetes Reparaturziel. Reparatur, Diagnose und Dateikopie zielen auf dieses physische Laufwerk, bis ein anderes Laufwerk explizit mit Select Target ausgewählt wird.</translation>
+        <translation>Ausgewähltes Reparaturziel. Reparatur, Diagnose und Dateikopie zielen auf dieses physische Laufwerk, bis ein anderes Laufwerk explizit mit Select Target ausgewählt wird.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Engagiertes Ziel: %1 + %2</translation>
+        <translation>Ausgewähltes Ziel: %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Festgelegtes Ziel: keines</translation>
+        <translation>Ausgewähltes Ziel: keines</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Engagiertes Ziel: keine (Auswahl geändert)</translation>
+        <translation>Ausgewähltes Ziel: keine (Auswahl geändert)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>

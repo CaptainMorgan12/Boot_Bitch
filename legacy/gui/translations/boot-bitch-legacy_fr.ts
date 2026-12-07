@@ -2105,19 +2105,19 @@ Saisissez le mot de passe pour %2 (sudo). Il est utilisé uniquement pour cette 
     </message>
     <message>
         <source>Committed repair target. Repair, Diagnostics and File Copy target this physical drive until another drive is explicitly selected with Select Target.</source>
-        <translation>Cible de réparation engagée. Réparation, diagnostic et copie de fichier cible ce lecteur physique jusqu&apos;à ce qu&apos;un autre lecteur soit explicitement sélectionné avec Select Target.</translation>
+        <translation>Cible de réparation sélectionnée. Réparation, diagnostic et copie de fichier cible ce lecteur physique jusqu&apos;à ce qu&apos;un autre lecteur soit explicitement sélectionné avec Select Target.</translation>
     </message>
     <message>
         <source>Committed target: %1 + %2</source>
-        <translation>Cible engagée : %1 + %2</translation>
+        <translation>Cible sélectionnée : %1 + %2</translation>
     </message>
     <message>
         <source>Committed target: none</source>
-        <translation>Cible validée : aucune</translation>
+        <translation>Cible sélectionnée : aucune</translation>
     </message>
     <message>
         <source>Committed target: none (selection changed)</source>
-        <translation>Cible engagée : aucune (sélection modifiée)</translation>
+        <translation>Cible sélectionnée : aucune (sélection modifiée)</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>
