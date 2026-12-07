@@ -534,12 +534,12 @@ def verify(source: str, translation: str, origin: str = "machine") -> bool:
     a multiset comparison) and newline count, and is non-empty.
 
     For ``origin == "machine"`` candidates, additionally fail closed when the
-    backend returned the input unchanged (not actually translated), when a
-    sentinel token survived untranslated, or when a protected term present in
-    the source was dropped/transliterated by the backend.  Overrides and
-    protected-term passthroughs are exempt: a curated override may legitimately
-    equal its source (e.g. ``"UUID:"``) and a standalone term stays verbatim by
-    design.
+    backend returned the input unchanged or only case-shifted (not actually
+    translated), when a sentinel token survived untranslated, or when a
+    protected term present in the source was dropped/transliterated by the
+    backend.  Overrides and protected-term passthroughs are exempt: a curated
+    override may legitimately equal its source (e.g. ``"UUID:"``) and a
+    standalone term stays verbatim by design.
     """
     if not translation or not translation.strip():
         return False
@@ -548,8 +548,11 @@ def verify(source: str, translation: str, origin: str = "machine") -> bool:
     if translation.count("\n") != source.count("\n"):
         return False
     if origin == "machine":
-        # Argos returned the input unchanged -> not actually translated.
-        if translation.strip() == source.strip():
+        # Argos returned the input unchanged (or only case-shifted) -> not
+        # actually translated.  The comparison is case-insensitive so a
+        # capitalization-only delta (the ar `the` -> `The` class) cannot
+        # bypass the gate and ship an English pseudo-translation.
+        if translation.strip().casefold() == source.strip().casefold():
             return False
         # A sentinel token survived untranslated (TR/PH/GL/RL + digit + X, or the
         # "%n" token PHNX): a mangled machine output, not a translation.

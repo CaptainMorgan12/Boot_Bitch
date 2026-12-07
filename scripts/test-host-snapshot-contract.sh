@@ -446,6 +446,26 @@ snapper_configs_dir() {
         printf '%s\n' "\${FAKE_ROOT_CONFIGS_DIR:-\${1:-}/etc/snapper/configs}"
     fi
 }
+# The config PROOF seam (the F2a sibling pattern): the "" scope root pins to
+# the sandbox fixture config (FAKE_ROOT_CONFIGS_FILE or the sandbox default)
+# instead of the LIVE /etc/snapper/configs/root, whose presence must never
+# decide a fixture — it exists on the TUXEDO host and is absent on Alpine,
+# which broke the 2f-4 config-without-store premise at the abuild check.
+# A non-empty scope root still resolves under that root (the 2j/2h fixture
+# files drive the REAL body unchanged — the round-5 rule: behavioral
+# fixtures, never a stub where the body is driveable).
+snapshot_config_file_ok() {
+    local root="\${1:-}" cfg
+    if [[ -z "\$root" ]]; then
+        cfg="\${FAKE_ROOT_CONFIGS_FILE:-$sandbox/etc-snapper/configs/root}"
+    else
+        cfg="\$root/etc/snapper/configs/root"
+    fi
+    [[ -f "\$cfg" ]] || return 1
+    grep -Eq '^[[:space:]]*SUBVOLUME[[:space:]]*=[[:space:]]*"/"' "\$cfg" || return 1
+    grep -Eq '^[[:space:]]*FSTYPE[[:space:]]*=[[:space:]]*"btrfs"' "\$cfg" || return 1
+    return 0
+}
 # F5 P1: the home-scope detection seams.  The real bodies read the live
 # /etc/snapper/configs/home, /etc/fstab and findmnt — the contract fixture
 # pins them (the store-path ladder step runs for real against the fixture).
@@ -1385,8 +1405,15 @@ diff -q "$sandbox/fstab.before" "$sandbox/fstab" >/dev/null \
 # verb's auto-enable (the home machinery).  The flag-off shape drives the
 # config-without-store state with a failing store creation: the NAMED
 # store-creation failure fires and snapper never runs — the raw snapper
-# IO error can never reach the user.
+# IO error can never reach the user.  The config side of the premise is
+# PINNED by the fake-snapper fixture env (the config-proof seam + the
+# sandbox config file) — never the host's real /etc/snapper/configs/root,
+# which exists on the TUXEDO host and is absent on Alpine (the abuild
+# check's 2f-4 premise gap: without the pin the guest routed into the
+# create-config branch and died on the unset FAKE_ROOT_CONFIGS_FILE).
 build_home_host_fixture
+mkdir -p "$sandbox/etc-snapper/configs"
+printf 'SUBVOLUME="/"\nFSTYPE="btrfs"\n' > "$sandbox/etc-snapper/configs/root"
 : > "$sandbox/commands.log"
 root_create_route="$(run_harness 'FAKE_NO_RUNNING_STORE=1; FAKE_HOME_CONFIG_RC=1; snapshot_enable_missing_packages() { :; }; run_host_command_isolated() { shift 4; "$@"; }; btrfs() { case "${2:-}" in create) return 1 ;; esac; return 0; }; run_host_snapshots create' 2>&1 || true)"
 grep -Fq 'Creating the missing .snapshots store failed' <<<"$root_create_route" \
