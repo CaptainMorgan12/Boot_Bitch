@@ -48601,6 +48601,30 @@ snapshot_resolve_home_scope()
     SNAPSHOT_HOME_NAME=""
     SNAPSHOT_HOME_STATE="none"
 
+    # Round 235 (the create-vs-capability divergence — the user's TUXEDO
+    # target): the candidate enumeration's root-name exclusion (the root's
+    # own nested <root>/.snapshots store is the ROOT scope, never a home
+    # candidate) only works when a root-name probe already ran.  The
+    # capability ladder inherits SNAPSHOT_ROOT_NAME from the ROOT capability
+    # probe that runs first in the diagnostics preamble, but the
+    # create/delete verbs resolve the home scope BEFORE any root detection
+    # — with the name unset the stock snapper SUBVOLUME="/" layout's
+    # @/.snapshots was admitted as a home candidate and the agreement check
+    # failed the false home-config-name-unknown instead of the auto-enable
+    # store-missing state (the user's `snapshots create --scope home`
+    # refusal on a target whose capability row reported no-home-snapshot-store).
+    # Detect the scope's root name HERE — the SAME single-truth derivation
+    # the capability's context already holds — fail-soft (an undetectable
+    # root keeps the pre-existing fail-closed candidate set), so every
+    # caller resolves the same names in the same order.
+    if [[ -z "${SNAPSHOT_ROOT_NAME:-}" ]]; then
+        if (( RUNNING_HOST_MODE == 1 )); then
+            host_snapshot_detect_root_name 2>/dev/null || true
+        elif [[ -n "${SNAPSHOT_TOP:-}" ]]; then
+            snapshot_detect_target_root_name 2>/dev/null || true
+        fi
+    fi
+
     # E8-4: the enumeration's exit code carries the cannot-verify class (rc
     # 2 — a sibling candidate the scope tool could not prove; the class can
     # never travel through a command substitution as a global).

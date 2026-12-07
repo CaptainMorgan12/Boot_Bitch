@@ -4302,6 +4302,177 @@ if grep -Fq 'STATE=ok' <<<"$s234_b"; then
 fi
 
 # ---------------------------------------------------------------------------
+# 10k2. Round 235 (the create-vs-capability divergence — the user's TUXEDO
+#     target): the candidate enumeration's root-name exclusion only worked
+#     when a ROOT-name probe had already run.  The capability ladder inherits
+#     SNAPSHOT_ROOT_NAME from the ROOT capability probe that runs first; the
+#     create/delete verbs resolve the home scope BEFORE any root detection,
+#     so the stock snapper SUBVOLUME="/" layout's @/.snapshots (the ROOT's
+#     own nested store) was admitted as a home candidate and the agreement
+#     check failed the false home-config-name-unknown instead of the
+#     auto-enable store-missing state.  The ladder must derive the SAME
+#     candidate set in BOTH orders: the A shape reproduces the TUXEDO target
+#     (@ + @/.snapshots + @home + a home config + a MISSING home store +
+#     leftover staging subvolumes) in CREATE order (no preset) and resolves
+#     ok/@home — the pre-fix build yields home-config-name-unknown here, the
+#     capability order (the A2 arm) being the control.  The B control proves
+#     the discriminator survives: the root nested store + the staging dirs +
+#     a REAL store under a contradicting name still fail closed.  The C
+#     control drives the CREATE VERB on the genuinely unresolvable shape
+#     (the config present, NO fstab name, no home-shaped store) — the verb
+#     fails closed with the named reason, never an auto-enable.
+# ---------------------------------------------------------------------------
+rm -rf "$sandbox/top" "$sandbox/e85-root"
+mkdir -p "$sandbox/e85-root/etc/snapper/configs" \
+         "$sandbox/top/@/etc" \
+         "$sandbox/top/@/.snapshots/1/snapshot" \
+         "$sandbox/top/@home" \
+         "$sandbox/top/@home-rollback-before-20261111-172438/.snapshots/1/snapshot" \
+         "$sandbox/top/@rollback-before-20261111-172438/.snapshots" \
+         "$sandbox/top/@rollback-failed-20261107-131351/.snapshots"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/top/@/etc/os-release"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/e85-root/etc/snapper/configs/home"
+s235_code="$target_code
+TARGET_ROOT=\"$sandbox/e85-root\";
+SNAPSHOT_TOP=\"$sandbox/top\";
+FAKE_HOME_FSTAB=@home; FAKE_HOME_FSTAB_RC=0;
+snapshot_resolve_home_scope || true;
+printf 'STATE=%s NAME=%s\n' \"\${SNAPSHOT_HOME_STATE:-none}\" \"\${SNAPSHOT_HOME_NAME:-}\""
+# A: the CREATE order — no prior root probe, SNAPSHOT_ROOT_NAME empty.
+s235_a="$(run_target_snapshot_harness "$s235_code")"
+grep -Fq 'STATE=ok NAME=@home' <<<"$s235_a" \
+    || { echo 'FAIL: Round 235 A — the create-order ladder diverges from the capability (expected ok/@home)' >&2; printf '%s\n' "$s235_a" >&2; exit 1; }
+if grep -Fq 'home-config-name-unknown' <<<"$s235_a"; then
+    echo 'FAIL: Round 235 A — the root nested store still poisons the create-order ladder (the false home-config-name-unknown)' >&2
+    exit 1
+fi
+# A2: the CAPABILITY order (the root probe ran first) — the parity arm: the
+# two orders must agree on the SAME state and name.
+s235_a2="$(run_target_snapshot_harness "$s235_code
+SNAPSHOT_ROOT_NAME=@; snapshot_resolve_home_scope || true;
+printf 'STATE=%s NAME=%s\n' \"\${SNAPSHOT_HOME_STATE:-none}\" \"\${SNAPSHOT_HOME_NAME:-}\"")"
+grep -Fq 'STATE=ok NAME=@home' <<<"$s235_a2" \
+    || { echo 'FAIL: Round 235 A2 — the capability-order ladder regressed (expected ok/@home)' >&2; printf '%s\n' "$s235_a2" >&2; exit 1; }
+# B: the contradicting-name control — the root nested store + the staging
+# dirs + a REAL home store under a name the fstab contradicts must still
+# fail closed in CREATE order (the detection must not swallow the
+# contradiction by excluding everything).
+mkdir -p "$sandbox/top/@homex/.snapshots/7/snapshot"
+s235_b="$(run_target_snapshot_harness "$s235_code")"
+grep -Fq 'STATE=home-config-name-unknown' <<<"$s235_b" \
+    || { echo 'FAIL: Round 235 B — the real contradicting store stopped failing closed in create order' >&2; printf '%s\n' "$s235_b" >&2; exit 1; }
+if grep -Fq 'STATE=ok' <<<"$s235_b"; then
+    echo 'FAIL: Round 235 B — the create-order ladder resolved ok through the contradicting store name' >&2
+    exit 1
+fi
+rm -rf "$sandbox/top/@homex"
+# C: the genuinely unresolvable shape drives the CREATE VERB — the config
+# exists but NO fstab name resolves and no home-shaped store exists; the
+# verb must fail closed with the named reason (never an auto-enable).
+s235_c="$(run_target_snapshot_harness "$target_code
+prepare_target() {
+    TARGET_DISK=/dev/test-disk
+    ROOT_CANONICAL=/dev/test-root
+    ROOT_DEVICE=/dev/test-root
+    TARGET_ROOT=\"$sandbox/e85-root\"
+    SESSION_DIR=\"$sandbox/session\"
+    SESSION_LOG=\"$sandbox/session/session.log\"
+    mkdir -p \"\$TARGET_ROOT\" \"\$SESSION_DIR\"
+    : > \"\$SESSION_LOG\"
+    return 0
+}
+FAKE_HOME_FSTAB_RC=1;
+target_has_executable() { return 0; };
+create_snapshot_target_home" 2>&1 || true)"
+grep -Fq 'reason:no-home-snapshot-store' <<<"$s235_c" \
+    || { echo 'FAIL: Round 235 C — the unresolvable create lacks the named reason' >&2; printf '%s\n' "$s235_c" >&2; exit 1; }
+grep -Fq 'The home store could not be resolved; refusing home snapshot creation.' <<<"$s235_c" \
+    || { echo 'FAIL: Round 235 C — the unresolvable create lacks the refusal line' >&2; printf '%s\n' "$s235_c" >&2; exit 1; }
+if grep -Fq 'CONFIRM' <<<"$s235_c"; then
+    echo 'FAIL: Round 235 C — the unresolvable create reached the CONFIRM' >&2
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# 10k2-E. Round 235 (the auto-enable route, behavioral): on the user's exact
+#     shape (the home config PRESENT, the store MISSING) the target create
+#     verb must reach the ONE CONFIRM and provision the sibling store + the
+#     fstab entry + the first snapshot — the root-enable parity.  The decline
+#     arm proves the CONFIRM is the gate: nothing is provisioned.
+# ---------------------------------------------------------------------------
+rm -rf "$sandbox/r235-full-root" "$sandbox/r235-top" "$sandbox/session" "$sandbox/commands.log"
+mkdir -p "$sandbox/r235-full-root/etc/snapper/configs" \
+         "$sandbox/r235-top/@/etc" \
+         "$sandbox/r235-top/@/.snapshots/1/snapshot" \
+         "$sandbox/r235-top/@home" \
+         "$sandbox/r235-top/@home-rollback-before-20261111-172438/.snapshots/1/snapshot" \
+         "$sandbox/r235-top/@rollback-failed-20261107-131351/.snapshots"
+printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$sandbox/r235-top/@/etc/os-release"
+printf 'SUBVOLUME="/home"\nFSTYPE="btrfs"\n' > "$sandbox/r235-full-root/etc/snapper/configs/home"
+printf '/dev/test-root / btrfs subvol=@ 0 0\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$sandbox/r235-full-root/etc/fstab"
+s235_flow_pre="$target_code
+prepare_target() {
+    TARGET_DISK=/dev/test-disk
+    ROOT_CANONICAL=/dev/test-root
+    ROOT_DEVICE=/dev/test-root
+    TARGET_ROOT=\"$sandbox/r235-full-root\"
+    SNAPSHOT_TOP=\"$sandbox/r235-top\"
+    SESSION_DIR=\"$sandbox/session\"
+    SESSION_LOG=\"$sandbox/session/session.log\"
+    mkdir -p \"\$TARGET_ROOT\" \"\$SNAPSHOT_TOP\" \"\$SESSION_DIR\"
+    : > \"\$SESSION_LOG\"
+    return 0
+}
+mount_snapshot_top() { SNAPSHOT_TOP=\"$sandbox/r235-top\"; return 0; }
+target_has_executable() { return 0; }
+snapshot_enable_missing_packages() { :; }
+promote_target_rw() { :; }
+mount_recorded() { :; }
+scope_top_btrfs_subvolume_proven() { [[ -d \"\$1\" ]]; }
+scope_btrfs_subvolume_mutate() {
+    printf 'STORE-MUTATE %s %s\n' \"\$1\" \"\$2\" >> \"\$FAKE_COMMAND_LOG\"
+    case \"\$1\" in create) mkdir -p \"\$2\" ;; esac
+    return 0
+}
+run_chroot_snapper_isolated() {
+    mkdir -p \"$sandbox/r235-top/@home-snapshots/1\"
+    printf '<snapshot/>\n' > \"$sandbox/r235-top/@home-snapshots/1/info.xml\"
+    return 0
+}
+FAKE_HOME_FSTAB=@home; FAKE_HOME_FSTAB_RC=0;"
+s235_flow="$(run_target_snapshot_harness "$s235_flow_pre
+confirm_home_snapshot_create() { printf 'CONFIRM-FIRED %s %s\n' \"\$1\" \"\$2\"; return 0; };
+create_snapshot_target_home")"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS' <<<"$s235_flow" \
+    || { echo 'FAIL: Round 235 E — the user-shape create did not complete (expected SUCCESS)' >&2; printf '%s\n' "$s235_flow" >&2; exit 1; }
+grep -Fq 'CONFIRM-FIRED the missing home snapshot store (the Snapper home configuration already exists) @home-snapshots' <<<"$s235_flow" \
+    || { echo 'FAIL: Round 235 E — the ONE CONFIRM did not name the store provisioning' >&2; printf '%s\n' "$s235_flow" >&2; exit 1; }
+grep -Fq 'STORE-MUTATE create '"$sandbox"'/r235-top/@home-snapshots' "$sandbox/commands.log" \
+    || { echo 'FAIL: Round 235 E — the sibling store was not created' >&2; cat "$sandbox/commands.log" >&2; exit 1; }
+grep -Fq 'subvol=@home-snapshots' "$sandbox/r235-full-root/etc/fstab" \
+    || { echo 'FAIL: Round 235 E — the fstab home-store entry did not land' >&2; cat "$sandbox/r235-full-root/etc/fstab" >&2; exit 1; }
+[[ -d "$sandbox/r235-top/@home-snapshots" ]] \
+    || { echo 'FAIL: Round 235 E — the sibling store directory is missing' >&2; exit 1; }
+# The decline arm: the ONE CONFIRM declined provisions nothing.
+: > "$sandbox/commands.log"
+rm -rf "$sandbox/r235-top/@home-snapshots" "$sandbox/r235-full-root/home" "$sandbox/session"
+printf '/dev/test-root / btrfs subvol=@ 0 0\n/dev/test-root /home btrfs subvol=@home 0 0\n' > "$sandbox/r235-full-root/etc/fstab"
+s235_decline="$(run_target_snapshot_harness "$s235_flow_pre
+confirm_home_snapshot_create() { printf 'CONFIRM-FIRED\n'; return 1; };
+create_snapshot_target_home")"
+grep -Fq 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED' <<<"$s235_decline" \
+    || { echo 'FAIL: Round 235 E decline — the declined create did not report DECLINED' >&2; printf '%s\n' "$s235_decline" >&2; exit 1; }
+[[ ! -e "$sandbox/r235-top/@home-snapshots" ]] \
+    || { echo 'FAIL: Round 235 E decline — the store was provisioned behind a decline' >&2; exit 1; }
+grep -Fq 'subvol=@home-snapshots' "$sandbox/r235-full-root/etc/fstab" \
+    && { echo 'FAIL: Round 235 E decline — the fstab entry landed behind a decline' >&2; exit 1; }
+if grep -Fq 'STORE-MUTATE' "$sandbox/commands.log"; then
+    echo 'FAIL: Round 235 E decline — a mutation ran behind the decline' >&2
+    exit 1
+fi
+rm -rf "$sandbox/r235-full-root" "$sandbox/r235-top" "$sandbox/session"
+
+# ---------------------------------------------------------------------------
 # 11. Damaged-target reduced recovery report.  run_target_diagnostic must
 #     detect the damaged-but-recoverable Btrfs target (no /etc/os-release
 #     anywhere in the top-level tree, but an intact @.snapshots store) and emit
