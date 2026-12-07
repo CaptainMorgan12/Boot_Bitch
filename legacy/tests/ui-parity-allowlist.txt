@@ -705,6 +705,12 @@ Validate mapper/crypttab against the %1
 Validate repair target
 Validate running host
 # --- [helper] helper reason/msg localisations (shown verbatim) ---
+# Freeze-hunt honesty: the dkms-incomplete reason + the dkms-incomplete-verdict
+# msg key — the legacy GUI shows the helper's reason:/msg: lines verbatim, and
+# the legacyReasonSpecs carries no dkms-stage keys (same [helper] bucket as the
+# module-build-no-modules entry above).
+The rebuild finished, but the post-repair DKMS status still reports the module(s) %1 broken or with differences between the built and installed modules; the rebuild did not fully resolve them.
+WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.
 # T12-A (the detach-window staleness): the new rollback-staging-leftover msg
 # key — the legacy GUI shows the helper's msg: line verbatim (the same
 # [helper] bucket as the round-230 entries; Etch has no Btrfs).
@@ -2914,7 +2920,7 @@ snapshot %1 rollback staged the promoted root for the repair target's next boot;
 Snapshot rollback staged. Review the output, then close this window.
 Snapshot rollback staged
 Snapshot %1 is staged as the repair target's next root.\n\nThe previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
-Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).
+Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).
 # --- Round 185 (the host staged-rollback Cancel affordance): the helper
 # host-snapshots cancel verb + the banner Cancel button.  Bucket evaluation
 # (the round-171/174 precedent): the [helper] bucket carries the new msg-key

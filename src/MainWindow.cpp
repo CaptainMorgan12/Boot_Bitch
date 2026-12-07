@@ -3401,6 +3401,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "display-already-correct", QT_TRANSLATE_NOOP("MainWindow", "default.target and display-manager.service were already correct.") },
     { "display-already-configured", QT_TRANSLATE_NOOP("MainWindow", "Already the configured display manager; nothing to change.") },
     { "display-already-correct-boot-tty", QT_TRANSLATE_NOOP("MainWindow", "The display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash).") },
+    { "dkms-incomplete", QT_TRANSLATE_NOOP("MainWindow", "The rebuild finished, but the post-repair DKMS status still reports the module(s) %1 broken or with differences between the built and installed modules; the rebuild did not fully resolve them.") },
     { "dkms-no-build-tree", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.") },
     { "dnf4-unsupported", QT_TRANSLATE_NOOP("MainWindow", "dnf4 is not supported by the guarded rpm backend.") },
     { "dnf5-fixbroken-clean", QT_TRANSLATE_NOOP("MainWindow", "No missing package files were detected; dnf5 check is reported as evidence.") },
@@ -3937,6 +3938,7 @@ const MsgSpec kMsgSpecs[] = {
     { "dkms-headers-present", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: headers/build tree present for %1") },
     { "dkms-headers-present-kver", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: headers/build tree present for %1") },
     { "dkms-headers-present-rpm", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: headers/build tree present for %1") },
+    { "dkms-incomplete-verdict", QT_TRANSLATE_NOOP("MainWindow", "WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.") },
     { "dkms-known-missing-headers", QT_TRANSLATE_NOOP("MainWindow", "KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.") },
     { "dkms-missing-headers-available", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: missing headers for %1; repository package %2 is available.") },
     { "dkms-missing-headers-unavailable", QT_TRANSLATE_NOOP("MainWindow", "WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.") },
@@ -17766,7 +17768,17 @@ bool MainWindow::safeHelperArgument(const QStringList &arguments, int index, QSt
                                                  QStringLiteral("--network-baseline"),
                                                  QStringLiteral("--evidence"),
                                                   // Opt-in compound read-only boot inventory.
-                                                  QStringLiteral("--include-grub")};
+                                                  QStringLiteral("--include-grub"),
+                                                  // F5 (D4): the snapshot verbs' scope routing flag —
+                                                  // `--scope root|home` selects the store for
+                                                  // list/inspect/plan/rollback/create/delete/cancel
+                                                  // (missing = root).  The allow-list missed it, so
+                                                  // EVERY home-scope action was refused before
+                                                  // dispatch (the user's TUXEDO "home create/delete
+                                                  // fails while root works" finding — the helper's
+                                                  // parse_repair_arguments accepts the flag; only the
+                                                  // GUI-side dispatch wall dropped it).
+                                                  QStringLiteral("--scope")};
         if (!knownFlags.contains(argument)) {
             return refuse(QStringLiteral("Privileged helper option '%1' is not a recognized flag.").arg(argument));
         }
@@ -22111,12 +22123,18 @@ bool MainWindow::snapshotRollbackAvailable(QString *reason) const
 // no longer blocking — the create verb auto-provisions them through the
 // round-142/143 enable machinery (ONE CONFIRM names the combined flow), so
 // those states offer the create instead of pointing at the Enable button.
+// Round 146 alignment (the verb-accurate set): only the reasons the create
+// verbs THEMSELVES refuse gate the button.  The rollback-only refusals
+// (insufficient-btrfs-space, no-top-level-root, pinned-subvolid,
+// nested-subvolumes, snapper-running, package-lock-active — the space and
+// top-level checks exist only in the ROLLBACK capability probes, never in
+// the create preflights) allow creating; the helper's runtime preflights
+// remain the authoritative gate.
 static bool manualSnapshotCreationBlockedByReason(const QString &detail)
 {
     static const char *const blockingReasons[] = {
         "reason:missing-snapper", "reason:missing-btrfs-progs",
-        "reason:not-btrfs-root", "reason:no-top-level-root",
-        "reason:insufficient-btrfs-space",
+        "reason:not-btrfs-root",
     };
     for (const char *key : blockingReasons) {
         if (detail.contains(QLatin1String(key))) {
@@ -22129,9 +22147,9 @@ static bool manualSnapshotCreationBlockedByReason(const QString &detail)
 // Round 146 (ITEM 2): whether the guarded MANUAL snapshot creation is
 // available for the active scope.  Like the rollback it fails closed on the
 // cached capability evidence, but only the prerequisites the CREATION needs
-// block it: missing packages/config/store (the capabilities Enable/Install
-// completes them), a non-Btrfs root, an unusable layout or insufficient
-// space.  A rollback-only refusal (pinned-subvolid,
+// block it: the verb-accurate refusing set (a missing snapper/btrfs tool on
+// the plain path, a non-Btrfs root).  A rollback-only refusal
+// (insufficient-btrfs-space, no-top-level-root, pinned-subvolid,
 // nested-subvolumes, snapper-running, package-lock-active — the round-149
 // /boot capture lifted the separate-boot refusal) still allows creating a
 // snapshot — the helper's runtime preflights remain the authoritative gate.
@@ -22192,13 +22210,18 @@ bool MainWindow::manualSnapshotCreateAvailable(QString *reason) const
             // placeholder is moved aside; a non-empty one fails closed in
             // the helper's runtime preflight).
             || stateLine == QStringLiteral("reason:snapshot-store-plain-dir")) {
-            // ok: the plain create; the config/store-missing states: the
-            // auto-enable.  Either way only the unenableable/blocking
-            // shapes (a missing package, a non-Btrfs root, an unusable
-            // layout or insufficient space) refuse — the same set the
-            // rollback-line fallback uses.
+            // The rollback-line cross-check gates only on the reasons the
+            // CREATE verb itself would refuse.  On the proven-ok state the
+            // verb runs the plain path, so its tool preflights apply; on the
+            // missing config/store states the verb AUTO-ENABLES (the missing
+            // packages are installed by the enable), so only the always-fatal
+            // non-Btrfs root blocks.  Rollback-only refusals (insufficient
+            // btrfs space, a non-top-level root, a pinned subvolid, …) never
+            // gate the create — the runtime preflights stay authoritative.
             if (!rollbackDetail.isEmpty()
-                && manualSnapshotCreationBlockedByReason(rollbackDetail)) {
+                && (stateLine == QStringLiteral("ok")
+                        ? manualSnapshotCreationBlockedByReason(rollbackDetail)
+                        : rollbackDetail.contains(QStringLiteral("reason:not-btrfs-root")))) {
                 return reject(localizedReason(rollbackDetail));
             }
             if (reason) {
@@ -24051,7 +24074,10 @@ void MainWindow::updateTargetRollbackBanner()
     }
     QStringList lines;
     if (m_targetRollbackStaged) {
-        lines << tr("Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).")
+        // The staged notice is a concise ONE-LINER (the user's finding: the
+        // verbose next-boot/undo-point prose was retired).  The undo point is
+        // named only as the short clause the Cancel verb's meaning rests on.
+        lines << tr("Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).")
                      .arg(m_targetRollbackSnapshotId);
     }
     if (m_targetHomeRollbackStaged) {

@@ -13513,9 +13513,13 @@ Review the Logs for the outcome.</source>
         <translation>يلغي تجهيز تراجع المضيف قيد التشغيل المعلّق بعد تأكيد داخل النافذة؛ يُعاد الجذر المحفوظ قبل التراجع كجذر افتراضي.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24054" />
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>أُدرج تراجع اللقطة مرحليًا — سيبدأ هدف الإصلاح باللقطة %1 عند الإقلاع التالي. يُحفظ الجذر السابق كنقطة تراجع مؤرخة؛ أعد تشغيل الهدف بالطريقة المعتادة عندما تكون جاهزًا (مضيف الاسترداد لا يعيد تشغيله أبدًا).</translation>
+        <translation type="vanished">أُدرج تراجع اللقطة مرحليًا — سيبدأ هدف الإصلاح باللقطة %1 عند الإقلاع التالي. يُحفظ الجذر السابق كنقطة تراجع مؤرخة؛ أعد تشغيل الهدف بالطريقة المعتادة عندما تكون جاهزًا (مضيف الاسترداد لا يعيد تشغيله أبدًا).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24057" />
+        <source>Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).</source>
+        <translation>أُدرج تراجع اللقطة مرحليًا — سيبدأ هدف الإصلاح باللقطة %1 عند الإقلاع التالي (يُحفظ الجذر السابق كنقطة تراجع).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24058" />
