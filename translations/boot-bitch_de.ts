@@ -1027,7 +1027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3419"/>
         <source>EFI-stub boot requires UEFI firmware; the recovery host booted in legacy BIOS mode.</source>
-        <translation>Der EFI-Stub-Boot erfordert UEFI-Firmware; der Recovery-Host wird im Legacy-BIOS-Modus gebootet.</translation>
+        <translation>Der EFI-Stub-Boot erfordert UEFI-Firmware; der Wiederherstellungs-Host wurde im Legacy-BIOS-Modus gebootet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3420"/>
@@ -1757,7 +1757,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3601"/>
         <source>/home is not on the scope&apos;s Btrfs root filesystem; a Snapper home snapshot configuration can never snapshot it</source>
-        <translation>/home liegt nicht auf dem Btrfs-Wurzeldateisystem des Bereichs; eine Snapper-Home-Snapshot-Konfiguration kann davon nie einen Snapshot erstellen</translation>
+        <translation>/home liegt nicht auf dem Btrfs-Root-Dateisystem des Bereichs; eine Snapper-Home-Snapshot-Konfiguration kann davon nie einen Snapshot erstellen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3602"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Alpiner apk-Vorflug: %1</translation>
+        <translation>Alpiner apk-Preflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -2882,7 +2882,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
         <source>Bound recovery-host resolver into target chroot (temporary, read-only)</source>
-        <translation>Gebundener Recovery-Host-Resolver in Ziel chroot (temporär, schreibgeschützt)</translation>
+        <translation>Wiederherstellungs-Host-Resolver in den Ziel-Chroot gebunden (temporär, schreibgeschützt)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3900"/>
@@ -3038,7 +3038,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3931"/>
         <source>Detected target OS: %1</source>
-        <translation>Gefundenes Ziel OS: %1</translation>
+        <translation>Erkanntes Ziel-OS: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3932"/>
@@ -3058,7 +3058,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>DKMS-Vorflugkorrektur: Baubaum jetzt für %1 vorhanden</translation>
+        <translation>DKMS-Preflight-Korrektur: Baubaum jetzt für %1 vorhanden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3936"/>
@@ -3080,7 +3080,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3941"/>
         <source>KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.</source>
-        <translation>KENNTNIS: DKMS meldet fehlende Kernel-Header; erneutes Ausführen von Header-Vorflug/Korrektur einmal.</translation>
+        <translation>KENNTNIS: DKMS meldet fehlende Kernel-Header; erneutes Ausführen von Header-Preflight/Korrektur einmal.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
@@ -3285,7 +3285,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3984"/>
         <source>Display-manager preflight plan: set graphical.target default, enable %1, and repair display-manager.service offline.</source>
-        <translation>Display-Manager-Vorflugplan: Setzen Sie graphical.target standardmäßig, aktivieren Sie %1 und reparieren Sie display-manager.service offline.</translation>
+        <translation>Display-Manager-Preflight-Plan: Setzen Sie graphical.target standardmäßig, aktivieren Sie %1 und reparieren Sie display-manager.service offline.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3985"/>
@@ -3615,7 +3615,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4070"/>
         <source>dnf5 preflight version: %1</source>
-        <translation>dnf5-Vorflugversion: %1</translation>
+        <translation>dnf5-Preflight-Version: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4071"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>Alpiner EFI-Stub-Reparatur-Vorflug: PASS (%1, %2)</translation>
+        <translation>Alpiner EFI-Stub-Reparatur-Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -3885,7 +3885,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4124"/>
         <source>ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3</source>
-        <translation>ESP-Mount-Reinigung: unmontiertes durchgesickertes Ro-Layer-Target=%1-Quelle=%2-ID=%3</translation>
+        <translation>ESP-Mount-Reinigung: nicht mehr gemountete durchgesickerte ro-Ebene target=%1 source=%2 id=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
@@ -3895,7 +3895,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4126"/>
         <source>ESP mount: mounted target=%1 source=%2 method=%3</source>
-        <translation>ESP-Halterung: montiertes Ziel = %1-Quelle = %2-Methode = %3</translation>
+        <translation>ESP-Mount: gemountet target=%1 source=%2 method=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4127"/>
@@ -4020,7 +4020,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4151"/>
         <source>Released the helper&apos;s read-only mount(s) of %1 before offline repair.</source>
-        <translation>Die Read-Only-Halterung(en) des Helfers von %1 vor der Offline-Reparatur freigegeben.</translation>
+        <translation>Die Read-Only-Mount(en) des Helfers von %1 vor der Offline-Reparatur freigegeben.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4152"/>
@@ -4325,7 +4325,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Native running-host repair preflight: PASS</source>
-        <translation>Native Running-Host-Reparatur-Vorflug: PASS</translation>
+        <translation>Native Running-Host-Reparatur-Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
@@ -4611,7 +4611,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4278"/>
         <source>Host root mount: / (subvolume=%1)</source>
-        <translation>Host root mount: / (subvolume=%1)</translation>
+        <translation>Host-Root-Mount: / (subvolume=%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4279"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>Obligatorischer Sicherheitsvorflug: PASS</translation>
+        <translation>Erforderlicher Sicherheits-Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -4886,17 +4886,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>Befestigen des Ziels %1 von %2 (%3)</translation>
+        <translation>Einhängen des Ziels %1 von %2 (%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
-        <translation>Montageziel Btrfs fstab Subvolumes (%1)</translation>
+        <translation>Einhängen der Btrfs-fstab-Subvolumes des Ziels (%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>Montageziel %1 von %2</translation>
+        <translation>Einhängen des Ziels %1 von %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
@@ -4966,7 +4966,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4355"/>
         <source>Package stage &apos;%1&apos;: running %2 runnable backend(s): %3</source>
-        <translation>Package Stage &apos;%1&apos;: Ausführen von %2 Runnable Backend(s): %3</translation>
+        <translation>Package-Stage &apos;%1&apos;: Ausführen von %2 ausführbaren Backend(s): %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4356"/>
@@ -4986,7 +4986,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4359"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
-        <translation>PASS: Arch pacman Transaktionsvorflug ohne Entfernungen gelöst.</translation>
+        <translation>PASS: Arch pacman Transaktions-Preflight ohne Entfernungen gelöst.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4360"/>
@@ -5086,12 +5086,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4379"/>
         <source>WARNING: refusing an unsafe target Btrfs subvolume mount path: %1</source>
-        <translation>WARNUNG: Ablehnung eines unsicheren Ziel-Btrfs-Teilvolumen-Montagepfads: %1</translation>
+        <translation>WARNUNG: Ablehnung eines unsicheren Ziel-Btrfs-Subvolume-Mount-Pfads: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4380"/>
         <source>WARNING: refusing an unsafe target %1 mount path: %2</source>
-        <translation>WARNUNG: Ablehnung eines unsicheren Ziel-%1-Montagepfads: %2</translation>
+        <translation>WARNUNG: Ablehnung eines unsicheren Ziel-%1-Mount-Pfads: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
@@ -5101,7 +5101,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>Remounting bestätigter Zielwurzel-Lese-Schreiben</translation>
+        <translation>Ziel-Root wird bestätigt wieder in den Lese-/Schreib-Modus gemountet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
@@ -5181,7 +5181,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4403"/>
         <source>Detaching target mounts before atomic @ name switch.</source>
-        <translation>Das Ablösen von Zielhalterungen vor dem atomaren @ Name Switch.</translation>
+        <translation>Das Ablösen von Ziel-Mounts vor dem atomaren @ Name Switch.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4404"/>
@@ -5211,7 +5211,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored after candidate mount failure; failed candidate retained as %1.</source>
-        <translation>ROLLBACK FAILED SAFELY: Original @ wurde nach dem Versagen des Kandidatenmontages wiederhergestellt; fehlgeschlagener Kandidat wurde als %1 beibehalten.</translation>
+        <translation>ROLLBACK FAILED SAFELY: Original @ wurde nach dem Versagen des Kandidaten-Mounts wiederhergestellt; fehlgeschlagener Kandidat wurde als %1 beibehalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4410"/>
@@ -5471,22 +5471,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4468"/>
         <source>Root component: %1 (%2)</source>
-        <translation>Wurzelkomponente: %1 (%2)</translation>
+        <translation>Root-Komponente: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4469"/>
         <source>Root component fallback: selected component %1 (%2) lacks /etc/os-release; resolved %3 (%4) from %5.</source>
-        <translation>Fallback der Wurzelkomponente: Ausgewählte Komponente %1 (%2) fehlt /etc/os-Release; aufgelöste %3 (%4) aus %5.</translation>
+        <translation>Root-Komponenten-Fallback: Ausgewählte Komponente %1 (%2) fehlt /etc/os-release; aufgelöst: %3 (%4) aus %5.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
-        <translation>Zielwurzel %1 ist bereits bei %2 montiert; das vorhandene Mount wurde nur schreibgeschützt in die Sitzung übernommen (es wurde kein zweites Mount versucht).</translation>
+        <translation>Ziel-Root %1 ist bereits bei %2 gemountet; das vorhandene Mount wurde schreibgeschützt in die Sitzung übernommen (es wurde kein zweites Mount versucht).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4473"/>
         <source>The selected repair target root (%1) is damaged or missing /etc/os-release. A snapshot rollback is required — open the Snapshots tab and roll back to a recent snapshot.</source>
-        <translation>Die ausgewählte Reparaturzielwurzel (%1) ist beschädigt oder es fehlt /etc/os-release. Ein Snapshot-Rollback ist erforderlich - öffnen Sie die Registerkarte Snapshots und kehren Sie zu einem aktuellen Snapshot zurück.</translation>
+        <translation>Die ausgewählte Reparaturziel-Root (%1) ist beschädigt oder es fehlt /etc/os-release. Ein Snapshot-Rollback ist erforderlich — öffnen Sie die Registerkarte Snapshots und rollen Sie zu einem aktuellen Snapshot zurück.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4474"/>
@@ -5616,7 +5616,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4499"/>
         <source>Active writable root: @ (subvolume ID %1)</source>
-        <translation>Aktive beschreibbare Wurzel: @ (Untervolumen ID %1)</translation>
+        <translation>Aktive beschreibbare Root: @ (Subvolume-ID %1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4500"/>
@@ -5846,7 +5846,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4557"/>
         <source>Removed leaked Boot Bitch session mount at %1 (source=%2)</source>
-        <translation>Entfernte durchgesickerte Boot Bitch-Sitzungshalterung bei %1 (source=%2)</translation>
+        <translation>Entfernter zurückgelassener Boot-Bitch-Sitzungs-Mount bei %1 (source=%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4558"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Target /dev: private beschreibbare tmpfs, die vom Wiederherstellungs-Host mit einem privaten devpts bei /dev/pts bevölkert sind; der laufende Host /dev und seine ptys werden nicht geändert oder durchgesickert.</translation>
+        <translation>Target /dev: private beschreibbare tmpfs, vom Wiederherstellungs-Host mit einem privaten devpts bei /dev/pts befüllt; das laufende Host-/dev und seine ptys werden nicht geändert oder durchgesickert.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5971,7 +5971,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4582"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
-        <translation>PASS: TUXEDO UKI Vorflugvoraussetzungen sind erfüllt.</translation>
+        <translation>PASS: TUXEDO UKI Preflight-Voraussetzungen sind erfüllt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4583"/>
@@ -6066,27 +6066,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4601"/>
         <source>Root: %1</source>
-        <translation>Wurzel: %1</translation>
+        <translation>Root: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4602"/>
         <source>Root filesystem: %1</source>
-        <translation>Wurzeldateisystem: %1</translation>
+        <translation>Root-Dateisystem: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4603"/>
         <source>Root fs: %1</source>
-        <translation>Wurzel fs: %1</translation>
+        <translation>Root-fs: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4604"/>
         <source>Repair root mount source: %1</source>
-        <translation>Quelle der Reparaturwurzel: %1</translation>
+        <translation>Reparatur-Root-Mount-Quelle: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4605"/>
         <source>Root subvolume: %1</source>
-        <translation>Wurzeluntervolumen: %1</translation>
+        <translation>Root-Subvolume: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4606"/>
@@ -6849,7 +6849,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4974"/>
         <source>Current recovery host kernel (context only):</source>
-        <translation>Aktueller Wiederherstellungshost kernel (nur Kontext):</translation>
+        <translation>Aktueller Wiederherstellungs-Host-Kernel (nur Kontext):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4975"/>
@@ -7382,7 +7382,7 @@ Reorder the boot menu to:
 
 The first entry becomes the boot default (on GRUB_DEFAULT=saved systems the saved default is updated to it; where the firmware/UKI boots first, the reorder governs the GRUB menu only). The verified helper re-checks the menu, writes it and restores the previous configuration on any mismatch.</source>
         <translation>%1-Diskette: %2
-Wurzel: %3
+Root: %3
 
 Bestellen Sie das Boot-Menü auf:
 %4
@@ -7989,11 +7989,11 @@ Review the Logs for the outcome.</source>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Folgende Änderungen werden inszeniert und treten beim nächsten Reboot in Kraft:
+        <translation>Die folgenden Änderungen sind bereitgestellt und treten beim nächsten Neustart in Kraft:
 
 %1
 
-Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiter zu arbeiten und manuell neu zu starten.</translation>
+Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiterzuarbeiten und manuell neu zu starten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39452"/>
@@ -8049,7 +8049,7 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiter zu arb
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>Die schreibgeschützte Überprüfung fand Dateisystemfehler im %1. Wählen Sie die zu reparierenden Geräte und den zu verwendenden Modus aus. Jede Reparatur läuft separat, nachdem der Helfer den Umfang, den Montagezustand und die Werkzeugvorflüge wiederholt hat.</translation>
+        <translation>Die schreibgeschützte Überprüfung fand Dateisystemfehler im %1. Wählen Sie die zu reparierenden Geräte und den zu verwendenden Modus aus. Jede Reparatur läuft separat, nachdem der Helfer den Umfang, den Mount-Zustand und die Werkzeug-Preflights wiederholt hat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -9281,7 +9281,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regenerieren Sie die GRUB2-Konfiguration des laufenden Hosts oder des ausgewählten Reparatursystems (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg mit den BLS-Einträgen beibehalten) nach dem obligatorischen Sicherheitsvorflug mit einem Einstiegsschutz und einem Rollback, so dass kein Menü- oder BLS-Eintrag verloren geht. Wenn die schreibgeschützte Boot-Code-Sonde die MBR-oder BIOS-Bootpartition defekt findet, führt die gleiche Stufe eine geschützte grub2-install --target=i386-pc-Boot-Code-Neuinstallation mit Backup und Rollback aus; es schreibt niemals Firmware NVRAM oder installiert EFI-Loader-Dateien neu - verwenden Sie EFI / UKI-Bootloader, wenn der Firmware-Loader selbst repariert werden muss.</translation>
+        <translation>Regenerieren Sie die GRUB2-Konfiguration des laufenden Hosts oder des ausgewählten Reparatursystems (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg mit den BLS-Einträgen beibehalten) nach dem erforderlichen Sicherheits-Preflight mit einem Einstiegsschutz und einem Rollback, so dass kein Menü- oder BLS-Eintrag verloren geht. Wenn die schreibgeschützte Boot-Code-Sonde die MBR-oder BIOS-Bootpartition defekt findet, führt die gleiche Stufe eine geschützte grub2-install --target=i386-pc-Boot-Code-Neuinstallation mit Backup und Rollback aus; es schreibt niemals Firmware NVRAM oder installiert EFI-Loader-Dateien neu - verwenden Sie EFI / UKI-Bootloader, wenn der Firmware-Loader selbst repariert werden muss.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>
@@ -9970,7 +9970,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="4472"/>
         <source>Selected component %1 (%2) is already mounted at %3 and carries no /etc/os-release: it is not a Linux install disk. The existing mount is never re-mounted, and the not-a-Linux-install check runs against it.</source>
-        <translation>Die ausgewählte Komponente %1 (%2) ist bereits auf %3 montiert und trägt keine /etc/os-Release: Es ist keine Linux-Installationsdiskette. Die vorhandene Halterung wird nie wieder montiert, und die Nicht-Linux-Installationsprüfung läuft dagegen.</translation>
+        <translation>Die ausgewählte Komponente %1 (%2) ist bereits auf %3 montiert und trägt keine /etc/os-Release: Es ist keine Linux-Installationsdiskette. Die vorhandene Mount wird nie wieder montiert, und die Nicht-Linux-Installationsprüfung läuft dagegen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9987"/>
@@ -9995,7 +9995,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="9991"/>
         <source>Mounts:</source>
-        <translation>Einhängepunkte:</translation>
+        <translation>Mounts:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9992"/>
@@ -10692,7 +10692,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
-        <translation>Kopieren und verifizieren Sie Dateien in beide Richtungen. Host to Repair remountet nur das ausgewählte Zieldateisystem nach Sicherheitsüberprüfungen lesen und schreiben; Repair to Host hält das Reparaturziel schreibgeschützt. Zielordner durchsuchen liest den ausgewählten Reparaturbaum durch temporäre Read-Only-Halterungen, während Übertragungen rsync ohne --delete, Pfadeindämmung, Eigentumsvalidierung und Nachkopierüberprüfung verwenden.</translation>
+        <translation>Kopieren und verifizieren Sie Dateien in beide Richtungen. Host to Repair remountet nur das ausgewählte Zieldateisystem nach Sicherheitsüberprüfungen lesen und schreiben; Repair to Host hält das Reparaturziel schreibgeschützt. Zielordner durchsuchen liest den ausgewählten Reparaturbaum durch temporäre Read-Only-Mounts, während Übertragungen rsync ohne --delete, Pfadeindämmung, Eigentumsvalidierung und Nachkopierüberprüfung verwenden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14053"/>
@@ -11023,7 +11023,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14898"/>
         <source>Mandatory safety controls</source>
-        <translation>Obligatorische Sicherheitskontrollen</translation>
+        <translation>Erforderliche Sicherheitskontrollen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14902"/>
@@ -11188,7 +11188,7 @@ Root: %2
 
 Boot Bitch will identify the host ESP, restore/ensure the verified %3, and place it first in BootOrder. The fallback/recovery route and every other firmware entry stay bootable and are never deleted.</source>
         <translation>Hostdiskette: %1
-Wurzel: %2
+Root: %2
 
 Boot Bitch identifiziert den Host ESP, stellt den verifizierten %3 wieder her und platziert ihn zuerst in BootOrder. Die Fallback/Recovery-Route und jeder andere Firmware-Eintrag bleiben bootfähig und werden nie gelöscht.</translation>
     </message>
@@ -11199,7 +11199,7 @@ Root: %2
 
 Boot Bitch will identify the running host&apos;s boot configuration, restore/ensure the verified %3, and select it as the default. Every other boot entry stays bootable and is never deleted.</source>
         <translation>Hostdiskette: %1
-Wurzel: %2
+Root: %2
 
 Boot Bitch identifiziert die Boot-Konfiguration des laufenden Hosts, stellt das verifizierte %3 wieder her und wählt es als Standard aus. Jeder andere Booteintrag bleibt bootfähig und wird nie gelöscht.</translation>
     </message>
@@ -11876,7 +11876,7 @@ Keine Snapshot-oder Zieldatei wurde geändert.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21902"/>
         <source>Rollback preflight failed</source>
-        <translation>Rollback-Vorflug fehlgeschlagen</translation>
+        <translation>Rollback-Preflight fehlgeschlagen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21919"/>
@@ -15110,7 +15110,7 @@ Root: %3
 
 Each change runs through the verified helper, which re-checks the entry, writes it, reads it back and restores the previous state on any mismatch.</source>
         <translation>%1-Laufwerk: %2
-Wurzel: %3
+Root: %3
 
 %4
 
@@ -15665,7 +15665,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="34830"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>Zielwurzelkomponente durch privilegierte Beweise bestätigt: %1 (war %2). Das ausgewählte Ziel verwendet nun die aufgelöste Komponente.</translation>
+        <translation>Ziel-Root-Komponente durch privilegierte Beweise bestätigt: %1 (war %2). Das ausgewählte Ziel verwendet nun die aufgelöste Komponente.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35080"/>
@@ -15829,7 +15829,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Überprüfen Sie die Mounts des laufenden Hosts oder ausgewählten Reparatursystems, Dateisystem-Metadaten, Boot-Dateien, Mapper-Konsistenz und Abhängigkeitsbereitschaft vor einer Reparaturaktion. Dies ist ein unabhängiger Sicherheitsvorflug und keine optionale vollständige Reparaturphase.</translation>
+        <translation>Überprüfen Sie die Mounts des laufenden Hosts oder ausgewählten Reparatursystems, Dateisystem-Metadaten, Boot-Dateien, Mapper-Konsistenz und Abhängigkeitsbereitschaft vor einer Reparaturaktion. Dies ist ein unabhängiger Sicherheits-Preflight und keine optionale vollständige Reparaturphase.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15839,7 +15839,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="37239"/>
         <source>Full Repair: automatic safety preflight</source>
-        <translation>Volle Reparatur: Automatischer Sicherheitsvorflug</translation>
+        <translation>Volle Reparatur: Automatischer Sicherheits-Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
@@ -15869,7 +15869,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
-        <translation>Reparaturpaketabhängigkeiten im laufenden Host oder ausgewählten Reparatursystem nach dem obligatorischen Sicherheitsvorflug. Debian/Ubuntu verwendet APT; Arch verwendet eine von Sandbox-Preflighted-vollständige pacman-Transaktion; Alpine verwendet apk-Fix mit einer Simulation zuerst. Dies bildet direkt Einstellungen → Repair defekte Paketabhängigkeiten.</translation>
+        <translation>Reparaturpaketabhängigkeiten im laufenden Host oder ausgewählten Reparatursystem nach dem erforderlichen Sicherheits-Preflight. Debian/Ubuntu verwendet APT; Arch verwendet eine von Sandbox-Preflighted-vollständige pacman-Transaktion; Alpine verwendet apk-Fix mit einer Simulation zuerst. Dies bildet direkt Einstellungen → Repair defekte Paketabhängigkeiten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37252"/>
@@ -15939,7 +15939,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="37403"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regenerieren Sie das GRUB-Menü / die Konfiguration des ausgeführten Hosts oder des ausgewählten Reparatursystems nach dem obligatorischen Sicherheitsvorflug. Debian/Ubuntu verwendet update-grub; Arch und Alpine verwenden grub-mkconfig mit einer isolierten Testausgabe, einem einstiegserhaltenden Schutz und einem Rollback, wenn ein vorheriger Menüeintrag verloren gehen würde. Dies installiert keine EFI-Loaderdateien neu; Verwenden Sie EFI / UKI-Bootloader, wenn der Firmware-Loader selbst repariert werden muss.</translation>
+        <translation>Regenerieren Sie das GRUB-Menü / die Konfiguration des ausgeführten Hosts oder des ausgewählten Reparatursystems nach dem erforderlichen Sicherheits-Preflight. Debian/Ubuntu verwendet update-grub; Arch und Alpine verwenden grub-mkconfig mit einer isolierten Testausgabe, einem einstiegserhaltenden Schutz und einem Rollback, wenn ein vorheriger Menüeintrag verloren gehen würde. Dies installiert keine EFI-Loaderdateien neu; Verwenden Sie EFI / UKI-Bootloader, wenn der Firmware-Loader selbst repariert werden muss.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37405"/>
@@ -15949,7 +15949,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
-        <translation>Regenerieren Sie die extlinux-Bootloader-Konfiguration des laufenden Hosts oder des ausgewählten Reparatursystems nach dem obligatorischen Sicherheitsvorflug. Das erkannte syslinux/extlinux-Backend verwendet update-extlinux mit einem Eintragsschutz und einem Boot-Artefakt-Backup; bestehende Boot-Einträge werden niemals gelöscht. Dies regeneriert nur die Konfiguration und installiert keine Bootloader-Dateien neu.</translation>
+        <translation>Regenerieren Sie die extlinux-Bootloader-Konfiguration des laufenden Hosts oder des ausgewählten Reparatursystems nach dem erforderlichen Sicherheits-Preflight. Das erkannte syslinux/extlinux-Backend verwendet update-extlinux mit einem Eintragsschutz und einem Boot-Artefakt-Backup; bestehende Boot-Einträge werden niemals gelöscht. Dies regeneriert nur die Konfiguration und installiert keine Bootloader-Dateien neu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37413"/>
@@ -16217,7 +16217,7 @@ Der laufende Host wird vom privilegierten Helfer unabhängig erneut geprüft und
     <message>
         <location filename="../src/MainWindow.cpp" line="8817"/>
         <source>Device: %1 · File system: %2 · Mount: %3 · Check tool: %4</source>
-        <translation>Gerät: %1 · Dateisystem: %2 · Halterung: %3 · Prüfwerkzeug: %4</translation>
+        <translation>Gerät: %1 · Dateisystem: %2 · Mount: %3 · Prüfwerkzeug: %4</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9794"/>
@@ -16353,7 +16353,7 @@ Der laufende Host wird vom privilegierten Helfer unabhängig erneut geprüft und
     <message>
         <location filename="../src/MainWindow.cpp" line="39166"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
-        <translation>Führen Sie den verteilungsspezifischen Transaktionsvorflug aus und wählen Sie dann ein sicheres Upgrade für den %1</translation>
+        <translation>Führen Sie den verteilungsspezifischen Transaktions-Preflight aus und wählen Sie dann ein sicheres Upgrade für den %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39188"/>
@@ -16425,7 +16425,7 @@ Der laufende Host wird vom privilegierten Helfer unabhängig erneut geprüft und
     <message>
         <location filename="../src/MainWindow.cpp" line="32039"/>
         <source>running-host maintenance selected</source>
-        <translation>Instandhaltung des Fahrwerks ausgewählt</translation>
+        <translation>Instandhaltung des laufenden Hosts ausgewählt</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32042"/>

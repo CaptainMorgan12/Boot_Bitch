@@ -158,7 +158,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="620"/>
         <source>Num Lock at early boot stages</source>
-        <translation>초기 부팅 단계에서 Num Lock</translation>
+        <translation>초기 부팅 스테이지에서 Num Lock</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="621"/>
@@ -277,7 +277,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2655"/>
         <source>Summarizes the selected system, protection state, mounted identity and inspection readiness.</source>
-        <translation>선택한 시스템, 보호 상태, 장착 된 정체성 및 검사 읽음을 요약합니다.</translation>
+        <translation>선택한 시스템, 보호 상태, 마운트 된 정체성 및 검사 읽음을 요약합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2655"/>
@@ -554,7 +554,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>Displays the running host or selected repair system&apos;s fstab; repair-system inspection is mounted read-only.</source>
-        <translation>실행 호스트 또는 선택한 수리 시스템의 fstab 표시; 수리 시스템 검사가 장착 된 읽기 전용.</translation>
+        <translation>실행 호스트 또는 선택한 수리 시스템의 fstab 표시; 수리 시스템 검사가 마운트 된 읽기 전용.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
@@ -674,7 +674,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3371"/>
         <source>Alpine EFI-stub host default selection is not implemented; use the Alpine EFI repair stage for entry reconciliation.</source>
-        <translation>알파인 EFI-stub 호스트 기본 선택은 구현되지 않습니다. 항목 재구성을위한 알파인 EFI 수리 단계를 사용하십시오.</translation>
+        <translation>알파인 EFI-stub 호스트 기본 선택은 구현되지 않습니다. 항목 재구성을위한 알파인 EFI 수리 스테이지를 사용하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3372"/>
@@ -761,7 +761,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3397"/>
         <source>Embedded cmdline does not reference the live root UUID %1.</source>
-        <translation>임베디드 cmdline는 살아있는 뿌리 UUID %1를 참조하지 않습니다.</translation>
+        <translation>임베디드 cmdline은 라이브 루트 UUID %1을(를) 참조하지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3398"/>
@@ -838,7 +838,7 @@
         <location filename="../src/MainWindow.cpp" line="10587"/>
         <location filename="../src/MainWindow.cpp" line="37445"/>
         <source>Num Lock at early boot stages</source>
-        <translation>초기 부팅 단계에서 Num Lock</translation>
+        <translation>초기 부팅 스테이지에서 Num Lock</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
@@ -863,7 +863,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3352"/>
         <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
-        <translation>선택한 범위의 /home는 장착 된 레이아웃을 통해 해결 할 수 없습니다 (그 fstab 항목은 장착되지 않습니다), 그래서 계정 인구 조사는 빈 마운트 포인트를 잘못 읽을 것입니다.</translation>
+        <translation>선택한 범위의 /home는 마운트 된 레이아웃을 통해 해결 할 수 없습니다 (그 fstab 항목은 마운트되지 않습니다), 그래서 계정 인구 조사는 빈 마운트 포인트를 잘못 읽을 것입니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3356"/>
@@ -904,7 +904,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3363"/>
         <source>The missing home routes to the home snapshot rollback (the forensic scan evidenced a Boot Bitch rollback); this walk-through made no changes.</source>
-        <translation>홈 스냅 샷 롤백에 누락 된 홈 경로 (Forensic scan evidenced a Boot Bitch rollback); 이 산책로가 변경되지 않았습니다.</translation>
+        <translation>홈 스냅 샷 롤백에 누락 된 홈 경로 (Forensic scan evidenced a Boot Bitch rollback); 이 마운트책로가 변경되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3386"/>
@@ -929,7 +929,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3390"/>
         <source>A filesystem is mounted beneath /boot (%1); the bounded capture refuses to cross a mount boundary.</source>
-        <translation>filesystem은 /boot (%1) 아래에 장착됩니다. 경계 캡처는 마운트 경계를 교차하는 것을 거부합니다.</translation>
+        <translation>filesystem은 /boot (%1) 아래에 마운트됩니다. 경계 캡처는 마운트 경계를 교차하는 것을 거부합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3391"/>
@@ -949,7 +949,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3400"/>
         <source>The graphical login walk-through was cancelled; no changes were made.</source>
-        <translation>그래피컬 로그인 산책로가 취소되었습니다. 변경 사항이 없습니다.</translation>
+        <translation>그래피컬 로그인 마운트책로가 취소되었습니다. 변경 사항이 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3402"/>
@@ -1007,7 +1007,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3414"/>
         <source>dpkg configuration is not available on Arch; use the Arch package transaction stages instead.</source>
-        <translation>dpkg 구성은 Arch에서 사용할 수 없습니다. 대신 Arch 패키지 거래 단계를 사용하십시오.</translation>
+        <translation>dpkg 구성은 Arch에서 사용할 수 없습니다. 대신 Arch 패키지 거래 스테이지를 사용하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3415"/>
@@ -1092,7 +1092,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3432"/>
         <source>GRUB detected on legacy BIOS; no EFI boot path is available.</source>
-        <translation>GRUB는 유산 BIOS에 감지; EFI 부팅 경로는 사용할 수 없습니다.</translation>
+        <translation>GRUB는 유마운트 BIOS에 감지; EFI 부팅 경로는 사용할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3433"/>
@@ -1952,12 +1952,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4546"/>
         <source>The post-reboot evidence proves the Num Lock initrd set did not survive the boot handoff; the console-stage systemd getty fallback applies.</source>
-        <translation>포스트 재부팅 증거는 Num Lock initrd 세트가 부팅을 생존하지 않았다; 콘솔 단계 systemd getty fallback 적용.</translation>
+        <translation>포스트 재부팅 증거는 Num Lock initrd 세트가 부팅을 생존하지 않았다; 콘솔 스테이지 systemd getty fallback 적용.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4547"/>
         <source>The systemd getty Num Lock drop-in was written (the console-stage fallback).</source>
-        <translation>systemd getty Num Lock Drop-in이 작성되었습니다 ( 콘솔 단계의 fallback).</translation>
+        <translation>systemd getty Num Lock Drop-in이 작성되었습니다 ( 콘솔 스테이지의 fallback).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3653"/>
@@ -2087,7 +2087,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3669"/>
         <source>Backend %1 has no guarded implementation for stage %2.</source>
-        <translation>백엔드 %1는 단계 %2를 위한 감시한 구현이 없습니다.</translation>
+        <translation>백엔드 %1는 스테이지 %2를 위한 감시한 구현이 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3670"/>
@@ -2097,7 +2097,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3671"/>
         <source>The running host ZFS root pool is not resolvable (zpool is not installed or the pool is not imported).</source>
-        <translation>달리는 주인 ZFS 뿌리 수영장은 resolvable 아닙니다 (풀은 설치되지 않습니다 또는 수영장은 수입되지 않습니다).</translation>
+        <translation>실행 중인 호스트의 ZFS 루트 풀을 해석할 수 없습니다(zpool이 설치되지 않았거나 풀이 임포트되지 않았습니다).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3672"/>
@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>확인이 중단되거나 중단되었습니다. 단계가 건너 뛰고 패키지가 변경되지 않았습니다.</translation>
+        <translation>확인이 중단되거나 중단되었습니다. 스테이지가 건너 뛰고 패키지가 변경되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -2832,7 +2832,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3889"/>
         <source>PASS: boot stack reconciliation completed; EFI/UKI and GRUB were reused from the earlier EFI / UKI stage while mapper/crypttab and initramfs were reconciled.</source>
-        <translation>PASS: 부팅 더미 재구성 완료; EFI/UKI와 GRUB는 이전 EFI / UKI 단계에서 매퍼/crypttab 및 initramfs 재구성 된 동안 재사용되었습니다.</translation>
+        <translation>PASS: 부팅 더미 재구성 완료; EFI/UKI와 GRUB는 이전 EFI / UKI 스테이지에서 매퍼/crypttab 및 initramfs 재구성 된 동안 재사용되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
@@ -2852,7 +2852,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3893"/>
         <source>NOTE: --post-efi is an EFI-only hint; the Fedora BIOS boot stack reconciles dracut and GRUB2 without an EFI stage.</source>
-        <translation>참고: --post-efi는 EFI 전용 힌트입니다; Fedora BIOS 부팅 스택 reconciles dracut 및 GRUB2 EFI 단계없이.</translation>
+        <translation>참고: --post-efi는 EFI 전용 힌트입니다; Fedora BIOS 부팅 스택 reconciles dracut 및 GRUB2 EFI 스테이지없이.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3894"/>
@@ -2867,7 +2867,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3896"/>
         <source>SKIP: boot-stack EFI/UKI rebuild skipped because the EFI / UKI bootloader stage already rebuilt and verified this layout in the same run (--post-efi).</source>
-        <translation>SKIP: EFI/UKI는 EFI/UKI bootloader 단계가 이미 재건되고 동일한 뛰기 (--post-efi)에 있는 이 배치를 확인했습니다.</translation>
+        <translation>SKIP: EFI/UKI는 EFI/UKI bootloader 스테이지가 이미 재건되고 동일한 뛰기 (--post-efi)에 있는 이 배치를 확인했습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3897"/>
@@ -3885,7 +3885,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4124"/>
         <source>ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3</source>
-        <translation>ESP 산 정리: unmounted 새겨진 ro 층 target=%1 source=%2 id=%3</translation>
+        <translation>ESP 마운트 정리: 마운트 해제된 누출 ro 레이어 target=%1 source=%2 id=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
@@ -3895,7 +3895,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4126"/>
         <source>ESP mount: mounted target=%1 source=%2 method=%3</source>
-        <translation>ESP 마운트 : 장착 대상 = %1 소스 = %2 방법 = %3</translation>
+        <translation>ESP 마운트: 마운트됨 target=%1 source=%2 method=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4127"/>
@@ -4210,7 +4210,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4190"/>
         <source>NOTE: GRUB2 BIOS boot-code reinstall is only implemented for a mounted repair target; the running host stays config-only.</source>
-        <translation>참고 : GRUB2 BIOS 부팅 코드 재설치는 장착 된 수리 대상에서만 구현됩니다. 실행 호스트는 구성 전용을 유지합니다.</translation>
+        <translation>참고 : GRUB2 BIOS 부팅 코드 재설치는 마운트 된 수리 대상에서만 구현됩니다. 실행 호스트는 구성 전용을 유지합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4191"/>
@@ -4235,12 +4235,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4195"/>
         <source>GRUB2 config-only reconciliation requested; the BIOS boot-code reinstall substage is skipped.</source>
-        <translation>GRUB2 config-only reconciliation 요청; BIOS 부팅 코드 다시 설치 하위 단계는 건너 뛰기.</translation>
+        <translation>GRUB2 config-only reconciliation 요청; BIOS 부팅 코드 다시 설치 하위 스테이지는 건너 뛰기.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4196"/>
         <source>UEFI firmware detected; the GRUB2 BIOS boot-code reinstall substage is not applicable.</source>
-        <translation>UEFI 펌웨어 검출; GRUB2 BIOS 부팅 코드 재설치 하위 단계는 적용되지 않습니다.</translation>
+        <translation>UEFI 펌웨어 검출; GRUB2 BIOS 부팅 코드 재설치 하위 스테이지는 적용되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4197"/>
@@ -4275,7 +4275,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4203"/>
         <source>Host disk: %1</source>
-        <translation>주인 디스크: %1</translation>
+        <translation>호스트 디스크: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4204"/>
@@ -4330,7 +4330,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
         <source>All requested running-host repair stages completed successfully.</source>
-        <translation>모든 요청된 run-host 수리 단계가 성공적으로 완료되었습니다.</translation>
+        <translation>모든 요청된 run-host 수리 스테이지가 성공적으로 완료되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4215"/>
@@ -4340,7 +4340,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4216"/>
         <source>CRITICAL: cannot detach the promoted host rollback mounts; refusing to rename Btrfs roots during recovery.</source>
-        <translation>CRITICAL: 승진된 주인 rollback 산을 detach 할 수 없습니다; 회복 도중 Btrfs 루트를 바꾸기.</translation>
+        <translation>CRITICAL: 승진된 호스트 rollback 마운트을 detach 할 수 없습니다; 회복 도중 Btrfs 루트를 바꾸기.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4217"/>
@@ -4361,7 +4361,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during host rollback recovery.</source>
-        <translation>CRITICAL: 주인 rollback 회복 도중 Btrfs 최고 수준 filesystem 읽기 쓰기를 다시 거치할 수 없었습니다.</translation>
+        <translation>CRITICAL: 호스트 rollback 회복 도중 Btrfs 최고 수준 filesystem 읽기 쓰기를 다시 거치할 수 없었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4221"/>
@@ -4606,7 +4606,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4277"/>
         <source>Host root component: %1 (%2)</source>
-        <translation>주인 뿌리 성분: %1 (%2)</translation>
+        <translation>호스트 루트 성분: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4278"/>
@@ -4836,7 +4836,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4329"/>
         <source>Reaped the stray process(es) %1 that a failed stage left using the session mounts; the mounts release cleanly.</source>
-        <translation>실패한 단계가 세션 마운트에 남긴 고아 프로세스 %1을(를) 정리했습니다; 마운트가 깨끗하게 해제됩니다.</translation>
+        <translation>실패한 스테이지가 세션 마운트에 남긴 고아 프로세스 %1을(를) 정리했습니다; 마운트가 깨끗하게 해제됩니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
@@ -4881,22 +4881,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4338"/>
         <source>Mounted target %1 from %2 (%3)</source>
-        <translation>%2 (%3)에서 장착 대상 %1</translation>
+        <translation>%2 (%3)에서 마운트 대상 %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>%2 (%3)에서 장착 대상 %1</translation>
+        <translation>%2(%3)에서 대상 %1 마운트</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
-        <translation>장착 대상 Btrfs fstab 잠수함 (%1)</translation>
+        <translation>대상 Btrfs fstab 서브볼륨 마운트(%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>%2에서 장착 대상 %1</translation>
+        <translation>%2에서 대상 %1 마운트</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
@@ -4951,12 +4951,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4352"/>
         <source>Package backend %1 did not report a change status; treating the stage as changed.</source>
-        <translation>패키지 백엔드 %1는 변경 상태를보고하지 않았다; 변경으로 단계를 치료.</translation>
+        <translation>패키지 백엔드 %1는 변경 상태를보고하지 않았다; 변경으로 스테이지를 치료.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4353"/>
         <source>SKIP: package backend %1 is not runnable for stage &apos;%2&apos;: %3</source>
-        <translation>SKIP: 포장 배경 %1는 단계 ‘%2&apos;를 위해 실행할 수 없습니다: %3</translation>
+        <translation>SKIP: 포장 배경 %1는 스테이지 ‘%2&apos;를 위해 실행할 수 없습니다: %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4354"/>
@@ -4966,7 +4966,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4355"/>
         <source>Package stage &apos;%1&apos;: running %2 runnable backend(s): %3</source>
-        <translation>패키지 단계 &apos;%1&apos;: 실행 %2 실행 가능한 백엔드 (s): %3</translation>
+        <translation>패키지 스테이지 &apos;%1&apos;: 실행 %2 실행 가능한 백엔드 (s): %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4356"/>
@@ -5086,12 +5086,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4379"/>
         <source>WARNING: refusing an unsafe target Btrfs subvolume mount path: %1</source>
-        <translation>경고: unsafe 표적 Btrfs subvolume 산 경로를 refusing: %1</translation>
+        <translation>경고: 안전하지 않은 대상 Btrfs 서브볼륨 마운트 경로를 거부: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4380"/>
         <source>WARNING: refusing an unsafe target %1 mount path: %2</source>
-        <translation>경고: unsafe 표적 %1 산 경로를 refusing: %2</translation>
+        <translation>경고: 안전하지 않은 대상 %1 마운트 경로를 거부: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
@@ -5101,7 +5101,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>remounting 확인 대상 루트 읽기 쓰기</translation>
+        <translation>확인된 대상 루트 읽기-쓰기 재마운트</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
@@ -5116,7 +5116,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4385"/>
         <source>All requested repair stages completed successfully.</source>
-        <translation>모든 요청된 수리 단계가 성공적으로 완료되었습니다.</translation>
+        <translation>모든 요청된 수리 스테이지가 성공적으로 완료되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4386"/>
@@ -5131,7 +5131,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4390"/>
         <source>Rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Rollback 후보 산 / preflight 실패; 자동으로 보존 된 루트를 복원.</translation>
+        <translation>Rollback 후보 마운트 / preflight 실패; 자동으로 보존 된 루트를 복원.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4391"/>
@@ -5141,7 +5141,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4392"/>
         <source>CRITICAL: cannot detach promoted rollback mounts; refusing to rename Btrfs roots during recovery.</source>
-        <translation>CRITICAL: detach는 rollback 산을 승진시킬 수 없습니다; 회복 도중 Btrfs 루트를 바꾸기 위하여 refusing.</translation>
+        <translation>CRITICAL: detach는 rollback 마운트을 승진시킬 수 없습니다; 회복 도중 Btrfs 루트를 바꾸기 위하여 refusing.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4394"/>
@@ -5176,7 +5176,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4402"/>
         <source>CRITICAL ROLLBACK FAILURE: could not restore original @ after candidate mount failure. Do not reboot.</source>
-        <translation>CRITICAL ROLLBACK FAILURE: 후보자 산 실패 후에 본래 @를 복원할 수 없었습니다. 재부팅하지 마십시오.</translation>
+        <translation>CRITICAL ROLLBACK FAILURE: 후보자 마운트 실패 후에 본래 @를 복원할 수 없었습니다. 재부팅하지 마십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4403"/>
@@ -5211,7 +5211,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored after candidate mount failure; failed candidate retained as %1.</source>
-        <translation>ROLLBACK FAILED SAFELY : 원본 @ 후보 산 실패 후 복원; %1로 유지 된 후보.</translation>
+        <translation>ROLLBACK FAILED SAFELY : 원본 @ 후보 마운트 실패 후 복원; %1로 유지 된 후보.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4410"/>
@@ -5471,17 +5471,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4468"/>
         <source>Root component: %1 (%2)</source>
-        <translation>뿌리 성분: %1 (%2)</translation>
+        <translation>루트 컴포넌트: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4469"/>
         <source>Root component fallback: selected component %1 (%2) lacks /etc/os-release; resolved %3 (%4) from %5.</source>
-        <translation>루트 구성 요소 미백: 선택된 구성 요소 %1 (%2) 부족 /etc/os-release; %5에서 %3 (%4) 해결.</translation>
+        <translation>루트 컴포넌트 폴백: 선택된 구성 요소 %1(%2)에 /etc/os-release가 없음; %5에서 %3(%4) 해결됨.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
-        <translation>대상 루트 %1는 이미 %2에 장착; 기존 마운트는 세션에 읽기 전용을 채택했다 (두 번째 마운트가 시도되지 않았습니다).</translation>
+        <translation>대상 루트 %1이(가) 이미 %2에 마운트됨; 기존 마운트는 세션에 읽기 전용으로 채택되었습니다(두 번째 마운트는 시도되지 않았습니다).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4473"/>
@@ -5806,7 +5806,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4549"/>
         <source>The Alpine mkinitfs initramfs carries no boot-time hook mechanism; the Num Lock payload is included but the initrd-side execution has no supported hook point — the console stage rides the OpenRC fallback instead.</source>
-        <translation>알파인 mkinitfs initramfs는 시동 시간 걸이 기계장치를 나릅니다; Num 자물쇠 탑재량은 포함되 그러나 initrd 측 실행에는 지원한 걸이 점이 없습니다 — 콘솔 단계는 대신 openrc 내리막을 끕니다.</translation>
+        <translation>알파인 mkinitfs initramfs는 시동 시간 걸이 기계장치를 나릅니다; Num 자물쇠 탑재량은 포함되 그러나 initrd 측 실행에는 지원한 걸이 점이 없습니다 — 콘솔 스테이지는 대신 openrc 내리막을 끕니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4550"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Target /dev: private writable tmpfs는 /dev/pts의 개인 devpts와 복구 호스트에서 대중화됩니다. 실행 호스트 /dev 및 그 ptys는 수정되거나 누출되지 않습니다.</translation>
+        <translation>대상 /dev: 복구 호스트에서 /dev/pts의 프라이빗 devpts로 채워진 프라이빗 쓰기 가능 tmpfs; 실행 중인 호스트 /dev 및 그 pty는 수정되거나 누출되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5876,7 +5876,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4563"/>
         <source>Target root mount: %1 (subvolume=%2)</source>
-        <translation>표적 뿌리 산: %1 (subvolume=%2)</translation>
+        <translation>표적 루트 마운트: %1 (subvolume=%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4564"/>
@@ -5891,7 +5891,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4566"/>
         <source>PASS: TUXEDO UKI root/LUKS/subvolume binding verified.</source>
-        <translation>PASS: 확인되는 TUXEDO UKI 뿌리/LUKS/subvolume 바인딩.</translation>
+        <translation>PASS: TUXEDO UKI 루트/LUKS/subvolume 바인딩이 확인되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4567"/>
@@ -5991,7 +5991,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4586"/>
         <source>TUXEDO UKI vendor builder raw output (exit code %1), last 15 lines:</source>
-        <translation>TUXEDO UKI 납품업자 건축업자 익지않는 산출 (exit 부호 %1), 마지막 15의 선:</translation>
+        <translation>TUXEDO UKI 납품업자 건축업자 익지않는 마운트출 (exit 부호 %1), 마지막 15의 선:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4587"/>
@@ -6041,7 +6041,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4596"/>
         <source>ESP mount candidate: %1</source>
-        <translation>ESP 산 후보자: %1</translation>
+        <translation>ESP 마운트 후보자: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4597"/>
@@ -6066,7 +6066,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4601"/>
         <source>Root: %1</source>
-        <translation>뿌리: %1</translation>
+        <translation>루트: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4602"/>
@@ -6076,17 +6076,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4603"/>
         <source>Root fs: %1</source>
-        <translation>뿌리 fs: %1</translation>
+        <translation>루트 fs: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4604"/>
         <source>Repair root mount source: %1</source>
-        <translation>수선 뿌리 산 근원: %1</translation>
+        <translation>수리 루트 마운트 소스: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4605"/>
         <source>Root subvolume: %1</source>
-        <translation>뿌리 subvolume: %1</translation>
+        <translation>루트 서브볼륨: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4606"/>
@@ -6408,7 +6408,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4679"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
-        <translation>Package-mutating Stage %1 (%2) : 확인이 중단되거나 중단되었습니다. 단계는 건너 뛰고 계획이 계속되었습니다.</translation>
+        <translation>Package-mutating Stage %1 (%2) : 확인이 중단되거나 중단되었습니다. 스테이지는 건너 뛰고 계획이 계속되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4680"/>
@@ -7382,7 +7382,7 @@ Reorder the boot menu to:
 
 The first entry becomes the boot default (on GRUB_DEFAULT=saved systems the saved default is updated to it; where the firmware/UKI boots first, the reorder governs the GRUB menu only). The verified helper re-checks the menu, writes it and restores the previous configuration on any mismatch.</source>
         <translation>%1 디스크: %2
-뿌리: %3
+루트: %3
 
 부팅 메뉴를 다시 주문 :
 %4
@@ -7497,7 +7497,7 @@ Your reordered view was kept so you can retry. Full helper output is available i
     <message>
         <location filename="../src/MainWindow.cpp" line="17955"/>
         <source>%1 stage(s) reported changes before the stop; those changes are applied and the affected diagnostics were regenerated</source>
-        <translation>%1 단계 (s)는 정지의 앞에 변화를 보고했습니다; 그 변화는 적용되고 영향 받은 진단은 재생되었습니다</translation>
+        <translation>%1 스테이지 (s)는 정지의 앞에 변화를 보고했습니다; 그 변화는 적용되고 영향 받은 진단은 재생되었습니다</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20105"/>
@@ -7925,27 +7925,27 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="29966"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
-        <translation>— 계획은 귀하의 요청에 중지되었습니다; 정지가 적용되기 전에 변경된 단계.</translation>
+        <translation>— 계획은 귀하의 요청에 중지되었습니다; 정지가 적용되기 전에 변경된 스테이지.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37331"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
-        <translation>GPU 드라이버를 복구하는 증거 구동 대화형 세션을 걸어; 메뉴는 진단 증거에 적응, 각 보호 단계는 다음 옵션 전에이 창에서 다시 검증, 하나의 부팅 nomodeset fallback 깨진 드라이버에 도달 콘솔을 유지.</translation>
+        <translation>GPU 드라이버를 복구하는 증거 구동 대화형 세션을 걸어; 메뉴는 진단 증거에 적응, 각 보호 스테이지는 다음 옵션 전에이 창에서 다시 검증, 하나의 부팅 nomodeset fallback 깨진 드라이버에 도달 콘솔을 유지.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37341"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
-        <translation>키보드, 마우스 및 터치패드 입력을 고치는 증거 중심 상호 작용하는 회의를 걸으십시오; 메뉴는 진단 증거에 적응하고, 각 활동은 다음 선택권의 앞에 이 창에서 재확인되고, 감시된 단계 덮개 운전사, 단위, 펌웨어, blacklists, 숨겨지은 fallback 및 initramfs 키보드 단위.</translation>
+        <translation>키보드, 마우스 및 터치패드 입력을 고치는 증거 중심 상호 작용하는 회의를 걸으십시오; 메뉴는 진단 증거에 적응하고, 각 활동은 다음 선택권의 앞에 이 창에서 재확인되고, 감시된 스테이지 덮개 운전사, 단위, 펌웨어, blacklists, 숨겨지은 fallback 및 initramfs 키보드 단위.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37352"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
-        <translation>네트워크 스택을 복구하는 증거 중심 대화형 세션을 걸어; 메뉴는 진단 증거에 적응, 각 작업은 다음 옵션 전에이 창에서 재 검증, 감시 단계 커버 드라이버, 모듈, 펌웨어, 블랙리스트, initramfs NIC 모듈, 주소링, 경로 및 DNS. 라이브 연결 변경은 기본 경로 유지 인터페이스를 터치하지 않습니다.</translation>
+        <translation>네트워크 스택을 복구하는 증거 중심 대화형 세션을 걸어; 메뉴는 진단 증거에 적응, 각 작업은 다음 옵션 전에이 창에서 재 검증, 감시 스테이지 커버 드라이버, 모듈, 펌웨어, 블랙리스트, initramfs NIC 모듈, 주소링, 경로 및 DNS. 라이브 연결 변경은 기본 경로 유지 인터페이스를 터치하지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37421"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
-        <translation>실행 호스트 또는 선택된 수리 시스템의 루트, /boot, ESP 및 /home 파일 시스템 읽기 전용 먼저, 그런 다음 감지 된 기본 검사 도구로 오류를보고하는 장치 만 수리, 각 결과가이 창에서 다시보고. 오프라인 수리는 여전히 장착 된 파일 시스템을 거부하며, 실행 호스트 루트는 오프라인을 수리하지 않으며 지원되지 않은 파일 시스템은 추측보다 오히려보고됩니다.</translation>
+        <translation>실행 호스트 또는 선택된 수리 시스템의 루트, /boot, ESP 및 /home 파일 시스템 읽기 전용 먼저, 그런 다음 감지 된 기본 검사 도구로 오류를보고하는 장치 만 수리, 각 결과가이 창에서 다시보고. 오프라인 수리는 여전히 마운트 된 파일 시스템을 거부하며, 실행 호스트 루트는 오프라인을 수리하지 않으며 지원되지 않은 파일 시스템은 추측보다 오히려보고됩니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37432"/>
@@ -7970,7 +7970,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="37602"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
-        <translation>재조정을 통해 산책하거나 누락 된 사용자 가정을 복구.</translation>
+        <translation>재조정을 통해 마운트책하거나 누락 된 사용자 가정을 복구.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39070"/>
@@ -7989,11 +7989,11 @@ Review the Logs for the outcome.</source>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>다음 변경은 다음 재부팅에서 진행되고 영향을받습니다.
+        <translation>다음 변경 사항은 준비되었으며 다음 재부팅 시 적용됩니다.
 
 %1
 
-Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅을 수동으로 유지하십시오.</translation>
+지금 재부팅하려면 「지금 재부팅」을, 작업을 계속하고 수동으로 재부팅하려면 「나중에」를 사용하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39452"/>
@@ -8418,7 +8418,7 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
     <message>
         <location filename="../src/MainWindow.cpp" line="15787"/>
         <source>Running host selected for explicit maintenance: %1 (%2). All supported repair stages are available in this deliberate host scope; running-host Snapper @ snapshots are available in the Snapshots tab, while the chroot shell and file-copy workflows remain separate target tools.</source>
-        <translation>명시된 유지 보수를 위해 선택한 호스트를 실행: %1 (%2). 지원되는 모든 수리 단계는 이 deliberate 호스트 범위에서 사용할 수 있습니다. 실행 호스트 Snapper @ 스냅샷은 Snapshots 탭에서 사용할 수 있으며, chroot Shell 및 파일 복사 워크는 별도의 대상 도구를 유지합니다.</translation>
+        <translation>명시된 유지 보수를 위해 선택한 호스트를 실행: %1 (%2). 지원되는 모든 수리 스테이지는 이 deliberate 호스트 범위에서 사용할 수 있습니다. 실행 호스트 Snapper @ 스냅샷은 Snapshots 탭에서 사용할 수 있으며, chroot Shell 및 파일 복사 워크는 별도의 대상 도구를 유지합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15834"/>
@@ -8434,7 +8434,7 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
         <location filename="../src/MainWindow.cpp" line="15898"/>
         <location filename="../src/MainWindow.cpp" line="38734"/>
         <source>The privileged helper returned no diagnostic output.</source>
-        <translation>특권한 돕는 진단 산출을 반환하지 않습니다.</translation>
+        <translation>특권한 돕는 진단 마운트출을 반환하지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15903"/>
@@ -8547,7 +8547,7 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
     <message>
         <location filename="../src/MainWindow.cpp" line="19394"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); a stage had reported a change, so the affected diagnostic sections were invalidated.</source>
-        <translation>%1 : 사용자 중간 실행 (helper Exit code %2); 단계가 변경을보고했기 때문에 영향을받은 진단 섹션이 잘못되었습니다.</translation>
+        <translation>%1 : 사용자 중간 실행 (helper Exit code %2); 스테이지가 변경을보고했기 때문에 영향을받은 진단 섹션이 잘못되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19455"/>
@@ -8674,7 +8674,7 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>이 범위의 스냅 샷 재고 요청은 이미 비행 중입니다.</translation>
+        <translation>이 범위의 스냅 샷 재고 요청은 이미 진행 중입니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20667"/>
@@ -8938,7 +8938,7 @@ Snapshots 탭에서 언제든지 홈 롤백을 취소할 수 있습니다(취소
     <message>
         <location filename="../src/MainWindow.cpp" line="26298"/>
         <source>%1 output</source>
-        <translation>%1 산출</translation>
+        <translation>%1 마운트출</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26308"/>
@@ -9387,7 +9387,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="36702"/>
         <source>Run the selected stages using the cached diagnostics.</source>
-        <translation>캐시된 진단을 사용하여 선택한 단계를 실행합니다.</translation>
+        <translation>캐시된 진단을 사용하여 선택한 스테이지를 실행합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37333"/>
@@ -9522,7 +9522,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="8852"/>
         <source>Offline repair modes refuse mounted filesystems; btrfs scrub and zpool scrub are online modes and require a mounted filesystem. btrfs check --repair asks for an extra backup warning before it runs.</source>
-        <translation>오프라인 수리 모드는 장착 된 파일 시스템을 거부합니다. btrfs 스크럽과 zpool 스크럽은 온라인 모드이며 장착 된 파일 시스템을 요구합니다. btrfs check --repair는 실행하기 전에 추가 백업 경고를 요청합니다.</translation>
+        <translation>오프라인 수리 모드는 마운트 된 파일 시스템을 거부합니다. btrfs 스크럽과 zpool 스크럽은 온라인 모드이며 마운트 된 파일 시스템을 요구합니다. btrfs check --repair는 실행하기 전에 추가 백업 경고를 요청합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8866"/>
@@ -9908,7 +9908,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9991"/>
         <source>Mounts:</source>
-        <translation>산:</translation>
+        <translation>마운트:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9992"/>
@@ -10012,7 +10012,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10370"/>
         <source>Run one repair tool or use the Full Repair plan against the selected repair drive. Choose Host Maintenance on Systems to run the same supported, guarded stages against the protected Running Host. Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (EFI / UKI bootloader, GRUB or extlinux configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance.</source>
-        <translation>하나의 수리 도구를 실행하거나 선택한 수리 드라이브에 대한 전체 수리 계획을 사용합니다. 같은 지원을 실행하기 위해 시스템의 호스트 유지 보수를 선택, 보호 된 실행 호스트에 대한 감시 단계. 설정에서 전체 수리 단계를 선택하십시오. Enabled 단계는 표시된 순서에서 실행합니다. 각 구성 단계는 또한 개인적인 공구로 아래에 나타납니다; 가득 차있는 수리용 연장통 그것의 현재 조정 국가. 부팅 도구 (EFI / UKI bootloader, GRUB 또는 extlinux 구성, 부팅 스택 재구성 및 기본 만들기) 독립적 인: 어떤 순서로 실행, 그리고 나중에 행동은 이전 변경하고 자신의 결과를보고. 해당 이용 후기에 달린 코멘트가 없습니다.</translation>
+        <translation>하나의 수리 도구를 실행하거나 선택한 수리 드라이브에 대한 전체 수리 계획을 사용합니다. 같은 지원을 실행하기 위해 시스템의 호스트 유지 보수를 선택, 보호 된 실행 호스트에 대한 감시 스테이지. 설정에서 전체 수리 스테이지를 선택하십시오. Enabled 스테이지는 표시된 순서에서 실행합니다. 각 구성 스테이지는 또한 개인적인 공구로 아래에 나타납니다; 가득 차있는 수리용 연장통 그것의 현재 조정 국가. 부팅 도구 (EFI / UKI bootloader, GRUB 또는 extlinux 구성, 부팅 스택 재구성 및 기본 만들기) 독립적 인: 어떤 순서로 실행, 그리고 나중에 행동은 이전 변경하고 자신의 결과를보고. 해당 이용 후기에 달린 코멘트가 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10419"/>
@@ -10029,12 +10029,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10437"/>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
-        <translation>Full Repair 시작하기 전에 선택한 대상 또는 실행 호스트에 대한 모든 진단을 실행하십시오. 보고서는 선택 및 수리 단계를 확인하는 데 사용되는 읽기 전용 증거입니다.</translation>
+        <translation>Full Repair 시작하기 전에 선택한 대상 또는 실행 호스트에 대한 모든 진단을 실행하십시오. 보고서는 선택 및 수리 스테이지를 확인하는 데 사용되는 읽기 전용 증거입니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10453"/>
         <source>Open Settings to choose which Full Repair stages are part of the plan.</source>
-        <translation>전체 수리 단계가 계획의 일부임을 선택하는 설정.</translation>
+        <translation>전체 수리 스테이지가 계획의 일부임을 선택하는 설정.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10462"/>
@@ -11050,7 +11050,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="15377"/>
         <source>Critical mounts: %1</source>
-        <translation>긴요한 산: %1</translation>
+        <translation>긴요한 마운트: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15596"/>
@@ -11100,8 +11100,8 @@ Status: unavailable — missing diagnostic: %1</source>
 Root: %2
 
 Boot Bitch will identify the host ESP, restore/ensure the verified %3, and place it first in BootOrder. The fallback/recovery route and every other firmware entry stay bootable and are never deleted.</source>
-        <translation>주인 디스크: %1
-뿌리: %2
+        <translation>호스트 디스크: %1
+루트: %2
 
 Boot Bitch는 호스트 ESP를 식별하고 확인된 %3를 복원하고 BootOrder에서 먼저 배치합니다. fallback/recovery 노선과 다른 모든 펌웨어 항목은 부팅 가능하고 삭제되지 않습니다.</translation>
     </message>
@@ -11111,8 +11111,8 @@ Boot Bitch는 호스트 ESP를 식별하고 확인된 %3를 복원하고 BootOrd
 Root: %2
 
 Boot Bitch will identify the running host&apos;s boot configuration, restore/ensure the verified %3, and select it as the default. Every other boot entry stays bootable and is never deleted.</source>
-        <translation>주인 디스크: %1
-뿌리: %2
+        <translation>호스트 디스크: %1
+루트: %2
 
 Boot Bitch는 실행 호스트의 부팅 구성을 식별하고, 확인된 %3를 복원하고 기본으로 선택합니다. 다른 모든 부팅 항목은 부팅 가능하고 삭제되지 않습니다.</translation>
     </message>
@@ -11383,7 +11383,7 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="18833"/>
         <source>ERROR: The privileged request exceeded the interactive prompt budget; treating the request as a protocol failure.</source>
-        <translation>ERROR : 권한 요청은 대화형 신속한 예산을 초과했습니다. 프로토콜 실패로 요청을 처리하십시오.</translation>
+        <translation>ERROR : 권한 요청은 대화형 신속한 예마운트을 초과했습니다. 프로토콜 실패로 요청을 처리하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13994"/>
@@ -11618,12 +11618,12 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
         <location filename="../src/MainWindow.cpp" line="19122"/>
         <location filename="../src/MainWindow.cpp" line="19467"/>
         <source>The privileged operation was stopped at your request before any stage reported a change. Review the output before closing; cached diagnostics remain valid.</source>
-        <translation>지정된 작업은 어떤 단계가 변경을보고하기 전에 요청에서 중지되었습니다. 닫기 전에 출력을 검토; 캐시 된 진단은 유효하다.</translation>
+        <translation>지정된 작업은 어떤 스테이지가 변경을보고하기 전에 요청에서 중지되었습니다. 닫기 전에 출력을 검토; 캐시 된 진단은 유효하다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19382"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted before any stage reported a change, so cached diagnostics remain valid.</source>
-        <translation>권한 작업 &apos;%1&apos; 귀하의 요청에 중지되었습니다. 그것은 어떤 단계가 변경을보고하기 전에 낙관되었다, 그래서 캐시 된 진단은 유효하다.</translation>
+        <translation>권한 작업 &apos;%1&apos; 귀하의 요청에 중지되었습니다. 그것은 어떤 스테이지가 변경을보고하기 전에 낙관되었다, 그래서 캐시 된 진단은 유효하다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19576"/>
@@ -11922,7 +11922,7 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
 The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim.</source>
         <translation>실행 호스트 롤백은 완료되지 않았고 자동 복구는 입증되지 않았습니다. 로그인하지 마십시오. Snapshots 출력 및 로그를 검토하고 재부팅하기 전에 다른 시스템에서 부팅 스택을 수리합니다.
 
-도우미 산출은 HOST ROLLBACK RECOVERY와 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
+도우미 마운트출은 HOST ROLLBACK RECOVERY와 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23130"/>
@@ -12759,7 +12759,7 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="15978"/>
         <source>The host default operation was stopped at your request. Review Logs for the complete helper output.</source>
-        <translation>호스트 기본 작동은 요청에서 중지되었습니다. 완전한  helper 산출을 위한 기록.</translation>
+        <translation>호스트 기본 작동은 요청에서 중지되었습니다. 완전한  helper 마운트출을 위한 기록.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16090"/>
@@ -13708,7 +13708,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
         <translation>staged running-host rollback은 취소 할 수 없으며 자동 복구가 입증되지 않을 수 있습니다. Snapshots 출력 및 로그를 검토 할 때까지 REBOOT을하지 않고 필요한 경우 다른 시스템에서 부팅 스택을 수리하십시오.
 
-도우미 산출은 HOST ROLLBACK CANCEL RECOVERY 및 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
+도우미 마운트출은 HOST ROLLBACK CANCEL RECOVERY 및 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
@@ -13814,7 +13814,7 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
         <translation>staged repair-target rollback은 취소 할 수 없으며 자동 복구가 입증되지 않을 수 있습니다. Snapshots 출력 및 로그를 검토하고 필요한 경우 다른 시스템에서 부팅 스택을 수리합니다.
 
-도우미 산출은 ROLLBACK CANCEL RECOVERY와 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
+도우미 마운트출은 ROLLBACK CANCEL RECOVERY와 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
@@ -14671,14 +14671,14 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <location filename="../src/MainWindow.cpp" line="29942"/>
         <location filename="../src/MainWindow.cpp" line="29956"/>
         <source>see the %1 stage line</source>
-        <translation>%1 단계 선을 보십시오</translation>
+        <translation>%1 스테이지 선을 보십시오</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29928"/>
         <location filename="../src/MainWindow.cpp" line="29943"/>
         <location filename="../src/MainWindow.cpp" line="29957"/>
         <source>see the stage lines for %1</source>
-        <translation>%1를 위한 단계 선을 보십시오</translation>
+        <translation>%1를 위한 스테이지 선을 보십시오</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29929"/>
@@ -14693,7 +14693,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="29962"/>
         <source> — review the failed stages in Logs.</source>
-        <translation>— 로그에 실패한 단계를 검토합니다.</translation>
+        <translation>— 로그에 실패한 스테이지를 검토합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29968"/>
@@ -14703,7 +14703,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="29970"/>
         <source> — the plan stopped before any stage completed.</source>
-        <translation>— 계획은 완료된 모든 단계에서 중단됩니다.</translation>
+        <translation>— 계획은 완료된 모든 스테이지에서 중단됩니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29972"/>
@@ -15053,7 +15053,7 @@ Root: %3
 
 Each change runs through the verified helper, which re-checks the entry, writes it, reads it back and restores the previous state on any mismatch.</source>
         <translation>%1 디스크: %2
-뿌리: %3
+루트: %3
 
 %4
 
@@ -15400,7 +15400,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="32006"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
-        <translation>모든 진단을 실패; 실패한 산출은 성공적인 진단 자료로 시동되지 않았습니다.</translation>
+        <translation>모든 진단을 실패; 실패한 마운트출은 성공적인 진단 자료로 시동되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32155"/>
@@ -15603,12 +15603,12 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="34830"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
-        <translation>특이한 증거에 의해 확인되는 표적 뿌리 성분: %1 (%2). 현재는 해결된 컴포넌트를 사용합니다.</translation>
+        <translation>대상 루트 컴포넌트가 특권 증거로 확인됨: %1(이전 %2). 선택된 대상은 이제 해결된 컴포넌트를 사용합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35080"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
-        <translation>Boot Bitch는 복구 된 시스템보다 다른 부팅 리눅스 환경에서 실행해야합니다. 다른 물리적 드라이브에 Linux 라이브 USB 또는 다른 Linux 설치를 사용합니다. 실행 호스트는 일반 수리-타겟 선택에서 보호되지만, 보호자 기본 진단 및 지원 유지 보수 단계에 대한 호스트 유지 보수를 통해 명시적으로 선택할 수 있습니다. 진단은 시스템 페이지를 따릅니다 : Host Maintenance가 꺼져 있거나 보호 된 실행 호스트가 활성화 된 동안 선택한 수리 드라이브. 이 Boot Bitch 창에 한 번 첫 번째 루트 작업 요청 관리자 승인; 파일 → 잠금 관리자 세션 즉시 도움이 세션 종료.</translation>
+        <translation>Boot Bitch는 복구 된 시스템보다 다른 부팅 리눅스 환경에서 실행해야합니다. 다른 물리적 드라이브에 Linux 라이브 USB 또는 다른 Linux 설치를 사용합니다. 실행 호스트는 일반 수리-타겟 선택에서 보호되지만, 보호자 기본 진단 및 지원 유지 보수 스테이지에 대한 호스트 유지 보수를 통해 명시적으로 선택할 수 있습니다. 진단은 시스템 페이지를 따릅니다 : Host Maintenance가 꺼져 있거나 보호 된 실행 호스트가 활성화 된 동안 선택한 수리 드라이브. 이 Boot Bitch 창에 한 번 첫 번째 루트 작업 요청 관리자 승인; 파일 → 잠금 관리자 세션 즉시 도움이 세션 종료.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35095"/>
@@ -15623,7 +15623,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="35098"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Guarded Repair Mode:&lt;/b&gt; 읽기 전용 진단은 보호 된 실행 호스트 또는 명시적으로 선택한 복구 드라이브 중 하나를 검사 할 수 있습니다. Debian/Ubuntu-family 수선은 확인 후 특이한 도우미를 통해 실행할 수 있습니다. 호스트 유지 보수는 호스트 정체성 및 부트 마운트 체크를 반복한 후 활성 시스템에 동일한 지원 단계를 가능하게 합니다.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Guarded Repair Mode:&lt;/b&gt; 읽기 전용 진단은 보호 된 실행 호스트 또는 명시적으로 선택한 복구 드라이브 중 하나를 검사 할 수 있습니다. Debian/Ubuntu-family 수선은 확인 후 특이한 도우미를 통해 실행할 수 있습니다. 호스트 유지 보수는 호스트 정체성 및 부트 마운트 체크를 반복한 후 활성 시스템에 동일한 지원 스테이지를 가능하게 합니다.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>
@@ -15694,17 +15694,17 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="36635"/>
         <source>1 stage selected</source>
-        <translation>1단계 선택</translation>
+        <translation>1스테이지 선택</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36636"/>
         <source>%1 stages selected</source>
-        <translation>%1 단계 선택</translation>
+        <translation>%1 스테이지 선택</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36680"/>
         <source>No selected stages are available. %1</source>
-        <translation>선택한 단계를 사용할 수 없습니다. %1</translation>
+        <translation>선택한 스테이지를 사용할 수 없습니다. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36687"/>
@@ -15714,13 +15714,13 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="36690"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
-        <translation>준비: 필요한 캐시된 읽기 전용 진단은 선택한 단계에 사용할 수 있습니다. 진단 또는 로그에서 확인하기 전에 검토하십시오.</translation>
+        <translation>준비: 필요한 캐시된 읽기 전용 진단은 선택한 스테이지에 사용할 수 있습니다. 진단 또는 로그에서 확인하기 전에 검토하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36696"/>
         <location filename="../src/MainWindow.cpp" line="39480"/>
         <source>No Full Repair stages are selected.</source>
-        <translation>전체 수리 단계가 선택되지 않습니다.</translation>
+        <translation>전체 수리 스테이지가 선택되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36725"/>
@@ -15735,7 +15735,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="36733"/>
         <source>Disabled in Settings — enable it to include this stage</source>
-        <translation>설정에서 비활성화 -이 단계를 포함 할 수</translation>
+        <translation>설정에서 비활성화 -이 스테이지를 포함 할 수</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
@@ -15767,7 +15767,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>실행 호스트 또는 선택한 수리 시스템의 마운트, 파일 시스템 메타 데이터, 부팅 파일, mapper 일관성 및 수리 작업 전에 의존성 읽음을 확인합니다. 이것은 선택적인 가득 차있는 수선 단계 보다는 오히려 독립적인 안전 preflight입니다.</translation>
+        <translation>실행 호스트 또는 선택한 수리 시스템의 마운트, 파일 시스템 메타 데이터, 부팅 파일, mapper 일관성 및 수리 작업 전에 의존성 읽음을 확인합니다. 이것은 선택적인 가득 차있는 수선 스테이지 보다는 오히려 독립적인 안전 preflight입니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15782,7 +15782,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
-        <translation>실행 호스트 또는 선택한 수리 시스템에서 dpkg 패키지 구성을 완전히 중단했습니다. 이 설정 → 전체 수리 계획 → 완전 중단 패키지 구성에 의해 제어 동일한 단계이지만 여기에 독립적으로 실행 될 수 있습니다.</translation>
+        <translation>실행 호스트 또는 선택한 수리 시스템에서 dpkg 패키지 구성을 완전히 중단했습니다. 이 설정 → 전체 수리 계획 → 완전 중단 패키지 구성에 의해 제어 동일한 스테이지이지만 여기에 독립적으로 실행 될 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37244"/>
@@ -15877,7 +15877,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37403"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>런닝 호스트 또는 선택된 수리 시스템의 GRUB 메뉴/configuration 후 필수 안전 preflight. Debian/Ubuntu는 update-grub를 사용합니다; 건축술과 알파인 사용 grub-mkconfig는 격리한 예심 산출, 이전 메뉴 입장이 잃을 때 입장 보존 감시 및 롤백을 가진 grub-mkconfig를 사용합니다. 이것은 EFI 장전기 파일을 재설치하지 않습니다; 펌웨어 로더 자체가 수리를 필요로 할 때 EFI / UKI bootloader를 사용하십시오.</translation>
+        <translation>런닝 호스트 또는 선택된 수리 시스템의 GRUB 메뉴/configuration 후 필수 안전 preflight. Debian/Ubuntu는 update-grub를 사용합니다; 건축술과 알파인 사용 grub-mkconfig는 격리한 예심 마운트출, 이전 메뉴 입장이 잃을 때 입장 보존 감시 및 롤백을 가진 grub-mkconfig를 사용합니다. 이것은 EFI 장전기 파일을 재설치하지 않습니다; 펌웨어 로더 자체가 수리를 필요로 할 때 EFI / UKI bootloader를 사용하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37405"/>
@@ -15946,7 +15946,7 @@ Reuse: the bootloader repair from this session will be reused (the duplicate boo
     <message>
         <location filename="../src/MainWindow.cpp" line="38283"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
-        <translation>이 단계는 기본적으로 꺼져 있습니다: Full Repair에 포함하려면 여기를 선택하십시오.</translation>
+        <translation>이 스테이지는 기본적으로 꺼져 있습니다: Full Repair에 포함하려면 여기를 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38360"/>
@@ -16078,7 +16078,7 @@ The following guarded changes will run natively on the active system:
 • %3
 
 The helper independently re-checks that the selected disk backs /, /boot and /boot/efi, and applies the same package, mapper, EFI/NVRAM and GRUB preservation safeguards used for repair targets.</source>
-        <translation>주인 디스크: %1
+        <translation>호스트 디스크: %1
 리눅스 루트: %2
 
 다음과 같은 보호 된 변경은 활성 시스템에 기본적으로 실행됩니다.
@@ -16127,7 +16127,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="38979"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
-        <translation>수리 작업이 실패했습니다. 캡처 된 돕기 출력을 검토하여 실패 단계와 그 이유에 대한 로그.</translation>
+        <translation>수리 작업이 실패했습니다. 캡처 된 돕기 출력을 검토하여 실패 스테이지와 그 이유에 대한 로그.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39099"/>
@@ -16161,7 +16161,7 @@ The running host is independently re-checked and refused by the privileged helpe
         <location filename="../src/MainWindow.cpp" line="9794"/>
         <location filename="../src/MainWindow.cpp" line="15632"/>
         <source>Host Maintenance — run guarded repair stages against the running system.</source>
-        <translation>Host Maintenance - 실행중인 시스템에 대한 보호 된 수리 단계.</translation>
+        <translation>Host Maintenance - 실행중인 시스템에 대한 보호 된 수리 스테이지.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9821"/>
@@ -16217,7 +16217,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="19864"/>
         <source>Running host selected for guarded maintenance: %1 · Root component: %2</source>
-        <translation>보호된 정비를 위해 선정된 운영하는 주인: %1 · 뿌리 성분: %2</translation>
+        <translation>보호된 정비를 위해 선정된 운영하는 호스트: %1 · 루트 성분: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19871"/>
@@ -16586,12 +16586,12 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="36629"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
-        <translation>전체 수리 단계 선택 없음 - 계획 또는 설정 구성.</translation>
+        <translation>전체 수리 스테이지 선택 없음 - 계획 또는 설정 구성.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36679"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
-        <translation>수리 단계가 선택되지 않습니다. 단계 전체 수리를 선택할 계획 구성을 실행합니다.</translation>
+        <translation>수리 스테이지가 선택되지 않습니다. 스테이지 전체 수리를 선택할 계획 구성을 실행합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36962"/>
@@ -16656,7 +16656,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="17949"/>
         <source>a stage reported a change before the stop; its changes may already be applied</source>
-        <translation>단계는 정지 전에 변화를보고; 그것의 변경은 이미 적용 될 수있다</translation>
+        <translation>스테이지는 정지 전에 변화를보고; 그것의 변경은 이미 적용 될 수있다</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="17950"/>
@@ -16826,12 +16826,12 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="37309"/>
         <source>Walk an evidence-driven interactive session to repair the graphical login: restore the default graphical login manager (derived from the installed desktop packages&apos; own dependency evidence, never a hardcoded map) or switch to another installed or installable manager behind a confirmation that names the switch, each step re-verified in this window. When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.</source>
-        <translation>그래픽 로그인을 복구하는 증거 기반 대화 형 세션을 걸어 : 기본 그래픽 로그인 관리자를 복원 (설치 된 데스크톱 패키지의 자신의 의존성 증거에서 파생, 하드 코딩 된지도가없는) 또는 스위치를 이름 확인 뒤에 다른 설치 또는 설치 관리자로 전환,이 창에서 각 단계 재 검증. 부팅이 디스크 잠금 프롬프트를 기대할 때 콘솔 라우팅이 너무 수리됩니다 (console=tty0 appended last, serial console stays) 그래서 프롬프트가 눈에 보이는 화면에 남아; 도우미는 그래픽 세션 자체를 시작하지 않습니다.</translation>
+        <translation>그래픽 로그인을 복구하는 증거 기반 대화 형 세션을 걸어 : 기본 그래픽 로그인 관리자를 복원 (설치 된 데스크톱 패키지의 자신의 의존성 증거에서 파생, 하드 코딩 된지도가없는) 또는 스위치를 이름 확인 뒤에 다른 설치 또는 설치 관리자로 전환,이 창에서 각 스테이지 재 검증. 부팅이 디스크 잠금 프롬프트를 기대할 때 콘솔 라우팅이 너무 수리됩니다 (console=tty0 appended last, serial console stays) 그래서 프롬프트가 눈에 보이는 화면에 남아; 도우미는 그래픽 세션 자체를 시작하지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37321"/>
         <source>With OpenRC the walk-through restores the manager&apos;s default runlevel symlink without starting it.</source>
-        <translation>openrc를 통해 산책을 통해 관리자의 기본 runlevel symlink를 복원합니다.</translation>
+        <translation>openrc를 통해 마운트책을 통해 관리자의 기본 runlevel symlink를 복원합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37446"/>
@@ -17037,7 +17037,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39602"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
-        <translation>전체 수리 계획이 실행됩니다. read-only file system check pre-stage run first, then the selected Repair stages; 각 단계의 출력 스트림은 여기에 완료.</translation>
+        <translation>전체 수리 계획이 실행됩니다. read-only file system check pre-stage run first, then the selected Repair stages; 각 스테이지의 출력 스트림은 여기에 완료.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39834"/>
@@ -17047,7 +17047,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39849"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
-        <translation>%1 (%2)에 읽기 전용 파일 시스템 체크 (풀 수리 전 단계) 시작.</translation>
+        <translation>%1 (%2)에 읽기 전용 파일 시스템 체크 (풀 수리 전 스테이지) 시작.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39851"/>
@@ -17104,7 +17104,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39955"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
-        <translation>%1 장착된 파일시스템(s)은 체크 도구가 오프라인으로 되어 있기 때문에 건너 뛸 수 있었습니다.</translation>
+        <translation>%1 마운트된 파일시스템(s)은 체크 도구가 오프라인으로 되어 있기 때문에 건너 뛸 수 있었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39959"/>

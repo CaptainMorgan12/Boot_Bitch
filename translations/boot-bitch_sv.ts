@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Target /dev: privata skrivbara tmpfs befolkade från återhämtningsvärden med en privat devpts på /dev /pts; den löpande värd /dev och dess ptys är inte modifierade eller läckta.</translation>
+        <translation>Target /dev: privata skrivbara tmpfs fyllda från återhämtningsvärden med en privat devpts på /dev /pts; den löpande värd /dev och dess ptys är inte modifierade eller läckta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -7989,11 +7989,11 @@ Granska Logs för resultatet.</translation>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Följande förändringar är iscensatta och träder i kraft vid nästa omstart:
+        <translation>Följande förändringar är förberedda och träder i kraft vid nästa omstart:
 
 %1
 
-Använd Reboot Now för att starta om omedelbart, eller senare för att fortsätta arbeta och starta om manuellt.</translation>
+Använd Starta om nu för att starta om omedelbart, eller Senare för att fortsätta arbeta och starta om manuellt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39452"/>
@@ -8718,7 +8718,7 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>en snapshot inventering begäran om denna omfattning är redan i flygning.</translation>
+        <translation>en snapshot inventering begäran om denna omfattning är redan igång.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20667"/>

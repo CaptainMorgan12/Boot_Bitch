@@ -5753,7 +5753,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Mål /dev: private skrivbare tmpfs befolket fra gjenopprettingsverten med en privat devpts på /dev/pts; den løpende vert /dev og dens ptys er ikke modifisert eller lekket.</translation>
+        <translation>Mål /dev: private skrivbare tmpfs fylt fra gjenopprettingsverten med en privat devpts på /dev/pts; den løpende vert /dev og dens ptys er ikke modifisert eller lekket.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -11191,7 +11191,7 @@ Full hjelpeutgang er tilgjengelig i Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>En forespørsel om øyeblikksbilder for dette omfanget er allerede i flyvning.</translation>
+        <translation>En forespørsel om øyeblikksbilder for dette omfanget er allerede i gang.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20599"/>

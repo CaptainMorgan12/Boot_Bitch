@@ -449,7 +449,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <source>Reviews graphical.target, the configured display manager (for example SDDM, GDM/GDM3, LightDM, or another systemd manager), installed desktop packages, and recent boot/journal evidence without starting the GUI.</source>
-        <translation>Arvostelut graafinen. kohde, konfiguroitu näyttö manager (esim. DSDM, GDM/GDM3, LightDM, tai muu järjestelmällinen manager), asennettu työpöytäpaketit, ja viimeaikaiset boot/journal näyttö käynnistämättä GUI.</translation>
+        <translation>Arvostelut graafinen. kohde, konfiguroitu näyttö manager (esim. DSDM, GDM/GDM3, LightDM, tai muu järjestelmällinen manager), liitetty työpöytäpaketit, ja viimeaikaiset boot/journal näyttö käynnistämättä GUI.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
@@ -554,7 +554,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>Displays the running host or selected repair system&apos;s fstab; repair-system inspection is mounted read-only.</source>
-        <translation>Näyttää juoksuisännän tai valitun korjausjärjestelmän fstabin; korjausjärjestelmän tarkastus on asennettu vain luettavaksi.</translation>
+        <translation>Näyttää juoksuisännän tai valitun korjausjärjestelmän fstabin; korjausjärjestelmän tarkastus on liitetty vain luettavaksi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
@@ -704,12 +704,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3377"/>
         <source>Standalone APK metadata refresh is not available on Alpine; use Upgrade installed packages for one guarded apk transaction.</source>
-        <translation>Standalone APK-metatietojen päivitystä ei ole saatavilla Alpinessa; käytä Päivitys asennettuja paketteja yhteen suojattuun apk-tapahtumaan.</translation>
+        <translation>Standalone APK-metatietojen päivitystä ei ole saatavilla Alpinessa; käytä Päivitys liitettyja paketteja yhteen suojattuun apk-tapahtumaan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3378"/>
         <source>Standalone APT metadata refresh is not available on Arch; use Upgrade installed packages for one full pacman transaction.</source>
-        <translation>Standalone APT metadatan päivitystä ei ole saatavilla Archissa; käytä Päivitys asennettuja paketteja yhteen pacman-tapahtumaan.</translation>
+        <translation>Standalone APT metadatan päivitystä ei ole saatavilla Archissa; käytä Päivitys liitettyja paketteja yhteen pacman-tapahtumaan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3379"/>
@@ -791,7 +791,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3405"/>
         <source>DKMS preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>DKMS:n esilentoa varten ei löytynyt asennettua %1-ydintä varten rakennettua puuta; asenna vastaavat ytimen devel-paketit ja yritä uudelleen.</translation>
+        <translation>DKMS Preflight ei löytänyt rakennuspuuta asennetulle ytimelle %1; asenna vastaavat ytimen devel-paketit ja yritä uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
@@ -863,7 +863,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3352"/>
         <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
-        <translation>Valitun sovelluksen /home:ää ei voida ratkaista sen asennetun ulkoasun avulla (sen fstab-merkintää ei ole asennettu), joten tilinlaskenta lukisi tyhjän liittymäpisteen väärin.</translation>
+        <translation>Valitun sovelluksen /home:ää ei voida ratkaista sen asennetun ulkoasun avulla (sen fstab-merkintää ei ole liitetty), joten tilinlaskenta lukisi tyhjän liittymäpisteen väärin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3356"/>
@@ -919,7 +919,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3388"/>
         <source>The separate /boot filesystem is not mounted; the bounded capture cannot read it.</source>
-        <translation>Erillinen /boot-tiedostojärjestelmä ei ole asennettu; rajoitettu tallennus ei voi lukea sitä.</translation>
+        <translation>Erillinen /boot-tiedostojärjestelmä ei ole liitetty; rajoitettu tallennus ei voi lukea sitä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3389"/>
@@ -929,7 +929,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3390"/>
         <source>A filesystem is mounted beneath /boot (%1); the bounded capture refuses to cross a mount boundary.</source>
-        <translation>Tiedostojärjestelmä on asennettu alle / saapas (%1); rajoitettu kaappaus kieltäytyy ylittämään mount rajan.</translation>
+        <translation>Tiedostojärjestelmä on liitetty alle / saapas (%1); rajoitettu kaappaus kieltäytyy ylittämään mount rajan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3391"/>
@@ -1152,7 +1152,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3447"/>
         <source>No wrong driver package is installed; nothing to purge.</source>
-        <translation>Väärää kuljettajapakettia ei ole asennettu; mitään puhdistavaa ei ole.</translation>
+        <translation>Väärää kuljettajapakettia ei ole liitetty; mitään puhdistavaa ei ole.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3448"/>
@@ -1177,12 +1177,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3455"/>
         <source>wlgreet is not installed after the guarded install; refusing the greetd landing.</source>
-        <translation>wlgreet ei ole asennettu vartioidun asennuksen jälkeen; greetd-siirtymä hylätään.</translation>
+        <translation>wlgreet ei ole liitetty vartioidun asennuksen jälkeen; greetd-siirtymä hylätään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3462"/>
         <source>No installed desktop session was found in this scope (no session entries under /usr/share/wayland-sessions or /usr/share/xsessions); refusing the greetd landing (there would be no desktop shell to start after login).</source>
-        <translation>Tästä laajuudesta ei löytynyt asennettua työpöytäistuntoa (ei istuntomerkintöjä /usr/share/wayland-sessions- tai /usr/share/xsessions-hakemistossa); greetd-siirtymä hylätään (kirjautumisen jälkeen ei olisi työpöytäkuorta käynnistettäväksi).</translation>
+        <translation>Tästä laajuudesta ei löytynyt liitettya työpöytäistuntoa (ei istuntomerkintöjä /usr/share/wayland-sessions- tai /usr/share/xsessions-hakemistossa); greetd-siirtymä hylätään (kirjautumisen jälkeen ei olisi työpöytäkuorta käynnistettäväksi).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3463"/>
@@ -1227,7 +1227,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3481"/>
         <source>The package is already installed; no changes were made.</source>
-        <translation>Paketti on jo asennettu; muutoksia ei tehty.</translation>
+        <translation>Paketti on jo liitetty; muutoksia ei tehty.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3482"/>
@@ -1272,17 +1272,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3494"/>
         <source>akmods is not installed in the target system.</source>
-        <translation>akmods ei ole asennettu kohdejärjestelmään.</translation>
+        <translation>akmods ei ole liitetty kohdejärjestelmään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3495"/>
         <source>apk is not installed in the target.</source>
-        <translation>apk:ää ei ole asennettu kohteeseen.</translation>
+        <translation>apk:ää ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3496"/>
         <source>The target apk installed database is missing.</source>
-        <translation>Kohteen apk asennettu tietokanta puuttuu.</translation>
+        <translation>Kohteen apk liitetty tietokanta puuttuu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3497"/>
@@ -1292,42 +1292,42 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3498"/>
         <source>apt-get is not installed in the target.</source>
-        <translation>apt-get ei ole asennettu kohteeseen.</translation>
+        <translation>apt-get ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3499"/>
         <source>btrfs-progs is not installed.</source>
-        <translation>btrfs-progia ei ole asennettu.</translation>
+        <translation>btrfs-progia ei ole liitetty.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3500"/>
         <source>DKMS is not installed in the target.</source>
-        <translation>DKMS-järjestelmää ei ole asennettu kohteeseen.</translation>
+        <translation>DKMS-järjestelmää ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3501"/>
         <source>DKMS is not installed in the Alpine target system.</source>
-        <translation>DKMS-järjestelmää ei ole asennettu Alppien kohdejärjestelmään.</translation>
+        <translation>DKMS-järjestelmää ei ole liitetty Alppien kohdejärjestelmään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3502"/>
         <source>DKMS is not installed in the Arch target system.</source>
-        <translation>DKMS:ää ei ole asennettu Arch-kohdejärjestelmään.</translation>
+        <translation>DKMS:ää ei ole liitetty Arch-kohdejärjestelmään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3503"/>
         <source>dnf5 is not installed in the target system.</source>
-        <translation>dnf5 ei ole asennettu kohdejärjestelmään.</translation>
+        <translation>dnf5 ei ole liitetty kohdejärjestelmään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3504"/>
         <source>dpkg is not installed in the target.</source>
-        <translation>dpkg:ää ei ole asennettu kohteeseen.</translation>
+        <translation>dpkg:ää ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3505"/>
         <source>dracut is not installed in the target system.</source>
-        <translation>dracut ei ole asennettu kohdejärjestelmään.</translation>
+        <translation>dracut ei ole liitetty kohdejärjestelmään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3506"/>
@@ -1337,7 +1337,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3507"/>
         <source>efibootmgr is not installed; the running host default EFI entry cannot be changed.</source>
-        <translation>efibootmgr ei ole asennettu; käynnissä olevaa isäntää EFI-merkintää ei voi muuttaa.</translation>
+        <translation>efibootmgr ei ole liitetty; käynnissä olevaa isäntää EFI-merkintää ei voi muuttaa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3508"/>
@@ -1372,17 +1372,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3516"/>
         <source>grub2-editenv is not installed in the target.</source>
-        <translation>grub2-editenv ei ole asennettu kohde.</translation>
+        <translation>grub2-editenv ei ole liitetty kohde.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3517"/>
         <source>grub2-install is not installed in the target.</source>
-        <translation>grub2-install ei ole asennettu kohteeseen.</translation>
+        <translation>grub2-install ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3518"/>
         <source>grub2-mkconfig is not installed in the target.</source>
-        <translation>grub2-mkconfig ei ole asennettu kohteeseen.</translation>
+        <translation>grub2-mkconfig ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3519"/>
@@ -1397,7 +1397,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3521"/>
         <source>grub-efi is not installed in the Alpine target.</source>
-        <translation>Grub-efiä ei ole asennettu Alppien kohteeseen.</translation>
+        <translation>Grub-efiä ei ole liitetty Alppien kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3522"/>
@@ -1407,7 +1407,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3523"/>
         <source>Neither grub-mkconfig nor update-grub is installed in the target system.</source>
-        <translation>Kohdejärjestelmään ei ole asennettu grub-mkconfig:ää eikä update-grub:ää.</translation>
+        <translation>Kohdejärjestelmään ei ole liitetty grub-mkconfig:ää eikä update-grub:ää.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3524"/>
@@ -1417,37 +1417,37 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3525"/>
         <source>grub-install is not installed in the Alpine target.</source>
-        <translation>grub-install:ää ei ole asennettu Alppien kohteeseen.</translation>
+        <translation>grub-install:ää ei ole liitetty Alppien kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3526"/>
         <source>The grub package is not installed in the Alpine target.</source>
-        <translation>Ravintolaa ei ole asennettu Alppien kohteeseen.</translation>
+        <translation>Ravintolaa ei ole liitetty Alppien kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3527"/>
         <source>The GRUB ZFS module (zfs.mod) is not installed in the target.</source>
-        <translation>GRUB ZFS -moduulia (zfs.mod) ei ole asennettu kohteeseen.</translation>
+        <translation>GRUB ZFS -moduulia (zfs.mod) ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3528"/>
         <source>update-initramfs/mkinitramfs are not installed in the target.</source>
-        <translation>update-initramfs/mkinitrafeja ei ole asennettu kohteeseen.</translation>
+        <translation>update-initramfs/mkinitrafeja ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3529"/>
         <source>lsinitrd is not installed in the target system; dracut image verification is unavailable.</source>
-        <translation>Lsinitrd ei ole asennettu kohdejärjestelmään; dracut-kuvan tarkistus ei ole käytettävissä.</translation>
+        <translation>Lsinitrd ei ole liitetty kohdejärjestelmään; dracut-kuvan tarkistus ei ole käytettävissä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3532"/>
         <source>mkinitcpio is not installed in the target system.</source>
-        <translation>mkinitcpio ei ole asennettu kohdejärjestelmään.</translation>
+        <translation>mkinitcpio ei ole liitetty kohdejärjestelmään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3533"/>
         <source>mkinitfs is not installed in the target system.</source>
-        <translation>mkinitfs ei ole asennettu kohdejärjestelmään.</translation>
+        <translation>mkinitfs ei ole liitetty kohdejärjestelmään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3534"/>
@@ -1462,7 +1462,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3536"/>
         <source>pacman is not installed in the target.</source>
-        <translation>pacman:ää ei ole asennettu kohteeseen.</translation>
+        <translation>pacman:ää ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3537"/>
@@ -1477,7 +1477,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3539"/>
         <source>rpm is not installed in the target system.</source>
-        <translation>rpm ei ole asennettu kohdejärjestelmään.</translation>
+        <translation>rpm ei ole liitetty kohdejärjestelmään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3540"/>
@@ -1487,22 +1487,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3541"/>
         <source>snapper is not installed.</source>
-        <translation>Nappulaa ei ole asennettu.</translation>
+        <translation>Nappulaa ei ole liitetty.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3542"/>
         <source>The syslinux package is not installed according to the detected package manager.</source>
-        <translation>syslinux-pakettia ei ole asennettu havaitun paketinhallinnan mukaisesti.</translation>
+        <translation>syslinux-pakettia ei ole liitetty havaitun paketinhallinnan mukaisesti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3543"/>
         <source>TUXEDO UKI builder create_boot_uki_base.sh is not installed in the target.</source>
-        <translation>TUXEDO UKI builder create boot uki base.sh ei ole asennettu kohteeseen.</translation>
+        <translation>TUXEDO UKI builder create boot uki base.sh ei ole liitetty kohteeseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3544"/>
         <source>update-extlinux is not installed in the target.</source>
-        <translation>update-extlinux ei ole asennettu kohde.</translation>
+        <translation>update-extlinux ei ole liitetty kohde.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3545"/>
@@ -1512,17 +1512,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3546"/>
         <source>update-extlinux is not installed in the running host.</source>
-        <translation>update-extlinux ei ole asennettu käynnissä isäntä.</translation>
+        <translation>update-extlinux ei ole liitetty käynnissä isäntä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3547"/>
         <source>The zfs-initramfs hook is not installed in the target (no /usr/share/initramfs-tools/hooks/zfs).</source>
-        <translation>Zfs-initramf-koukkua ei ole asennettu kohteeseen (ei /usr/share/initramfs-tools/hooks/zfs).</translation>
+        <translation>Zfs-initramf-koukkua ei ole liitetty kohteeseen (ei /usr/share/initramfs-tools/hooks/zfs).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3548"/>
         <source>No out-of-tree kernel modules are installed to rebuild; nothing changed.</source>
-        <translation>Uudelleenrakennettavia kernel-puun ulkopuolisia moduuleja ei ole asennettu; mikään ei muuttunut.</translation>
+        <translation>Uudelleenrakennettavia kernel-puun ulkopuolisia moduuleja ei ole liitetty; mikään ei muuttunut.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3549"/>
@@ -1582,12 +1582,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3560"/>
         <source>No incomplete kernel packages (an installed image without its on-disk files) were found.</source>
-        <translation>Epätäydellinen ydinpaketti (asennettu kuva ilman levytiedostoja) ei löytynyt.</translation>
+        <translation>Epätäydellinen ydinpaketti (liitetty kuva ilman levytiedostoja) ei löytynyt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3561"/>
         <source>No removable kernels are installed (only the running and newest kernels are present).</source>
-        <translation>Mitään irrotettavissa olevia ytimiä ei ole asennettu (vain juoksevat ja uusimmat ytimet ovat läsnä).</translation>
+        <translation>Mitään irrotettavissa olevia ytimiä ei ole liitetty (vain juoksevat ja uusimmat ytimet ovat läsnä).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3562"/>
@@ -1612,7 +1612,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3567"/>
         <source>No non-rescue BLS entries are installed.</source>
-        <translation>Muita kuin pelastus-BLS-tiedostoja ei ole asennettu.</translation>
+        <translation>Muita kuin pelastus-BLS-tiedostoja ei ole liitetty.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3568"/>
@@ -1627,7 +1627,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3570"/>
         <source>No supported display manager unit is installed in the target.</source>
-        <translation>Kohdeeseen ei ole asennettu tuettua näytönhallintayksikköä.</translation>
+        <translation>Kohdeeseen ei ole liitetty tuettua näytönhallintayksikköä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3571"/>
@@ -1642,7 +1642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3573"/>
         <source>No installed dracut kernels were found under target /boot.</source>
-        <translation>Kohteen / saappaan alle ei löytynyt asennettuja dracut-ytimiä.</translation>
+        <translation>Kohteen / saappaan alle ei löytynyt liitettyja dracut-ytimiä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3574"/>
@@ -1697,17 +1697,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3585"/>
         <source>No installed kernel module directories were found for mkinitcpio.</source>
-        <translation>mkinitcpio:lle ei löytynyt asennettuja ydinmoduulihakemistoja.</translation>
+        <translation>mkinitcpio:lle ei löytynyt liitettyja ydinmoduulihakemistoja.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3586"/>
         <source>No supported OpenRC display manager service is installed in the target.</source>
-        <translation>Kohdeeseen ei ole asennettu tuettua OpenRC-näytönhallintapalvelua.</translation>
+        <translation>Kohdeeseen ei ole liitetty tuettua OpenRC-näytönhallintapalvelua.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3587"/>
         <source>No guarded package-manager backend that can both answer installed-state and install packages was detected (detected: %1).</source>
-        <translation>Yhtään suojattua pakettihallintataustaosaa, joka voi sekä vastata asennettuun tilaan että asentaa paketteja, ei havaittu ( Havaittu: %1).</translation>
+        <translation>Yhtään suojattua pakettihallintataustaosaa, joka voi sekä vastata liitettyun tilaan että asentaa paketteja, ei havaittu ( Havaittu: %1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3588"/>
@@ -1837,7 +1837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3637"/>
         <source>The running kernel %1 has no installed BLS entry.</source>
-        <translation>Juoksevassa ytimessä %1 ei ole asennettua BLS-merkintää.</translation>
+        <translation>Juoksevassa ytimessä %1 ei ole liitettya BLS-merkintää.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3638"/>
@@ -1967,12 +1967,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3404"/>
         <source>The rebuild finished, but the post-repair DKMS status still reports the module(s) %1 broken or with differences between the built and installed modules; the rebuild did not fully resolve them.</source>
-        <translation>Uudelleenrakentaminen valmistui, mutta korjausten jälkeen dkms-status raportoi edelleen moduulin [s) %1 rikkoutuneen tai rakennettujen ja asennettujen moduulien välisten erojen kanssa; uudelleenrakentaminen ei täysin ratkaissut niitä.</translation>
+        <translation>Uudelleenrakentaminen valmistui, mutta korjausten jälkeen dkms-status raportoi edelleen moduulin [s) %1 rikkoutuneen tai rakennettujen ja liitettyjen moduulien välisten erojen kanssa; uudelleenrakentaminen ei täysin ratkaissut niitä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3416"/>
         <source>The target carries half-configured package(s) %1: the DKMS module %2&apos;s build was blocked by an inconsistent kernel state for kernel %3 (the build log references a missing half-configured kernel build tree — a state artifact, not a module failure). Removing the offending kernel through the kernel repair unblocks the build; run the Fix Broken Packages repair again afterwards.</source>
-        <translation>Kohde sisältää puoliksi asennettuja paketteja %1: DKMS-moduulin %2 kääntäminen estettiin epäyhtenäisen ytimen tilan vuoksi ytimelle %3 (käännösloki viittaa puuttuvaan puoliksi asennettuun ytimen käännöspuuhun — tilan artefakti, ei moduulivika). Ongelmallisen ytimen poistaminen ytimen korjauksen kautta vapauttaa kääntämisen; suorita sitten korjaus ”Korjaa rikkinäiset pakettiriippuvuudet” uudelleen.</translation>
+        <translation>Kohde sisältää puoliksi liitettyja paketteja %1: DKMS-moduulin %2 kääntäminen estettiin epäyhtenäisen ytimen tilan vuoksi ytimelle %3 (käännösloki viittaa puuttuvaan puoliksi liitettyun ytimen käännöspuuhun — tilan artefakti, ei moduulivika). Ongelmallisen ytimen poistaminen ytimen korjauksen kautta vapauttaa kääntämisen; suorita sitten korjaus ”Korjaa rikkinäiset pakettiriippuvuudet” uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3439"/>
@@ -1982,7 +1982,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3485"/>
         <source>Kernel %1 is installed but incomplete: the matching initramfs is missing. Run the Initramfs repair to generate it.</source>
-        <translation>Ydin %1 on asennettu, mutta puutteellinen: vastaava initramfs puuttuu. Suorita initramfs-korjaus sen luomiseksi.</translation>
+        <translation>Ydin %1 on liitetty, mutta puutteellinen: vastaava initramfs puuttuu. Suorita initramfs-korjaus sen luomiseksi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3491"/>
@@ -2062,7 +2062,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3664"/>
         <source>Embedded kernel %1 is not installed under /boot.</source>
-        <translation>Upotettu ydin %1 ei ole asennettu /boot.</translation>
+        <translation>Upotettu ydin %1 ei ole liitetty /boot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3665"/>
@@ -2097,7 +2097,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3671"/>
         <source>The running host ZFS root pool is not resolvable (zpool is not installed or the pool is not imported).</source>
-        <translation>Juokseva isäntä ZFS root allas ei ole resolved (zpool ei ole asennettu tai allasta ei tuoda).</translation>
+        <translation>Juokseva isäntä ZFS root allas ei ole resolved (zpool ei ole liitetty tai allasta ei tuoda).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3672"/>
@@ -2252,7 +2252,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3709"/>
         <source>No bound-driver package and no module build system were evidenced; there is no driver to reinstall or rebuild.</source>
-        <translation>Sidottua kuljettajapakettia tai moduulin rakennusjärjestelmää ei ole osoitettu; kuljettajaa ei ole asennettu uudelleen eikä rakennettu uudelleen.</translation>
+        <translation>Sidottua kuljettajapakettia tai moduulin rakennusjärjestelmää ei ole osoitettu; kuljettajaa ei ole liitetty uudelleen eikä rakennettu uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3710"/>
@@ -2312,7 +2312,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3722"/>
         <source>The simulated preflight refused the user-supplied package %1 (%2); no install was attempted.</source>
-        <translation>Simuloitu esilento eväsi käyttäjän toimittaman %1-paketin (%2); asennusta ei yritetty.</translation>
+        <translation>Simuloitu Preflight hylkäsi käyttäjän toimittaman %1-paketin (%2); asennusta ei yritetty.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3723"/>
@@ -2477,7 +2477,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3818"/>
         <source>No prior repository kernel the module %1 still supports is available (installed kernel %2; the module&apos;s declared ceiling is kernel %3); nothing was changed.</source>
-        <translation>Ei ole saatavilla arkiston aiempaa ydintä, jota moduuli %1 vielä tukisi (asennettu ydin %2; moduulin ilmoittama yläraja on ydin %3); mitään ei muutettu.</translation>
+        <translation>Ei ole saatavilla arkiston aiempaa ydintä, jota moduuli %1 vielä tukisi (liitetty ydin %2; moduulin ilmoittama yläraja on ydin %3); mitään ei muutettu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3819"/>
@@ -2617,7 +2617,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3846"/>
         <source>Target %1 is already mounted at %2 (pre-existing source=%3 options=%4 id=%5); leaving it untouched.</source>
-        <translation>Kohde %1 on jo asennettu %2 (olemassa oleva lähde=%3 vaihtoehtoja=%4 id=%5); jättäen sen koskemattomana.</translation>
+        <translation>Kohde %1 on jo liitetty %2 (olemassa oleva lähde=%3 vaihtoehtoja=%4 id=%5); jättäen sen koskemattomana.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3847"/>
@@ -3085,7 +3085,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
         <source>DKMS preflight: missing headers for %1; repository package %2 is available.</source>
-        <translation>DKMS esilento: puuttuvat otsikot %1:lle; arkistopaketti %2 on saatavilla.</translation>
+        <translation>DKMS Preflight: puuttuvat otsikot %1:lle; arkistopaketti %2 on saatavilla.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3943"/>
@@ -3285,7 +3285,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3984"/>
         <source>Display-manager preflight plan: set graphical.target default, enable %1, and repair display-manager.service offline.</source>
-        <translation>Display-manager esilentosuunnitelma: aseta graafinen.kohde oletus, ota %1 käyttöön ja korjaa näyttö-manager.service offline.</translation>
+        <translation>Display-managerin Preflight-suunnitelma: aseta graphical.target oletukseksi, ota %1 käyttöön ja korjaa display-manager.service offline-tilassa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3985"/>
@@ -3300,7 +3300,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3987"/>
         <source>Selected %1 from last-boot display-manager journal evidence because multiple managers are installed.</source>
-        <translation>Valittu %1 viime saappaan näyttö-hallinta päiväkirjan todisteita, koska useita managereita on asennettu.</translation>
+        <translation>Valittu %1 viime saappaan näyttö-hallinta päiväkirjan todisteita, koska useita managereita on liitetty.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3988"/>
@@ -3450,7 +3450,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4021"/>
         <source>The wlgreet graphical greeter is installed and configured; greetd shows the graphical login screen at the next login/reboot.</source>
-        <translation>Graafinen tervehtijä wlgreet on asennettu ja määritetty; greetd näyttää graafisen kirjautumisnäytön seuraavassa kirjautumisessa/uudelleenkäynnistyksessä.</translation>
+        <translation>Graafinen tervehtijä wlgreet on liitetty ja määritetty; greetd näyttää graafisen kirjautumisnäytön seuraavassa kirjautumisessa/uudelleenkäynnistyksessä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4025"/>
@@ -3585,7 +3585,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4064"/>
         <source>REFUSED: dnf5 reinstall would replace &apos;%1&apos;, which is not one of the reinstalled packages.</source>
-        <translation>EPÄÄMINEN: dnf5 reinstall korvaisi &quot;%1:n,&quot; joka ei kuulu asennettuihin pakkauksiin.</translation>
+        <translation>EPÄÄMINEN: dnf5 reinstall korvaisi &quot;%1:n,&quot; joka ei kuulu liitettyihin pakkauksiin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4065"/>
@@ -3625,7 +3625,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4072"/>
         <source>dracut preflight version: %1</source>
-        <translation>dracut esilentoversio: %1</translation>
+        <translation>dracut Preflight-versio: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4073"/>
@@ -3865,27 +3865,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4120"/>
         <source>Writable UEFI efivars are unavailable; using the preflight-selected --no-nvram path.</source>
-        <translation>Kirjoitettavat UEFI efivarit eivät ole käytettävissä; käytetään esilentoon valittua --nvram-polkua.</translation>
+        <translation>Kirjoitettavat UEFI efivarit eivät ole käytettävissä; käytetään Preflight-valittua --no-nvram-polkua.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4121"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=%2 hint=%3</source>
-        <translation>ESP-asennus: Auto-mount epäonnistui: kohde=%1 syy=%2 vihje= %3</translation>
+        <translation>ESP-liitos: automaattiliitos epäonnistui: target=%1 reason=%2 hint=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4122"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is not a block device on the selected target disk hint=%3</source>
-        <translation>ESP-asennus: Auto-mount epäonnistui: tavoite=%1 syy = asennettu lähde %2 ei ole lohko laite valittu kohdelevy vihje = %3</translation>
+        <translation>ESP-liitos: automaattiliitos epäonnistui: target=%1 reason=mounted source %2 ei ole lohkolaite valitulla kohdelevyllä hint=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4123"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is %3, not FAT hint=%4</source>
-        <translation>ESP-asennus: Auto-mount epäonnistui: tavoite=%1 syy = asennettu lähde %2 on %3, ei FAT vihje = %4</translation>
+        <translation>ESP-liitos: automaattiliitos epäonnistui: target=%1 reason=mounted source %2 on %3, ei FAT hint=%4</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4124"/>
         <source>ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3</source>
-        <translation>ESP asennus siivous: asentamaton ro kerros tavoite=%1 lähde=%2 id=%3</translation>
+        <translation>ESP-liitoksen siivous: liittämätön vuotanut ro-kerros kohde=%1 lähde=%2 id=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
@@ -3895,7 +3895,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4126"/>
         <source>ESP mount: mounted target=%1 source=%2 method=%3</source>
-        <translation>ESP-asennus: asennettu kohde=%1-lähde=%2-menetelmä=%3</translation>
+        <translation>ESP-liitos: liitetty kohde=%1 lähde=%2 menetelmä=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4127"/>
@@ -4210,12 +4210,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4190"/>
         <source>NOTE: GRUB2 BIOS boot-code reinstall is only implemented for a mounted repair target; the running host stays config-only.</source>
-        <translation>HUOMAUTUS: GRUB2 BIOS-käynnistyskoodi uudelleenasentaminen toteutetaan vain asennettu korjauskohde; käynnissä isäntä pysyy vain config-.</translation>
+        <translation>HUOMAUTUS: GRUB2 BIOS-käynnistyskoodi uudelleenasentaminen toteutetaan vain liitetty korjauskohde; käynnissä isäntä pysyy vain config-.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4191"/>
         <source>PASS: GRUB2 BIOS boot code reinstalled and verified (partition table byte-identical).</source>
-        <translation>PASS: GRUB2 BIOS-käynnistyskoodi uudelleen asennettuna ja todennettuna (osittainen taulukko).</translation>
+        <translation>PASS: GRUB2 BIOS-käynnistyskoodi uudelleen liitettyna ja todennettuna (osittainen taulukko).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4192"/>
@@ -4544,7 +4544,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4265"/>
         <source>Host rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Isännän nousukandidaatin asennus/ennakko epäonnistui; säilynyt juuri palautuu automaattisesti.</translation>
+        <translation>Isännän nousukandidaatin liitos/ennakko epäonnistui; säilynyt juuri palautuu automaattisesti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4266"/>
@@ -4781,7 +4781,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4318"/>
         <source>%1 lives on the root filesystem; no separate mount required</source>
-        <translation>%1 elää juuritiedostojärjestelmässä; erillistä asennusta ei tarvita</translation>
+        <translation>%1 sijaitsee juuritiedostojärjestelmässä; erillistä liitosta ei tarvita</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4319"/>
@@ -4856,7 +4856,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4333"/>
         <source>SIMULATE/PREFLIGHT: mkinitcpio trial builds for %1 installed kernel(s)</source>
-        <translation>SIMULATE/PREFLIGHT: mkinitcpio kokeilu rakentaa %1 asennettujen ytimet(s)</translation>
+        <translation>SIMULATE/PREFLIGHT: mkinitcpio kokeilu rakentaa %1 liitettyjen ytimet(s)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4334"/>
@@ -4866,7 +4866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4335"/>
         <source>SIMULATE/PREFLIGHT: mkinitfs trial builds for %1 installed kernel(s)</source>
-        <translation>SIMULATE/PREFLIGHT: mkinitfs-kokeilu rakentaa %1-asennettuun ytimeen(s)</translation>
+        <translation>SIMULATE/PREFLIGHT: mkinitfs-kokeilu rakentaa %1-liitettyun ytimeen(s)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4336"/>
@@ -4886,17 +4886,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>Asennuskohde %1 %2:stä (%3)</translation>
+        <translation>Kohteen %1 liittäminen kohteesta %2 (%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
-        <translation>Asennuskohteet Btrfs fstabin alatilavuudet (%1)</translation>
+        <translation>Kohteen Btrfs-fstab-alitilavuuksien liittäminen (%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>Asennuskohde %1 %2:stä</translation>
+        <translation>Kohteen %1 liittäminen kohteesta %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
@@ -5081,17 +5081,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4378"/>
         <source>WARNING: refusing an unsafe target Btrfs mountpoint (not absolute): %1</source>
-        <translation>VAROITUS: vaarallisen kohteen Btrfs asennuspiste (ei absoluuttinen): %1</translation>
+        <translation>VAROITUS: vaarallisen kohteen Btrfs liitospiste (ei absoluuttinen): %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4379"/>
         <source>WARNING: refusing an unsafe target Btrfs subvolume mount path: %1</source>
-        <translation>VAROITUS: vaarallisen kohteen Btrfs alavolyymi asennus polku: %1</translation>
+        <translation>VAROITUS: turvattoman kohde-Btrfs-alitilavuuden liitospolun hylkääminen: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4380"/>
         <source>WARNING: refusing an unsafe target %1 mount path: %2</source>
-        <translation>VAROITUS: epäturvallisen kohteen %1 asennuspolku: %2</translation>
+        <translation>VAROITUS: turvattoman kohteen %1 liitospolun hylkääminen: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
@@ -5101,7 +5101,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>Palautetaan vahvistettu kohde juurilukukirjoitus</translation>
+        <translation>Vahvistetun kohdejuuren uudelleenliittäminen luku-kirjoitustilaan</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
@@ -5131,7 +5131,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4390"/>
         <source>Rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Rollback-ehdokkaan asennus/valmistelu epäonnistui; säilyneen juuren palauttaminen automaattisesti.</translation>
+        <translation>Rollback-ehdokkaan liitos/valmistelu epäonnistui; säilyneen juuren palauttaminen automaattisesti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4391"/>
@@ -5481,7 +5481,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
-        <translation>Kohderoot %1 on jo asennettu %2:ään; olemassa oleva asennus on hyväksytty vain luettavaksi istuntoon (ei toista asennusta yritetty).</translation>
+        <translation>Kohderoot %1 on jo liitetty kohteeseen %2; olemassa oleva liitos otettiin istuntoon vain lukua varten (toista liitosta ei yritetty).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4473"/>
@@ -5501,7 +5501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4476"/>
         <source>rpm preflight version: %1</source>
-        <translation>rpm esilentoversio: %1</translation>
+        <translation>rpm Preflight-versio: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4477"/>
@@ -5521,7 +5521,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4480"/>
         <source>Selected EFI System Partition: %1 (%2) mounted at %3</source>
-        <translation>Valittu EFI System Partition: %1 (%2) asennettuna %3:lle</translation>
+        <translation>Valittu EFI System Partition: %1 (%2) liitettyna %3:lle</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4481"/>
@@ -5536,7 +5536,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4483"/>
         <source>SELinux status: sestatus/getenforce are not installed in the target; recorded as unavailable.</source>
-        <translation>SELinux status: sestatus/getenforce ei ole asennettu kohteeseen; tallennettu ei saatavilla.</translation>
+        <translation>SELinux status: sestatus/getenforce ei ole liitetty kohteeseen; tallennettu ei saatavilla.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4484"/>
@@ -5846,7 +5846,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4557"/>
         <source>Removed leaked Boot Bitch session mount at %1 (source=%2)</source>
-        <translation>Poistettu vuotanut Boot Bitch-istuinasennus %1:ssä (lähde=%2)</translation>
+        <translation>Poistettu vuotanut Boot Bitch-istuinliitos %1:ssä (lähde=%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4558"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Kohde /dev: Yksityiset kirjoitettavat tmpf:t, jotka on asutettu palautusisännästä yksityisellä devptillä osoitteessa /dev/pts; käynnissä oleva isäntä /dev ja sen ptyt eivät muutu tai vuoda.</translation>
+        <translation>Kohde /dev: yksityiset kirjoitettavat tmpfs-t, jotka on täytetty palautusisännästä yksityisellä devpts:llä /dev/pts:ssä; käynnissä olevan isännän /dev-tä ja sen pty:itä ei muuteta eikä vuodeta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5931,7 +5931,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4574"/>
         <source>TUXEDO UKI LUKS findmnt guard installed; redirects the vendor LUKS-detection probe to the selected target&apos;s unlocked mapper.</source>
-        <translation>TUXEDO UKI LUKS löytösuoja asennettu; ohjaa myyjän LYKS-tunnistusanturin valitun kohteen lukitsemattomaan mapperiin.</translation>
+        <translation>TUXEDO UKI LUKS löytösuoja liitetty; ohjaa myyjän LYKS-tunnistusanturin valitun kohteen lukitsemattomaan mapperiin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4575"/>
@@ -6041,7 +6041,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4596"/>
         <source>ESP mount candidate: %1</source>
-        <translation>ESP-asennuskandidaatti: %1</translation>
+        <translation>ESP-liitoskandidaatti: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4597"/>
@@ -6081,7 +6081,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4604"/>
         <source>Repair root mount source: %1</source>
-        <translation>Korjaa juuriasennuslähde: %1</translation>
+        <translation>Korjaa juuriliitoslähde: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4605"/>
@@ -6458,12 +6458,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4689"/>
         <source>Verify installed Fedora GRUB2 configuration syntax</source>
-        <translation>Tarkista asennettu Fedora GRUB2 asetus syntaksi</translation>
+        <translation>Tarkista liitetty Fedora GRUB2 asetus syntaksi</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4690"/>
         <source>Verify installed GRUB configuration syntax</source>
-        <translation>Tarkista asennettu GRUB-asetus syntaksi</translation>
+        <translation>Tarkista liitetty GRUB-asetus syntaksi</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4691"/>
@@ -7945,12 +7945,12 @@ Tarkista lokit tuloksen.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37421"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
-        <translation>Tarkista juoksuisäntä tai valitun korjausjärjestelmän juuri, /boot, ESP ja /home tiedostojärjestelmät lukea vain ensin, sitten korjata vain laitteet, jotka ilmoittivat virheitä niiden havaittu natiivi tarkistustyökaluja, jokainen tulos raportoitu takaisin tässä ikkunassa. Offline korjaus kieltäytyy edelleen asennettu tiedostojärjestelmät, käynnissä isäntä root ei koskaan korjattu offline, ja tuettomia tiedostojärjestelmiä raportoidaan pikemminkin kuin arvataan.</translation>
+        <translation>Tarkista juoksuisäntä tai valitun korjausjärjestelmän juuri, /boot, ESP ja /home tiedostojärjestelmät lukea vain ensin, sitten korjata vain laitteet, jotka ilmoittivat virheitä niiden havaittu natiivi tarkistustyökaluja, jokainen tulos raportoitu takaisin tässä ikkunassa. Offline korjaus kieltäytyy edelleen liitetty tiedostojärjestelmät, käynnissä isäntä root ei koskaan korjattu offline, ja tuettomia tiedostojärjestelmiä raportoidaan pikemminkin kuin arvataan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37432"/>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
-        <translation>Reconcile juoksuisäntä tai valitun korjausjärjestelmän juuri sen boot artefacts välimuistissa lukua vain diagnostiikka: validoi mapper / cryptab, jälleenrakentaa asennettu-kernel initramfs kuvia, korjata havaittu bootloader polku ja uudistaa sen kokoonpano, jokainen komponentti uudelleen tarkistettu tässä ikkunassa. Tämä on keskitetty toipuminen juuri/saappaan yhteensopimattomuuteen osittaisen päivityksen tai tilannekatsauksen palauttamisen jälkeen; se ei koskaan poista ytimiä tai etuyhteydettömiä käynnistysmerkintöjä.</translation>
+        <translation>Reconcile juoksuisäntä tai valitun korjausjärjestelmän juuri sen boot artefacts välimuistissa lukua vain diagnostiikka: validoi mapper / cryptab, jälleenrakentaa liitetty-kernel initramfs kuvia, korjata havaittu bootloader polku ja uudistaa sen kokoonpano, jokainen komponentti uudelleen tarkistettu tässä ikkunassa. Tämä on keskitetty toipuminen juuri/saappaan yhteensopimattomuuteen osittaisen päivityksen tai tilannekatsauksen palauttamisen jälkeen; se ei koskaan poista ytimiä tai etuyhteydettömiä käynnistysmerkintöjä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -8064,7 +8064,7 @@ Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>%1: stä löytyi tiedostojärjestelmän virheitä vain lukemalla. Valitse korjattavat laitteet ja käytettävä tila. Jokainen korjaus toimii erikseen sen jälkeen, kun apuri toistaa sen laajuus, asennustila ja työkalu ennen lentoa.</translation>
+        <translation>%1: stä löytyi tiedostojärjestelmän virheitä vain lukemalla. Valitse korjattavat laitteet ja käytettävä tila. Jokainen korjaus toimii erikseen sen jälkeen, kun apuri toistaa sen laajuus, liitostila ja työkalu ennen lentoa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -9259,17 +9259,17 @@ Paketti: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="36950"/>
         <source>Newest installed kernel: %1.</source>
-        <translation>Uusin asennettu ydin: %1.</translation>
+        <translation>Uusin liitetty ydin: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36966"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
-        <translation>Versiovaraston viimeisin ydin: %1 (uusi kuin asennettu uusin).</translation>
+        <translation>Versiovaraston viimeisin ydin: %1 (uusi kuin liitetty uusin).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36970"/>
         <source>No superseded (older) kernels are installed.</source>
-        <translation>Korvattuja (vanhoja) siemeniä ei ole asennettu.</translation>
+        <translation>Korvattuja (vanhoja) siemeniä ei ole liitetty.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36972"/>
@@ -9299,7 +9299,7 @@ Paketti: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="37021"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
-        <translation>Epätäydellinen ytimiä (asennettu paketti ilman levytiedostoja): %1.</translation>
+        <translation>Epätäydellinen ytimiä (liitetty paketti ilman levytiedostoja): %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37106"/>
@@ -9354,12 +9354,12 @@ Paketti: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="37293"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
-        <translation>Tämä kartat suoraan Asetukset → Päivitys asennettu paketteja.</translation>
+        <translation>Tämä kartat suoraan Asetukset → Päivitys liitetty paketteja.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37299"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
-        <translation>Rakenna uudelleen out-of-puun ytimen moduulit ytimiä asennettu käynnissä isäntä tai valittu korjausjärjestelmä käyttäen havaittu %1 rakentaa järjestelmä. Auttaja kieltäytyy tästä toimesta, kun havaittua rakennusjärjestelmää ei ole asennettu valittuun järjestelmään.</translation>
+        <translation>Rakenna uudelleen out-of-puun ytimen moduulit ytimiä liitetty käynnissä isäntä tai valittu korjausjärjestelmä käyttäen havaittu %1 rakentaa järjestelmä. Auttaja kieltäytyy tästä toimesta, kun havaittua rakennusjärjestelmää ei ole liitetty valittuun järjestelmään.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37515"/>
@@ -9535,17 +9535,17 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="3366"/>
         <source>akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.</source>
-        <translation>AKMS ennen lentoa ei löytynyt asennettua kernel %1:ää varten rakennettua puuta; asenna yhteensopiva %2-otsikkopaketti (tai käynnistä kernel, joka vastaa asennettuja otsikoita) ja yritä uudelleen.</translation>
+        <translation>AKMS ennen lentoa ei löytynyt liitettya kernel %1:ää varten rakennettua puuta; asenna yhteensopiva %2-otsikkopaketti (tai käynnistä kernel, joka vastaa liitettyja otsikoita) ja yritä uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3367"/>
         <source>akms preflight found no build tree for kernel %1: the installed %2 headers are newer (version %3). Reboot into the kernel matching the installed headers, or install headers matching %1 if they are still available.</source>
-        <translation>AKMS ennen lentoa kernel %1:lle ei löytynyt rakennettua puuta: asennetut %2-otsikot ovat uudempia (versio %3). Käynnistä uudelleen kernel:ään, joka vastaa asennettuja otsikoita, tai asenna %1:ää vastaavat otsikot, jos ne ovat vielä saatavilla.</translation>
+        <translation>AKMS ennen lentoa kernel %1:lle ei löytynyt rakennettua puuta: asennetut %2-otsikot ovat uudempia (versio %3). Käynnistä uudelleen kernel:ään, joka vastaa liitettyja otsikoita, tai asenna %1:ää vastaavat otsikot, jos ne ovat vielä saatavilla.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3444"/>
         <source>The correct GPU driver is already installed; there was nothing to change.</source>
-        <translation>Oikea GPU-ohjain on jo asennettu; mikään ei ollut muuttunut.</translation>
+        <translation>Oikea GPU-ohjain on jo liitetty; mikään ei ollut muuttunut.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3471"/>
@@ -9555,12 +9555,12 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="3530"/>
         <source>The LVM userspace tool (lvs) is not installed; LVM volume inspection is unavailable.</source>
-        <translation>LVM-käyttäjäavaruustyökalua (lvs) ei ole asennettu; LVM-taltioiden tarkastus ei ole käytettävissä.</translation>
+        <translation>LVM-käyttäjäavaruustyökalua (lvs) ei ole liitetty; LVM-taltioiden tarkastus ei ole käytettävissä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3531"/>
         <source>mdadm is not installed; software-RAID assembly/inspection is unavailable.</source>
-        <translation>mdadm ei ole asennettu; ohjelmisto-RAID kokoonpano/tarkastus ei ole saatavilla.</translation>
+        <translation>mdadm ei ole liitetty; ohjelmisto-RAID kokoonpano/tarkastus ei ole saatavilla.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3607"/>
@@ -9575,7 +9575,7 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="8852"/>
         <source>Offline repair modes refuse mounted filesystems; btrfs scrub and zpool scrub are online modes and require a mounted filesystem. btrfs check --repair asks for an extra backup warning before it runs.</source>
-        <translation>Offline korjaustilat kieltäytyä asennettu tiedostojärjestelmät; btrfs pesu ja zpool pesu ovat online-tiloja ja vaativat asennettu tiedostojärjestelmä. btrfs tarkistaa -- korjaus pyytää lisävaroitus ennen kuin se toimii.</translation>
+        <translation>Offline korjaustilat kieltäytyä liitetty tiedostojärjestelmät; btrfs pesu ja zpool pesu ovat online-tiloja ja vaativat liitetty tiedostojärjestelmä. btrfs tarkistaa -- korjaus pyytää lisävaroitus ennen kuin se toimii.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8866"/>
@@ -11602,7 +11602,7 @@ Täysi apuri tuloste on saatavilla lokeissa.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="4306"/>
         <source>Kernel %1 is still fully installed (the removal removed nothing); leaving it intact for a clean reinstall or removal.</source>
-        <translation>kernel %1 on edelleen täysin asennettu (poistaminen poistettu mitään); jättäen sen koskemattomana puhtaan asentamisen tai poistamisen.</translation>
+        <translation>kernel %1 on edelleen täysin liitetty (poistaminen poistettu mitään); jättäen sen koskemattomana puhtaan asentamisen tai poistamisen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4309"/>
@@ -12738,12 +12738,12 @@ Lähteet:
     <message>
         <location filename="../src/MainWindow.cpp" line="3581"/>
         <source>No supported file system check tool is installed in the recovery environment (missing: %1).</source>
-        <translation>Hyödyntämisympäristöön ei ole asennettu tuettua tiedostojärjestelmän tarkistustyökalua (puuttuu: %1).</translation>
+        <translation>Hyödyntämisympäristöön ei ole liitetty tuettua tiedostojärjestelmän tarkistustyökalua (puuttuu: %1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3621"/>
         <source>The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.</source>
-        <translation>Valitulla Btrfs-tiedostojärjestelmällä ei ole tunnistettavaa ylimmän tason juurialivolyymia; transaktionaalinen palautus edellyttää, että asennettu juuri on ylimmän tason alivolyymi.</translation>
+        <translation>Valitulla Btrfs-tiedostojärjestelmällä ei ole tunnistettavaa ylimmän tason juurialivolyymia; transaktionaalinen palautus edellyttää, että liitetty juuri on ylimmän tason alivolyymi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3624"/>
@@ -12758,7 +12758,7 @@ Lähteet:
     <message>
         <location filename="../src/MainWindow.cpp" line="4054"/>
         <source>The requested package &apos;%1&apos; is no longer available at the recorded version; the reinstall was re-resolved to the currently installed version of &apos;%2&apos;.</source>
-        <translation>Pyydetty paketti &quot;%1&quot; ei ole enää saatavilla tallennetussa versiossa; reinstall ratkaistiin uudelleen tällä hetkellä asennettuun versioon &quot;%2.&quot;</translation>
+        <translation>Pyydetty paketti &quot;%1&quot; ei ole enää saatavilla tallennetussa versiossa; reinstall ratkaistiin uudelleen tällä hetkellä liitettyun versioon &quot;%2.&quot;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14610"/>
@@ -12804,7 +12804,7 @@ Lähteet:
     <message>
         <location filename="../src/MainWindow.cpp" line="3514"/>
         <source>No prior repository kernel is available that the module %1 still supports (installed kernel %2; the module&apos;s declared ceiling is kernel %3); the repositories carry no older compatible candidate.</source>
-        <translation>Ei ole saatavilla arkiston aiempaa ydintä, jota moduuli %1 vielä tukisi (asennettu ydin %2; moduulin ilmoittama yläraja on ydin %3); arkistot eivät sisällä vanhempaa yhteensopivaa ehdokasta.</translation>
+        <translation>Ei ole saatavilla arkiston aiempaa ydintä, jota moduuli %1 vielä tukisi (liitetty ydin %2; moduulin ilmoittama yläraja on ydin %3); arkistot eivät sisällä vanhempaa yhteensopivaa ehdokasta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3798"/>
@@ -12834,7 +12834,7 @@ Lähteet:
     <message>
         <location filename="../src/MainWindow.cpp" line="3809"/>
         <source>Prior kernel %1 installed and set as the next-boot default: the system boots it on the next reboot until the module %2&apos;s compatible version lands.</source>
-        <translation>Aiempi ydin %1 asennettu ja asetettu seuraavan boot oletuksena: järjestelmä käynnistää sen seuraavan uudelleenkäynnistyksen, kunnes moduuli %2 yhteensopiva versio laskeutuu.</translation>
+        <translation>Aiempi ydin %1 liitetty ja asetettu seuraavan boot oletuksena: järjestelmä käynnistää sen seuraavan uudelleenkäynnistyksen, kunnes moduuli %2 yhteensopiva versio laskeutuu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3810"/>
@@ -12844,7 +12844,7 @@ Lähteet:
     <message>
         <location filename="../src/MainWindow.cpp" line="3811"/>
         <source>Prior kernel %1 installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.</source>
-        <translation>Aiempi ydin %1 asennettu; seuraavan boot oletus ei voitu kytkeä automaattisesti (%2) ... Valitse edellinen ydin käynnistysvalikosta seuraavassa uudelleenkäynnistyksessä.</translation>
+        <translation>Aiempi ydin %1 liitetty; seuraavan boot oletus ei voitu kytkeä automaattisesti (%2) ... Valitse edellinen ydin käynnistysvalikosta seuraavassa uudelleenkäynnistyksessä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3812"/>
@@ -13673,7 +13673,7 @@ Säilytetty pre-rollback juuri palautettiin oletusjuuri ja sen boot pino läpäi
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>Vaiheistettua peruutusta ei havaittu</translation>
+        <translation>Valmisteltua peruutusta ei havaittu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -15827,7 +15827,7 @@ Odotettaessa muutoksia pidettiin, jotta voit yrittää uudelleen. Täysi apuri t
     <message>
         <location filename="../src/MainWindow.cpp" line="37260"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
-        <translation>Päivitä Debian/Ubuntu APT -metadata käynnissä olevassa isäntä- tai valitussa korjausjärjestelmässä ilman asennettujen pakettien päivittämistä. Arch ja Alpine kieltäytyvät tarkoituksella osittaisesta metatietotapahtumasta; niiden vartioitu päivitys päivittää itse pakettiindeksin. Tämä kartoittaa suoraan Asetukset → Päivitä paketin metatiedot.</translation>
+        <translation>Päivitä Debian/Ubuntu APT -metadata käynnissä olevassa isäntä- tai valitussa korjausjärjestelmässä ilman liitettyjen pakettien päivittämistä. Arch ja Alpine kieltäytyvät tarkoituksella osittaisesta metatietotapahtumasta; niiden vartioitu päivitys päivittää itse pakettiindeksin. Tämä kartoittaa suoraan Asetukset → Päivitä paketin metatiedot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37263"/>
@@ -16308,7 +16308,7 @@ Juokseva isäntä tarkastetaan itsenäisesti uudelleen ja etuoikeutettu avustaja
     <message>
         <location filename="../src/MainWindow.cpp" line="37363"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
-        <translation>Havaittu dracut backend paria jokainen asennettu kernel sen /boot vmlinuz ja initramfs kuva, tarkastaa kokeilu rakentaa lsinitrd, ja varmuuskopioi jokaisen kuvan niin epäonnistunut todentaminen palauttaa sen.</translation>
+        <translation>Havaittu dracut backend paria jokainen liitetty kernel sen /boot vmlinuz ja initramfs kuva, tarkastaa kokeilu rakentaa lsinitrd, ja varmuuskopioi jokaisen kuvan niin epäonnistunut todentaminen palauttaa sen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37372"/>
@@ -16596,7 +16596,7 @@ Juokseva isäntä tarkastetaan itsenäisesti uudelleen ja etuoikeutettu avustaja
     <message>
         <location filename="../src/MainWindow.cpp" line="36962"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
-        <translation>Versiovaraston viimeisin ydin: %1 (uusi kuin asennettu uusin; %2).</translation>
+        <translation>Versiovaraston viimeisin ydin: %1 (uusi kuin liitetty uusin; %2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37343"/>
@@ -16795,7 +16795,7 @@ Edellinen juuri säilytettiin aikaleimattuna peruutuksen mitätöintipisteenä j
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>Vaiheistettu käynnissä olevan isännän palautus oli jo purettu — käynnissä oleva juuri on jälleen btrfs-oletusjuuri.
+        <translation>Valmisteltu käynnissä olevan isännän palautus oli jo purettu — käynnissä oleva juuri on jälleen btrfs-oletusjuuri.
 
 Mitään ei ollut vireillä eikä mitään muutettu. Vanhentunut uudelleenkäynnistysmuistutus ja sen banneri poistettiin.</translation>
     </message>
@@ -16826,7 +16826,7 @@ Mikään ei muuttunut, ja vanha uudelleenkäynnistys muistutus ja sen banderolli
     <message>
         <location filename="../src/MainWindow.cpp" line="37309"/>
         <source>Walk an evidence-driven interactive session to repair the graphical login: restore the default graphical login manager (derived from the installed desktop packages&apos; own dependency evidence, never a hardcoded map) or switch to another installed or installable manager behind a confirmation that names the switch, each step re-verified in this window. When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.</source>
-        <translation>Kävele näyttöön perustuva interaktiivinen istunto korjata graafinen kirjautuminen: palauttaa oletus graafinen kirjautuminen manager (johdettu asennettu työpöydän paketit oma riippuvuus näyttö, koskaan kovakoodattu kartta) tai vaihtaa toiseen asennettu tai asennettu manager takana vahvistus, että nimeät kytkin, jokainen askel uudelleen tässä ikkunassa. Kun saapas odottaa levy-lukituskehoa, konsolin reititys korjataan myös (konsoli=tty0 liitetään viimeiseksi, sarjakonsoli pysyy) joten pikaviesti pysyy näkyvällä näytöllä; apuri ei koskaan aloita graafista istuntoa.</translation>
+        <translation>Kävele näyttöön perustuva interaktiivinen istunto korjata graafinen kirjautuminen: palauttaa oletus graafinen kirjautuminen manager (johdettu liitetty työpöydän paketit oma riippuvuus näyttö, koskaan kovakoodattu kartta) tai vaihtaa toiseen liitetty tai liitetty manager takana vahvistus, että nimeät kytkin, jokainen askel uudelleen tässä ikkunassa. Kun saapas odottaa levy-lukituskehoa, konsolin reititys korjataan myös (konsoli=tty0 liitetään viimeiseksi, sarjakonsoli pysyy) joten pikaviesti pysyy näkyvällä näytöllä; apuri ei koskaan aloita graafista istuntoa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37321"/>
@@ -16886,7 +16886,7 @@ Mikään ei muuttunut, ja vanha uudelleenkäynnistys muistutus ja sen banderolli
     <message>
         <location filename="../src/MainWindow.cpp" line="39223"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
-        <translation>Trial-rakentaminen ja jälleenrakentaminen initramfs asennettuja ytimiä</translation>
+        <translation>Trial-rakentaminen ja jälleenrakentaminen initramfs liitettyja ytimiä</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39224"/>
@@ -17104,12 +17104,12 @@ Mikään ei muuttunut, ja vanha uudelleenkäynnistys muistutus ja sen banderolli
     <message>
         <location filename="../src/MainWindow.cpp" line="39955"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
-        <translation>%1:n asennettu tiedostojärjestelmä [s] ohitettiin, koska niiden tarkistustyökalut ovat offline-vain</translation>
+        <translation>%1:n liitetty tiedostojärjestelmä [s] ohitettiin, koska niiden tarkistustyökalut ovat offline-vain</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39959"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
-        <translation>%1-tiedostojärjestelmät [s] eivät ole tuettuja tai niillä ei ole asennettua tarkistustyökalua</translation>
+        <translation>%1-tiedostojärjestelmät [s] eivät ole tuettuja tai niillä ei ole liitettya tarkistustyökalua</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39963"/>
@@ -17124,7 +17124,7 @@ Mikään ei muuttunut, ja vanha uudelleenkäynnistys muistutus ja sen banderolli
     <message>
         <location filename="../src/MainWindow.cpp" line="39997"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
-        <translation>Lue vain tarkistus löysi ongelmia %1 asennettu tiedostojärjestelmä [s], joilla ei ole turvallista korjaustilaa tästä ympäristöstä. Avaa tiedostojärjestelmä ja tarkista uudelleen tai korjaa se elävästä järjestelmästä, joka ei käytä sitä.</translation>
+        <translation>Lue vain tarkistus löysi ongelmia %1 liitetty tiedostojärjestelmä [s], joilla ei ole turvallista korjaustilaa tästä ympäristöstä. Avaa tiedostojärjestelmä ja tarkista uudelleen tai korjaa se elävästä järjestelmästä, joka ei käytä sitä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="40018"/>

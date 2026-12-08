@@ -4886,7 +4886,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>الهدف النهائي %1 من %2 (%3)</translation>
+        <translation>تركيب الهدف %1 من %2 (%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
@@ -4896,7 +4896,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>الهدف النهائي %1 من %2</translation>
+        <translation>تركيب الهدف %1 من %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>

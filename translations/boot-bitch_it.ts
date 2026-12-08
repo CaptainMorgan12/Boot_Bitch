@@ -1332,7 +1332,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3506"/>
         <source>The dracut generator directory is missing from the target.</source>
-        <translation>La directory generatore dracut manca dal bersaglio.</translation>
+        <translation>La directory generatore dracut manca dalla destinazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3507"/>
@@ -1367,17 +1367,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3515"/>
         <source>graphical.target is missing from the target.</source>
-        <translation>graficaal.target manca dal bersaglio.</translation>
+        <translation>graficaal.target manca dalla destinazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3516"/>
         <source>grub2-editenv is not installed in the target.</source>
-        <translation>grub2-editenv non è installato nel bersaglio.</translation>
+        <translation>grub2-editenv non è installato nella destinazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3517"/>
         <source>grub2-install is not installed in the target.</source>
-        <translation>grub2-install non è installato nel bersaglio.</translation>
+        <translation>grub2-install non è installato nella destinazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3518"/>
@@ -1427,7 +1427,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3527"/>
         <source>The GRUB ZFS module (zfs.mod) is not installed in the target.</source>
-        <translation>Il modulo GRUB ZFS (zfs.mod) non è installato nel bersaglio.</translation>
+        <translation>Il modulo GRUB ZFS (zfs.mod) non è installato nella destinazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3528"/>
@@ -1497,7 +1497,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3543"/>
         <source>TUXEDO UKI builder create_boot_uki_base.sh is not installed in the target.</source>
-        <translation>TUXEDO UKI costruttore create boot uki base.sh non è installato nel bersaglio.</translation>
+        <translation>TUXEDO UKI costruttore create boot uki base.sh non è installato nella destinazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3544"/>
@@ -1517,7 +1517,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3547"/>
         <source>The zfs-initramfs hook is not installed in the target (no /usr/share/initramfs-tools/hooks/zfs).</source>
-        <translation>Il gancio zfs-initramfs non è installato nel bersaglio (no /usr/share/initramfs-tools/hooks/zfs).</translation>
+        <translation>Il gancio zfs-initramfs non è installato nella destinazione (no /usr/share/initramfs-tools/hooks/zfs).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3548"/>
@@ -1547,7 +1547,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3553"/>
         <source>No installed Alpine kernels were found under target /boot.</source>
-        <translation>Nessun kernel alpino installato sono stati trovati sotto bersaglio /boot.</translation>
+        <translation>Nessun kernel alpino installato sono stati trovati sotto destinazionio /boot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3554"/>
@@ -2407,7 +2407,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3744"/>
         <source>None of the candidate driver modules resolved to a module the target actually carries; no modules-load.d entry was written.</source>
-        <translation>Nessuno dei moduli del driver del candidato ha risolto a un modulo che il bersaglio porta effettivamente; nessuna voce di moduli-load.d è stata scritta.</translation>
+        <translation>Nessuno dei moduli del driver del candidato ha risolto a un modulo che la destinazione porta effettivamente; nessuna voce di moduli-load.d è stata scritta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3748"/>
@@ -4489,7 +4489,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLBACK CANCEL COMPLETE: la radice %1 predisposto non è stata stabilita; il bersaglio di riparazione inizia la radice originale la prossima volta che si avvia.</translation>
+        <translation>TARGET ROLLBACK CANCEL COMPLETE: la radice %1 predisposto non è stata stabilita; la destinazione di riparazione inizia la radice originale la prossima volta che si avvia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Target /dev: tmpfs writable privati popolati dall&apos;host di recupero con un devpts privato a /dev/pts; l&apos;host in esecuzione /dev e i suoi ptys non sono modificati o trapelati.</translation>
+        <translation>Target /dev: tmpfs writable privati riempiti dall&apos;host di recupero con un devpts privato a /dev/pts; l&apos;host in esecuzione /dev e i suoi ptys non sono modificati o trapelati.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -7183,7 +7183,7 @@
         <location filename="../src/MainWindow.cpp" line="10872"/>
         <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
-        <translation>Un-stage il rollback di destinazione in sospeso: la radice pre-rollback conservata viene ripristinata come radice predefinita, in modo che il bersaglio di riparazione inizia il sistema originale la prossima volta che si avvia.</translation>
+        <translation>Un-stage il rollback di destinazione in sospeso: la radice pre-rollback conservata viene ripristinata come radice predefinita, in modo che la destinazione di riparazione inizia il sistema originale la prossima volta che si avvia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10974"/>
@@ -7663,7 +7663,7 @@ Rivedere i Log per il risultato.</translation>
         <location filename="../src/MainWindow.cpp" line="22452"/>
         <location filename="../src/MainWindow.cpp" line="22495"/>
         <source>A manual snapshot can be created on the repair target after the confirmation.</source>
-        <translation>Una snapshot manuale può essere creata sul bersaglio di riparazione dopo la conferma.</translation>
+        <translation>Una snapshot manuale può essere creata sulla destinazione di riparazione dopo la conferma.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22511"/>
@@ -7769,7 +7769,7 @@ Rivedere i Log per il risultato.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23181"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target %1 (%2).</source>
-        <translation>Creazione di un&apos;istantanea manuale di tipo singolo &apos;Boot Bitch&apos; sul bersaglio di riparazione %1 (%2).</translation>
+        <translation>Creazione di un&apos;istantanea manuale di tipo singolo &apos;Boot Bitch&apos; sulla destinazione di riparazione %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23193"/>
@@ -7847,7 +7847,7 @@ Rivedere i Log per il risultato.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="27050"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
-        <translation>La configurazione di snapshot è stata rifiutata; nulla è stato cambiato nel bersaglio di riparazione.</translation>
+        <translation>La configurazione di snapshot è stata rifiutata; nulla è stato cambiato nella destinazione di riparazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27056"/>
@@ -7989,11 +7989,11 @@ Rivedere i Log per il risultato.</translation>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>I seguenti cambiamenti sono in fase e hanno effetto al prossimo riavvio:
+        <translation>Le seguenti modifiche sono predisposte ed entrano in vigore al prossimo riavvio:
 
 %1
 
-Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare a lavorare e riavviare manualmente.</translation>
+Usa Riavvia ora per riavviare subito, o Più tardi per continuare a lavorare e riavviare manualmente.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39452"/>
@@ -8296,7 +8296,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>Un-stage il bersaglio in sospeso /home rollback: la casa pre-rollback conservata subvolume ritorna come /home, così il bersaglio di riparazione inizia la casa originale la prossima volta che si avvia.</translation>
+        <translation>Un-stage la destinazione in sospeso /home rollback: la casa pre-rollback conservata subvolume ritorna come /home, così la destinazione di riparazione inizia la casa originale la prossima volta che si avvia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -8392,7 +8392,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="15225"/>
         <source>Launch detection: %1 device(s) scanned; protected running host %2; repair target %3; privileged helper %4 (%5); pkexec %6.</source>
-        <translation>Rilevamento del lancio: dispositivo %1 scansionato; host in esecuzione protetto %2; bersaglio di riparazione %3; helper privilegiato %4 (%5); pkexec %6.</translation>
+        <translation>Rilevamento del lancio: dispositivo %1 scansionato; host in esecuzione protetto %2; destinazionio di riparazione %3; helper privilegiato %4 (%5); pkexec %6.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15228"/>
@@ -8408,7 +8408,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="15653"/>
         <source>Running-host maintenance deselected; ordinary repair-target mode restored. Diagnostics scope returned to Repair Target.</source>
-        <translation>Manutenzione in esecuzione deseletto; modalità normale di riparazione-target ripristinato. Campo diagnostico restituito al bersaglio di riparazione.</translation>
+        <translation>Manutenzione in esecuzione deseletto; modalità normale di riparazione-target ripristinato. Campo diagnostico restituito alla destinazione di riparazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15773"/>
@@ -8460,7 +8460,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="16081"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
-        <translation>Obiettivo di riparazione autorizzato. Riparazione, Diagnostica, Istantanee e Copia file bersaglio di questa unitÃ fino a quando Select Target sceglie un altro.</translation>
+        <translation>Obiettivo di riparazione autorizzato. Riparazione, Diagnostica, Istantanee e Copia file destinazionio di questa unitÃ fino a quando Select Target sceglie un altro.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16646"/>
@@ -8644,7 +8644,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="20286"/>
         <source>Create one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target /home after the confirmation prompt.</source>
-        <translation>Creare un singolo tipo &apos;Boot Bitch manuale home snapshot&apos; sul bersaglio di riparazione /home dopo il prompt di conferma.</translation>
+        <translation>Creare un singolo tipo &apos;Boot Bitch manuale home snapshot&apos; sulla destinazione di riparazione /home dopo il prompt di conferma.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20335"/>
@@ -8674,7 +8674,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>una richiesta di inventario istantaneo per questo scopo è già in volo.</translation>
+        <translation>una richiesta di inventario istantaneo per questo scopo è già in corso.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20667"/>
@@ -9008,7 +9008,7 @@ Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annu
     <message>
         <location filename="../src/MainWindow.cpp" line="26609"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
-        <translation>Nessuna diagnostica cache appartiene al bersaglio selezionato. Eseguire la diagnostica di destinazione prima.</translation>
+        <translation>Nessuna diagnostica cache appartiene alla destinazione selezionato. Eseguire la diagnostica di destinazione prima.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26616"/>
@@ -9062,7 +9062,7 @@ Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annu
     <message>
         <location filename="../src/MainWindow.cpp" line="26789"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
-        <translation>Installare il pacchetto &apos;%1&apos; nel target di riparazione selezionato attraverso il backend del pacchetto custodito? Questo modifica il bersaglio di riparazione e invalida la diagnostica cache.</translation>
+        <translation>Installare il pacchetto &apos;%1&apos; nel target di riparazione selezionato attraverso il backend del pacchetto custodito? Questo modifica la destinazione di riparazione e invalida la diagnostica cache.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26794"/>
@@ -9372,7 +9372,7 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19919"/>
         <source>Host maintenance is active; file copy and chroot stay target-only.</source>
-        <translation>La manutenzione dell&apos;host è attiva; la copia del file e il soggiorno di chroot rimangono solo bersaglio.</translation>
+        <translation>La manutenzione dell&apos;host è attiva; la copia del file e il soggiorno di chroot rimangono solo destinazionio.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25301"/>
@@ -11447,7 +11447,7 @@ L&apos;output completo del helper è disponibile in Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19668"/>
         <source>Unlock LUKS repair target</source>
-        <translation>Sblocca il bersaglio di riparazione LUKS</translation>
+        <translation>Sblocca la destinazione di riparazione LUKS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19699"/>
@@ -11482,7 +11482,7 @@ L&apos;output completo del helper è disponibile in Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19777"/>
         <source>Unlock LUKS target</source>
-        <translation>Sblocca il bersaglio LUKS</translation>
+        <translation>Sblocca la destinazione LUKS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19806"/>
@@ -11633,7 +11633,7 @@ L&apos;output completo del helper è disponibile in Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="19585"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; waited for the running &apos;%1&apos; but it did not finish in time; the request was refused.</source>
-        <translation>La richiesta privilegiata &apos;Sblocca il bersaglio LUKS&apos; ha aspettato l&apos;esecuzione &apos;%1&apos; ma non ha finito nel tempo; la richiesta è stata rifiutata.</translation>
+        <translation>La richiesta privilegiata &apos;Sblocca la destinazione LUKS&apos; ha aspettato l&apos;esecuzione &apos;%1&apos; ma non ha finito nel tempo; la richiesta è stata rifiutata.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19588"/>
@@ -12564,7 +12564,7 @@ Fonti:
     <message>
         <location filename="../src/MainWindow.cpp" line="27960"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
-        <translation>Scartato il bersaglio di sola lettura diagnostica &apos;%1&apos; perché l&apos;obiettivo di riparazione attivo è cambiato mentre la richiesta è in esecuzione.</translation>
+        <translation>Scartato la destinazione di sola lettura diagnostica &apos;%1&apos; perché l&apos;obiettivo di riparazione attivo è cambiato mentre la richiesta è in esecuzione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28022"/>
@@ -12610,7 +12610,7 @@ Fonti:
     <message>
         <location filename="../src/MainWindow.cpp" line="28543"/>
         <source>No cached diagnostics belong to the selected target.</source>
-        <translation>Nessuna diagnostica cache appartiene al bersaglio selezionato.</translation>
+        <translation>Nessuna diagnostica cache appartiene alla destinazione selezionato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28547"/>
@@ -12665,7 +12665,7 @@ Fonti:
         <location filename="../src/MainWindow.cpp" line="28668"/>
         <location filename="../src/MainWindow.cpp" line="28700"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
-        <translation>Le prove diagnostiche appartengono a un bersaglio diverso. Eseguire la diagnostica per l&apos;obiettivo selezionato.</translation>
+        <translation>Le prove diagnostiche appartengono a una destinazione diverso. Eseguire la diagnostica per l&apos;obiettivo selezionato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26037"/>
@@ -13184,9 +13184,9 @@ Nessun file di snapshot o di destinazione è stato modificato.</translation>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snapshot %1 è predisposto come radice successiva del bersaglio di riparazione.
+        <translation>Snapshot %1 è predisposto come radice successiva del destinazionio di riparazione.
 
-La radice precedente viene mantenuta come punto di disfacimento rollback e lo stack di avvio ha superato la riconciliazione. La radice promossa prende effetto quando il bersaglio di riparazione stivali successivi — riavviare il bersaglio normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).</translation>
+La radice precedente viene mantenuta come punto di disfacimento rollback e lo stack di avvio ha superato la riconciliazione. La radice promossa prende effetto quando la destinazione di riparazione stivali successivi — riavviare la destinazione normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
@@ -13278,9 +13278,9 @@ Un-stage il ritorno a casa in qualsiasi momento dalla scheda Snapshots (Cancel).
 The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home snapshot %1 è predisposto come il bersaglio di riparazione /home per il suo prossimo avvio.
+        <translation>Home snapshot %1 è predisposto come la destinazione di riparazione /home per il suo prossimo avvio.
 
-Il precedente /home subvolume viene mantenuto come punto di disordine del ritorno a casa. Il /home promosso prende effetto quando il bersaglio di riparazione stivali successivi — riavviare il bersaglio normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).
+Il precedente /home subvolume viene mantenuto come punto di disordine del ritorno a casa. Il /home promosso prende effetto quando la destinazione di riparazione stivali successivi — riavviare la destinazione normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).
 
 Un-stage il ritorno a casa in qualsiasi momento dalla scheda Snapshots (Cancel).</translation>
     </message>
@@ -13392,7 +13392,7 @@ Un-stage il ritorno a casa in qualsiasi momento dalla scheda Snapshots (Cancel).
         <location filename="../src/MainWindow.cpp" line="22666"/>
         <location filename="../src/MainWindow.cpp" line="22701"/>
         <source>A manual /home snapshot can be created on the repair target after the confirmation.</source>
-        <translation>Una snapshot /home manuale può essere creata sul bersaglio di riparazione dopo la conferma.</translation>
+        <translation>Una snapshot /home manuale può essere creata sulla destinazione di riparazione dopo la conferma.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22717"/>
@@ -13421,7 +13421,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="23168"/>
         <source>Creating a manual /home snapshot on the repair target</source>
-        <translation>Creazione di un&apos;istantanea manuale /home sul bersaglio di riparazione</translation>
+        <translation>Creazione di un&apos;istantanea manuale /home sulla destinazione di riparazione</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23174"/>
@@ -13431,7 +13431,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="23179"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target %1 (%2 /home).</source>
-        <translation>Creazione di un singolo tipo &apos;Boot Bitch manuale home snapshot&apos; sul bersaglio di riparazione %1 (%2 /home).</translation>
+        <translation>Creazione di un singolo tipo &apos;Boot Bitch manuale home snapshot&apos; sulla destinazione di riparazione %1 (%2 /home).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23192"/>
@@ -13441,7 +13441,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="23195"/>
         <source>Create a manual /home snapshot on the repair target</source>
-        <translation>Creare un&apos;istantanea manuale /home sul bersaglio di riparazione</translation>
+        <translation>Creare un&apos;istantanea manuale /home sulla destinazione di riparazione</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23257"/>
@@ -13738,7 +13738,7 @@ L&apos;output helper trasporta HOST ROLLBACK CANCEL RECOVERY e qualsiasi riga CR
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
-        <translation>Il rollback di destinazione predisposto annullata; il bersaglio inizia la radice originale la prossima volta che si avvia.</translation>
+        <translation>Il rollback di destinazione predisposto annullata; la destinazione inizia la radice originale la prossima volta che si avvia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24822"/>
@@ -13747,7 +13747,7 @@ L&apos;output helper trasporta HOST ROLLBACK CANCEL RECOVERY e qualsiasi riga CR
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
         <translation>Il rollback predisposto di riparazione-target non è stato stabilito.
 
-La radice pre-rollback conservata è stata ripristinata come radice predefinita e il suo stack di avvio ha superato la riconciliazione; il bersaglio di riparazione inizia la radice ORIGINAL la prossima volta che si avvia. La radice d&apos;istantanea predisposto rimane su disco sotto un nome timestamp.</translation>
+La radice pre-rollback conservata è stata ripristinata come radice predefinita e il suo stack di avvio ha superato la riconciliazione; la destinazione di riparazione inizia la radice ORIGINAL la prossima volta che si avvia. La radice d&apos;istantanea predisposto rimane su disco sotto un nome timestamp.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
@@ -13907,7 +13907,7 @@ L&apos;uscita helper porta ROLLBACK CANCEL RECOVERY e qualsiasi riga CRITICAL ve
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Il rollback di riparazione-target /home non poteva essere cancellato e il recupero automatico non poteva essere provato. Verificare l&apos;output di Snapshots e Logs prima del bersaglio di riparazione stivali successivi.
+        <translation>Il rollback di riparazione-target /home non poteva essere cancellato e il recupero automatico non poteva essere provato. Verificare l&apos;output di Snapshots e Logs prima del destinazionio di riparazione stivali successivi.
 
 L&apos;output dell&apos;helper trasporta la versione HOME ROLLBACK CANCEL RECOVERY e qualsiasi riga CRITICAL verbatim.</translation>
     </message>
@@ -14052,7 +14052,7 @@ L&apos;output dell&apos;helper trasporta la versione HOME ROLLBACK CANCEL RECOVE
     <message>
         <location filename="../src/MainWindow.cpp" line="27258"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
-        <translation>Installare i prerequisiti Snapper mancanti nel bersaglio di riparazione, quindi creare la configurazione di snapshot iniziale e la prima snapshot.</translation>
+        <translation>Installare i prerequisiti Snapper mancanti nella destinazione di riparazione, quindi creare la configurazione di snapshot iniziale e la prima snapshot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27259"/>
@@ -15325,7 +15325,7 @@ In attesa di modifiche sono state mantenute in modo da poter riprovare. L&apos;o
     <message>
         <location filename="../src/MainWindow.cpp" line="31511"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
-        <translation>Scrivi il contenuto modificato a %1? Questo modifica il bersaglio di riparazione e invalida la diagnostica cache.</translation>
+        <translation>Scrivi il contenuto modificato a %1? Questo modifica la destinazione di riparazione e invalida la diagnostica cache.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="31522"/>

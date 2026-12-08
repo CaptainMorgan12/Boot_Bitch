@@ -168,7 +168,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Готовий прожектор: кріплення, файлові системи, завантаження файлів</translation>
+        <translation>Готовий прожектор: монтування, файлові системи, завантаження файлів</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
@@ -4611,7 +4611,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4278"/>
         <source>Host root mount: / (subvolume=%1)</source>
-        <translation>Кріплення кореня: / (subvolume=%1)</translation>
+        <translation>Монтування кореня хоста: / (subvolume=%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4279"/>
@@ -4781,7 +4781,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4318"/>
         <source>%1 lives on the root filesystem; no separate mount required</source>
-        <translation>%1 живе на кореневій файловій системі; не потрібно окремого кріплення</translation>
+        <translation>%1 живе на кореневій файловій системі; не потрібно окремого монтування</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4319"/>
@@ -4886,17 +4886,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>Налаштувати ціль %1 від %2 (%3)</translation>
+        <translation>Монтування цілі %1 з %2 (%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
-        <translation>Налаштувати ціль Btrfs fstab subvolumes (%1)</translation>
+        <translation>Монтування підтомів Btrfs fstab цілі (%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>Настроювання цілі %1 від %2</translation>
+        <translation>Монтування цілі %1 з %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
@@ -5086,12 +5086,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4379"/>
         <source>WARNING: refusing an unsafe target Btrfs subvolume mount path: %1</source>
-        <translation>WARNING: відновлення небезпечної цілі Btrfs підоб&apos;ємний шлях кріплення: %1</translation>
+        <translation>WARNING: відновлення небезпечної цілі Btrfs підоб&apos;ємний шлях монтування: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4380"/>
         <source>WARNING: refusing an unsafe target %1 mount path: %2</source>
-        <translation>WARNING: відновлення небезпечної цілі %1 шлях кріплення: %2</translation>
+        <translation>WARNING: відновлення небезпечної цілі %1 шлях монтування: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
@@ -5471,7 +5471,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4468"/>
         <source>Root component: %1 (%2)</source>
-        <translation>Пневматичний компонент: %1 (%2)</translation>
+        <translation>Кореневий компонент: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4469"/>
@@ -5481,7 +5481,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
-        <translation>Цільовий корінь %1 вже монтується на %2; існуючий кріплення був прийнятий до читання в сеанс (без другого кріплення було спробовано).</translation>
+        <translation>Цільовий корінь %1 вже монтується на %2; існуючий монтування був прийнятий до читання в сеанс (без другого монтування було спробовано).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4473"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Цільовий /dev: приватні життєздатні mpfs, які з&apos;являються з реставрації господаря з приватними ласощами на /dev/pts; ходовий хост /dev і його шти не модифіковані або витікаються.</translation>
+        <translation>Цільовий /dev: приватні записувані tmpfs, заповнені з хоста відновлення з приватними devpts у /dev/pts; запущений /dev хоста та його pty не змінюються і не витікають.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -6071,7 +6071,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4602"/>
         <source>Root filesystem: %1</source>
-        <translation>Пневматична файлова система: %1</translation>
+        <translation>Коренева файлова система: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4603"/>
@@ -9878,7 +9878,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4471"/>
         <source>Selected component %1 (%2) is already mounted at %3. Read-only image filesystems are not Linux install disks, so the existing mount is never adopted into the repair session.</source>
-        <translation>Вибраний компонент %1 (%2) вже встановлений на %3. Готові файлові системи Linux не встановлюють диски, тому існуючий кріплення ніколи не приймається в сеанс ремонту.</translation>
+        <translation>Вибраний компонент %1 (%2) вже встановлений на %3. Готові файлові системи Linux не встановлюють диски, тому існуючий монтування ніколи не приймається в сеанс ремонту.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4472"/>
@@ -9908,7 +9908,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9991"/>
         <source>Mounts:</source>
-        <translation>Гори:</translation>
+        <translation>Монтування:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9992"/>
@@ -11050,7 +11050,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="15377"/>
         <source>Critical mounts: %1</source>
-        <translation>Критичні кріплення: %1</translation>
+        <translation>Критичні монтування: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15596"/>
@@ -15772,7 +15772,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Перевірити пусковий хост або вибрані кріплення системи, метадані файлової системи, файли завантаження, консистенцію карткового рахунку та готовність залежностей до будь-яких заходів з ремонту. Це незалежне забезпечення безпеки, а не додаткове повне відновлення.</translation>
+        <translation>Перевірити пусковий хост або вибрані монтування системи, метадані файлової системи, файли завантаження, консистенцію карткового рахунку та готовність залежностей до будь-яких заходів з ремонту. Це незалежне забезпечення безпеки, а не додаткове повне відновлення.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -16616,7 +16616,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Відновити робочий хост або обрану конфігурацію системи ремонту GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg з записами BLS збережені) після обов&apos;язкового кріплення безпеки, використовуючи в&apos;їзну охорону і зворотний дзвінок, щоб не було меню або BLS запис втрачено. Коли чит-only boot-code зображує MBR або BIOS розділ завантаження зламаний, той же етап виконує захищений grub2-install --target=i386-pc завантажувального коду з резервним копіюванням та зворотним відключенням; він ніколи не пише прошивку NVRAM або перевстановлює файли навантажувача EFI - використовуйте EFI / UKI завантажувача, коли сам необхідний ремонт мікропрограми.</translation>
+        <translation>Відновити робочий хост або обрану конфігурацію системи ремонту GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg з записами BLS збережені) після обов&apos;язкового монтування безпеки, використовуючи в&apos;їзну охорону і зворотний дзвінок, щоб не було меню або BLS запис втрачено. Коли чит-only boot-code зображує MBR або BIOS розділ завантаження зламаний, той же етап виконує захищений grub2-install --target=i386-pc завантажувального коду з резервним копіюванням та зворотним відключенням; він ніколи не пише прошивку NVRAM або перевстановлює файли навантажувача EFI - використовуйте EFI / UKI завантажувача, коли сам необхідний ремонт мікропрограми.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>
@@ -17152,7 +17152,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 
 Run btrfs check --repair on:
 %1</source>
-        <translation>Документація Upstream Btrfs попереджає, що перевірка --попередня може зробити пошкоджену файлову систему, гірше і може втратити дані. Поверніть все, що ви можете досягти першим. Перед закріпленням скрабу, рятувального або свіжого резервного копіювання/відновлення при можливості.
+        <translation>Документація Upstream Btrfs попереджає, що перевірка --попередня може зробити пошкоджену файлову систему, гірше і може втратити дані. Поверніть все, що ви можете досягти першим. Перед замонтуванням скрабу, рятувального або свіжого резервного копіювання/відновлення при можливості.
 
 Запуск btrfs check --repair на:
 %1</translation>

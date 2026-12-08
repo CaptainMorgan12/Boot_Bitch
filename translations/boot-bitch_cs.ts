@@ -771,7 +771,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3401"/>
         <source>default.target and display-manager.service were already correct.</source>
-        <translation>default.terč a display-manager.service byly již správné.</translation>
+        <translation>default.cíl a display-manager.service byly již správné.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3403"/>
@@ -791,7 +791,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3405"/>
         <source>DKMS preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>Přelet DKMS nenalezl žádný strom pro instalovaný kernel %1; nainstalujte odpovídající balíčky kerneldevel a retry.</translation>
+        <translation>PřePreflight DKMS nenalezl žádný strom pro instalovaný kernel %1; nainstalujte odpovídající balíčky kerneldevel a retry.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
@@ -2312,7 +2312,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3722"/>
         <source>The simulated preflight refused the user-supplied package %1 (%2); no install was attempted.</source>
-        <translation>Simulovaný předlet odmítl uživatelsky dodávaný balíček %1 (%2); žádná instalace se nepokusila.</translation>
+        <translation>Simulovaný Preflight odmítl uživatelsky dodávaný balíček %1 (%2); žádná instalace se nepokusila.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3723"/>
@@ -2527,7 +2527,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3828"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods předlet: záhlaví / postavený strom pro %1</translation>
+        <translation>akmods Preflight: záhlaví / postavený strom pro %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3829"/>
@@ -2542,7 +2542,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3831"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>Předlet akms: záhlaví / strom pro %1</translation>
+        <translation>PředPreflight akms: záhlaví / strom pro %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3832"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Předlet Alpine apk: %1</translation>
+        <translation>PředPreflight Alpine apk: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -2822,7 +2822,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3887"/>
         <source>Arch GRUB layout detected; applying the guarded conventional EFI reinstall after initramfs preflight.</source>
-        <translation>Zjištěno rozložení oblouku GRUB; použití hlídané konvenční EFI reinstalovat po předletu initramfs.</translation>
+        <translation>Zjištěno rozložení oblouku GRUB; použití hlídané konvenční EFI reinstalovat po Preflightu initramfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3888"/>
@@ -3058,7 +3058,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>Předletová korekce DKMS: nyní přítomný strom pro %1</translation>
+        <translation>PředPreflightová korekce DKMS: nyní přítomný strom pro %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3936"/>
@@ -3070,7 +3070,7 @@
         <location filename="../src/MainWindow.cpp" line="3938"/>
         <location filename="../src/MainWindow.cpp" line="3939"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>Předlet DKMS: záhlaví / postavený strom pro %1</translation>
+        <translation>PředPreflight DKMS: záhlaví / postavený strom pro %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3940"/>
@@ -3080,17 +3080,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3941"/>
         <source>KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.</source>
-        <translation>ZNÁMÁ ISSUE: DKMS hlásila chybějící hlavičky jader; znovu spuštěná předletová / korekční hlavička jednou.</translation>
+        <translation>ZNÁMÁ ISSUE: DKMS hlásila chybějící hlavičky jader; znovu spuštěná Preflight / korekční hlavička jednou.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
         <source>DKMS preflight: missing headers for %1; repository package %2 is available.</source>
-        <translation>Předlet DKMS: chybějící hlavičky pro %1; balíček úložiště %2 je k dispozici.</translation>
+        <translation>PředPreflight DKMS: chybějící hlavičky pro %1; balíček úložiště %2 je k dispozici.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3943"/>
         <source>WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.</source>
-        <translation>POZOR: Předlet DKMS nenalezen žádný strom pro %1 a %2 není k dispozici z konfigurovaných úložišť.</translation>
+        <translation>POZOR: PředPreflight DKMS nenalezen žádný strom pro %1 a %2 není k dispozici z konfigurovaných úložišť.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3944"/>
@@ -3240,7 +3240,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3975"/>
         <source>PASS: %1 ExecStart is present for headless preflight: %2</source>
-        <translation>PASS: %1 ExempStart je přítomen pro bezhlavý předlet: %2</translation>
+        <translation>PASS: %1 ExempStart je přítomen pro bezhlavý Preflight: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3976"/>
@@ -3250,7 +3250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3977"/>
         <source>PASS: %1 command present for headless preflight: %2</source>
-        <translation>Příkaz %1 pro bezhlavý let: %2</translation>
+        <translation>Příkaz %1 pro bezhlavý Preflight: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3978"/>
@@ -3615,7 +3615,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4070"/>
         <source>dnf5 preflight version: %1</source>
-        <translation>dnf5 předletová verze: %1</translation>
+        <translation>dnf5 Preflight verze: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4071"/>
@@ -3625,7 +3625,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4072"/>
         <source>dracut preflight version: %1</source>
-        <translation>Předletová verze dracut: %1</translation>
+        <translation>PředPreflightová verze dracut: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4073"/>
@@ -3870,7 +3870,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4121"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=%2 hint=%3</source>
-        <translation>Koncovka ESP: selhala: terč = důvod %1 = narážka %2 = %3</translation>
+        <translation>Koncovka ESP: selhala: cíl = důvod %1 = narážka %2 = %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4122"/>
@@ -3880,7 +3880,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4123"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is %3, not FAT hint=%4</source>
-        <translation>Držák ESP: automontáž selhala: terč = důvod %1 = namontovaný zdroj %2 je %3, ne náznak FAT = %4</translation>
+        <translation>Držák ESP: automontáž selhala: cíl = důvod %1 = namontovaný zdroj %2 je %3, ne náznak FAT = %4</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4124"/>
@@ -3890,7 +3890,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
         <source>ESP mount preflight: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 verdict=%6 leaked-ro=%7</source>
-        <translation>Předlet na montáž ESP: target = %1 stack = %2 top-source = %3 top-options = %4 top-id = %5 verdikt = %6 performed-ro = %7</translation>
+        <translation>PředPreflight na montáž ESP: target = %1 stack = %2 top-source = %3 top-options = %4 top-id = %5 verdikt = %6 performed-ro = %7</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4126"/>
@@ -4100,7 +4100,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4167"/>
         <source>Using grub-mkconfig with an isolated output path for preflight.</source>
-        <translation>Použití grub-mkconfig s izolovanou výstupní cestou pro předlet.</translation>
+        <translation>Použití grub-mkconfig s izolovanou výstupní cestou pro Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4169"/>
@@ -4325,7 +4325,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Native running-host repair preflight: PASS</source>
-        <translation>Původní běh-hostitel opravy předlet: PASS</translation>
+        <translation>Původní běh-hostitel opravy Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
@@ -4544,7 +4544,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4265"/>
         <source>Host rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Hostitel převrátil kandidát montáž / předlet selhala; automaticky obnoví zachovaný kořen.</translation>
+        <translation>Hostitel převrátil kandidát montáž / Preflight selhala; automaticky obnoví zachovaný kořen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4266"/>
@@ -4656,7 +4656,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4287"/>
         <source>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Hostitel TUXEDO UKI pouze předlet: PASS (%1, %2)</translation>
+        <translation>Hostitel TUXEDO UKI pouze Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4288"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>Povinný bezpečnostní předlet: PASS</translation>
+        <translation>Povinný bezpečnostní Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -4986,12 +4986,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4359"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
-        <translation>Arch pacman transakční předlet vyřešen bez odebrání.</translation>
+        <translation>Arch pacman transakční Preflight vyřešen bez odebrání.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4360"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
-        <translation>ODMÍTNUTÍ: Přelet pacman navrhuje balení %1 (bezpečnostní limit: 1000).</translation>
+        <translation>ODMÍTNUTÍ: PřePreflight pacman navrhuje balení %1 (bezpečnostní limit: 1000).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4361"/>
@@ -5001,12 +5001,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4362"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
-        <translation>Odmítnuto: před letem pacman navrhuje odstranění nebo nevyřešené závislosti.</translation>
+        <translation>Odmítnuto: před Preflightem pacman navrhuje odstranění nebo nevyřešené závislosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4363"/>
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
-        <translation>Arch pacman transakční pískoviště připravené podle %1; databáze cílových balíčků nebude použita pro předlet.</translation>
+        <translation>Arch pacman transakční pískoviště připravené podle %1; databáze cílových balíčků nebude použita pro Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4364"/>
@@ -5131,7 +5131,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4390"/>
         <source>Rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Návrat kandidát montáž / předlet selhalo; automaticky obnovit zachovaný kořen.</translation>
+        <translation>Návrat kandidát montáž / Preflight selhalo; automaticky obnovit zachovaný kořen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4391"/>
@@ -5256,22 +5256,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4418"/>
         <source>Rollback preflight: snapshot fstab has no root (/) entry.</source>
-        <translation>Předobchodní let: snímek fstab nemá žádný vstup kořene (/).</translation>
+        <translation>Preflight: snímek fstab nemá žádný vstup kořene (/).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4419"/>
         <source>Rollback preflight: snapshot root fstab type is &apos;%1&apos;, not btrfs.</source>
-        <translation>Předlet na přelet: přetočený typ fstab je &apos;%1&apos;, ne btrfs.</translation>
+        <translation>PředPreflight na přePreflight: přetočený typ fstab je &apos;%1&apos;, ne btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4420"/>
         <source>Rollback preflight: snapshot fstab expects root subvolume &apos;%1&apos;, but transactional rollback promotes the selected snapshot to @.</source>
-        <translation>Předolet: snímek fstab očekává podobjem &apos;%1&apos;, ale transakční návrat podporuje vybraný snímek na @.</translation>
+        <translation>PředoPreflight: snímek fstab očekává podobjem &apos;%1&apos;, ale transakční návrat podporuje vybraný snímek na @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4421"/>
         <source>Rollback preflight: snapshot / fstab source cannot be resolved: %1</source>
-        <translation>Předlet zpět: snímek / fstab zdroj nelze vyřešit: %1</translation>
+        <translation>PředPreflight zpět: snímek / fstab zdroj nelze vyřešit: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4422"/>
@@ -5281,7 +5281,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4423"/>
         <source>Rollback preflight: snapshot / fstab source resolves to %1 rather than selected root %2.</source>
-        <translation>Předlet na přelet: zdrojový snímek / fstab se vyřeší spíše na %1 než na zvolený root %2.</translation>
+        <translation>PředPreflight na přePreflight: zdrojový snímek / fstab se vyřeší spíše na %1 než na zvolený root %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4425"/>
@@ -5501,7 +5501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4476"/>
         <source>rpm preflight version: %1</source>
-        <translation>RPM předletová verze: %1</translation>
+        <translation>RPM Preflight verze: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4477"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Cíl /dev: soukromé zapisovatelné tmpfs osídlené z recovery s privátními devpty na /dev / pts; běží hostitel /dev a jeho ptys nejsou modifikovány nebo unikly.</translation>
+        <translation>Cíl /dev: soukromé zapisovatelné tmpfs naplněné z recovery s privátními devpty na /dev / pts; běží hostitel /dev a jeho ptys nejsou modifikovány nebo unikly.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5966,12 +5966,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4581"/>
         <source>UKI preflight: current embedded kernel=%1; target newest kernel=%2</source>
-        <translation>Předlet UKI: proudové vložené jádro = %1; cílové nejnovější jádro = %2</translation>
+        <translation>PředPreflight UKI: proudové vložené jádro = %1; cílové nejnovější jádro = %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4582"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
-        <translation>PASS: TUXEDO UKI preletový předpoklady jsou splněny.</translation>
+        <translation>PASS: TUXEDO UKI prePreflightový předpoklady jsou splněny.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4583"/>
@@ -5981,7 +5981,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
-        <translation>TUXEDO UKI opravy pouze předlet: PASS (%1, %2)</translation>
+        <translation>TUXEDO UKI opravy pouze Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
@@ -6121,7 +6121,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4618"/>
         <source>Arch pacman full transaction preflight</source>
-        <translation>Arch pacman plný transakční předlet</translation>
+        <translation>Arch pacman plný transakční Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4619"/>
@@ -7560,7 +7560,7 @@ Váš přeobjednaný výhled byl zachován, takže to můžete zkusit znovu. Úp
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>Zvolený snímek neprošel transakčním přeletem. Žádný návrat nebyl proveden.
+        <translation>Zvolený snímek neprošel transakčním přePreflightem. Žádný návrat nebyl proveden.
 
 Projděte záznamy o výsledku.</translation>
     </message>
@@ -7569,7 +7569,7 @@ Projděte záznamy o výsledku.</translation>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>Vybraný snímek neprošel předletovou jízdou. Žádný návrat nebyl proveden.
+        <translation>Vybraný snímek neprošel Preflightovou jízdou. Žádný návrat nebyl proveden.
 
 Projděte záznamy o výsledku.</translation>
     </message>
@@ -7601,7 +7601,7 @@ Projděte záznamy o výsledku.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21900"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
-        <translation>Předlet na zpáteční let selhal; žádná cílová data nebyla změněna. Zkontrolujte výstup a zavřete okno.</translation>
+        <translation>PředPreflight na zpětný chod selhal; žádná cílová data nebyla změněna. Zkontrolujte výstup a zavřete okno.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21999"/>
@@ -8049,7 +8049,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>Read-pouze zkontrolovat nalezené chyby souborového systému v %1. Vyberte zařízení pro opravy a režim, který budete používat. Každá oprava probíhá samostatně poté, co pomocník opakuje svůj rozsah, stav montáže a předlety nástrojů.</translation>
+        <translation>Read-pouze zkontrolovat nalezené chyby souborového systému v %1. Vyberte zařízení pro opravy a režim, který budete používat. Každá oprava probíhá samostatně poté, co pomocník opakuje svůj rozsah, stav montáže a Preflighty nástrojů.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8759,7 +8759,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="21898"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
-        <translation>Snímek %1 předlet selhalo; žádná cílová data nebyla změněna.</translation>
+        <translation>Snímek %1 Preflight selhalo; žádná cílová data nebyla změněna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21907"/>
@@ -9397,7 +9397,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>Spusťte předlet pouze pro bezpečnost.</translation>
+        <translation>Spusťte Preflight pouze pro bezpečnost.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37570"/>
@@ -9482,12 +9482,12 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="3366"/>
         <source>akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.</source>
-        <translation>AKMS předlet nenašel žádný strom pro nainstalované kernel %1; nainstalovat odpovídající %2 záhlaví balíček (nebo spustit kernel, který odpovídá nainstalované záhlaví) a znovu.</translation>
+        <translation>AKMS Preflight nenašel žádný strom pro nainstalované kernel %1; nainstalovat odpovídající %2 záhlaví balíček (nebo spustit kernel, který odpovídá nainstalované záhlaví) a znovu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3367"/>
         <source>akms preflight found no build tree for kernel %1: the installed %2 headers are newer (version %3). Reboot into the kernel matching the installed headers, or install headers matching %1 if they are still available.</source>
-        <translation>Přelet AKMS nenašel žádný strom pro kernel %1: instalované hlavičky %2 jsou novější (verze %3). Restartovat do kernel odpovídající nainstalovaných hlaviček, nebo nainstalovat hlavičky odpovídající %1, pokud jsou stále k dispozici.</translation>
+        <translation>PřePreflight AKMS nenašel žádný strom pro kernel %1: instalované hlavičky %2 jsou novější (verze %3). Restartovat do kernel odpovídající nainstalovaných hlaviček, nebo nainstalovat hlavičky odpovídající %1, pokud jsou stále k dispozici.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3444"/>
@@ -11789,7 +11789,7 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21902"/>
         <source>Rollback preflight failed</source>
-        <translation>Předobchodní let selhaly</translation>
+        <translation>Preflight selhaly</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21919"/>
@@ -11884,7 +11884,7 @@ Pokračovat pouze pokud máte v úmyslu nahradit připravený návrat.</translat
     <message>
         <location filename="../src/MainWindow.cpp" line="22939"/>
         <source>Host rollback preflight failed</source>
-        <translation>Hostitelský předlet selhal</translation>
+        <translation>Hostitelský Preflight selhal</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22956"/>
@@ -13221,19 +13221,19 @@ Předchozí kořen je uchován jako vratný bod zpět a bota stack prošel smí�
     <message>
         <location filename="../src/MainWindow.cpp" line="22141"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
-        <translation>Předlet /home se nezdařil, žádná data nebyla změněna. Zkontrolujte výstup a zavřete okno.</translation>
+        <translation>PředPreflight /home se nezdařil, žádná data nebyla změněna. Zkontrolujte výstup a zavřete okno.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22143"/>
         <source>Home rollback preflight failed</source>
-        <translation>Domácí přelet selhal</translation>
+        <translation>Domácí přePreflight selhal</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22143"/>
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>Vybraný domácí snímek neprošel předletem /home. Žádný návrat nebyl proveden.
+        <translation>Vybraný domácí snímek neprošel Preflightem /home. Žádný návrat nebyl proveden.
 
 Projděte záznamy o výsledku.</translation>
     </message>
@@ -13431,7 +13431,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="23179"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target %1 (%2 /home).</source>
-        <translation>Vytvoření jediného typu &apos;Boot Bitch manuální domácí snímek&apos; na opravném terči %1 (%2 /home).</translation>
+        <translation>Vytvoření jediného typu &apos;Boot Bitch manuální domácí snímek&apos; na opravném cíli %1 (%2 /home).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23192"/>
@@ -15633,7 +15633,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
-        <translation>&lt; p &gt; Arch-family systémy odhalují backend profilovací a hlídané balíčky, initramfs, GRUB a konvenční EFI opravy, když jejich transakční-specifické předlety projít. Fedora / RPM-rodinné systémy odhalují střežené transakce dnf balíčků, přestavby dracut initramfs, konfiguraci GRUB2 a opravu boot-code a cestu k zobrazení systému GDM ze stejného důkazu sondy; ostatní RPM-rodinné systémy zůstávají diagnostickými až do zavedení jejich záloh transakcí. &lt; / p &gt;</translation>
+        <translation>&lt; p &gt; Arch-family systémy odhalují backend profilovací a hlídané balíčky, initramfs, GRUB a konvenční EFI opravy, když jejich transakční-specifické Preflighty projít. Fedora / RPM-rodinné systémy odhalují střežené transakce dnf balíčků, přestavby dracut initramfs, konfiguraci GRUB2 a opravu boot-code a cestu k zobrazení systému GDM ze stejného důkazu sondy; ostatní RPM-rodinné systémy zůstávají diagnostickými až do zavedení jejich záloh transakcí. &lt; / p &gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35100"/>
@@ -15745,7 +15745,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>Always preflight</source>
-        <translation>Vždy před letem</translation>
+        <translation>Vždy před Preflightem</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36779"/>
@@ -15772,7 +15772,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Před jakoukoli akcí v oblasti oprav zkontrolujte spouštěcí hostitele nebo vybraný opravárenský systém, metadata souborového systému, zaváděcí soubory, konzistenci mapu a připravenost na závislost. Jedná se o nezávislý bezpečnostní předlet spíše než volitelné Fall Opravy fáze.</translation>
+        <translation>Před jakoukoli akcí v oblasti oprav zkontrolujte spouštěcí hostitele nebo vybraný opravárenský systém, metadata souborového systému, zaváděcí soubory, konzistenci mapu a připravenost na závislost. Jedná se o nezávislý bezpečnostní Preflight spíše než volitelné Fall Opravy fáze.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15782,7 +15782,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37239"/>
         <source>Full Repair: automatic safety preflight</source>
-        <translation>Úplná oprava: automatický bezpečnostní předlet</translation>
+        <translation>Úplná oprava: automatický bezpečnostní Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
@@ -15812,7 +15812,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
-        <translation>Opravy balíčků závislostí v provozovaném hostiteli nebo zvoleném systému oprav po povinném předletu bezpečnosti. Debian / Ubuntu používá APT; Arch používá jeden sandbox-prefliced plný pacman transakce; Alpine používá apk opravu s simulací nejprve. Mapy přímo na Nastavení → Opravy rozbitých závislostí na balíčku.</translation>
+        <translation>Opravy balíčků závislostí v provozovaném hostiteli nebo zvoleném systému oprav po povinném Preflightu bezpečnosti. Debian / Ubuntu používá APT; Arch používá jeden sandbox-prefliced plný pacman transakce; Alpine používá apk opravu s simulací nejprve. Mapy přímo na Nastavení → Opravy rozbitých závislostí na balíčku.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37252"/>
@@ -15882,7 +15882,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37403"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Po povinném předletu bezpečnosti obnovte nabídku GRUB / konfiguraci spuštěného hostitele nebo vybraného servisního systému. Debian / Ubuntu používá update-grub; Arch a Alpine použití grub-mkconfig s izolovaným zkušebním výstupem, entry-conservation guard a rollback, když předchozí záznam v menu bude ztracen. Tím se neobnovují soubory EFI loader; používá se EFI / UKI bootloader, když je třeba opravit samotný firmware loader.</translation>
+        <translation>Po povinném Preflightu bezpečnosti obnovte nabídku GRUB / konfiguraci spuštěného hostitele nebo vybraného servisního systému. Debian / Ubuntu používá update-grub; Arch a Alpine použití grub-mkconfig s izolovaným zkušebním výstupem, entry-conservation guard a rollback, když předchozí záznam v menu bude ztracen. Tím se neobnovují soubory EFI loader; používá se EFI / UKI bootloader, když je třeba opravit samotný firmware loader.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37405"/>
@@ -15892,7 +15892,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
-        <translation>Po povinném předletu bezpečnosti obnovte konfiguraci bootloatoru extlinux spuštěného hostitele nebo vybraného servisního systému. Zjištěný backend syslinux / extlinux využívá update-extlinux s ochranným krytem a zálohou boot-artefaktu; stávající položky boot se nikdy nestáhnou. To regeneruje pouze konfiguraci a nereinstaluje soubory bootloader.</translation>
+        <translation>Po povinném Preflightu bezpečnosti obnovte konfiguraci bootloatoru extlinux spuštěného hostitele nebo vybraného servisního systému. Zjištěný backend syslinux / extlinux využívá update-extlinux s ochranným krytem a zálohou boot-artefaktu; stávající položky boot se nikdy nestáhnou. To regeneruje pouze konfiguraci a nereinstaluje soubory bootloader.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37413"/>
@@ -16277,7 +16277,7 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
     <message>
         <location filename="../src/MainWindow.cpp" line="37284"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
-        <translation>Arch provede jeden plný pacman transakce po pískovišti ke stažení před letem.</translation>
+        <translation>Arch provede jeden plný pacman transakce po pískovišti ke stažení před Preflightem.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37287"/>
@@ -16387,7 +16387,7 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
     <message>
         <location filename="../src/MainWindow.cpp" line="39166"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
-        <translation>Spustit distribuci-konkrétní transakce předlet, pak vyberte bezpečné upgrade pro %1</translation>
+        <translation>Spustit distribuci-konkrétní transakce Preflight, pak vyberte bezpečné upgrade pro %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39188"/>
@@ -16616,7 +16616,7 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regenerovat spuštěný hostitel nebo vybraná konfigurace systému opravy GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg se zachovanými záznamy BLS) po povinném předletu bezpečnosti, za použití ochranného ochranného krytu a zpětného převrácení, takže není ztraceno žádné menu nebo záznam BLS. Když sonda read-only boot-code zjistí, že bootovací oddíl MBR nebo BIOS je rozbitý, provede stejná etapa hlídaný grub2-install --target = i386-pc boot-code reinstall s zálohou a rollback; nikdy nenapíše firmware NVRAM nebo obnoví soubory EFI loader - použijte EFI / UKI bootloader, když firmware loader sám potřebuje opravit.</translation>
+        <translation>Regenerovat spuštěný hostitel nebo vybraná konfigurace systému opravy GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg se zachovanými záznamy BLS) po povinném Preflightu bezpečnosti, za použití ochranného ochranného krytu a zpětného převrácení, takže není ztraceno žádné menu nebo záznam BLS. Když sonda read-only boot-code zjistí, že bootovací oddíl MBR nebo BIOS je rozbitý, provede stejná etapa hlídaný grub2-install --target = i386-pc boot-code reinstall s zálohou a rollback; nikdy nenapíše firmware NVRAM nebo obnoví soubory EFI loader - použijte EFI / UKI bootloader, když firmware loader sám potřebuje opravit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>

@@ -791,7 +791,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3405"/>
         <source>DKMS preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>Wstępny lot DKMS nie znalazł drzewa budowy dla zainstalowanego jądra %1; zainstalować pasujące pakiety kernel-devel i ponownie spróbować.</translation>
+        <translation>Preflight DKMS nie znalazł drzewa budowy dla zainstalowanego jądra %1; zainstalować pasujące pakiety kernel-devel i ponownie spróbować.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>Potwierdzenie zostało odrzucone lub przekroczone w czasie; scena została pominięta i nie zmieniono żadnych pakietów.</translation>
+        <translation>Potwierdzenie zostało odrzucone lub przekroczone w czasie; etap została pominięta i nie zmieniono żadnych pakietów.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -2527,7 +2527,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3828"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods wstępny lot: nagłówki / drzewo build obecny dla %1</translation>
+        <translation>akmods Preflight: nagłówki / drzewo build obecny dla %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3829"/>
@@ -2542,7 +2542,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3831"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms wstępny lot: nagłówki / drzewo build obecny dla %1</translation>
+        <translation>akms Preflight: nagłówki / drzewo build obecny dla %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3832"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Wstępny lot Alpine apk: %1</translation>
+        <translation>Preflight Alpine apk: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -3070,7 +3070,7 @@
         <location filename="../src/MainWindow.cpp" line="3938"/>
         <location filename="../src/MainWindow.cpp" line="3939"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>Wstępny lot DKMS: nagłówki / drzewo build obecne dla %1</translation>
+        <translation>Preflight DKMS: nagłówki / drzewo build obecne dla %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3940"/>
@@ -3085,7 +3085,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
         <source>DKMS preflight: missing headers for %1; repository package %2 is available.</source>
-        <translation>Wstępny lot DKMS: brakujące nagłówki dla %1; dostępny jest pakiet repozytorium %2.</translation>
+        <translation>Preflight DKMS: brakujące nagłówki dla %1; dostępny jest pakiet repozytorium %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3943"/>
@@ -3210,7 +3210,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3969"/>
         <source>Pre-seeded the target&apos;s debconf default display manager: %1.</source>
-        <translation>Wystawiono menedżer domyślnego wyświetlacza debconf: %1.</translation>
+        <translation>Przygotowano menedżer domyślnego wyświetlacza debconf: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3970"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>Obowiązkowy lot wstępny w zakresie bezpieczeństwa: PASS</translation>
+        <translation>Obowiązkowy Preflight w zakresie bezpieczeństwa: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -4951,7 +4951,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4352"/>
         <source>Package backend %1 did not report a change status; treating the stage as changed.</source>
-        <translation>Backend pakietu %1 nie zgłosił zmiany statusu; traktowanie sceny jako zmienione.</translation>
+        <translation>Backend pakietu %1 nie zgłosił zmiany statusu; traktowanie etapu jako zmienione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4353"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Target /dev: prywatne tmpfs zapisywalne zaludnione od hosta odzyskiwania z prywatnych devpts na /dev / pts; uruchomiony host /dev i jego ptys nie są modyfikowane lub wyciek.</translation>
+        <translation>Target /dev: prywatne tmpfs zapisywalne wypełnione od hosta odzyskiwania z prywatnych devpts na /dev / pts; uruchomiony host /dev i jego ptys nie są modyfikowane lub wyciek.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -7601,7 +7601,7 @@ Sprawdź wyniki.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21900"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
-        <translation>Wstępny lot nie powiódł się; nie zmieniono danych docelowych. Przejrzyj wyjście, a następnie zamknij to okno.</translation>
+        <translation>Preflight nie powiódł się; nie zmieniono danych docelowych. Przejrzyj wyjście, a następnie zamknij to okno.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21999"/>
@@ -8719,7 +8719,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="20884"/>
         <source>Btrfs snapshot inventory failed.</source>
-        <translation>Scenariusz btrfs nie powiódł się.</translation>
+        <translation>Inwentarz migawek btrfs nie powiódł się.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21049"/>
@@ -9908,7 +9908,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9991"/>
         <source>Mounts:</source>
-        <translation>Góry:</translation>
+        <translation>Punkty montowania:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9992"/>
@@ -11789,7 +11789,7 @@ Nie zmodyfikowano migawki ani pliku docelowego.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21902"/>
         <source>Rollback preflight failed</source>
-        <translation>Nieudany lot wstępny Rollback</translation>
+        <translation>Nieudany Preflight Rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21919"/>
@@ -13221,7 +13221,7 @@ Poprzedni root jest zachowany jako punkt cofania cofania i stos boot przeszedł 
     <message>
         <location filename="../src/MainWindow.cpp" line="22141"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
-        <translation>Wstępny lot /home nie powiódł się; nie zmieniono danych. Przejrzyj wyjście, a następnie zamknij to okno.</translation>
+        <translation>Preflight /home nie powiódł się; nie zmieniono danych. Przejrzyj wyjście, a następnie zamknij to okno.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22143"/>
@@ -14678,7 +14678,7 @@ Wyjście helper posiada HOME _ ROLLBACK _ CANCEL _ REQUEVERY i wszelkie linie kr
         <location filename="../src/MainWindow.cpp" line="29943"/>
         <location filename="../src/MainWindow.cpp" line="29957"/>
         <source>see the stage lines for %1</source>
-        <translation>zobacz linie sceny dla %1</translation>
+        <translation>zobacz linie etapu dla %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29929"/>

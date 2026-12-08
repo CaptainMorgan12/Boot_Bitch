@@ -168,7 +168,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Alleen-lezen voorvlucht: mounts, bestandssystemen, opstartbestanden</translation>
+        <translation>Alleen-lezen voorPreflight: mounts, bestandssystemen, opstartbestanden</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
@@ -1647,7 +1647,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3574"/>
         <source>No EFI-stub initramfs image (initramfs-*) is present at the EFI System Partition root.</source>
-        <translation>Er is geen EFI-stub initramfs-afbeelding (initramfs-*) aanwezig bij de EFI systeempartitiewortel.</translation>
+        <translation>Er is geen EFI-stub initramfs-afbeelding (initramfs-*) aanwezig bij de root van de EFI-systeempartitie.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3575"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Alpine apk voorvlucht: %1</translation>
+        <translation>Alpine apk voorPreflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -3058,7 +3058,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>DKMS voorvluchtcorrectie: bouwboom nu aanwezig voor %1</translation>
+        <translation>DKMS voorPreflightcorrectie: bouwboom nu aanwezig voor %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3936"/>
@@ -3240,7 +3240,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3975"/>
         <source>PASS: %1 ExecStart is present for headless preflight: %2</source>
-        <translation>PASS: %1 ExecStart is aanwezig voor voorvlucht zonder hoofd: %2</translation>
+        <translation>PASS: %1 ExecStart is aanwezig voor voorPreflight zonder hoofd: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3976"/>
@@ -4100,7 +4100,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4167"/>
         <source>Using grub-mkconfig with an isolated output path for preflight.</source>
-        <translation>Met behulp van grub-mkconfig met een geïsoleerd uitgangspad voor voorvlucht.</translation>
+        <translation>Met behulp van grub-mkconfig met een geïsoleerd uitgangspad voor voorPreflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4169"/>
@@ -4325,7 +4325,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Native running-host repair preflight: PASS</source>
-        <translation>Native running-host reparatie voor de vlucht: PASS</translation>
+        <translation>Native running-host reparatie Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>Verplichte veiligheid voor de vlucht: PASS</translation>
+        <translation>Verplichte veiligheid Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -4886,17 +4886,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>Bevestiging doel %1 van %2 (%3)</translation>
+        <translation>Doel %1 aankoppelen van %2 (%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
-        <translation>Montagedoel Btrfs fstab subvolumes (%1)</translation>
+        <translation>Btrfs-fstab-subvolumes van doel aankoppelen (%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>Bevestiging doel %1 van %2</translation>
+        <translation>Doel %1 aankoppelen van %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
@@ -4991,17 +4991,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4360"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
-        <translation>WEIGERING: pacman voor de vlucht stelt %1-pakketten voor (veiligheidslimiet: 1000).</translation>
+        <translation>WEIGERING: pacman Preflight stelt %1-pakketten voor (veiligheidslimiet: 1000).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4361"/>
         <source>REFUSED: pacman preflight reported repository, download or transaction integrity errors.</source>
-        <translation>WEIGERING: pacman voor de vlucht gemelde repository, download of transactie integriteit fouten.</translation>
+        <translation>WEIGERING: pacman Preflight gemelde repository, download of transactie integriteit fouten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4362"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
-        <translation>WEIGERING: pacman voor de vlucht stelt verwijderingen of onopgeloste afhankelijkheden voor.</translation>
+        <translation>WEIGERING: pacman Preflight stelt verwijderingen of onopgeloste afhankelijkheden voor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4363"/>
@@ -5471,7 +5471,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4468"/>
         <source>Root component: %1 (%2)</source>
-        <translation>Wortelcomponent: %1 (%2)</translation>
+        <translation>rootcomponent: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4469"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Doel /dev: privé beschrijfbare tmpfs bevolkt van de recovery host met een privé devpts op /dev/pts; de lopende host /dev en zijn ptys zijn niet gewijzigd of gelekt.</translation>
+        <translation>Doel /dev: private beschrijfbare tmpfs gevuld vanaf de herstelhost met een private devpts op /dev/pts; de lopende host-/dev en zijn pty&apos;s worden niet gewijzigd of gelekt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5876,7 +5876,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4563"/>
         <source>Target root mount: %1 (subvolume=%2)</source>
-        <translation>Doelwortelmount: %1 (subvolume=%2)</translation>
+        <translation>Doelrootmount: %1 (subvolume=%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4564"/>
@@ -6066,17 +6066,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4601"/>
         <source>Root: %1</source>
-        <translation>Wortel: %1</translation>
+        <translation>root: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4602"/>
         <source>Root filesystem: %1</source>
-        <translation>Beginbestandssysteem: %1</translation>
+        <translation>root-bestandssysteem: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4603"/>
         <source>Root fs: %1</source>
-        <translation>Wortel fs: %1</translation>
+        <translation>root fs: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4604"/>
@@ -6086,7 +6086,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4605"/>
         <source>Root subvolume: %1</source>
-        <translation>Wortelsubvolume: %1</translation>
+        <translation>rootsubvolume: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4606"/>
@@ -6121,7 +6121,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4618"/>
         <source>Arch pacman full transaction preflight</source>
-        <translation>Arch pacman volledige transactie voorafgaand aan de vlucht</translation>
+        <translation>Arch pacman volledige transactie Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4619"/>
@@ -6744,7 +6744,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4760"/>
         <source>Preflight for the user-supplied driver package: %1.</source>
-        <translation>Voorvlucht voor het door de gebruiker geleverde stuurprogrammapakket: %1.</translation>
+        <translation>VoorPreflight voor het door de gebruiker geleverde stuurprogrammapakket: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4761"/>
@@ -7382,7 +7382,7 @@ Reorder the boot menu to:
 
 The first entry becomes the boot default (on GRUB_DEFAULT=saved systems the saved default is updated to it; where the firmware/UKI boots first, the reorder governs the GRUB menu only). The verified helper re-checks the menu, writes it and restores the previous configuration on any mismatch.</source>
         <translation>%1 disk: %2
-Wortel: %3
+root: %3
 
 Opstartmenu herschikken naar:
 %4
@@ -7989,11 +7989,11 @@ Bekijk de Logs voor het resultaat.</translation>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>De volgende wijzigingen worden geënsceneerd en worden van kracht bij de volgende herstart:
+        <translation>De volgende wijzigingen zijn klaargezet en worden van kracht bij de volgende herstart:
 
 %1
 
-Gebruik Reboot Now om onmiddellijk opnieuw op te starten, of later om handmatig te blijven werken en opnieuw op te starten.</translation>
+Gebruik Nu herstarten om onmiddellijk opnieuw op te starten, of Later om door te werken en handmatig opnieuw op te starten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39452"/>
@@ -8064,7 +8064,7 @@ Gebruik Reboot Now om onmiddellijk opnieuw op te starten, of later om handmatig 
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>De alleen-lezen controleren gevonden bestandssysteem fouten in de %1. Selecteer de te repareren apparaten en de te gebruiken modus. Elke reparatie loopt apart nadat de helper zijn scope, mount-state en gereedschap voor vluchten herhaalt.</translation>
+        <translation>De alleen-lezen controleren gevonden bestandssysteem fouten in de %1. Selecteer de te repareren apparaten en de te gebruiken modus. Elke reparatie loopt apart nadat de helper zijn scope, mount-state en gereedschap voor Preflighten herhaalt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -9450,7 +9450,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>Doe de alleen-lezen veiligheidsvoorvlucht.</translation>
+        <translation>Doe de alleen-lezen veiligheidsvoorPreflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37570"/>
@@ -11154,7 +11154,7 @@ Root: %2
 
 Boot Bitch will identify the host ESP, restore/ensure the verified %3, and place it first in BootOrder. The fallback/recovery route and every other firmware entry stay bootable and are never deleted.</source>
         <translation>Hostdisk: %1
-Wortel: %2
+root: %2
 
 Boot Bitch zal de host ESP identificeren, de geverifieerde %3 herstellen/verzekeren en eerst in BootOrder plaatsen. De terugval/herstel route en elke andere firmware ingang blijven opstartbaar en worden nooit verwijderd.</translation>
     </message>
@@ -11165,7 +11165,7 @@ Root: %2
 
 Boot Bitch will identify the running host&apos;s boot configuration, restore/ensure the verified %3, and select it as the default. Every other boot entry stays bootable and is never deleted.</source>
         <translation>Hostdisk: %1
-Wortel: %2
+root: %2
 
 Boot Bitch zal de opstartconfiguratie van de draaiende host identificeren, de geverifieerde %3 herstellen/verzekeren en als standaard selecteren. Elke andere boot entry blijft opstartbaar en wordt nooit verwijderd.</translation>
     </message>
@@ -13211,7 +13211,7 @@ Geen snapshot of doelbestand is gewijzigd.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22128"/>
         <source>Preflight /home rollback %1</source>
-        <translation>Voor de vlucht /home rollback %1</translation>
+        <translation>Voor de Preflight /home rollback %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22139"/>
@@ -13226,7 +13226,7 @@ Geen snapshot of doelbestand is gewijzigd.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22143"/>
         <source>Home rollback preflight failed</source>
-        <translation>Thuis-rollback voorvlucht is mislukt</translation>
+        <translation>Thuis-rollback voorPreflight is mislukt</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22143"/>
@@ -15053,7 +15053,7 @@ Root: %3
 
 Each change runs through the verified helper, which re-checks the entry, writes it, reads it back and restores the previous state on any mismatch.</source>
         <translation>%1 disk: %2
-Wortel: %3
+root: %3
 
 %4
 
@@ -15745,7 +15745,7 @@ In afwachting van veranderingen werden gehouden zodat u kunt opnieuw proberen. V
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>Always preflight</source>
-        <translation>Altijd voor de vlucht</translation>
+        <translation>Altijd Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36779"/>
@@ -15772,7 +15772,7 @@ In afwachting van veranderingen werden gehouden zodat u kunt opnieuw proberen. V
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Controleer de lopende host of geselecteerde reparatie systeem mounts, bestandssysteem metadata, opstartbestanden, mapper consistentie en afhankelijkheid gereed voordat een reparatie actie. Dit is een onafhankelijke veiligheidsvoorvlucht in plaats van een optionele Full Repair fase.</translation>
+        <translation>Controleer de lopende host of geselecteerde reparatie systeem mounts, bestandssysteem metadata, opstartbestanden, mapper consistentie en afhankelijkheid gereed voordat een reparatie actie. Dit is een onafhankelijke veiligheidsvoorPreflight in plaats van een optionele Full Repair fase.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15782,7 +15782,7 @@ In afwachting van veranderingen werden gehouden zodat u kunt opnieuw proberen. V
     <message>
         <location filename="../src/MainWindow.cpp" line="37239"/>
         <source>Full Repair: automatic safety preflight</source>
-        <translation>Volledige reparatie: automatische veiligheid voor de vlucht</translation>
+        <translation>Volledige reparatie: automatische veiligheid Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
@@ -15882,7 +15882,7 @@ In afwachting van veranderingen werden gehouden zodat u kunt opnieuw proberen. V
     <message>
         <location filename="../src/MainWindow.cpp" line="37403"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regenereer het GRUB-menu/configuratie van de lopende host of het geselecteerde reparatiesysteem na de verplichte veiligheidsvoorvlucht. Debian/Ubuntu gebruikt update-grub; Arch en Alpine gebruiken grub-mkconfig met een geïsoleerde trial output, een entry-bewaarbewaker en een terugrol wanneer een vorige menu-invoer verloren zou gaan. Dit installeer EFI laderbestanden niet opnieuw; gebruik EFI / UKI bootloader wanneer de firmware lader zelf gerepareerd moet worden.</translation>
+        <translation>Regenereer het GRUB-menu/configuratie van de lopende host of het geselecteerde reparatiesysteem na de verplichte veiligheidsvoorPreflight. Debian/Ubuntu gebruikt update-grub; Arch en Alpine gebruiken grub-mkconfig met een geïsoleerde trial output, een entry-bewaarbewaker en een terugrol wanneer een vorige menu-invoer verloren zou gaan. Dit installeer EFI laderbestanden niet opnieuw; gebruik EFI / UKI bootloader wanneer de firmware lader zelf gerepareerd moet worden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37405"/>
@@ -16387,7 +16387,7 @@ De running host wordt onafhankelijk opnieuw gecontroleerd en geweigerd door de b
     <message>
         <location filename="../src/MainWindow.cpp" line="39166"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
-        <translation>Voer de distributie-specifieke transactie voorafgaand aan de vlucht uit en kies vervolgens een veilige upgrade voor de %1</translation>
+        <translation>Voer de distributie-specifieke transactie Preflight uit en kies vervolgens een veilige upgrade voor de %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39188"/>

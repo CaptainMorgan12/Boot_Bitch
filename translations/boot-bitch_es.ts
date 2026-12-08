@@ -1957,7 +1957,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4547"/>
         <source>The systemd getty Num Lock drop-in was written (the console-stage fallback).</source>
-        <translation>La gota de bloqueo de número systemd fue escrita (el retroceso en el escenario de la consola).</translation>
+        <translation>La gota de bloqueo de número systemd fue escrita (el retroceso en el etapa de la consola).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3653"/>
@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>La confirmación fue rechazada o programada; el escenario se saltó y no se cambiaron paquetes.</translation>
+        <translation>La confirmación fue rechazada o programada; el etapa se saltó y no se cambiaron paquetes.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -4951,7 +4951,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4352"/>
         <source>Package backend %1 did not report a change status; treating the stage as changed.</source>
-        <translation>Paquete backend %1 no reportó un estado de cambio; tratar el escenario como cambiado.</translation>
+        <translation>Paquete backend %1 no reportó un estado de cambio; tratar el etapa como cambiado.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4353"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Target /dev: tmpfs privados rotables pobladas del host de recuperación con un devpts privado en /dev/pts; el host en funcionamiento /dev y sus ptys no son modificados o filtrados.</translation>
+        <translation>Target /dev: tmpfs privados rotables llenadas del host de recuperación con un devpts privado en /dev/pts; el host en funcionamiento /dev y sus ptys no son modificados o filtrados.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -6408,7 +6408,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4679"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
-        <translation>Etapa de conmutación de paquetes %1 (%2): la confirmación se redujo o se dio tiempo; el escenario se saltó y el plan continúa</translation>
+        <translation>Etapa de conmutación de paquetes %1 (%2): la confirmación se redujo o se dio tiempo; el etapa se saltó y el plan continúa</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4680"/>
@@ -8674,7 +8674,7 @@ Use Reboot Ahora para reiniciar inmediatamente, o más tarde para seguir trabaja
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>una solicitud instantánea de inventario para este alcance ya está en vuelo.</translation>
+        <translation>una solicitud instantánea de inventario para este alcance ya está en curso.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20667"/>
@@ -14910,7 +14910,7 @@ La salida del ayudante lleva HOME ROLLBACK CANCEL RECOVERY y cualquier línea cr
     <message>
         <location filename="../src/MainWindow.cpp" line="9920"/>
         <source>No repair target committed; rows are inspection-only until Select Target.</source>
-        <translation>No hay objetivo de reparación comprometido; las filas son sólo inspección hasta Select Target.</translation>
+        <translation>No hay objetivo de reparación confirmado; las filas son sólo inspección hasta Select Target.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9993"/>
@@ -15655,12 +15655,12 @@ Se guardaron cambios pendientes para que puedas volver a entrar. La salida compl
     <message>
         <location filename="../src/MainWindow.cpp" line="34811"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
-        <translation>La caída del componente raíz se negó: componente resuelto %1 respalda el sistema de funcionamiento protegido; mantener %2 como el componente comprometido.</translation>
+        <translation>La caída del componente raíz se negó: componente resuelto %1 respalda el sistema de funcionamiento protegido; mantener %2 como el componente confirmado.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34821"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
-        <translation>Rechazo del componente de raíz: componente resuelto %1 no es provable en el mismo dispositivo de nivel superior que %2; mantener %2 como el componente comprometido.</translation>
+        <translation>Rechazo del componente de raíz: componente resuelto %1 no es provable en el mismo dispositivo de nivel superior que %2; mantener %2 como el componente confirmado.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34830"/>
@@ -15802,7 +15802,7 @@ Se guardaron cambios pendientes para que puedas volver a entrar. La salida compl
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>Always preflight</source>
-        <translation>Siempre antes del vuelo</translation>
+        <translation>Siempre Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36779"/>

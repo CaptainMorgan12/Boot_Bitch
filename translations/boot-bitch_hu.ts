@@ -654,7 +654,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3364"/>
         <source>akmods preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>A akmods előrepülése nem talált építményfát a telepített %1 kernel számára; telepítse a hozzá tartozó kernel-devel csomagokat és próbálja újra.</translation>
+        <translation>A akmods előPreflight nem talált építményfát a telepített %1 kernel számára; telepítse a hozzá tartozó kernel-devel csomagokat és próbálja újra.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3368"/>
@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>A visszaigazolást elutasították vagy időzítették; a színpad kimaradt, és a csomagok nem változtak.</translation>
+        <translation>A visszaigazolást elutasították vagy időzítették; a szakasz kimaradt, és a csomagok nem változtak.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -2312,7 +2312,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3722"/>
         <source>The simulated preflight refused the user-supplied package %1 (%2); no install was attempted.</source>
-        <translation>A szimulált előrepülés elutasította a %1 (%2) felhasználóval ellátott csomagot; nem kísérelt meg telepíteni.</translation>
+        <translation>A szimulált Preflight elutasította a %1 (%2) felhasználóval ellátott csomagot; nem kísérelt meg telepíteni.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3723"/>
@@ -2527,7 +2527,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3828"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods repülés előtt: fejlécek / építmény fa jelen %1</translation>
+        <translation>akmods Preflight: fejlécek / építmény fa jelen %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3829"/>
@@ -2542,7 +2542,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3831"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms repülés előtt: fejléc / fa a %1 számára</translation>
+        <translation>akms Preflight: fejléc / fa a %1 számára</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3832"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Alpine apk repülés előtt: %1</translation>
+        <translation>Alpine apk Preflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -2822,7 +2822,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3887"/>
         <source>Arch GRUB layout detected; applying the guarded conventional EFI reinstall after initramfs preflight.</source>
-        <translation>Arch GRUB elrendezés észlelve; az őrzött hagyományos EFI újratelepítés alkalmazása a initramfs repülés előtt.</translation>
+        <translation>Arch GRUB elrendezés észlelve; az őrzött hagyományos EFI újratelepítés alkalmazása a initramfs Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3888"/>
@@ -3058,7 +3058,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>DKMS repülés előtti korrekció: építmény fa most jelen %1</translation>
+        <translation>DKMS Preflighti korrekció: építmény fa most jelen %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3936"/>
@@ -3070,7 +3070,7 @@
         <location filename="../src/MainWindow.cpp" line="3938"/>
         <location filename="../src/MainWindow.cpp" line="3939"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>DKMS repülés előtt: fejléc / építmény fa jelen %1</translation>
+        <translation>DKMS Preflight: fejléc / építmény fa jelen %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3940"/>
@@ -3080,17 +3080,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3941"/>
         <source>KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.</source>
-        <translation>ISSUE: DKMS jelentett hiányzó kernel fejlécek; újra-futó fejléc repülés előtt / korrekció egyszer.</translation>
+        <translation>ISSUE: DKMS jelentett hiányzó kernel fejlécek; újra-futó fejléc Preflight / korrekció egyszer.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
         <source>DKMS preflight: missing headers for %1; repository package %2 is available.</source>
-        <translation>DKMS előrepülés: hiányzó fejlécek a %1-hez; %2 tároló csomag áll rendelkezésre.</translation>
+        <translation>DKMS Preflight: hiányzó fejlécek a %1-hez; %2 tároló csomag áll rendelkezésre.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3943"/>
         <source>WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.</source>
-        <translation>FIGYELEM: A DKMS előrepülése nem talált fa építést a %1-hez és a %2 nem érhető el a konfigurált adattárakból.</translation>
+        <translation>FIGYELEM: A DKMS előPreflight nem talált fa építést a %1-hez és a %2 nem érhető el a konfigurált adattárakból.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3944"/>
@@ -3115,7 +3115,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3948"/>
         <source>DKMS preflight: no modules are registered to rebuild; nothing to do.</source>
-        <translation>dkms előrepülés: nincs regisztráció az újjáépítéshez; nincs mit tenni.</translation>
+        <translation>dkms Preflight: nincs regisztráció az újjáépítéshez; nincs mit tenni.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3949"/>
@@ -3240,7 +3240,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3975"/>
         <source>PASS: %1 ExecStart is present for headless preflight: %2</source>
-        <translation>PASS: %1 Execution Start van jelen fej nélküli repülés előtt: %2</translation>
+        <translation>PASS: %1 Execution Start van jelen fej nélküli Preflight: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3976"/>
@@ -3250,7 +3250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3977"/>
         <source>PASS: %1 command present for headless preflight: %2</source>
-        <translation>PASS: %1 parancs jelen fej nélküli repülés előtt: %2</translation>
+        <translation>PASS: %1 parancs jelen fej nélküli Preflight: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3978"/>
@@ -3625,7 +3625,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4072"/>
         <source>dracut preflight version: %1</source>
-        <translation>dracut repülés előtti változat: %1</translation>
+        <translation>dracut Preflighti változat: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4073"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>Alpine EFI-stub javítás csak repülés előtt: PASS (%1, %2)</translation>
+        <translation>Alpine EFI-stub javítás csak Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -4100,7 +4100,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4167"/>
         <source>Using grub-mkconfig with an isolated output path for preflight.</source>
-        <translation>A grub-mkconfig-et az előrepüléshez elkülönített kimeneti pályával használjuk.</translation>
+        <translation>A grub-mkconfig-et az Preflighthez elkülönített kimeneti pályával használjuk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4169"/>
@@ -4325,7 +4325,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Native running-host repair preflight: PASS</source>
-        <translation>Native running-host javítás repülés előtt: PASS</translation>
+        <translation>Native running-host javítás Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
@@ -4656,7 +4656,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4287"/>
         <source>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Host TUXEDO UKI csak repülés előtt: PASS (%1, %2)</translation>
+        <translation>Host TUXEDO UKI csak Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4288"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>Kötelező repülés előtti biztonság: PASS</translation>
+        <translation>Kötelező Preflighti biztonság: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -4886,17 +4886,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>A %1 szerelési cél a %2-ből (%3)</translation>
+        <translation>A(z) %1 cél csatlakoztatása innen: %2 (%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
-        <translation>Szerelési cél Btrfs fstab résztérfogat (%1)</translation>
+        <translation>Cél Btrfs fstab résztérfogatok csatlakoztatása (%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>A %1 szerelési cél a %2-ből</translation>
+        <translation>A(z) %1 cél csatlakoztatása innen: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
@@ -4951,7 +4951,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4352"/>
         <source>Package backend %1 did not report a change status; treating the stage as changed.</source>
-        <translation>A %1 csomag nem jelentett változást; a színpadot változásként kezelte.</translation>
+        <translation>A %1 csomag nem jelentett változást; a szakaszot változásként kezelte.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4353"/>
@@ -4986,12 +4986,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4359"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
-        <translation>PASS: Arch pacman tranzakció repülés előtt megszűnt eltávolítás nélkül.</translation>
+        <translation>PASS: Arch pacman tranzakció Preflight megszűnt eltávolítás nélkül.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4360"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
-        <translation>Visszautasítva: a pacman repülés előtt %1 csomagokat javasol (biztonsági határérték: 1000).</translation>
+        <translation>Visszautasítva: a pacman Preflight %1 csomagokat javasol (biztonsági határérték: 1000).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4361"/>
@@ -5001,12 +5001,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4362"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
-        <translation>ELutasítva: A pacman repülés előtti repülése eltávolítást vagy megoldatlan függőséget javasol.</translation>
+        <translation>ELutasítva: A pacman Preflighti Preflight eltávolítást vagy megoldatlan függőséget javasol.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4363"/>
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
-        <translation>A %1 alatt készített Arch pacman tranzakció homokozója; a célcsomag adatbázis nem használható a repülés előtt.</translation>
+        <translation>A %1 alatt készített Arch pacman tranzakció homokozója; a célcsomag adatbázis nem használható a Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4364"/>
@@ -5266,12 +5266,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4420"/>
         <source>Rollback preflight: snapshot fstab expects root subvolume &apos;%1&apos;, but transactional rollback promotes the selected snapshot to @.</source>
-        <translation>Gördülés előtti repülés: pillanatfelvétel fstab elvárja a gyökér részkötet &quot;%1&quot;, de tranzakciós tekercs elősegíti a kiválasztott pillanatfelvétel @.</translation>
+        <translation>Gördülés Preflight: pillanatfelvétel fstab elvárja a gyökér részkötet &quot;%1&quot;, de tranzakciós tekercs elősegíti a kiválasztott pillanatfelvétel @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4421"/>
         <source>Rollback preflight: snapshot / fstab source cannot be resolved: %1</source>
-        <translation>Gördülés előtti repülés: pillanatfelvétel / fstab forrás nem oldható meg: %1</translation>
+        <translation>Gördülés Preflight: pillanatfelvétel / fstab forrás nem oldható meg: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4422"/>
@@ -5281,7 +5281,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4423"/>
         <source>Rollback preflight: snapshot / fstab source resolves to %1 rather than selected root %2.</source>
-        <translation>Gördülés előtti repülés: pillanatfelvétel / fstab forrás %1 helyett a kiválasztott gyökér %2.</translation>
+        <translation>Gördülés Preflight: pillanatfelvétel / fstab forrás %1 helyett a kiválasztott gyökér %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4425"/>
@@ -5501,7 +5501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4476"/>
         <source>rpm preflight version: %1</source>
-        <translation>rpm repülés előtti változat: %1</translation>
+        <translation>rpm Preflighti változat: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4477"/>
@@ -5526,7 +5526,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4481"/>
         <source>SELinux enforcement: %1</source>
-        <translation>SELWEND REPÜLÉS: %1</translation>
+        <translation>SELinux érvényesítés: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4482"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Cél /dev: privát írható tmpfs, amely a /dev / pts-nél egy privát szövegrésszel van benépesítve; a futó host /dev és ptys nem módosult vagy kiszivárgott.</translation>
+        <translation>Cél /dev: privát írható tmpfs, amely a helyreállítási gazdagépről privát devpts-szel van feltöltve a /dev/pts-nél; a futó gazdagép /dev-je és pty-i nem módosulnak és nem szivárognak.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5926,7 +5926,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4573"/>
         <source>TUXEDO UKI LUKS guard preflight: luks_uuid=%1 findmnt=%2</source>
-        <translation>TUXEDO UKI LUKS õr repülés előtt: luks _ uuid = %1 findmnt = %2</translation>
+        <translation>TUXEDO UKI LUKS õr Preflight: luks _ uuid = %1 findmnt = %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4574"/>
@@ -5966,12 +5966,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4581"/>
         <source>UKI preflight: current embedded kernel=%1; target newest kernel=%2</source>
-        <translation>UKI előrepülés: aktuális beágyazott kernel = %1; a cél legújabb kernel = %2</translation>
+        <translation>UKI Preflight: aktuális beágyazott kernel = %1; a cél legújabb kernel = %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4582"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
-        <translation>PASS: TUXEDO UKI repülés előtti előfeltételek teljesülnek.</translation>
+        <translation>PASS: TUXEDO UKI Preflighti előfeltételek teljesülnek.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4583"/>
@@ -5981,7 +5981,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
-        <translation>TUXEDO UKI javítás csak repülés előtt: PASS (%1, %2)</translation>
+        <translation>TUXEDO UKI javítás csak Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
@@ -6121,7 +6121,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4618"/>
         <source>Arch pacman full transaction preflight</source>
-        <translation>Arch pacman teljes tranzakció repülés előtt</translation>
+        <translation>Arch pacman teljes tranzakció Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4619"/>
@@ -6408,7 +6408,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4679"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
-        <translation>Csomagolási fázis %1 (%2): visszaigazolás elutasítva vagy időzítve; a színpad kimaradt és a terv folytatódik</translation>
+        <translation>Csomagolási fázis %1 (%2): visszaigazolás elutasítva vagy időzítve; a szakasz kimaradt és a terv folytatódik</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4680"/>
@@ -7560,7 +7560,7 @@ A megrendezett nézeteit megtartották, hogy újra próbálkozhasson. Teljes kim
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>A kiválasztott pillanatfelvétel nem ment át a tranzakciós visszaforduláson repülés előtt. Nem került sor visszavonásra.
+        <translation>A kiválasztott pillanatfelvétel nem ment át a tranzakciós visszaforduláson Preflight. Nem került sor visszavonásra.
 
 Nézd át a naplót.</translation>
     </message>
@@ -7569,7 +7569,7 @@ Nézd át a naplót.</translation>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>A kiválasztott pillanatfelvétel nem ment át a futás- host guruláson repülés előtt. Nem került sor visszavonásra.
+        <translation>A kiválasztott pillanatfelvétel nem ment át a futás- host guruláson Preflight. Nem került sor visszavonásra.
 
 Nézd át a naplót.</translation>
     </message>
@@ -7688,7 +7688,7 @@ Nézd át a naplót.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22937"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
-        <translation>A futtatás-host visszaállítás nem sikerült a repülés előtt; a gazdatest adatai nem változtak. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
+        <translation>A futtatás-host visszaállítás nem sikerült a Preflight; a gazdatest adatai nem változtak. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
@@ -8833,7 +8833,7 @@ A /home visszaállítást bármikor visszavonhatja a Snapshots lapon (Mégse).</
     <message>
         <location filename="../src/MainWindow.cpp" line="22935"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
-        <translation>Running-host pillanatfelvétel %1 visszaállítás repülés előtt nem sikerült; a gazdatest adatai nem változtak.</translation>
+        <translation>Running-host pillanatfelvétel %1 visszaállítás Preflight nem sikerült; a gazdatest adatai nem változtak.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22944"/>
@@ -9003,7 +9003,7 @@ A /home visszaállítást bármikor visszavonhatja a Snapshots lapon (Mégse).</
     <message>
         <location filename="../src/MainWindow.cpp" line="26605"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
-        <translation>Futtatni futtatás-host diagnosztika host karbantartás, hogy benépesítse ezt a táblát.</translation>
+        <translation>Futtatni futtatás-host diagnosztika host karbantartás, hogy feltöltse ezt a táblát.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26609"/>
@@ -9013,7 +9013,7 @@ A /home visszaállítást bármikor visszavonhatja a Snapshots lapon (Mégse).</
     <message>
         <location filename="../src/MainWindow.cpp" line="26616"/>
         <source>Run read-only target diagnostics to populate this table.</source>
-        <translation>Futtasd le az egyetlen célpont diagnosztikát, hogy benépesítsd ezt az asztalt.</translation>
+        <translation>Futtasd le az egyetlen célpont diagnosztikát, hogy feltöltsd ezt az asztalt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26637"/>
@@ -9397,7 +9397,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>Futtasd le a biztonsági rendszert repülés előtt.</translation>
+        <translation>Futtasd le a biztonsági rendszert Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37570"/>
@@ -9482,7 +9482,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="3366"/>
         <source>akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.</source>
-        <translation>AKMS előrepülés nem talált építmény fa telepített kernel %1; telepítse a megfelelő %2 fejléc csomag (vagy boot egy kernel, amely megfelel a telepített fejlécek) és próbálja újra.</translation>
+        <translation>AKMS Preflight nem talált építmény fa telepített kernel %1; telepítse a megfelelő %2 fejléc csomag (vagy boot egy kernel, amely megfelel a telepített fejlécek) és próbálja újra.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3367"/>
@@ -9908,7 +9908,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9991"/>
         <source>Mounts:</source>
-        <translation>Összeg:</translation>
+        <translation>Csatlakoztatások:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9992"/>
@@ -11789,7 +11789,7 @@ Nem módosítottak pillanatképet vagy célfájlt.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21902"/>
         <source>Rollback preflight failed</source>
-        <translation>A gurulás előtti repülés sikertelen</translation>
+        <translation>A gurulás Preflight sikertelen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21919"/>
@@ -11884,7 +11884,7 @@ Csak akkor folytassa, ha ki akarja cserélni a beállított hátteret.</translat
     <message>
         <location filename="../src/MainWindow.cpp" line="22939"/>
         <source>Host rollback preflight failed</source>
-        <translation>A visszaváltás nem sikerült a repülés előtt</translation>
+        <translation>A visszaváltás nem sikerült a Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22956"/>
@@ -13216,12 +13216,12 @@ Az elõzõ gyökeret a visszafordítási pont és a bakancsköteg a kibékülés
     <message>
         <location filename="../src/MainWindow.cpp" line="22139"/>
         <source>Home snapshot %1 rollback preflight failed; no data was changed.</source>
-        <translation>Az otthoni felvétel %1 gurulás repülés előtt nem sikerült; az adatok nem változtak.</translation>
+        <translation>Az otthoni felvétel %1 gurulás Preflight nem sikerült; az adatok nem változtak.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22141"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
-        <translation>A /home gurulás nem sikerült a repülés előtt; az adatok nem változtak. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
+        <translation>A /home gurulás nem sikerült a Preflight; az adatok nem változtak. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22143"/>
@@ -13757,7 +13757,7 @@ A tartósított pre- rollback gyökér visszaállt, mint az alapértelmezett gy�
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>A beállított céltábla már nincs megállítva, az állott zászlót törölték.</translation>
+        <translation>A beállított cél már nincs megállítva, az állott zászlót törölték.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
@@ -14671,14 +14671,14 @@ A helper output hordozza HOME _ ROLLBACK _ CANCEL _ RESION és minden kritikus v
         <location filename="../src/MainWindow.cpp" line="29942"/>
         <location filename="../src/MainWindow.cpp" line="29956"/>
         <source>see the %1 stage line</source>
-        <translation>lásd a %1 színpadi vonalat</translation>
+        <translation>lásd a %1 szakaszi vonalat</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29928"/>
         <location filename="../src/MainWindow.cpp" line="29943"/>
         <location filename="../src/MainWindow.cpp" line="29957"/>
         <source>see the stage lines for %1</source>
-        <translation>lásd a %1 színpadi vonalait</translation>
+        <translation>lásd a %1 szakaszi vonalait</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29929"/>
@@ -15740,7 +15740,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>Always preflight</source>
-        <translation>Mindig repülés előtt</translation>
+        <translation>Mindig Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36779"/>
@@ -15767,7 +15767,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Ellenőrizzék a futtató host vagy a kiválasztott javítási rendszer talp, fájlrendszer metaadatok, boot fájlok, térkép konzisztencia és függőségi készség előtt bármilyen javítási művelet. Ez egy független biztonsági repülés előtt, nem egy opcionális teljes javítási szakasz.</translation>
+        <translation>Ellenőrizzék a futtató host vagy a kiválasztott javítási rendszer talp, fájlrendszer metaadatok, boot fájlok, térkép konzisztencia és függőségi készség előtt bármilyen javítási művelet. Ez egy független biztonsági Preflight, nem egy opcionális teljes javítási szakasz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15777,7 +15777,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="37239"/>
         <source>Full Repair: automatic safety preflight</source>
-        <translation>Teljes javítás: automatikus biztonság repülés előtt</translation>
+        <translation>Teljes javítás: automatikus biztonság Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
@@ -15807,7 +15807,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
-        <translation>Javítási csomag függések a futó host vagy kiválasztott javítási rendszer után kötelező biztonsági repülés. Debian / Ubuntu használ APT; Arch használ egy homokozó- preferált teljes pacman tranzakció; Alpine használ apk fix egy szimuláció először. Ez a térkép közvetlenül a Beállítások → Javítás törött csomag függések.</translation>
+        <translation>Javítási csomag függések a futó host vagy kiválasztott javítási rendszer után kötelező biztonsági Preflight. Debian / Ubuntu használ APT; Arch használ egy homokozó- preferált teljes pacman tranzakció; Alpine használ apk fix egy szimuláció először. Ez a térkép közvetlenül a Beállítások → Javítás törött csomag függések.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37252"/>
@@ -15877,7 +15877,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="37403"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regenerálja a futtató gazdatestet vagy a kiválasztott javítórendszer GRUB menüjét / konfigurációját a kötelező repülés előtt. A Debian / Ubuntu update-grub-et használ; az Arch és az Alpine grub-mkconfig-et egy elszigetelt kísérleti kimenetel, egy entry-conservation guard és egy tekercs segítségével, amikor egy korábbi menübejegyzés elveszne. Ez nem telepíti újra a EFI betöltő fájlokat; használja a EFI / UKI bootloader-t, ha a firmware betöltő javításra szorul.</translation>
+        <translation>Regenerálja a futtató gazdatestet vagy a kiválasztott javítórendszer GRUB menüjét / konfigurációját a kötelező Preflight. A Debian / Ubuntu update-grub-et használ; az Arch és az Alpine grub-mkconfig-et egy elszigetelt kísérleti kimenetel, egy entry-conservation guard és egy tekercs segítségével, amikor egy korábbi menübejegyzés elveszne. Ez nem telepíti újra a EFI betöltő fájlokat; használja a EFI / UKI bootloader-t, ha a firmware betöltő javításra szorul.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37405"/>
@@ -15887,7 +15887,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
-        <translation>Regenerálja a futtató gazdatestet vagy a kiválasztott javítórendszer extlinux bootloader konfigurációját a kötelező biztonsági repülés után. Az észlelt syslinux / extlinux backend update-extlinux-ot használ egy entry-conservation védővel és egy boot-result mentéssel; a meglévő boot bejegyzéseket soha nem ejtik. Ez csak a konfigurációt regenerálja, és nem telepíti újra a bootloader fájlokat.</translation>
+        <translation>Regenerálja a futtató gazdatestet vagy a kiválasztott javítórendszer extlinux bootloader konfigurációját a kötelező biztonsági Preflight után. Az észlelt syslinux / extlinux backend update-extlinux-ot használ egy entry-conservation védővel és egy boot-result mentéssel; a meglévő boot bejegyzéseket soha nem ejtik. Ez csak a konfigurációt regenerálja, és nem telepíti újra a bootloader fájlokat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37413"/>
@@ -16382,7 +16382,7 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
     <message>
         <location filename="../src/MainWindow.cpp" line="39166"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
-        <translation>Futtassa a disztribúció-specifikus tranzakció repülés előtt, majd válasszon egy biztonságos frissítést a %1</translation>
+        <translation>Futtassa a disztribúció-specifikus tranzakció Preflight, majd válasszon egy biztonságos frissítést a %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39188"/>
@@ -16616,7 +16616,7 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regenerálja a futtató gazdatestet vagy a kiválasztott javítórendszer GRUB2 konfigurációját (grub2- mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg a BLS bejegyzésekkel együtt) a kötelező biztonsági repülés előtt, egy belépővédő és egy hátvéd használatával, így nincs menü vagy BLS bejegyzés elveszett. Ha a csak boot-kód szonda megtalálja az MBR vagy BIOS boot partíciót, akkor ugyanez a szakasz egy őrzött grub2- install --target = i386- pc boot-code reinstall with backup and rollback; soha nem ír firmware NVRAM vagy visszaállítja a EFI betöltő fájlokat - használja a EFI / UKI bootloader-t, amikor magának a firmware betöltőnek szüksége van a javításra.</translation>
+        <translation>Regenerálja a futtató gazdatestet vagy a kiválasztott javítórendszer GRUB2 konfigurációját (grub2- mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg a BLS bejegyzésekkel együtt) a kötelező biztonsági Preflight, egy belépővédő és egy hátvéd használatával, így nincs menü vagy BLS bejegyzés elveszett. Ha a csak boot-kód szonda megtalálja az MBR vagy BIOS boot partíciót, akkor ugyanez a szakasz egy őrzött grub2- install --target = i386- pc boot-code reinstall with backup and rollback; soha nem ír firmware NVRAM vagy visszaállítja a EFI betöltő fájlokat - használja a EFI / UKI bootloader-t, amikor magának a firmware betöltőnek szüksége van a javításra.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>

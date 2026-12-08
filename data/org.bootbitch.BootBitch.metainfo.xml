@@ -320,9 +320,9 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="0.2.34" date="2026-12-04">
+    <release version="0.2.34" date="2026-12-08">
       <description>
-        <p>Planned scope for this development cycle: the interactive-repair confirmation consistency (the GPU and kernel menus), the deferred snapshot home-scope Enable and cancel verbs, the legacy missing-home walk-through port and its Qt3 translation fill, the remaining kernel and menu walls, the translation review set (the Arabic catalog, the home-snapshot compound sense, the single-word verdicts, legacy box titles), and the carried cleanup and coexistence items.</p>
+        <p>Every mutating interactive-repair menu action now asks one uniform confirmation before the first change with a raised prompt budget; the Snapshots tab completes the home-scope story (the Enable action, the Cancel verb, the create auto-enable and the hardened rollback paths); the missing-home accounts walk-through is ported to the Debian Etch edition; the boot-history diagnostic detects the freeze-signature class and the EFI boot-entries view re-points the saved entry with Make Default; Full Repair package stages stream their output live and mount releases peel stacked mounts until none remains; and the committed-target, commit-verb and rollback-family translations are corrected across all 23 catalogs.</p>
       </description>
     </release>
     <release version="0.2.33" date="2026-12-03">

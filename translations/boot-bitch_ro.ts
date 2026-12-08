@@ -2312,7 +2312,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3722"/>
         <source>The simulated preflight refused the user-supplied package %1 (%2); no install was attempted.</source>
-        <translation>Pre-zborul simulat a refuzat pachetul furnizat de utilizator %1 (%2); nu a fost încercată instalarea.</translation>
+        <translation>Pre-Preflightul simulat a refuzat pachetul furnizat de utilizator %1 (%2); nu a fost încercată instalarea.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3723"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Pre-zborul alpin apk: %1</translation>
+        <translation>Pre-Preflightul alpin apk: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
         <source>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Boot-stack Arch EFI citire numai înainte de zbor: PASS (%1, %2, id=%3)</translation>
+        <translation>Boot-stack Arch EFI citire numai Preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3891"/>
@@ -2877,7 +2877,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Motorul TUXEDO UKI numai înainte de zbor: PASS (%1, %2)</translation>
+        <translation>Motorul TUXEDO UKI numai Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
@@ -3058,7 +3058,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>Corecția dinaintea zborului DKMS: construiți arborele prezent pentru %1</translation>
+        <translation>Corecția dinaintea Preflightului DKMS: construiți arborele prezent pentru %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3936"/>
@@ -3080,7 +3080,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3941"/>
         <source>KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.</source>
-        <translation>CUNOAȘTERE: DKMS a raportat antetele lipsă de nucleu; re-running antet înainte de zbor / correcție o dată.</translation>
+        <translation>CUNOAȘTERE: DKMS a raportat antetele lipsă de nucleu; re-running antet Preflight / correcție o dată.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
@@ -3240,7 +3240,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3975"/>
         <source>PASS: %1 ExecStart is present for headless preflight: %2</source>
-        <translation>PASS: %1 ExecStart este prezent pentru pre-zbor fără cap: %2</translation>
+        <translation>PASS: %1 ExecStart este prezent pentru Preflight fără cap: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3976"/>
@@ -3250,7 +3250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3977"/>
         <source>PASS: %1 command present for headless preflight: %2</source>
-        <translation>PASS: comanda %1 prezent pentru pre-zbor fără cap: %2</translation>
+        <translation>PASS: comanda %1 prezent pentru Preflight fără cap: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3978"/>
@@ -3615,7 +3615,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4070"/>
         <source>dnf5 preflight version: %1</source>
-        <translation>dnf5 pref versiunea zborului: %1</translation>
+        <translation>dnf5 pref versiunea Preflightului: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4071"/>
@@ -3625,7 +3625,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4072"/>
         <source>dracut preflight version: %1</source>
-        <translation>Versiunea dinaintea zborului dracut: %1</translation>
+        <translation>Versiunea dinaintea Preflightului dracut: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4073"/>
@@ -3815,7 +3815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>EFI reparație citire numai înainte de zbor: PASS (%1, %2, id=%3)</translation>
+        <translation>EFI reparație citire numai Preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>EFI-tubul alpin de reparații de citire numai înainte de zbor: PASS (%1, %2)</translation>
+        <translation>EFI-tubul alpin de reparații de citire numai Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -4245,12 +4245,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4197"/>
         <source>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Hoste boot-stack Arch EFI citire-doar înainte de zbor: PASS (%1, %2, id=%3)</translation>
+        <translation>Hoste boot-stack Arch EFI citire-doar Preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Gazdă boot-stack TUXEDO UKI citire numai înainte de zbor: PASS (%1, %2)</translation>
+        <translation>Gazdă boot-stack TUXEDO UKI citire numai Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
@@ -4290,7 +4290,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4206"/>
         <source>Host EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Gazdă EFI citire numai înainte de zbor: PASS (%1, %2, id=%3)</translation>
+        <translation>Gazdă EFI citire numai Preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4207"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Gazdă EFI-tub de citire numai înainte de zbor: PASS (%1, %2)</translation>
+        <translation>Gazdă EFI-tub de citire numai Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -4656,7 +4656,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4287"/>
         <source>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Gazdă TUXEDO UKI citire numai înainte de zbor: PASS (%1, %2)</translation>
+        <translation>Gazdă TUXEDO UKI citire numai Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4288"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>Înaintea zborului de siguranță obligatoriu: PASS</translation>
+        <translation>Înaintea Preflightului de siguranță obligatoriu: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -5001,12 +5001,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4362"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
-        <translation>REFUZ: Pre-zborul pacman propune îndepărtarea sau dependențele nerezolvate.</translation>
+        <translation>REFUZ: Pre-Preflightul pacman propune îndepărtarea sau dependențele nerezolvate.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4363"/>
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
-        <translation>Arch pacman tranzaction sandbox pregătit în cadrul %1; baza de date a pachetelor țintă nu va fi utilizată pentru pre-zbor.</translation>
+        <translation>Arch pacman tranzaction sandbox pregătit în cadrul %1; baza de date a pachetelor țintă nu va fi utilizată pentru Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4364"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Target /dev: tmpfs private scrise populate de la gazda de recuperare cu un devpts privat la /dev/pts; gazda /dev rulează și ptys sale nu sunt modificate sau scurgeri.</translation>
+        <translation>Target /dev: tmpfs private scrise umplute de la gazda de recuperare cu un devpts privat la /dev/pts; gazda /dev rulează și ptys sale nu sunt modificate sau scurgeri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5971,7 +5971,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4582"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
-        <translation>PASS: sunt îndeplinite condițiile prealabile de zbor TUXEDO UKI.</translation>
+        <translation>PASS: sunt îndeplinite condițiile prealabile de Preflight TUXEDO UKI.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4583"/>
@@ -5981,7 +5981,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
-        <translation>TUXEDO UKI reparație citire numai înainte de zbor: PASS (%1, %2)</translation>
+        <translation>TUXEDO UKI reparație citire numai Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
@@ -6121,7 +6121,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4618"/>
         <source>Arch pacman full transaction preflight</source>
-        <translation>Arch pacman înainte de zbor tranzacție completă</translation>
+        <translation>Arch pacman Preflight tranzacție completă</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4619"/>
@@ -7989,7 +7989,7 @@ Revizuiți jurnalele pentru rezultat.</translation>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Următoarele modificări sunt puse în scenă și intră în vigoare la următoarea repornire:
+        <translation>Următoarele modificări sunt pregătite și intră în vigoare la următoarea repornire:
 
 %1
 
@@ -8674,7 +8674,7 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>o cerere de inventar instantanee pentru acest domeniu de aplicare este deja în zbor.</translation>
+        <translation>o cerere de inventar instantanee pentru acest domeniu de aplicare este deja în desfășurare.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20667"/>
@@ -9397,7 +9397,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>Rulați înainte de zbor de siguranță numai citire.</translation>
+        <translation>Rulați Preflight de siguranță numai citire.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37570"/>
@@ -13233,7 +13233,7 @@ Rădăcina anterioară este păstrată ca punct de anulare al rollback-ului, iar
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>Imaginile selectate de acasă nu au trecut de pre-zborul /home. Nu s-a făcut nici o întoarcere.
+        <translation>Imaginile selectate de acasă nu au trecut de Preflightul /home. Nu s-a făcut nici o întoarcere.
 
 Revizuiți jurnalele pentru rezultat.</translation>
     </message>
@@ -14678,7 +14678,7 @@ Ieșirea ajutorului conține HOME_ROLLBACK_CANCEL_RECOVERY și orice linii CRITI
         <location filename="../src/MainWindow.cpp" line="29943"/>
         <location filename="../src/MainWindow.cpp" line="29957"/>
         <source>see the stage lines for %1</source>
-        <translation>a se vedea liniile de scenă pentru %1</translation>
+        <translation>a se vedea liniile de etapă pentru %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29929"/>
@@ -15745,7 +15745,7 @@ Până la schimbări au fost păstrate astfel încât să puteți încerca din n
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>Always preflight</source>
-        <translation>Întotdeauna înainte de zbor</translation>
+        <translation>Întotdeauna Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36779"/>
@@ -15772,7 +15772,7 @@ Până la schimbări au fost păstrate astfel încât să puteți încerca din n
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Verificați monturile gazdei de funcționare sau ale sistemului de reparații selectat, metadatele sistemului de fișiere, fișierele de boot, consistența mapperului și disponibilitatea dependenței înainte de orice acțiune de reparații. Acesta este mai degrabă un zbor independent de siguranță decât o etapă opțională de reparații complete.</translation>
+        <translation>Verificați monturile gazdei de funcționare sau ale sistemului de reparații selectat, metadatele sistemului de fișiere, fișierele de boot, consistența mapperului și disponibilitatea dependenței înainte de orice acțiune de reparații. Acesta este mai degrabă un Preflight independent de siguranță decât o etapă opțională de reparații complete.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15782,7 +15782,7 @@ Până la schimbări au fost păstrate astfel încât să puteți încerca din n
     <message>
         <location filename="../src/MainWindow.cpp" line="37239"/>
         <source>Full Repair: automatic safety preflight</source>
-        <translation>Reparație completă: pre-zbor automat de siguranță</translation>
+        <translation>Reparație completă: Preflight automat de siguranță</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
@@ -15812,7 +15812,7 @@ Până la schimbări au fost păstrate astfel încât să puteți încerca din n
     <message>
         <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
-        <translation>Dependențele pachetelor de reparații în sistemul gazdă de funcționare sau de reparații selectat după pre-zborul obligatoriu de siguranță. Debian/Ubuntu folosește APT; Arcul folosește o tranzacție pacman completă cu nisip precursor; Alpine folosește apk fix cu o simulare mai întâi. Această hartă se referă direct la Setări → Reparare dependențe de pachete rupte.</translation>
+        <translation>Dependențele pachetelor de reparații în sistemul gazdă de funcționare sau de reparații selectat după Preflightul obligatoriu de siguranță. Debian/Ubuntu folosește APT; Arcul folosește o tranzacție pacman completă cu nisip precursor; Alpine folosește apk fix cu o simulare mai întâi. Această hartă se referă direct la Setări → Reparare dependențe de pachete rupte.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37252"/>
@@ -15892,7 +15892,7 @@ Până la schimbări au fost păstrate astfel încât să puteți încerca din n
     <message>
         <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
-        <translation>Regenerează configurația bootloaderului extlinux a gazdei de funcționare sau a sistemului de reparații selectat după pre-zborul obligatoriu de siguranță. Platforma syslinux/extlinux detectată utilizează update-extlinux cu un paznic de intrare și o rezervă boot-artefact; intrările de boot existente nu sunt niciodată retrase. Acest lucru regenerează doar configurația și nu reinstala fișierele bootloader.</translation>
+        <translation>Regenerează configurația bootloaderului extlinux a gazdei de funcționare sau a sistemului de reparații selectat după Preflightul obligatoriu de siguranță. Platforma syslinux/extlinux detectată utilizează update-extlinux cu un paznic de intrare și o rezervă boot-artefact; intrările de boot existente nu sunt niciodată retrase. Acest lucru regenerează doar configurația și nu reinstala fișierele bootloader.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37413"/>
@@ -16616,7 +16616,7 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regeneraţi configuraţia GRUB2 a gazdei de funcţionare sau a sistemului de reparaţii selectat (grub2-mkconfig -- no-grubenv-update, /boot/grub2/grub.cfg cu intrările BLS conservate) după pre-zborul obligatoriu de siguranţă, folosind un paznic de intrare şi un rollback astfel încât nu se pierde meniul sau intrarea BLS. Atunci când sonda doar-citit de boot-code găsește partiția de boot MBR sau BIOS ruptă, aceeași etapă efectuează un larve2-instalare -- țintă=i386-pc boot-code reinstalare cu backup și rollback; niciodată nu scrie firmware NVRAM sau reinstalare fișiere de încărcare EFI</translation>
+        <translation>Regeneraţi configuraţia GRUB2 a gazdei de funcţionare sau a sistemului de reparaţii selectat (grub2-mkconfig -- no-grubenv-update, /boot/grub2/grub.cfg cu intrările BLS conservate) după Preflightul obligatoriu de siguranţă, folosind un paznic de intrare şi un rollback astfel încât nu se pierde meniul sau intrarea BLS. Atunci când sonda doar-citit de boot-code găsește partiția de boot MBR sau BIOS ruptă, aceeași etapă efectuează un larve2-instalare -- țintă=i386-pc boot-code reinstalare cu backup și rollback; niciodată nu scrie firmware NVRAM sau reinstalare fișiere de încărcare EFI</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>

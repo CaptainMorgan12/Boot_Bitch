@@ -674,7 +674,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3371"/>
         <source>Alpine EFI-stub host default selection is not implemented; use the Alpine EFI repair stage for entry reconciliation.</source>
-        <translation>Alpine EFI-stub ホストのデフォルト選択は実装されていません。Alpine EFI の修復段階を使用して、エントリの調整を行います。</translation>
+        <translation>Alpine EFI-stub ホストのデフォルト選択は実装されていません。Alpine EFI の修復ステージを使用して、エントリの調整を行います。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3372"/>
@@ -1492,7 +1492,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3542"/>
         <source>The syslinux package is not installed according to the detected package manager.</source>
-        <translation>syslinuxのパッケージは検出されたパッケージ・マネージャーに従って取付けられません。</translation>
+        <translation>syslinuxのパッケージは検出されたパッケージ・マネージャーに従ってインストールされません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3543"/>
@@ -1517,7 +1517,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3547"/>
         <source>The zfs-initramfs hook is not installed in the target (no /usr/share/initramfs-tools/hooks/zfs).</source>
-        <translation>zfs-initramfsのホックはターゲット(/usr/share/initramfs-tools/hooks/zfs無し)に取付けられません。</translation>
+        <translation>zfs-initramfsのホックはターゲット(/usr/share/initramfs-tools/hooks/zfs無し)にインストールされません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3548"/>
@@ -2822,7 +2822,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3887"/>
         <source>Arch GRUB layout detected; applying the guarded conventional EFI reinstall after initramfs preflight.</source>
-        <translation>Arch GRUB のレイアウトは検出しました; initramfs のpreflight の後で監視された慣習的な EFI を再取付ける適用。</translation>
+        <translation>Arch GRUB のレイアウトは検出しました; initramfs のpreflight の後で監視された慣習的な EFI を再インストールる適用。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3888"/>
@@ -2832,7 +2832,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3889"/>
         <source>PASS: boot stack reconciliation completed; EFI/UKI and GRUB were reused from the earlier EFI / UKI stage while mapper/crypttab and initramfs were reconciled.</source>
-        <translation>PASS: ブートスタックの調整が完了しました。 EFI/UKI と GRUB は、以前の EFI/UKI 段階から、マッパー/クリプタブと initramfs が再構成されました。</translation>
+        <translation>PASS: ブートスタックの調整が完了しました。 EFI/UKI と GRUB は、以前の EFI/UKI ステージから、マッパー/クリプタブと initramfs が再構成されました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
@@ -3885,7 +3885,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4124"/>
         <source>ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3</source>
-        <translation>ESP の台紙のcleanup: 取付けられた漏出された ro の層 target=%1 source=%2 id=%3</translation>
+        <translation>ESP マウントのクリーンアップ: マウント解除された漏出 ro レイヤー target=%1 source=%2 id=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
@@ -4070,7 +4070,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4161"/>
         <source>Captured complete firmware entry state before conventional GRUB EFI install: %1</source>
-        <translation>従来のGRUB EFIの前の捕獲された完全なファームウェアの記入項目の状態は取付けます:%1</translation>
+        <translation>従来のGRUB EFIの前の捕獲された完全なファームウェアの記入項目の状態はインストールます:%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4162"/>
@@ -4185,7 +4185,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4185"/>
         <source>GPU driver install plan: %1</source>
-        <translation>GPUの運転者は計画を取付けます:%1</translation>
+        <translation>GPUの運転者は計画をインストールます:%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4186"/>
@@ -4330,7 +4330,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
         <source>All requested running-host repair stages completed successfully.</source>
-        <translation>すべての要求された実行中の修理段階は首尾よく完了しました。</translation>
+        <translation>すべての要求された実行中の修理ステージは首尾よく完了しました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4215"/>
@@ -4606,12 +4606,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4277"/>
         <source>Host root component: %1 (%2)</source>
-        <translation>ホストの根の部品:%1 (%2)</translation>
+        <translation>ホストルートコンポーネント: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4278"/>
         <source>Host root mount: / (subvolume=%1)</source>
-        <translation>ホストの根の台紙:/(subvolume=%1)</translation>
+        <translation>ホストルートマウント: / (subvolume=%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4279"/>
@@ -4881,22 +4881,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4338"/>
         <source>Mounted target %1 from %2 (%3)</source>
-        <translation>%2 (%3)からの取付けられたターゲット%1</translation>
+        <translation>%2 (%3)からのマウントされたターゲット%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>%2 (%3)からの土台のターゲット%1</translation>
+        <translation>%2 (%3) からのターゲット %1 のマウント</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
-        <translation>取付対象 Btrfs fstab サブボリューム (%1)</translation>
+        <translation>ターゲットの Btrfs fstab サブボリュームのマウント (%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>%2からの土台のターゲット%1</translation>
+        <translation>%2 からのターゲット %1 のマウント</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
@@ -5101,7 +5101,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>確認されたターゲットのルートの読み書きを置き換える</translation>
+        <translation>確認済みターゲットルートの読み書きを再マウント</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
@@ -5116,7 +5116,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4385"/>
         <source>All requested repair stages completed successfully.</source>
-        <translation>すべての要求された修理段階は首尾よく完了しました。</translation>
+        <translation>すべての要求された修理ステージは首尾よく完了しました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4386"/>
@@ -5176,7 +5176,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4402"/>
         <source>CRITICAL ROLLBACK FAILURE: could not restore original @ after candidate mount failure. Do not reboot.</source>
-        <translation>CRITICAL ROLLBACK FAILURE: 候補者の台紙の失敗の後で元の@を元元に戻すことができませんでした。 再起動しないでください。</translation>
+        <translation>CRITICAL ROLLBACK FAILURE: 候補者のマウントの失敗の後で元の@を元元に戻すことができませんでした。 再起動しないでください。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4403"/>
@@ -5481,7 +5481,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
-        <translation>ターゲットルート%1は%2に既に搭載されています。既存のマウントは、セッションに読み取り専用(第2マウントは試行していません)を採用しました。</translation>
+        <translation>ターゲットルート %1 は既に %2 にマウントされています。既存のマウントは読み取り専用でセッションに採用されました（2 回目のマウントは試行されていません）。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4473"/>
@@ -5521,7 +5521,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4480"/>
         <source>Selected EFI System Partition: %1 (%2) mounted at %3</source>
-        <translation>選択されたEFIシステム仕切り:%3で取付けられる%1 (%2)</translation>
+        <translation>選択されたEFIシステム仕切り:%3でマウントされる%1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4481"/>
@@ -5831,7 +5831,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4554"/>
         <source>The Num Lock payload was placed by the repair (the installed package predates it).</source>
-        <translation>Num Lock のペイロードは修理によって置かれました(取付けられたパッケージはそれを準備します)。</translation>
+        <translation>Num Lock のペイロードは修理によって置かれました(インストールされたパッケージはそれを準備します)。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4555"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>ターゲット/dev: /dev/ptsでプライベートのdevptsとリカバリホストからポップアップしたプライベートwritable tmpfs;実行中のホスト/devおよびそのptyは変更または漏洩しません。</translation>
+        <translation>ターゲット /dev: リカバリホストから /dev/pts のプライベート devpts で埋められたプライベート書き込み可能 tmpfs; 実行中のホスト /dev およびその pty は変更も漏洩もされません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5876,7 +5876,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4563"/>
         <source>Target root mount: %1 (subvolume=%2)</source>
-        <translation>ターゲット ルートの台紙:%1 (subvolume=%2)</translation>
+        <translation>ターゲットルートマウント: %1 (subvolume=%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4564"/>
@@ -5891,7 +5891,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4566"/>
         <source>PASS: TUXEDO UKI root/LUKS/subvolume binding verified.</source>
-        <translation>パス: TUXEDO UKI の根/LUKS/subvolume の結合は確認しました。</translation>
+        <translation>パス: TUXEDO UKI のルート/LUKS/subvolume の結合は確認しました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4567"/>
@@ -6081,7 +6081,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4604"/>
         <source>Repair root mount source: %1</source>
-        <translation>修理根の台紙の源:%1</translation>
+        <translation>修復ルートマウントソース: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4605"/>
@@ -6176,7 +6176,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4630"/>
         <source>Install package %1 into the repair target</source>
-        <translation>パッケージ %1 を修理ターゲットに取付けて下さい</translation>
+        <translation>パッケージ %1 を修理ターゲットにインストールて下さい</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4631"/>
@@ -6699,7 +6699,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4749"/>
         <source>Install the older input driver package version %1=%2</source>
-        <translation>古い入力運転者のパッケージ版%1=%2を取付けて下さい</translation>
+        <translation>古い入力運転者のパッケージ版%1=%2をインストールて下さい</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4750"/>
@@ -6739,7 +6739,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4759"/>
         <source>Install the user-supplied driver package %1 through %2</source>
-        <translation>%2 を通してユーザ供給の運転者のパッケージ %1 を取付けて下さい</translation>
+        <translation>%2 を通してユーザ供給の運転者のパッケージ %1 をインストールて下さい</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4760"/>
@@ -7497,7 +7497,7 @@ Your reordered view was kept so you can retry. Full helper output is available i
     <message>
         <location filename="../src/MainWindow.cpp" line="17955"/>
         <source>%1 stage(s) reported changes before the stop; those changes are applied and the affected diagnostics were regenerated</source>
-        <translation>%1 段階(s)は停止前に変化を報告しました; これらの変更は加えられ、影響を受けた診断は再生されました</translation>
+        <translation>%1 ステージ(s)は停止前に変化を報告しました; これらの変更は加えられ、影響を受けた診断は再生されました</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20105"/>
@@ -7925,7 +7925,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="29966"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
-        <translation>— 計画はリクエストで停止しました。停止前の変更を報告した段階が適用されます。</translation>
+        <translation>— 計画はリクエストで停止しました。停止前の変更を報告したステージが適用されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37331"/>
@@ -7989,11 +7989,11 @@ Review the Logs for the outcome.</source>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>次の変更は、次の再起動で段階的に有効になります。
+        <translation>次の変更は準備済みで、次の再起動で有効になります。
 
 %1
 
-今すぐ再起動してすぐに再起動するか、後で作業を続け、手動で再起動してください。</translation>
+すぐに再起動するには「今すぐ再起動」を、作業を続けて手動で再起動するには「後で」を使用してください。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39452"/>
@@ -8547,7 +8547,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="19394"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); a stage had reported a change, so the affected diagnostic sections were invalidated.</source>
-        <translation>%1: ユーザのミッドラン(ヘルパーの出口コード%2); 段階は変更を報告しました、従って影響を受けた診断セクションは無効になりました。</translation>
+        <translation>%1: ユーザのミッドラン(ヘルパーの出口コード%2); ステージは変更を報告しました、従って影響を受けた診断セクションは無効になりました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19455"/>
@@ -9387,7 +9387,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="36702"/>
         <source>Run the selected stages using the cached diagnostics.</source>
-        <translation>キャッシュされた診断を使用して選択した段階を実行します。</translation>
+        <translation>キャッシュされた診断を使用して選択したステージを実行します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37333"/>
@@ -10012,7 +10012,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10370"/>
         <source>Run one repair tool or use the Full Repair plan against the selected repair drive. Choose Host Maintenance on Systems to run the same supported, guarded stages against the protected Running Host. Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (EFI / UKI bootloader, GRUB or extlinux configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance.</source>
-        <translation>1つの修理ツールを実行するか、選択した修理ドライブに対する完全な修理計画を使用する。 ホストメンテナンスをシステムで選択して、保護されたランニングホストに対して同じサポート、ガードされたステージを実行します。 設定の完全修復段階を選択します。 表示される順番で実行されるステージを有効にしました。 各コンフィグ可能なステージは、個々のツールとして下に表示されます。フルリペア列は、現在の設定状態をミラーリングします。 ブートツール(EFI / UKIブートローダ、GRUBまたはextlinux構成、ブートスタックの調整とデフォルトの作成)は独立しています。 任意の順番で実行し、その後のアクションは、以前の変更と独自の結果を報告するものを再検証します。 アクティブスコープは、Repair: 選択されたリペアドライブまたはランニングホストメンテナンスの横に表示されます。</translation>
+        <translation>1つの修理ツールを実行するか、選択した修理ドライブに対する完全な修理計画を使用する。 ホストメンテナンスをシステムで選択して、保護されたランニングホストに対して同じサポート、ガードされたステージを実行します。 設定の完全修復ステージを選択します。 表示される順番で実行されるステージを有効にしました。 各コンフィグ可能なステージは、個々のツールとして下に表示されます。フルリペア列は、現在の設定状態をミラーリングします。 ブートツール(EFI / UKIブートローダ、GRUBまたはextlinux構成、ブートスタックの調整とデフォルトの作成)は独立しています。 任意の順番で実行し、その後のアクションは、以前の変更と独自の結果を報告するものを再検証します。 アクティブスコープは、Repair: 選択されたリペアドライブまたはランニングホストメンテナンスの横に表示されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10419"/>
@@ -10029,12 +10029,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10437"/>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
-        <translation>フルリペアを開始する前に、選択したターゲットまたは実行ホストのすべての診断を実行します。 レポートは、修理段階の選択と確認に使用される既読の証拠です。</translation>
+        <translation>フルリペアを開始する前に、選択したターゲットまたは実行ホストのすべての診断を実行します。 レポートは、修理ステージの選択と確認に使用される既読の証拠です。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10453"/>
         <source>Open Settings to choose which Full Repair stages are part of the plan.</source>
-        <translation>開いている設定は、完全な修復段階が計画の一部であるかを選択します。</translation>
+        <translation>開いている設定は、完全な修復ステージが計画の一部であるかを選択します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10462"/>
@@ -11623,7 +11623,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="19382"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted before any stage reported a change, so cached diagnostics remain valid.</source>
-        <translation>特権操作 &apos;%1&apos; が停止されました。 どの段階でも変更を報告した前に、破棄された診断は有効です。</translation>
+        <translation>特権操作 &apos;%1&apos; が停止されました。 どのステージでも変更を報告した前に、破棄された診断は有効です。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19576"/>
@@ -14703,7 +14703,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="29970"/>
         <source> — the plan stopped before any stage completed.</source>
-        <translation>どの段階も完了する前に計画が停止しました。</translation>
+        <translation>どのステージも完了する前に計画が停止しました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29972"/>
@@ -15720,7 +15720,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <location filename="../src/MainWindow.cpp" line="36696"/>
         <location filename="../src/MainWindow.cpp" line="39480"/>
         <source>No Full Repair stages are selected.</source>
-        <translation>完全な修理段階は選ばれません。</translation>
+        <translation>完全な修理ステージは選ばれません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36725"/>
@@ -15767,7 +15767,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>実行中のホストまたは選択した修復システムのマウント、ファイルシステムメタデータ、ブートファイル、マッパーの一貫性、および依存性の信頼性をチェックして、修復操作の前に。 これは、オプションのフル修理段階ではなく独立した安全優先順位です。</translation>
+        <translation>実行中のホストまたは選択した修復システムのマウント、ファイルシステムメタデータ、ブートファイル、マッパーの一貫性、および依存性の信頼性をチェックして、修復操作の前に。 これは、オプションのフル修理ステージではなく独立した安全優先順位です。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -16127,7 +16127,7 @@ Linux ルート: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="38979"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
-        <translation>修理は失敗しました。 撮影したヘルパーの出力を、失敗段階とその理由でログで確認します。</translation>
+        <translation>修理は失敗しました。 撮影したヘルパーの出力を、失敗ステージとその理由でログで確認します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39099"/>
@@ -16161,7 +16161,7 @@ Linux ルート: %2
         <location filename="../src/MainWindow.cpp" line="9794"/>
         <location filename="../src/MainWindow.cpp" line="15632"/>
         <source>Host Maintenance — run guarded repair stages against the running system.</source>
-        <translation>ホストメンテナンス — 実行中のシステムに対してガードされた修理段階を実行します。</translation>
+        <translation>ホストメンテナンス — 実行中のシステムに対してガードされた修理ステージを実行します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9821"/>
@@ -16217,7 +16217,7 @@ Linux ルート: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="19864"/>
         <source>Running host selected for guarded maintenance: %1 · Root component: %2</source>
-        <translation>ガードされた維持のために選ぶ連続したホスト:%1・根の部品:%2</translation>
+        <translation>ガード付きメンテナンス用に選択された実行中ホスト: %1 · ルートコンポーネント: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19871"/>
@@ -16586,12 +16586,12 @@ Linux ルート: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="36629"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
-        <translation>完全な修理段階が選択されていない — 設定プランまたは設定を使用してください。</translation>
+        <translation>完全な修理ステージが選択されていない — 設定プランまたは設定を使用してください。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36679"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
-        <translation>修理段階はありません。 Configure Plan を使用して、ステージの完全修復が実行されます。</translation>
+        <translation>修理ステージはありません。 Configure Plan を使用して、ステージの完全修復が実行されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36962"/>
@@ -16656,7 +16656,7 @@ Linux ルート: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="17949"/>
         <source>a stage reported a change before the stop; its changes may already be applied</source>
-        <translation>段階は、停止前に変化を報告しました。その変更は既に適用される可能性があります</translation>
+        <translation>ステージは、停止前に変化を報告しました。その変更は既に適用される可能性があります</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="17950"/>

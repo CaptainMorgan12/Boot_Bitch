@@ -168,7 +168,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Προ πτήσης μόνο ανάγνωσης: προσάρτηση, συστήματα αρχείων, αρχεία εκκίνησης</translation>
+        <translation>Preflight μόνο ανάγνωσης: προσάρτηση, συστήματα αρχείων, αρχεία εκκίνησης</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
@@ -654,7 +654,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3364"/>
         <source>akmods preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>Η προ πτήσης akmods δεν βρήκε δέντρο κατασκευής για εγκατεστημένο πυρήνα %1· εγκατέστησε τα ίδια πακέτα με τον πυρήνα και ξαναδοκίμασε.</translation>
+        <translation>Η Preflight akmods δεν βρήκε δέντρο κατασκευής για εγκατεστημένο πυρήνα %1· εγκατέστησε τα ίδια πακέτα με τον πυρήνα και ξαναδοκίμασε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3368"/>
@@ -719,7 +719,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3380"/>
         <source>Arch DKMS preflight found no build tree for installed kernel %1; install the matching headers and retry.</source>
-        <translation>Arch DKMS προ πτήσης δεν βρέθηκε δέντρο κατασκευής για εγκατεστημένο πυρήνα %1? εγκαταστήστε τις αντιστοιχισμένες κεφαλίδες και επαναπροσπάθεια.</translation>
+        <translation>Arch DKMS Preflight δεν βρέθηκε δέντρο κατασκευής για εγκατεστημένο πυρήνα %1? εγκαταστήστε τις αντιστοιχισμένες κεφαλίδες και επαναπροσπάθεια.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3381"/>
@@ -2312,7 +2312,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3722"/>
         <source>The simulated preflight refused the user-supplied package %1 (%2); no install was attempted.</source>
-        <translation>Η προσομοίωση προ πτήσης αρνήθηκε το πακέτο %1 (%2) που χορηγήθηκε από το χρήστη.</translation>
+        <translation>Η προσομοίωση Preflight αρνήθηκε το πακέτο %1 (%2) που χορηγήθηκε από το χρήστη.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3723"/>
@@ -2527,7 +2527,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3828"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods προ πτήσης: κεφαλίδες/χτιστό δέντρο παρόν για %1</translation>
+        <translation>akmods Preflight: κεφαλίδες/χτιστό δέντρο παρόν για %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3829"/>
@@ -2542,7 +2542,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3831"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms προπτήση: κεφαλίδες/χτιστό δέντρο για %1</translation>
+        <translation>akms Preflight: κεφαλίδες/χτιστό δέντρο για %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3832"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Προ πτήσης Alpine apk: %1</translation>
+        <translation>Preflight Alpine apk: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -2822,7 +2822,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3887"/>
         <source>Arch GRUB layout detected; applying the guarded conventional EFI reinstall after initramfs preflight.</source>
-        <translation>Ανίχνευση διάταξης Arch GRUB· εφαρμογή της φυλασσόμενης συμβατικής εγκατάστασης EFI μετά την προ πτήσης initramfs.</translation>
+        <translation>Ανίχνευση διάταξης Arch GRUB· εφαρμογή της φυλασσόμενης συμβατικής εγκατάστασης EFI μετά την Preflight initramfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3888"/>
@@ -3058,7 +3058,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>Διόρθωση προ πτήσης DKMS: χτίστε δέντρο τώρα παρόν για %1</translation>
+        <translation>Διόρθωση Preflight DKMS: χτίστε δέντρο τώρα παρόν για %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3936"/>
@@ -3070,7 +3070,7 @@
         <location filename="../src/MainWindow.cpp" line="3938"/>
         <location filename="../src/MainWindow.cpp" line="3939"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>DKMS προ πτήσης: κεφαλίδες / δημιουργία δέντρου παρόν για %1</translation>
+        <translation>DKMS Preflight: κεφαλίδες / δημιουργία δέντρου παρόν για %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3940"/>
@@ -3080,17 +3080,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3941"/>
         <source>KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.</source>
-        <translation>Γνωστό ΤΕΥΧΟΣ: Τα DKMS ανέφεραν ελλείπουσες κεφαλίδες πυρήνα, επαναλειτουργία προ πτήσης/διόρθωσης κεφαλίδας μία φορά.</translation>
+        <translation>Γνωστό ΤΕΥΧΟΣ: Τα DKMS ανέφεραν ελλείπουσες κεφαλίδες πυρήνα, επαναλειτουργία Preflight/διόρθωσης κεφαλίδας μία φορά.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
         <source>DKMS preflight: missing headers for %1; repository package %2 is available.</source>
-        <translation>DKMS προ πτήσης: ελλείπουσες κεφαλίδες για %1· το πακέτο αποθετηρίου %2 είναι διαθέσιμο.</translation>
+        <translation>DKMS Preflight: ελλείπουσες κεφαλίδες για %1· το πακέτο αποθετηρίου %2 είναι διαθέσιμο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3943"/>
         <source>WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.</source>
-        <translation>ΠΡΟΕΙ WARNINGΟΠΟΙΗΣΗ: Η προ πτήσης DKMS δεν βρέθηκε δέντρο κατασκευής για %1 και %2 δεν είναι διαθέσιμη από διαμορφωμένα αποθετήρια.</translation>
+        <translation>ΠΡΟΕΙ WARNINGΟΠΟΙΗΣΗ: Η Preflight DKMS δεν βρέθηκε δέντρο κατασκευής για %1 και %2 δεν είναι διαθέσιμη από διαμορφωμένα αποθετήρια.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3944"/>
@@ -3115,7 +3115,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3948"/>
         <source>DKMS preflight: no modules are registered to rebuild; nothing to do.</source>
-        <translation>dkms προ πτήσης: καμία ενότητα δεν έχει καταχωρηθεί για την ανοικοδόμηση, τίποτα να κάνουμε.</translation>
+        <translation>dkms Preflight: καμία ενότητα δεν έχει καταχωρηθεί για την ανοικοδόμηση, τίποτα να κάνουμε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3949"/>
@@ -3240,7 +3240,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3975"/>
         <source>PASS: %1 ExecStart is present for headless preflight: %2</source>
-        <translation>PASS: Το %1 ExecStart είναι παρόν για ακέφαλο προ πτήσης: %2</translation>
+        <translation>PASS: Το %1 ExecStart είναι παρόν για ακέφαλο Preflight: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3976"/>
@@ -3250,7 +3250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3977"/>
         <source>PASS: %1 command present for headless preflight: %2</source>
-        <translation>PASS: Παρούσα εντολή %1 για ακέφαλο προ πτήσης: %2</translation>
+        <translation>PASS: Παρούσα εντολή %1 για ακέφαλο Preflight: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3978"/>
@@ -3285,7 +3285,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3984"/>
         <source>Display-manager preflight plan: set graphical.target default, enable %1, and repair display-manager.service offline.</source>
-        <translation>Σχέδιο προ πτήσης επιδείξεων: ρύθμιση προεπιλογής γραφικού στόχου, ενεργοποίηση %1 και επισκευής display-manager.service offline.</translation>
+        <translation>Σχέδιο Preflight επιδείξεων: ρύθμιση προεπιλογής γραφικού στόχου, ενεργοποίηση %1 και επισκευής display-manager.service offline.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3985"/>
@@ -3615,7 +3615,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4070"/>
         <source>dnf5 preflight version: %1</source>
-        <translation>έκδοση προ πτήσης dnf5: %1</translation>
+        <translation>έκδοση Preflight dnf5: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4071"/>
@@ -3625,7 +3625,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4072"/>
         <source>dracut preflight version: %1</source>
-        <translation>dracut έκδοση προ πτήσης: %1</translation>
+        <translation>dracut έκδοση Preflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4073"/>
@@ -3865,7 +3865,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4120"/>
         <source>Writable UEFI efivars are unavailable; using the preflight-selected --no-nvram path.</source>
-        <translation>Τα έγγραφα UEFI efivars δεν είναι διαθέσιμα, χρησιμοποιώντας την προ πτήσης επιλεγμένη --no-nvram διαδρομή.</translation>
+        <translation>Τα έγγραφα UEFI efivars δεν είναι διαθέσιμα, χρησιμοποιώντας την Preflight επιλεγμένη --no-nvram διαδρομή.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4121"/>
@@ -3895,7 +3895,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4126"/>
         <source>ESP mount: mounted target=%1 source=%2 method=%3</source>
-        <translation>Βάση ESP: προσαρτημένος στόχος=πηγή%1=μέθοδος%2=%3</translation>
+        <translation>Προσάρτηση ESP: προσαρτημένος στόχος=%1 πηγή=%2 μέθοδος=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4127"/>
@@ -4100,7 +4100,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4167"/>
         <source>Using grub-mkconfig with an isolated output path for preflight.</source>
-        <translation>Χρήση grub-mkconfig με απομονωμένη διαδρομή εξόδου για προ πτήσης.</translation>
+        <translation>Χρήση grub-mkconfig με απομονωμένη διαδρομή εξόδου για Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4169"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Host Alpine EFI-stub μόνο ανάγνωσης προ πτήσης: PASS (%1, %2)</translation>
+        <translation>Host Alpine EFI-stub μόνο ανάγνωσης Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -4325,7 +4325,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Native running-host repair preflight: PASS</source>
-        <translation>Native running-host επισκευή προ πτήσης: PASS</translation>
+        <translation>Native running-host επισκευή Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>Υποχρεωτική προ πτήσης ασφάλειας: PASS</translation>
+        <translation>Υποχρεωτική Preflight ασφάλειας: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -4986,27 +4986,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4359"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
-        <translation>Η προ πτήσης συναλλαγή Arch pacman λύθηκε χωρίς αφαίρεση.</translation>
+        <translation>Η Preflight συναλλαγή Arch pacman λύθηκε χωρίς αφαίρεση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4360"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
-        <translation>ΑΠΟΡΡΙΨΗ: Το pacman προ πτήσης προτείνει πακέτα %1 (όριο ασφάλειας: 1000).</translation>
+        <translation>ΑΠΟΡΡΙΨΗ: Το pacman Preflight προτείνει πακέτα %1 (όριο ασφάλειας: 1000).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4361"/>
         <source>REFUSED: pacman preflight reported repository, download or transaction integrity errors.</source>
-        <translation>ΑΠΟΡΡΙΨΗ: Το pacman προ πτήσης ανέφερε σφάλματα αποθετηρίου, λήψης ή ακεραιότητας συναλλαγών.</translation>
+        <translation>ΑΠΟΡΡΙΨΗ: Το pacman Preflight ανέφερε σφάλματα αποθετηρίου, λήψης ή ακεραιότητας συναλλαγών.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4362"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
-        <translation>ΑΠΟΡΡΙΨΗ: Το pacman προ πτήσης προτείνει απομακρύνσεις ή ανεπίλυτες εξαρτήσεις.</translation>
+        <translation>ΑΠΟΡΡΙΨΗ: Το pacman Preflight προτείνει απομακρύνσεις ή ανεπίλυτες εξαρτήσεις.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4363"/>
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
-        <translation>Arch pacman sandbox συναλλαγή που προετοιμάζεται στο πλαίσιο %1; η βάση δεδομένων πακέτου στόχος δεν θα χρησιμοποιηθεί για την προ πτήσης.</translation>
+        <translation>Arch pacman sandbox συναλλαγή που προετοιμάζεται στο πλαίσιο %1; η βάση δεδομένων πακέτου στόχος δεν θα χρησιμοποιηθεί για την Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4364"/>
@@ -5271,7 +5271,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4421"/>
         <source>Rollback preflight: snapshot / fstab source cannot be resolved: %1</source>
-        <translation>Rollback προ πτήσης: στιγμιότυπο / πηγή fstab δεν μπορεί να επιλυθεί: %1</translation>
+        <translation>Rollback Preflight: στιγμιότυπο / πηγή fstab δεν μπορεί να επιλυθεί: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4422"/>
@@ -5501,7 +5501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4476"/>
         <source>rpm preflight version: %1</source>
-        <translation>rpm έκδοση προ πτήσης: %1</translation>
+        <translation>rpm έκδοση Preflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4477"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Στόχος /dev: ιδιωτικά έγγραφα tmpfs που κατοικούνται από τον φορέα ανάκτησης με ιδιωτικό devpts στο /dev/pts; ο τρέχοντας host /dev και ptys του δεν τροποποιούνται ή διαρρέουν.</translation>
+        <translation>Στόχος /dev: ιδιωτικά εγγράψιμα tmpfs γεμάτα από τον κεντρικό υπολογιστή ανάκτησης με ιδιωτικό devpts στο /dev/pts; το τρέχον /dev του κεντρικού υπολογιστή και τα pty του δεν τροποποιούνται ούτε διαρρέουν.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5926,7 +5926,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4573"/>
         <source>TUXEDO UKI LUKS guard preflight: luks_uuid=%1 findmnt=%2</source>
-        <translation>TUXEDO UKI LUKS προ πτήσης φρουράς: luks uid=%1 findmnt=%2</translation>
+        <translation>TUXEDO UKI LUKS Preflight φρουράς: luks uid=%1 findmnt=%2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4574"/>
@@ -5966,12 +5966,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4581"/>
         <source>UKI preflight: current embedded kernel=%1; target newest kernel=%2</source>
-        <translation>UKI προ πτήσης: τρέχων ενσωματωμένος πυρήνας=%1; στόχος νεότερος πυρήνας=%2</translation>
+        <translation>UKI Preflight: τρέχων ενσωματωμένος πυρήνας=%1; στόχος νεότερος πυρήνας=%2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4582"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
-        <translation>PASS: TUXEDO UKI προϋποθέσεις προ πτήσης ικανοποιούνται.</translation>
+        <translation>PASS: TUXEDO UKI προϋποθέσεις Preflight ικανοποιούνται.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4583"/>
@@ -6121,7 +6121,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4618"/>
         <source>Arch pacman full transaction preflight</source>
-        <translation>Arch pacman πλήρης συναλλαγή προ πτήσης</translation>
+        <translation>Arch pacman πλήρης συναλλαγή Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4619"/>
@@ -6744,7 +6744,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4760"/>
         <source>Preflight for the user-supplied driver package: %1.</source>
-        <translation>Προ πτήσης για το πακέτο οδηγού που παρέχεται από το χρήστη: %1.</translation>
+        <translation>Preflight για το πακέτο οδηγού που παρέχεται από το χρήστη: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4761"/>
@@ -7560,7 +7560,7 @@ Your reordered view was kept so you can retry. Full helper output is available i
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>Το επιλεγμένο στιγμιότυπο δεν πέρασε την προ πτήσης επιστροφή συναλλαγής. Δεν έγινε επιστροφή.
+        <translation>Το επιλεγμένο στιγμιότυπο δεν πέρασε την Preflight επιστροφή συναλλαγής. Δεν έγινε επιστροφή.
 
 Επανεξέτασε τα αρχεία καταγραφής για το αποτέλεσμα.</translation>
     </message>
@@ -7688,7 +7688,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22937"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
-        <translation>Το rollback running-host απέτυχε στην προ πτήσης· δεν άλλαξαν δεδομένα host. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
+        <translation>Το rollback running-host απέτυχε στην Preflight· δεν άλλαξαν δεδομένα host. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
@@ -7989,7 +7989,7 @@ Review the Logs for the outcome.</source>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Οι ακόλουθες αλλαγές είναι σκηνοθετημένες και αρχίζουν να ισχύουν στην επόμενη επανεκκίνηση:
+        <translation>Οι ακόλουθες αλλαγές είναι προετοιμασμένες και αρχίζουν να ισχύουν στην επόμενη επανεκκίνηση:
 
 %1
 
@@ -8049,7 +8049,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>Ο έλεγχος μόνο ανάγνωσης βρήκε σφάλματα συστήματος αρχείων στο %1. Επιλέξτε τις συσκευές για την επισκευή και τη λειτουργία που θα χρησιμοποιηθεί. Κάθε επισκευή εκτελείται ξεχωριστά αφού ο βοηθός επαναλάβει το πεδίο εφαρμογής του, την κατάσταση προσάρτησης και τις προπτήσεις εργαλείων.</translation>
+        <translation>Ο έλεγχος μόνο ανάγνωσης βρήκε σφάλματα συστήματος αρχείων στο %1. Επιλέξτε τις συσκευές για την επισκευή και τη λειτουργία που θα χρησιμοποιηθεί. Κάθε επισκευή εκτελείται ξεχωριστά αφού ο βοηθός επαναλάβει το πεδίο εφαρμογής του, την κατάσταση προσάρτησης και τα Preflight των εργαλείων.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8674,7 +8674,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>ένα αίτημα απογραφής στιγμιότυπου για αυτό το πεδίο είναι ήδη σε πτήση.</translation>
+        <translation>ένα αίτημα απογραφής στιγμιότυπου για αυτό το πεδίο είναι ήδη σε εξέλιξη.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20667"/>
@@ -8759,7 +8759,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="21898"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
-        <translation>Το στιγμιότυπο %1 rollback απέτυχε πριν την πτήση.</translation>
+        <translation>Το στιγμιότυπο %1 rollback απέτυχε Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21907"/>
@@ -8833,7 +8833,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22935"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
-        <translation>Το στιγμιότυπο Running-host %1 rollback απέτυχε πριν την πτήση.</translation>
+        <translation>Το στιγμιότυπο Running-host %1 rollback απέτυχε Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22944"/>
@@ -9397,7 +9397,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>Εκτελέστε την προ πτήσης μόνο για ανάγνωση.</translation>
+        <translation>Εκτελέστε την Preflight μόνο για ανάγνωση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37570"/>
@@ -9482,12 +9482,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="3366"/>
         <source>akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.</source>
-        <translation>Το AKMS προ πτήσης δεν βρήκε δέντρο κατασκευής για εγκατεστημένο kernel %1· εγκαθιστά το αντίστοιχο πακέτο κεφαλίδων %2 (ή εκκινεί ένα kernel που ταιριάζει με τις εγκατεστημένες κεφαλίδες) και επαναπροσδιορίζει.</translation>
+        <translation>Το AKMS Preflight δεν βρήκε δέντρο κατασκευής για εγκατεστημένο kernel %1· εγκαθιστά το αντίστοιχο πακέτο κεφαλίδων %2 (ή εκκινεί ένα kernel που ταιριάζει με τις εγκατεστημένες κεφαλίδες) και επαναπροσδιορίζει.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3367"/>
         <source>akms preflight found no build tree for kernel %1: the installed %2 headers are newer (version %3). Reboot into the kernel matching the installed headers, or install headers matching %1 if they are still available.</source>
-        <translation>AKMS προ πτήσης δεν βρέθηκε δέντρο κατασκευής για kernel %1: οι εγκατεστημένες κεφαλές %2 είναι νεότερες (έκδοση %3). Επανεκκίνηση στο kernel που ταιριάζει με τις εγκατεστημένες κεφαλίδες, ή εγκατάσταση κεφαλίδων που ταιριάζουν με %1 αν είναι ακόμα διαθέσιμες.</translation>
+        <translation>AKMS Preflight δεν βρέθηκε δέντρο κατασκευής για kernel %1: οι εγκατεστημένες κεφαλές %2 είναι νεότερες (έκδοση %3). Επανεκκίνηση στο kernel που ταιριάζει με τις εγκατεστημένες κεφαλίδες, ή εγκατάσταση κεφαλίδων που ταιριάζουν με %1 αν είναι ακόμα διαθέσιμες.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3444"/>
@@ -11784,12 +11784,12 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21887"/>
         <source>Preflight snapshot rollback %1</source>
-        <translation>Αναστροφή %1 στιγμιότυπου προ πτήσης</translation>
+        <translation>Αναστροφή %1 στιγμιότυπου Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21902"/>
         <source>Rollback preflight failed</source>
-        <translation>Αποτυχία επιστροφής προ πτήσης</translation>
+        <translation>Αποτυχία επιστροφής Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21919"/>
@@ -11879,12 +11879,12 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22924"/>
         <source>Preflight running-host rollback %1</source>
-        <translation>Επαναφορά %1 προ πτήσης σε κατάσταση λειτουργίας</translation>
+        <translation>Επαναφορά %1 Preflight σε κατάσταση λειτουργίας</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22939"/>
         <source>Host rollback preflight failed</source>
-        <translation>Αποτυχία προ πτήσης επαναφοράς υπολογιστή</translation>
+        <translation>Αποτυχία Preflight επαναφοράς υπολογιστή</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22956"/>
@@ -13211,17 +13211,17 @@ The previous root is kept as the rollback undo point and the boot stack passed r
     <message>
         <location filename="../src/MainWindow.cpp" line="22128"/>
         <source>Preflight /home rollback %1</source>
-        <translation>Προ πτήσης /home επιστροφή %1</translation>
+        <translation>Preflight /home επιστροφή %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22139"/>
         <source>Home snapshot %1 rollback preflight failed; no data was changed.</source>
-        <translation>Το στιγμιότυπο %1 rollback απέτυχε πριν την πτήση, κανένα στοιχείο δεν τροποποιήθηκε.</translation>
+        <translation>Το στιγμιότυπο %1 rollback απέτυχε Preflight, κανένα στοιχείο δεν τροποποιήθηκε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22141"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
-        <translation>Η επιστροφή του /home προ πτήσης απέτυχε· δεν άλλαξαν δεδομένα. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
+        <translation>Η επιστροφή του /home Preflight απέτυχε· δεν άλλαξαν δεδομένα. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22143"/>
@@ -13233,7 +13233,7 @@ The previous root is kept as the rollback undo point and the boot stack passed r
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>Το επιλεγμένο στιγμιότυπο στο σπίτι δεν πέρασε την προ πτήσης επαναφοράς /home. Δεν έγινε επιστροφή.
+        <translation>Το επιλεγμένο στιγμιότυπο στο σπίτι δεν πέρασε την Preflight επαναφοράς /home. Δεν έγινε επιστροφή.
 
 Επανεξέτασε τα αρχεία καταγραφής για το αποτέλεσμα.</translation>
     </message>
@@ -14890,7 +14890,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="10996"/>
         <source>Run a read-only rollback preflight, then promote a writable copy to @.</source>
-        <translation>Εκτελέστε μια rollback μόνο ανάγνωσης προ πτήσης, στη συνέχεια προωθήστε ένα έγγραφο αντίγραφο στο @.</translation>
+        <translation>Εκτελέστε μια rollback μόνο ανάγνωσης Preflight, στη συνέχεια προωθήστε ένα έγγραφο αντίγραφο στο @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11229"/>
@@ -15745,7 +15745,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>Always preflight</source>
-        <translation>Πάντα προ πτήσης</translation>
+        <translation>Πάντα Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36779"/>
@@ -15772,7 +15772,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Ελέγξτε τις βάσεις του υπολογιστή ή του επιλεγμένου συστήματος επισκευής, μεταδεδομένα συστήματος αρχείων, αρχεία εκκίνησης, συνέπεια χαρτογράφησης και ετοιμότητα εξάρτησης πριν από οποιαδήποτε ενέργεια επισκευής. Πρόκειται για ανεξάρτητη προ πτήσης ασφάλεια και όχι για προαιρετικό στάδιο πλήρους επισκευής.</translation>
+        <translation>Ελέγξτε τις βάσεις του υπολογιστή ή του επιλεγμένου συστήματος επισκευής, μεταδεδομένα συστήματος αρχείων, αρχεία εκκίνησης, συνέπεια χαρτογράφησης και ετοιμότητα εξάρτησης πριν από οποιαδήποτε ενέργεια επισκευής. Πρόκειται για ανεξάρτητη Preflight ασφάλεια και όχι για προαιρετικό στάδιο πλήρους επισκευής.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15782,7 +15782,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37239"/>
         <source>Full Repair: automatic safety preflight</source>
-        <translation>Πλήρης επισκευή: αυτόματη προ πτήσης ασφάλειας</translation>
+        <translation>Πλήρης επισκευή: αυτόματη Preflight ασφάλειας</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
@@ -15812,7 +15812,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
-        <translation>Επισκευή εξαρτήσεων πακέτου στο τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής μετά την υποχρεωτική προ πτήσης ασφάλειας. Το Debian/Ubuntu χρησιμοποιεί το APT· το Arch χρησιμοποιεί μια πλήρη συναλλαγή pacman με προ-πέτασμα με αμμόλοφο. Αυτό χάρτες απευθείας στις ρυθμίσεις → επισκευή σπασμένα εξαρτήσεις πακέτο.</translation>
+        <translation>Επισκευή εξαρτήσεων πακέτου στο τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής μετά την υποχρεωτική Preflight ασφάλειας. Το Debian/Ubuntu χρησιμοποιεί το APT· το Arch χρησιμοποιεί μια πλήρη συναλλαγή pacman με προ-πέτασμα με αμμόλοφο. Αυτό χάρτες απευθείας στις ρυθμίσεις → επισκευή σπασμένα εξαρτήσεις πακέτο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37252"/>
@@ -15882,7 +15882,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37403"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Αναδημιουργήστε το μενού/ρυθμίσεις GRUB του υπολογιστή ή του επιλεγμένου συστήματος επισκευής μετά την υποχρεωτική προ πτήσης ασφάλειας. Το Debian/Ubuntu χρησιμοποιεί το update-grub· το Arch και το Alpine χρησιμοποιούν το grub-mkconfig με μια απομονωμένη δοκιμαστική έξοδο, έναν φύλακα εισόδου και μια αναστροφή όταν θα χαθεί μια προηγούμενη καταχώρηση στο μενού. Αυτό δεν επανεγκαθιστά τα αρχεία φορτωτή EFI; χρησιμοποιήστε EFI / UKI bootloader όταν ο ίδιος ο φορτωτής firmware χρειάζεται επισκευή.</translation>
+        <translation>Αναδημιουργήστε το μενού/ρυθμίσεις GRUB του υπολογιστή ή του επιλεγμένου συστήματος επισκευής μετά την υποχρεωτική Preflight ασφάλειας. Το Debian/Ubuntu χρησιμοποιεί το update-grub· το Arch και το Alpine χρησιμοποιούν το grub-mkconfig με μια απομονωμένη δοκιμαστική έξοδο, έναν φύλακα εισόδου και μια αναστροφή όταν θα χαθεί μια προηγούμενη καταχώρηση στο μενού. Αυτό δεν επανεγκαθιστά τα αρχεία φορτωτή EFI; χρησιμοποιήστε EFI / UKI bootloader όταν ο ίδιος ο φορτωτής firmware χρειάζεται επισκευή.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37405"/>
@@ -15892,7 +15892,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
-        <translation>Επαναδημιουργήστε τη διαμόρφωση του φορτωτή εκκίνησης extlinux του εκτελούμενου υπολογιστή ή του επιλεγμένου συστήματος επισκευής μετά την υποχρεωτική προ πτήσης ασφάλειας. Το σύστημα υποστήριξης syslinux/extlinux που ανιχνεύεται χρησιμοποιεί update-extlinux με έναν φύλακα εισόδου και ένα boot-artifact backup. Αυτό αναγεννά μόνο τις ρυθμίσεις και δεν επαναεγκαθιστά αρχεία bootloader.</translation>
+        <translation>Επαναδημιουργήστε τη διαμόρφωση του φορτωτή εκκίνησης extlinux του εκτελούμενου υπολογιστή ή του επιλεγμένου συστήματος επισκευής μετά την υποχρεωτική Preflight ασφάλειας. Το σύστημα υποστήριξης syslinux/extlinux που ανιχνεύεται χρησιμοποιεί update-extlinux με έναν φύλακα εισόδου και ένα boot-artifact backup. Αυτό αναγεννά μόνο τις ρυθμίσεις και δεν επαναεγκαθιστά αρχεία bootloader.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37413"/>
@@ -16277,7 +16277,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="37284"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
-        <translation>Η Arch εκτελεί μια πλήρη συναλλαγή pacman μετά την προ-πτήση του download.</translation>
+        <translation>Η Arch εκτελεί μια πλήρη συναλλαγή pacman μετά την Preflight του download.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37287"/>
@@ -16387,7 +16387,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="39166"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
-        <translation>Εκτελέστε την προ πτήσης συναλλαγής ειδικής διανομής, στη συνέχεια επιλέξτε μια ασφαλή αναβάθμιση για το %1</translation>
+        <translation>Εκτελέστε την Preflight συναλλαγής ειδικής διανομής, στη συνέχεια επιλέξτε μια ασφαλή αναβάθμιση για το %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39188"/>
@@ -16616,7 +16616,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Αναδημιουργήστε την τρέχουσα διαμόρφωση του υπολογιστή ή του επιλεγμένου συστήματος επισκευής GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg με τις καταχωρήσεις BLS διατηρούνται) μετά την υποχρεωτική προ πτήσης ασφάλειας, χρησιμοποιώντας ένα προστατευτικό εισόδου-διατήρησης και μια αναστροφή έτσι ώστε να μην χάνεται το μενού ή BLS εισόδου. Όταν ο ανιχνευτής boot-code μόνο ανάγνωσης βρίσκει την κατάτμηση εκκίνησης MBR ή BIOS σπασμένη, το ίδιο στάδιο εκτελεί ένα φυλασσόμενο grub2-εγκατάσταση --στόχος=i386-pc boot-code επανεγκαταστήστε με αντίγραφο ασφαλείας και rollback?Δεν γράφει ποτέ firmware NVRAM ή εγκαθιστά τα αρχεία φορτωτή EFI - χρησιμοποιήστε EFI / UKI bootloader όταν ο φορτωτής firmware χρειάζεται επισκευή.</translation>
+        <translation>Αναδημιουργήστε την τρέχουσα διαμόρφωση του υπολογιστή ή του επιλεγμένου συστήματος επισκευής GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg με τις καταχωρήσεις BLS διατηρούνται) μετά την υποχρεωτική Preflight ασφάλειας, χρησιμοποιώντας ένα προστατευτικό εισόδου-διατήρησης και μια αναστροφή έτσι ώστε να μην χάνεται το μενού ή BLS εισόδου. Όταν ο ανιχνευτής boot-code μόνο ανάγνωσης βρίσκει την κατάτμηση εκκίνησης MBR ή BIOS σπασμένη, το ίδιο στάδιο εκτελεί ένα φυλασσόμενο grub2-εγκατάσταση --στόχος=i386-pc boot-code επανεγκαταστήστε με αντίγραφο ασφαλείας και rollback?Δεν γράφει ποτέ firmware NVRAM ή εγκαθιστά τα αρχεία φορτωτή EFI - χρησιμοποιήστε EFI / UKI bootloader όταν ο φορτωτής firmware χρειάζεται επισκευή.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>

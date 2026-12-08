@@ -168,7 +168,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Sadece Preflight: Dağıs, filesystems, boot dosyaları</translation>
+        <translation>Sadece Preflight: Mounts, filesystems, boot dosyaları</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
@@ -293,17 +293,17 @@
         <location filename="../src/MainWindow.cpp" line="2656"/>
         <location filename="../src/MainWindow.cpp" line="4943"/>
         <source>Distribution and boot backend profile</source>
-        <translation>Dağıtım ve önyükleme profili</translation>
+        <translation>Mounttım ve önyükleme profili</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
         <source>Identifies the distribution family, package manager, initramfs generator, bootloader, ESP location and current guarded repair capability.</source>
-        <translation>Dağıtım ailesini, paket yöneticisini, initramfs jeneratörü, bootloader, ESP yerini ve mevcut koruma onarım kapasitesini belirtir.</translation>
+        <translation>Mounttım ailesini, paket yöneticisini, initramfs jeneratörü, bootloader, ESP yerini ve mevcut koruma onarım kapasitesini belirtir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
         <source>Detect the distribution, bootloader, ESP and current repair capability.</source>
-        <translation>Dağıtım, bootloader, ESP ve mevcut onarım yeteneği.</translation>
+        <translation>Mounttım, bootloader, ESP ve mevcut onarım yeteneği.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
@@ -491,7 +491,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>Reads recent error-priority entries from the running host or selected repair system&apos;s persistent journal when available.</source>
-        <translation>Çalışan ev sahibi veya seçilmiş onarım sisteminden gelen son hata-priority girişlerini okuyun.</translation>
+        <translation>Çalışan host veya seçilmiş onarım sisteminden gelen son hata-priority girişlerini okuyun.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
@@ -512,7 +512,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>Summarizes filesystem capacity/free space for the running host or read-only repair target.</source>
-        <translation>Çalışan ev sahibi veya okuma-sadece onarım hedefi için dosya sistemi kapasitesi / ücretsiz alan.</translation>
+        <translation>Çalışan host veya okuma-sadece onarım hedefi için dosya sistemi kapasitesi / ücretsiz alan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -533,7 +533,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
         <source>Runs the read-only file system check for the running host or selected repair system&apos;s root, /boot, ESP and /home filesystems and reports each device&apos;s check tool and result without changing anything.</source>
-        <translation>Çalışan ev sahibi veya seçilmiş onarım sisteminin kökünü, /boot, ESP ve / ev dosya sistemlerini çalıştırın ve her cihazın kontrol aracını raporlayın ve herhangi bir şeyi değiştirmeden sonuç alın.</translation>
+        <translation>Çalışan host veya seçilmiş onarım sisteminin kökünü, /boot, ESP ve / ev dosya sistemlerini çalıştırın ve her cihazın kontrol aracını raporlayın ve herhangi bir şeyi değiştirmeden sonuç alın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
@@ -554,7 +554,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>Displays the running host or selected repair system&apos;s fstab; repair-system inspection is mounted read-only.</source>
-        <translation>Çalışan ev sahibi veya seçilmiş onarım sistemi fstabını gösterir; onarım sistemi denetimi yalnızca okunur.</translation>
+        <translation>Çalışan host veya seçilmiş onarım sistemi fstabını gösterir; onarım sistemi denetimi yalnızca okunur.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
@@ -575,7 +575,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2677"/>
         <source>Shows Btrfs filesystem and subvolume information for the running host or selected repair system.</source>
-        <translation>Btrfs dosya sistemi ve altvolume bilgileri çalışan ev sahibi veya seçilmiş onarım sistemi için gösterir.</translation>
+        <translation>Btrfs dosya sistemi ve altvolume bilgileri çalışan host veya seçilmiş onarım sistemi için gösterir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2677"/>
@@ -674,7 +674,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3371"/>
         <source>Alpine EFI-stub host default selection is not implemented; use the Alpine EFI repair stage for entry reconciliation.</source>
-        <translation>Alp EFI-stub ev sahibi varsayılan seçimi uygulanmaz; giriş uzlaşması için Alp EFI onarım aşamasını kullanın.</translation>
+        <translation>Alp EFI-stub host varsayılan seçimi uygulanmaz; giriş uzlaşması için Alp EFI onarım aşamasını kullanın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3372"/>
@@ -821,7 +821,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
         <source>Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host&apos;s route, DNS and bounded reachability evidence, without changing anything.</source>
-        <translation>Ağ yığınını değerlendirin: tespit edilen imar arkası, adaptörler ve onların bağlı sürücüleri /modules, karalist ve bilgisayar durumu ve çalışan ev sahibinin rotası, DNS ve herhangi bir şeyi değiştirmeden ulaşılamaz.</translation>
+        <translation>Ağ yığınını değerlendirin: tespit edilen imar arkası, adaptörler ve onların bağlı sürücüleri /modules, karalist ve bilgisayar durumu ve çalışan hostnin rotası, DNS ve herhangi bir şeyi değiştirmeden ulaşılamaz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
@@ -1027,7 +1027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3419"/>
         <source>EFI-stub boot requires UEFI firmware; the recovery host booted in legacy BIOS mode.</source>
-        <translation>EFI-stub boot UEFI Donanımı gerektirir; kurtarma ev sahipliği mirası BIOS modunda.</translation>
+        <translation>EFI-stub boot UEFI Donanımı gerektirir; kurtarma host mirası BIOS modunda.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3420"/>
@@ -1047,7 +1047,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3423"/>
         <source>Extlinux default selection is only available for the running host.</source>
-        <translation>Extlinux varsayılan seçim sadece çalışan ev sahibi için mevcuttur.</translation>
+        <translation>Extlinux varsayılan seçim sadece çalışan host için mevcuttur.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3424"/>
@@ -1337,7 +1337,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3507"/>
         <source>efibootmgr is not installed; the running host default EFI entry cannot be changed.</source>
-        <translation>efibootmgr yüklü değildir; koşu ev sahibi varsayılan EFI girişi değiştirilemez.</translation>
+        <translation>efibootmgr yüklü değildir; koşu host varsayılan EFI girişi değiştirilemez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3508"/>
@@ -1777,7 +1777,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3625"/>
         <source>Unable to derive a running host UKI candidate.</source>
-        <translation>Çalışan bir ev sahibi UKI adayı elde etmek mümkün değildir.</translation>
+        <translation>Çalışan bir host UKI adayı elde etmek mümkün değildir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3626"/>
@@ -1827,7 +1827,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3635"/>
         <source>The running host root filesystem is read-only.</source>
-        <translation>Koşu ev sahibi kök filesystem sadece okunur.</translation>
+        <translation>Koşu host kök filesystem sadece okunur.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3636"/>
@@ -1857,7 +1857,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3641"/>
         <source>The running host has a separate /boot filesystem outside the root snapshot.</source>
-        <translation>Koşu ev sahibi kök snapshot dışında ayrı /boot filesystem sahiptir.</translation>
+        <translation>Koşu host kök snapshot dışında ayrı /boot filesystem sahiptir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3642"/>
@@ -2052,7 +2052,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3662"/>
         <source>UEFI variables are not writable; the running host default EFI entry cannot be changed.</source>
-        <translation>UEFI değişkenleri anlaşılabilir değildir; koşu ev sahibi varsayılan EFI girişi değiştirilemez.</translation>
+        <translation>UEFI değişkenleri anlaşılabilir değildir; koşu host varsayılan EFI girişi değiştirilemez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3663"/>
@@ -2182,7 +2182,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3689"/>
         <source>The network driver module is already loaded on the running host.</source>
-        <translation>Ağ sürücü modülü zaten çalışan ev sahibi üzerine yüklenir.</translation>
+        <translation>Ağ sürücü modülü zaten çalışan host üzerine yüklenir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3690"/>
@@ -2192,7 +2192,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3691"/>
         <source>The firmware download needs working connectivity, but the host network is not reachable; establish connectivity first.</source>
-        <translation>Donanım indirmesinin çalışma bağlantısına ihtiyacı var, ancak ev sahibi ağ ulaşılamaz; önce bağlantı kurmak.</translation>
+        <translation>Donanım indirmesinin çalışma bağlantısına ihtiyacı var, ancak host ağ ulaşılamaz; önce bağlantı kurmak.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3692"/>
@@ -3870,22 +3870,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4121"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=%2 hint=%3</source>
-        <translation>ESP Dağı: Otomatik en başarısız: hedef=%1 nedeni=%2 ipucu = %3</translation>
+        <translation>ESP bağlama: otomatik bağlama başarısız: target=%1 reason=%2 hint=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4122"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is not a block device on the selected target disk hint=%3</source>
-        <translation>ESP Dağı: Otomatik en başarısız oldu: hedef=%1 nedeni = temel kaynak %2, seçilen hedef disk ipucunda bir blok cihazı değil = = %3</translation>
+        <translation>ESP bağlama: otomatik bağlama başarısız: target=%1 reason=mounted source %2 seçilen hedef diskte bir blok aygıtı değil hint=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4123"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is %3, not FAT hint=%4</source>
-        <translation>ESP Dağı: auto-mount başarısız oldu: hedef=%1 nedeni = temel kaynak %2 %3, FAT ipucu=== %4</translation>
+        <translation>ESP bağlama: otomatik bağlama başarısız: target=%1 reason=mounted source %2 %3, FAT değil hint=%4</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4124"/>
         <source>ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3</source>
-        <translation>ESP dağı temizlendi: sızdırılmış sızıntılı ro katmanı hedefi =%1 kaynağı =%2 id=%3</translation>
+        <translation>ESP bağlama temizliği: bağlanmamış sızan ro katmanı hedef=%1 kaynak=%2 id=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
@@ -3895,7 +3895,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4126"/>
         <source>ESP mount: mounted target=%1 source=%2 method=%3</source>
-        <translation>ESP Dağı: monte edilen hedef =%1 kaynağı =%2 yöntemi =%3</translation>
+        <translation>ESP bağlama: bağlanmış hedef=%1 kaynak=%2 yöntem=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4127"/>
@@ -3910,7 +3910,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4129"/>
         <source>PASS: running host default extlinux entry is LABEL %1 -&gt; LINUX %2 + INITRD %3.</source>
-        <translation>PASS: ev sahibi varsayılan extlinux girişi LABEL %1 -&gt; LINUX %2 + INITRD %3.</translation>
+        <translation>PASS: host varsayılan extlinux girişi LABEL %1 -&gt; LINUX %2 + INITRD %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4130"/>
@@ -4210,7 +4210,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4190"/>
         <source>NOTE: GRUB2 BIOS boot-code reinstall is only implemented for a mounted repair target; the running host stays config-only.</source>
-        <translation>NOT: GRUB2 BIOS boot-code yeniden yükleme yalnızca monte edilmiş bir onarım hedefi için uygulanır; çalışan ev sahibi sadece yapılandırılır.</translation>
+        <translation>NOT: GRUB2 BIOS boot-code yeniden yükleme yalnızca monte edilmiş bir onarım hedefi için uygulanır; çalışan host sadece yapılandırılır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4191"/>
@@ -4260,17 +4260,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4200"/>
         <source>Creating host %1 firmware entry on %2 as &apos;%3&apos; (%4); existing host, repair, and foreign entries are untouched.</source>
-        <translation>%1 Donanım girişi %2 &apos;%3&apos; (%4); mevcut ev sahibi, onarım ve yabancı girişler gereksizdir.</translation>
+        <translation>%1 Donanım girişi %2 &apos;%3&apos; (%4); mevcut host, onarım ve yabancı girişler gereksizdir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4201"/>
         <source>PASS: running host default EFI entry is Boot%1 on %2.</source>
-        <translation>PASS: ev sahibi varsayılan EFI girişi %2&apos;te Boot%1.</translation>
+        <translation>PASS: host varsayılan EFI girişi %2&apos;te Boot%1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4202"/>
         <source>WARNING: host destination is group-writable; the copied files may be modified by the owning group: %1</source>
-        <translation>WARNING: ev sahibi destinasyon gruplanabilir; kopyalanan dosyalar kendi grubu tarafından değiştirilebilir: %1</translation>
+        <translation>WARNING: host destinasyon gruplanabilir; kopyalanan dosyalar kendi grubu tarafından değiştirilebilir: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4203"/>
@@ -4295,7 +4295,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4207"/>
         <source>EFI repair completed; regenerating the running host GRUB fallback configuration.</source>
-        <translation>EFI onarımı tamamlandı; koşu ev sahibi GRUB geri yükleme konfigürasyonunu yeniden üret.</translation>
+        <translation>EFI onarımı tamamlandı; koşu host GRUB geri yükleme konfigürasyonunu yeniden üret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4208"/>
@@ -4310,7 +4310,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
         <source>Writable UEFI variables are unavailable; host maintenance will preserve files and BootOrder without firmware registration.</source>
-        <translation>Writable UEFI değişkenleri mevcut değildir; ev sahibi bakım dosyaları ve BootOrder&apos;i bilgisayar kaydı olmadan koruyacaktır.</translation>
+        <translation>Writable UEFI değişkenleri mevcut değildir; host bakım dosyaları ve BootOrder&apos;i bilgisayar kaydı olmadan koruyacaktır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4211"/>
@@ -4591,7 +4591,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4274"/>
         <source>Rollback source remains unchanged; the running host keeps the current root until reboot.</source>
-        <translation>Rollback kaynağı değişmeden kalır; koşu ev sahibi, yeniden başlayana kadar mevcut kökü tutar.</translation>
+        <translation>Rollback kaynağı değişmeden kalır; koşu host, yeniden başlayana kadar mevcut kökü tutar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4275"/>
@@ -4611,7 +4611,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4278"/>
         <source>Host root mount: / (subvolume=%1)</source>
-        <translation>Host Kök Dağı: / (subvolume=%1)</translation>
+        <translation>Host kök bağlama: / (subvolume=%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4279"/>
@@ -4651,7 +4651,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4286"/>
         <source>Host TUXEDO UKI file is present on %1, but firmware variables are not writable; host registration was not changed.</source>
-        <translation>Host TUXEDO UKI dosyası %1&apos;te mevcuttur, ancak bellekler anlaşılabilir değildir; ev sahibi kayıt değişmedi.</translation>
+        <translation>Host TUXEDO UKI dosyası %1&apos;te mevcuttur, ancak bellekler anlaşılabilir değildir; host kayıt değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4287"/>
@@ -4666,12 +4666,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4289"/>
         <source>Restoring missing host TUXEDO UKI firmware entry on %1 as &apos;%2&apos;; existing host, repair, and foreign entries are untouched.</source>
-        <translation>Kayıp ev sahibi TUXEDO UKI Donanım girişi %1 &apos;%2&apos;; mevcut ev sahibi, onarım ve yabancı girişler gereksizdir.</translation>
+        <translation>Kayıp host TUXEDO UKI Donanım girişi %1 &apos;%2&apos;; mevcut host, onarım ve yabancı girişler gereksizdir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4290"/>
         <source>Running-host validation complete; no host files were changed.</source>
-        <translation>Run-host validasyon tamamlandı; ev sahibi olmayan dosyalar değiştirildi.</translation>
+        <translation>Run-host validasyon tamamlandı; host olmayan dosyalar değiştirildi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4291"/>
@@ -4836,7 +4836,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4329"/>
         <source>Reaped the stray process(es) %1 that a failed stage left using the session mounts; the mounts release cleanly.</source>
-        <translation>Stray işlemi (es) %1&apos;i oturumun tepelerini kullanarak başarısız bir aşama bıraktı; Dağın temiz bir şekilde serbest bırakılması.</translation>
+        <translation>Stray işlemi (es) %1&apos;i oturumun tepelerini kullanarak başarısız bir aşama bıraktı; Mountun temiz bir şekilde serbest bırakılması.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
@@ -4886,17 +4886,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>%1&apos;i %2&apos;ten (%3)</translation>
+        <translation>%2&apos;den (%3) hedef %1&apos;i bağlama</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
-        <translation>Hedef Btrfs fstab subvolumes (%1)</translation>
+        <translation>Hedef Btrfs fstab alt hacimlerini bağlama (%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>%1&apos;i %2&apos;den alan</translation>
+        <translation>%2&apos;den hedef %1&apos;i bağlama</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
@@ -5061,7 +5061,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4374"/>
         <source>Protected host check: PASS</source>
-        <translation>Ev sahibi check: PASS</translation>
+        <translation>Host check: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4375"/>
@@ -5081,7 +5081,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4378"/>
         <source>WARNING: refusing an unsafe target Btrfs mountpoint (not absolute): %1</source>
-        <translation>WARNING: Güvenli olmayan bir hedefi reddetme Btrfs Dağı noktası ( mutlak değil): %1</translation>
+        <translation>WARNING: Güvenli olmayan bir hedefi reddetme Btrfs Mount noktası ( mutlak değil): %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4379"/>
@@ -5091,7 +5091,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4380"/>
         <source>WARNING: refusing an unsafe target %1 mount path: %2</source>
-        <translation>WARNING: Güvenli olmayan bir hedef %1 Dağı yolunu reddediyor: %2</translation>
+        <translation>UYARI: güvenli olmayan bir hedef %1 bağlama yolunu reddediyor: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
@@ -5511,7 +5511,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4478"/>
         <source>Security: host-to-repair copies keep -aHAX (modes, ownership and xattrs are copied from the trusted host source).</source>
-        <translation>Güvenlik: ev yapımı kopyalar devam ediyor -aHAX (modes, mülkiyet ve xattrs güvenilir ev sahibi kaynaktan kopyalanır).</translation>
+        <translation>Güvenlik: ev yapımı kopyalar devam ediyor -aHAX (modes, mülkiyet ve xattrs güvenilir host kaynaktan kopyalanır).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4479"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Hedef /dev: Özel ritable tmpfs, /dev/pts&apos;te özel bir devle ev sahipliği yapan kurtarmadan doğar; koşu host /dev ve ptys değiştirilmiş veya sızdırılmamıştır.</translation>
+        <translation>Hedef /dev: /dev/pts&apos;te özel devpts ile kurtarma ana bilgisayarından doldurulan özel yazılabilir tmpfs; çalışan ana bilgisayar /dev&apos;i ve pty&apos;leri değiştirilmez veya sızdırılmaz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5876,7 +5876,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4563"/>
         <source>Target root mount: %1 (subvolume=%2)</source>
-        <translation>Hedef kök Dağı: %1 (subvolume=%2)</translation>
+        <translation>Hedef kök bağlama: %1 (subvolume=%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4564"/>
@@ -6076,12 +6076,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4603"/>
         <source>Root fs: %1</source>
-        <translation>Kökler: %1</translation>
+        <translation>Kök fs: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4604"/>
         <source>Repair root mount source: %1</source>
-        <translation>Hasar kaynağı: %1</translation>
+        <translation>Kök bağlama kaynağını onar: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4605"/>
@@ -6398,7 +6398,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>Re-point the running host&apos;s GRUB saved entry to %1</source>
-        <translation>Çalışan ev sahibinin GRUB kayıtlı girdisini %1&apos;e yeniden yönlendirin.</translation>
+        <translation>Çalışan hostnin GRUB kayıtlı girdisini %1&apos;e yeniden yönlendirin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4678"/>
@@ -6593,7 +6593,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4726"/>
         <source>Loaded the input module %1 on the running host.</source>
-        <translation>Çalışan ev sahibi üzerinde giriş modülü %1&apos;i yükledi.</translation>
+        <translation>Çalışan host üzerinde giriş modülü %1&apos;i yükledi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4727"/>
@@ -6724,7 +6724,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4756"/>
         <source>Could not unload the input module %1 on the running host.</source>
-        <translation>Çalışan ev sahibi üzerinde giriş modülü %1 yükleyemeyebilir.</translation>
+        <translation>Çalışan host üzerinde giriş modülü %1 yükleyemeyebilir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4757"/>
@@ -7171,7 +7171,7 @@
         <location filename="../src/MainWindow.cpp" line="10405"/>
         <location filename="../src/MainWindow.cpp" line="10412"/>
         <source>Reboot reminder hidden; the pending repairs stay in effect until the host is rebooted.</source>
-        <translation>Reboot hatırlatma gizli; ev sahibi yeniden başlatılıncaya kadar bekleyen onarımlar etkide kalır.</translation>
+        <translation>Reboot hatırlatma gizli; host yeniden başlatılıncaya kadar bekleyen onarımlar etkide kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10820"/>
@@ -7287,7 +7287,7 @@ Yaygın yükleyici adları:
 • oem##.efi — üretici/OEM önyükleme uygulamaları (kurtarma veya tanılama); işletim sisteminin önyükleme zincirinin parçası değildir ve dokunulmaz.
 • EFI/BOOT/TUX.EFI — TUXEDO OS birleşik çekirdek görüntüsü (UKI).
 
-Dağıtım yükleyicileri: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi (ardından grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi, Secure Boot shim&apos;idir. Debian 4.0 &quot;Etch&quot; yalnızca BIOS&apos;tur ve .efi önyükleme girdisi yoktur.
+Mounttım yükleyicileri: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi (ardından grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi, Secure Boot shim&apos;idir. Debian 4.0 &quot;Etch&quot; yalnızca BIOS&apos;tur ve .efi önyükleme girdisi yoktur.
 
 Önyükleme menüsü:
 UEFI/UKI donanım yazılımı girdileri ile önyükleme menüsü arasında geçiş yapmak için yukarıdaki görünüm seçiciyi kullanın. Önyükleme menüsü, sistemin önyükleyicisinin çekirdek/işletim sistemi girdilerini yapılandırmasında göründükleri gibi dosya sırasıyla listeler ve geçerli varsayılan girdi ✓ ile işaretlenir. GRUB sistemlerinde bu GRUB menüsüdür (grub.cfg); BIOS/extlinux sistemlerinde extlinux/syslinux menüsüdür (/boot/extlinux.conf veya bir syslinux.cfg); Debian Etch&apos;te (GRUB legacy 0.97) menu.lst menüsüdür (/boot/grub/menu.lst). Bir GRUB menüsünde Move Up / Move Down üst düzey girdileri yeniden sıralar ve Kaydet, sıralamayı doğrulanmış yardımcı aracılığıyla onaylar (ilk girdi önyükleme varsayılanı olur); extlinux ve GRUB legacy menüleri salt okunur kalır.</translation>
@@ -7688,7 +7688,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22937"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
-        <translation>Run-host rollback preflight başarısız oldu; ev sahibi olmayan veriler değiştirildi. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
+        <translation>Run-host rollback preflight başarısız oldu; host olmayan veriler değiştirildi. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
@@ -7698,7 +7698,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23041"/>
         <source>Running-host snapshot %1 rollback was declined at the confirmation prompt; no host data was changed.</source>
-        <translation>Run-host snapshot %1 rollback onay anında azaldı; ev sahibi olmayan veriler değiştirildi.</translation>
+        <translation>Run-host snapshot %1 rollback onay anında azaldı; host olmayan veriler değiştirildi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23043"/>
@@ -7738,7 +7738,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23094"/>
         <source>The running-host rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached host diagnostics remain valid.</source>
-        <translation>Run-host rollback, herhangi bir değişiklik yapılmadan önce isteğinizde durduruldu. Hiçbir şey değiştirilmedi; anlık envanter ve önbellek ev sahibi tanı geçerli kalır.</translation>
+        <translation>Run-host rollback, herhangi bir değişiklik yapılmadan önce isteğinizde durduruldu. Hiçbir şey değiştirilmedi; anlık envanter ve önbellek host tanı geçerli kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23125"/>
@@ -7754,7 +7754,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23166"/>
         <source>Creating a manual snapshot on the running host</source>
-        <translation>Çalışan ev sahibi üzerinde manuel bir anlık oluşturmak</translation>
+        <translation>Çalışan host üzerinde manuel bir anlık oluşturmak</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23169"/>
@@ -7774,7 +7774,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23193"/>
         <source>Create a manual snapshot on the running host</source>
-        <translation>Çalışan ev sahibi üzerinde manuel bir anlık oluşturun</translation>
+        <translation>Çalışan host üzerinde manuel bir anlık oluşturun</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23196"/>
@@ -7842,7 +7842,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="27049"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
-        <translation>snapshot yapılandırması azaldı; çalışan ev sahibi üzerinde hiçbir şey değişmedi.</translation>
+        <translation>snapshot yapılandırması azaldı; çalışan host üzerinde hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27050"/>
@@ -7945,12 +7945,12 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37421"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
-        <translation>Çalışan ev sahibi veya seçilmiş onarım sisteminin kökünü kontrol edin, /boot, ESP ve / ev dosya sistemlerini ilk önce okudu, ancak tespit edilen yerli kontrol araçlarıyla ilgili hataları bildirilen cihazlara tamir edin, her sonuç bu pencerede tekrar rapor etti. Offline onarım hala önemli dosya sistemlerini reddediyor, çalışan kök asla çevrimdışı tamir edilmez ve desteklenmemiş dosya sistemleri tahmin etmek yerine rapor edilir.</translation>
+        <translation>Çalışan host veya seçilmiş onarım sisteminin kökünü kontrol edin, /boot, ESP ve / ev dosya sistemlerini ilk önce okudu, ancak tespit edilen yerli kontrol araçlarıyla ilgili hataları bildirilen cihazlara tamir edin, her sonuç bu pencerede tekrar rapor etti. Offline onarım hala önemli dosya sistemlerini reddediyor, çalışan kök asla çevrimdışı tamir edilmez ve desteklenmemiş dosya sistemleri tahmin etmek yerine rapor edilir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37432"/>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
-        <translation>Çalışan ev sahibi veya seçilmiş onarım sistemi, önbellekli okuma-sadece tanıtan önyükleme eserleri ile kökünü reconcile: Mapper/crypttab, installed-kernel initramfs görüntülerini yeniden inşa etmek, tespit edilen bootloader yolunu tamir etmek ve konfigürasyonunu yeniden tanımlamak, her bir bileşen bu pencerede yeniden şekillendirdi. Bu, kısmi bir güncelleme veya anlık geri yüklemeden sonra bir kök/boot yanlış eşleştirme için odaklanmış bir kurtarmadır; asla çekirdekleri veya ilgili olmayan girişleri silemez.</translation>
+        <translation>Çalışan host veya seçilmiş onarım sistemi, önbellekli okuma-sadece tanıtan önyükleme eserleri ile kökünü reconcile: Mapper/crypttab, installed-kernel initramfs görüntülerini yeniden inşa etmek, tespit edilen bootloader yolunu tamir etmek ve konfigürasyonunu yeniden tanımlamak, her bir bileşen bu pencerede yeniden şekillendirdi. Bu, kısmi bir güncelleme veya anlık geri yüklemeden sonra bir kök/boot yanlış eşleştirme için odaklanmış bir kurtarmadır; asla çekirdekleri veya ilgili olmayan girişleri silemez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -7989,11 +7989,11 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Aşağıdaki değişiklikler sahneleniyor ve bir sonraki yeniden başlatmada etkileniyor:
+        <translation>Aşağıdaki değişiklikler hazırlanmıştır ve bir sonraki yeniden başlatmada etkili olur:
 
 %1
 
-Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sürdürmek ve manuel olarak yeniden başlamak için.</translation>
+Hemen yeniden başlatmak için Şimdi Yeniden Başlat&apos;ı, çalışmaya devam edip manuel olarak yeniden başlatmak için Daha Sonra&apos;yı kullanın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39452"/>
@@ -8082,7 +8082,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="9214"/>
         <source>Select and inspect the protected host and repair targets.</source>
-        <translation>Korumalı ev sahibi ve onarım hedeflerini seçin ve kontrol edin.</translation>
+        <translation>Korumalı host ve onarım hedeflerini seçin ve kontrol edin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9215"/>
@@ -8109,7 +8109,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="9220"/>
         <source>Copy files between the host and the repair system.</source>
-        <translation>Ev sahibi ve onarım sistemi arasındaki dosyaları kopyalayın.</translation>
+        <translation>Host ve onarım sistemi arasındaki dosyaları kopyalayın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9221"/>
@@ -8392,7 +8392,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="15225"/>
         <source>Launch detection: %1 device(s) scanned; protected running host %2; repair target %3; privileged helper %4 (%5); pkexec %6.</source>
-        <translation>Test: %1 cihazı (s) tarama; ev sahibi %2; onarım hedefi %3; ayrıcalıklı yardımcı %4 (%5); pkexec %6.</translation>
+        <translation>Test: %1 cihazı (s) tarama; host %2; onarım hedefi %3; ayrıcalıklı yardımcı %4 (%5); pkexec %6.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15228"/>
@@ -8418,7 +8418,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="15787"/>
         <source>Running host selected for explicit maintenance: %1 (%2). All supported repair stages are available in this deliberate host scope; running-host Snapper @ snapshots are available in the Snapshots tab, while the chroot shell and file-copy workflows remain separate target tools.</source>
-        <translation>Açık bakım için ev sahibi seçilir: %1 (%2). Tüm desteklenen onarım aşamaları bu kasıtlı ev sahipliği kapsamında mevcuttur; koşu-host Snapper @ snapshots, Snapshots sekmesinde kullanılabilir, ancak chroot Shell ve dosya-copy iş akışları ayrı hedef araçları kalır.</translation>
+        <translation>Açık bakım için host seçilir: %1 (%2). Tüm desteklenen onarım aşamaları bu kasıtlı host kapsamında mevcuttur; koşu-host Snapper @ snapshots, Snapshots sekmesinde kullanılabilir, ancak chroot Shell ve dosya-copy iş akışları ayrı hedef araçları kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15834"/>
@@ -8674,7 +8674,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>Bu kapsama için anlık bir envanter isteği zaten uçuşta.</translation>
+        <translation>bu kapsam için bir anlık görüntü envanter isteği zaten devam ediyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20667"/>
@@ -8684,7 +8684,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="20697"/>
         <source>Btrfs snapshot inventory is not applicable for the running host: the root filesystem is %1, not Btrfs. No snapshots were loaded and nothing was changed.</source>
-        <translation>btrfs snapshot envanteri çalışan ev sahibi için geçerli değildir: kök dosya sistemi %1 değil btrfs. Hiçbir anlık yüklendi ve hiçbir şey değişmedi.</translation>
+        <translation>btrfs snapshot envanteri çalışan host için geçerli değildir: kök dosya sistemi %1 değil btrfs. Hiçbir anlık yüklendi ve hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20698"/>
@@ -8833,7 +8833,7 @@ Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal).<
     <message>
         <location filename="../src/MainWindow.cpp" line="22935"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
-        <translation>Run-host snapshot %1 rollback preflight başarısız oldu; ev sahibi olmayan veriler değiştirildi.</translation>
+        <translation>Run-host snapshot %1 rollback preflight başarısız oldu; host olmayan veriler değiştirildi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22944"/>
@@ -8902,7 +8902,7 @@ Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal).<
     <message>
         <location filename="../src/MainWindow.cpp" line="25783"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
-        <translation>%1 ev sahibi dosyası (s) Host → Tamir yönlendirme listesine eklendi. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>%1 host dosyası (s) Host → Tamir yönlendirme listesine eklendi. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25734"/>
@@ -8913,7 +8913,7 @@ Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal).<
     <message>
         <location filename="../src/MainWindow.cpp" line="25830"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
-        <translation>Host Glo3X&apos;e ev sahipliği yapan klasörü ekledi: %1. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>Host Glo3X&apos;e host yapan klasörü ekledi: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26251"/>
@@ -9306,7 +9306,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="37299"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
-        <translation>Tespit edilen %1 inşa sistemini kullanarak çalışan ev sahibi veya seçilmiş onarım sisteminde oluşturulan çekirdek modüllerini yeniden inşa edin. Yardımcı, tespit edilen yapı sistemi seçilen sistemde kurulduğunda bu eylemi reddediyor.</translation>
+        <translation>Tespit edilen %1 inşa sistemini kullanarak çalışan host veya seçilmiş onarım sisteminde oluşturulan çekirdek modüllerini yeniden inşa edin. Yardımcı, tespit edilen yapı sistemi seçilen sistemde kurulduğunda bu eylemi reddediyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37515"/>
@@ -9688,7 +9688,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9706"/>
         <source>Select a physical drive; Boot Bitch resolves the most likely Linux system volume automatically. The running host stays protected from ordinary target repairs, with a separate explicit host-maintenance path for its own system.</source>
-        <translation>Fiziksel bir sürücü seçin; Boot Bitch en olası Linux sistemi hacmini otomatik olarak çözüyor. Çalışan ev sahibi sıradan hedef onarımlarından korunuyor, kendi sistemi için ayrı açık bir ev sahibi yolla.</translation>
+        <translation>Fiziksel bir sürücü seçin; Boot Bitch en olası Linux sistemi hacmini otomatik olarak çözüyor. Çalışan host sıradan hedef onarımlarından korunuyor, kendi sistemi için ayrı açık bir host yolla.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9709"/>
@@ -9713,7 +9713,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9783"/>
         <source>The running host remains protected from ordinary repair-target operations.</source>
-        <translation>Çalışan ev sahibi sıradan onarım hedef operasyonlarından korunuyor.</translation>
+        <translation>Çalışan host sıradan onarım hedef operasyonlarından korunuyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9786"/>
@@ -9723,7 +9723,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9788"/>
         <source>Show read-only details for the protected running host.</source>
-        <translation>Korumalı koşu ev sahibi için sadece ayrıntıları okuyun.</translation>
+        <translation>Korumalı koşu host için sadece ayrıntıları okuyun.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9792"/>
@@ -9908,7 +9908,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9991"/>
         <source>Mounts:</source>
-        <translation>Mounts:</translation>
+        <translation>Bağlamalar:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9992"/>
@@ -9918,7 +9918,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10082"/>
         <source>Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while Host Maintenance is active. Running Host diagnostics are available only inside the explicit Host Maintenance scope: enter Host Maintenance on the protected running-host card in Systems first. Both scopes provide read-only diagnostics; host EFI/UKI checks inspect the active ESP and firmware entries, while repair-drive checks mount only that system read-only.</source>
-        <translation>Tanılar Sistem sayfasını takip eder: Host Bakım kapalıyken seçilmiş onarım sürüşü veya Host Bakım aktifken korunan koşu ev sahibi. Host tanıları sadece açık Host Bakım kapsamı içinde mevcuttur: önce sistemlerde korunan koşu-host kartına Host Bakım girin. Her iki kapsamı da okuma-sadece tanı sağlar; EFI /UKI kontrolleri aktif ESP ve Yazılım girişlerini incelerken, onarım sürüş kontrolleri yalnızca bu sistem okuma-sadece.</translation>
+        <translation>Tanılar Sistem sayfasını takip eder: Host Bakım kapalıyken seçilmiş onarım sürüşü veya Host Bakım aktifken korunan koşu host. Host tanıları sadece açık Host Bakım kapsamı içinde mevcuttur: önce sistemlerde korunan koşu-host kartına Host Bakım girin. Her iki kapsamı da okuma-sadece tanı sağlar; EFI /UKI kontrolleri aktif ESP ve Yazılım girişlerini incelerken, onarım sürüş kontrolleri yalnızca bu sistem okuma-sadece.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10091"/>
@@ -10012,7 +10012,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10370"/>
         <source>Run one repair tool or use the Full Repair plan against the selected repair drive. Choose Host Maintenance on Systems to run the same supported, guarded stages against the protected Running Host. Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (EFI / UKI bootloader, GRUB or extlinux configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance.</source>
-        <translation>Bir onarım aracı çalıştırın veya seçilen onarım sürüşe karşı Full Tamir planını kullanın. Aynı desteklenen sistemlerde ev sahibi bakım seçin, korunan Run Host&apos;a karşı korunan aşamalar. Ayarlarda Full Tamir aşamalarını seçin. Enabled aşamalar gösterilen sırayla çalışır. Her yapılandırılabilir aşama aynı zamanda bireysel bir araç olarak da görünür; Full Tamir sütunu aynaları mevcut ayarlar durumu. Önyükleme araçları (EFI / UKI bootloader, GRUB veya extlinux konfigürasyonu, boot-stack uzlaşması ve Temsil Edicisi) bağımsızdır: herhangi bir sırayla onları çalıştırın ve daha sonra bir eylem daha öncekinin ne değiştirdiğini ve kendi sonuçlarını rapor eder. Aktif kapsamı Onarımın yanında gösterilir: Seçilmiş onarım sürüşü veya Host bakım.</translation>
+        <translation>Bir onarım aracı çalıştırın veya seçilen onarım sürüşe karşı Full Tamir planını kullanın. Aynı desteklenen sistemlerde host bakım seçin, korunan Run Host&apos;a karşı korunan aşamalar. Ayarlarda Full Tamir aşamalarını seçin. Enabled aşamalar gösterilen sırayla çalışır. Her yapılandırılabilir aşama aynı zamanda bireysel bir araç olarak da görünür; Full Tamir sütunu aynaları mevcut ayarlar durumu. Önyükleme araçları (EFI / UKI bootloader, GRUB veya extlinux konfigürasyonu, boot-stack uzlaşması ve Temsil Edicisi) bağımsızdır: herhangi bir sırayla onları çalıştırın ve daha sonra bir eylem daha öncekinin ne değiştirdiğini ve kendi sonuçlarını rapor eder. Aktif kapsamı Onarımın yanında gösterilir: Seçilmiş onarım sürüşü veya Host bakım.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10419"/>
@@ -10029,7 +10029,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10437"/>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
-        <translation>Seçilen hedef için tüm tanıları çalıştırın veya Full Repair başlamadan önce ev sahibi koşma. Rapor, onarım aşamalarını seçmek ve doğrulamak için kullanılan yalnızca kanıtlardır.</translation>
+        <translation>Seçilen hedef için tüm tanıları çalıştırın veya Full Repair başlamadan önce host koşma. Rapor, onarım aşamalarını seçmek ve doğrulamak için kullanılan yalnızca kanıtlardır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10453"/>
@@ -10160,7 +10160,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10749"/>
         <source>Inspect Btrfs root snapshots and perform a transactional rollback. Rollback keeps the source snapshot unchanged, preserves the current @ root, promotes a writable copy to @, rebuilds the boot stack and automatically restores the old root if post-switch validation fails. In Host Maintenance the same workflow targets the running host through Snapper @ snapshots and Boot Bitch @rollback-before-* undo points; the running host starts the promoted root only after a reboot.</source>
-        <translation>Inspect Btrfs kök anlık görüntüler ve bir işlemsel rollback gerçekleştirin. Rollback kaynak snapshot&apos;ını tutar, mevcut @ kökünü korur, @&apos;e değerli bir kopya teşvik eder, boot yığını yeniden inşa eder ve otomatik olarak yayınlandığında eski kökü geri döndürür. Host Bakım Aynı iş akışı Snapper @ snapshots ve Boot Bitch @rollback-before-* geri kalan noktalar aracılığıyla ev sahibi olan hedefler; koşu ev sahibi yalnızca bir yeniden başlatmadan sonra terfi eder.</translation>
+        <translation>Inspect Btrfs kök anlık görüntüler ve bir işlemsel rollback gerçekleştirin. Rollback kaynak snapshot&apos;ını tutar, mevcut @ kökünü korur, @&apos;e değerli bir kopya teşvik eder, boot yığını yeniden inşa eder ve otomatik olarak yayınlandığında eski kökü geri döndürür. Host Bakım Aynı iş akışı Snapper @ snapshots ve Boot Bitch @rollback-before-* geri kalan noktalar aracılığıyla host olan hedefler; koşu host yalnızca bir yeniden başlatmadan sonra terfi eder.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10402"/>
@@ -10461,7 +10461,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="12135"/>
         <source>Select Host Maintenance on the running host, or a repair target in Systems, to manage firmware boot entries.</source>
-        <translation>Çalışan ev sahibi veya sistemlerde bir onarım hedefi seçin, Yazılım boot girişlerini yönetmek için.</translation>
+        <translation>Çalışan host veya sistemlerde bir onarım hedefi seçin, Yazılım boot girişlerini yönetmek için.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12210"/>
@@ -10560,7 +10560,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="13699"/>
         <location filename="../src/MainWindow.cpp" line="13761"/>
         <source>To manage the running host&apos;s own entries, switch to Host Maintenance first.</source>
-        <translation>Çalışan ev sahibinin kendi girişlerini yönetmek için, önce Host Bakım&apos;a geçiş.</translation>
+        <translation>Çalışan hostnin kendi girişlerini yönetmek için, önce Host Bakım&apos;a geçiş.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13884"/>
@@ -10966,7 +10966,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14741"/>
         <source>Distribution:</source>
-        <translation>Dağıtım:</translation>
+        <translation>Mounttım:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14742"/>
@@ -11075,7 +11075,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15856"/>
         <source>Make host the default boot entry</source>
-        <translation>Varsayılan önyükleme girişine ev sahipliği yapın</translation>
+        <translation>Varsayılan önyükleme girişine host yapın</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15857"/>
@@ -11103,7 +11103,7 @@ Boot Bitch will identify the host ESP, restore/ensure the verified %3, and place
         <translation>Host disk: %1
 Kök: %2
 
-Boot Bitch ev sahibi ESP, doğrulanmış %3&apos;i yeniden tanımlayacak ve ilk önce BootOrder&apos;de gerçekleşecek. Geri dönüş / keşif rotası ve diğer her bilgisayar girişi önlenebilir ve asla silinmez.</translation>
+Boot Bitch host ESP, doğrulanmış %3&apos;i yeniden tanımlayacak ve ilk önce BootOrder&apos;de gerçekleşecek. Geri dönüş / keşif rotası ve diğer her bilgisayar girişi önlenebilir ve asla silinmez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15852"/>
@@ -11165,7 +11165,7 @@ Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
         <source>The host default operation failed: %1
 
 Full helper output is available in Logs.</source>
-        <translation>Ev sahibi varsayılan işlem başarısız oldu: %1
+        <translation>Host varsayılan işlem başarısız oldu: %1
 
 Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
     </message>
@@ -11217,7 +11217,7 @@ Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="16092"/>
         <source>The protected running host cannot be selected as a repair target.</source>
-        <translation>Korumalı koşu ev sahibi onarım hedefi olarak seçilebilir.</translation>
+        <translation>Korumalı koşu host onarım hedefi olarak seçilebilir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16108"/>
@@ -11237,7 +11237,7 @@ Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="16128"/>
         <source>The protected running host cannot be unlocked or modified by Boot Bitch.</source>
-        <translation>Korumalı koşu ev sahibi Boot Bitch tarafından açılamaz veya değiştirilemez.</translation>
+        <translation>Korumalı koşu host Boot Bitch tarafından açılamaz veya değiştirilemez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16151"/>
@@ -11666,7 +11666,7 @@ Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
         <source>Btrfs snapshot inventory is not applicable: the running host root filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the running host was not modified.</source>
-        <translation>Btrfs anlık envanter geçerli değildir: koşu ev sahibi kök dosya sistemi %1 değil Btrfs.
+        <translation>Btrfs anlık envanter geçerli değildir: koşu host kök dosya sistemi %1 değil Btrfs.
 
 Hiçbir anlık yüklenmedi ve çalışan ev değiştirilmedi.</translation>
     </message>
@@ -11726,7 +11726,7 @@ Hiçbir anlık yüklenmedi ve hedef değiştirilmedi.</translation>
 No snapshot or host file was modified.</source>
         <translation>Loaded %1 running-host Btrfs kök anlık görüntüler (s) sadece %2&apos;te okunur. Bir satır seçin ve Inspect Seçilmiş veya iki tıkla bir satır seçin, anlık doğrulama için.
 
-Hiçbir anlık veya ev sahibi dosya değiştirildi.</translation>
+Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21016"/>
@@ -11899,7 +11899,7 @@ Sadece hazırlanan geri dönüş yerini değiştirmek istiyorsanız devam edin.<
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
-        <translation>Snapshot %1, koşu ev sahibinin bir sonraki kökü olarak hazırlanıyor.</translation>
+        <translation>Snapshot %1, koşu hostnin bir sonraki kökü olarak hazırlanıyor.</translation>
     </message>
     <message>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
@@ -11935,7 +11935,7 @@ Yardımcı çıktı HOST ROLLBACK RECOVERY ve herhangi bir CRITICAL hatları fii
         <location filename="../src/MainWindow.cpp" line="24455"/>
         <location filename="../src/MainWindow.cpp" line="24456"/>
         <source>Reboot the running host now?</source>
-        <translation>Şimdi çalışan ev sahibini yeniden satın al?</translation>
+        <translation>Şimdi çalışan hostni yeniden satın al?</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24457"/>
@@ -11944,7 +11944,7 @@ Yardımcı çıktı HOST ROLLBACK RECOVERY ve herhangi bir CRITICAL hatları fii
 The host reboots only after this separate confirmation.</source>
         <translation>Yapılan geri yükleme zaten hazırlandı ve bir sonraki önyüklemede etkileniyor. Rebooting şimdi tüm kullanıcılarına işaret ediyor ve rahatsız olmayan bir çalışma.
 
-Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
+Host yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24479"/>
@@ -11959,7 +11959,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24492"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
-        <translation>Run-host yeniden planlandı; ev sahibi yeniden başlıyor.</translation>
+        <translation>Run-host yeniden planlandı; host yeniden başlıyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
@@ -11970,7 +11970,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>Koşu ev sahibi bir yeniden başlatmayı planlamadı. Hazırlanan geri dönüş ve onun hatırlatıcı etkisi altında kalır.</translation>
+        <translation>Koşu host bir yeniden başlatmayı planlamadı. Hazırlanan geri dönüş ve onun hatırlatıcı etkisi altında kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -12011,7 +12011,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25199"/>
         <source>Choose a host destination folder</source>
-        <translation>Ev sahibi bir hedef klasörü seçin</translation>
+        <translation>Host bir hedef klasörü seçin</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14107"/>
@@ -12022,7 +12022,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25203"/>
         <source>1. Select source files or folders from this host</source>
-        <translation>1. Kaynak dosyaları veya klasörleri bu ev sahibinden seçin</translation>
+        <translation>1. Kaynak dosyaları veya klasörleri bu hostnden seçin</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25204"/>
@@ -12033,13 +12033,13 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
         <location filename="../src/MainWindow.cpp" line="25207"/>
         <location filename="../src/MainWindow.cpp" line="25264"/>
         <source>Choose one or more source files from the running host.</source>
-        <translation>Çalışan ev sahibinden bir veya daha fazla kaynak dosyaları seçin.</translation>
+        <translation>Çalışan hostnden bir veya daha fazla kaynak dosyaları seçin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25208"/>
         <location filename="../src/MainWindow.cpp" line="25268"/>
         <source>Choose a source folder from the running host.</source>
-        <translation>Çalışan ev sahibinden bir kaynak klasörü seçin.</translation>
+        <translation>Çalışan hostnden bir kaynak klasörü seçin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25213"/>
@@ -12059,7 +12059,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25322"/>
         <source>Choose host destination folder</source>
-        <translation>Ev sahibi hedef klasörü seçin</translation>
+        <translation>Host hedef klasörü seçin</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25336"/>
@@ -12182,7 +12182,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25774"/>
         <source>Select host files</source>
-        <translation>Ev sahibi dosyaları seçin</translation>
+        <translation>Host dosyaları seçin</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25800"/>
@@ -12234,7 +12234,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
         <location filename="../src/MainWindow.cpp" line="26029"/>
         <location filename="../src/MainWindow.cpp" line="26243"/>
         <source>Host shell</source>
-        <translation>Ev sahibi kabuk</translation>
+        <translation>Host kabuk</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26058"/>
@@ -12244,7 +12244,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="26068"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
-        <translation>Komutlar çalışan ev sahibini değiştirebilir. Onu çalıştırmadan önce her komutu gözden geçirin.</translation>
+        <translation>Komutlar çalışan hostni değiştirebilir. Onu çalıştırmadan önce her komutu gözden geçirin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26083"/>
@@ -12292,7 +12292,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="26215"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
-        <translation>Run-host kimliği çözülmez; ev sahibi bir kabuk komutu gönderilmedi.</translation>
+        <translation>Run-host kimliği çözülmez; host bir kabuk komutu gönderilmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26216"/>
@@ -12302,7 +12302,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="26239"/>
         <source>Running host shell command</source>
-        <translation>Ev sahibi kabuk komuta</translation>
+        <translation>Host kabuk komuta</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26240"/>
@@ -12415,7 +12415,7 @@ Kaynaklar:
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
-        <translation>Onarım hedefi sadece okunur. Ev sahibi varışta aynı isim dosyaları yazılabilir. ayrıcalıklı yardımcı sistemi-kritik ev sahipliği destinasyonları reddediyor.
+        <translation>Onarım hedefi salt okunur kalır. Host hedefindeki aynı adlı mevcut dosyaların üzerine yazılabilir. Ayrıcalıklı yardımcı, sistem açısından kritik host hedeflerini reddeder.
 
 </translation>
     </message>
@@ -12424,7 +12424,7 @@ Kaynaklar:
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
-        <translation>Seçilen onarım dosyası sistemi yalnızca ev sahibi / hedef güvenlik kontrollerinden sonra okunur. Aynı isim hedef dosyalarının mevcut olması aşırı yazılabilir.
+        <translation>Seçilen onarım dosya sistemi yalnızca host/hedef güvenlik kontrollerinden sonra okuma-yazmaya yükseltilir. Aynı adlı mevcut hedef dosyaların üzerine yazılabilir.
 
 </translation>
     </message>
@@ -12475,7 +12475,7 @@ Kaynaklar:
     <message>
         <location filename="../src/MainWindow.cpp" line="27377"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
-        <translation>Ev sahibi teşhisler Host Bakım gerektirir. İlk önce sistemlerdeki korumalı koşu-host kartında Host Bakım seçin.</translation>
+        <translation>Host teşhisler Host Bakım gerektirir. İlk önce sistemlerdeki korumalı koşu-host kartında Host Bakım seçin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27474"/>
@@ -12585,17 +12585,17 @@ Kaynaklar:
     <message>
         <location filename="../src/MainWindow.cpp" line="28511"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
-        <translation>Ev sahibi teşhisler Host Bakım gerektirir. İlk önce sistemlerdeki korumalı koşu-host kartında Host Bakım seçin.</translation>
+        <translation>Host teşhisler Host Bakım gerektirir. İlk önce sistemlerdeki korumalı koşu-host kartında Host Bakım seçin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28517"/>
         <source>The running host is not resolved for diagnostics.</source>
-        <translation>Çalışan ev sahibi tanı için çözülmez.</translation>
+        <translation>Çalışan host tanı için çözülmez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28520"/>
         <source>The running host is ready for diagnostics.</source>
-        <translation>Koşu ev sahibi tanı için hazırdır.</translation>
+        <translation>Koşu host tanı için hazırdır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28535"/>
@@ -12710,7 +12710,7 @@ Kaynaklar:
     <message>
         <location filename="../src/MainWindow.cpp" line="3701"/>
         <source>Every candidate driver module is already loaded on the running host.</source>
-        <translation>Her aday sürücü modülü zaten çalışan ev sahibi üzerine yüklenir.</translation>
+        <translation>Her aday sürücü modülü zaten çalışan host üzerine yüklenir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4053"/>
@@ -12759,7 +12759,7 @@ Kaynaklar:
     <message>
         <location filename="../src/MainWindow.cpp" line="15978"/>
         <source>The host default operation was stopped at your request. Review Logs for the complete helper output.</source>
-        <translation>Ev sahibi varsayılan işlem isteğinizde durduruldu. Tamam yardımcı çıktı için Logs.</translation>
+        <translation>Host varsayılan işlem isteğinizde durduruldu. Tamam yardımcı çıktı için Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16090"/>
@@ -13029,7 +13029,7 @@ Kaynaklar:
 No snapshot or host file was modified.</source>
         <translation>Loaded %1 snapshot(s) + %2 ev snapshot (s) + %3 rollback yedekleme (s) sadece %4&apos;te okunur. Bir satır seçin ve Inspect Seçilmiş veya iki tıkla bir satır seçin, anlık doğrulama için.
 
-Hiçbir anlık veya ev sahibi dosya değiştirildi.</translation>
+Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20991"/>
@@ -13047,7 +13047,7 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
 No snapshot or host file was modified.</source>
         <translation>Tamamlanmış %1 snapshot(s) + %2 ev snapshot(s) sadece %3&apos;te okunuyor. Bir satır seçin ve Inspect Seçilmiş veya iki tıkla bir satır seçin, anlık doğrulama için.
 
-Hiçbir anlık veya ev sahibi dosya değiştirildi.</translation>
+Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20997"/>
@@ -13065,7 +13065,7 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
 No snapshot or host file was modified.</source>
         <translation>Tamamlanmış %1 snapshot(s) + %2 rollback yedekleme (s) sadece %3&apos;te okunur. Bir satır seçin ve Inspect Seçilmiş veya iki tıkla bir satır seçin, anlık doğrulama için.
 
-Hiçbir anlık veya ev sahibi dosya değiştirildi.</translation>
+Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21004"/>
@@ -13083,7 +13083,7 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
 No snapshot or host file was modified.</source>
         <translation>Tamamlanmış %1 rollback yedeklemesi (s) sadece %2&apos;te okunur. Bir satır seçin ve Inspect Seçilmiş veya iki tıklama bir satır seçin, yedeklemeye özgü geçerlilik için.
 
-Hiçbir anlık veya ev sahibi dosya değiştirildi.</translation>
+Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21010"/>
@@ -13265,7 +13265,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
 The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home snapshot %1, bir sonraki yeniden başlatma için koşu ev sahibi /home olarak hazırlanıyor.
+        <translation>Home snapshot %1, bir sonraki yeniden başlatma için koşu host /home olarak hazırlanıyor.
 
 Önceki /home subvolume, eve geri dönüş noktası olarak tutuluyor; koşu seansı yeniden başlatmanıza kadar mevcut /home&apos;e hizmet ediyor.
 
@@ -13409,14 +13409,14 @@ Un- stage the home rollback any time from the Snapshots sekmesi (Cancel)</transl
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Reboot gerekli - koşu ev sahibi bir sonraki yeniden başlatmadan sonra anlık %1 başlayacak. Önceki kök geri dönüş noktası olarak tutulur ve boot yığını uzlaşmaya geçti.
+        <translation>Reboot gerekli - koşu host bir sonraki yeniden başlatmadan sonra anlık %1 başlayacak. Önceki kök geri dönüş noktası olarak tutulur ve boot yığını uzlaşmaya geçti.
 
 Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sürdürmek ve manuel olarak yeniden başlamak için.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
         <source>Creating a manual /home snapshot on the running host</source>
-        <translation>Çalışan ev sahibi üzerinde manuel /home snapshot oluşturmak</translation>
+        <translation>Çalışan host üzerinde manuel /home snapshot oluşturmak</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23168"/>
@@ -13436,7 +13436,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="23192"/>
         <source>Create a manual /home snapshot on the running host</source>
-        <translation>Çalışan ev sahibi üzerinde manuel /home snapshot oluşturun</translation>
+        <translation>Çalışan host üzerinde manuel /home snapshot oluşturun</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23195"/>
@@ -13612,7 +13612,7 @@ The host reboots only after this separate confirmation.</source>
 Aşağıdaki onarımlar bekliyor:
 %1
 
-Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
+Host yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24504"/>
@@ -13622,7 +13622,7 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24510"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
-        <translation>Koşu ev sahibi bir yeniden başlatmayı planlamadı. Beklemek onarımlar ve onların hatırlatması etki içinde kalır. %1</translation>
+        <translation>Koşu host bir yeniden başlatmayı planlamadı. Beklemek onarımlar ve onların hatırlatması etki içinde kalır. %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
@@ -13964,12 +13964,12 @@ Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="26864"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
-        <translation>Korumalı paketin geri gönderilmesiyle çalışan “%1” paketi yükleyin mi? Bu mod, çalışan ev sahibini ve önbellek koşu-host tanılarını geçersiz kılar.</translation>
+        <translation>Korumalı paketin geri gönderilmesiyle çalışan “%1” paketi yükleyin mi? Bu mod, çalışan hostni ve önbellek koşu-host tanılarını geçersiz kılar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26880"/>
         <source>Install %1 on the running host</source>
-        <translation>%1&apos;i çalışan ev sahibi</translation>
+        <translation>%1&apos;i çalışan host</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27096"/>
@@ -13980,7 +13980,7 @@ Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="27100"/>
         <source>Enable /home snapshot configuration on the running host</source>
-        <translation>Enable /home anlık konfigürasyonu koşu ev sahibi</translation>
+        <translation>Enable /home anlık konfigürasyonu koşu host</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27111"/>
@@ -14012,7 +14012,7 @@ Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="27190"/>
         <source>The /home snapshot configuration was declined; nothing was changed on the running host.</source>
-        <translation>/home anlık konfigürasyonu azaldı; çalışan ev sahibi üzerinde hiçbir şey değişmedi.</translation>
+        <translation>/home anlık konfigürasyonu azaldı; çalışan host üzerinde hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27191"/>
@@ -14022,7 +14022,7 @@ Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="27197"/>
         <source>The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
-        <translation>snapper /home konfigürasyonu zaten çalışan ev sahibi üzerinde var; hiçbir değişiklik yapılmadı. Kapasite kanıtı yeniden ortaya çıkıyor, böylece Boot yetenekleri sıra mevcut durumu yansıtıyor.</translation>
+        <translation>snapper /home konfigürasyonu zaten çalışan host üzerinde var; hiçbir değişiklik yapılmadı. Kapasite kanıtı yeniden ortaya çıkıyor, böylece Boot yetenekleri sıra mevcut durumu yansıtıyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27198"/>
@@ -14123,7 +14123,7 @@ Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="28783"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
-        <translation>Önbellekli koşu-host tanıları, ev sahibi varsayılan girişin geri alınmayacağına karar vermez. Host Bakım&apos;daki canlı tanıları yeniden üretin ve Boot Bitch&apos;i yardım formatı değiştirseydi güncelle.</translation>
+        <translation>Önbellekli koşu-host tanıları, host varsayılan girişin geri alınmayacağına karar vermez. Host Bakım&apos;daki canlı tanıları yeniden üretin ve Boot Bitch&apos;i yardım formatı değiştirseydi güncelle.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28784"/>
@@ -14838,7 +14838,7 @@ Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="9091"/>
         <source>Ordinary repairs need a non-host target; the host uses its own maintenance mode.</source>
-        <translation>Sıradan onarımların non-host hedefine ihtiyacı vardır; ev sahibi kendi bakım modunu kullanır.</translation>
+        <translation>Sıradan onarımların non-host hedefine ihtiyacı vardır; host kendi bakım modunu kullanır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9636"/>
@@ -14848,7 +14848,7 @@ Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="9801"/>
         <source>Restore the host&apos;s default boot entry and make it default.</source>
-        <translation>Ev sahibinin varsayılan önyükleme girişini geri yükleyin ve varsayılan hale getirin.</translation>
+        <translation>Hostnin varsayılan önyükleme girişini geri yükleyin ve varsayılan hale getirin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9920"/>
@@ -14880,7 +14880,7 @@ Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
         <location filename="../src/MainWindow.cpp" line="10403"/>
         <location filename="../src/MainWindow.cpp" line="10813"/>
         <source>Reboot the host after confirmation; all users are signed out.</source>
-        <translation>Onaytan sonra ev sahibini yeniden satın alın; tüm kullanıcılar imzalanır.</translation>
+        <translation>Onaytan sonra hostni yeniden satın alın; tüm kullanıcılar imzalanır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10815"/>
@@ -15258,12 +15258,12 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="28806"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
-        <translation>Ev sahibi %1&apos;i geri yükleyin ve ilk olarak BootOrder&apos;te yerleştirin.</translation>
+        <translation>Host %1&apos;i geri yükleyin ve ilk olarak BootOrder&apos;te yerleştirin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28807"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
-        <translation>Ev sahibi %1&apos;i geri yükleyin ve varsayılan yapın.</translation>
+        <translation>Host %1&apos;i geri yükleyin ve varsayılan yapın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="31165"/>
@@ -15613,7 +15613,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="35080"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
-        <translation>Boot Bitch, sistem tamir edildiğinden farklı bir booted Linux ortamından geçmelidir. Bir Linux canlı USB veya başka bir Linux kurulumunu farklı bir fiziksel sürücü üzerinde kullanın. Çalışan ev sahibi sıradan onarım-target seçiminden korunuyor, ancak açıkça yerel tanıları korumak ve bakım aşamalarını destekledi. Tanılar Sistem sayfasını takip eder: Host Bakım kapalıyken seçilmiş onarım sürüşü veya aktifken korunan koşu ev sahibi. İlk kök eylemi, bu Boot Bitch penceresi için bir kez yönetici izni talep eder; Dosya → Lock Administrator Sean hemen bu yardımcı seansı sona erer.</translation>
+        <translation>Boot Bitch, sistem tamir edildiğinden farklı bir booted Linux ortamından geçmelidir. Bir Linux canlı USB veya başka bir Linux kurulumunu farklı bir fiziksel sürücü üzerinde kullanın. Çalışan host sıradan onarım-target seçiminden korunuyor, ancak açıkça yerel tanıları korumak ve bakım aşamalarını destekledi. Tanılar Sistem sayfasını takip eder: Host Bakım kapalıyken seçilmiş onarım sürüşü veya aktifken korunan koşu host. İlk kök eylemi, bu Boot Bitch penceresi için bir kez yönetici izni talep eder; Dosya → Lock Administrator Sean hemen bu yardımcı seansı sona erer.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35095"/>
@@ -15628,7 +15628,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="35098"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Guarded onarım modu:&lt;/b&gt; read-only tanılar ya korumalı Run Host ya da açıkça seçilmiş bir onarım sürüşünü inceleyebilir. Debian/Ubuntu-aile onarımları onay aldıktan sonra ayrıcalıklı bir yardımcı aracılığıyla çalıştırılabilir; Host Bakım, ev sahibi kimliği ve ön kontrolleri tekrar ettikten sonra aynı destekleyici aşamalara olanak sağlar.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Guarded onarım modu:&lt;/b&gt; read-only tanılar ya korumalı Run Host ya da açıkça seçilmiş bir onarım sürüşünü inceleyebilir. Debian/Ubuntu-aile onarımları onay aldıktan sonra ayrıcalıklı bir yardımcı aracılığıyla çalıştırılabilir; Host Bakım, host kimliği ve ön kontrolleri tekrar ettikten sonra aynı destekleyici aşamalara olanak sağlar.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>
@@ -15643,7 +15643,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="35101"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;LUKS hedefi kilidini açın, doğrulanmış iki yönlü Dosya Kopyası, sadece ev sahibi / eksik teşhisleri, işlemsel Btrfs anlık geri dönüş, çevrimdışı grafik giriş kurtarma, dağıtım-aware EFI /UKI onarım ve önbellek-stack uzlaşması, koruma yardımıyla etkinleştirilir. Snapshot rollback önceki @&apos;u korur ve otomatik olarak kritik posta sonrası uzlaşma başarısız olursa geri döndürür.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;LUKS hedefi kilidini açın, doğrulanmış iki yönlü Dosya Kopyası, sadece host / eksik teşhisleri, işlemsel Btrfs anlık geri dönüş, çevrimdışı grafik giriş kurtarma, dağıtım-aware EFI /UKI onarım ve önbellek-stack uzlaşması, koruma yardımıyla etkinleştirilir. Snapshot rollback önceki @&apos;u korur ve otomatik olarak kritik posta sonrası uzlaşma başarısız olursa geri döndürür.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36541"/>
@@ -15772,7 +15772,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Çalışan ev sahibi veya seçilen onarım sistemini kontrol edin, dosya sistemi metadata, boot dosyaları, haritaper tutarlılık ve herhangi bir onarım eyleminden önce bağımlılık hazırlığı. Bu, isteğe bağlı Full Onarım aşamasından ziyade bağımsız bir güvenlik ışığıdır.</translation>
+        <translation>Çalışan host veya seçilen onarım sistemini kontrol edin, dosya sistemi metadata, boot dosyaları, haritaper tutarlılık ve herhangi bir onarım eyleminden önce bağımlılık hazırlığı. Bu, isteğe bağlı Full Onarım aşamasından ziyade bağımsız bir güvenlik ışığıdır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15787,7 +15787,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
-        <translation>dpkg paket yapılandırmasını çalışan ev sahibi veya seçilmiş onarım sisteminde tamamlayın. Bu, Ayarlar Glo3X Full Tamir planı → Complete kesinti paketi yapılandırması tarafından kontrol edilen aynı aşamadır, ancak burada da bağımsız olarak çalıştırılabilir.</translation>
+        <translation>dpkg paket yapılandırmasını çalışan host veya seçilmiş onarım sisteminde tamamlayın. Bu, Ayarlar Glo3X Full Tamir planı → Complete kesinti paketi yapılandırması tarafından kontrol edilen aynı aşamadır, ancak burada da bağımsız olarak çalıştırılabilir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37244"/>
@@ -15812,7 +15812,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
-        <translation>Onarım paketi, zorunlu güvenlik ön ışığından sonra çalışan ev sahibi veya seçilmiş onarım sistemine bağlıdır. Debian/Ubuntu APT kullanır; Arch bir sandbox-preflighted full pacman işlemi kullanır; Alp ilk önce bir simülasyonla apk&apos;i kullanır. Bu haritalar doğrudan Glo3X Tamir kırık paketi bağımlılıklara bağlı.</translation>
+        <translation>Onarım paketi, zorunlu güvenlik ön ışığından sonra çalışan host veya seçilmiş onarım sistemine bağlıdır. Debian/Ubuntu APT kullanır; Arch bir sandbox-preflighted full pacman işlemi kullanır; Alp ilk önce bir simülasyonla apk&apos;i kullanır. Bu haritalar doğrudan Glo3X Tamir kırık paketi bağımlılıklara bağlı.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37252"/>
@@ -15827,7 +15827,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="37260"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
-        <translation>Uygulamalı paketler geliştirmeden çalıştırılan ev sahibi veya seçilmiş onarım sistemindeki yeni Debian/Ubuntu APT metadata. Arch ve Alp, kısmi bir metadata-sadece işlem reddediyor; onların muhafız yükseltmeleri paketin kendisini yeniliyor. Bu haritalar doğrudan Glo3X Yeni paketi metadata&apos;yı ayarlar.</translation>
+        <translation>Uygulamalı paketler geliştirmeden çalıştırılan host veya seçilmiş onarım sistemindeki yeni Debian/Ubuntu APT metadata. Arch ve Alp, kısmi bir metadata-sadece işlem reddediyor; onların muhafız yükseltmeleri paketin kendisini yeniliyor. Bu haritalar doğrudan Glo3X Yeni paketi metadata&apos;yı ayarlar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37263"/>
@@ -15857,7 +15857,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="37360"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
-        <translation>initramfs görüntülerini çalıştırma ev sahibi veya seçilmiş onarım sistemi için sadece haritadan sonra ve şifreli tutarlı kontroller geçer. helper, update-initramfs&apos;i Debian/Ubuntu&apos;da kullanıyor, Arch&apos;ta özel mkinitcpio denemeleri ve Alp&apos;deki mkinitfs denemeleri.</translation>
+        <translation>initramfs görüntülerini çalıştırma host veya seçilmiş onarım sistemi için sadece haritadan sonra ve şifreli tutarlı kontroller geçer. helper, update-initramfs&apos;i Debian/Ubuntu&apos;da kullanıyor, Arch&apos;ta özel mkinitcpio denemeleri ve Alp&apos;deki mkinitfs denemeleri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37366"/>
@@ -15882,7 +15882,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="37403"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Çalışan ev sahibi veya seçilmiş onarım sistemini GRUB menüsü / konfigürasyonu zorunlu güvenlik ön ışığından sonra yapılandırın. Debian/Ubuntu update-grub kullanır; Arch ve Alp, izole bir deneme çıktısıyla grub-mkconfig&apos;i kullanır, bir giriş izni ve bir önceki menü girişi kaybolduğunda geri döndürür. Bu, EFI yükleyici dosyalarını yeniden yüklemez; EFI / UKI bootloader&apos;in kendisinin onarıma ihtiyacı olduğunda.</translation>
+        <translation>Çalışan host veya seçilmiş onarım sistemini GRUB menüsü / konfigürasyonu zorunlu güvenlik ön ışığından sonra yapılandırın. Debian/Ubuntu update-grub kullanır; Arch ve Alp, izole bir deneme çıktısıyla grub-mkconfig&apos;i kullanır, bir giriş izni ve bir önceki menü girişi kaybolduğunda geri döndürür. Bu, EFI yükleyici dosyalarını yeniden yüklemez; EFI / UKI bootloader&apos;in kendisinin onarıma ihtiyacı olduğunda.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37405"/>
@@ -15892,7 +15892,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
-        <translation>Çalışan ev sahibi veya seçilmiş onarım sistemini extlinux bootloader yapılandırmasını zorunlu güvenlik ön ışığından sonra yeniden üret. tespit edilen syslinux /extlinux geriend, giriş izni olan bir koruma ve bir boot-artifact yedeklemesi ile güncelleştirme-extlinux kullanır; mevcut boot girişleri asla düşmez. Bu yapılandırmayı sadece yeniden üretir ve bootloader dosyalarını yeniden yüklemez.</translation>
+        <translation>Çalışan host veya seçilmiş onarım sistemini extlinux bootloader yapılandırmasını zorunlu güvenlik ön ışığından sonra yeniden üret. tespit edilen syslinux /extlinux geriend, giriş izni olan bir koruma ve bir boot-artifact yedeklemesi ile güncelleştirme-extlinux kullanır; mevcut boot girişleri asla düşmez. Bu yapılandırmayı sadece yeniden üretir ve bootloader dosyalarını yeniden yüklemez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37413"/>
@@ -16027,7 +16027,7 @@ Reuse: Bu seanstan gelen bootloader onarımı yeniden kullanılabilir (kendi boo
     <message>
         <location filename="../src/MainWindow.cpp" line="38458"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
-        <translation>Çalışan ev sahibi korunuyor ve kendisinden tamir edilemez.</translation>
+        <translation>Çalışan host korunuyor ve kendisinden tamir edilemez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38462"/>
@@ -16052,17 +16052,17 @@ Reuse: Bu seanstan gelen bootloader onarımı yeniden kullanılabilir (kendi boo
     <message>
         <location filename="../src/MainWindow.cpp" line="38504"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
-        <translation>Seçilmiş ev sahibi kimliği artık korumalı koşu sistemi olarak işaretlenmemektedir. Yeniden denemeden önce yeni cihazlar.</translation>
+        <translation>Seçilmiş host kimliği artık korumalı koşu sistemi olarak işaretlenmemektedir. Yeniden denemeden önce yeni cihazlar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38514"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
-        <translation>pkexec/Polkit ev sahibi bakımına başvurmak için gereklidir.</translation>
+        <translation>pkexec/Polkit host bakımına başvurmak için gereklidir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38519"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
-        <translation>Kapalı ev sahibi açık koruma için hazırdır.</translation>
+        <translation>Kapalı host açık koruma için hazırdır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38527"/>
@@ -16072,7 +16072,7 @@ Reuse: Bu seanstan gelen bootloader onarımı yeniden kullanılabilir (kendi boo
     <message>
         <location filename="../src/MainWindow.cpp" line="38537"/>
         <source>Confirm changes to the running host</source>
-        <translation>Çalışan ev sahibine değişiklikleri onaylayın</translation>
+        <translation>Çalışan hostne değişiklikleri onaylayın</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38538"/>
@@ -16111,7 +16111,7 @@ Linux kökü: %2
 Aşağıdaki hedef sistem değişiklikleri çalışacak:
 • %3
 
-Çalışan ev sahibi bağımsız olarak yeniden kontrol edilir ve ayrıcalıklı yardımcı tarafından reddedilir.</translation>
+Çalışan host bağımsız olarak yeniden kontrol edilir ve ayrıcalıklı yardımcı tarafından reddedilir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38544"/>
@@ -16222,7 +16222,7 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
     <message>
         <location filename="../src/MainWindow.cpp" line="19864"/>
         <source>Running host selected for guarded maintenance: %1 · Root component: %2</source>
-        <translation>Korumalı bakım için ev sahibi seçildi: %1 · Kök bileşeni: %2</translation>
+        <translation>Korumalı bakım için host seçildi: %1 · Kök bileşeni: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19871"/>
@@ -16232,7 +16232,7 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
     <message>
         <location filename="../src/MainWindow.cpp" line="19893"/>
         <source>Running host selected for the Host Shell: %1 · Root component: %2</source>
-        <translation>Host Shell için ev sahibi olmak: %1 · Kök bileşeni: %2</translation>
+        <translation>Host Shell için host olmak: %1 · Kök bileşeni: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19921"/>
@@ -16313,7 +16313,7 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
     <message>
         <location filename="../src/MainWindow.cpp" line="37372"/>
         <source>Repair the running host or selected repair system&apos;s boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving every other ESP&apos;s firmware entries and BootOrder.</source>
-        <translation>Kontrollü ev sahibi veya seçilmiş onarım sistemini tespit edilen arka uçun muhafız veya satıcı üreticisi ile tamir etmek, doğrulanmış bir varsayılan giriş geri yüklemek ve diğer her ESP&apos;in bilgisayar girişlerini ve BootOrder&apos;i korumak.</translation>
+        <translation>Kontrollü host veya seçilmiş onarım sistemini tespit edilen arka uçun muhafız veya satıcı üreticisi ile tamir etmek, doğrulanmış bir varsayılan giriş geri yüklemek ve diğer her ESP&apos;in bilgisayar girişlerini ve BootOrder&apos;i korumak.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37375"/>
@@ -16387,7 +16387,7 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
     <message>
         <location filename="../src/MainWindow.cpp" line="39166"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
-        <translation>Dağıtıma özgü işlem preflight&apos;ı çalıştırın, sonra %1 için güvenli bir yükseltme seçin</translation>
+        <translation>Mounttıma özgü işlem preflight&apos;ı çalıştırın, sonra %1 için güvenli bir yükseltme seçin</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39188"/>
@@ -16616,7 +16616,7 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Çalışan ev sahibi veya seçilmiş onarım sistemi GRUB2 konfigürasyonu (grub2-mk yapılandırı - hayır-grubenv-update, /boot/grub2/grub.cfg with the BLS entries protected) after the required security preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. Okunma sadece boot-code probe, MBR veya BIOS boot partition bölümünün kırık olduğunu bulduğunda, aynı aşama bir bekçi/köyükleme gerçekleştiriyor - hedef=i386-PC boot-code reinstall with backup and rollback; It never write Software NVRAM or reinstalls EFI loader files - EFI loader&apos;in kendisi onarıma ihtiyaç duyduğunda.</translation>
+        <translation>Çalışan host veya seçilmiş onarım sistemi GRUB2 konfigürasyonu (grub2-mk yapılandırı - hayır-grubenv-update, /boot/grub2/grub.cfg with the BLS entries protected) after the required security preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. Okunma sadece boot-code probe, MBR veya BIOS boot partition bölümünün kırık olduğunu bulduğunda, aynı aşama bir bekçi/köyükleme gerçekleştiriyor - hedef=i386-PC boot-code reinstall with backup and rollback; It never write Software NVRAM or reinstalls EFI loader files - EFI loader&apos;in kendisi onarıma ihtiyaç duyduğunda.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>

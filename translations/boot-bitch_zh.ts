@@ -654,7 +654,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3364"/>
         <source>akmods preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>akmods在飞行前没有为已安装的内核%1找到构建树;安装匹配的内核-devel包并重试.</translation>
+        <translation>akmods在Preflight没有为已安装的内核%1找到构建树;安装匹配的内核-devel包并重试.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3368"/>
@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>确认被拒绝或超时;舞台被跳过,没有更改软件包.</translation>
+        <translation>确认被拒绝或超时;阶段被跳过,没有更改软件包.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -2527,7 +2527,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3828"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods 飞行前: %1 标头/建树</translation>
+        <translation>akmods Preflight: %1 标头/建树</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3829"/>
@@ -2542,7 +2542,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3831"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms 飞行前: %1 标头/建树</translation>
+        <translation>akms Preflight: %1 标头/建树</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3832"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>阿尔卑斯 apk 飞行前: %1</translation>
+        <translation>阿尔卑斯 apk Preflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -2822,7 +2822,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3887"/>
         <source>Arch GRUB layout detected; applying the guarded conventional EFI reinstall after initramfs preflight.</source>
-        <translation>探测到Arch GRUB布局;在initramfs飞行前进行后,应用被守卫的常规EFI重新安装.</translation>
+        <translation>探测到Arch GRUB布局;在initramfsPreflight进行后,应用被守卫的常规EFI重新安装.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3888"/>
@@ -2877,7 +2877,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>bot-stack TUXEDO UKI只读飞行前:PASS(%1,%2)</translation>
+        <translation>bot-stack TUXEDO UKI只读Preflight:PASS(%1,%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
@@ -3058,7 +3058,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>DKMS 飞行前校正: %1 已建树</translation>
+        <translation>DKMS Preflight校正: %1 已建树</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3936"/>
@@ -3070,7 +3070,7 @@
         <location filename="../src/MainWindow.cpp" line="3938"/>
         <location filename="../src/MainWindow.cpp" line="3939"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>DKMS 飞行前: %1 的页眉/建树</translation>
+        <translation>DKMS Preflight: %1 的页眉/建树</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3940"/>
@@ -3080,7 +3080,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3941"/>
         <source>KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.</source>
-        <translation>Known ISSUE: DKMS报告缺失内核头;重运行头头飞行前/修正一次.</translation>
+        <translation>Known ISSUE: DKMS报告缺失内核头;重运行头头Preflight/修正一次.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
@@ -3090,7 +3090,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3943"/>
         <source>WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.</source>
-        <translation>警告:DKMS在飞行前没有从配置的寄存器中找到%1和%2的构建树.</translation>
+        <translation>警告:DKMS在Preflight没有从配置的寄存器中找到%1和%2的构建树.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3944"/>
@@ -3125,7 +3125,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3950"/>
         <source>PASS: the regenerated boot configuration %1 carries console=tty0.</source>
-        <translation>PASS:重新生成的启动配置 %1 搭载控制台=tty0.</translation>
+        <translation>PASS:重新生成的启动配置 %1 挂载控制台=tty0.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3951"/>
@@ -3240,7 +3240,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3975"/>
         <source>PASS: %1 ExecStart is present for headless preflight: %2</source>
-        <translation>PASS: %1 ExecStart 用于无头飞行前飞行: %2</translation>
+        <translation>PASS: %1 ExecStart 用于无头PreflightPreflight: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3976"/>
@@ -3250,7 +3250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3977"/>
         <source>PASS: %1 command present for headless preflight: %2</source>
-        <translation>PASS: 无头飞行前的 %1 命令显示: %2</translation>
+        <translation>PASS: 无头Preflight的 %1 命令显示: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3978"/>
@@ -3285,7 +3285,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3984"/>
         <source>Display-manager preflight plan: set graphical.target default, enable %1, and repair display-manager.service offline.</source>
-        <translation>显示-管理者飞行前计划:设置图形化. 目标默认,启用%1,并修复显示-管理者. 服务下线.</translation>
+        <translation>显示-管理者Preflight计划:设置图形化. 目标默认,启用%1,并修复显示-管理者. 服务下线.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3985"/>
@@ -3615,7 +3615,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4070"/>
         <source>dnf5 preflight version: %1</source>
-        <translation>dnf5 飞行前版本: %1</translation>
+        <translation>dnf5 Preflight版本: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4071"/>
@@ -3625,7 +3625,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4072"/>
         <source>dracut preflight version: %1</source>
-        <translation>dracut飞行前版本:%1</translation>
+        <translation>dracutPreflight版本:%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4073"/>
@@ -3815,7 +3815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>EFI只读飞行前修复:PASS(%1,%2,id=%3)</translation>
+        <translation>EFI只读Preflight修复:PASS(%1,%2,id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>Alpine EFI-stub 修复只读飞行前:PASS(%1,%2)</translation>
+        <translation>Alpine EFI-stub 修复只读Preflight:PASS(%1,%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -3865,7 +3865,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4120"/>
         <source>Writable UEFI efivars are unavailable; using the preflight-selected --no-nvram path.</source>
-        <translation>可写入的UEFI efivars无法使用;使用飞行前选择的-no-nvram路径.</translation>
+        <translation>可写入的UEFI efivars无法使用;使用Preflight选择的-no-nvram路径.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4121"/>
@@ -4250,7 +4250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>主机邮箱TUXEDO UKI只读飞行前:PASS(%1,%2)</translation>
+        <translation>主机邮箱TUXEDO UKI只读Preflight:PASS(%1,%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
@@ -4325,7 +4325,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Native running-host repair preflight: PASS</source>
-        <translation>原生运行主机修复飞行前:PASS</translation>
+        <translation>原生运行主机修复Preflight:PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
@@ -4544,7 +4544,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4265"/>
         <source>Host rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>主机回滚候选人挂载/ 飞行前挂载失败; 自动恢复保存的根 。</translation>
+        <translation>主机回滚候选人挂载/ Preflight挂载失败; 自动恢复保存的根 。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4266"/>
@@ -4656,7 +4656,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4287"/>
         <source>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>主机TUXEDO UKI只读飞行前:PASS(%1,%2)</translation>
+        <translation>主机TUXEDO UKI只读Preflight:PASS(%1,%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4288"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>强制性安全飞行前:PASS</translation>
+        <translation>强制性安全Preflight:PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -4886,17 +4886,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>Mounting target %1 from %2 (%3)</source>
-        <translation>%2(%3)升空目标%1</translation>
+        <translation>从 %2(%3) 挂载目标 %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
-        <translation>搭载目标 Btrfs ftab 子容量(%1)</translation>
+        <translation>挂载目标 Btrfs fstab 子卷(%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>Mounting target %1 from %2</source>
-        <translation>%2升空目标%1</translation>
+        <translation>从 %2 挂载目标 %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
@@ -4951,12 +4951,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4352"/>
         <source>Package backend %1 did not report a change status; treating the stage as changed.</source>
-        <translation>软件包后端 %1 没有报告更改状态; 将舞台作为更改处理 。</translation>
+        <translation>软件包后端 %1 没有报告更改状态; 将阶段作为更改处理 。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4353"/>
         <source>SKIP: package backend %1 is not runnable for stage &apos;%2&apos;: %3</source>
-        <translation>SKIP: 软件包后端 %1不能用于舞台&quot;%2&quot;: %3</translation>
+        <translation>SKIP: 软件包后端 %1不能用于阶段&quot;%2&quot;: %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4354"/>
@@ -4986,27 +4986,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4359"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
-        <translation>PASS: Arch pacman 交易在飞行前解决而无需清除.</translation>
+        <translation>PASS: Arch pacman 交易在Preflight解决而无需清除.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4360"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
-        <translation>REFUSED:pacman飞行前提出%1包(安全限制:1000).</translation>
+        <translation>REFUSED:pacmanPreflight提出%1包(安全限制:1000).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4361"/>
         <source>REFUSED: pacman preflight reported repository, download or transaction integrity errors.</source>
-        <translation>REFUSED:pacman飞行前报告存储,下载或交易完整性错误.</translation>
+        <translation>REFUSED:pacmanPreflight报告存储,下载或交易完整性错误.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4362"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
-        <translation>答复:pacman飞行前建议清除或未解决的依赖性。</translation>
+        <translation>答复:pacmanPreflight建议清除或未解决的依赖性。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4363"/>
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
-        <translation>在%1下准备的Arch pacman交易沙盒;目标包数据库将不用于飞行前.</translation>
+        <translation>在%1下准备的Arch pacman交易沙盒;目标包数据库将不用于Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4364"/>
@@ -5251,37 +5251,37 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4417"/>
         <source>Rollback preflight: snapshot root fstab is compatible with promoted @.</source>
-        <translation>回滚飞行前:快照root fstab 兼容升空@.</translation>
+        <translation>回滚预检: 快照根 fstab 与提升的 @ 兼容。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4418"/>
         <source>Rollback preflight: snapshot fstab has no root (/) entry.</source>
-        <translation>回滚前飞行:快照fstab没有根(/)条目.</translation>
+        <translation>回滚Preflight:快照fstab没有根(/)条目.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4419"/>
         <source>Rollback preflight: snapshot root fstab type is &apos;%1&apos;, not btrfs.</source>
-        <translation>回滚飞行前:快照根fstab类型为&quot;%1&quot;,而非btrfs.</translation>
+        <translation>回滚Preflight:快照根fstab类型为&quot;%1&quot;,而非btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4420"/>
         <source>Rollback preflight: snapshot fstab expects root subvolume &apos;%1&apos;, but transactional rollback promotes the selected snapshot to @.</source>
-        <translation>回滚飞行前:shapt fstab 期望根子卷&quot;%1&quot;,但交易回滚将选定的快照推向@.</translation>
+        <translation>回滚Preflight:shapt fstab 期望根子卷&quot;%1&quot;,但交易回滚将选定的快照推向@.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4421"/>
         <source>Rollback preflight: snapshot / fstab source cannot be resolved: %1</source>
-        <translation>回滚飞行前:快照/fstab源无法解析:%1</translation>
+        <translation>回滚Preflight:快照/fstab源无法解析:%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4422"/>
         <source>Rollback preflight: snapshot / fstab root source has an unsupported format: %1</source>
-        <translation>回滚飞行前:快照 / fstab 根源有不支持的格式: %1</translation>
+        <translation>回滚Preflight:快照 / fstab 根源有不支持的格式: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4423"/>
         <source>Rollback preflight: snapshot / fstab source resolves to %1 rather than selected root %2.</source>
-        <translation>回滚飞行前:快照/fstab源解析为%1,而不是选定的root %2.</translation>
+        <translation>回滚Preflight:快照/fstab源解析为%1,而不是选定的root %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4425"/>
@@ -5501,7 +5501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4476"/>
         <source>rpm preflight version: %1</source>
-        <translation>rpm 飞行前版本: %1</translation>
+        <translation>rpm Preflight版本: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4477"/>
@@ -5926,7 +5926,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4573"/>
         <source>TUXEDO UKI LUKS guard preflight: luks_uuid=%1 findmnt=%2</source>
-        <translation>TUXEDO UKI LUKS 护卫飞行前: luks uuid=%1 发现=%2</translation>
+        <translation>TUXEDO UKI LUKS 护卫Preflight: luks uuid=%1 发现=%2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4574"/>
@@ -5966,12 +5966,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4581"/>
         <source>UKI preflight: current embedded kernel=%1; target newest kernel=%2</source>
-        <translation>UKI 飞行前:当前嵌入内核=%1;目标最新内核=%2</translation>
+        <translation>UKI Preflight:当前嵌入内核=%1;目标最新内核=%2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4582"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
-        <translation>PASS: TUXEDO UKI 飞行前的先决条件得到满足.</translation>
+        <translation>PASS: TUXEDO UKI Preflight的先决条件得到满足.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4583"/>
@@ -5981,7 +5981,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
-        <translation>TUXEDO UKI只读飞行前修复:PASS(%1,%2)</translation>
+        <translation>TUXEDO UKI只读Preflight修复:PASS(%1,%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
@@ -6066,7 +6066,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4601"/>
         <source>Root: %1</source>
-        <translation>根号: %1</translation>
+        <translation>根: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4602"/>
@@ -6076,7 +6076,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4603"/>
         <source>Root fs: %1</source>
-        <translation>根数 : %1</translation>
+        <translation>根 fs: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4604"/>
@@ -6121,7 +6121,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4618"/>
         <source>Arch pacman full transaction preflight</source>
-        <translation>Arch pacman 全部交易飞行前</translation>
+        <translation>Arch pacman 全部交易Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4619"/>
@@ -7601,7 +7601,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21900"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
-        <translation>回滚前飞行失败; 没有更改目标数据 。 审查输出, 然后关闭此窗口 。</translation>
+        <translation>回滚Preflight失败; 没有更改目标数据 。 审查输出, 然后关闭此窗口 。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21999"/>
@@ -8803,7 +8803,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="21898"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
-        <translation>快照 %1 回滚前飞行失败;没有更改目标数据.</translation>
+        <translation>快照 %1 回滚Preflight失败;没有更改目标数据.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21907"/>
@@ -8886,7 +8886,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22935"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
-        <translation>运行主机快照 %1 回滚前飞行失败; 没有更改主机数据 。</translation>
+        <translation>运行主机快照 %1 回滚Preflight失败; 没有更改主机数据 。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22944"/>
@@ -9450,7 +9450,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>运行只读安全飞行前。</translation>
+        <translation>运行只读安全Preflight。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37570"/>
@@ -9936,7 +9936,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4472"/>
         <source>Selected component %1 (%2) is already mounted at %3 and carries no /etc/os-release: it is not a Linux install disk. The existing mount is never re-mounted, and the not-a-Linux-install check runs against it.</source>
-        <translation>所选组件%1(%2)已经挂载在%3,并搭载没有/etc/os-release:它不是一个Linux安装磁盘. 已存在的挂载永远不会重新挂载,而非 a-Linux-install 检查则会逆着它运行.</translation>
+        <translation>所选组件%1(%2)已经挂载在%3,并挂载没有/etc/os-release:它不是一个Linux安装磁盘. 已存在的挂载永远不会重新挂载,而非 a-Linux-install 检查则会逆着它运行.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9987"/>
@@ -11154,7 +11154,7 @@ Root: %2
 
 Boot Bitch will identify the host ESP, restore/ensure the verified %3, and place it first in BootOrder. The fallback/recovery route and every other firmware entry stay bootable and are never deleted.</source>
         <translation>主机磁盘: %1
-根号: %2
+根: %2
 
 Boot Bitch将识别主机ESP,恢复/确保已核实的%3,并首先将其放置在BootOrder. 后退/回收路径和所有其他固件条目仍然可以启动,永远不会删除。</translation>
     </message>
@@ -11165,7 +11165,7 @@ Root: %2
 
 Boot Bitch will identify the running host&apos;s boot configuration, restore/ensure the verified %3, and select it as the default. Every other boot entry stays bootable and is never deleted.</source>
         <translation>主机磁盘: %1
-根号: %2
+根: %2
 
 Boot Bitch将识别运行中的主机的启动配置,恢复/确保已核实的%3,并选择它作为默认. 所有其他的启动条目都仍然可以启动,永远不会被删除.</translation>
     </message>
@@ -11837,12 +11837,12 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21887"/>
         <source>Preflight snapshot rollback %1</source>
-        <translation>%1 飞行前快照回滚</translation>
+        <translation>%1 Preflight快照回滚</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21902"/>
         <source>Rollback preflight failed</source>
-        <translation>后退飞行失败</translation>
+        <translation>后退Preflight失败</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21919"/>
@@ -11932,12 +11932,12 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22924"/>
         <source>Preflight running-host rollback %1</source>
-        <translation>%1 飞行前运行主机回滚</translation>
+        <translation>%1 Preflight运行主机回滚</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22939"/>
         <source>Host rollback preflight failed</source>
-        <translation>主机回滚前飞行失败</translation>
+        <translation>主机回滚Preflight失败</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22956"/>
@@ -14671,14 +14671,14 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <location filename="../src/MainWindow.cpp" line="29942"/>
         <location filename="../src/MainWindow.cpp" line="29956"/>
         <source>see the %1 stage line</source>
-        <translation>参见 %1 舞台线</translation>
+        <translation>参见 %1 阶段线</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29928"/>
         <location filename="../src/MainWindow.cpp" line="29943"/>
         <location filename="../src/MainWindow.cpp" line="29957"/>
         <source>see the stage lines for %1</source>
-        <translation>参见 %1 的舞台线</translation>
+        <translation>参见 %1 的阶段线</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29929"/>
@@ -15053,7 +15053,7 @@ Root: %3
 
 Each change runs through the verified helper, which re-checks the entry, writes it, reads it back and restores the previous state on any mismatch.</source>
         <translation>%1 磁盘: %2
-根号: %3
+根: %3
 
 %4
 
@@ -15628,7 +15628,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Arch-family系统在交易特定飞行前通过时,暴露出后端剖面图和守卫包,initramfs,GRUB和常规EFI修复. Fedora/RPM-family系统暴露出有守护的dnf包交易,dracut initramfs重建,GRUB2配置和靴码修复,系统化的GDM显示路径来自相同的探测证据;其他RPM-family系统在交易后端实施之前,仍然只进行诊断. &lt;/p&gt;.</translation>
+        <translation>&lt;p&gt;Arch-family系统在交易特定Preflight通过时,暴露出后端剖面图和守卫包,initramfs,GRUB和常规EFI修复. Fedora/RPM-family系统暴露出有守护的dnf包交易,dracut initramfs重建,GRUB2配置和靴码修复,系统化的GDM显示路径来自相同的探测证据;其他RPM-family系统在交易后端实施之前,仍然只进行诊断. &lt;/p&gt;.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35100"/>
@@ -15740,7 +15740,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>Always preflight</source>
-        <translation>总是飞行前</translation>
+        <translation>总是Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36779"/>
@@ -15767,7 +15767,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>在任何修复行动之前, 请检查运行中的主机或选中的修复系统的挂载, 文件系统元数据, 启动文件, 映射器的一致性和依赖性准备状态 。 这是独立的安全飞行前阶段,而不是可选的完全维修阶段。</translation>
+        <translation>在任何修复行动之前, 请检查运行中的主机或选中的修复系统的挂载, 文件系统元数据, 启动文件, 映射器的一致性和依赖性准备状态 。 这是独立的安全Preflight阶段,而不是可选的完全维修阶段。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15777,7 +15777,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37239"/>
         <source>Full Repair: automatic safety preflight</source>
-        <translation>全面维修:自动安全飞行前</translation>
+        <translation>全面维修:自动安全Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>

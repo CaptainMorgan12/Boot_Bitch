@@ -168,7 +168,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Prévol en lecture seule : montages, systèmes de fichiers, fichiers de démarrage</translation>
+        <translation>Preflight en lecture seule : montages, systèmes de fichiers, fichiers de démarrage</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
@@ -2312,7 +2312,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3722"/>
         <source>The simulated preflight refused the user-supplied package %1 (%2); no install was attempted.</source>
-        <translation>Le prévol simulé a refusé le paquet fourni par l&apos;utilisateur %1 (%2); aucune installation n&apos;a été tentée.</translation>
+        <translation>Le Preflight simulé a refusé le paquet fourni par l&apos;utilisateur %1 (%2); aucune installation n&apos;a été tentée.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3723"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Prévol alpin apk: %1</translation>
+        <translation>Preflight alpin apk: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -2822,7 +2822,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3887"/>
         <source>Arch GRUB layout detected; applying the guarded conventional EFI reinstall after initramfs preflight.</source>
-        <translation>Arch GRUB mise en page détectée; application du EFI conventionnel protégé réinstaller après le prévol initramfs.</translation>
+        <translation>Arch GRUB mise en page détectée; application du EFI conventionnel protégé réinstaller après le Preflight initramfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3888"/>
@@ -2877,7 +2877,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Prévol en lecture seule : PASS (%1, %2)</translation>
+        <translation>Preflight en lecture seule : PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
@@ -3058,7 +3058,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>Correction de prévol DKMS: créer un arbre maintenant présent pour %1</translation>
+        <translation>Correction de Preflight DKMS: créer un arbre maintenant présent pour %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3936"/>
@@ -3070,7 +3070,7 @@
         <location filename="../src/MainWindow.cpp" line="3938"/>
         <location filename="../src/MainWindow.cpp" line="3939"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>Prévol DKMS: en-têtes/arbre de construction présent pour %1</translation>
+        <translation>Preflight DKMS: en-têtes/arbre de construction présent pour %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3940"/>
@@ -3080,17 +3080,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3941"/>
         <source>KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.</source>
-        <translation>PROBLÈME SAVOIR: DKMS a signalé des en-têtes manquants du noyau; ré-exécution de l&apos;en-tête prévol/correction une fois.</translation>
+        <translation>PROBLÈME SAVOIR: DKMS a signalé des en-têtes manquants du noyau; ré-exécution de l&apos;en-tête Preflight/correction une fois.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
         <source>DKMS preflight: missing headers for %1; repository package %2 is available.</source>
-        <translation>Prévol DKMS: en-têtes manquants pour %1; paquet dépôt %2 est disponible.</translation>
+        <translation>Preflight DKMS: en-têtes manquants pour %1; paquet dépôt %2 est disponible.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3943"/>
         <source>WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.</source>
-        <translation>ATTENTION : Le prévol DKMS n&apos;a trouvé aucun arbre de construction pour %1 et %2 n&apos;est pas disponible dans les dépôts configurés.</translation>
+        <translation>ATTENTION : Le Preflight DKMS n&apos;a trouvé aucun arbre de construction pour %1 et %2 n&apos;est pas disponible dans les dépôts configurés.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3944"/>
@@ -3115,7 +3115,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3948"/>
         <source>DKMS preflight: no modules are registered to rebuild; nothing to do.</source>
-        <translation>Prévol dkms : aucun module n&apos;est enregistré pour reconstruire ; rien à faire.</translation>
+        <translation>Preflight dkms : aucun module n&apos;est enregistré pour reconstruire ; rien à faire.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3949"/>
@@ -3240,7 +3240,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3975"/>
         <source>PASS: %1 ExecStart is present for headless preflight: %2</source>
-        <translation>PASS: %1 ExecStart est présent pour le prévol sans tête: %2</translation>
+        <translation>PASS: %1 ExecStart est présent pour le Preflight sans tête: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3976"/>
@@ -3250,7 +3250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3977"/>
         <source>PASS: %1 command present for headless preflight: %2</source>
-        <translation>PASS: %1 présent pour le prévol sans tête: %2</translation>
+        <translation>PASS: %1 présent pour le Preflight sans tête: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3978"/>
@@ -3285,7 +3285,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3984"/>
         <source>Display-manager preflight plan: set graphical.target default, enable %1, and repair display-manager.service offline.</source>
-        <translation>Plan de prévol de gestionnaire d&apos;affichage : définissez graphique.cible par défaut, activez %1 et réparez l&apos;affichage-manager.service hors ligne.</translation>
+        <translation>Plan de Preflight de gestionnaire d&apos;affichage : définissez graphique.cible par défaut, activez %1 et réparez l&apos;affichage-manager.service hors ligne.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3985"/>
@@ -3615,7 +3615,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4070"/>
         <source>dnf5 preflight version: %1</source>
-        <translation>Version prévol dnf5: %1</translation>
+        <translation>Version Preflight dnf5: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4071"/>
@@ -3625,7 +3625,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4072"/>
         <source>dracut preflight version: %1</source>
-        <translation>Version avant vol dracut: %1</translation>
+        <translation>Version Preflight dracut: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4073"/>
@@ -3815,7 +3815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>EFI réparation en lecture seule prévol: PASS (%1, %2, id=%3)</translation>
+        <translation>EFI réparation en lecture seule Preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>Prévol en lecture seule : PASS (%1, %2)</translation>
+        <translation>Preflight en lecture seule : PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -3865,7 +3865,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4120"/>
         <source>Writable UEFI efivars are unavailable; using the preflight-selected --no-nvram path.</source>
-        <translation>Les efivars Writable UEFI ne sont pas disponibles; ils utilisent la trajectoire --no-nvram sélectionnée avant le vol.</translation>
+        <translation>Les efivars Writable UEFI ne sont pas disponibles; ils utilisent la trajectoire --no-nvram sélectionnée Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4121"/>
@@ -3890,7 +3890,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
         <source>ESP mount preflight: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 verdict=%6 leaked-ro=%7</source>
-        <translation>Prévol de montage ESP: cible=%1 pile=%2 top-source=%3 top-options=%4 top-id=%5 verdict=%6 fuite-ro=%7</translation>
+        <translation>Preflight de montage ESP: cible=%1 pile=%2 top-source=%3 top-options=%4 top-id=%5 verdict=%6 fuite-ro=%7</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4126"/>
@@ -4100,7 +4100,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4167"/>
         <source>Using grub-mkconfig with an isolated output path for preflight.</source>
-        <translation>Utilisation de grub-mkconfig avec une trajectoire de sortie isolée pour le prévol.</translation>
+        <translation>Utilisation de grub-mkconfig avec une trajectoire de sortie isolée pour le Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4169"/>
@@ -4250,7 +4250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Prévol en lecture seule : PASS (%1, %2)</translation>
+        <translation>Preflight en lecture seule : PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Hôte d&apos;un prévol en lecture seule avec EFI-stub alpin: PASS (%1, %2)</translation>
+        <translation>Hôte d&apos;un Preflight en lecture seule avec EFI-stub alpin: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -4325,7 +4325,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Native running-host repair preflight: PASS</source>
-        <translation>Prévol de réparation de l&apos;hôte de course natif: PASS</translation>
+        <translation>Preflight de réparation de l&apos;hôte de course natif: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
@@ -4544,7 +4544,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4265"/>
         <source>Host rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Le montage/prévol du candidat de retour de l&apos;hôte a échoué; restauration automatique de la racine conservée.</translation>
+        <translation>Le montage/Preflight du candidat de retour de l&apos;hôte a échoué; restauration automatique de la racine conservée.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4266"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>Sécurité obligatoire avant le vol : PASS</translation>
+        <translation>Sécurité obligatoire Preflight : PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -4986,27 +4986,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4359"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
-        <translation>PASS: Arch pacman transaction prévol résolu sans suppressions.</translation>
+        <translation>PASS: Arch pacman transaction Preflight résolu sans suppressions.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4360"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
-        <translation>REFUSÉ : Le prévol pacman propose des paquets %1 (limite de sécurité : 1000).</translation>
+        <translation>REFUSÉ : Le Preflight pacman propose des paquets %1 (limite de sécurité : 1000).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4361"/>
         <source>REFUSED: pacman preflight reported repository, download or transaction integrity errors.</source>
-        <translation>REFUSÉ : Erreurs de dépôt, de téléchargement ou d&apos;intégrité transactionnelle avant le vol pacman.</translation>
+        <translation>REFUSÉ : Erreurs de dépôt, de téléchargement ou d&apos;intégrité transactionnelle Preflight pacman.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4362"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
-        <translation>REFUSÉ : Le prévol pacman propose des retraits ou des dépendances non résolues.</translation>
+        <translation>REFUSÉ : Le Preflight pacman propose des retraits ou des dépendances non résolues.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4363"/>
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
-        <translation>Arch pacman transaction sandbox préparé sous %1; la base de données du paquet cible ne sera pas utilisée pour le prévol.</translation>
+        <translation>Arch pacman transaction sandbox préparé sous %1; la base de données du paquet cible ne sera pas utilisée pour le Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4364"/>
@@ -5131,7 +5131,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4390"/>
         <source>Rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Le montage/prévol du candidat de retour a échoué; la restauration automatique de la racine conservée.</translation>
+        <translation>Le montage/Preflight du candidat de retour a échoué; la restauration automatique de la racine conservée.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4391"/>
@@ -5251,37 +5251,37 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4417"/>
         <source>Rollback preflight: snapshot root fstab is compatible with promoted @.</source>
-        <translation>Prévol de retour: snapshot root fstab est compatible avec promotion @.</translation>
+        <translation>PréPreflight de rollback: snapshot root fstab est compatible avec promotion @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4418"/>
         <source>Rollback preflight: snapshot fstab has no root (/) entry.</source>
-        <translation>Prévol de retour : le snapshot fstab n&apos;a pas d&apos;entrée racine (/).</translation>
+        <translation>PréPreflight de rollback : le snapshot fstab n&apos;a pas d&apos;entrée racine (/).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4419"/>
         <source>Rollback preflight: snapshot root fstab type is &apos;%1&apos;, not btrfs.</source>
-        <translation>Prévol de retour : le type snapshot root fstab est &apos;%1&apos;, pas btrfs.</translation>
+        <translation>PréPreflight de rollback : le type snapshot root fstab est &apos;%1&apos;, pas btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4420"/>
         <source>Rollback preflight: snapshot fstab expects root subvolume &apos;%1&apos;, but transactional rollback promotes the selected snapshot to @.</source>
-        <translation>Prévol de retour: snapshot fstab attend le sous-volume racine &apos;%1&apos;, mais le retour transactionnel favorise le snapshot sélectionné à @.</translation>
+        <translation>PréPreflight de rollback: snapshot fstab attend le sous-volume racine &apos;%1&apos;, mais le retour transactionnel favorise le snapshot sélectionné à @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4421"/>
         <source>Rollback preflight: snapshot / fstab source cannot be resolved: %1</source>
-        <translation>Prévol de retour: snapshot / source fstab ne peut pas être résolu: %1</translation>
+        <translation>PréPreflight de rollback: snapshot / source fstab ne peut pas être résolu: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4422"/>
         <source>Rollback preflight: snapshot / fstab root source has an unsupported format: %1</source>
-        <translation>Prévol de retour: snapshot / source racine fstab a un format non pris en charge: %1</translation>
+        <translation>PréPreflight de rollback: snapshot / source racine fstab a un format non pris en charge: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4423"/>
         <source>Rollback preflight: snapshot / fstab source resolves to %1 rather than selected root %2.</source>
-        <translation>Prévol de retour: snapshot / fstab source résout à %1 plutôt que la racine sélectionnée %2.</translation>
+        <translation>PréPreflight de rollback: snapshot / fstab source résout à %1 plutôt que la racine sélectionnée %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4425"/>
@@ -5501,7 +5501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4476"/>
         <source>rpm preflight version: %1</source>
-        <translation>Version prévol rpm: %1</translation>
+        <translation>Version Preflight rpm: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4477"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Cible /dev: tmpfs en écriture privée, peuplés de l&apos;hôte de récupération avec un devpts privé à /dev/pts; l&apos;hôte /dev en cours d&apos;exécution et ses ptys ne sont pas modifiés ou divulgués.</translation>
+        <translation>Cible /dev: tmpfs en écriture privée, remplis de l&apos;hôte de récupération avec un devpts privé à /dev/pts; l&apos;hôte /dev en cours d&apos;exécution et ses ptys ne sont pas modifiés ou divulgués.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5921,12 +5921,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4572"/>
         <source>TUXEDO UKI layout detected; simulating/prereflighting the vendor boot path before rebuild.</source>
-        <translation>TUXEDO UKI layout détecté; simulant/prévolant le chemin de démarrage du fournisseur avant la reconstruction.</translation>
+        <translation>TUXEDO UKI layout détecté; simulant/Preflight le chemin de démarrage du fournisseur avant la reconstruction.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4573"/>
         <source>TUXEDO UKI LUKS guard preflight: luks_uuid=%1 findmnt=%2</source>
-        <translation>TUXEDO UKI LUKS garde prévol: luks uuid=%1 findmnt=%2</translation>
+        <translation>TUXEDO UKI LUKS garde Preflight: luks uuid=%1 findmnt=%2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4574"/>
@@ -5971,7 +5971,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4582"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
-        <translation>PASS: Les conditions préalables avant le vol TUXEDO UKI sont satisfaites.</translation>
+        <translation>PASS: Les conditions préalables Preflight TUXEDO UKI sont satisfaites.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4583"/>
@@ -5981,7 +5981,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
-        <translation>TUXEDO UKI réparation en lecture seule prévol: PASS (%1, %2)</translation>
+        <translation>TUXEDO UKI réparation en lecture seule Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
@@ -7560,7 +7560,7 @@ Votre vue réorganisée a été gardée pour que vous puissiez réessayer. La so
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>L&apos;instantané sélectionné n&apos;a pas réussi le retour transactionnel avant le vol. Aucun renversement n&apos;a été effectué.
+        <translation>L&apos;instantané sélectionné n&apos;a pas réussi le retour transactionnel Preflight. Aucun renversement n&apos;a été effectué.
 
 Consultez les journaux pour connaître le résultat.</translation>
     </message>
@@ -7569,7 +7569,7 @@ Consultez les journaux pour connaître le résultat.</translation>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>L&apos;instantané sélectionné n&apos;a pas réussi le vol de retour de l&apos;hôte. Aucun renversement n&apos;a été effectué.
+        <translation>L&apos;instantané sélectionné n&apos;a pas réussi le Preflight de rollback de l&apos;hôte. Aucun renversement n&apos;a été effectué.
 
 Consultez les journaux pour connaître le résultat.</translation>
     </message>
@@ -7601,7 +7601,7 @@ Consultez les journaux pour connaître le résultat.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21900"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
-        <translation>Le vol de retour a échoué; aucune donnée cible n&apos;a été modifiée. Passez en revue la sortie, puis fermez cette fenêtre.</translation>
+        <translation>Le Preflight de rollback a échoué; aucune donnée cible n&apos;a été modifiée. Passez en revue la sortie, puis fermez cette fenêtre.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21999"/>
@@ -7688,7 +7688,7 @@ Consultez les journaux pour connaître le résultat.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22937"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
-        <translation>La prévol de retour de l&apos;hôte en marche a échoué; aucune donnée d&apos;hôte n&apos;a été modifiée. Passez en revue la sortie, puis fermez cette fenêtre.</translation>
+        <translation>La préPreflight de rollback de l&apos;hôte en marche a échoué; aucune donnée d&apos;hôte n&apos;a été modifiée. Passez en revue la sortie, puis fermez cette fenêtre.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
@@ -8049,7 +8049,7 @@ Utilisez Reboot Now pour redémarrer immédiatement, ou Plus tard pour continuer
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>En lecture seule, vérifiez les erreurs trouvées dans le système de fichiers %1. Sélectionnez les appareils à réparer et le mode à utiliser. Chaque réparation fonctionne séparément après que l&apos;aide répète sa portée, son état de montage et ses prévols d&apos;outils.</translation>
+        <translation>En lecture seule, vérifiez les erreurs trouvées dans le système de fichiers %1. Sélectionnez les appareils à réparer et le mode à utiliser. Chaque réparation fonctionne séparément après que l&apos;aide répète sa portée, son état de montage et ses Preflights d&apos;outils.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8674,7 +8674,7 @@ Utilisez Reboot Now pour redémarrer immédiatement, ou Plus tard pour continuer
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>une demande d&apos;inventaire instantané pour cette portée est déjà en vol.</translation>
+        <translation>une demande d&apos;inventaire instantané pour cette portée est déjà en cours.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20667"/>
@@ -8759,7 +8759,7 @@ Utilisez Reboot Now pour redémarrer immédiatement, ou Plus tard pour continuer
     <message>
         <location filename="../src/MainWindow.cpp" line="21898"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
-        <translation>Capture instantanée %1 avant le retour en vol échoué; aucune donnée cible n&apos;a été modifiée.</translation>
+        <translation>Capture instantanée %1 Preflight de rollback échoué; aucune donnée cible n&apos;a été modifiée.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21907"/>
@@ -8897,7 +8897,7 @@ Annulez la restauration /home à tout moment depuis l&apos;onglet Snapshots (Ann
     <message>
         <location filename="../src/MainWindow.cpp" line="25767"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
-        <translation>Ajout du chemin de fichier du système réparé à la liste de mise en scène → : %1. Aucun exemplaire n&apos;est arrivé.</translation>
+        <translation>Ajout du chemin de fichier du système réparé à la liste de préparation → : %1. Aucun exemplaire n&apos;est arrivé.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25783"/>
@@ -8908,7 +8908,7 @@ Annulez la restauration /home à tout moment depuis l&apos;onglet Snapshots (Ann
         <location filename="../src/MainWindow.cpp" line="25734"/>
         <location filename="../src/MainWindow.cpp" line="25817"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
-        <translation>Ajout du chemin de dossier du système réparé à la liste de mise en scène → : %1. Aucun exemplaire n&apos;est arrivé.</translation>
+        <translation>Ajout du chemin de dossier du système réparé à la liste de préparation → : %1. Aucun exemplaire n&apos;est arrivé.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25830"/>
@@ -9281,7 +9281,7 @@ Paquet: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Régénérer la configuration GRUB2 de l&apos;hôte en cours d&apos;exécution ou du système de réparation sélectionné (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg avec les entrées BLS conservées) après le prévol obligatoire de sécurité, en utilisant un garde-entrée et un retour en arrière afin qu&apos;aucun menu ou entrée BLS ne soit perdu. Lorsque la sonde de code de démarrage en lecture seule trouve la partition de démarrage MBR ou BIOS cassée, la même étape effectue un grub2-install --target=i386-pc boot-code réinstallé avec sauvegarde et retour; il n&apos;écrit jamais le firmware NVRAM ou réinstalle les fichiers de chargeur EFI — utilisez EFI / UKI bootloader lorsque le firmware charger lui-même a besoin de réparation.</translation>
+        <translation>Régénérer la configuration GRUB2 de l&apos;hôte en cours d&apos;exécution ou du système de réparation sélectionné (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg avec les entrées BLS conservées) après le Preflight obligatoire de sécurité, en utilisant un garde-entrée et un retour en arrière afin qu&apos;aucun menu ou entrée BLS ne soit perdu. Lorsque la sonde de code de démarrage en lecture seule trouve la partition de démarrage MBR ou BIOS cassée, la même étape effectue un grub2-install --target=i386-pc boot-code réinstallé avec sauvegarde et retour; il n&apos;écrit jamais le firmware NVRAM ou réinstalle les fichiers de chargeur EFI — utilisez EFI / UKI bootloader lorsque le firmware charger lui-même a besoin de réparation.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>
@@ -9484,7 +9484,7 @@ Paquet: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>Exécutez le prévol de sécurité en lecture seule.</translation>
+        <translation>Exécutez le Preflight de sécurité en lecture seule.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37570"/>
@@ -11871,12 +11871,12 @@ Aucun instantané ou fichier cible n&apos;a été modifié.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21887"/>
         <source>Preflight snapshot rollback %1</source>
-        <translation>Aperçu avant vol retour %1</translation>
+        <translation>Aperçu Preflight retour %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21902"/>
         <source>Rollback preflight failed</source>
-        <translation>Défaillance de la prévol</translation>
+        <translation>Défaillance de la Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21919"/>
@@ -11966,7 +11966,7 @@ Continuez seulement si vous avez l&apos;intention de remplacer le retour prépar
     <message>
         <location filename="../src/MainWindow.cpp" line="22924"/>
         <source>Preflight running-host rollback %1</source>
-        <translation>Prévol Running-host retour %1</translation>
+        <translation>Preflight Running-host retour %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22939"/>
@@ -14947,7 +14947,7 @@ La sortie helper transporte HOME ROLLBACK CANCEL RECOVERY et toutes les lignes C
     <message>
         <location filename="../src/MainWindow.cpp" line="10996"/>
         <source>Run a read-only rollback preflight, then promote a writable copy to @.</source>
-        <translation>Exécutez un prévol en lecture seule, puis faites la promotion d&apos;une copie en écriture à @.</translation>
+        <translation>Exécutez un Preflight en lecture seule, puis faites la promotion d&apos;une copie en écriture à @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11229"/>
@@ -15690,7 +15690,7 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Les systèmes archi-familiaux exposent le profilage du moteur et le paquet protégé, initramfs, GRUB et les réparations classiques EFI lorsque leurs prévols spécifiques à la transaction passent. Les systèmes famille Fedora/RPM exposent les transactions de paquets dnf protégées, dracut initramfs reconstruits, la configuration GRUB2 et la réparation de code d&apos;amorçage, et le chemin d&apos;affichage GDM systématisé à partir de la même sonde; d&apos;autres systèmes famille RPM restent diagnostics seulement jusqu&apos;à ce que leur moteur de transaction soit mis en œuvre.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Les systèmes archi-familiaux exposent le profilage du moteur et le paquet protégé, initramfs, GRUB et les réparations classiques EFI lorsque leurs Preflights spécifiques à la transaction passent. Les systèmes famille Fedora/RPM exposent les transactions de paquets dnf protégées, dracut initramfs reconstruits, la configuration GRUB2 et la réparation de code d&apos;amorçage, et le chemin d&apos;affichage GDM systématisé à partir de la même sonde; d&apos;autres systèmes famille RPM restent diagnostics seulement jusqu&apos;à ce que leur moteur de transaction soit mis en œuvre.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35100"/>
@@ -15802,7 +15802,7 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>Always preflight</source>
-        <translation>Toujours avant le vol</translation>
+        <translation>Toujours Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36779"/>
@@ -15829,7 +15829,7 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Vérifiez les montages de l&apos;hôte en cours d&apos;exécution ou du système de réparation sélectionné, les métadonnées du système de fichiers, les fichiers de démarrage, la cohérence de mapper et la préparation à la dépendance avant toute action de réparation. Il s&apos;agit d&apos;un prévol de sécurité indépendant plutôt que d&apos;une étape de réparation complète en option.</translation>
+        <translation>Vérifiez les montages de l&apos;hôte en cours d&apos;exécution ou du système de réparation sélectionné, les métadonnées du système de fichiers, les fichiers de démarrage, la cohérence de mapper et la préparation à la dépendance avant toute action de réparation. Il s&apos;agit d&apos;un Preflight de sécurité indépendant plutôt que d&apos;une étape de réparation complète en option.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15839,7 +15839,7 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="37239"/>
         <source>Full Repair: automatic safety preflight</source>
-        <translation>Réparation complète: prévol de sécurité automatique</translation>
+        <translation>Réparation complète: Preflight de sécurité automatique</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
@@ -15869,7 +15869,7 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
-        <translation>Réparer les dépendances du paquet dans l&apos;hôte en marche ou le système de réparation sélectionné après le prévol de sécurité obligatoire. Debian/Ubuntu utilise APT; Arch utilise une transaction pacman complète prévolée par sandbox; Alpine utilise la correction apk avec une première simulation. Cette carte directement sur Paramètres → Réparer les dépendances du paquet cassé.</translation>
+        <translation>Réparer les dépendances du paquet dans l&apos;hôte en marche ou le système de réparation sélectionné après le Preflight de sécurité obligatoire. Debian/Ubuntu utilise APT; Arch utilise une transaction pacman complète Preflightée par sandbox; Alpine utilise la correction apk avec une première simulation. Cette carte directement sur Paramètres → Réparer les dépendances du paquet cassé.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37252"/>
@@ -15939,7 +15939,7 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="37403"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Régénérer le menu/configuration GRUB de l&apos;hôte en marche ou du système de réparation sélectionné après le prévol obligatoire de sécurité. Debian/Ubuntu utilise update-grub; Arch et Alpine utilisent grub-mkconfig avec une sortie d&apos;essai isolée, un garde-entrée et un retour lorsqu&apos;une entrée de menu précédente serait perdue. Cela ne réinstalle pas les fichiers du chargeur EFI; utilisez le chargeur de démarrage EFI / UKI lorsque le chargeur de firmware lui-même a besoin de réparation.</translation>
+        <translation>Régénérer le menu/configuration GRUB de l&apos;hôte en marche ou du système de réparation sélectionné après le Preflight obligatoire de sécurité. Debian/Ubuntu utilise update-grub; Arch et Alpine utilisent grub-mkconfig avec une sortie d&apos;essai isolée, un garde-entrée et un retour lorsqu&apos;une entrée de menu précédente serait perdue. Cela ne réinstalle pas les fichiers du chargeur EFI; utilisez le chargeur de démarrage EFI / UKI lorsque le chargeur de firmware lui-même a besoin de réparation.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37405"/>
@@ -15949,7 +15949,7 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
-        <translation>Régénérer la configuration du chargeur d&apos;amorçage extlinux de l&apos;hôte en marche ou du système de réparation sélectionné après le prévol de sécurité obligatoire. Le moteur syslinux/extlinux détecté utilise update-extlinux avec un garde-garde d&apos;entrée et une sauvegarde de boot-artifact. Cela ne régénère que la configuration et ne réinstalle pas les fichiers bootloader.</translation>
+        <translation>Régénérer la configuration du chargeur d&apos;amorçage extlinux de l&apos;hôte en marche ou du système de réparation sélectionné après le Preflight de sécurité obligatoire. Le moteur syslinux/extlinux détecté utilise update-extlinux avec un garde-garde d&apos;entrée et une sauvegarde de boot-artifact. Cela ne régénère que la configuration et ne réinstalle pas les fichiers bootloader.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37413"/>
@@ -16353,7 +16353,7 @@ L&apos;hôte en course est revérifié et refusé par l&apos;assistant privilég
     <message>
         <location filename="../src/MainWindow.cpp" line="39166"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
-        <translation>Exécutez le prévol de transaction spécifique à la distribution, puis choisissez une mise à niveau sûre pour le %1</translation>
+        <translation>Exécutez le Preflight de transaction spécifique à la distribution, puis choisissez une mise à niveau sûre pour le %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39188"/>

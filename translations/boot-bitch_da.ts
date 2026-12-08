@@ -654,7 +654,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3364"/>
         <source>akmods preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>akmods før flyvning fandt ingen bygge træ til installeret kerne %1; installere de matchende kernel-devel pakker og prøve igen.</translation>
+        <translation>akmods Preflight fandt ingen bygge træ til installeret kerne %1; installere de matchende kernel-devel pakker og prøve igen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3368"/>
@@ -669,7 +669,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3370"/>
         <source>Alpine DKMS preflight found no build tree for installed kernel %1; install the matching headers and retry.</source>
-        <translation>Alpine DKMS før flyvning fandt ingen bygge træ til installeret kerne %1; installere de matchende headers og prøve igen.</translation>
+        <translation>Alpine DKMS Preflight fandt ingen bygge træ til installeret kerne %1; installere de matchende headers og prøve igen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3371"/>
@@ -719,7 +719,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3380"/>
         <source>Arch DKMS preflight found no build tree for installed kernel %1; install the matching headers and retry.</source>
-        <translation>Arch DKMS før flyvning fandt ingen bygge træ til installeret kerne %1; installere matchende headers og prøve igen.</translation>
+        <translation>Arch DKMS Preflight fandt ingen bygge træ til installeret kerne %1; installere matchende headers og prøve igen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3381"/>
@@ -2312,7 +2312,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3722"/>
         <source>The simulated preflight refused the user-supplied package %1 (%2); no install was attempted.</source>
-        <translation>Den simulerede præflyvning nægtede den brugerleverede pakke %1 (%2); ingen installation blev forsøgt.</translation>
+        <translation>Den simulerede Preflight nægtede den brugerleverede pakke %1 (%2); ingen installation blev forsøgt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3723"/>
@@ -2527,7 +2527,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3828"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods før flyvning: overskrifter / build træ til stede for %1</translation>
+        <translation>akmods Preflight: overskrifter / build træ til stede for %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3829"/>
@@ -2542,7 +2542,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3831"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms før flyvning: overskrifter / build træ til stede for %1</translation>
+        <translation>akms Preflight: overskrifter / build træ til stede for %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3832"/>
@@ -2642,7 +2642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3851"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Alpine apk før flyvning: %1</translation>
+        <translation>Alpine apk Preflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3852"/>
@@ -2822,7 +2822,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3887"/>
         <source>Arch GRUB layout detected; applying the guarded conventional EFI reinstall after initramfs preflight.</source>
-        <translation>Arch GRUB-layout detekteret; anvendelse af den bevogtede konventionelle EFI geninstallation efter initramfs-forflyvning.</translation>
+        <translation>Arch GRUB-layout detekteret; anvendelse af den bevogtede konventionelle EFI geninstallation efter initramfs-Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3888"/>
@@ -3058,7 +3058,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3935"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>DKMS før flyvning korrektion: bygge træ nu til stede for %1</translation>
+        <translation>DKMS Preflight korrektion: bygge træ nu til stede for %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3936"/>
@@ -3070,7 +3070,7 @@
         <location filename="../src/MainWindow.cpp" line="3938"/>
         <location filename="../src/MainWindow.cpp" line="3939"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>DKMS før flyvning: overskrifter / build træ til stede for %1</translation>
+        <translation>DKMS Preflight: overskrifter / build træ til stede for %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3940"/>
@@ -3080,17 +3080,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3941"/>
         <source>KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.</source>
-        <translation>KNOWN ISSUE: DKMS rapporterede manglende kerneoverskrifter; genkørende header før flyvning / korrektion én gang.</translation>
+        <translation>KNOWN ISSUE: DKMS rapporterede manglende kerneoverskrifter; genkørende header Preflight / korrektion én gang.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3942"/>
         <source>DKMS preflight: missing headers for %1; repository package %2 is available.</source>
-        <translation>DKMS før flyvning: Manglende overskrifter til %1; depotpakke %2 er tilgængelig.</translation>
+        <translation>DKMS Preflight: Manglende overskrifter til %1; depotpakke %2 er tilgængelig.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3943"/>
         <source>WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.</source>
-        <translation>ADVARSEL: DKMS før flyvning fundet ingen bygge træ til %1 og %2 er ikke tilgængelig fra konfigurerede datalagre.</translation>
+        <translation>ADVARSEL: DKMS Preflight fundet ingen bygge træ til %1 og %2 er ikke tilgængelig fra konfigurerede datalagre.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3944"/>
@@ -3115,7 +3115,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3948"/>
         <source>DKMS preflight: no modules are registered to rebuild; nothing to do.</source>
-        <translation>dkms før flyvning: ingen moduler er registreret til at genopbygge; intet at gøre.</translation>
+        <translation>dkms Preflight: ingen moduler er registreret til at genopbygge; intet at gøre.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3949"/>
@@ -3240,7 +3240,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3975"/>
         <source>PASS: %1 ExecStart is present for headless preflight: %2</source>
-        <translation>PASS: %1 ExecStart er til stede for hovedløs førflyvning: %2</translation>
+        <translation>PASS: %1 ExecStart er til stede for hovedløs Preflight: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3976"/>
@@ -3250,7 +3250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3977"/>
         <source>PASS: %1 command present for headless preflight: %2</source>
-        <translation>PASS: %1-kommando til stede før flyvning uden hoved: %2</translation>
+        <translation>PASS: %1-kommando til stede Preflight uden hoved: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3978"/>
@@ -3615,7 +3615,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4070"/>
         <source>dnf5 preflight version: %1</source>
-        <translation>dnf5-version før flyvning: %1</translation>
+        <translation>dnf5-version Preflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4071"/>
@@ -3625,7 +3625,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4072"/>
         <source>dracut preflight version: %1</source>
-        <translation>dracut-version før flyvning: %1</translation>
+        <translation>dracut-version Preflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4073"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>Alpine EFI-stub reparation read-kun før flyvning: PASS (%1, %2)</translation>
+        <translation>Alpine EFI-stub reparation read-kun Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -4100,7 +4100,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4167"/>
         <source>Using grub-mkconfig with an isolated output path for preflight.</source>
-        <translation>Brug grub-mkconfig med en isoleret udgangssti til førflyvning.</translation>
+        <translation>Brug grub-mkconfig med en isoleret udgangssti til Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4169"/>
@@ -4325,7 +4325,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Native running-host repair preflight: PASS</source>
-        <translation>Native running-host reparation før flyvning: PASS</translation>
+        <translation>Native running-host reparation Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4214"/>
@@ -4544,7 +4544,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4265"/>
         <source>Host rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Vært rollback kandidat mount / før flyvning mislykkedes; automatisk genoprette den bevarede rod.</translation>
+        <translation>Vært rollback kandidat mount / Preflight mislykkedes; automatisk genoprette den bevarede rod.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4266"/>
@@ -4841,7 +4841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
         <source>Mandatory safety preflight: PASS</source>
-        <translation>Obligatorisk før flyvning: PASS</translation>
+        <translation>Obligatorisk Preflight: PASS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4331"/>
@@ -4986,27 +4986,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4359"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
-        <translation>PASS: Arch pacman transaktion før flyvning løst uden optag.</translation>
+        <translation>PASS: Arch pacman transaktion Preflight løst uden optag.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4360"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
-        <translation>NÆGTELSE: pacman før flyvning foreslår %1-pakker (sikkerhedsgrænse: 1000).</translation>
+        <translation>NÆGTELSE: pacman Preflight foreslår %1-pakker (sikkerhedsgrænse: 1000).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4361"/>
         <source>REFUSED: pacman preflight reported repository, download or transaction integrity errors.</source>
-        <translation>NÆGTELSE: pacman forud for flyvning rapporterede lager, download eller transaktion integritet fejl.</translation>
+        <translation>NÆGTELSE: pacman Preflight rapporterede lager, download eller transaktion integritet fejl.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4362"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
-        <translation>NÆGTELSE: pacman før flyvning foreslår optag eller uløste afhængigheder.</translation>
+        <translation>NÆGTELSE: pacman Preflight foreslår optag eller uløste afhængigheder.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4363"/>
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
-        <translation>Arch pacman transaktion sandkasse udarbejdet under %1; målet pakke database vil ikke blive brugt til før flyvning.</translation>
+        <translation>Arch pacman transaktion sandkasse udarbejdet under %1; målet pakke database vil ikke blive brugt til Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4364"/>
@@ -5131,7 +5131,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4390"/>
         <source>Rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Rollback kandidat mount / før flyvning mislykkedes; automatisk genoprette den bevarede rod.</translation>
+        <translation>Rollback kandidat mount / Preflight mislykkedes; automatisk genoprette den bevarede rod.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4391"/>
@@ -5256,32 +5256,32 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4418"/>
         <source>Rollback preflight: snapshot fstab has no root (/) entry.</source>
-        <translation>Rollback før flyvning: snapshot fstab har ingen root (/) indgang.</translation>
+        <translation>Rollback Preflight: snapshot fstab har ingen root (/) indgang.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4419"/>
         <source>Rollback preflight: snapshot root fstab type is &apos;%1&apos;, not btrfs.</source>
-        <translation>Rulleback før flyvning: snapshot root fstab type er &apos;%1&apos;, ikke btrfs.</translation>
+        <translation>Rulleback Preflight: snapshot root fstab type er &apos;%1&apos;, ikke btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4420"/>
         <source>Rollback preflight: snapshot fstab expects root subvolume &apos;%1&apos;, but transactional rollback promotes the selected snapshot to @.</source>
-        <translation>Rollback før flyvning: snapshot fstab forventer root subvolume &apos;%1&apos;, men Transactional rollback fremmer det valgte snapshot til @.</translation>
+        <translation>Rollback Preflight: snapshot fstab forventer root subvolume &apos;%1&apos;, men Transactional rollback fremmer det valgte snapshot til @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4421"/>
         <source>Rollback preflight: snapshot / fstab source cannot be resolved: %1</source>
-        <translation>Rulleback før flyvning: snapshot / fstab source kan ikke løses: %1</translation>
+        <translation>Rulleback Preflight: snapshot / fstab source kan ikke løses: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4422"/>
         <source>Rollback preflight: snapshot / fstab root source has an unsupported format: %1</source>
-        <translation>Rulleback før flyvning: snapshot / fstab root source har et ikke understøttet format: %1</translation>
+        <translation>Rulleback Preflight: snapshot / fstab root source har et ikke understøttet format: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4423"/>
         <source>Rollback preflight: snapshot / fstab source resolves to %1 rather than selected root %2.</source>
-        <translation>Rollback før flyvning: snapshot / fstab source løser til %1 i stedet for valgte root %2.</translation>
+        <translation>Rollback Preflight: snapshot / fstab source løser til %1 i stedet for valgte root %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4425"/>
@@ -5501,7 +5501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4476"/>
         <source>rpm preflight version: %1</source>
-        <translation>rpm-version før flyvning: %1</translation>
+        <translation>rpm-version Preflight: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4477"/>
@@ -5866,7 +5866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Mål /dev: private skrivbare tmpfs befolket fra recovery vært med en privat devpts på /dev / pts; den løbende vært /dev og dens ptys er ikke ændret eller lækket.</translation>
+        <translation>Mål /dev: private skrivbare tmpfs fyldt fra recovery vært med en privat devpts på /dev / pts; den løbende vært /dev og dens ptys er ikke ændret eller lækket.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
@@ -5966,12 +5966,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4581"/>
         <source>UKI preflight: current embedded kernel=%1; target newest kernel=%2</source>
-        <translation>UKI før flyvning: nuværende indlejret kerne = %1; målnyeste kerne = %2</translation>
+        <translation>UKI Preflight: nuværende indlejret kerne = %1; målnyeste kerne = %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4582"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
-        <translation>PASS: TUXEDO UKI forudsætninger før flyvning er opfyldt.</translation>
+        <translation>PASS: TUXEDO UKI forudsætninger Preflight er opfyldt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4583"/>
@@ -6121,7 +6121,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4618"/>
         <source>Arch pacman full transaction preflight</source>
-        <translation>Arch pacman fuld transaktion før flyvning</translation>
+        <translation>Arch pacman fuld transaktion Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4619"/>
@@ -7560,7 +7560,7 @@ Din ændrede opfattelse blev holdt, så du kan prøve igen. Fuld hjælp output e
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>Det valgte øjebliksbillede bestod ikke den transaktionelle rollback før flyvning. Ingen rollback blev udført.
+        <translation>Det valgte øjebliksbillede bestod ikke den transaktionelle rollback Preflight. Ingen rollback blev udført.
 
 Gennemgå logs for resultatet.</translation>
     </message>
@@ -7569,7 +7569,7 @@ Gennemgå logs for resultatet.</translation>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>Det valgte øjebliksbillede bestod ikke start- værts- rollback før flyvning. Ingen rollback blev udført.
+        <translation>Det valgte øjebliksbillede bestod ikke start- værts- rollback Preflight. Ingen rollback blev udført.
 
 Gennemgå logs for resultatet.</translation>
     </message>
@@ -7601,7 +7601,7 @@ Gennemgå logs for resultatet.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21900"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
-        <translation>Rollback før flyvning mislykkedes; ingen måldata blev ændret. Gennemgå output, derefter lukke dette vindue.</translation>
+        <translation>Rollback Preflight mislykkedes; ingen måldata blev ændret. Gennemgå output, derefter lukke dette vindue.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21999"/>
@@ -7688,7 +7688,7 @@ Gennemgå logs for resultatet.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22937"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
-        <translation>Den running-host rollback før flyvning mislykkedes; ingen vært data blev ændret. Gennemgå output, derefter lukke dette vindue.</translation>
+        <translation>Den running-host rollback Preflight mislykkedes; ingen vært data blev ændret. Gennemgå output, derefter lukke dette vindue.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
@@ -8064,7 +8064,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>Den read-kun kontrollere fundet fil system fejl i %1. Vælg de enheder der skal repareres og den tilstand der skal bruges. Hver reparation kører separat, efter at hjælperen gentager sit omfang, mountstate og værktøj forflyvninger.</translation>
+        <translation>Den read-kun kontrollere fundet fil system fejl i %1. Vælg de enheder der skal repareres og den tilstand der skal bruges. Hver reparation kører separat, efter at hjælperen gentager sit omfang, mountstate og værktøj Preflighter.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8718,7 +8718,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
-        <translation>en snapshot inventar anmodning om dette omfang er allerede i flyvning.</translation>
+        <translation>en snapshot inventar anmodning om dette omfang er allerede i gang.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20667"/>
@@ -8803,7 +8803,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="21898"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
-        <translation>Snapshot %1 rollback før flyvning mislykkedes; ingen måldata blev ændret.</translation>
+        <translation>Snapshot %1 rollback Preflight mislykkedes; ingen måldata blev ændret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21907"/>
@@ -8886,7 +8886,7 @@ Annullér home-rollback når som helst fra fanen Snapshots (Annullér).</transla
     <message>
         <location filename="../src/MainWindow.cpp" line="22935"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
-        <translation>Running-host øjebliksbillede %1 rollback før flyvning mislykkedes; ingen værtsdata blev ændret.</translation>
+        <translation>Running-host øjebliksbillede %1 rollback Preflight mislykkedes; ingen værtsdata blev ændret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22944"/>
@@ -9450,7 +9450,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>Kør den read-kun sikkerhed før flyvning.</translation>
+        <translation>Kør den read-kun sikkerhed Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37570"/>
@@ -9535,12 +9535,12 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="3366"/>
         <source>akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.</source>
-        <translation>AKMS før flyvning fandt ingen bygge træ til installeret kernel %1; installere den matchende %2 headers pakke (eller starte en kernel, der matcher de installerede headers) og prøve igen.</translation>
+        <translation>AKMS Preflight fandt ingen bygge træ til installeret kernel %1; installere den matchende %2 headers pakke (eller starte en kernel, der matcher de installerede headers) og prøve igen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3367"/>
         <source>akms preflight found no build tree for kernel %1: the installed %2 headers are newer (version %3). Reboot into the kernel matching the installed headers, or install headers matching %1 if they are still available.</source>
-        <translation>AKMS før flyvning fundet ingen bygge træ til kernel %1: de installerede %2 headers er nyere (version %3). Genstart ind i kernel der matcher de installerede headers, eller installer headers der matcher %1 hvis de stadig er tilgængelige.</translation>
+        <translation>AKMS Preflight fundet ingen bygge træ til kernel %1: de installerede %2 headers er nyere (version %3). Genstart ind i kernel der matcher de installerede headers, eller installer headers der matcher %1 hvis de stadig er tilgængelige.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3444"/>
@@ -11842,7 +11842,7 @@ Intet øjebliksbillede eller målfil blev ændret.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21902"/>
         <source>Rollback preflight failed</source>
-        <translation>Rollback før flyvning mislykkedes</translation>
+        <translation>Rollback Preflight mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21919"/>
@@ -11937,7 +11937,7 @@ Fortsæt kun, hvis du agter at erstatte den klargjorte rollback.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22939"/>
         <source>Host rollback preflight failed</source>
-        <translation>Vært rollback før flyvning mislykkedes</translation>
+        <translation>Vært rollback Preflight mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22956"/>
@@ -13216,24 +13216,24 @@ Intet øjebliksbillede eller målfil blev ændret.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22139"/>
         <source>Home snapshot %1 rollback preflight failed; no data was changed.</source>
-        <translation>Hjem snapshot %1 rollback forflyvning mislykkedes; ingen data blev ændret.</translation>
+        <translation>Hjem snapshot %1 rollback Preflight mislykkedes; ingen data blev ændret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22141"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
-        <translation>/home rollback før flyvning mislykkedes; ingen data blev ændret. Gennemgå output, derefter lukke dette vindue.</translation>
+        <translation>/home rollback Preflight mislykkedes; ingen data blev ændret. Gennemgå output, derefter lukke dette vindue.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22143"/>
         <source>Home rollback preflight failed</source>
-        <translation>Home rollback før flyvning mislykkedes</translation>
+        <translation>Home rollback Preflight mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22143"/>
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
-        <translation>Det valgte hjem snapshot bestod ikke /home rollback før flyvning. Ingen rollback blev udført.
+        <translation>Det valgte hjem snapshot bestod ikke /home rollback Preflight. Ingen rollback blev udført.
 
 Gennemgå logs for resultatet.</translation>
     </message>
@@ -15633,7 +15633,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
-        <translation>&lt; p &gt; Arch-familie systemer afsløre backend profilering og bevogtet pakke, initramfs, GRUB og konventionelle EFI reparationer, når deres transaktion-specifikke præ-flyvninger passere. Fedora / RPM-familie systemer afslører bevogtet dnf pakke transaktioner, dracut initramfs genopbygninger, GRUB2 konfiguration og boot-kode reparation, og systemd GDM display sti fra samme sonde beviser; andre RPM-familie systemer forbliver diagnostics-kun indtil deres transaktion backend er gennemført. &lt; / p &gt;</translation>
+        <translation>&lt; p &gt; Arch-familie systemer afsløre backend profilering og bevogtet pakke, initramfs, GRUB og konventionelle EFI reparationer, når deres transaktion-specifikke præ-Preflighter passere. Fedora / RPM-familie systemer afslører bevogtet dnf pakke transaktioner, dracut initramfs genopbygninger, GRUB2 konfiguration og boot-kode reparation, og systemd GDM display sti fra samme sonde beviser; andre RPM-familie systemer forbliver diagnostics-kun indtil deres transaktion backend er gennemført. &lt; / p &gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35100"/>
@@ -15745,7 +15745,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="36737"/>
         <source>Always preflight</source>
-        <translation>Altid før flyvning</translation>
+        <translation>Altid Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36779"/>
@@ -15772,7 +15772,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="37234"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Tjek den kørende vært eller valgte reparation systemets ophæng, filsystem metadata, boot filer, mapper konsistens og afhængighed parathed før nogen reparation handling. Dette er en uafhængig sikkerhed før flyvning snarere end en valgfri Full Repair fase.</translation>
+        <translation>Tjek den kørende vært eller valgte reparation systemets ophæng, filsystem metadata, boot filer, mapper konsistens og afhængighed parathed før nogen reparation handling. Dette er en uafhængig sikkerhed Preflight snarere end en valgfri Full Repair fase.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37237"/>
@@ -15782,7 +15782,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="37239"/>
         <source>Full Repair: automatic safety preflight</source>
-        <translation>Fuld Reparation: automatisk sikkerhed før flyvning</translation>
+        <translation>Fuld Reparation: automatisk sikkerhed Preflight</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37242"/>
@@ -15812,7 +15812,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
-        <translation>Reparation pakke afhængigheder i den kørende vært eller valgte reparationssystem efter den obligatoriske sikkerhed før flyvning. Debian / Ubuntu bruger APT; Arch bruger en sandbox-foretrukket fuld pacman-transaktion; Alpine bruger apk-fix med en simulering først. Dette kort direkte til Indstillinger → Reparer brudte pakkeafhængigheder.</translation>
+        <translation>Reparation pakke afhængigheder i den kørende vært eller valgte reparationssystem efter den obligatoriske sikkerhed Preflight. Debian / Ubuntu bruger APT; Arch bruger en sandbox-foretrukket fuld pacman-transaktion; Alpine bruger apk-fix med en simulering først. Dette kort direkte til Indstillinger → Reparer brudte pakkeafhængigheder.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37252"/>
@@ -15892,7 +15892,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
-        <translation>Regenerér den kørende vært eller det valgte reparationssystems extlinux bootloader-konfiguration efter den obligatoriske sikkerhed før flyvning. Den opdagede syslinux / extlinux motor bruger update-extlinux med en entry-conservation vagt og en boot-artefact backup; eksisterende boot indgange er aldrig tabt. Dette regenererer konfigurationen kun og geninstallerer ikke bootloader-filer.</translation>
+        <translation>Regenerér den kørende vært eller det valgte reparationssystems extlinux bootloader-konfiguration efter den obligatoriske sikkerhed Preflight. Den opdagede syslinux / extlinux motor bruger update-extlinux med en entry-conservation vagt og en boot-artefact backup; eksisterende boot indgange er aldrig tabt. Dette regenererer konfigurationen kun og geninstallerer ikke bootloader-filer.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37413"/>
@@ -16277,7 +16277,7 @@ Den løbende vært bliver uafhængigt genkontrolleret og afvist af den privilege
     <message>
         <location filename="../src/MainWindow.cpp" line="37284"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
-        <translation>Arch kører en fuld pacman transaktion efter sandboxed download før flyvning.</translation>
+        <translation>Arch kører en fuld pacman transaktion efter sandboxed download Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37287"/>
@@ -16387,7 +16387,7 @@ Den løbende vært bliver uafhængigt genkontrolleret og afvist af den privilege
     <message>
         <location filename="../src/MainWindow.cpp" line="39166"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
-        <translation>Kør distribution-specifik transaktion før flyvning, og vælg derefter en sikker opgradering til %1</translation>
+        <translation>Kør distribution-specifik transaktion Preflight, og vælg derefter en sikker opgradering til %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39188"/>
@@ -16616,7 +16616,7 @@ Den løbende vært bliver uafhængigt genkontrolleret og afvist af den privilege
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regenerér den kørende vært eller valgte reparation systemets GRUB2- konfiguration (grub2- mkconfig -- no-grubeng-update, /boot/gru2 / gru.cfg med BLS indgange bevaret) efter den obligatoriske sikkerhed før flyvning, ved hjælp af en entry-conservation vagt og en rollback så ingen menu eller BLS indgang er tabt. Når read-only boot-code sonden finder MBR eller BIOS boot partition brudt, den samme fase udfører en bevogtet grub2- install -- target = i386- pc boot-code geninstall med backup og rollback; det aldrig skriver firmware NVRAM eller genindfører EFI loader filer - brug EFI / UKI bootloader, når firmware loader selv har brug for reparation.</translation>
+        <translation>Regenerér den kørende vært eller valgte reparation systemets GRUB2- konfiguration (grub2- mkconfig -- no-grubeng-update, /boot/gru2 / gru.cfg med BLS indgange bevaret) efter den obligatoriske sikkerhed Preflight, ved hjælp af en entry-conservation vagt og en rollback så ingen menu eller BLS indgang er tabt. Når read-only boot-code sonden finder MBR eller BIOS boot partition brudt, den samme fase udfører en bevogtet grub2- install -- target = i386- pc boot-code geninstall med backup og rollback; det aldrig skriver firmware NVRAM eller genindfører EFI loader filer - brug EFI / UKI bootloader, når firmware loader selv har brug for reparation.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>
