@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>je to aktivně naaranžovaný snímek &quot;rollback&quot; - nejprve zrušte &quot;rollback&quot;.</translation>
+        <translation>je to aktivně připravený snímek &quot;rollback&quot; - nejprve zrušte &quot;rollback&quot;.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -5711,7 +5711,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Snímek %1 nemůže být smazán: je to aktivně naaranžovaný snímek &quot;rollback&quot; - nejdříve jej zrušte.</translation>
+        <translation>Snímek %1 nemůže být smazán: je to aktivně připravený snímek &quot;rollback&quot; - nejdříve jej zrušte.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
@@ -7277,7 +7277,7 @@ Jedná se o položky firmwaru UEFI; zaváděcí menu GRUB (seznam jader / OSES u
 
 Třída:
 • hostitel - vstupní boty vlastní oddíl systému EFI.
-• terč - vstupní botičky v části systému EFI vybraného opravárenského cíle (zobrazeno pouze při výběru cíle).
+• cíl - vstupní botičky v části systému EFI vybraného opravárenského cíle (zobrazeno pouze při výběru cíle).
 • zahraniční - vstup ukazuje na jiný disk nebo EFI oddíl (jiný OS, USB hůl, nebo starý disk).
 • neznámý - cesta vstupního zařízení nemohla být vyřešena do oddílu GPT (typicky firmware built- iny, jako je nastavení menu).
 
@@ -13250,7 +13250,7 @@ Projděte záznamy o výsledku.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22190"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Domácí snímek se vrátil naaranžovaný. Zkontrolujte výstup a zavřete okno.</translation>
+        <translation>Domácí snímek se vrátil připravený. Zkontrolujte výstup a zavřete okno.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
@@ -13764,7 +13764,7 @@ Zachovaný předvalovací kořen byl obnoven jako výchozí kořen a jeho boot s
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>Nahraný repair-target rollback byl již obrácen - obnovený původní kořen je opět výchozí kořen btrfs.
+        <translation>Připravený repair-target rollback byl již obrácen - obnovený původní kořen je opět výchozí kořen btrfs.
 
 Nic se nedělo a nic se nezměnilo. Ten zatuchlý banner byl očištěn.</translation>
     </message>
@@ -13776,14 +13776,14 @@ Nic se nedělo a nic se nezměnilo. Ten zatuchlý banner byl očištěn.</transl
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Pomocník nenašel žádný řešitelný naaranžovaný opravárenský návrat; zatuchlý banner byl vyčištěn. Zkontrolujte výstup Snapshots a Logs.</translation>
+        <translation>Pomocník nenašel žádný řešitelný připravený opravárenský návrat; zatuchlý banner byl vyčištěn. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Laskavý pomocník nenašel žádné naaranžované opravy-cíl rollback zrušit.
+        <translation>Laskavý pomocník nenašel žádné připravené opravy-cíl rollback zrušit.
 
 Nic se nezměnilo a zatuchlý banner byl očištěn. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
@@ -13805,14 +13805,14 @@ Nic se nezměnilo a zatuchlý banner byl očištěn. Zkontrolujte výstup Snapsh
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>Nahraný repair-target rollback nemohl být zrušen, snímek inventář byl znovu naložen. Před další opravou zkontrolujte operační výstup.</translation>
+        <translation>Připravený repair-target rollback nemohl být zrušen, snímek inventář byl znovu naložen. Před další opravou zkontrolujte operační výstup.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Nahraný repair-cíl rollback nemohl být zrušen a automatické zotavení nebylo možné prokázat. Recenze výstupu Snapshots a Logs, a oprava zavazadlového prostoru z jiného systému v případě potřeby.
+        <translation>Připravený repair-cíl rollback nemohl být zrušen a automatické zotavení nebylo možné prokázat. Recenze výstupu Snapshots a Logs, a oprava zavazadlového prostoru z jiného systému v případě potřeby.
 
 Pomocný výstup přenáší ROLLBACK _ CANCEL _ REAVERY a jakékoli KRITICKÉ linky doslovně.</translation>
     </message>
@@ -13865,7 +13865,7 @@ Pomocný výstup přenáší ROLLBACK _ CANCEL _ REAVERY a jakékoli KRITICKÉ l
     <message>
         <location filename="../src/MainWindow.cpp" line="25038"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
-        <translation>Nahraný running- host /home rollback nemohl být zrušen. Prohlédněte si výstup Snapshots a Logs; pomocník se pokusí automaticky obnovit stav /home.</translation>
+        <translation>Připravený running- host /home rollback nemohl být zrušen. Prohlédněte si výstup Snapshots a Logs; pomocník se pokusí automaticky obnovit stav /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
@@ -13914,7 +13914,7 @@ Pomocný výstup přenáší HOME _ ROLLBACK _ CANCEL _ REAVERY a všechny KRITI
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Nahraný opravárenský cíl /home nelze zrušit. Pomocník hlásí, že stav /home byl automaticky znovu podporován a že jeho návrat je v platnosti. Zkontrolujte výstup Snapshots a Logs.</translation>
+        <translation>Připravený opravárenský cíl /home nelze zrušit. Pomocník hlásí, že stav /home byl automaticky znovu podporován a že jeho návrat je v platnosti. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16795,7 +16795,7 @@ Předchozí kořen byl zachován jako časový razítko rollback vrátit bod a b
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>Nahraný running- host rollback byl již obrácen - běžící kořen je opět výchozí kořen btrfs.
+        <translation>Připravený running- host rollback byl již obrácen - běžící kořen je opět výchozí kořen btrfs.
 
 Nic se nedělo a nic se nezměnilo. Ta zatuchlá připomínka a její prapor byly vyčištěny.</translation>
     </message>

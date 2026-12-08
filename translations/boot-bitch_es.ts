@@ -8321,7 +8321,7 @@ Use Reboot Ahora para reiniciar inmediatamente, o más tarde para seguir trabaja
     <message>
         <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
-        <translation>Boot%1 renombre escenificado a &quot;%2&quot; (pendiendo hasta Guardar).</translation>
+        <translation>Cambio de nombre de Boot%1 a &quot;%2&quot; preparado (pendiente hasta Guardar).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13829"/>
@@ -8351,7 +8351,7 @@ Use Reboot Ahora para reiniciar inmediatamente, o más tarde para seguir trabaja
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>La dirección de copia de archivo cambió a %1; se limpiaron los caminos escenificados para evitar mezclar fuentes/espacios de nombre de la destinación.</translation>
+        <translation>La dirección de copia de archivo cambió a %1; se limpiaron los caminos preparados para evitar mezclar fuentes/espacios de nombre de la destinación.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -10754,7 +10754,7 @@ Paquete: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>Remove the selected staged source entries from this list.</source>
-        <translation>Eliminar las entradas seleccionadas de origen escenificado de esta lista.</translation>
+        <translation>Eliminar las entradas seleccionadas de origen preparado de esta lista.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14117"/>
@@ -15192,7 +15192,7 @@ Se guardaron cambios pendientes para que puedas volver a entrar. La salida compl
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 renombre escenificado — pulse Guardar para aplicar.</translation>
+        <translation>Cambio de nombre de Boot%1 preparado — pulse Guardar para aplicar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -15203,7 +15203,7 @@ Se guardaron cambios pendientes para que puedas volver a entrar. La salida compl
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>Copiar los elementos escenificados y verificarlos; los destinos del mismo nombre son sobrescritos.</translation>
+        <translation>Copiar los elementos preparados y verificarlos; los destinos del mismo nombre son sobrescritos.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>

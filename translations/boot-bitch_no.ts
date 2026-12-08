@@ -7269,7 +7269,7 @@ Distribution loaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64
 
 Boot menu:
 Use the view selector above to switch between the UEFI/UKI firmware entries and the boot menu. The boot menu lists the kernels/OS entries of the system&apos;s bootloader exactly as they appear in its configuration, in file order, with the current default entry marked with ✓. On GRUB systems this is the GRUB menu (grub.cfg); on BIOS/extlinux systems it is the extlinux/syslinux menu (/boot/extlinux.conf or a syslinux.cfg); on Debian Etch (GRUB legacy 0.97) it is the menu.lst menu (/boot/grub/menu.lst). On a GRUB menu, Move Up / Move Down reorder the top-level entries and Save commits the order through the verified helper (the first entry becomes the boot default); extlinux and GRUB legacy menus stay read-only.</source>
-        <translation>Administrer UEFI firmware oppstartsoppføringer. Oppføringene er oppført skrivebeskyttet; Flytt opp/ Flytt ned ombestilling dem bare i tabellen, Slett valgte markerer en oppføring for sletting og dobbelklikk på kolonnestadiene i etiketten. Lagre forplikter seg til alle iscenesatte endringer (reordre, slette og gi nytt navn) gjennom den verifiserte hjelperen. Den aktive (BootCurrent) oppføringen kan aldri slettes eller endres. Endringer verifiseres og rulles tilbake på eventuelle feil.
+        <translation>Administrer UEFI firmware oppstartsoppføringer. Oppføringene er oppført skrivebeskyttet; Flytt opp/ Flytt ned ombestilling dem bare i tabellen, Slett valgte markerer en oppføring for sletting og dobbelklikk på kolonnestadiene i etiketten. Lagre forplikter seg til alle klargjorte endringer (reordre, slette og gi nytt navn) gjennom den verifiserte hjelperen. Den aktive (BootCurrent) oppføringen kan aldri slettes eller endres. Endringer verifiseres og rulles tilbake på eventuelle feil.
 
 Firmware oppstartsoppføringer bor i den kjørernde vertens UEFI NVRAM (det er bare én firmware). I Host Maintenance administrerer du den kjørerende vertens egne oppføringer; med et reparasjonsmål valgt administrerer du den stasjonens oppføringer, som er NVRAM-oppføringene som PARTUUID peker på den enhetens EFI systempartisjon. Et reparasjonsmål har ikke egen bevissthet.
 
@@ -8350,7 +8350,7 @@ Bruk Reboot Nå for å omstarte umiddelbart, eller senere for å fortsette å fu
     <message>
         <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
-        <translation>Boot%1 omdøpt til  &quot;%2&quot; (avhengig til du lagrer).</translation>
+        <translation>Boot%1 omdøping klargjort til &quot;%2&quot; (venter på Lagre).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13829"/>
@@ -10720,7 +10720,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>Remove the selected staged source entries from this list.</source>
-        <translation>Fjern de valgte iscenesatte kildeoppføringene fra denne listen.</translation>
+        <translation>Fjern de valgte klargjorte kildeoppføringene fra denne listen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14117"/>
@@ -10731,7 +10731,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Fjern alle iscenesatte kildeoppføringer fra denne listen.</translation>
+        <translation>Fjern alle klargjorte kildeoppføringer fra denne listen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -15135,7 +15135,7 @@ I ventetiden ble endringer holdt slik at du kan prøve igjen. Full hjelpeutgang 
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 omdøpt iscenesatt - trykk Lagre for å søke.</translation>
+        <translation>Boot%1 omdøping klargjort — trykk Lagre for å bruke.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -15146,7 +15146,7 @@ I ventetiden ble endringer holdt slik at du kan prøve igjen. Full hjelpeutgang 
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>Kopiere iscenesatte elementer og verifisere dem; samme navn destinasjoner er overskrevet.</translation>
+        <translation>Kopiere klargjorte elementer og verifisere dem; samme navn destinasjoner er overskrevet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>

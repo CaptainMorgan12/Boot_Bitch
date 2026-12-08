@@ -1917,7 +1917,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3791"/>
         <source>Recovered the home of %1 from the rollback undo point %2.</source>
-        <translation>Das Home von %1 wurde aus dem Rollback-Wiederherstellungspunkt %2 wiederhergestellt.</translation>
+        <translation>Das Home von %1 wurde aus dem Rollback-Rücksetzpunkt %2 wiederhergestellt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3792"/>
@@ -4514,12 +4514,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: Der /home-Swap konnte während der Un-Phase nicht wiederhergestellt werden; der erhaltene /home-Rückgängig-Punkt %1 bleibt auf der Festplatte und /home bleibt getauscht. Der erhaltene Rückgängig-Punkt hält das ursprüngliche /home wiederherstellbar.</translation>
+        <translation>WARNUNG: Der /home-Tausch konnte während des Zurücksetzens nicht wiederhergestellt werden; der erhaltene /home-Rücksetzpunkt %1 bleibt auf der Platte und /home bleibt getauscht. Der erhaltene Rücksetzpunkt hält das ursprüngliche /home wiederherstellbar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
         <source>PASS: the /home opt-in swap was restored — the swapped /home subvolume %1 was removed and the preserved %2 undo point returns as the /home subvolume.</source>
-        <translation>PASS: Der /home Opt-in-Swap wurde wiederhergestellt - der getauschte /home subvolume %1 wurde entfernt und der erhaltene %2-Rückgängig-Punkt kehrt als /home subvolume zurück.</translation>
+        <translation>PASS: Der /home Opt-in-Swap wurde wiederhergestellt - der getauschte /home subvolume %1 wurde entfernt und der erhaltene %2-Rücksetzpunkt kehrt als /home subvolume zurück.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
@@ -5461,7 +5461,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
         <source>Preserving the separate /home subvolume %1 as the undo point %2.</source>
-        <translation>Erhaltung des separaten /home subvolume %1 als Rückgängig-Punkt %2.</translation>
+        <translation>Erhaltung des separaten /home subvolume %1 als Rücksetzpunkt %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4467"/>
@@ -7269,7 +7269,7 @@ Distribution loaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64
 
 Boot menu:
 Use the view selector above to switch between the UEFI/UKI firmware entries and the boot menu. The boot menu lists the kernels/OS entries of the system&apos;s bootloader exactly as they appear in its configuration, in file order, with the current default entry marked with ✓. On GRUB systems this is the GRUB menu (grub.cfg); on BIOS/extlinux systems it is the extlinux/syslinux menu (/boot/extlinux.conf or a syslinux.cfg); on Debian Etch (GRUB legacy 0.97) it is the menu.lst menu (/boot/grub/menu.lst). On a GRUB menu, Move Up / Move Down reorder the top-level entries and Save commits the order through the verified helper (the first entry becomes the boot default); extlinux and GRUB legacy menus stay read-only.</source>
-        <translation>Verwalten Sie UEFI Firmware-Booteinträge. Einträge sind schreibgeschützt aufgeführt; Move Up/Move Down ordnet sie nur in der Tabelle neu an, Delete Selected markiert einen Eintrag zum Löschen und doppelklicken auf die Spalte Beschriftung führt zu einem Umbenennen. Save verpflichtet alle inszenierten Änderungen (Neubestellung, Löschung und Umbenennung) über den verifizierten Helfer. Der aktive (BootCurrent) Eintrag kann niemals gelöscht oder umbenannt werden. Änderungen werden überprüft und bei Fehlanpassungen zurückgesetzt.
+        <translation>Verwalten Sie UEFI Firmware-Booteinträge. Einträge sind schreibgeschützt aufgeführt; Move Up/Move Down ordnet sie nur in der Tabelle neu an, Delete Selected markiert einen Eintrag zum Löschen und doppelklicken auf die Spalte Beschriftung führt zu einem Umbenennen. Save verpflichtet alle bereitgestellten Änderungen (Neubestellung, Löschung und Umbenennung) über den verifizierten Helfer. Der aktive (BootCurrent) Eintrag kann niemals gelöscht oder umbenannt werden. Änderungen werden überprüft und bei Fehlanpassungen zurückgesetzt.
 
 Firmware-Booteinträge werden im UEFI NVRAM des laufenden Hosts gespeichert (es gibt nur eine Firmware). In Host Maintenance verwalten Sie die eigenen Einträge des laufenden Hosts; mit einem ausgewählten Reparaturziel verwalten Sie die Einträge dieses Laufwerks, das sind die NVRAM-Einträge, deren PARTUUID auf die EFI-Systempartition dieses Laufwerks zeigt. Ein Reparaturziel hat keine eigene Firmware.
 
@@ -7960,7 +7960,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="37460"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Führen Sie die Reparatur fehlender Home-Verzeichnisse mit den forensischen Belegen im Blick durch: Jedes Konto, dessen Home-Verzeichnis fehlt, wird aus der Skelett-Vorlage des Bereichs mit korrekten Besitzrechten neu angelegt oder – wenn vorhanden – aus einer nachgewiesenen Sicherungsquelle (einem Home-Snapshot oder dem Rollback-Wiederherstellungspunkt) wiederhergestellt. Es wird nichts angelegt oder kopiert, bis Sie die genaue Änderung bestätigen; ein als Ursache belegter Boot-Bitch-Rollback führt zur Home-Wiederherstellung statt zu einer blinden Neuanlage.</translation>
+        <translation>Führen Sie die Reparatur fehlender Home-Verzeichnisse mit den forensischen Belegen im Blick durch: Jedes Konto, dessen Home-Verzeichnis fehlt, wird aus der Skelett-Vorlage des Bereichs mit korrekten Besitzrechten neu angelegt oder – wenn vorhanden – aus einer nachgewiesenen Sicherungsquelle (einem Home-Snapshot oder dem Rollback-Rücksetzpunkt) wiederhergestellt. Es wird nichts angelegt oder kopiert, bis Sie die genaue Änderung bestätigen; ein als Ursache belegter Boot-Bitch-Rollback führt zur Home-Wiederherstellung statt zu einer blinden Neuanlage.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37463"/>
@@ -8321,7 +8321,7 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiter zu arb
     <message>
         <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
-        <translation>Boot%1 Umbenennung in &quot;%2&quot; (bis Save).</translation>
+        <translation>Boot%1 Umbenennung in „%2&quot; bereitgestellt (ausstehend bis Speichern).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13829"/>
@@ -8351,7 +8351,7 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiter zu arb
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Die File Copy-Richtung wurde in %1 geändert; inszenierte Pfade wurden gelöscht, um das Mischen von Quell-/Ziel-Namespaces zu vermeiden.</translation>
+        <translation>Die File Copy-Richtung wurde in %1 geändert; bereitgestellte Pfade wurden gelöscht, um das Mischen von Quell-/Ziel-Namespaces zu vermeiden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -8892,7 +8892,7 @@ Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen).</
     <message>
         <location filename="../src/MainWindow.cpp" line="25428"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
-        <translation>Staged Host → Reparaturziel: %1. Eine Kopie ist nicht entstanden.</translation>
+        <translation>Bereitgestellt Host → Reparaturziel: %1. Eine Kopie ist nicht entstanden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25767"/>
@@ -10754,7 +10754,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>Remove the selected staged source entries from this list.</source>
-        <translation>Entfernen Sie die ausgewählten abgestuften Quelleinträge aus dieser Liste.</translation>
+        <translation>Entfernen Sie die ausgewählten abbereitgestellten Quelleinträge aus dieser Liste.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14117"/>
@@ -10765,7 +10765,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Löschen Sie jeden inszenierten Quelleintrag aus dieser Liste.</translation>
+        <translation>Löschen Sie jeden bereitgestellten Quelleintrag aus dieser Liste.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -11417,7 +11417,7 @@ Die vollständige Helferausgabe ist in Logs verfügbar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="18087"/>
         <source>refused because &apos;%1&apos; is still running and was not queued. Wait for it to finish and retry, or cancel it</source>
-        <translation>abgelehnt, weil &apos;%1&apos; noch läuft und nicht in die Warteschlange gestellt wurde. Warten Sie, bis es fertig ist und wiederholen Sie es oder stornieren Sie es</translation>
+        <translation>abgelehnt, weil &apos;%1&apos; noch läuft und nicht in die Warteschlange gestellt wurde. Warten Sie, bis es fertig ist und wiederholen Sie es oder aufheben Sie es</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18088"/>
@@ -15192,7 +15192,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 Umbenennung inszeniert - drücken Sie Speichern, um anzuwenden.</translation>
+        <translation>Boot%1 Umbenennung bereitgestellt — drücken Sie Speichern, um anzuwenden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -15203,7 +15203,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>Kopieren Sie inszenierte Artikel und überprüfen Sie sie; Ziele mit gleichem Namen werden überschrieben.</translation>
+        <translation>Kopieren Sie bereitgestellte Artikel und überprüfen Sie sie; Ziele mit gleichem Namen werden überschrieben.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>

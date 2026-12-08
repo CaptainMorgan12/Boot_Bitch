@@ -8351,7 +8351,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Dosya Kopya yönü %1&apos;e değiştirildi; sahnelenen yollar kaynak/destinasyon adı alanlarından kaçınmak için temizlendi.</translation>
+        <translation>Dosya Kopya yönü %1&apos;e değiştirildi; hazırlanan yollar kaynak/destinasyon adı alanlarından kaçınmak için temizlendi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -10667,7 +10667,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>Remove the selected staged source entries from this list.</source>
-        <translation>Bu listeden seçilmiş sahneli kaynak girişlerini çıkarın.</translation>
+        <translation>Bu listeden seçilmiş hazırlanan kaynak girişlerini çıkarın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14117"/>
@@ -10678,7 +10678,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Bu listeden her sahneli kaynak girişi açın.</translation>
+        <translation>Bu listeden her hazırlanan kaynak girişi açın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>

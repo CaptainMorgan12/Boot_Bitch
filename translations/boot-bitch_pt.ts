@@ -7269,7 +7269,7 @@ Distribution loaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64
 
 Boot menu:
 Use the view selector above to switch between the UEFI/UKI firmware entries and the boot menu. The boot menu lists the kernels/OS entries of the system&apos;s bootloader exactly as they appear in its configuration, in file order, with the current default entry marked with ✓. On GRUB systems this is the GRUB menu (grub.cfg); on BIOS/extlinux systems it is the extlinux/syslinux menu (/boot/extlinux.conf or a syslinux.cfg); on Debian Etch (GRUB legacy 0.97) it is the menu.lst menu (/boot/grub/menu.lst). On a GRUB menu, Move Up / Move Down reorder the top-level entries and Save commits the order through the verified helper (the first entry becomes the boot default); extlinux and GRUB legacy menus stay read-only.</source>
-        <translation>Gerencie entradas de inicialização de firmware UEFI. As entradas estão listadas somente para leitura; Mover para cima/mover para baixo reordená-las apenas na tabela, Excluir Marcas selecionadas uma entrada para exclusão e duplo-clique na coluna Label encena um renome. Salvar commits todas as alterações encenadas (reordenar, excluir e renomear) através do helper verificado. A entrada ativa (BootCurrent) nunca pode ser excluída ou renomeada. As alterações são verificadas e revertidas em qualquer incompatibilidade.
+        <translation>Gerencie entradas de inicialização de firmware UEFI. As entradas estão listadas somente para leitura; Mover para cima/mover para baixo reordená-las apenas na tabela, Excluir Marcas selecionadas uma entrada para exclusão e duplo-clique na coluna Label encena um renome. Salvar commits todas as alterações preparadas (reordenar, excluir e renomear) através do helper verificado. A entrada ativa (BootCurrent) nunca pode ser excluída ou renomeada. As alterações são verificadas e revertidas em qualquer incompatibilidade.
 
 As entradas de inicialização do Firmware estão ao vivo no UEFI NVRAM da máquina em execução (há apenas um firmware). Na manutenção do host você gerencia as entradas do próprio host em execução; com um alvo de reparo selecionado você gerencia as entradas da unidade, que são as entradas NVRAM cujo PARTUUID aponta para a partição do sistema EFI dessa unidade. Um alvo de reparo não tem firmware próprio.
 
@@ -8321,7 +8321,7 @@ Use Reiniciar Agora para reiniciar imediatamente, ou Mais tarde para continuar t
     <message>
         <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
-        <translation>Boot%1 renomeou para &quot;%2&quot; (pendendo até Salvar).</translation>
+        <translation>Renomeação de Boot%1 para &quot;%2&quot; preparada (pendente até Salvar).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13829"/>
@@ -8351,7 +8351,7 @@ Use Reiniciar Agora para reiniciar imediatamente, ou Mais tarde para continuar t
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>A direção de cópia do arquivo mudou para %1; caminhos encenados foram limpos para evitar a mistura de namespaces de origem/destino.</translation>
+        <translation>A direção de cópia do arquivo mudou para %1; caminhos preparados foram limpos para evitar a mistura de namespaces de origem/destino.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -8887,12 +8887,12 @@ Desfaça a reversão de /home a qualquer momento na guia Snapshots (Cancelar).</
     <message>
         <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
-        <translation>Reparar em palco → Destino da máquina: %1. Nenhuma cópia ocorreu.</translation>
+        <translation>Reparo preparado → Destino do host: %1. Nenhuma cópia ocorreu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25428"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
-        <translation>Host encenado → Repair destination: %1. Nenhuma cópia ocorreu.</translation>
+        <translation>Host preparado → Destino do reparo: %1. Nenhuma cópia ocorreu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25767"/>
@@ -15135,7 +15135,7 @@ As mudanças pendentes foram mantidas para que você possa tentar novamente. Sa�
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 renomear encenado — pressione Salvar para aplicar.</translation>
+        <translation>Renomeação de Boot%1 preparada — pressione Salvar para aplicar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -15146,7 +15146,7 @@ As mudanças pendentes foram mantidas para que você possa tentar novamente. Sa�
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>Copie os itens encenados e verifique-os; os destinos do mesmo nome são substituídos.</translation>
+        <translation>Copie os itens preparados e verifique-os; os destinos do mesmo nome são substituídos.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>

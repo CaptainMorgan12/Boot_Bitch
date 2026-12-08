@@ -7269,7 +7269,7 @@ Distribution loaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64
 
 Boot menu:
 Use the view selector above to switch between the UEFI/UKI firmware entries and the boot menu. The boot menu lists the kernels/OS entries of the system&apos;s bootloader exactly as they appear in its configuration, in file order, with the current default entry marked with ✓. On GRUB systems this is the GRUB menu (grub.cfg); on BIOS/extlinux systems it is the extlinux/syslinux menu (/boot/extlinux.conf or a syslinux.cfg); on Debian Etch (GRUB legacy 0.97) it is the menu.lst menu (/boot/grub/menu.lst). On a GRUB menu, Move Up / Move Down reorder the top-level entries and Save commits the order through the verified helper (the first entry becomes the boot default); extlinux and GRUB legacy menus stay read-only.</source>
-        <translation>UEFIファームウェアのブートエントリの管理 エントリはリストされた読み取り専用です。テーブルでUp/Move Downを並べ替えるだけに移動し、選択されたマークを削除し、ラベルの列のステージをダブルクリックして名前を変更します。 検証されたヘルパーを使用して、すべてのステージされた変更(リオーダー、削除、名前変更)を保存します。 アクティブ(BootCurrent)エントリは、削除または名前を変更することはできません。 変更は検証され、不一致に戻ります。
+        <translation>UEFIファームウェアのブートエントリの管理 エントリはリストされた読み取り専用です。テーブルでUp/Move Downを並べ替えるだけに移動し、選択されたマークを削除し、ラベルの列の準備済みをダブルクリックして名前を変更します。 検証されたヘルパーを使用して、すべての準備された変更(リオーダー、削除、名前変更)を保存します。 アクティブ(BootCurrent)エントリは、削除または名前を変更することはできません。 変更は検証され、不一致に戻ります。
 
 ファームウェアのブートエントリは、実行中のホストのUEFI NVRAMに住んでいる (唯一のファームウェアです). Host Maintenanceでは、実行中のホストのエントリを管理します。 修理対象で、そのドライブのエントリを管理します。PARTUUID がそのドライブの EFI システムパーティションにポイントする NVRAM エントリです。 修理対象のファームウェアは使用していません。
 
@@ -7284,12 +7284,12 @@ Use the view selector above to switch between the UEFI/UKI firmware entries and 
 共通の積込み機の名前:
 • EFI/BOOT/BOOTX64.TR 158X — 取り外し可能なメディアフォールバック; デフォルトパスファームウェアは、USBドライブを起動するために使用します。
 • iPXE.TRの特長 158X — WebFAI ネットワーク回復ローダー (TUXEDO OS); 起動するとネットワークの回復/インストール環境が始まります。
-• oem###.EFI — 製造業者/OEM のブーツの塗布(回復か診断); OS のブーツの鎖および残された無接触の一部ではない。
+• oem###.EFI — 製造業者/OEM のブートの塗布(回復か診断); OS のブートの鎖および残された無接触の一部ではない。
 • EFI/BOOT/TUX.EFI — TUXEDO OS はカーネルイメージ (UKI) を統一しました。
 
 ディストリビューター: アーチ EFI/arch/grubx64.EFI、Alpine (EFI) EFI/alpine/grubx64.EFI、Fedora EFI/fedora/shimx64.EFI (およびgrubx64.EFI)、Ubuntu/Debian EFI/ubuntu/shimx64.EFI;shim*.EFIは、Secure-Boot EFI です。dnfは、ISO 4.0X でのみです。
 
-ブーツ メニュー:
+ブート メニュー:
 上記のビューセレクターを使用して、UEFI/UKIファームウェアエントリとブートメニューの間で切り替えます。 ブートメニューは、システムのbootloaderのカーネル/OSエントリを、その設定に表示するように正確にリストします。ファイルオーダーでは、現在のデフォルトは✓でマークされています。 GRUB システムでは、GRUB メニュー (grub.cfg); BIOS/extlinux システムでは、extlinux/syslinux メニュー (/boot/extlinux.conf または syslinux.cfg) です。Debian Etch (GRUB レガシー 0.97) では、メニューです。 GRUBメニューで、トップレベルのエントリを移動/移動ダウンして、確認されたヘルパー(最初のエントリがブートデフォルトになります)を介して注文をコミットを保存します。 extlinux と GRUB のレガシーメニューは、読み取り専用にとどまります。</translation>
     </message>
     <message>
@@ -8321,7 +8321,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
-        <translation>boot%1 は &quot;%2&quot; にステージされた名前を変更します。(保存するまで)。</translation>
+        <translation>Boot%1 の名前を &quot;%2&quot; に変更する準備ができました（保存するまで）。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13829"/>
@@ -8351,7 +8351,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>ファイルコピー方向は%1に変更され、ステージドパスは、混合ソース/宛先名空間を避けるためにクリアされました。</translation>
+        <translation>ファイルコピー方向は%1に変更され、準備済みドパスは、混合ソース/宛先名空間を避けるためにクリアされました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -8887,12 +8887,12 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
-        <translation>準備済みの修理→ ホスト先:%1。 コピーは発生しません。</translation>
+        <translation>準備済みの修理 → ホスト宛先: %1。コピーは行われませんでした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25428"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
-        <translation>段階的なホスト→の修理先:%1。 コピーは発生しません。</translation>
+        <translation>準備済みのホスト → 修理宛先: %1。コピーは行われませんでした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25767"/>
@@ -10667,7 +10667,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>Remove the selected staged source entries from this list.</source>
-        <translation>このリストから選択したステージのソースエントリを削除します。</translation>
+        <translation>このリストから選択した準備済みのソースエントリを削除します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14117"/>
@@ -10678,7 +10678,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>このリストからすべてのステージのソースエントリをクリアします。</translation>
+        <translation>このリストからすべての準備済みのソースエントリをクリアします。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -13186,7 +13186,7 @@ No snapshot or target file was modified.</source>
 The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
         <translation>スナップショット %1 は、修復対象の次のルートとして設定されます。
 
-前のルートはロールバックの undo ポイントとして保持され、ブートスタックは調整を通過します。 アップグレードされたルートは、修復対象の次のブーツのときに有効になります。準備が整ったら、通常ターゲットを再起動します(回復ホストは再起動しません)。</translation>
+前のルートはロールバックの undo ポイントとして保持され、ブートスタックは調整を通過します。 アップグレードされたルートは、修復対象の次のブートのときに有効になります。準備が整ったら、通常ターゲットを再起動します(回復ホストは再起動しません)。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
@@ -15135,7 +15135,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>boot%1 がステージされた名前を変更 — 保存を押して適用します。</translation>
+        <translation>Boot%1 の名前変更を準備しました — 保存を押して適用します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -15146,7 +15146,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>ステージされたアイテムをコピーし、それらを検証します。同じ名前の宛先は上書きされます。</translation>
+        <translation>準備されたアイテムをコピーし、それらを検証します。同じ名前の宛先は上書きされます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>

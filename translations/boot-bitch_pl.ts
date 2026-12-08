@@ -13660,7 +13660,7 @@ Gospodarz restartuje dopiero po tym osobnym potwierdzeniu.</translation>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Wystawione running- host rollback był nieustawiony.
+        <translation>Przygotowane running- host rollback był nieustawiony.
 
 Zachowany korzeń pre-rollback został przywrócony jako domyślny root i jego stos boot przeszedł pojednanie; następny reboot rozpoczyna original root. Upozorowany root migawki pozostaje na dysku pod oznaczoną datą.</translation>
     </message>
@@ -13713,7 +13713,7 @@ Wyjście helper posiada HOST _ ROLLBACK _ CANCEL _ ADEVERY i wszelkie linie kryt
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Wystawione running- host rollback nie mógł być anulowany. Pomocnik informuje, że ustawiony root został automatycznie promowany; ustawione rollback pozostaje w mocy. Przejrzyj wyjścia snapshotów i logi.</translation>
+        <translation>Przygotowane running- host rollback nie mógł być anulowany. Pomocnik informuje, że ustawiony root został automatycznie promowany; ustawione rollback pozostaje w mocy. Przejrzyj wyjścia snapshotów i logi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13752,7 +13752,7 @@ Zachowany korzeń przedrollback został przywrócony jako domyślny root i jego 
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Wystawione naprawa-target rollback był już nieustawiony: przywrócony oryginalny root jest btrfs domyślny root ponownie. Nic się nie zmieniło, a baner został oczyszczony.</translation>
+        <translation>Przygotowane naprawa-target rollback był już nieustawiony: przywrócony oryginalny root jest btrfs domyślny root ponownie. Nic się nie zmieniło, a baner został oczyszczony.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>

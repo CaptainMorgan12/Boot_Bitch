@@ -4430,12 +4430,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>ANNULEREN ROLLBACK DRAAIENDE HOST: de gefaseerde rollback was al ongedaan gemaakt — de draaiende %1-root is weer de standaard btrfs-root; er stond niets open en er is niets gewijzigd.</translation>
+        <translation>ANNULEREN ROLLBACK DRAAIENDE HOST: de klaargezette rollback was al ongedaan gemaakt — de draaiende %1-root is weer de standaard btrfs-root; er stond niets open en er is niets gewijzigd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: de bevestiging prompt werd geweigerd of verlopen; de gefaseerde terugrol blijft in werking.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: de bevestiging prompt werd geweigerd of verlopen; de klaargezette terugrol blijft in werking.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
@@ -4494,12 +4494,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: de gefaseerde rollback was al ongedaan gemaakt — de herstelde originele %1-root is weer de btrfs standaard root; niets was in behandeling en niets was gewijzigd.</translation>
+        <translation>TARGET ROLLBACK CANCEL: de klaargezette rollback was al ongedaan gemaakt — de herstelde originele %1-root is weer de btrfs standaard root; niets was in behandeling en niets was gewijzigd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>TARGET ROLLBACK CANCEL SKIPPED: de bevestiging prompt werd geweigerd of verlopen; de gefaseerde rollback blijft in werking.</translation>
+        <translation>TARGET ROLLBACK CANCEL SKIPPED: de bevestiging prompt werd geweigerd of verlopen; de klaargezette rollback blijft in werking.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
@@ -8350,7 +8350,7 @@ Gebruik Reboot Now om onmiddellijk opnieuw op te starten, of later om handmatig 
     <message>
         <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
-        <translation>Boot%1 hernoemt geënsceneerd naar &quot;%2&quot; (in afwachting van opslaan).</translation>
+        <translation>Boot%1 hernoeming naar &quot;%2&quot; klaargezet (in afwachting van Opslaan).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13829"/>
@@ -8380,7 +8380,7 @@ Gebruik Reboot Now om onmiddellijk opnieuw op te starten, of later om handmatig 
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Bestandskopie-richting gewijzigd in %1; geënsceneerde paden werden vrijgemaakt om het mengen van bron-/bestemmingsnamenruimtes te vermijden.</translation>
+        <translation>Bestandskopie-richting gewijzigd in %1; klaargezete paden werden vrijgemaakt om het mengen van bron-/bestemmingsnamenruimtes te vermijden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -8876,7 +8876,7 @@ Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Ann
     <message>
         <location filename="../src/MainWindow.cpp" line="22895"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
-        <translation>Running-host rollback geannuleerd bij de vervanging waarschuwing; de eerder gefaseerde rollback blijft in werking.</translation>
+        <translation>Running-host rollback geannuleerd bij de vervanging waarschuwing; de eerder klaargezette rollback blijft in werking.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
@@ -8912,7 +8912,7 @@ Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Ann
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>Running-host reboot geannuleerd bij de tweede bevestiging; de gefaseerde terugrol blijft van kracht.</translation>
+        <translation>Running-host reboot geannuleerd bij de tweede bevestiging; de klaargezette terugrol blijft van kracht.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -10720,7 +10720,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>Remove the selected staged source entries from this list.</source>
-        <translation>Verwijder de geselecteerde geënsceneerde bron items uit deze lijst.</translation>
+        <translation>Verwijder de geselecteerde klaargezete bron items uit deze lijst.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14117"/>
@@ -10731,7 +10731,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Verwijder elke geënsceneerde bron uit deze lijst.</translation>
+        <translation>Verwijder elke klaargezete bron uit deze lijst.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -13667,7 +13667,7 @@ De bewaard gebleven pre-rollback root werd hersteld als de standaard root en de 
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>De running-host rollback annulering werd geweigerd bij de bevestiging prompt; de gefaseerde rollback blijft in werking.</translation>
+        <translation>De running-host rollback annulering werd geweigerd bij de bevestiging prompt; de klaargezette rollback blijft in werking.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
@@ -13757,7 +13757,7 @@ De bewaarde pre-rollback root werd hersteld als de standaard root en de boot sta
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>De gefaseerde doel-rollback was al niet gefaseerd; de oude banner werd gewist.</translation>
+        <translation>De klaargezette doel-rollback was al niet klaargezet; de oude banner werd gewist.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
@@ -13771,7 +13771,7 @@ Er was niets aan de hand en er was niets veranderd. De oude klaargezete banner w
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>De repareren-target rollback annulering werd geweigerd bij de bevestiging prompt; de gefaseerde rollback blijft in werking.</translation>
+        <translation>De repareren-target rollback annulering werd geweigerd bij de bevestiging prompt; de klaargezette rollback blijft in werking.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
@@ -13795,7 +13795,7 @@ Er werd niets veranderd en de oude klaargezete banner werd vrijgegeven. Bekijk d
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>De repareer-target rollback annulering werd gestopt op uw verzoek voordat een wijziging; de gefaseerde rollback blijft in werking.</translation>
+        <translation>De repareer-target rollback annulering werd gestopt op uw verzoek voordat een wijziging; de klaargezette rollback blijft in werking.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13900,14 +13900,14 @@ De helper uitvoer draagt ROLLBACK CANCEL RECOVERY en elke criticale lijnen lette
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>De gefaseerde reparatie-target /home rollback kon niet worden geannuleerd; controleer de uitvoer van de operatie vóór de volgende reparatie of reboot.</translation>
+        <translation>De klaargezette reparatie-target /home rollback kon niet worden geannuleerd; controleer de uitvoer van de operatie vóór de volgende reparatie of reboot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>De gefaseerde reparatie-doel /home rollback kon niet worden geannuleerd en automatische herstel kon niet worden bewezen. Bekijk de Snapshots output en Logs voor de reparatie doel volgende laarzen.
+        <translation>De klaargezette reparatie-doel /home rollback kon niet worden geannuleerd en automatische herstel kon niet worden bewezen. Bekijk de Snapshots output en Logs voor de reparatie doel volgende laarzen.
 
 De helper uitvoer draagt HOME ROLLBACK CANCEL RECOVERY en elke kritische lijnen letterlijk.</translation>
     </message>
@@ -15135,7 +15135,7 @@ In afwachting van veranderingen werden gehouden zodat u kunt opnieuw proberen. V
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 hernoemen geënsceneerd Druk op Opslaan om toe te passen.</translation>
+        <translation>Boot%1 hernoeming klaargezet — druk op Opslaan om toe te passen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -15146,7 +15146,7 @@ In afwachting van veranderingen werden gehouden zodat u kunt opnieuw proberen. V
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>Kopieer geënsceneerde items en controleer ze; dezelfde naam bestemmingen worden overschreven.</translation>
+        <translation>Kopieer klaargezete items en controleer ze; dezelfde naam bestemmingen worden overschreven.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>
@@ -16795,7 +16795,7 @@ De vorige root werd behouden als een timestamped rollback undo point en de boot 
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>De gefaseerde rollback van de draaiende host was al ongedaan gemaakt — de draaiende root is weer de standaard btrfs-root.
+        <translation>De klaargezette rollback van de draaiende host was al ongedaan gemaakt — de draaiende root is weer de standaard btrfs-root.
 
 Er stond niets open en er is niets gewijzigd. De verouderde herstartherinnering en de bijbehorende banner zijn gewist.</translation>
     </message>

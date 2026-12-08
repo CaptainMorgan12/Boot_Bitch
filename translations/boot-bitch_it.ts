@@ -8321,7 +8321,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
-        <translation>Boot%1 rinominata in scena a &quot;%2&quot; (a seconda di Save).</translation>
+        <translation>Boot%1 rinominata predisposto a &quot;%2&quot; (a seconda di Save).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13829"/>
@@ -8351,7 +8351,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>La direzione della copia del file è cambiata in %1; i percorsi in fase sono stati eliminati per evitare di mescolare gli spazi dei nomi sorgente/destinazione.</translation>
+        <translation>La direzione della copia del file è cambiata in %1; i percorsi predisposto sono stati eliminati per evitare di mescolare gli spazi dei nomi sorgente/destinazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -10678,7 +10678,7 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Cancellare ogni voce di origine in fase da questa lista.</translation>
+        <translation>Cancellare ogni voce di origine predisposto da questa lista.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -15146,7 +15146,7 @@ In attesa di modifiche sono state mantenute in modo da poter riprovare. L&apos;o
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>Copiare gli oggetti in scena e verificarli; le destinazioni dello stesso nome sono sovrascritte.</translation>
+        <translation>Copiare gli oggetti predisposto e verificarli; le destinazioni dello stesso nome sono sovrascritte.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>

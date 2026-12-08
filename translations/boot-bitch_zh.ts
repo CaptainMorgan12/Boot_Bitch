@@ -8380,7 +8380,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>文件复制方向变更为%1;已清除了舞台路径,以避免混合源/目的地命名空间.</translation>
+        <translation>文件复制方向变更为%1;已清除了阶段路径,以避免混合源/目的地命名空间.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -10731,7 +10731,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>清除此列表中每个已上演的源条目 。</translation>
+        <translation>清除此列表中每个已暂存的源条目 。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>

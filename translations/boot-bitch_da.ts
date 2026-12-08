@@ -7269,7 +7269,7 @@ Distribution loaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64
 
 Boot menu:
 Use the view selector above to switch between the UEFI/UKI firmware entries and the boot menu. The boot menu lists the kernels/OS entries of the system&apos;s bootloader exactly as they appear in its configuration, in file order, with the current default entry marked with ✓. On GRUB systems this is the GRUB menu (grub.cfg); on BIOS/extlinux systems it is the extlinux/syslinux menu (/boot/extlinux.conf or a syslinux.cfg); on Debian Etch (GRUB legacy 0.97) it is the menu.lst menu (/boot/grub/menu.lst). On a GRUB menu, Move Up / Move Down reorder the top-level entries and Save commits the order through the verified helper (the first entry becomes the boot default); extlinux and GRUB legacy menus stay read-only.</source>
-        <translation>Administrer UEFI firmware boot indgange. Entries er listet read- only; Flyt op / Flyt ned reorder dem kun i tabellen, Slet markerede en indgang til sletning og dobbeltklik på Label kolonne faser et omdøb. Gem forpligter alle iscenesatte ændringer (ombestille, slette og omdøbe) gennem den verificerede hjælper. Den aktive (BootCurrent) post kan aldrig slettes eller omdøbes. Ændringer verificeres og rulles tilbage på enhver mismatch.
+        <translation>Administrer UEFI firmware boot indgange. Entries er listet read- only; Flyt op / Flyt ned reorder dem kun i tabellen, Slet markerede en indgang til sletning og dobbeltklik på Label kolonne faser et omdøb. Gem forpligter alle klargjorte ændringer (ombestille, slette og omdøbe) gennem den verificerede hjælper. Den aktive (BootCurrent) post kan aldrig slettes eller omdøbes. Ændringer verificeres og rulles tilbage på enhver mismatch.
 
 Firmware boot poster live i den kørende værts UEFI NVRAM (der er kun én firmware). I Vært Vedligeholdelse du styre den kørende værts egne poster; med en reparation mål valgt du styre, at drevets poster, som er de NVRAM poster, hvis PARTUUID peger på, at drevet er EFI systempartition. En reparation mål har ingen firmware af sin egen.
 
@@ -8350,7 +8350,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
-        <translation>Boot%1 omdøbe iscenesat til &quot;%2&quot; (afventer indtil Gem).</translation>
+        <translation>Boot%1 omdøbning klargjort til &quot;%2&quot; (afventer Gem).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13829"/>
@@ -8380,7 +8380,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>File Copy retning ændret til %1; iscenesatte stier blev ryddet for at undgå at blande kilde / destination namespaces.</translation>
+        <translation>File Copy retning ændret til %1; klargjorte stier blev ryddet for at undgå at blande kilde / destination namespaces.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -10720,7 +10720,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>Remove the selected staged source entries from this list.</source>
-        <translation>Fjern de markerede iscenesatte kildepunkter fra denne liste.</translation>
+        <translation>Fjern de markerede klargjorte kildepunkter fra denne liste.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14117"/>
@@ -10731,7 +10731,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Ryd hver iscenesat kildeindgang fra denne liste.</translation>
+        <translation>Ryd hver klargjort kildeindgang fra denne liste.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -15135,7 +15135,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 omdøbe iscenesat - tryk på Gem for at anvende.</translation>
+        <translation>Boot%1 omdøbning klargjort — tryk på Gem for at anvende.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -15146,7 +15146,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>Kopier iscenesatte elementer og kontrollere dem; same-navn destinationer overskrives.</translation>
+        <translation>Kopier klargjorte elementer og kontrollere dem; same-navn destinationer overskrives.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>

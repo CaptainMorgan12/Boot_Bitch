@@ -3048,7 +3048,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
         <source>Private /dev filter: %1 allowed block devices/mappers copied; %2 non-essential device-tree entries refused (plain files, sockets, fifos, and devices outside the selected target disk).</source>
-        <translation>Privat /dev filter: %1 tillåtna blockenheter / mappers kopierade; %2 icke-essentiella enhet-trädposter vägrade (plain filer, uttag, fifos och enheter utanför den valda målskivan).</translation>
+        <translation>Privat /dev-filter: %1 blockenheter/mappare tillåts kopieras; %2 icke-essentiella enhetsträdposter nekades (vanliga filer, uttag, fifos och enheter utanför den valda måldisken).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3934"/>
@@ -8350,7 +8350,7 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
     <message>
         <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
-        <translation>Boot%1 byta namn steg till &quot;%2&quot; (i väntan tills Spara).</translation>
+        <translation>Boot%1 namnbyte till &quot;%2&quot; förberett (väntar tills Spara).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13829"/>
@@ -8380,7 +8380,7 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>File Copy-riktningen ändrades till %1; iscensatta vägar rensades för att undvika att blanda käll-/destinationsnamnspaces.</translation>
+        <translation>File Copy-riktningen ändrades till %1; förberedda vägar rensades för att undvika att blanda käll-/destinationsnamnspaces.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -10731,7 +10731,7 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Rensa varje iscensatt källpost från denna lista.</translation>
+        <translation>Rensa varje förberedd källpost från denna lista.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -15135,7 +15135,7 @@ I väntan på förändringar hölls så att du kan retry. Full helper output fin
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 byta namn iscensatt - tryck Spara för att tillämpa.</translation>
+        <translation>Boot%1 namnbyte förberett — tryck Spara för att tillämpa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -15146,7 +15146,7 @@ I väntan på förändringar hölls så att du kan retry. Full helper output fin
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>Kopiera iscensatta objekt och verifiera dem; samma namn destinationer är överskrivna.</translation>
+        <translation>Kopiera förberedda objekt och verifiera dem; samma namn destinationer är överskrivna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>
