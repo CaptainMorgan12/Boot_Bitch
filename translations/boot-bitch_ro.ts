@@ -13745,9 +13745,9 @@ Ieșirea ajutor poartă HOST ROLLBACK CANCEL RECOVERY și orice linii CRITICALE 
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Înscenarea de reparaţii-ţintă nu a fost pusă pregătit.
+        <translation>Rollback-ul pregătit al țintei de reparații a fost anulat.
 
-Rădăcina pre-rollback conservată a fost restaurată pe măsură ce rădăcina implicită și stiva sa de boot au trecut de reconciliere; ținta de reparații începe rădăcina ORIGINAL data viitoare când cizmele. Rădăcina instantaneei sta pe disc sub un nume marcat cu timp.</translation>
+Rădăcina pre-rollback conservată a fost restaurată ca rădăcină implicită, iar stiva de boot a trecut de reconciliere; ținta de reparații pornește rădăcina ORIGINALĂ la următoarea pornire. Rădăcina instantaneului pregătit rămâne pe disc sub un nume cu marcaj temporal.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
@@ -13757,7 +13757,7 @@ Rădăcina pre-rollback conservată a fost restaurată pe măsură ce rădăcina
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>Tinta inscenata era deja neinscenata; bannerul vechi a fost eliminat.</translation>
+        <translation>Rollback-ul țintă pregătit era deja anulat; bannerul învechit a fost eliminat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>

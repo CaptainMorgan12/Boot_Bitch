@@ -8940,12 +8940,12 @@ Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Ann
     <message>
         <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
-        <translation>Gefaseerde reparatie → Hostbestemming: %1. Er is geen kopie gevonden.</translation>
+        <translation>Klaargezette reparatie → Hostbestemming: %1. Er is geen kopie gevonden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25428"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
-        <translation>Gefaseerde Host → Reparatie bestemming: %1. Er is geen kopie gevonden.</translation>
+        <translation>Klaargezette Host → Reparatie bestemming: %1. Er is geen kopie gevonden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25767"/>
@@ -11922,7 +11922,7 @@ Doorgaan alleen als u van plan bent om de klaargezete terugrol te vervangen.</tr
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
         <source>Replace Staged Rollback</source>
-        <translation>Gefaseerde terugrol vervangen</translation>
+        <translation>Klaargezette terugrol vervangen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22901"/>
@@ -13632,7 +13632,7 @@ De host herstart alleen na deze aparte bevestiging.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>De klaargezete running-host rollback wordt niet gestaged: de bewaarde pre-rollback root wordt hersteld als de standaard root en de opstart stack wordt opnieuw samengevoegd.</translation>
+        <translation>De klaargezete running-host rollback wordt niet klaargezet: de bewaarde pre-rollback root wordt hersteld als de standaard root en de opstart stack wordt opnieuw samengevoegd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
@@ -13653,14 +13653,14 @@ De host herstart alleen na deze aparte bevestiging.</translation>
         <location filename="../src/MainWindow.cpp" line="24625"/>
         <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Staged rollback cancelled</source>
-        <translation>Gefaseerde terugrol geannuleerd</translation>
+        <translation>Klaargezette terugrol geannuleerd</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24626"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>De klaargezete running-host rollback was niet gestaged.
+        <translation>De klaargezete running-host rollback was niet klaargezet.
 
 De bewaard gebleven pre-rollback root werd hersteld als de standaard root en de boot stack passed verzoening; de volgende reboot start de ORIGINAL root. De klaargezete snapshot root blijft op schijf onder een getimede naam.</translation>
     </message>
@@ -13733,26 +13733,26 @@ De helper uitvoer draagt HOST ROLLBACK CANCEL RECOVERY en elke kritische lijnen 
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>De klaargezete repareer-target rollback was niet gestaged: de bewaard gebleven pre-rollback root is de standaard root weer en de snapshot inventaris werd opnieuw geladen.</translation>
+        <translation>De klaargezete repareer-target rollback was niet klaargezet: de bewaard gebleven pre-rollback root is de standaard root weer en de snapshot inventaris werd opnieuw geladen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
-        <translation>Gefaseerde doel rollback geannuleerd; het doel start de oorspronkelijke root de volgende keer dat het boot.</translation>
+        <translation>Klaargezette doel rollback geannuleerd; het doel start de oorspronkelijke root de volgende keer dat het boot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24822"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>De klaargezete reparatie-doel rollback was niet gestaged.
+        <translation>De klaargezete reparatie-doel rollback was niet klaargezet.
 
 De bewaarde pre-rollback root werd hersteld als de standaard root en de boot stack passed combination; het reparatiedoel start de ORIGINAL root de volgende keer dat het boot. De klaargezete snapshot root blijft op schijf onder een getimede naam.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>De klaargezete repareer-target rollback was al niet gestaged: de gerestaureerde originele root is de btrfs standaard root weer. Er werd niets veranderd en de oude klaargezete banner werd vrijgegeven.</translation>
+        <translation>De klaargezete repareer-target rollback was al niet klaargezet: de gerestaureerde originele root is de btrfs standaard root weer. Er werd niets veranderd en de oude klaargezete banner werd vrijgegeven.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -13829,7 +13829,7 @@ De helper uitvoer draagt ROLLBACK CANCEL RECOVERY en elke criticale lijnen lette
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>De klaargezete running-host /home rollback wordt niet gestaged: de bewaard gebleven pre-rollback subvolume keert terug als /home.</translation>
+        <translation>De klaargezete running-host /home rollback wordt niet klaargezet: de bewaard gebleven pre-rollback subvolume keert terug als /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
@@ -16777,18 +16777,18 @@ De vorige root werd behouden als een timestamped rollback undo point en de boot 
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>De klaargezete running-host rollback was al niet gestaged: de root is de btrfs standaard root weer. Er is niets veranderd en de oude reboot herinnering is gewist.</translation>
+        <translation>De klaargezete running-host rollback was al niet klaargezet: de root is de btrfs standaard root weer. Er is niets veranderd en de oude reboot herinnering is gewist.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Gefaseerde running-host rollback was al niet gestaged; de oude rebootherinnering werd gewist.</translation>
+        <translation>Klaargezette running-host rollback was al niet klaargezet; de oude rebootherinnering werd gewist.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Gefaseerde terugrol al niet gestaged</translation>
+        <translation>Klaargezette terugrol al niet klaargezet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>

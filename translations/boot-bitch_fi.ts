@@ -5421,7 +5421,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Kotiin paluun peruutussuunnitelma: säilynyt koti %1 palaa kotina subvolume %2; valmisteltu koti säilytetään aikaleimalla - epäonnistunut- lavastusnimi.</translation>
+        <translation>Kodin rollbackin peruutussuunnitelma: säilynyt koti %1 palaa kodin alivolyymiksi %2; valmisteltu koti säilytetään aikaleimatulla -failed-valmistelunimellä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
@@ -13757,7 +13757,7 @@ Säilytetty pre-rollback root palautettiin oletuksena juuri ja sen boot pino lä
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>Lavastamaton kohde oli jo purettu.</translation>
+        <translation>Kohde-rollback oli jo purettu; vanhentunut banneri tyhjennettiin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
@@ -13844,7 +13844,7 @@ Auttimen lähtö kuljettaa ROLLEBACK CANCEL RECOVERY ja kaikki CRITICAL linjat s
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Valmisteltu juoksu-isäntä /home:n takaisinveto estettiin vahvistuskeholla; lavastus pysyy voimassa.</translation>
+        <translation>Valmistellun juoksu-isännän /home-rollbackin purku hylättiin vahvistuskehotteessa; valmistelu pysyy voimassa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
@@ -16788,7 +16788,7 @@ Edellinen juuri säilytettiin aikaleimattuna peruutuksen mitätöintipisteenä j
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Lavastamaton uudelleenjärjestely</translation>
+        <translation>Rollback jo purettu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>

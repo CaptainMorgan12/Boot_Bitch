@@ -13844,7 +13844,7 @@ Wyjście pomocnika niesie ROLLBACK _ CANCEL _ ADEVERY i wszelkie linie krytyczne
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Wystawiony running- host /home rollback un- stage został odrzucony na sygnał potwierdzający; stan instalacji pozostaje w mocy.</translation>
+        <translation>Przygotowany running- host /home rollback un- stage został odrzucony na sygnał potwierdzający; stan instalacji pozostaje w mocy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
