@@ -929,7 +929,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3390"/>
         <source>A filesystem is mounted beneath /boot (%1); the bounded capture refuses to cross a mount boundary.</source>
-        <translation>Bir dosya sistemi /boot (%1) altında monte edilir; sınırlanmış yakalama bir dağ sınırı geçmeyi reddeder.</translation>
+        <translation>/boot (%1) altına bir dosya sistemi bağlı; sınırlı yakalama bir bağlama sınırını geçmeyi reddeder.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3391"/>
@@ -4340,7 +4340,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4216"/>
         <source>CRITICAL: cannot detach the promoted host rollback mounts; refusing to rename Btrfs roots during recovery.</source>
-        <translation>CRITICAL: terfi edilen host rollback dağlarını yok edemez; kurtarma sırasında Btrfs köklerini yeniden adlandırmak.</translation>
+        <translation>KRİTİK: yükseltilmiş host rollback bağlama noktaları ayrılamıyor; kurtarma sırasında Btrfs köklerini yeniden adlandırma reddediliyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4217"/>
@@ -4544,7 +4544,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4265"/>
         <source>Host rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Host rollback adayı dağ/preflight başarısız oldu; otomatik olarak korunmuş kökü restore etti.</translation>
+        <translation>Host rollback adayı Mount/preflight başarısız oldu; korunmuş kök otomatik olarak geri yükleniyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4266"/>
@@ -4781,7 +4781,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4318"/>
         <source>%1 lives on the root filesystem; no separate mount required</source>
-        <translation>%1 kök dosya sistemi üzerinde yaşıyor; ayrı bir dağ gerekli değil</translation>
+        <translation>%1 kök dosya sisteminde yaşıyor; ayrı bir bağlama gerekmez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4319"/>
@@ -5131,7 +5131,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4390"/>
         <source>Rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
-        <translation>Rollback adayı dağ/preflight başarısız oldu; otomatik olarak korunmuş kökü restore etti.</translation>
+        <translation>Rollback adayı Mount/preflight başarısız oldu; korunmuş kök otomatik olarak geri yükleniyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4391"/>
@@ -5181,7 +5181,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4403"/>
         <source>Detaching target mounts before atomic @ name switch.</source>
-        <translation>Atom @ adı geçişten önce hedef dağlar.</translation>
+        <translation>Atom @ adı değişiminden önce hedef bağlama noktaları ayrılıyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4404"/>
@@ -5481,7 +5481,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
-        <translation>Hedef kök %1 zaten %2&apos;te monte edilir; mevcut dağ sadece seansa kadar okunmuştu (İkinci dağ denedi).</translation>
+        <translation>Hedef kök %1 zaten %2 konumunda bağlı; mevcut bağlama seansa salt okunur olarak devralındı (ikinci bir bağlama denenmedi).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4473"/>
@@ -8049,7 +8049,7 @@ Hemen yeniden başlatmak için Şimdi Yeniden Başlat&apos;ı, çalışmaya deva
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>Sadece kontrol, %1&apos;te dosya sistemi hataları buldu. Cihazları tamir etmek ve kullanmak için modu seçin. Her onarım kapsamını tekrarlamadan sonra ayrı çalışır, dağ-devlet ve aracı aydınlatır.</translation>
+        <translation>Salt okunur kontrol, %1 içinde dosya sistemi hataları buldu. Onarılacak cihazları ve kullanılacak modu seçin. Her onarım, yardımcı kapsamını, bağlama durumunu ve araç Preflight&apos;larını tekrarladıktan sonra ayrı çalışır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -9878,12 +9878,12 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="4471"/>
         <source>Selected component %1 (%2) is already mounted at %3. Read-only image filesystems are not Linux install disks, so the existing mount is never adopted into the repair session.</source>
-        <translation>Seçilmiş bileşen %1 (%2) zaten %3&apos;te monte edilmiştir. Sadece görüntü dosya sistemleri Linux yükleme diskleri değildir, bu nedenle mevcut dağ asla onarım seansına kabul edilmez.</translation>
+        <translation>Seçilen bileşen %1 (%2) zaten %3 konumunda bağlı. Salt okunur görüntü dosya sistemleri Linux kurulum diski değildir, bu nedenle mevcut bağlama asla onarım oturumuna alınmaz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4472"/>
         <source>Selected component %1 (%2) is already mounted at %3 and carries no /etc/os-release: it is not a Linux install disk. The existing mount is never re-mounted, and the not-a-Linux-install check runs against it.</source>
-        <translation>Seçilmiş bileşen %1 (%2) zaten %3&apos;te monte edilir ve / vb / sürüm taşımaz: Linux yükleme disk değildir. Mevcut dağ asla yeniden düşünülemez ve olmayan kontrol buna karşı çalışır.</translation>
+        <translation>Seçilen bileşen %1 (%2) zaten %3 konumunda bağlı ve /etc/os-release taşımıyor: bir Linux kurulum diski değildir. Mevcut bağlama asla yeniden bağlanmaz ve Linux-kurulumu-değil kontrolü buna karşı çalışır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9987"/>
@@ -11050,7 +11050,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="15377"/>
         <source>Critical mounts: %1</source>
-        <translation>Eleştirel dağlar: %1</translation>
+        <translation>Kritik bağlama noktaları: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15596"/>
@@ -12126,7 +12126,7 @@ Host yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25512"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
-        <translation>Bu tamir sistemi klasörü taze bir okuma-sadece bir dağ aracılığıyla yükleyin.</translation>
+        <translation>Bu onarılan sistem klasörünü yeni bir salt okunur bağlama üzerinden yeniden yükleyin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25519"/>

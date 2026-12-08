@@ -7290,7 +7290,7 @@ Noms courants des chargeurs:
 Chargeurs de distribution : Arch EFI/arch/grubx64.EFI, Alpine (EFI) EFI/alpine/grubx64.EFI, Fedora EFI/fedora/shimx64.EFI (alors grubx64.EFI), Ubuntu/Debian EFI/ubuntu/shimx64.EFI; shim*.EFI est le Secure-Boot shim. Debian 4.0 &quot;Etch&quot; est uniquement BIOS et n&apos;a pas d&apos;entrée de démarrage .EFI.
 
 Menu de démarrage :
-Utilisez le sélecteur de vue ci-dessus pour basculer entre les entrées du firmware UEFI/UKI et le menu de démarrage. Le menu de démarrage liste les entrées noyau/OS du bootloader du système exactement comme elles apparaissent dans sa configuration, dans l&apos;ordre des fichiers, avec l&apos;entrée par défaut actuelle marquée avec ✓. Sur les systèmes GRUB, c&apos;est le menu GRUB (grub.cfg); sur les systèmes BIOS/extlinux, c&apos;est le menu extlinux/syslinux (/boot/extlinux.conf ou syslinux.cfg); sur Debian Etch (GRUB legacy 0.97) c&apos;est le menu menu menu.lst (/boot/GRUB/menu.lst). Dans un menu GRUB, Déplacer / Déplacer vers le bas, réorganiser les entrées de haut niveau et Enregistrer engage l&apos;ordre via l&apos;aide vérifiée (la première entrée devient la valeur par défaut de démarrage); les menus extlinux et GRUB restent en lecture seule.</translation>
+Utilisez le sélecteur de vue ci-dessus pour basculer entre les entrées du firmware UEFI/UKI et le menu de démarrage. Le menu de démarrage liste les entrées noyau/OS du bootloader du système exactement comme elles apparaissent dans sa configuration, dans l&apos;ordre des fichiers, avec l&apos;entrée par défaut actuelle marquée avec ✓. Sur les systèmes GRUB, c&apos;est le menu GRUB (grub.cfg); sur les systèmes BIOS/extlinux, c&apos;est le menu extlinux/syslinux (/boot/extlinux.conf ou syslinux.cfg); sur Debian Etch (GRUB legacy 0.97) c&apos;est le menu menu menu.lst (/boot/GRUB/menu.lst). Dans un menu GRUB, Déplacer / Déplacer vers le bas, réorganiser les entrées de haut niveau et Enregistrer valide l&apos;ordre via l&apos;aide vérifiée (la première entrée devient la valeur par défaut de démarrage); les menus extlinux et GRUB restent en lecture seule.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11925"/>
@@ -15655,12 +15655,12 @@ Les changements en attente ont été maintenus afin que vous puissiez réessayer
     <message>
         <location filename="../src/MainWindow.cpp" line="34811"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
-        <translation>Défaut de retour du composant racine : le composant résolu %1 soutient le système d&apos;exploitation protégé ; le %2 reste le composant engagé.</translation>
+        <translation>Refus du repli du composant racine : le composant résolu %1 soutient le système en cours d&apos;exécution protégé ; %2 est conservé comme composant confirmé.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34821"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
-        <translation>Défaut de retour du composant racine : le composant résolu %1 n&apos;est pas prouvablement sur le même dispositif de niveau supérieur que %2 ; garder %2 comme composant engagé.</translation>
+        <translation>Refus du repli du composant racine : le composant résolu %1 n&apos;est pas prouvablement sur le même périphérique de niveau supérieur que %2 ; %2 est conservé comme composant confirmé.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34830"/>
@@ -16294,7 +16294,7 @@ L&apos;hôte en course est revérifié et refusé par l&apos;assistant privilég
     <message>
         <location filename="../src/MainWindow.cpp" line="19921"/>
         <source>Row selection is inspection only; press Select Target to commit a repair drive.</source>
-        <translation>La sélection de la ligne n&apos;est qu&apos;inspection; appuyez sur Sélectionner la cible pour engager un lecteur de réparation.</translation>
+        <translation>La sélection de ligne n&apos;est qu&apos;une inspection ; appuyez sur Sélectionner la cible pour valider un lecteur de réparation.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19922"/>
