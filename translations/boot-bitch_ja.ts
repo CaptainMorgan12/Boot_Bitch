@@ -5316,7 +5316,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>/home には、別々の /home subvolume %1 が root でロールバックします(フルストアのセマンティック; 現在の subvolume は undo ポイントとして保存されます)。</translation>
+        <translation>/home の組み込みが有効化されました: 分離された /home サブボリューム %1 は root と共にロールバックされます(完全復元のセマンティクス; 現在のサブボリュームは元に戻すポイントとして保持されます)。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>

@@ -48845,15 +48845,16 @@ snapshot_free_space_ok()
 
 snapshot_separate_subvolumes()
 {
-    local snap="$1" spec mp fstype options
+    local snap="$1" spec mp fstype options names=""
     [[ -f "$snap/etc/fstab" ]] || return 0
     while read -r spec mp fstype options _rest; do
         [[ -n "$spec" && "${spec:0:1}" != "#" ]] || continue
         [[ "$fstype" == "btrfs" && "$mp" != "/" ]] || continue
         mp="$(fstab_unescape "$mp")"
-        options="$(fstab_unescape "$options")"
-        printf '  %s  (%s)\n' "$mp" "$options"
+        [[ -n "$names" ]] && names+=", "
+        names+="$mp"
     done < "$snap/etc/fstab"
+    [[ -n "$names" ]] && printf '  %s\n' "$names"
 }
 
 # Validate one snapshot for a safe name-preserving rollback and print the
@@ -48863,7 +48864,7 @@ snapshot_separate_subvolumes()
 snapshot_rollback_plan()
 {
     local requested="$1" snap current info pretty created root_id default_line rel root_name tool="" valid_rc=0 nested_rc=0
-    local meta_rc=0 meta_degraded=0
+    local meta_rc=0 meta_degraded=0 head_line=""
     # E9-B + T10-A (the damaged-root ordering): the root name is detected
     # FIRST (the os-release arm needs no btrfs tool); the snapshot path is
     # resolved next (the readdir-only fallback covers the damaged-root +
@@ -48982,12 +48983,8 @@ snapshot_rollback_plan()
     fi
     rel="${snap#"$SNAPSHOT_TOP"/}"
 
-    echo "========================================"
-    echo "TRANSACTIONAL BTRFS ROLLBACK PLAN"
-    echo "========================================"
-    echo "Target disk: $TARGET_DISK"
-    echo "Btrfs filesystem: $ROOT_DEVICE"
-    echo "Current normal root: ${root_name}${root_id:+ (subvolume ID $root_id)}"
+    echo "=== TRANSACTIONAL BTRFS ROLLBACK PLAN ==="
+    echo "Target disk: $TARGET_DISK — Btrfs filesystem: $ROOT_DEVICE — Current normal root: ${root_name}${root_id:+ (subvolume ID $root_id)}"
     if [[ -n "$default_line" ]]; then
         echo "Current default subvolume: $default_line"
     elif (( meta_degraded == 1 )); then
@@ -48996,16 +48993,14 @@ snapshot_rollback_plan()
         echo "Current default subvolume: unknown"
     fi
     echo
-    echo "Selected snapshot: $requested"
-    echo "Snapshot path: $rel"
-    echo "Snapshot OS: ${pretty:-Linux}"
-    if [[ -n "$created" ]]; then
-        echo "Created: $created"
-    elif (( meta_degraded == 1 )); then
-        echo "Created: unavailable (btrfs metadata unavailable)"
+    head_line="Selected snapshot: $requested — $rel — ${pretty:-Linux}"
+    [[ -n "$created" ]] && head_line+=" — Created: $created"
+    if [[ -z "$created" ]] && (( meta_degraded == 1 )); then
+        head_line+=" — Created: unavailable (btrfs metadata unavailable)"
     fi
-    [[ -n "$info" ]] && echo "Snapper type: $(snapshot_xml_value "$info" type || true)"
-    [[ -n "$info" ]] && echo "Description: $(snapshot_xml_value "$info" description || true)"
+    [[ -n "$info" ]] && head_line+=" — Snapper type: $(snapshot_xml_value "$info" type || true)"
+    [[ -n "$info" ]] && head_line+=" — Description: $(snapshot_xml_value "$info" description || true)"
+    echo "$head_line"
     # Round 147 (ITEM 5b): the nested-child migration is part of the plan —
     # the promoted root carries the store the rollback took its target from.
     # F15-R (the honest plan line): a degraded list is never a proven-absent
@@ -49022,36 +49017,24 @@ snapshot_rollback_plan()
     echo "Preflight kernel/initramfs evidence:"
     snapshot_kernel_pair_audit "$snap" || true
     echo
-    echo "Separate Btrfs subvolumes are retained rather than rolled back:"
+    echo "Separate Btrfs subvolumes retained (not rolled back):"
     snapshot_separate_subvolumes "$snap"
     echo
-    echo "  /home is retained BY DESIGN: a system rollback must never revert the"
-    echo "  user's documents — the rollback restores the operating system, never"
-    echo "  the user's files."
     # Round 150 (ITEM 4): a separate /home subvolume is retained by default;
     # including it is an EXPLICIT opt-in asked at the confirmation (the
     # full-restore semantics for a foreign disk).  The plan names the offer
     # and its consequence.  (Target scope only — the host plan keeps the
     # retain with no opt-in, below.)
     if snapshot_separate_home_subvol "$snap" >/dev/null 2>&1; then
-        echo "  A separate /home subvolume is present: including /home in this rollback"
-        echo "  is offered as an EXPLICIT opt-in at the confirmation prompt.  Opting in"
-        echo "  is the full-restore semantics for a foreign disk — the current /home"
-        echo "  subvolume is preserved as an undo point and /home is replaced with the"
-        echo "  selected snapshot's own /home state (the target's user files are"
-        echo "  reverted).  Declining the opt-in keeps /home RETAINED BY DESIGN."
+        echo "/home is retained BY DESIGN; including it in this rollback is an explicit opt-in at the prompt below (full-restore semantics)."
+    else
+        echo "/home is retained BY DESIGN: a system rollback must never revert the user's documents."
     fi
     echo
     if snapshot_has_separate_boot "$snap"; then
-        echo "Separate /boot capture (round 149):"
-        echo "  The separate /boot filesystem (kernel, initramfs and loader/GRUB2 files)"
-        echo "  is captured file-level into the session (bounded, fingerprint-guarded) and"
-        echo "  restored over the mounted /boot as part of the promote step — BEFORE the"
-        echo "  boot-stack reconcile — verified against the capture fingerprint.  The"
-        echo "  capture is also the /boot undo point for the automatic restore-on-failure."
+        echo "Separate /boot capture: the filesystem is captured file-level (bounded, fingerprint-guarded) and restored over /boot before the boot-stack reconcile; the capture doubles as the /boot undo point."
     else
-        echo "/boot is part of the root snapshot: the kernel, initramfs and loader"
-        echo "files roll back WITH the root (no separate capture is needed)."
+        echo "/boot is part of the root snapshot: the kernel, initramfs and loader files roll back WITH the root."
     fi
     echo
     echo "Rollback transaction:"
@@ -49061,7 +49044,7 @@ snapshot_rollback_plan()
         echo "  3. Create a new writable snapshot candidate."
         echo "  4. Preserve the existing ${root_name} under a timestamped $(snapshot_staging_prefix)-before-* name."
         echo "  5. Promote the candidate to ${root_name} and set it as the Btrfs default subvolume."
-        echo "  6. Mount the promoted ${root_name} with its real fstab Btrfs subvolumes and restore the /boot capture (verified)."
+        echo "  6. Mount the promoted ${root_name} with its fstab subvolumes and restore the /boot capture (verified)."
         echo "  7. Validate fstab/crypttab and installed kernel state."
         echo "  8. Rebuild initramfs, TUXEDO UKI when applicable, and GRUB configuration."
         echo "  9. Verify the promoted root and boot artifacts."
@@ -49070,7 +49053,7 @@ snapshot_rollback_plan()
         echo "  2. Create a new writable snapshot candidate."
         echo "  3. Preserve the existing ${root_name} under a timestamped $(snapshot_staging_prefix)-before-* name."
         echo "  4. Promote the candidate to ${root_name} and set it as the Btrfs default subvolume."
-        echo "  5. Mount the promoted ${root_name} with its real fstab Btrfs subvolumes."
+        echo "  5. Mount the promoted ${root_name} with its fstab subvolumes."
         echo "  6. Validate fstab/crypttab and installed kernel state."
         echo "  7. Rebuild initramfs, TUXEDO UKI when applicable, and GRUB configuration."
         echo "  8. Verify the promoted root and boot artifacts."
@@ -50623,7 +50606,7 @@ rollback_snapshot()
 home_snapshot_rollback_plan_body()
 {
     local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc="" store_step="" tool="" store_rc=0
-    local meta_rc=0 meta_degraded=0
+    local meta_rc=0 meta_degraded=0 head_line=""
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         info="$(snapshot_info_file "$snap" || true)"
         type="$(snapshot_xml_value "$info" type || true)"
@@ -50681,32 +50664,23 @@ home_snapshot_rollback_plan_body()
         store_step="  5. The home snapshot store lives OUTSIDE ${home_name} (the top-level ${home_name}-snapshots store); no store migration runs."
     fi
 
-    echo "========================================"
-    echo "HOME BTRFS ROLLBACK PLAN"
-    echo "========================================"
+    echo "=== HOME BTRFS ROLLBACK PLAN ==="
     if (( RUNNING_HOST_MODE == 1 )); then
-        echo "Host disk: $TARGET_DISK"
+        echo "Host disk: $TARGET_DISK — Btrfs filesystem: $ROOT_DEVICE — Current home subvolume: $home_name"
     else
-        echo "Target disk: $TARGET_DISK"
+        echo "Target disk: $TARGET_DISK — Btrfs filesystem: $ROOT_DEVICE — Current home subvolume: $home_name"
     fi
-    echo "Btrfs filesystem: $ROOT_DEVICE"
-    echo "Current home subvolume: $home_name"
     echo
-    echo "Selected home snapshot: $requested"
-    echo "Path: $rel"
-    if [[ -n "$created" ]]; then
-        echo "Created: $created"
-    elif (( meta_degraded == 1 )); then
-        echo "Created: unavailable (btrfs metadata unavailable)"
+    head_line="Selected home snapshot: $requested — $rel"
+    [[ -n "$created" ]] && head_line+=" — Created: $created"
+    if [[ -z "$created" ]] && (( meta_degraded == 1 )); then
+        head_line+=" — Created: unavailable (btrfs metadata unavailable)"
     fi
-    echo "Snapper type: $type"
-    [[ -n "$desc" ]] && echo "Description: $desc"
+    head_line+=" — Snapper type: $type"
+    [[ -n "$desc" ]] && head_line+=" — Description: $desc"
+    echo "$head_line"
     echo
-    echo "Coverage (home-only rollback):"
-    echo "  the boot stack is NOT touched (home-only rollback): no initramfs/GRUB/UKI"
-    echo "  rebuild and no /boot capture run — those steps are root-only and are"
-    echo "  N/A by construction."
-    echo "  the root subvolume is NOT touched: only the /home subvolume is swapped."
+    echo "Coverage (home-only rollback): the boot stack and the root subvolume are NOT touched; only the /home subvolume is swapped."
     echo
     echo "Home rollback transaction:"
     echo "  1. Keep the selected home snapshot unchanged."
@@ -53078,7 +53052,7 @@ host_snapshot_rollback_plan()
     local requested="$1" snap info type current pretty created root_id default_line rel backup_preview
     local nested_rc=0 other_children_out="" other_children_rc=0
     local running_id default_id snap_id valid_rc=0 detect_rc=0
-    local meta_rc=0 meta_degraded=0
+    local meta_rc=0 meta_degraded=0 head_line=""
     local -a other_children=()
 
     snap="$(host_snapshot_resolve_target "$requested" || true)"
@@ -53236,11 +53210,8 @@ host_snapshot_rollback_plan()
     rel="${snap#"$SNAPSHOT_TOP"/}"
     backup_preview="$(snapshot_staging_prefix)-before-$(date +%Y%m%d-%H%M%S)"
 
-    echo "========================================"
-    echo "RUNNING-HOST BTRFS ROLLBACK PLAN"
-    echo "========================================"
-    echo "Host disk: $TARGET_DISK"
-    echo "Btrfs filesystem: $ROOT_DEVICE"
+    echo "=== RUNNING-HOST BTRFS ROLLBACK PLAN ==="
+    echo "Host disk: $TARGET_DISK — Btrfs filesystem: $ROOT_DEVICE"
     # Round 152.3 (the chained replacement rollback): in the staged state the
     # plan names BOTH subvolumes truthfully — the running root (still the
     # preserved <name>-rollback-before-<stamp> name) and the promoted root
@@ -53256,41 +53227,30 @@ host_snapshot_rollback_plan()
     # Timeshift-btrfs store is a top-level SIBLING the rollback never
     # touches, so the plan names the untouched store instead of refusing.
     if host_snapshot_timeshift_managed; then
-        echo "Timeshift btrfs snapshot store: present — a separate top-level sibling subvolume"
-        echo "that this rollback never touches; it remains unchanged and restorable with Timeshift."
+        echo "Timeshift btrfs snapshot store: present — a separate top-level sibling subvolume that this rollback never touches; it remains unchanged and restorable with Timeshift."
     fi
     echo
-    echo "Selected rollback target: $requested"
-    echo "Path: $rel"
-    echo "Target OS: ${pretty:-Linux}"
-    if [[ -n "$created" ]]; then
-        echo "Created: $created"
-    elif (( meta_degraded == 1 )); then
-        echo "Created: unavailable (btrfs metadata unavailable)"
+    head_line="Selected rollback target: $requested — $rel — ${pretty:-Linux}"
+    [[ -n "$created" ]] && head_line+=" — Created: $created"
+    if [[ -z "$created" ]] && (( meta_degraded == 1 )); then
+        head_line+=" — Created: unavailable (btrfs metadata unavailable)"
     fi
-    echo "Snapper type: $type"
-    [[ -n "$info" ]] && echo "Description: $(snapshot_xml_value "$info" description || true)"
+    head_line+=" — Snapper type: $type"
+    [[ -n "$info" ]] && head_line+=" — Description: $(snapshot_xml_value "$info" description || true)"
+    echo "$head_line"
     echo
     echo "Preflight kernel/initramfs evidence:"
     snapshot_kernel_pair_audit "$snap" || true
     echo
-    echo "Separate Btrfs subvolumes are retained rather than rolled back:"
+    echo "Separate Btrfs subvolumes retained (not rolled back):"
     snapshot_separate_subvolumes "$snap"
     echo
-    echo "  /home is retained BY DESIGN: a system rollback must never revert the"
-    echo "  user's documents — the rollback restores the operating system, never"
-    echo "  the user's files."
+    echo "/home is retained BY DESIGN: a system rollback must never revert the user's documents."
     echo
     if snapshot_has_separate_boot "$snap"; then
-        echo "Separate /boot capture (round 149):"
-        echo "  The mounted separate /boot filesystem (kernel, initramfs and loader/GRUB2"
-        echo "  files) is captured file-level into the session (bounded, fingerprint-guarded)"
-        echo "  and restored over the live /boot as part of the promote step — BEFORE the"
-        echo "  boot-stack reconcile — verified against the capture fingerprint.  The capture"
-        echo "  is also the /boot undo point for the automatic restore-on-failure path."
+        echo "Separate /boot capture: the filesystem is captured file-level (bounded, fingerprint-guarded) and restored over the live /boot before the boot-stack reconcile; the capture doubles as the /boot undo point."
     else
-        echo "/boot is part of the root snapshot: the kernel, initramfs and loader"
-        echo "files roll back WITH the root (no separate capture is needed)."
+        echo "/boot is part of the root snapshot: the kernel, initramfs and loader files roll back WITH the root."
     fi
     echo
     nested_rc=0
@@ -55727,7 +55687,7 @@ confirm_snapshot_rollback()
     # names the chosen /home mode so the applied transaction is exactly what
     # the user accepted.
     if (( RUNNING_HOST_MODE != 1 )) && (( ${SNAPSHOT_HOME_ROLLBACK:-0} == 1 )); then
-        prompt_text+="The separate /home subvolume (${SNAPSHOT_HOME_SUBVOL:-unknown}) WILL roll back with the root (the full-restore opt-in): the current /home subvolume is preserved as an undo point and /home is restored to the snapshot's own /home state."$'\n'
+        prompt_text+="The separate /home subvolume (${SNAPSHOT_HOME_SUBVOL:-unknown}) WILL roll back with the root (the full-restore opt-in); the current /home is preserved as an undo point."$'\n'
     else
         prompt_text+="/home is RETAINED BY DESIGN: the rollback restores the operating system, never the user's files."$'\n'
     fi
@@ -55756,7 +55716,7 @@ confirm_home_snapshot_rollback()
     prompt_text="CONFIRM HOME SNAPSHOT ROLLBACK"$'\n'
     prompt_text+="Scope: $scope"$'\n'
     prompt_text+="The home rollback plan above is about to be APPLIED for real: the active /home subvolume (${SNAPSHOT_HOME_NAME:-unknown}) will be replaced by a writable copy of the selected home snapshot and the current /home subvolume is preserved as an undo point."$'\n'
-    prompt_text+="The boot stack is NOT touched (home-only rollback) and the root subvolume is NOT touched: only /home is swapped."$'\n'
+    prompt_text+="The boot stack and the root subvolume are NOT touched: only /home is swapped."$'\n'
     if (( RUNNING_HOST_MODE == 1 )); then
         prompt_text+="The running session keeps serving the CURRENT /home until the next reboot — a reboot is required and is never performed automatically."$'\n'
     fi
@@ -55876,7 +55836,7 @@ confirm_snapshot_home_optin()
     shell_interactive_ready || return 1
     prompt_text="INCLUDE /HOME IN THIS ROLLBACK?"$'\n'
     prompt_text+="Scope: the selected repair target"$'\n'
-    prompt_text+="A separate /home subvolume ($home_subvol) was detected.  Including it is the FULL-RESTORE semantics for a foreign disk: the current /home subvolume is preserved as an undo point and /home is replaced with the selected snapshot's own /home state — the target's user files are reverted to the snapshot's."$'\n'
+    prompt_text+="A separate /home subvolume ($home_subvol) was detected.  Including it is the FULL-RESTORE semantics: the current /home is preserved as an undo point and replaced with the snapshot's own /home state (the target's user files are reverted)."$'\n'
     prompt_text+="Answer: type y or yes to include /home in this rollback; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to RETAIN /home BY DESIGN (recommended) — the system rollback then never touches the target's user files."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
         return 1

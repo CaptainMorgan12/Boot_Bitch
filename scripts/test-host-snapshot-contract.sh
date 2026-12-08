@@ -81,7 +81,7 @@ grep -Fq 'HOME_ROLLBACK_RESULT=DECLINED' "$HELPER"
 grep -Fq 'HOME_ROLLBACK_REBOOT_REQUIRED=1' "$HELPER"
 grep -Fq 'repair_change_status_force snapshot-rollback-home changed' "$HELPER"
 grep -Fq 'repair_reboot_required_emit home-rollback' "$HELPER"
-grep -Fq 'the boot stack is NOT touched (home-only rollback)' "$HELPER"
+grep -Fq 'the boot stack and the root subvolume are NOT touched' "$HELPER"
 grep -Fq 'the root subvolume is NOT touched' "$HELPER"
 grep -Fq 'Home rollback backup (undo point)' "$HELPER"
 grep -Fq 'snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" home' "$HELPER"
@@ -660,7 +660,7 @@ build_nested_fixture
 separate_boot_plan="$(run_harness 'FAKE_BOOT_RC=0; FAKE_SNAP_BOOT_RC=0; FAKE_BOOT_MOUNTED_RC=0; FAKE_BOOT_DEVICE=/dev/test-boot; run_host_snapshots plan 1' 2>&1 || true)"
 grep -Fq 'PLAN_OK=1' <<<"$separate_boot_plan" \
     || { echo 'FAIL: a feasible separate /boot plan did not emit PLAN_OK=1' >&2; printf '%s\n' "$separate_boot_plan" >&2; exit 1; }
-grep -Fq 'Separate /boot capture (round 149):' <<<"$separate_boot_plan" \
+grep -Fq 'Separate /boot capture: the filesystem is captured file-level' <<<"$separate_boot_plan" \
     || { echo 'FAIL: the separate /boot plan does not name the bounded capture' >&2; printf '%s\n' "$separate_boot_plan" >&2; exit 1; }
 grep -Fq 'restored over the live /boot' <<<"$separate_boot_plan" \
     || { echo 'FAIL: the separate /boot plan does not name the promote-step restore' >&2; printf '%s\n' "$separate_boot_plan" >&2; exit 1; }
@@ -2297,9 +2297,9 @@ grep -Fq 'PLAN_OK=1' <<<"$home_plan" \
     || { echo 'FAIL: the host home plan did not pass' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
 grep -Fq 'Current home subvolume: @home' <<<"$home_plan" \
     || { echo 'FAIL: the home plan does not name the current home subvolume' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
-grep -Fq 'the boot stack is NOT touched (home-only rollback)' <<<"$home_plan" \
+grep -Fq 'the boot stack and the root subvolume are NOT touched' <<<"$home_plan" \
     || { echo 'FAIL: the home plan does not name the N/A boot-chain reconciliation' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
-grep -Fq 'the root subvolume is NOT touched' <<<"$home_plan" \
+grep -Fq 'only the /home subvolume is swapped' <<<"$home_plan" \
     || { echo 'FAIL: the home plan does not name the untouched root' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
 grep -Fq 'A reboot is required and is never performed automatically.' <<<"$home_plan" \
     || { echo 'FAIL: the host home plan lacks the reboot note' >&2; printf '%s\n' "$home_plan" >&2; exit 1; }
@@ -3691,9 +3691,9 @@ target_home_plan="$(run_target_snapshot_harness "$target_code
 $target_home_env; run_snapshots plan --scope home 2")"
 grep -Fq 'PLAN_OK=1' <<<"$target_home_plan" \
     || { echo 'FAIL: the target home plan did not pass' >&2; printf '%s\n' "$target_home_plan" >&2; exit 1; }
-grep -Fq 'the boot stack is NOT touched (home-only rollback)' <<<"$target_home_plan" \
+grep -Fq 'the boot stack and the root subvolume are NOT touched' <<<"$target_home_plan" \
     || { echo 'FAIL: the target home plan does not name the N/A boot-chain reconciliation' >&2; printf '%s\n' "$target_home_plan" >&2; exit 1; }
-grep -Fq 'the root subvolume is NOT touched' <<<"$target_home_plan" \
+grep -Fq 'only the /home subvolume is swapped' <<<"$target_home_plan" \
     || { echo 'FAIL: the target home plan does not name the untouched root' >&2; printf '%s\n' "$target_home_plan" >&2; exit 1; }
 if grep -Fq 'reboot is required' <<<"$target_home_plan"; then
     echo 'FAIL: the target home plan emitted the host-only reboot note' >&2

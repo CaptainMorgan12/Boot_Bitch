@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>Συμπερίληψη /home ΕΠΙΛΕΓΜΕΝΗ ΣΕ: το ξεχωριστό /home subvolume %1 θα κυλήσει πίσω με τη ρίζα (πλήρης επαναφορά σημασιολογίας· το τρέχον subvolume διατηρείται ως σημείο αναίρεσης).</translation>
+        <translation>Συμπερίληψη /home ΕΝΕΡΓΟΠΟΙΗΜΕΝΗ: το ξεχωριστό /home subvolume %1 θα επαναφερθεί μαζί με τη ρίζα (σημασιολογία πλήρους επαναφοράς· το τρέχον subvolume διατηρείται ως σημείο αναίρεσης).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>/home που διατηρείται ΑΠΟ ΤΟ ΣΧΕΔΙΟ: το ξεχωριστό /home subvolume %1 δεν αποτελεί μέρος αυτής της αναστροφής.</translation>
+        <translation>/home ΔΙΑΤΗΡΕΙΤΑΙ ΑΠΟ ΣΧΕΔΙΑΣΜΟ: το ξεχωριστό /home subvolume %1 δεν αποτελεί μέρος αυτής της επαναφοράς.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>

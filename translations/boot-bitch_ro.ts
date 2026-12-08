@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>Confirmarea a fost respinsă sau temporizată; scena a fost omisă și niciun pachet nu a fost schimbat.</translation>
+        <translation>Confirmarea a fost respinsă sau temporizată; etapa a fost omisă și niciun pachet nu a fost schimbat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>Incluziunea /home OPted IN: /home subvolume %1 separat se va rostogoli înapoi cu radacina (semantica complet-restaurare; subvolume curent este păstrat ca un punct de anulare).</translation>
+        <translation>Includerea /home ACTIVATĂ: subvolumul /home %1 separat se va restaura împreună cu root-ul (semantica restaurării complete; subvolumul curent este păstrat ca punct de anulare).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>/home reţinut prin DESIGN: separat /home subvolume %1 nu face parte din acest rollback.</translation>
+        <translation>/home REȚINUT PRIN PROIECT: subvolumul /home %1 separat nu face parte din acest rollback.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>
@@ -6408,7 +6408,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4679"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
-        <translation>Etapa de mutare a pachetelor %1 (%2): confirmarea a fost respinsă sau temporizată; scena a fost omisă și planul continuă</translation>
+        <translation>Etapa de mutare a pachetelor %1 (%2): confirmarea a fost respinsă sau temporizată; etapa a fost omisă și planul continuă.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4680"/>

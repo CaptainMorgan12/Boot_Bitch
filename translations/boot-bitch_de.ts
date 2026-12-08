@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>Die Bestätigung wurde abgelehnt oder zeitlich begrenzt; die Bühne wurde übersprungen und es wurden keine Pakete geändert.</translation>
+        <translation>Die Bestätigung wurde abgelehnt oder ist abgelaufen; der Staging-Schritt wurde übersprungen und es wurden keine Pakete geändert.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>/home-Einbeziehung OPTIERT: Das separate /home-Subvolume %1 wird zusammen mit der Root zurückgerollt (Vollwiederherstellungs-Semantik; das aktuelle Subvolume bleibt als Rücksetzpunkt erhalten).</translation>
+        <translation>/home-Einbeziehung AKTIVIERT: Das separate /home-Subvolume %1 wird zusammen mit der Root zurückgerollt (Vollwiederherstellungs-Semantik; das aktuelle Subvolume bleibt als Rücksetzpunkt erhalten).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>/home BY DESIGN beibehalten: Der separate /home subvolume %1 ist nicht Teil dieses Rollbacks.</translation>
+        <translation>/home NICHT AKTIVIERT beibehalten: Der separate /home-Subvolume %1 ist nicht Teil dieses Rollbacks.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>
@@ -5466,7 +5466,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4467"/>
         <source>The /home subvolume %1 now rolls back with the promoted root (full-restore opt-in).</source>
-        <translation>Der /home subvolume %1 rollt jetzt mit dem Promoted Root zurück (full-restore opt-in).</translation>
+        <translation>Der /home-Subvolume %1 wird jetzt zusammen mit der aktivierten Root zurückgerollt (Vollwiederherstellung aktiviert).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4468"/>
@@ -6408,7 +6408,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4679"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
-        <translation>Package-mutierende Phase %1 (%2): Bestätigung abgelehnt oder zeitversetzt; die Phase wurde übersprungen und der Plan geht weiter</translation>
+        <translation>Package-mutierende Stufe %1 (%2): Bestätigung abgelehnt oder abgelaufen; der Staging-Schritt wurde übersprungen und der Plan wird fortgesetzt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4680"/>
@@ -15655,12 +15655,12 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="34811"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
-        <translation>Root-Komponenten-Fallback abgelehnt: Die aufgelöste Komponente %1 unterstützt das geschützte Laufsystem; %2 bleibt als engagierte Komponente erhalten.</translation>
+        <translation>Root-Komponenten-Fallback abgelehnt: Die aufgelöste Komponente %1 unterstützt das geschützte Laufsystem; %2 bleibt als bestätigte Komponente erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34821"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
-        <translation>Fallback von Root-Komponenten abgelehnt: Die aufgelöste Komponente %1 befindet sich nicht nachweislich auf demselben Top-Level-Gerät wie %2; %2 bleibt als dedizierte Komponente erhalten.</translation>
+        <translation>Fallback von Root-Komponenten abgelehnt: Die aufgelöste Komponente %1 befindet sich nicht nachweislich auf demselben Top-Level-Gerät wie %2; %2 bleibt als bestätigte Komponente erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34830"/>

@@ -168,7 +168,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>ПредPreflight только для чтения: крепления, файловые системы, загрузочные файлы</translation>
+        <translation>Preflight только для чтения: монтирования, файловые системы, загрузочные файлы</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
@@ -340,12 +340,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
         <source>Shows boot mounts, /boot and EFI contents plus storage evidence without changing the selected system.</source>
-        <translation>Показывает загрузочные крепления, /boot и содержимое EFI, а также доказательства хранения без изменения выбранной системы.</translation>
+        <translation>Показывает загрузочные монтирования, /boot и содержимое EFI, а также доказательства хранилища без изменения выбранной системы.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
         <source>Show boot mounts, /boot and EFI contents read-only.</source>
-        <translation>Показывайте загрузочные крепления, /boot и содержимое EFI только для чтения.</translation>
+        <translation>Показывайте загрузочные монтирования, /boot и содержимое EFI только для чтения.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
@@ -929,7 +929,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3390"/>
         <source>A filesystem is mounted beneath /boot (%1); the bounded capture refuses to cross a mount boundary.</source>
-        <translation>Файловая система установлена под /boot (%1); ограниченный захват отказывается пересекать границу крепления.</translation>
+        <translation>Файловая система смонтирована под /boot (%1); ограниченный захват отказывается пересекать границу монтирования.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3391"/>
@@ -4340,7 +4340,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4216"/>
         <source>CRITICAL: cannot detach the promoted host rollback mounts; refusing to rename Btrfs roots during recovery.</source>
-        <translation>КРИТИЧЕСКИЙ: не может отсоединить продвигаемые хосты откатных креплений; отказываясь переименовать корни Btrfs во время восстановления.</translation>
+        <translation>КРИТИЧЕСКИЙ: не удается отсоединить активированные откатные монтирования хоста; отказ от переименования корней Btrfs во время восстановления.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4217"/>
@@ -4781,7 +4781,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4318"/>
         <source>%1 lives on the root filesystem; no separate mount required</source>
-        <translation>%1 работает в корневой файловой системе; отдельного крепления не требуется.</translation>
+        <translation>%1 находится в корневой файловой системе; отдельное монтирование не требуется.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4319"/>
@@ -4836,7 +4836,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4329"/>
         <source>Reaped the stray process(es) %1 that a failed stage left using the session mounts; the mounts release cleanly.</source>
-        <translation>Пожинали бродячий процесс(ы) %1, который неудавшаяся стадия оставила, используя сеансовые крепления; крепления выпускаются чисто.</translation>
+        <translation>Убран блуждающий процесс(ы) %1, оставленный неудавшейся стадией и использующий сеансовые монтирования; монтирования освобождаются чисто.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4330"/>
@@ -5141,7 +5141,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4392"/>
         <source>CRITICAL: cannot detach promoted rollback mounts; refusing to rename Btrfs roots during recovery.</source>
-        <translation>КРИТИЧЕСКИЙ: не может отсоединять продвигаемые откатные крепления; отказ от переименования корней Btrfs при восстановлении.</translation>
+        <translation>КРИТИЧЕСКИЙ: не удается отсоединить активированные откатные монтирования; отказ от переименования корней Btrfs при восстановлении.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4394"/>
@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>Включение /home OPTED IN: отдельный /home subvolume %1 откатится назад с корнем (полная семантика восстановления; текущий subvolume сохраняется как точка отмены).</translation>
+        <translation>Включение /home ВКЛЮЧЕНО: отдельный подтом /home %1 будет откачен вместе с корнем (семантика полного восстановления; текущий подтом сохраняется как точка отмены).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>/home сохранился за DESIGN: отдельный /home subvolume %1 не является частью этого отката.</translation>
+        <translation>/home СОХРАНЯЕТСЯ ПО ЗАМЫСЛУ: отдельный подтом /home %1 не входит в этот откат.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>
@@ -8049,7 +8049,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>Проверка только для чтения обнаружила ошибки файловой системы в %1. Выберите устройства для ремонта и режим использования. Каждый ремонт выполняется отдельно после того, как помощник повторяет свой объем, состояние крепления и Preflightные Preflightы.</translation>
+        <translation>Проверка только для чтения обнаружила ошибки файловой системы в %1. Выберите устройства для ремонта и режим использования. Каждый ремонт выполняется отдельно после того, как помощник повторяет свою область, состояние монтирования и Preflight-проверки инструментов.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8129,7 +8129,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="9643"/>
         <source>Administrator authorization session was explicitly locked by the user. Boot Bitch-owned temporary mounts were already released after each request and any Boot Bitch-owned LUKS mapper was asked to close.</source>
-        <translation>Сессия авторизации администратора была явно заблокирована пользователем. Временные крепления, принадлежавшие Boot Bitch, уже были выпущены после каждого запроса, и любой картограф LUKS, принадлежавший Boot Bitch, был предложен закрыть.</translation>
+        <translation>Сессия авторизации администратора была явно заблокирована пользователем. Временные монтирования, принадлежавшие Boot Bitch, уже были освобождены после каждого запроса, и любому LUKS-мапперу, принадлежавшему Boot Bitch, было предложено закрыться.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9906"/>
@@ -10605,7 +10605,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
-        <translation>Копировать и проверять файлы в любом направлении. Host to Repair восстанавливает только выбранную целевую файловую систему read-write после проверки безопасности; Ремонт хоста сохраняет цель ремонта только для чтения. Browse Target Folders считывает выбранное дерево ремонта через временные крепления только для чтения, в то время как передачи используют rsync без удаления, сдерживания пути, проверки собственности и проверки после копирования.</translation>
+        <translation>Копировать и проверять файлы в любом направлении. Host to Repair перемонтирует выбранную целевую файловую систему в режим чтения-записи только после проверок безопасности; Repair to Host оставляет цель ремонта только для чтения. Browse Target Folders читает выбранное дерево ремонта через временные монтирования только для чтения, а передачи используют rsync без --delete, с контролем путей, проверкой владения и проверкой после копирования.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14053"/>
@@ -11050,7 +11050,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="15377"/>
         <source>Critical mounts: %1</source>
-        <translation>Критические крепления: %1</translation>
+        <translation>Критические монтирования: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15596"/>

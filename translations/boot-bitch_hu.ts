@@ -919,7 +919,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3388"/>
         <source>The separate /boot filesystem is not mounted; the bounded capture cannot read it.</source>
-        <translation>A különálló /boot fájlrendszer nincs felszerelve; a határolt befogás nem tudja elolvasni.</translation>
+        <translation>A különálló /boot fájlrendszer nincs csatlakoztatva; a határolt befogás nem tudja elolvasni.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3389"/>
@@ -2617,7 +2617,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3846"/>
         <source>Target %1 is already mounted at %2 (pre-existing source=%3 options=%4 id=%5); leaving it untouched.</source>
-        <translation>A %1 cél már a %2-en van felszerelve (korábbi forrás = %3 opciók = %4 id = %5), érintetlenül hagyva.</translation>
+        <translation>A %1 cél már a %2-en van csatlakoztatva (korábbi forrás = %3 opciók = %4 id = %5), érintetlenül hagyva.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3847"/>
@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>/home beiktatása OPTED IN: a különálló /home subvolume %1 vissza fog gurulni a gyökérrel (teljes helyreállítás szemantika; a jelenlegi subvolume visszafordítási pontként marad fenn).</translation>
+        <translation>/home beiktatása AKTIVÁLVA: a különálló /home résztérfogat %1 a root-tal együtt gördül vissza (teljes helyreállítási szemantika; az aktuális résztérfogat visszavonási pontként marad meg).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>A /home a TRSIGN birtokában van: a külön /home subvolume %1 nem része ennek a visszafordításnak.</translation>
+        <translation>A /home TERVSZERŰEN MEGTARTVA: a külön /home résztérfogat %1 nem része ennek a visszagördítésnek.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>
@@ -9878,7 +9878,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4471"/>
         <source>Selected component %1 (%2) is already mounted at %3. Read-only image filesystems are not Linux install disks, so the existing mount is never adopted into the repair session.</source>
-        <translation>A %1 (%2) kiválasztott komponens már a %3-nél van felszerelve. Read-only image filesystars are not Linux install disks, so the existing mount is never adopted into the repair session.</translation>
+        <translation>A kiválasztott %1 (%2) komponens már csatlakoztatva van itt: %3. A csak olvasható image-fájlrendszerek nem Linux-telepítőlemezek, ezért a meglévő csatlakoztatás soha nem kerül át a javítási munkamenetbe.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4472"/>

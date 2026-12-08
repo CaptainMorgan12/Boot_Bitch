@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>/home inclusion OPTED IN: le /home subvolume %1 séparé retournera avec la racine (sémantique de plein-restauration; le subvolume actuel est conservé comme point d&apos;arrêt).</translation>
+        <translation>Inclusion de /home ACTIVÉE : le sous-volume /home %1 séparé sera restauré avec la racine (sémantique de restauration complète ; le sous-volume actuel est conservé comme point d&apos;annulation).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>/home conservé PAR DESIGN: le /home subvolume %1 séparé ne fait pas partie de ce revers.</translation>
+        <translation>/home CONSERVÉ PAR CONCEPTION : le sous-volume /home %1 séparé ne fait pas partie de cette restauration.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>
@@ -8664,7 +8664,7 @@ Utilisez Reboot Now pour redémarrer immédiatement, ou Plus tard pour continuer
     <message>
         <location filename="../src/MainWindow.cpp" line="20567"/>
         <source>no repair scope is committed, so there is no snapshot inventory to load.</source>
-        <translation>aucune portée de réparation n&apos;est engagée, donc il n&apos;y a pas d&apos;inventaire instantané à charger.</translation>
+        <translation>aucune portée de réparation n&apos;est confirmée, donc il n&apos;y a pas d&apos;inventaire d&apos;instantanés à charger.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20582"/>
@@ -14910,7 +14910,7 @@ La sortie helper transporte HOME ROLLBACK CANCEL RECOVERY et toutes les lignes C
     <message>
         <location filename="../src/MainWindow.cpp" line="9920"/>
         <source>No repair target committed; rows are inspection-only until Select Target.</source>
-        <translation>Aucune cible de réparation n&apos;a été engagée; les lignes sont uniquement d&apos;inspection jusqu&apos;à ce que Select Target.</translation>
+        <translation>Aucune cible de réparation n&apos;a été confirmée; les lignes sont uniquement en inspection jusqu&apos;à Select Target.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9993"/>

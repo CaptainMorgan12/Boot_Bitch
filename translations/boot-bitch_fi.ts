@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>/home:n inclusion oped in: erillinen /home subvolume %1 vierii takaisin juuri (täydellinen semanttisuus; nykyinen subvolume on säilynyt kumouspisteenä).</translation>
+        <translation>/home:n sisällytys AKTIVOITU: erillinen /home-alivolyymi %1 palautuu rootin mukana (täydellisen palautuksen semantiikka; nykyinen alivolyymi säilytetään kumouspisteenä).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>/home: erillinen /home subvolume %1 ei ole osa tätä kääntöä.</translation>
+        <translation>/home SÄILYTETÄÄN TIETOISESTI: erillinen /home-alivolyymi %1 ei ole osa tätä palautusta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>

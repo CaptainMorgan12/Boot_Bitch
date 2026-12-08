@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>/home 포함 OPTED IN: 분리되는 /home subvolume %1는 루트 (전체 복원 semantics; 현재 subvolume는 undo 점으로 보존됩니다).</translation>
+        <translation>/home 포함이 활성화됨: 분리된 /home 서브볼륨 %1이(가) 루트와 함께 롤백됩니다(전체 복원 의미론; 현재 서브볼륨은 실행 취소 지점으로 보존됩니다).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>디자인에 의해 유지되는 /home: 분리되는 /home subvolume %1는 이 rollback의 부분이 아닙니다.</translation>
+        <translation>/home은 설계상 유지됩니다: 분리된 /home 서브볼륨 %1은 이 롤백의 일부가 아닙니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>

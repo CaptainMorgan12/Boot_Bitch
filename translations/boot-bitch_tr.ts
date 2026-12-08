@@ -863,7 +863,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3352"/>
         <source>The selected scope&apos;s /home cannot be resolved through its mounted layout (its fstab entry is not mounted), so the account census would misread the empty mountpoint.</source>
-        <translation>Seçilen kapsamın /home, monte edilmiş düzeni ile çözülebilir (örneğin fstab girişi monte edilmez), bu nedenle hesap sayımı boş dağ noktasını yanlış okuyacaktır.</translation>
+        <translation>Seçilen kapsamın /home&apos;u, monte edilmiş düzeni üzerinden çözülemiyor (fstab girdisi monte edilmemiş), bu nedenle hesap sayımı boş bağlama noktasını yanlış okuyacaktır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3356"/>
@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>/home OPTED IN: ayrı /home subvolume %1 kök ile geri dönecek (tam katlı semantics; mevcut subvolume geri alınmış bir nokta olarak korunmuştur).</translation>
+        <translation>/home dahil etme ETKİNLEŞTİRİLDİ: ayrı /home alt hacmi %1, root ile birlikte geri alınacak (tam geri yükleme semantiği; mevcut alt hacim bir geri alma noktası olarak korunur).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>/home BY Design&apos;ı korudu: ayrı /home subvolume %1 bu rollback&apos;in bir parçası değil.</translation>
+        <translation>/home TASARIM GEREĞİ KORUNDU: ayrı /home alt hacmi %1 bu geri almanın bir parçası değil.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>

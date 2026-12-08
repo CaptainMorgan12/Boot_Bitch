@@ -5316,12 +5316,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>/home integration OPTED IN: den separate /home subvolume %1 vil rulle tilbage med roden (full-retablerings semantik; den aktuelle subvolume er bevaret som et fortryde punkt).</translation>
+        <translation>/home-inkludering TILVALGT: det separate /home-subvolume %1 ruller tilbage med roden (fuld gendannelses-semantik; det aktuelle subvolume bevares som et fortrydelsespunkt).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
-        <translation>/home bevaret AF DESIGN: den separate /home subvolume %1 er ikke en del af denne rollback.</translation>
+        <translation>/home BEVARET BEVIDST: det separate /home-subvolume %1 er ikke en del af denne tilbagerulning.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4437"/>
