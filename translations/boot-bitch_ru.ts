@@ -4450,13 +4450,13 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
         <source>HOST ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>HOST ROLLBACK CANCEL RECOVERY: повторное продвижение инсценированного корня.</translation>
+        <translation>HOST ROLLBACK CANCEL RECOVERY: повторное продвижение подготовленного корня.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Нестадийный отказ; автоматическое повторное продвижение инсценированного корня.</translation>
+        <translation>Нестадийный отказ; автоматическое повторное продвижение подготовленного корня.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4529,7 +4529,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
         <source>TARGET ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>TARGET ROLLBACK CANCEL RECOVERY: повторное продвижение инсценированного корня.</translation>
+        <translation>TARGET ROLLBACK CANCEL RECOVERY: повторное продвижение подготовленного корня.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
@@ -5446,7 +5446,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Домашний откат нестадийного восстановления не удалось проверить; повторное продвижение инсценированного домашнего состояния.</translation>
+        <translation>Домашний откат нестадийного восстановления не удалось проверить; повторное продвижение подготовленного домашнего состояния.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
@@ -8772,26 +8772,24 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>Откат %1 не был завершен; кэшированная диагностика и снимки были признаны недействительными. Восстановите диагностику и просмотрите выход операции перед следующим ремонтом или перезагрузкой.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Snapshot /home %1 подготовлен как /home запущенного хоста для следующей перезагрузки.
+        <translation type="vanished">Snapshot /home %1 подготовлен как /home запущенного хоста для следующей перезагрузки.
 
 Предыдущий /home subvolume сохранён как точка отмены с отметкой времени. Работающий сеанс продолжает обслуживать текущий /home, пока вы не перезагрузитесь.
 
 Отмените откат /home в любой момент на вкладке Snapshots (Отмена).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Snapshot /home %1 подготовлен как /home цели ремонта для следующей загрузки.
+        <translation type="vanished">Snapshot /home %1 подготовлен как /home цели ремонта для следующей загрузки.
 
 Предыдущий /home subvolume сохранён как точка отмены с отметкой времени. Продвинутый /home вступает в силу при следующей загрузке цели ремонта — перезагрузите цель обычным образом, когда она будет готова (хост восстановления никогда её не перезагружает).
 
@@ -10185,7 +10183,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>Напоминание о перезагрузке скрыто; откат бегущего хозяина остается инсценированным, пока хозяин не перезагрузится.</translation>
+        <translation>Напоминание о перезагрузке скрыто; откат бегущего хозяина остается подготовленным, пока хозяин не перезагрузится.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11846,7 +11844,7 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>Откат бегущего хоста к %1 уже инсценирован и вступает в силу при следующей перезагрузке.</translation>
+        <translation>Откат бегущего хоста к %1 уже подготовлен и вступает в силу при следующей перезагрузке.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11904,11 +11902,10 @@ Continue only if you intend to replace the staged rollback.</source>
         <translation>Snapshot %1 является следующим корнем бегущего хоста.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Требуется перезагрузка — запущенный хост запустит снимок %1 после следующей перезагрузки. Предыдущий корень был сохранен в виде точки отмены @rollback-before-*, а стек загрузки прошел согласование.
+        <translation type="vanished">Требуется перезагрузка — запущенный хост запустит снимок %1 после следующей перезагрузки. Предыдущий корень был сохранен в виде точки отмены @rollback-before-*, а стек загрузки прошел согласование.
 
 Используйте Reboot Now для немедленной перезагрузки или Later для продолжения работы и перезагрузки вручную.</translation>
     </message>
@@ -13183,6 +13180,15 @@ No snapshot or target file was modified.</source>
         <translation>Проверить /home btrfs снимок %1</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Snapshot %1 является следующим корнем цели.
+
+Предыдущий корень сохраняется как точка отмены отката, а стек загрузок прошел примирение. Продвигаемый корень вступает в силу, когда цель ремонта следующей загрузки — перезагрузка цели обычно, когда она готова (хост восстановления никогда не перезагружает ее).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Откат /home к моментальному фото %1</translation>
@@ -13251,6 +13257,32 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
         <translation>Домой Скриншоты Rollback постановка</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Домашний снимок %1 позиционируется как /home для следующей перезагрузки.
+
+Предыдущий /home subvolume сохраняется в качестве точки отката; рабочая сессия продолжает обслуживать текущий /home до перезагрузки.
+
+Откажитесь от домашнего отката в любое время со вкладки Snapshots (отменить).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Домашний снимок %1 подготовлен как /home ремонтной цели для следующей загрузки.
+
+Предыдущий /home subvolume сохранился в качестве точки отката. Продвигаемый /home вступает в силу, когда следующая загрузка предназначена для ремонта — обычно перезагружается при готовности (хост восстановления никогда не перезагружает его).
+
+Откажитесь от домашнего отката в любое время со вкладки Snapshots (отменить).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>Создание снимков /home недоступно для выбранной цели.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Требуется перезагрузка — запущенный хост запустит снимок %1 после следующей перезагрузки. Предыдущий корень сохраняется как точка отмены отката, а стек загрузок прошел примирение.
+
+Используйте Reboot Now для немедленной перезагрузки или Later для продолжения работы и перезагрузки вручную.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Review the Logs for the outcome.</source>
         <translation>Требуется перезагрузка — работающий хост запустит %1 после следующей перезагрузки. Текущий корень сохраняется как точка отмены @rollback-before-*.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Откат Snapshot /home подготовлен — откаченный Snapshot /home вступает в силу при следующей перезагрузке. Предыдущий /home subvolume сохраняется как точка отмены с отметкой времени.</translation>
+        <translation type="vanished">Откат Snapshot /home подготовлен — откаченный Snapshot /home вступает в силу при следующей перезагрузке. Предыдущий /home subvolume сохраняется как точка отмены с отметкой времени.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">Снимок отката поставлен — цель ремонта запустит снимок %1 при следующей загрузке. Предыдущий корень сохраняется как точка отмены отката с отметкой времени; перезагружайте цель обычно, когда она готова (хост восстановления никогда не перезагружает ее).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Откат Snapshot /home подготовлен — цель ремонта запустит Snapshot /home %1 как /home при следующей загрузке. Предыдущий /home subvolume сохраняется как точка отмены с отметкой времени.</translation>
+        <translation type="vanished">Откат Snapshot /home подготовлен — цель ремонта запустит Snapshot /home %1 как /home при следующей загрузке. Предыдущий /home subvolume сохраняется как точка отмены с отметкой времени.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13593,7 +13632,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Запрос на поэтапный откат бегущего хоста, чтобы он не был инсценирован: сохраненный корень перед откатом восстанавливается как корень по умолчанию, а стек загрузки повторно согласован.</translation>
+        <translation>Запрос на поэтапный откат бегущего хоста, чтобы он не был подготовлен: сохраненный корень перед откатом восстанавливается как корень по умолчанию, а стек загрузки повторно согласован.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
@@ -16626,11 +16665,10 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation>Никаких изменений не вносилось</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snapshot %1 является следующим корнем цели.
+        <translation type="vanished">Snapshot %1 является следующим корнем цели.
 
 Предыдущий корень был сохранен как точка отмены отката с отметкой времени, и стек загрузок прошел примирение. Продвигаемый корень вступает в силу, когда цель ремонта следующей загрузки — перезагрузка цели обычно, когда она готова (хост восстановления никогда не перезагружает ее).</translation>
     </message>
@@ -16725,6 +16763,16 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Поэтапный откат уже обратный — запущенный корень снова является корнем по умолчанию btrfs, поэтому ничего не ожидается. Отмените это устаревшее напоминание.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Домашний снимок отката постановочный — откатанный снимок /home вступает в силу при следующей перезагрузке (предыдущий /home subvolume сохраняется в качестве точки отмены).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Домашняя цель по ремонту будет начинать домашний снимок %1 как /home при следующем загрузке (предыдущий /home subvolume сохранен в качестве точки отмены).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>

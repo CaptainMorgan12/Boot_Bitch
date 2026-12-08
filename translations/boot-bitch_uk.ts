@@ -8772,26 +8772,24 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>snapshot %1 не було завершено; недійсним було необґрунтовано діагностику та знімки. Відновити діагностику та переглянути вихід операції до наступного ремонту або перезавантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Snapshot /home %1 підготовлено як /home запущеного хоста для наступного перезавантаження.
+        <translation type="vanished">Snapshot /home %1 підготовлено як /home запущеного хоста для наступного перезавантаження.
 
 Попередній subvolume /home збережено як точку скасування з позначкою часу. Запущений сеанс продовжує надавати поточний /home, доки ви не перезавантажитеся.
 
 Скасуйте відкат /home будь-коли на вкладці Snapshots (Скасувати).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Snapshot /home %1 підготовлено як /home ремонтної цілі для її наступного завантаження.
+        <translation type="vanished">Snapshot /home %1 підготовлено як /home ремонтної цілі для її наступного завантаження.
 
 Попередній subvolume /home збережено як точку скасування з позначкою часу. Підвищений /home набуває чинності при наступному завантаженні ремонтної цілі — перезавантажте ціль звичайним чином, коли вона буде готова (хост відновлення ніколи її не перезавантажує).
 
@@ -11904,11 +11902,10 @@ Continue only if you intend to replace the staged rollback.</source>
         <translation>Snapshot %1 запускається в якості наступного кореня хода.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Перезавантажити обов&apos;язкове — запущений хост почне знімання %1 після наступного перезавантаження. Попереднє кореня зберігалася як @rollback-before-* точка бездозу і завантажувального стека пропущена зносостійкістю.
+        <translation type="vanished">Перезавантажити обов&apos;язкове — запущений хост почне знімання %1 після наступного перезавантаження. Попереднє кореня зберігалася як @rollback-before-* точка бездозу і завантажувального стека пропущена зносостійкістю.
 
 Використовуйте перезавантаження зараз, щоб перезавантажити відразу, або пізніше, щоб зберегти робочі та перезавантажити вручну.</translation>
     </message>
@@ -13183,6 +13180,15 @@ No snapshot or target file was modified.</source>
         <translation>Inspect /home btrfs знімок %1</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Snapshot %1 запускається в якості наступного кореневого кореня.
+
+Попереднє корінь зберігається в якості точки зворотного відключення і завантажувального стека пропущено конденсацію. Пропагований корінь приймає ефект при перезавантаженні на наступні черевики — перезавантажити ціль, як правило, коли готовий (відновлення господаря ніколи не перезавантажує його).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Rolling назад /home до знімок %1</translation>
@@ -13251,6 +13257,32 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
         <translation>Головна snapshot rollback поетапно</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Головна знімок %1 є основою для наступного перезавантаження.
+
+Попереднє /home subvolume зберігає в якості домашньої точки зворотного відключення; запущена сесія зберігає подачу струму /home до перезавантаження.
+
+Не пропустіть будинок, розгорніть будь-який час з вкладки Snapshots (Cancel).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Головна знімок %1 запускається в якості ремонту цільових /home для наступного завантаження.
+
+Попереднє /home subvolume зберігає в якості домашньої точки зворотного відключення. Запрошення /home діє при перезавантаженні на наступні черевики — перезавантажити ціль, як правило, при готовності (відновлення господаря ніколи не перезавантажує його).
+
+Не пропустіть будинок, розгорніть будь-який час з вкладки Snapshots (Cancel).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home Snapshot створення є недоступним для обраної мети.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Перезавантажити обов&apos;язкове — запущений хост почне знімання %1 після наступного перезавантаження. Попереднє корінь зберігається в якості точки зворотного відключення і завантажувального стека пропущено конденсацію.
+
+Використовуйте перезавантаження зараз, щоб перезавантажити відразу, або пізніше, щоб зберегти робочі та перезавантажити вручну.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Review the Logs for the outcome.</source>
         <translation>Потрібне перезавантаження — запущений хост запустить %1 після наступного перезавантаження. Поточний корінь зберігається як точка скасування @rollback-before-*.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Відкат Snapshot /home підготовлено — відкачений Snapshot /home набуває чинності при наступному перезавантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.</translation>
+        <translation type="vanished">Відкат Snapshot /home підготовлено — відкачений Snapshot /home набуває чинності при наступному перезавантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">Snapshot rollback Staged — мета ремонту стартує знімок %1, коли він завантажує. Попереднє кореневість збереглася як часовий точка зворотного відключення; перезавантажити ціль, як правило, коли готовий (відновлення господаря ніколи не перезавантажує його).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Відкат Snapshot /home підготовлено — ремонтна ціль запустить Snapshot /home %1 як /home при наступному завантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.</translation>
+        <translation type="vanished">Відкат Snapshot /home підготовлено — ремонтна ціль запустить Snapshot /home %1 як /home при наступному завантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -16626,11 +16665,10 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation>без змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snapshot %1 запускається в якості наступного кореневого кореня.
+        <translation type="vanished">Snapshot %1 запускається в якості наступного кореневого кореня.
 
 Попереднє кореневість зберігалася як часовий зворотній точка зворотного відключення і завантажувального стека пропущено з&apos;єднання. Пропагований корінь приймає ефект при перезавантаженні на наступні черевики — перезавантажити ціль, як правило, коли готовий (відновлення господаря ніколи не перезавантажує його).</translation>
     </message>
@@ -16725,6 +16763,16 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Поетапний зворотний дзвінок вже зворотний — корінь за замовчуванням btrfs знову, так що нічого не закінчиться. Скасувати очищення цього стебла нагадування.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Головна знімний зворотним зв&apos;язком етаповано — зворотний дзвінок /home snapshot приймає дію на наступний перезавантаження (передня /home subvolume зберігається як точка відмови).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Головна snapshot rollback поетапно — завдання ремонту стартує додому знімок %1 як /home на своєму наступному завантаженні (передня /home subvolume зберігається як точка відмови).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>

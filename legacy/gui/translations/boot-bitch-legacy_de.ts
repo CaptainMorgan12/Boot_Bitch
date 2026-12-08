@@ -3897,7 +3897,7 @@ The following target-system changes will run:
 - %3
 
 The running host is independently re-checked and refused by the privileged helper.</source>
-        <translation>Zielscheibe: %1
+        <translation>Ziellaufwerk: %1
 Linux root: %2
 
 Folgende Zielsystemänderungen werden ausgeführt:

@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>段階的なロールバックスナップショットです。ステージされたロールバックを最初にキャンセルします。</translation>
+        <translation>準備済みのロールバックスナップショットです。準備されたロールバックを最初にキャンセルします。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4420,66 +4420,66 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>段階的な状態: %1 のルートを %2 として保存し、前の段階のルートを横に移動する (それはディスクにとどまり、記録されていないポイントを)。</translation>
+        <translation>準備済みの状態: %1 のルートを %2 として保存し、前の準備済みのルートを横に移動する (それはディスクにとどまり、記録されていないポイントを)。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: ステージされた %1 ルートは未段階でした。次の再起動は元のルートを開始します。</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: 準備された %1 ルートは準備解除済みでした。次の再起動は元のルートを開始します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: 段階的なロールバックは既に未段階だった — 実行中の %1 ルートは btrfs のデフォルトルートです。 何も保留して何も変更されませんでした。</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL: 準備済みのロールバックは既に準備解除済みだった — 実行中の %1 ルートは btrfs のデフォルトルートです。 何も保留して何も変更されませんでした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED:確認プロンプトが低下または期限が切れました。 段階的なロールバックは効果に残ります。</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED:確認プロンプトが低下または期限が切れました。 準備済みのロールバックは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>段階的なランニングホストロールバックが検出されず、何も変更されていません。</translation>
+        <translation>準備済みのランニングホストロールバックが検出されず、何も変更されていません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>実行中のロールバックキャンセルプラン: 保存された %1 ルートは、デフォルトの %2 ルートとして復元されます。 ステージされたルートは、タイムスタンプされた -failed- ステージング名の下に保持されます。</translation>
+        <translation>実行中のロールバックキャンセルプラン: 保存された %1 ルートは、デフォルトの %2 ルートとして復元されます。 準備されたルートは、タイムスタンプされた -failed- 準備済みング名の下に保持されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
         <source>HOST ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>ROLLBACK CANCEL RECOVERY: ステージされたルートを再プロモーションします。</translation>
+        <translation>ROLLBACK CANCEL RECOVERY: 準備されたルートを再プロモーションします。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>ステージが失敗しました。自動的にステージされたルートを再プロモーションします。</translation>
+        <translation>準備済みが失敗しました。自動的に準備されたルートを再プロモーションします。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before reboot.</source>
-        <translation>CRITICAL:再段階のルートのブートスタックの調整も失敗しました。 再起動前に手動ブート修理が必要な場合があります。</translation>
+        <translation>CRITICAL:再準備のルートのブートスタックの調整も失敗しました。 再起動前に手動ブート修理が必要な場合があります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>CRITICAL: 失敗した非段階の後で段階された状態を改良できませんでした。</translation>
+        <translation>CRITICAL: 失敗した準備解除済みの後で準備された状態を改良できませんでした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: 段階された%1の根はデフォルトとして再promotedでした; 段階されたロールバックは効果で残ります。</translation>
+        <translation>PASS: 準備された%1のルートはデフォルトとして再promotedでした; 準備されたロールバックは効果で残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: 保存されたロールバックのルートおよびブーツの積み重ねは元通りに復元されました; 段階的なロールバックはキャンセルされます。 %1として保持される段階的な根。</translation>
+        <translation>PASS: 保存されたロールバックのルートおよびブートスタックは元通りに復元されました; 準備済みなロールバックはキャンセルされます。 %1として保持される準備済みなルート。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4489,22 +4489,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLBACK CANCEL COMPLETE: 段階的な %1 ルートは未段落でした。 修理対象は、元のルートをブーツの次の時刻から始まります。</translation>
+        <translation>TARGET ROLLBACK CANCEL COMPLETE: 準備済みの %1 ルートは未段落でした。 修理対象は、元のルートをブートの次の時刻から始まります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: ステージされたロールバックは既に未段階だった — 復元された元の %1 ルートは btrfs のデフォルトルートです。 何も保留して何も変更されませんでした。</translation>
+        <translation>TARGET ROLLBACK CANCEL: 準備されたロールバックは既に準備解除済みだった — 復元された元の %1 ルートは btrfs のデフォルトルートです。 何も保留して何も変更されませんでした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>TARGET ROLLBACK CANCEL SKIPPED:確認プロンプトが低下または期限が切れました。 段階的なロールバックは効果に残ります。</translation>
+        <translation>TARGET ROLLBACK CANCEL SKIPPED:確認プロンプトが低下または期限が切れました。 準備済みのロールバックは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
-        <translation>段階的な修復ターゲットのロールバックが検出されなかった。何も変更されていない。</translation>
+        <translation>準備済みの修復ターゲットのロールバックが検出されなかった。何も変更されていない。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: /home スワップは、ステージの未段階に復元できません。保存された /home の undo ポイント %1 はディスクに保存され、/home はスワップ値を維持します。 保存された undo ポイントは元の /home を回復可能保ちます。</translation>
+        <translation>WARN: /home スワップは、準備済みの準備解除済みに復元できません。保存された /home の undo ポイント %1 はディスクに保存され、/home はスワップ値を維持します。 保存された undo ポイントは元の /home を回復可能保ちます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -4524,17 +4524,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>修復ターゲットのロールバックキャンセルプラン:保存された%1のルートは、デフォルトの%2のルートとして復元されます。 ステージされたルートは、タイムスタンプされた-failed-ステージング名の下に保持されます。</translation>
+        <translation>修復ターゲットのロールバックキャンセルプラン:保存された%1のルートは、デフォルトの%2のルートとして復元されます。 準備されたルートは、タイムスタンプされた-failed-準備済みング名の下に保持されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
         <source>TARGET ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>TARGET ROLLBACK CANCEL RECOVERY: ステージされたルートを再プロモーション.</translation>
+        <translation>TARGET ROLLBACK CANCEL RECOVERY: 準備されたルートを再プロモーション.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before the target next boots.</source>
-        <translation>CRITICAL:再段階のルートのブートスタックの調整も失敗しました。 対象の次のブーツの前に手動ブーツ修理が必要な場合があります。</translation>
+        <translation>CRITICAL:再準備のルートのブートスタックの調整も失敗しました。 対象の次のブートの前に手動ブート修理が必要な場合があります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4264"/>
@@ -4560,7 +4560,7 @@
         <location filename="../src/MainWindow.cpp" line="4268"/>
         <location filename="../src/MainWindow.cpp" line="4424"/>
         <source>CRITICAL: preserved root %1 is missing; refusing to move the active rollback candidate.</source>
-        <translation>CRITICAL: 保存された根%1は欠落しています; 活動的なロールバックの候補者を動かすことを拒否して下さい。</translation>
+        <translation>CRITICAL: 保存されたルート%1は欠落しています; 活動的なロールバックの候補者を動かすことを拒否して下さい。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4269"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>警告: 段階的なロールバック候補 %1 を削除できません。 認識されている -new- ステージング名の下に残り、スナップショットの発見は根元として採用しません。</translation>
+        <translation>警告: 準備済みなロールバック候補 %1 を削除できません。 認識されている -new- 準備済みング名の下に残り、スナップショットの発見はルート元として採用しません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5261,7 +5261,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4419"/>
         <source>Rollback preflight: snapshot root fstab type is &apos;%1&apos;, not btrfs.</source>
-        <translation>ロールバックのpreflight: スナップショットの根fstabタイプは &apos;%1&apos;、btrfsではないです。</translation>
+        <translation>ロールバックのpreflight: スナップショットのルートfstabタイプは &apos;%1&apos;、btrfsではないです。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4420"/>
@@ -5276,7 +5276,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4422"/>
         <source>Rollback preflight: snapshot / fstab root source has an unsupported format: %1</source>
-        <translation>Rollback の preflight: スナップショット/fstab の根源はサポートされていないフォーマットを備えています: %1</translation>
+        <translation>Rollback の preflight: スナップショット/fstab のルート源はサポートされていないフォーマットを備えています: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4423"/>
@@ -5286,7 +5286,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4425"/>
         <source>Preserved root name: %1</source>
-        <translation>保存された根名:%1</translation>
+        <translation>保存されたルート名:%1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4426"/>
@@ -5421,42 +5421,42 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>ホームロールバックキャンセルプラン: 保存されたホーム%1は、ホームsubvolume %2として戻ります。 段階的な家は、時折刻まれた名前の下に保持されます。</translation>
+        <translation>ホームロールバックキャンセルプラン: 保存されたホーム%1は、ホームsubvolume %2として戻ります。 準備済みの家は、時折刻まれた名前の下に保持されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>HOME ROLLBACK CANCEL SKIPPED:確認が拒否または期限が切れました。 段階的な家ロールバックは効果にとどまります。</translation>
+        <translation>HOME ROLLBACK CANCEL SKIPPED:確認が拒否または期限が切れました。 準備済みの家ロールバックは効果にとどまります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>HOME ROLLBACK CANCELLED: 保存された家 subvolume %1 が復元されます。 段階的な家ロールバックは影響しません。</translation>
+        <translation>HOME ROLLBACK CANCELLED: 保存された家 subvolume %1 が復元されます。 準備済みの家ロールバックは影響しません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
-        <translation>自宅のロールバックは既に未段階です:保存された家%1は再び家subvolumeです。何も変更されません。</translation>
+        <translation>自宅のロールバックは既に準備解除済みです:保存された家%1は再び家subvolumeです。何も変更されません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>段階的な家ロールバックが検出されず、何も変更されませんでした。</translation>
+        <translation>準備済みの家ロールバックが検出されず、何も変更されませんでした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>自宅のロールバックステージの未段階の復元は、検証に失敗しました。 段階的な家の状態を再現します。</translation>
+        <translation>自宅のロールバック準備済みの準備解除済みの復元は、検証に失敗しました。 準備済みの家の状態を再現します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>HOME ROLLBACK CANCEL RESTAGE: ステージされたホームsubvolumeを再プロモーションするので、ステージ付きロールバックスタンド。</translation>
+        <translation>HOME ROLLBACK CANCEL RESTAGE: 準備されたホームsubvolumeを再プロモーションするので、準備済み付きロールバックスタンド。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: 段階的な家 subvolume %1 は再提案されます; 段階された家ロールバックの立場。</translation>
+        <translation>PASS: 準備済みの家 subvolume %1 は再提案されます; 準備された家ロールバックの立場。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5711,17 +5711,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>スナップショット %1 は削除できません: アクティブにステージされたロールバックスナップショットです。ステージされたロールバックを最初にキャンセルします。</translation>
+        <translation>スナップショット %1 は削除できません: アクティブに準備されたロールバックスナップショットです。準備されたロールバックを最初にキャンセルします。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>段階的なロールバック状態が存在しますが、そのソーススナップショット ID は解決できません。 段階的なスナップショットはこの削除から保護されません。</translation>
+        <translation>準備済みのロールバック状態が存在しますが、そのソーススナップショット ID は解決できません。 準備済みのスナップショットはこの削除から保護されません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>ステージされたロールバックは完了しましたが、そのソーススナップショットレコードは主張できませんでした。ステージされたスナップショットは削除からレコードが書かれているまで保護されません。</translation>
+        <translation>準備されたロールバックは完了しましたが、そのソーススナップショットレコードは主張できませんでした。準備されたスナップショットは削除からレコードが書かれているまで保護されません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -7177,7 +7177,7 @@
         <location filename="../src/MainWindow.cpp" line="10820"/>
         <location filename="../src/MainWindow.cpp" line="20149"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
-        <translation>未段階のロールバック: 保存されたロールバックのルートはデフォルトのルートとして復元されるので、次の再起動は元のシステムを開始します。</translation>
+        <translation>準備解除済みのロールバック: 保存されたロールバックのルートはデフォルトのルートとして復元されるので、次の再起動は元のシステムを開始します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10872"/>
@@ -7543,12 +7543,12 @@ Your reordered view was kept so you can retry. Full helper output is available i
     <message>
         <location filename="../src/MainWindow.cpp" line="21101"/>
         <source>Resolve the staged target rollback state</source>
-        <translation>ステージ対象ロールバック状態を解決</translation>
+        <translation>準備済み対象ロールバック状態を解決</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>%1の段階的な修復ターゲットロールバックを再解決: スナップショット%2は、次のルートとして段階的にされ、保存されていないポイントは%3です。 ステージバナーとキャンセルは復元されます。</translation>
+        <translation>%1の準備済みの修復ターゲットロールバックを再解決: スナップショット%2は、次のルートとして準備済みにされ、保存されていないポイントは%3です。 準備済みバナーとキャンセルは復元されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -7586,7 +7586,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21857"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
-        <translation>スナップショット %1 はロールバック用に既にステージングされています。アクションや変更は必要ありません。</translation>
+        <translation>スナップショット %1 はロールバック用に既に準備済みングされています。アクションや変更は必要ありません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21871"/>
@@ -7693,7 +7693,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
-        <translation>ランニングホストロールバックステージ。 出力を確認すると、このウィンドウを閉じます。</translation>
+        <translation>ランニングホストロールバック準備済み。 出力を確認すると、このウィンドウを閉じます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23041"/>
@@ -8296,7 +8296,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>保留中のターゲット/homeロールバックを非段階に: 保存されたプレロールバックホームsubvolumeは/homeとして返します。そのため、修理対象は元の家をブーツの次の時間起動します。</translation>
+        <translation>保留中のターゲット/homeロールバックを準備解除済みに: 保存されたプレロールバックホームsubvolumeは/homeとして返します。そのため、修理対象は元の家をブートの次の時間起動します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -8619,7 +8619,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="20233"/>
         <source>Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.</source>
-        <translation>/home のロールバックプランを検証し、/home subvolume を選択したホームスナップショットに交換し、次のリブート用にステージします。 ブートスタックとルートは触れません。</translation>
+        <translation>/home のロールバックプランを検証し、/home subvolume を選択したホームスナップショットに交換し、次のリブート用に準備済みします。 ブートスタックとルートは触れません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20234"/>
@@ -8772,26 +8772,24 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>スナップショット %1 ロールバックが完了しなかった; キャッシュされた診断とスナップショットが無効になりました。 診断を再生し、次の修理か再起動の前に操作の出力を見直して下さい。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>ホーム Snapshot %1 は、実行中のホストの /home として次回の再起動に備えて準備されています。
+        <translation type="vanished">ホーム Snapshot %1 は、実行中のホストの /home として次回の再起動に備えて準備されています。
 
 以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されました。実行中のセッションは、再起動するまで現在の /home を提供し続けます。
 
 ホームロールバックは、いつでも Snapshots タブから取り消せます（キャンセル）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>ホーム Snapshot %1 は、修復対象の /home として次回の起動に備えて準備されています。
+        <translation type="vanished">ホーム Snapshot %1 は、修復対象の /home として次回の起動に備えて準備されています。
 
 以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されました。昇格された /home は、修復対象が次回起動したときに有効になります — 準備ができたら対象を通常どおり再起動します（回復ホストが再起動することはありません）。
 
@@ -8825,7 +8823,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22895"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
-        <translation>交換警告でキャンセルされたランニングホストロールバック。 以前に段階されたロールバックは効果に残ります。</translation>
+        <translation>交換警告でキャンセルされたランニングホストロールバック。 以前に準備されたロールバックは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
@@ -8861,7 +8859,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>2番目の確認でキャンセルされたランニングホストの再起動; ステージされたロールバックは効果に残ります。</translation>
+        <translation>2番目の確認でキャンセルされたランニングホストの再起動; 準備されたロールバックは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -8871,7 +8869,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>ランニングホストの再起動は予定されていません。 ステージされたロールバックとそのリマインダーは効果に残ります。</translation>
+        <translation>ランニングホストの再起動は予定されていません。 準備されたロールバックとそのリマインダーは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -8889,7 +8887,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
-        <translation>段階的な修理→ ホスト先:%1。 コピーは発生しません。</translation>
+        <translation>準備済みの修理→ ホスト先:%1。 コピーは発生しません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25428"/>
@@ -10185,7 +10183,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>リブートリマインダーを隠しました。 ホストが再起動するまで、実行中のロールバックがステージングされます。</translation>
+        <translation>リブートリマインダーを隠しました。 ホストが再起動するまで、実行中のロールバックが準備済みングされます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11841,12 +11839,12 @@ No snapshot or target file was modified.</source>
         <location filename="../src/MainWindow.cpp" line="21856"/>
         <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rollback already staged</source>
-        <translation>ロールバックは既に段階的に</translation>
+        <translation>ロールバックは既に準備済みに</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>%1へのランニング・ホスト・ロールバックは既に段階的であり、次の再起動に効果をもたらします。</translation>
+        <translation>%1へのランニング・ホスト・ロールバックは既に準備済みであり、次の再起動に効果をもたらします。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11864,9 +11862,9 @@ No snapshot or target file was modified.</source>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>ロールバックは、現在実行中のルートを新しい @rollback-before-* バックアップとして保存し、ステージされたスナップショットを置き換えます。 以前の段階のルートはディスクに残っていますが、記録されていない点はありません。
+        <translation>ロールバックは、現在実行中のルートを新しい @rollback-before-* バックアップとして保存し、準備されたスナップショットを置き換えます。 以前の準備済みのルートはディスクに残っていますが、記録されていない点はありません。
 
-ステージされたロールバックを交換しようとすると、続けてください。</translation>
+準備されたロールバックを交換しようとすると、続けてください。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
@@ -11896,7 +11894,7 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Running-host rollback staged</source>
-        <translation>ランニングホストロールバックステージ</translation>
+        <translation>ランニングホストロールバック準備済み</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
@@ -11904,11 +11902,10 @@ Continue only if you intend to replace the staged rollback.</source>
         <translation>Snapshot %1 は、実行中のホストの次のルートとして設定されます。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>必要な再起動 — 実行中のホストは、次の再起動後に %1 をスナップショットします。 前のルートは @rollback-before-* の undo ポイントとして保持され、ブートスタックは再調整を渡しました。
+        <translation type="vanished">必要な再起動 — 実行中のホストは、次の再起動後に %1 をスナップショットします。 前のルートは @rollback-before-* の undo ポイントとして保持され、ブートスタックは再調整を渡しました。
 
 今すぐ再起動してすぐに再起動するか、後で作業を続け、手動で再起動してください。</translation>
     </message>
@@ -11945,7 +11942,7 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
-        <translation>ロールバックスナップショットはすでにステージングされ、次のブートに効果をもたらします。 今、すべてのユーザーをサインアップし、保存されていない作業を閉じます。
+        <translation>ロールバックスナップショットはすでに準備され、次のブートに効果をもたらします。 今、すべてのユーザーをサインアップし、保存されていない作業を閉じます。
 
 ホストは、この独立した確認の後にのみ再起動します。</translation>
     </message>
@@ -11973,7 +11970,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>実行中のホストは再起動をスケジュールしなかった。 段階的なロールバックおよびそのリマインダーは効果に残ります。</translation>
+        <translation>実行中のホストは再起動をスケジュールしなかった。 準備済みのロールバックおよびそのリマインダーは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -12782,7 +12779,7 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="21979"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>スナップショットロールバックステージ 出力を確認すると、このウィンドウを閉じます。</translation>
+        <translation>スナップショットロールバック準備済み 出力を確認すると、このウィンドウを閉じます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10869"/>
@@ -13183,6 +13180,15 @@ No snapshot or target file was modified.</source>
         <translation>/home btrfs スナップショット %1</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>スナップショット %1 は、修復対象の次のルートとして設定されます。
+
+前のルートはロールバックの undo ポイントとして保持され、ブートスタックは調整を通過します。 アップグレードされたルートは、修復対象の次のブーツのときに有効になります。準備が整ったら、通常ターゲットを再起動します(回復ホストは再起動しません)。</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>バックをロールバック /home をスナップショット %1</translation>
@@ -13244,13 +13250,39 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22190"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>ホーム スナップショット ロールバック段階。 出力を確認すると、このウィンドウを閉じます。</translation>
+        <translation>ホーム スナップショット ロールバック準備済み。 出力を確認すると、このウィンドウを閉じます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
-        <translation>ホーム スナップショット ロールバック ステージ</translation>
+        <translation>ホーム スナップショット ロールバック 準備済み</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>ホームスナップショット %1 は、次の再起動のために実行中のホストの /home として設定されます。
+
+前の /home subvolume は、ホームロールバックの undo 点として保持されます。実行中のセッションは、再起動するまで現在の /home を配信します。
+
+スナップショットタブ(Cancel)からいつでもホームロールバックを準備済み解除します。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>ホーム スナップショット %1 は、次のブートの修理対象の /home として設定されています。
+
+前の /home subvolume は、ホームロールバックの undo ポイントとして保持されます。 アップグレードされた /home は、修理対象の次のブートの次のブートのタイミングで効果を発揮します。準備が整ったら、通常、ターゲットを再起動します(回復ホストは再起動しません)。
+
+スナップショットタブ(Cancel)からいつでもホームロールバックを準備済み解除します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home スナップショット作成は、選択したターゲットでは利用できません。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>必要な再起動 — 実行中のホストは、次の再起動後に %1 をスナップショットします。 前のルートはロールバックの undo ポイントとして保持され、ブートスタックは調整を通過します。
+
+今すぐ再起動してすぐに再起動するか、後で作業を続け、手動で再起動してください。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Review the Logs for the outcome.</source>
         <translation>再起動が必要です — 実行中のホストは次回の再起動後に %1 を開始します。現在のルートは @rollback-before-* の取り消しポイントとして保持されます。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>ホーム Snapshot ロールバック準備済み — ロールバックした /home Snapshot は、次回の再起動で有効になります。以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されます。</translation>
+        <translation type="vanished">ホーム Snapshot ロールバック準備済み — ロールバックした /home Snapshot は、次回の再起動で有効になります。以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">スナップショットロールバックステージ — 修理対象は、次のブーツで %1 をスナップショットします。 前のルートは、タイムスタンプされたロールバックのundoポイントとして保存されます。準備が整ったら、通常、ターゲットを再起動します(回復ホストは再起動しません)。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>ホーム Snapshot ロールバック準備済み — 修復対象は、次回の起動時にホーム Snapshot %1 を /home として開始します。以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されます。</translation>
+        <translation type="vanished">ホーム Snapshot ロールバック準備済み — 修復対象は、次回の起動時にホーム Snapshot %1 を /home として開始します。以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13588,53 +13627,53 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>ステージのランニングホストロールバックをキャンセル</translation>
+        <translation>準備済みのランニングホストロールバックをキャンセル</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>ステージの実行中のロールバックをステージ無しに要求する: 保存されたロールバックのルートはデフォルトのルートとして復元され、ブートスタックは再調整されます。</translation>
+        <translation>準備済みの実行中のロールバックを準備解除済みに要求する: 保存されたロールバックのルートはデフォルトのルートとして復元され、ブートスタックは再調整されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
         <source>Cancel the staged running-host rollback</source>
-        <translation>ステージのランニングホストロールバックをキャンセル</translation>
+        <translation>準備済みのランニングホストロールバックをキャンセル</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>ステージの実行中のロールバックは未段落でした: 保存されたロールバックのルートは、再びデフォルトのルートです, 再起動のリマインダーはクリアされ、スナップショットの在庫がリロードされました.</translation>
+        <translation>準備済みの実行中のロールバックは未段落でした: 保存されたロールバックのルートは、再びデフォルトのルートです, 再起動のリマインダーはクリアされ、スナップショットの在庫がリロードされました.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
         <source>Staged running-host rollback cancelled; the next reboot starts the original root.</source>
-        <translation>ステージドランニングホストロールバックキャンセル。次の再起動は元のルートを開始します。</translation>
+        <translation>準備済みドランニングホストロールバックキャンセル。次の再起動は元のルートを開始します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24625"/>
         <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Staged rollback cancelled</source>
-        <translation>ステージロールバックキャンセル</translation>
+        <translation>準備済みロールバックキャンセル</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24626"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>舞台裏のランニング・ホスト・ロールバックはステージ無しでした。
+        <translation>準備済み裏のランニング・ホスト・ロールバックは準備解除済みでした。
 
-保存されたロールバックのルートは、デフォルトのルートとして復元され、そのブートスタックは調整を通過しました。次の再起動は、ORIGINALのルートを開始します。 ステージされたスナップショットのルートは、タイムスタンプされた名前の下にディスクに滞在します。</translation>
+保存されたロールバックのルートは、デフォルトのルートとして復元され、そのブートスタックは調整を通過しました。次の再起動は、ORIGINALのルートを開始します。 準備されたスナップショットのルートは、タイムスタンプされた名前の下にディスクに滞在します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>実行中のロールバックキャンセルは、確認プロンプトで低下しました。 段階的なロールバックは効果に残ります。</translation>
+        <translation>実行中のロールバックキャンセルは、確認プロンプトで低下しました。 準備済みのロールバックは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>段階的なロールバックが検出されない</translation>
+        <translation>準備済みのロールバックが検出されない</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13644,7 +13683,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>任意の変更の前に、実行中のロールバックキャンセルがあなたの要求で停止されました。 ステージされたロールバックは効果に残ります。</translation>
+        <translation>任意の変更の前に、実行中のロールバックキャンセルがあなたの要求で停止されました。 準備されたロールバックは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13654,7 +13693,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24714"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
-        <translation>ステージの実行中のロールバックはキャンセルできませんでした。スナップショットの在庫はリロードされました。 次の修理か再起動の前に操作の出力を見直して下さい。</translation>
+        <translation>準備済みの実行中のロールバックはキャンセルできませんでした。スナップショットの在庫はリロードされました。 次の修理か再起動の前に操作の出力を見直して下さい。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24716"/>
@@ -13667,84 +13706,84 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>段階的なランニングホストのロールバックはキャンセルできず、自動回復は証明できませんでした。 スナップショットの出力とログを見直し、必要に応じて別のシステムからブートスタックを修復するまで、再起動しないでください。
+        <translation>準備済みのランニングホストのロールバックはキャンセルできず、自動回復は証明できませんでした。 スナップショットの出力とログを見直し、必要に応じて別のシステムからブートスタックを修復するまで、再起動しないでください。
 
 ヘルパー出力は、HOST ROLLBACK CANCEL RECOVERY と任意の CRITICAL 線の動詞を処理します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>ステージのランニングホストロールバックはキャンセルできません。 ヘルパーは、ステージされたルートが自動的に再プロモーションされたことを報告します。ステージされたロールバックは効果に残ります。 スナップショットの出力とログを確認します。</translation>
+        <translation>準備済みのランニングホストロールバックはキャンセルできません。 ヘルパーは、準備されたルートが自動的に再プロモーションされたことを報告します。準備されたロールバックは効果に残ります。 スナップショットの出力とログを確認します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
         <source>Cancelling the staged target rollback</source>
-        <translation>ステージ対象ロールバックのキャンセル</translation>
+        <translation>準備済み対象ロールバックのキャンセル</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>段階的な修復ターゲットロールバックをステージ無しに要求する: 保存されたロールバックのルートは、デフォルトルートとして復元され、ブートスタックは再調整されます。</translation>
+        <translation>準備済みの修復ターゲットロールバックを準備解除済みに要求する: 保存されたロールバックのルートは、デフォルトルートとして復元され、ブートスタックは再調整されます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
         <source>Cancel the staged target rollback</source>
-        <translation>ステージ対象ロールバックをキャンセル</translation>
+        <translation>準備済み対象ロールバックをキャンセル</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>段階的な修復ターゲットのロールバックは未段階でした: 保存されたロールバックのルートは、再びデフォルトのルートであり、スナップショットの在庫が再読み込みされました。</translation>
+        <translation>準備済みの修復ターゲットのロールバックは準備解除済みでした: 保存されたロールバックのルートは、再びデフォルトのルートであり、スナップショットの在庫が再読み込みされました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
-        <translation>ステージングターゲットロールバック解除; ターゲットは、それがブーツの次回の元のルートを開始します。</translation>
+        <translation>準備済みングターゲットロールバック解除; ターゲットは、それがブートの次回の元のルートを開始します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24822"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>段階的な修理ターゲットのロールバックはステージ無しでした。
+        <translation>準備済みの修理ターゲットのロールバックは準備解除済みでした。
 
-保存されたロールバックのルートは、デフォルトのルートとして復元され、そのブートスタックは、調整を通過しました。 修理対象は、次回起動時にORIGINALのルートを開始します。 ステージされたスナップショットのルートは、タイムスタンプされた名前の下にディスクに滞在します。</translation>
+保存されたロールバックのルートは、デフォルトのルートとして復元され、そのブートスタックは、調整を通過しました。 修理対象は、次回起動時にORIGINALのルートを開始します。 準備されたスナップショットのルートは、タイムスタンプされた名前の下にディスクに滞在します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>段階的な修復ターゲットのロールバックは既に未段階だった: 復元元のルートは btrfs のデフォルトルートです。 何も変更されず、階段段落のバナーがクリアされました。</translation>
+        <translation>準備済みの修復ターゲットのロールバックは既に準備解除済みだった: 復元元のルートは btrfs のデフォルトルートです。 何も変更されず、階段段落のバナーがクリアされました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>段階的なターゲット・ロールバックは既に未段階だった; 階段の旗は消えました。</translation>
+        <translation>準備済みのターゲット・ロールバックは既に準備解除済みだった; 階段の旗は消えました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>段階的な修復ターゲットのロールバックは既にリバースされ、復元された元のルートはbtrfsのデフォルトルートです。
+        <translation>準備済みの修復ターゲットのロールバックは既にリバースされ、復元された元のルートはbtrfsのデフォルトルートです。
 
 何も終わりがなく、何も変更されていませんでした。 階段段落のバナーをクリアしました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>修理ターゲットのロールバックキャンセルは確認のプロンプトで低下しました。 段階的なロールバックは効果に残ります。</translation>
+        <translation>修理ターゲットのロールバックキャンセルは確認のプロンプトで低下しました。 準備済みのロールバックは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>ヘルパーは、再解決可能な段階の修復ターゲットロールバックが見つかりませんでした。 階段の段階のバナーはクリアされました。 スナップショットの出力とログを確認します。</translation>
+        <translation>ヘルパーは、再解決可能な準備済みの修復ターゲットロールバックが見つかりませんでした。 階段の準備済みのバナーはクリアされました。 スナップショットの出力とログを確認します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>特権ヘルパーは、ステージの修復ターゲットロールバックがキャンセルされていないことを発見しました。
+        <translation>特権ヘルパーは、準備済みの修復ターゲットロールバックがキャンセルされていないことを発見しました。
 
 何も変更されず、階段段落のバナーがクリアされました。 スナップショットの出力とログを確認します。</translation>
     </message>
@@ -13756,7 +13795,7 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>修理ターゲットのロールバックキャンセルは、変更前のリクエストで停止されました。 段階的なロールバックは効果に残ります。</translation>
+        <translation>修理ターゲットのロールバックキャンセルは、変更前のリクエストで停止されました。 準備済みのロールバックは効果に残ります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13766,56 +13805,56 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>段階的な修理ターゲットのロールバックはキャンセルできませんでした。スナップショットの在庫はリロードされました。 次の修理の前に操作の出力を確認します。</translation>
+        <translation>準備済みの修理ターゲットのロールバックはキャンセルできませんでした。スナップショットの在庫はリロードされました。 次の修理の前に操作の出力を確認します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>段階的な修理ターゲットのロールバックはキャンセルできず、自動回復は証明できませんでした。 スナップショットの出力とログを確認し、必要に応じて別のシステムからブートスタックを修復します。
+        <translation>準備済みの修理ターゲットのロールバックはキャンセルできず、自動回復は証明できませんでした。 スナップショットの出力とログを確認し、必要に応じて別のシステムからブートスタックを修復します。
 
 ヘルパー出力は ROLLBACK CANCEL RECOVERY と任意の CRITICAL 線の動詞を処理します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>段階的な修理ターゲットのロールバックはキャンセルできませんでした。 ヘルパーは、ステージされたルートが自動的に再プロモーションされたことを報告します。ステージされたロールバックは効果に残ります。 スナップショットの出力とログを確認します。</translation>
+        <translation>準備済みの修理ターゲットのロールバックはキャンセルできませんでした。 ヘルパーは、準備されたルートが自動的に再プロモーションされたことを報告します。準備されたロールバックは効果に残ります。 スナップショットの出力とログを確認します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>ステージランニングホスト/homeロールバックをキャンセル</translation>
+        <translation>準備済みランニングホスト/homeロールバックをキャンセル</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>ステージの実行中の/homeロールバックをステージ無しに要求: 保存されたプレロールバックホームsubvolumeは/homeとして返します。</translation>
+        <translation>準備済みの実行中の/homeロールバックを準備解除済みに要求: 保存されたプレロールバックホームsubvolumeは/homeとして返します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>ステージランニングホスト/homeロールバックをキャンセル</translation>
+        <translation>準備済みランニングホスト/homeロールバックをキャンセル</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>舞台裏のランニングホスト/homeロールバックは既に未段階だった。何も変更されず、ステージ付きリマインダーがクリアされた。</translation>
+        <translation>準備済み裏のランニングホスト/homeロールバックは既に未準備済みだった。何も変更されず、準備済み付きリマインダーがクリアされた。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>段階的に実行中の/homeロールバックステージが確認プロンプトで低下しました。ステージングは効果にとどまります。</translation>
+        <translation>準備済みに実行中の/homeロールバック準備済みが確認プロンプトで低下しました。準備済みングは効果にとどまります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
         <source>No staged running-host /home rollback was detected; nothing was changed.</source>
-        <translation>段階的に実行中の/homeロールバックが検出されず、何も変更されませんでした。</translation>
+        <translation>準備済みに実行中の/homeロールバックが検出されず、何も変更されませんでした。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25031"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>段階的な実行中の/homeロールバックはキャンセルできませんでした。次の修理または再起動の前に、動作出力を確認します。</translation>
+        <translation>準備済みの実行中の/homeロールバックはキャンセルできませんでした。次の修理または再起動の前に、動作出力を確認します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25037"/>
@@ -13826,32 +13865,32 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25038"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
-        <translation>段階的に実行中の/homeロールバックはキャンセルできませんでした。 スナップショットの出力とログを確認します。 ヘルパーは、ステージされた/home状態を自動的に再プロモーションしようとします。</translation>
+        <translation>準備済みに実行中の/homeロールバックはキャンセルできませんでした。 スナップショットの出力とログを確認します。 ヘルパーは、準備された/home状態を自動的に再プロモーションしようとします。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
         <source>Cancelling the staged target /home rollback</source>
-        <translation>ステージターゲット /home ロールバックのキャンセル</translation>
+        <translation>準備済みターゲット /home ロールバックのキャンセル</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>段階的な修復ターゲット/homeロールバックを未段階に要求する:保存済みロールバックホームsubvolumeは/homeとして返します。</translation>
+        <translation>準備済みの修復ターゲット/homeロールバックを準備解除済みに要求する:保存済みロールバックホームsubvolumeは/homeとして返します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
         <source>Cancel the staged repair-target /home rollback</source>
-        <translation>段階的な修復ターゲット/homeロールバックをキャンセル</translation>
+        <translation>準備済みの修復ターゲット/homeロールバックをキャンセル</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>段階的な修復ターゲット /home ロールバックは既に未段落でした。何も変更されず、段階的なリマインダーがクリアされました。</translation>
+        <translation>準備済みの修復ターゲット /home ロールバックは既に未段落でした。何も変更されず、準備済みのリマインダーがクリアされました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>段階的な修復ターゲット/homeロールバックステージが確認プロンプトで低下しました。ステージングは効果にとどまります。</translation>
+        <translation>準備済みの修復ターゲット/homeロールバック準備済みが確認プロンプトで低下しました。準備済みングは効果にとどまります。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
@@ -13861,21 +13900,21 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>段階的な修復ターゲット/homeロールバックはキャンセルできませんでした。次の修理または再起動前に、動作出力を確認します。</translation>
+        <translation>準備済みの修復ターゲット/homeロールバックはキャンセルできませんでした。次の修理または再起動前に、動作出力を確認します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>段階的な修理ターゲット/homeのロールバックはキャンセルできず、自動回復は証明できませんでした。 修理対象の次のブーツの前にスナップショットの出力とログを確認します。
+        <translation>準備済みの修理ターゲット/homeのロールバックはキャンセルできず、自動回復は証明できませんでした。 修理対象の次のブートの前にスナップショットの出力とログを確認します。
 
 ヘルパー出力は、HOME ROLL CANCEL RECOVERY および任意の CRITICAL 線の動詞を処理します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>段階的な修理ターゲット /home ロールバックはキャンセルできませんでした。 ヘルパーは、ステージされた/home状態が自動的に再提案されたことを報告します。ステージされたロールバックは効果に残ります。 スナップショットの出力とログを確認します。</translation>
+        <translation>準備済みの修理ターゲット /home ロールバックはキャンセルできませんでした。 ヘルパーは、準備された/home状態が自動的に再提案されたことを報告します。準備されたロールバックは効果に残ります。 スナップショットの出力とログを確認します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16577,7 +16616,7 @@ Linux ルート: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>実行中のホストまたは選択した修復システムの GRUB2 構成 (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg を BLS エントリ保存後) 必須安全プリフライト, エントリ保存ガードとロールバックを使用して、メニューや BLS エントリが失われません。 読み取り専用ブートコードプローブがMBRまたはBIOSブートパーティションが壊れた場合、同じステージは、バックアップとロールバックでガードされたgrub2-install --target=i386-pcブートコードを再インストールします。ファームウェアNVRAMを記述したり、EFIローダーファイルを再インストールしたりすることはありません。ファームウェアのローダー自体が修理を必要とするとき、EFI / UKIブートローダーを使用します。</translation>
+        <translation>実行中のホストまたは選択した修復システムの GRUB2 構成 (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg を BLS エントリ保存後) 必須安全プリフライト, エントリ保存ガードとロールバックを使用して、メニューや BLS エントリが失われません。 読み取り専用ブートコードプローブがMBRまたはBIOSブートパーティションが壊れた場合、同じ準備済みは、バックアップとロールバックでガードされたgrub2-install --target=i386-pcブートコードを再インストールします。ファームウェアNVRAMを記述したり、EFIローダーファイルを再インストールしたりすることはありません。ファームウェアのローダー自体が修理を必要とするとき、EFI / UKIブートローダーを使用します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>
@@ -16626,11 +16665,10 @@ Linux ルート: %2
         <translation>変更がなかった</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>スナップショット %1 は、修復対象の次のルートとして設定されます。
+        <translation type="vanished">スナップショット %1 は、修復対象の次のルートとして設定されます。
 
 前のルートは、時差のないロールバックポイントとして保持され、ブートスタックは調整を通過しました。 アップグレードされたルートは、修復対象の次のブーツのときに有効になります。準備が整ったら、通常ターゲットを再起動します(回復ホストは再起動しません)。</translation>
     </message>
@@ -16724,37 +16762,47 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
-        <translation>ステージドロールバックは既に逆転している — 実行中のルートは btrfs のデフォルトルートであるので、何も保留しません。 このストールリマインダーを解除します。</translation>
+        <translation>準備済みドロールバックは既に逆転している — 実行中のルートは btrfs のデフォルトルートであるので、何も保留しません。 このストールリマインダーを解除します。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>ホーム スナップショット ロールバック 準備済み — ロールバック /home スナップショットは、次のリブート時に有効になります (前の /home subvolume は undo ポイントとして保持されます)。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>ホームスナップショットロールバック準備済み — 修理対象は、次のブートで/homeとしてホームスナップショット%1を起動します(前の/home subvolumeは、禁止点として保持されます)。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>段階的な実行中のロールバックは既に未段階だった: 実行中のルートは btrfs のデフォルトルートです。 何も変更されず、ストールリブートリマインダーがクリアされました。</translation>
+        <translation>準備済みの実行中のロールバックは既に準備解除済みだった: 実行中のルートは btrfs のデフォルトルートです。 何も変更されず、ストールリブートリマインダーがクリアされました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>ステージのランニング・ホスト・ロールバックは既に未段階でした。階段のリブート・リマインダーはクリアされました。</translation>
+        <translation>準備済みのランニング・ホスト・ロールバックは既に準備解除済みでした。階段のリブート・リマインダーはクリアされました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>段階的なロールバックは既に非段階的に</translation>
+        <translation>準備済みのロールバックは既に非準備済みに</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>ステージの実行中のロールバックは既にリバースされた — 実行中のルートは btrfs のデフォルトルートです。
+        <translation>準備済みの実行中のロールバックは既にリバースされた — 実行中のルートは btrfs のデフォルトルートです。
 
 何も終わりがなく、何も変更されていませんでした。 階段のリブートリマインダーとそのバナーはクリアされました。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24671"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>ヘルパーは、反復可能な段階の実行中のロールバックが見つかりませんでした。 階段リブートリマインダーとそのバナーはクリアされました。 スナップショットの出力とログを確認します。</translation>
+        <translation>ヘルパーは、反復可能な準備済みの実行中のロールバックが見つかりませんでした。 階段リブートリマインダーとそのバナーはクリアされました。 スナップショットの出力とログを確認します。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24674"/>

@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Είναι το ενεργά σκηνοθετημένο στιγμιότυπο της αναστροφής — να ακυρώσει πρώτα τη σκηνοθετημένη αναστροφή.</translation>
+        <translation>Είναι το ενεργά προετοιμασμένο στιγμιότυπο της αναστροφής — να ακυρώσει πρώτα τη προετοιμασμένη αναστροφή.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4440,7 +4440,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Δεν εντοπίστηκε καμία σκηνοθετημένη επιστροφή run-host· τίποτα δεν άλλαξε.</translation>
+        <translation>Δεν εντοπίστηκε καμία προετοιμασμένη επιστροφή run-host· τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
@@ -4467,7 +4467,7 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>ΚΡΙΤΙΚΟ: δεν μπόρεσε να ελέγξει εκ νέου τη σκηνοθετημένη κατάσταση μετά από μια αποτυχημένη μη-στάδιο.</translation>
+        <translation>ΚΡΙΤΙΚΟ: δεν μπόρεσε να ελέγξει εκ νέου τη προετοιμασμένη κατάσταση μετά από μια αποτυχημένη μη-στάδιο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: ο σκηνοθετημένος υποψήφιος αναστροφής %1 δεν μπόρεσε να αφαιρεθεί· παραμένει κάτω από το αναγνωρισμένο όνομα σταδίου -new-, το οποίο η ανακάλυψη στιγμιότυπων δεν υιοθετεί ποτε ως ρίζα.</translation>
+        <translation>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: ο προετοιμασμένος υποψήφιος αναστροφής %1 δεν μπόρεσε να αφαιρεθεί· παραμένει κάτω από το αναγνωρισμένο όνομα σταδίου -new-, το οποίο η ανακάλυψη στιγμιότυπων δεν υιοθετεί ποτε ως ρίζα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5711,7 +5711,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Το στιγμιότυπο %1 δεν μπορεί να διαγραφεί: είναι το ενεργά σκηνοθετημένο στιγμιότυπο rollback — να ακυρώσει πρώτα τη σκηνοθετημένη rollback.</translation>
+        <translation>Το στιγμιότυπο %1 δεν μπορεί να διαγραφεί: είναι το ενεργά προετοιμασμένο στιγμιότυπο rollback — να ακυρώσει πρώτα τη προετοιμασμένη rollback.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
@@ -5721,7 +5721,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>Η σκηνοθετημένη αναστροφή ολοκληρώθηκε αλλά η εγγραφή του πηγαίου στιγμιότυπου δεν μπορούσε να συνεχιστεί· το σκηνοθετημένο στιγμιότυπο δεν προστατεύεται από τη διαγραφή μέχρι να γραφτεί η εγγραφή.</translation>
+        <translation>Η προετοιμασμένη αναστροφή ολοκληρώθηκε αλλά η εγγραφή του πηγαίου στιγμιότυπου δεν μπορούσε να συνεχιστεί· το προετοιμασμένο στιγμιότυπο δεν προστατεύεται από τη διαγραφή μέχρι να γραφτεί η εγγραφή.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -8772,26 +8772,24 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>Το στιγμιότυπο %1 rollback δεν ολοκληρώθηκε. Αναδημιουργία διαγνωστικών και επανεξέταση της εξόδου λειτουργίας πριν την επόμενη επισκευή ή επανεκκίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Το home Snapshot %1 έχει προγραμματιστεί ως /home του υπολογιστή σε λειτουργία για την επόμενη επανεκκίνηση.
+        <translation type="vanished">Το home Snapshot %1 έχει προγραμματιστεί ως /home του υπολογιστή σε λειτουργία για την επόμενη επανεκκίνηση.
 
 Το προηγούμενο /home subvolume διατηρήθηκε ως χρονοσφραγισμένο σημείο αναίρεσης. Η ενεργή συνεδρία συνεχίζει να παρέχει το τρέχον /home μέχρι την επανεκκίνηση.
 
 Ακυρώστε την επαναφορά /home οποτεδήποτε από την καρτέλα Snapshots (Ακύρωση).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Το home Snapshot %1 έχει προγραμματιστεί ως /home του στόχου επισκευής για την επόμενη εκκίνησή του.
+        <translation type="vanished">Το home Snapshot %1 έχει προγραμματιστεί ως /home του στόχου επισκευής για την επόμενη εκκίνησή του.
 
 Το προηγούμενο /home subvolume διατηρήθηκε ως χρονοσφραγισμένο σημείο αναίρεσης. Το προωθημένο /home τίθεται σε ισχύ στην επόμενη εκκίνηση του στόχου επισκευής — επανεκκινήστε τον στόχο κανονικά όταν είναι έτοιμος (ο υπολογιστής ανάκτησης δεν τον επανεκκινεί ποτέ).
 
@@ -10185,7 +10183,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>Επανεκκίνηση κρυφής υπενθύμισης: η επαναφορά running-host παραμένει σκηνοθετημένη μέχρι να επανεκκινηθεί ο υπολογιστής.</translation>
+        <translation>Επανεκκίνηση κρυφής υπενθύμισης: η επαναφορά running-host παραμένει προετοιμασμένη μέχρι να επανεκκινηθεί ο υπολογιστής.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11841,12 +11839,12 @@ No snapshot or target file was modified.</source>
         <location filename="../src/MainWindow.cpp" line="21856"/>
         <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rollback already staged</source>
-        <translation>Επαναφορά ήδη σκηνοθετημένη</translation>
+        <translation>Επαναφορά ήδη προετοιμασμένη</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>Μια επιστροφή σε %1 σε λειτουργία είναι ήδη σκηνοθετημένη και αρχίζει να ισχύει στην επόμενη επανεκκίνηση.</translation>
+        <translation>Μια επιστροφή σε %1 σε λειτουργία είναι ήδη προετοιμασμένη και αρχίζει να ισχύει στην επόμενη επανεκκίνηση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11901,14 +11899,13 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
-        <translation>Το στιγμιότυπο %1 είναι σκηνοθετημένο ως η επόμενη ρίζα του τρέχοντα ξενιστή.</translation>
+        <translation>Το στιγμιότυπο %1 είναι προετοιμασμένο ως η επόμενη ρίζα του τρέχοντα ξενιστή.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Απαιτούμενη επανεκκίνηση — ο τρέχοντας υπολογιστής θα ξεκινήσει στιγμιότυπο %1 μετά την επόμενη επανεκκίνηση. Η προηγούμενη ρίζα διατηρήθηκε ως σημείο αναίρεσης @rollback-before-* και η στοίβα εκκίνησης πέρασε τη συμφιλίωση.
+        <translation type="vanished">Απαιτούμενη επανεκκίνηση — ο τρέχοντας υπολογιστής θα ξεκινήσει στιγμιότυπο %1 μετά την επόμενη επανεκκίνηση. Η προηγούμενη ρίζα διατηρήθηκε ως σημείο αναίρεσης @rollback-before-* και η στοίβα εκκίνησης πέρασε τη συμφιλίωση.
 
 Χρήση επανεκκίνησης Τώρα για επανεκκίνηση αμέσως, ή αργότερα για να συνεχίσετε να εργάζεστε και επανεκκίνηση χειροκίνητα.</translation>
     </message>
@@ -13183,6 +13180,15 @@ No snapshot or target file was modified.</source>
         <translation>Επιθεώρηση /home btrfs %1</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Το Snapshot %1 είναι στημένο ως επόμενη ρίζα του στόχου επισκευής.
+
+Η προηγούμενη ρίζα διατηρείται ως το σημείο επαναφοράς και η στοίβα εκκίνησης πέρασε τη συμφιλίωση. Η προωθούμενη ρίζα παράγει αποτελέσματα όταν ο στόχος επισκευής επόμενη μπότες — επανεκκινήσει τον στόχο κανονικά όταν είναι έτοιμος (ο οικοδεσπότης ανάκτησης δεν τον επανεκκινεί ποτέ).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Επιστροφή /home σε στιγμιότυπο %1</translation>
@@ -13251,6 +13257,32 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
         <translation>Home στιγμιότυπο rollback stated</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Το Home στιγμιότυπο %1 είναι προετοιμασμένο ως /home για την επόμενη επανεκκίνηση του υπολογιστή.
+
+Το προηγούμενο /home subvolume διατηρείται ως το σημείο επαναφοράς στο σπίτι.Η συνεδρία εκτέλεσης συνεχίζει να εξυπηρετεί το τρέχον /home μέχρι να επανεκκινήσετε.
+
+Ξε-στάδιο το σπίτι rollback οποιαδήποτε στιγμή από την καρτέλα Snapshots (Ακύρωση).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Αρχική εικόνα %1 είναι στημένο ως στόχος επισκευής /home για την επόμενη εκκίνηση του.
+
+Το προηγούμενο /home subvolume διατηρείται ως το σημείο επιστροφής στο σπίτι. Η προωθούμενη /home αρχίζει να ισχύει όταν ο στόχος επισκευής επόμενη μπότες — επανεκκινήσει τον στόχο κανονικά όταν είναι έτοιμος (ο φορέας ανάκτησης δεν τον επανεκκινεί ποτέ).
+
+Ξε-στάδιο το σπίτι rollback οποιαδήποτε στιγμή από την καρτέλα Snapshots (Ακύρωση).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>Η δημιουργία στιγμιότυπου /home δεν είναι διαθέσιμη για τον επιλεγμένο στόχο.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Απαιτούμενη επανεκκίνηση — ο τρέχοντας υπολογιστής θα ξεκινήσει στιγμιότυπο %1 μετά την επόμενη επανεκκίνηση. Η προηγούμενη ρίζα διατηρείται ως το σημείο επαναφοράς και η στοίβα εκκίνησης πέρασε τη συμφιλίωση.
+
+Χρήση επανεκκίνησης Τώρα για επανεκκίνηση αμέσως, ή αργότερα για να συνεχίσετε να εργάζεστε και επανεκκίνηση χειροκίνητα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Review the Logs for the outcome.</source>
         <translation>Απαιτείται επανεκκίνηση — ο τρέχων υπολογιστής θα ξεκινήσει %1 μετά την επόμενη επανεκκίνηση. Η τρέχουσα ρίζα διατηρείται ως σημείο αναίρεσης @rollback-before-*.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Επαναφορά Snapshot /home σε αναμονή — το Snapshot /home που επαναφέρθηκε τίθεται σε ισχύ στην επόμενη επανεκκίνηση. Το προηγούμενο /home subvolume διατηρείται ως χρονοσφραγισμένο σημείο αναίρεσης.</translation>
+        <translation type="vanished">Επαναφορά Snapshot /home σε αναμονή — το Snapshot /home που επαναφέρθηκε τίθεται σε ισχύ στην επόμενη επανεκκίνηση. Το προηγούμενο /home subvolume διατηρείται ως χρονοσφραγισμένο σημείο αναίρεσης.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">Snapshot rollback stated — ο στόχος επισκευής θα ξεκινήσει στιγμιότυπο %1 όταν το επόμενο μπότες. Η προηγούμενη ρίζα διατηρείται ως χρονοσφραγισμένο σημείο αναιρέσεως· επανεκκινήστε τον στόχο κανονικά όταν είναι έτοιμος (ο υπολογιστής ανάκτησης δεν τον επανεκκινεί ποτέ).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Επαναφορά Snapshot /home σε αναμονή — ο στόχος επισκευής θα εκκινήσει το home Snapshot %1 ως /home στην επόμενη εκκίνησή του. Το προηγούμενο /home subvolume διατηρείται ως χρονοσφραγισμένο σημείο αναίρεσης.</translation>
+        <translation type="vanished">Επαναφορά Snapshot /home σε αναμονή — ο στόχος επισκευής θα εκκινήσει το home Snapshot %1 ως /home στην επόμενη εκκίνησή του. Το προηγούμενο /home subvolume διατηρείται ως χρονοσφραγισμένο σημείο αναίρεσης.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13588,7 +13627,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>Ακύρωση της σκηνοθετημένης rollback run-host</translation>
+        <translation>Ακύρωση της προετοιμασμένης rollback run-host</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
@@ -13598,12 +13637,12 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
         <source>Cancel the staged running-host rollback</source>
-        <translation>Ακύρωση της σκηνοθετημένης rollback running-host</translation>
+        <translation>Ακύρωση της προετοιμασμένης rollback running-host</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Η σκηνοθετημένη rollback running-host ήταν μη-σταδιακή: η διατηρημένη ρίζα προ-rollback είναι η προεπιλεγμένη ρίζα και πάλι, η υπενθύμιση επανεκκίνησης εκκαθαρίστηκε και η απογραφή στιγμιότυπου φορτώθηκε εκ νέου.</translation>
+        <translation>Η προετοιμασμένη rollback running-host ήταν μη-σταδιακή: η διατηρημένη ρίζα προ-rollback είναι η προεπιλεγμένη ρίζα και πάλι, η υπενθύμιση επανεκκίνησης εκκαθαρίστηκε και η απογραφή στιγμιότυπου φορτώθηκε εκ νέου.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13654,7 +13693,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24714"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
-        <translation>Η σκηνοθετημένη rollback running-host δεν μπορούσε να ακυρωθεί· η απογραφή στιγμιότυπου φορτώθηκε εκ νέου. Επανεξέτασε την έξοδο λειτουργίας πριν την επόμενη επισκευή ή επανεκκίνηση.</translation>
+        <translation>Η προετοιμασμένη rollback running-host δεν μπορούσε να ακυρωθεί· η απογραφή στιγμιότυπου φορτώθηκε εκ νέου. Επανεξέτασε την έξοδο λειτουργίας πριν την επόμενη επισκευή ή επανεκκίνηση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24716"/>
@@ -13667,14 +13706,14 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Η σκηνοθετημένη rollback running-host δεν μπορούσε να ακυρωθεί και η αυτόματη ανάκτηση δεν μπορούσε να αποδειχθεί. ΜΗΝ ΑΝΤΑΠΟΚΡΙΝΕΤΕ μέχρι να αναθεωρήσετε την έξοδο Snapshots και τα Logs, και να επισκευάσετε τη στοίβα εκκίνησης από άλλο σύστημα αν χρειαστεί.
+        <translation>Η προετοιμασμένη rollback running-host δεν μπορούσε να ακυρωθεί και η αυτόματη ανάκτηση δεν μπορούσε να αποδειχθεί. ΜΗΝ ΑΝΤΑΠΟΚΡΙΝΕΤΕ μέχρι να αναθεωρήσετε την έξοδο Snapshots και τα Logs, και να επισκευάσετε τη στοίβα εκκίνησης από άλλο σύστημα αν χρειαστεί.
 
 Η έξοδος βοηθού φέρει HOST ROLLBACK CANCEL RECOVERY και οποιεσδήποτε ΚΡΙΤΙΚΕΣ γραμμές κατά λέξη.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Η σκηνοθετημένη επιστροφή σε λειτουργία-ξενιστή δεν μπορούσε να ακυρωθεί. Ο βοηθός αναφέρει ότι η στημένη ρίζα προωθήθηκε εκ νέου αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
+        <translation>Η προετοιμασμένη επιστροφή σε λειτουργία-ξενιστή δεν μπορούσε να ακυρωθεί. Ο βοηθός αναφέρει ότι η στημένη ρίζα προωθήθηκε εκ νέου αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13800,7 +13839,7 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Η σκηνοθετημένη running-host /home rollback ήταν ήδη un-staged? τίποτα δεν άλλαξε και η σκηνοθετημένη υπενθύμιση εκκαθαρίστηκε.</translation>
+        <translation>Η προετοιμασμένη running-host /home rollback ήταν ήδη un-staged? τίποτα δεν άλλαξε και η προετοιμασμένη υπενθύμιση εκκαθαρίστηκε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
@@ -16626,11 +16665,10 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation>δεν έγιναν αλλαγές</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Το Snapshot %1 είναι στημένο ως επόμενη ρίζα του στόχου επισκευής.
+        <translation type="vanished">Το Snapshot %1 είναι στημένο ως επόμενη ρίζα του στόχου επισκευής.
 
 Η προηγούμενη ρίζα διατηρήθηκε ως ένα χρονικό σημείο επαναφοράς και η στοίβα εκκίνησης πέρασε τη συμφιλίωση. Η προωθούμενη ρίζα παράγει αποτελέσματα όταν ο στόχος επισκευής επόμενη μπότες — επανεκκινήσει τον στόχο κανονικά όταν είναι έτοιμος (ο οικοδεσπότης ανάκτησης δεν τον επανεκκινεί ποτέ).</translation>
     </message>
@@ -16727,6 +16765,16 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <translation>Σταδιακή επιστροφή ήδη αντιστραφεί — το τρέξιμο ρίζα είναι η προεπιλεγμένη ρίζα btrfs και πάλι, έτσι τίποτα δεν εκκρεμεί. Ακύρωσε αυτή την μπαγιάτικη υπενθύμιση.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Αρχική στιγμιότυπο rollback staged — το roll-back στιγμιότυπο /home τίθεται σε ισχύ στην επόμενη επανεκκίνηση (το προηγούμενο /home subvolume διατηρείται ως σημείο αναίρεσης).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Αρχική στιγμιότυπο rollback σε στάδιο - ο στόχος επισκευής θα ξεκινήσει σπίτι στιγμιότυπο %1 ως /home στην επόμενη εκκίνηση του (το προηγούμενο /home subvolume διατηρείται ως σημείο αναίρεσης).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>Η rollback running-host ήταν ήδη μη-σταδιακή: η ρίζα running είναι η προεπιλεγμένη ρίζα btrfs και πάλι. Τίποτα δεν άλλαξε και η μπαγιάτικη υπενθύμιση επανεκκίνησης εκκαθαρίστηκε.</translation>
@@ -16761,7 +16809,7 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Ο προνομιούχος βοηθός δεν βρήκε καμία σκηνοθετημένη επιστροφή σε λειτουργία-ξενιστή για να ακυρώσει.
+        <translation>Ο προνομιούχος βοηθός δεν βρήκε καμία προετοιμασμένη επιστροφή σε λειτουργία-ξενιστή για να ακυρώσει.
 
 Τίποτα δεν άλλαξε, και η μπαγιάτικη υπενθύμιση επανεκκίνησης και το λάβαρό του καθαρίστηκαν. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>

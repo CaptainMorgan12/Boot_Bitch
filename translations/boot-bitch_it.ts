@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>è l&apos;istantanea di rollback attivamente in fase — annullare il rollback in scena prima.</translation>
+        <translation>è l&apos;istantanea di rollback attivamente predisposto — annullare il rollback predisposto prima.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4420,22 +4420,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Stato in fase: riservando la radice %1 in esecuzione come %2 e spostando la radice in fase precedente da parte (sta rimanendo sul disco, non più il punto di undo registrato).</translation>
+        <translation>Stato predisposto: riservando la radice %1 in esecuzione come %2 e spostando la radice predisposto precedente da parte (sta rimanendo sul disco, non più il punto di undo registrato).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: la radice %1 in fase non è stata stabilita; il riavvio successivo inizia la radice originale.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: la radice %1 predisposto non è stata stabilita; il riavvio successivo inizia la radice originale.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: il rollback in fase era già instagiato — la radice %1 in esecuzione è la radice predefinita btrfs di nuovo; niente era in sospeso e nulla è stato cambiato.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL: il rollback predisposto era già instagiato — la radice %1 in esecuzione è la radice predefinita btrfs di nuovo; niente era in sospeso e nulla è stato cambiato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: la richiesta di conferma è stata rifiutata o scaduta; il rollback in fase rimane in vigore.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: la richiesta di conferma è stata rifiutata o scaduta; il rollback predisposto rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
@@ -4445,7 +4445,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Piano di cancellazione del rollback dell&apos;host in esecuzione: la radice %1 conservata verrà ripristinata come radice %2 predefinita; la radice in fase viene mantenuta sotto un nome di staging timestamped-failed.</translation>
+        <translation>Piano di cancellazione del rollback dell&apos;host in esecuzione: la radice %1 conservata verrà ripristinata come radice %2 predefinita; la radice predisposto viene mantenuta sotto un nome di staging timestamped-failed.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
@@ -4473,13 +4473,13 @@
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: la radice %1 in fase è stata riproposta come impostazione predefinita; il rollback in fase rimane in vigore.</translation>
+        <translation>PASS: la radice %1 predisposto è stata riproposta come impostazione predefinita; il rollback predisposto rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: la radice pre-rollback conservata e il suo stack di avvio sono stati ripristinati; il rollback in scena viene cancellato. Radice a stadio mantenuto come %1.</translation>
+        <translation>PASS: la radice pre-rollback conservata e il suo stack di avvio sono stati ripristinati; il rollback predisposto viene cancellato. Radice a stadio mantenuto come %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4489,17 +4489,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLBACK CANCEL COMPLETE: la radice %1 in fase non è stata stabilita; il bersaglio di riparazione inizia la radice originale la prossima volta che si avvia.</translation>
+        <translation>TARGET ROLLBACK CANCEL COMPLETE: la radice %1 predisposto non è stata stabilita; il bersaglio di riparazione inizia la radice originale la prossima volta che si avvia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: il rollback in scena era già instabili — la radice originale restaurata %1 è la radice predefinita btrfs; nulla era in sospeso e nulla è stato cambiato.</translation>
+        <translation>TARGET ROLLBACK CANCEL: il rollback predisposto era già instabili — la radice originale restaurata %1 è la radice predefinita btrfs; nulla era in sospeso e nulla è stato cambiato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>TARGET ROLLBACK CANCEL SKIPPED: il prompt di conferma è stato rifiutato o scaduto; il rollback in fase rimane in vigore.</translation>
+        <translation>TARGET ROLLBACK CANCEL SKIPPED: il prompt di conferma è stato rifiutato o scaduto; il rollback predisposto rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
@@ -4524,7 +4524,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Riparazione-target rollback piano di cancellazione: la radice %1 conservata verrà ripristinata come radice %2 predefinita; la radice in fase viene mantenuta sotto un nome di staging timestamped-failed.</translation>
+        <translation>Riparazione-target rollback piano di cancellazione: la radice %1 conservata verrà ripristinata come radice %2 predefinita; la radice predisposto viene mantenuta sotto un nome di staging timestamped-failed.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>ATTENZIONE: il candidato di rollback in scena %1 non poteva essere rimosso; rimane sotto il suo riconosciuto -nuovo nome di staging, che la scoperta di snapshot non adotta mai come radice.</translation>
+        <translation>ATTENZIONE: il candidato di rollback predisposto %1 non poteva essere rimosso; rimane sotto il suo riconosciuto -nuovo nome di staging, che la scoperta di snapshot non adotta mai come radice.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5421,17 +5421,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Home rollback piano di cancellazione: la casa conservata %1 torna come casa subvolume %2; la casa in scena viene mantenuta sotto un nome di staging timestamped-failed.</translation>
+        <translation>Home rollback piano di cancellazione: la casa conservata %1 torna come casa subvolume %2; la casa predisposto viene mantenuta sotto un nome di staging timestamped-failed.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>HOME ROLLBACK CANCEL SKIPPED: la conferma è stata rifiutata o scaduta; il rollback in scena rimane in vigore.</translation>
+        <translation>HOME ROLLBACK CANCEL SKIPPED: la conferma è stata rifiutata o scaduta; il rollback predisposto rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>HOME ROLLBACK CANCELLED: la casa conservata subvolume %1 è ripristinata; il rollback casa in scena NON avrà effetto.</translation>
+        <translation>HOME ROLLBACK CANCELLED: la casa conservata subvolume %1 è ripristinata; il rollback casa predisposto NON avrà effetto.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
@@ -5441,22 +5441,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>Non è stato rilevato alcun rollback casa in scena; nulla è stato cambiato.</translation>
+        <translation>Non è stato rilevato alcun rollback casa predisposto; nulla è stato cambiato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Il ritorno a casa non-stadio ripristino convalida fallito; rimproverare lo stato di casa in fase.</translation>
+        <translation>Il ritorno a casa non-stadio ripristino convalida fallito; rimproverare lo stato di casa predisposto.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>HOME ROLLBACK CANCEL RESTAGE: ripromozione della casa in scena subvolume in modo che il rollback in scena stia.</translation>
+        <translation>HOME ROLLBACK CANCEL RESTAGE: ripromozione della casa predisposto subvolume in modo che il rollback predisposto stia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: la casa in scena subvolume %1 è rimproverata; il rollback a casa in scena sta.</translation>
+        <translation>PASS: la casa predisposto subvolume %1 è rimproverata; il rollback a casa predisposto sta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5711,17 +5711,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Snapshot %1 non può essere cancellato: è l&apos;istantanea di rollback attivata — annullare il rollback in scena prima.</translation>
+        <translation>Snapshot %1 non può essere cancellato: è l&apos;istantanea di rollback attivata — annullare il rollback predisposto prima.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>Uno stato di rollback messo in scena esiste ma la sua istantanea sorgente non poteva essere risolta; l&apos;istantanea in scena non è protetta da questa cancellazione.</translation>
+        <translation>Uno stato di rollback predisposto esiste ma la sua istantanea sorgente non poteva essere risolta; l&apos;istantanea predisposto non è protetta da questa cancellazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>Il rollback in scena completato ma il suo record di snapshot sorgente non poteva essere persistito; l&apos;istantanea in scena non è protetta dalla cancellazione fino a quando il record non è scritto.</translation>
+        <translation>Il rollback predisposto completato ma il suo record di snapshot sorgente non poteva essere persistito; l&apos;istantanea predisposto non è protetta dalla cancellazione fino a quando il record non è scritto.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -7543,12 +7543,12 @@ La tua vista riordinata è stata mantenuta in modo da poter riprovare. L&apos;ou
     <message>
         <location filename="../src/MainWindow.cpp" line="21101"/>
         <source>Resolve the staged target rollback state</source>
-        <translation>Risolvere lo stato di rollback target in fase</translation>
+        <translation>Risolvere lo stato di rollback target predisposto</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Risolto il rollback in fase di riparazione-target per %1: snapshot %2 è in scena come la radice successiva e il punto di undo conservato è %3. Il banner in scena e Annulla sono ripristinati.</translation>
+        <translation>Risolto il rollback predisposto di riparazione-target per %1: snapshot %2 è predisposto come la radice successiva e il punto di undo conservato è %3. Il banner predisposto e Annulla sono ripristinati.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -7586,7 +7586,7 @@ Rivedere i Log per il risultato.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21857"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
-        <translation>Snapshot %1 è già messo in scena per rollback — nessuna azione o cambiamento è necessario.</translation>
+        <translation>Snapshot %1 è già predisposto per rollback — nessuna azione o cambiamento è necessario.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21871"/>
@@ -7596,7 +7596,7 @@ Rivedere i Log per il risultato.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21875"/>
         <source>The transactional rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
-        <translation>Il piano di rollback transazionale è in fase di preparazione. Il piano appare di seguito; il prompt di conferma viene risposto in questa finestra prima che qualcosa venga cambiato.</translation>
+        <translation>Il piano di rollback transazionale è predisposto di preparazione. Il piano appare di seguito; il prompt di conferma viene risposto in questa finestra prima che qualcosa venga cambiato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21900"/>
@@ -7683,7 +7683,7 @@ Rivedere i Log per il risultato.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22912"/>
         <source>The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
-        <translation>Il piano di rollback per il running-host è in fase di preparazione. Il piano appare di seguito; il prompt di conferma viene risposto in questa finestra prima che qualcosa venga cambiato.</translation>
+        <translation>Il piano di rollback per il running-host è predisposto di preparazione. Il piano appare di seguito; il prompt di conferma viene risposto in questa finestra prima che qualcosa venga cambiato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22937"/>
@@ -7693,7 +7693,7 @@ Rivedere i Log per il risultato.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
-        <translation>Esecuzione-host rollback in scena. Rivedere l&apos;output, quindi chiudere questa finestra.</translation>
+        <translation>Esecuzione-host rollback predisposto. Rivedere l&apos;output, quindi chiudere questa finestra.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23041"/>
@@ -8772,26 +8772,24 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
         <translation>snapshot %1 rollback non è stato completato; diagnostica cache e snapshot sono state invalidate. Rigenerare la diagnostica e rivedere l&apos;uscita di funzionamento prima della prossima riparazione o riavvio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Lo Snapshot di /home %1 è preparato come /home dell&apos;host in esecuzione per il prossimo riavvio.
+        <translation type="vanished">Lo Snapshot di /home %1 è preparato come /home dell&apos;host in esecuzione per il prossimo riavvio.
 
 Il subvolume /home precedente è stato conservato come punto di annullamento con marca temporale. La sessione in esecuzione continua a servire il /home attuale fino al riavvio.
 
 Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annulla).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Lo Snapshot di /home %1 è preparato come /home dell&apos;obiettivo di riparazione per il suo prossimo avvio.
+        <translation type="vanished">Lo Snapshot di /home %1 è preparato come /home dell&apos;obiettivo di riparazione per il suo prossimo avvio.
 
 Il subvolume /home precedente è stato conservato come punto di annullamento con marca temporale. Il /home promosso ha effetto al prossimo avvio dell&apos;obiettivo di riparazione — riavvia l&apos;obiettivo normalmente quando è pronto (l&apos;host di ripristino non lo riavvia mai).
 
@@ -8825,7 +8823,7 @@ Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annu
     <message>
         <location filename="../src/MainWindow.cpp" line="22895"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
-        <translation>Il rollback Running-host annullato all&apos;avviso di sostituzione; il rollback in fase precedente rimane in vigore.</translation>
+        <translation>Il rollback Running-host annullato all&apos;avviso di sostituzione; il rollback predisposto precedente rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
@@ -8861,7 +8859,7 @@ Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annu
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>Il reboot Running-host annullato alla seconda conferma; il rollback in scena rimane in vigore.</translation>
+        <translation>Il reboot Running-host annullato alla seconda conferma; il rollback predisposto rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -8871,7 +8869,7 @@ Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annu
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>Il reboot Running-host non era programmato; il rollback in scena e il suo promemoria rimangono in vigore.</translation>
+        <translation>Il reboot Running-host non era programmato; il rollback predisposto e il suo promemoria rimangono in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -10185,7 +10183,7 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>Riavviare il promemoria nascosto; il rollback host in esecuzione rimane in scena fino al riavvio dell&apos;host.</translation>
+        <translation>Riavviare il promemoria nascosto; il rollback host in esecuzione rimane predisposto fino al riavvio dell&apos;host.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11841,12 +11839,12 @@ Nessun file di snapshot o di destinazione è stato modificato.</translation>
         <location filename="../src/MainWindow.cpp" line="21856"/>
         <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rollback already staged</source>
-        <translation>Rollback già in scena</translation>
+        <translation>Rollback già predisposto</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>Un running-host rollback a %1 è già in scena e ha effetto sul prossimo riavvio.</translation>
+        <translation>Un running-host rollback a %1 è già predisposto e ha effetto sul prossimo riavvio.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11864,9 +11862,9 @@ Nessun file di snapshot o di destinazione è stato modificato.</translation>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Rolling back conserva nuovamente la root in esecuzione come nuovo backup @rollback-prima-* e sostituisce l&apos;istantanea in fase. La radice in fase precedente rimane sul disco ma non è più il punto di disfare registrato.
+        <translation>Rolling back conserva nuovamente la root in esecuzione come nuovo backup @rollback-prima-* e sostituisce l&apos;istantanea predisposto. La radice predisposto precedente rimane sul disco ma non è più il punto di disfare registrato.
 
-Continuare solo se si intende sostituire il rollback in scena.</translation>
+Continuare solo se si intende sostituire il rollback predisposto.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
@@ -11896,19 +11894,18 @@ Continuare solo se si intende sostituire il rollback in scena.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Running-host rollback staged</source>
-        <translation>Running-host rollback in scena</translation>
+        <translation>Running-host rollback predisposto</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
-        <translation>Snapshot %1 è messo in scena come la prossima radice dell&apos;host in esecuzione.</translation>
+        <translation>Snapshot %1 è predisposto come la prossima radice dell&apos;host in esecuzione.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Reboot richiesto — l&apos;host in esecuzione inizierà snapshot %1 dopo il prossimo riavvio. La radice precedente è stata mantenuta come punto di disfare @rollback-prima-* e lo stack di avvio ha superato la riconciliazione.
+        <translation type="vanished">Reboot richiesto — l&apos;host in esecuzione inizierà snapshot %1 dopo il prossimo riavvio. La radice precedente è stata mantenuta come punto di disfare @rollback-prima-* e lo stack di avvio ha superato la riconciliazione.
 
 Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare a lavorare e riavviare manualmente.</translation>
     </message>
@@ -11945,7 +11942,7 @@ L&apos;output helper trasporta HOST ROLLBACK RECOVERY e qualsiasi riga CRITICAL 
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
-        <translation>L&apos;istantanea rolled-back è già messa in scena e ha effetto sul boot successivo. Riavviare ora firma tutti gli utenti e chiude il lavoro non salvato.
+        <translation>L&apos;istantanea rolled-back è già predisposta e ha effetto sul boot successivo. Riavviare ora firma tutti gli utenti e chiude il lavoro non salvato.
 
 L&apos;host si riavvia solo dopo questa conferma separata.</translation>
     </message>
@@ -11973,7 +11970,7 @@ L&apos;host si riavvia solo dopo questa conferma separata.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>L&apos;host in esecuzione non ha programmato un riavvio. Il rollback in scena e il suo promemoria rimangono in vigore.</translation>
+        <translation>L&apos;host in esecuzione non ha programmato un riavvio. Il rollback predisposto e il suo promemoria rimangono in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -13183,6 +13180,15 @@ Nessun file di snapshot o di destinazione è stato modificato.</translation>
         <translation>ispezione /home btrfs snapshot %1</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Snapshot %1 è predisposto come radice successiva del bersaglio di riparazione.
+
+La radice precedente viene mantenuta come punto di disfacimento rollback e lo stack di avvio ha superato la riconciliazione. La radice promossa prende effetto quando il bersaglio di riparazione stivali successivi — riavviare il bersaglio normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Rolling back /home per snapshot %1</translation>
@@ -13195,7 +13201,7 @@ Nessun file di snapshot o di destinazione è stato modificato.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22112"/>
         <source>The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
-        <translation>Il piano di rollback /home è in fase di preparazione. Il piano appare di seguito; il prompt di conferma viene risposto in questa finestra prima che qualcosa venga cambiato.</translation>
+        <translation>Il piano di rollback /home è predisposto di preparazione. Il piano appare di seguito; il prompt di conferma viene risposto in questa finestra prima che qualcosa venga cambiato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22125"/>
@@ -13244,13 +13250,39 @@ Rivedere i Log per il risultato.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22190"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Home snapshot rollback in scena. Rivedere l&apos;output, quindi chiudere questa finestra.</translation>
+        <translation>Home snapshot rollback predisposto. Rivedere l&apos;output, quindi chiudere questa finestra.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
-        <translation>Home snapshot rollback in scena</translation>
+        <translation>Home snapshot rollback predisposto</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home snapshot %1 è predisposto come /home dell&apos;host in esecuzione per il prossimo riavvio.
+
+Il precedente /home subvolume viene mantenuto come punto di disordine home rollback; la sessione di esecuzione continua a servire l&apos;attuale /home fino al riavvio.
+
+Un-stage il ritorno a casa in qualsiasi momento dalla scheda Snapshots (Cancel).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home snapshot %1 è predisposto come il bersaglio di riparazione /home per il suo prossimo avvio.
+
+Il precedente /home subvolume viene mantenuto come punto di disordine del ritorno a casa. Il /home promosso prende effetto quando il bersaglio di riparazione stivali successivi — riavviare il bersaglio normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).
+
+Un-stage il ritorno a casa in qualsiasi momento dalla scheda Snapshots (Cancel).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Rivedere i Log per il risultato.</translation>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>La creazione di snapshot /home non è disponibile per l&apos;obiettivo selezionato.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Reboot richiesto — l&apos;host in esecuzione inizierà snapshot %1 dopo il prossimo riavvio. La radice precedente viene mantenuta come punto di disfacimento rollback e lo stack di avvio ha superato la riconciliazione.
+
+Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare a lavorare e riavviare manualmente.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Rivedere i Log per il risultato.</translation>
         <translation>Riavvio richiesto — l&apos;host in esecuzione avvierà %1 dopo il prossimo riavvio. La radice attuale è conservata come punto di annullamento @rollback-before-*.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Ripristino Snapshot di /home preparato — lo Snapshot /home ripristinato ha effetto al prossimo riavvio. Il subvolume /home precedente viene conservato come punto di annullamento con marca temporale.</translation>
+        <translation type="vanished">Ripristino Snapshot di /home preparato — lo Snapshot /home ripristinato ha effetto al prossimo riavvio. Il subvolume /home precedente viene conservato come punto di annullamento con marca temporale.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Rivedere i Log per il risultato.</translation>
         <translation type="vanished">Snapshot rollback messo in scena — il bersaglio di riparazione inizierà snapshot %1 quando i prossimi stivali. La radice precedente è conservata come punto di disordine di rollback timestamp; riavviare il bersaglio normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Ripristino Snapshot di /home preparato — l&apos;obiettivo di riparazione avvierà lo Snapshot di /home %1 come /home al prossimo avvio. Il subvolume /home precedente viene conservato come punto di annullamento con marca temporale.</translation>
+        <translation type="vanished">Ripristino Snapshot di /home preparato — l&apos;obiettivo di riparazione avvierà lo Snapshot di /home %1 come /home al prossimo avvio. Il subvolume /home precedente viene conservato come punto di annullamento con marca temporale.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13593,7 +13632,7 @@ L&apos;host si riavvia solo dopo questa conferma separata.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Richiedendo il rollback di esecuzione-host in fase per essere non-staged: la radice pre-rollback conservata viene ripristinata come radice predefinita e lo stack di avvio viene riconciliato.</translation>
+        <translation>Richiedendo il rollback di esecuzione-host predisposto per essere non-staged: la radice pre-rollback conservata viene ripristinata come radice predefinita e lo stack di avvio viene riconciliato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
@@ -13603,12 +13642,12 @@ L&apos;host si riavvia solo dopo questa conferma separata.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Il rollback eseguito-host in scena non è stato stabilito: la radice pre-rollback conservata è la radice predefinita di nuovo, il promemoria di riavvio è stato cancellato e l&apos;inventario snapshot è stato ricaricato.</translation>
+        <translation>Il rollback eseguito-host predisposto non è stato stabilito: la radice pre-rollback conservata è la radice predefinita di nuovo, il promemoria di riavvio è stato cancellato e l&apos;inventario snapshot è stato ricaricato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
         <source>Staged running-host rollback cancelled; the next reboot starts the original root.</source>
-        <translation>Il rollback eseguito-host in scena annullato; il prossimo riavvio inizia la radice originale.</translation>
+        <translation>Il rollback eseguito-host predisposto annullato; il prossimo riavvio inizia la radice originale.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24625"/>
@@ -13621,20 +13660,20 @@ L&apos;host si riavvia solo dopo questa conferma separata.</translation>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Il running-host rollback in scena non è stato classificato.
+        <translation>Il running-host rollback predisposto non è stato classificato.
 
-La radice pre-rollback conservata è stata ripristinata come radice predefinita e il suo stack di avvio ha superato la riconciliazione; il prossimo riavvio inizia la radice ORIGINAL. La radice d&apos;istantanea in fase rimane su disco sotto un nome timestamp.</translation>
+La radice pre-rollback conservata è stata ripristinata come radice predefinita e il suo stack di avvio ha superato la riconciliazione; il prossimo riavvio inizia la radice ORIGINAL. La radice d&apos;istantanea predisposto rimane su disco sotto un nome timestamp.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>La cancellazione del rollback in esecuzione-host è stata rifiutata al prompt di conferma; il rollback in fase rimane in vigore.</translation>
+        <translation>La cancellazione del rollback in esecuzione-host è stata rifiutata al prompt di conferma; il rollback predisposto rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>Nessun rollback in scena rilevato</translation>
+        <translation>Nessun rollback predisposto rilevato</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13644,7 +13683,7 @@ La radice pre-rollback conservata è stata ripristinata come radice predefinita 
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>La cancellazione del rollback in esecuzione-host è stata fermata a vostra richiesta prima di qualsiasi cambiamento; il rollback in scena rimane in vigore.</translation>
+        <translation>La cancellazione del rollback in esecuzione-host è stata fermata a vostra richiesta prima di qualsiasi cambiamento; il rollback predisposto rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13654,7 +13693,7 @@ La radice pre-rollback conservata è stata ripristinata come radice predefinita 
     <message>
         <location filename="../src/MainWindow.cpp" line="24714"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
-        <translation>Il rollback eseguito-host in scena non poteva essere cancellato; l&apos;inventario snapshot è stato ricaricato. Verificare l&apos;output dell&apos;operazione prima della prossima riparazione o riavvio.</translation>
+        <translation>Il rollback eseguito-host predisposto non poteva essere cancellato; l&apos;inventario snapshot è stato ricaricato. Verificare l&apos;output dell&apos;operazione prima della prossima riparazione o riavvio.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24716"/>
@@ -13674,7 +13713,7 @@ L&apos;output helper trasporta HOST ROLLBACK CANCEL RECOVERY e qualsiasi riga CR
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Il running-host rollback non poteva essere cancellato. L&apos;aiutante riferisce che la radice in fase è stata riproposta automaticamente; il rollback in fase rimane in vigore. Rivedere l&apos;output di snapshot e i registri.</translation>
+        <translation>Il running-host rollback non poteva essere cancellato. L&apos;aiutante riferisce che la radice predisposto è stata riproposta automaticamente; il rollback predisposto rimane in vigore. Rivedere l&apos;output di snapshot e i registri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13684,69 +13723,69 @@ L&apos;output helper trasporta HOST ROLLBACK CANCEL RECOVERY e qualsiasi riga CR
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Richiedendo il rollback di riparazione-target in fase per essere non-staged: la radice pre-rollback conservata viene ripristinata come radice di default e lo stack di avvio viene riconciliato.</translation>
+        <translation>Richiedendo il rollback di riparazione-target predisposto per essere non-staged: la radice pre-rollback conservata viene ripristinata come radice di default e lo stack di avvio viene riconciliato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
         <source>Cancel the staged target rollback</source>
-        <translation>Cancellare il rollback target in fase</translation>
+        <translation>Cancellare il rollback target predisposto</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>Il rollback di riparazione-target in fase non è stato stabilito: la radice pre-rollback conservata è la radice predefinita di nuovo e l&apos;inventario snapshot è stato ricaricato.</translation>
+        <translation>Il rollback di riparazione-target predisposto non è stato stabilito: la radice pre-rollback conservata è la radice predefinita di nuovo e l&apos;inventario snapshot è stato ricaricato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
-        <translation>Il rollback di destinazione in fase annullata; il bersaglio inizia la radice originale la prossima volta che si avvia.</translation>
+        <translation>Il rollback di destinazione predisposto annullata; il bersaglio inizia la radice originale la prossima volta che si avvia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24822"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Il rollback in fase di riparazione-target non è stato stabilito.
+        <translation>Il rollback predisposto di riparazione-target non è stato stabilito.
 
-La radice pre-rollback conservata è stata ripristinata come radice predefinita e il suo stack di avvio ha superato la riconciliazione; il bersaglio di riparazione inizia la radice ORIGINAL la prossima volta che si avvia. La radice d&apos;istantanea in fase rimane su disco sotto un nome timestamp.</translation>
+La radice pre-rollback conservata è stata ripristinata come radice predefinita e il suo stack di avvio ha superato la riconciliazione; il bersaglio di riparazione inizia la radice ORIGINAL la prossima volta che si avvia. La radice d&apos;istantanea predisposto rimane su disco sotto un nome timestamp.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Il rollback di riparazione-target in fase era già instabili: la radice originale restaurata è la radice predefinita btrfs di nuovo. Niente è stato cambiato e lo stendardo in scena è stato cancellato.</translation>
+        <translation>Il rollback di riparazione-target predisposto era già instabili: la radice originale restaurata è la radice predefinita btrfs di nuovo. Niente è stato cambiato e lo stendardo predisposto è stato cancellato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>Il rollback di destinazione in fase era già instabile; il banner stante è stato cancellato.</translation>
+        <translation>Il rollback di destinazione predisposto era già instabile; il banner stante è stato cancellato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>Il rollback di riparazione-target in fase era già invertito — la radice originale restaurata è la radice di default btrfs di nuovo.
+        <translation>Il rollback di riparazione-target predisposto era già invertito — la radice originale restaurata è la radice di default btrfs di nuovo.
 
-Niente era in sospeso e niente era cambiato. Lo stendardo in scena è stato cancellato.</translation>
+Niente era in sospeso e niente era cambiato. Lo stendardo predisposto è stato cancellato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Il rollback di riparazione-target annulla è stato declinato al prompt di conferma; il rollback in fase rimane in vigore.</translation>
+        <translation>Il rollback di riparazione-target annulla è stato declinato al prompt di conferma; il rollback predisposto rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>L&apos;aiutante non ha trovato alcun rollback risolvibile di riparazione-target; lo stelo messo in scena banner è stato cancellato. Rivedere l&apos;output di snapshot e i registri.</translation>
+        <translation>L&apos;aiutante non ha trovato alcun rollback risolvibile di riparazione-target; lo stelo predisposto banner è stato cancellato. Rivedere l&apos;output di snapshot e i registri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>L&apos;aiutante privilegiato non ha trovato alcun rollback di riparazione-target in fase per annullare.
+        <translation>L&apos;aiutante privilegiato non ha trovato alcun rollback di riparazione-target predisposto per annullare.
 
-Niente è stato cambiato, e lo stendardo in scena è stato cancellato. Rivedere l&apos;output di snapshot e i registri.</translation>
+Niente è stato cambiato, e lo stendardo predisposto è stato cancellato. Rivedere l&apos;output di snapshot e i registri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24885"/>
@@ -13756,7 +13795,7 @@ Niente è stato cambiato, e lo stendardo in scena è stato cancellato. Rivedere 
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>La cancellazione del rollback di riparazione-target è stata fermata a vostra richiesta prima di qualsiasi cambiamento; il rollback in scena rimane in vigore.</translation>
+        <translation>La cancellazione del rollback di riparazione-target è stata fermata a vostra richiesta prima di qualsiasi cambiamento; il rollback predisposto rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13766,21 +13805,21 @@ Niente è stato cambiato, e lo stendardo in scena è stato cancellato. Rivedere 
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>Il rollback in fase di riparazione-target non poteva essere cancellato; l&apos;inventario snapshot è stato ricaricato. Verificare l&apos;output dell&apos;operazione prima della prossima riparazione.</translation>
+        <translation>Il rollback predisposto di riparazione-target non poteva essere cancellato; l&apos;inventario snapshot è stato ricaricato. Verificare l&apos;output dell&apos;operazione prima della prossima riparazione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Il rollback in fase di riparazione-target non poteva essere cancellato e il recupero automatico non poteva essere provato. Verificare l&apos;output di Snapshots e Logs, e riparare lo stack di avvio da un altro sistema, se necessario.
+        <translation>Il rollback predisposto di riparazione-target non poteva essere cancellato e il recupero automatico non poteva essere provato. Verificare l&apos;output di Snapshots e Logs, e riparare lo stack di avvio da un altro sistema, se necessario.
 
 L&apos;uscita helper porta ROLLBACK CANCEL RECOVERY e qualsiasi riga CRITICAL verbatim.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Il rollback di riparazione-target non poteva essere cancellato. L&apos;aiutante riferisce che la radice in fase è stata riproposta automaticamente; il rollback in fase rimane in vigore. Rivedere l&apos;output di snapshot e i registri.</translation>
+        <translation>Il rollback di riparazione-target non poteva essere cancellato. L&apos;aiutante riferisce che la radice predisposto è stata riproposta automaticamente; il rollback predisposto rimane in vigore. Rivedere l&apos;output di snapshot e i registri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
@@ -13790,7 +13829,7 @@ L&apos;uscita helper porta ROLLBACK CANCEL RECOVERY e qualsiasi riga CRITICAL ve
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Richiedendo il rollback titolare /home in fase di esecuzione per non essere posizionato: la casa pre-rollback conservata subvolume ritorna come /home.</translation>
+        <translation>Richiedendo il rollback titolare /home predisposto di esecuzione per non essere posizionato: la casa pre-rollback conservata subvolume ritorna come /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
@@ -13800,7 +13839,7 @@ L&apos;uscita helper porta ROLLBACK CANCEL RECOVERY e qualsiasi riga CRITICAL ve
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Il running-host /home era già instabile; nulla è stato cambiato e il promemoria in scena è stato cancellato.</translation>
+        <translation>Il running-host /home era già instabile; nulla è stato cambiato e il promemoria predisposto è stato cancellato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
@@ -13836,17 +13875,17 @@ L&apos;uscita helper porta ROLLBACK CANCEL RECOVERY e qualsiasi riga CRITICAL ve
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Richiedendo il rollback /home in fase di riparazione per non essere posizionato: la casa pre-rollback conservata subvolume ritorna come /home.</translation>
+        <translation>Richiedendo il rollback /home predisposto di riparazione per non essere posizionato: la casa pre-rollback conservata subvolume ritorna come /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
         <source>Cancel the staged repair-target /home rollback</source>
-        <translation>Annullare la riparazione in fase-target /home rollback</translation>
+        <translation>Annullare la riparazione predisposto-target /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Il rollback di riparazione-target /home in fase era già instabili; nulla è stato cambiato e il promemoria in scena è stato cancellato.</translation>
+        <translation>Il rollback di riparazione-target /home predisposto era già instabili; nulla è stato cambiato e il promemoria predisposto è stato cancellato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
@@ -13875,7 +13914,7 @@ L&apos;output dell&apos;helper trasporta la versione HOME ROLLBACK CANCEL RECOVE
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Il rollback di riparazione-target /home non poteva essere cancellato. L&apos;aiutante riferisce che lo stato /home è stato riproposto automaticamente; il rollback in scena rimane in vigore. Rivedere l&apos;output di snapshot e i registri.</translation>
+        <translation>Il rollback di riparazione-target /home non poteva essere cancellato. L&apos;aiutante riferisce che lo stato /home è stato riproposto automaticamente; il rollback predisposto rimane in vigore. Rivedere l&apos;output di snapshot e i registri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16626,11 +16665,10 @@ L&apos;ospite in esecuzione è ricontrollato in modo indipendente e rifiutato da
         <translation>non sono state apportate modifiche</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snapshot %1 è messo in scena come radice successiva del bersaglio di riparazione.
+        <translation type="vanished">Snapshot %1 è messo in scena come radice successiva del bersaglio di riparazione.
 
 La radice precedente è stata mantenuta come un punto di disordine del rollback timestamped e lo stack di avvio ha superato la riconciliazione. La radice promossa prende effetto quando il bersaglio di riparazione stivali successivi — riavviare il bersaglio normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).</translation>
     </message>
@@ -16727,14 +16765,24 @@ La radice precedente è stata mantenuta come un punto di disordine del rollback 
         <translation>Il rollback Staged già invertito — la radice in esecuzione è la radice predefinita btrfs di nuovo, quindi nulla è in sospeso. Cancelliamo questo promemoria stante.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Home snapshot rollback predisposto — l&apos;istantanea /home rolled-back ha effetto al prossimo riavvio (il precedente /home subvolume è mantenuto come punto di disfare).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Home snapshot rollback predisposto — l&apos;obiettivo di riparazione inizierà home snapshot %1 come /home al suo prossimo avvio (il precedente /home subvolume è tenuto come punto di disfare).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Il rollback eseguito-host in scena era già instabili: la root in esecuzione è la radice predefinita btrfs di nuovo. Niente è stato cambiato e il promemoria di riavvio stale è stato cancellato.</translation>
+        <translation>Il rollback eseguito-host predisposto era già instabili: la root in esecuzione è la radice predefinita btrfs di nuovo. Niente è stato cambiato e il promemoria di riavvio stale è stato cancellato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Il rollback in esecuzione-host in fase era già instabile; il promemoria di riavvio stale è stato cancellato.</translation>
+        <translation>Il rollback in esecuzione-host predisposto era già instabile; il promemoria di riavvio stale è stato cancellato.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
@@ -16747,7 +16795,7 @@ La radice precedente è stata mantenuta come un punto di disordine del rollback 
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>Il rollback eseguito-host in scena era già invertito — la radice in esecuzione è la radice di default btrfs di nuovo.
+        <translation>Il rollback eseguito-host predisposto era già invertito — la radice in esecuzione è la radice di default btrfs di nuovo.
 
 Niente era in sospeso e niente era cambiato. Il promemoria di riavvio stale e il suo banner sono stati cancellati.</translation>
     </message>

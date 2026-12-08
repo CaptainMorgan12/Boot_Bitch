@@ -4425,32 +4425,32 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: den sceniserte %1 roten var un-staged; neste omstart starter den opprinnelige roten.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: den klargjorte %1 roten var un-staged; neste omstart starter den opprinnelige roten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: den iscenesatte rollback var allerede un-staged - den kjører %1 roten er btrfs standard rot igjen; ingenting var i vente og ingenting ble endret.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL: den klargjorte rollback var allerede un-staged - den kjører %1 roten er btrfs standard rot igjen; ingenting var i vente og ingenting ble endret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>RONNING-HOST ROLLBACK CANCEL SKIPPED: bekreftelsen ble avslått eller utløpt; den iscenesatte tilbakerulling forblir i kraft.</translation>
+        <translation>RONNING-HOST ROLLBACK CANCEL SKIPPED: bekreftelsen ble avslått eller utløpt; den klargjorte tilbakerulling forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Ingen iscenesatt kjøring-host rollback ble oppdaget; ingenting ble endret.</translation>
+        <translation>Ingen klargjort kjøring-host rollback ble oppdaget; ingenting ble endret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Running-host rollback kanselleringsplan: den bevarte %1-roten vil bli gjenopprettet som standard %2-rot; den iscenesatte roten holdes under et tidsforsterket -falske-stoping navn.</translation>
+        <translation>Running-host rollback kanselleringsplan: den bevarte %1-roten vil bli gjenopprettet som standard %2-rot; den klargjorte roten holdes under et tidsforsterket -falske-stoping navn.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
         <source>HOST ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>HOST ROLLBACK CANCEL RECOVERY: Re-promoting den iscenesatte roten.</translation>
+        <translation>HOST ROLLBACK CANCEL RECOVERY: Re-promoting den klargjorte roten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4238"/>
@@ -4467,19 +4467,19 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>Kritisk: kunne ikke re-bevise den iscenesatte tilstand etter en mislykket un-stage.</translation>
+        <translation>Kritisk: kunne ikke re-bevise den klargjorte tilstand etter en mislykket un-stage.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: den iscenesatte %1 roten ble re-promotert som standard; den iscenesatte rollback forblir i kraft.</translation>
+        <translation>PASS: den klargjorte %1 roten ble re-promotert som standard; den klargjorte rollback forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: den bevarte pre-rollback rot og dens boot stabel ble restaurert; den iscenesatte rollback er kansellert. Staget rot beholdt som %1.</translation>
+        <translation>PASS: den bevarte pre-rollback rot og dens boot stabel ble restaurert; den klargjorte rollback er kansellert. Staget rot beholdt som %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4489,22 +4489,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLBACK CANCEL COMPLETE: den iscenesatte %1 roten var un-staged; reparasjonsmålet starter den opprinnelige roten neste gang den støvler.</translation>
+        <translation>TARGET ROLLBACK CANCEL COMPLETE: den klargjorte %1 roten var un-staged; reparasjonsmålet starter den opprinnelige roten neste gang den støvler.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: den iscenesatte rollback var allerede un-staged - den gjenopprettede originale %1 roten er btrfs standard roten igjen; ingenting var i vente og ingenting ble endret.</translation>
+        <translation>TARGET ROLLBACK CANCEL: den klargjorte rollback var allerede un-staged - den gjenopprettede originale %1 roten er btrfs standard roten igjen; ingenting var i vente og ingenting ble endret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>TARGET ROLLBACK CANCEL SKIPPED: bekreftelsesprompten ble avslått eller utløpt; den iscenesatte tilbakerullingen forblir i kraft.</translation>
+        <translation>TARGET ROLLBACK CANCEL SKIPPED: bekreftelsesprompten ble avslått eller utløpt; den klargjorte tilbakerullingen forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
-        <translation>Ingen iscenesatt reparasjon-mål rollback ble oppdaget; ingenting ble endret.</translation>
+        <translation>Ingen klargjort reparasjon-mål rollback ble oppdaget; ingenting ble endret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>
@@ -4524,12 +4524,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Reparasjon-mål rollback kanselleringsplan: den bevarte %1-roten vil bli gjenopprettet som standard %2-rot; den iscenesatte roten holdes under et tidsstemplet -falske-stabile navn.</translation>
+        <translation>Reparasjon-mål rollback kanselleringsplan: den bevarte %1-roten vil bli gjenopprettet som standard %2-rot; den klargjorte roten holdes under et tidsstemplet -falske-stabile navn.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
         <source>TARGET ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>TARGET ROLLBACK CANCEL RECOVERY: re-promoting den iscenesatte roten.</translation>
+        <translation>TARGET ROLLBACK CANCEL RECOVERY: re-promoting den klargjorte roten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>ADVARSEL: den iscenesatte rollback-kandidaten %1 kunne ikke fjernes; den forblir under dens anerkjente - ny-stående navn, som øyeblikksbildefunn aldri tar til som en rot.</translation>
+        <translation>ADVARSEL: den klargjorte rollback-kandidaten %1 kunne ikke fjernes; den forblir under dens anerkjente - ny-stående navn, som øyeblikksbildefunn aldri tar til som en rot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5421,17 +5421,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Home rollback kansellere planen: den bevarte hjem %1 returnerer som hjemmet subvolume %2; det iscenesatte hjemmet holdes under et tidsforsterket -feilaktig-stående navn.</translation>
+        <translation>Home rollback kansellere planen: den bevarte hjem %1 returnerer som hjemmet subvolume %2; det klargjorte hjemmet holdes under et tidsforsterket -feilaktig-stående navn.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>HOME ROLLBACK CANCEL SKIPPED: bekreftelsen ble avslått eller utløpt; den iscenesatte hjem rollback forblir i kraft.</translation>
+        <translation>HOME ROLLBACK CANCEL SKIPPED: bekreftelsen ble avslått eller utløpt; den klargjorte hjem rollback forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>Home ROLLBACK CANCELLED: den bevarte hjemmet subvolume %1 er restaurert; den iscenesatte hjem rollback vil ikke tre i kraft.</translation>
+        <translation>Home ROLLBACK CANCELLED: den bevarte hjemmet subvolume %1 er restaurert; den klargjorte hjem rollback vil ikke tre i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
@@ -5441,22 +5441,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>Ingen iscenesatt hjemmerolling ble oppdaget; ingenting ble endret.</translation>
+        <translation>Ingen klargjort hjemmerolling ble oppdaget; ingenting ble endret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Home rollback un-stage gjenoppretting mislyktes validering; å fremme den iscenesatte hjemtilstanden.</translation>
+        <translation>Home rollback un-stage gjenoppretting mislyktes validering; å fremme den klargjorte hjemtilstanden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>Home ROLLBACK CANCEL RESTAGE: Re-promoting det iscenesatte hjemmet subvolume så den iscenesatte rollback står.</translation>
+        <translation>Home ROLLBACK CANCEL RESTAGE: Re-promoting det klargjorte hjemmet subvolume så den klargjorte rollback står.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: det iscenesatte hjemmet subvolume %1 er på nytt promotert; den iscenesatte hjem rollback står.</translation>
+        <translation>PASS: det klargjorte hjemmet subvolume %1 er på nytt promotert; den klargjorte hjem rollback står.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5711,17 +5711,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Snapshot %1 kan ikke slettes: det er det aktivt iscenesatte tilbaketrekkingsbilde - avbryt den iscenesatte tilbaketrekkingen først.</translation>
+        <translation>Snapshot %1 kan ikke slettes: det er det aktivt klargjorte tilbaketrekkingsbilde - avbryt den klargjorte tilbaketrekkingen først.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>En iscenesatt tilbakerullingstilstand eksisterer, men kildebilde-ID-en kan ikke løses; det iscenesatte øyeblikksbildet er ikke beskyttet fra denne slettingen.</translation>
+        <translation>En klargjort tilbakerullingstilstand eksisterer, men kildebilde-ID-en kan ikke løses; det klargjorte øyeblikksbildet er ikke beskyttet fra denne slettingen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>Den iscenesatte tilbakerullingen fullførte, men dens kildebildepost kunne ikke fortsette; det iscenesatte øyeblikksbilde er ikke beskyttet fra sletting før rekorden er skrevet.</translation>
+        <translation>Den klargjorte tilbakerullingen fullførte, men dens kildebildepost kunne ikke fortsette; det klargjorte øyeblikksbilde er ikke beskyttet fra sletting før rekorden er skrevet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -7543,12 +7543,12 @@ Din ombestilte utsikt ble holdt slik at du kan prøve på nytt. Full hjelpeutgan
     <message>
         <location filename="../src/MainWindow.cpp" line="21101"/>
         <source>Resolve the staged target rollback state</source>
-        <translation>Løs den iscenesatte målrulletilstanden</translation>
+        <translation>Løs den klargjorte målrulletilstanden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Re-oppløst den iscenesatte reparasjonsmål-rulle tilbake for %1: øyeblikksbilde %2 er iscenesatt som neste rot og det bevarte angrepunktet er %3. Den iscenesatte banneren og Avbryt er restaurert.</translation>
+        <translation>Re-oppløst den klargjorte reparasjonsmål-rulle tilbake for %1: øyeblikksbilde %2 er klargjort som neste rot og det bevarte angrepunktet er %3. Den klargjorte banneren og Avbryt er restaurert.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -7586,7 +7586,7 @@ Se gjennom loggene for resultatet.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21857"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
-        <translation>Snapshot %1 er allerede iscenesatt for tilbakerulling — ingen handling eller endring er nødvendig.</translation>
+        <translation>Snapshot %1 er allerede klargjort for tilbakerulling — ingen handling eller endring er nødvendig.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21871"/>
@@ -7693,7 +7693,7 @@ Se gjennom loggene for resultatet.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
-        <translation>Running-host rollback iscenesatt. Se gjennom utgangen og lukk vinduet.</translation>
+        <translation>Running-host rollback klargjort. Se gjennom utgangen og lukk vinduet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23041"/>
@@ -8811,31 +8811,38 @@ Bruk Reboot Nå for å omstarte umiddelbart, eller senere for å fortsette å fu
         <translation>Starte transaksjonell btrfs rollback til øyeblikksbilde %1 på forpliktet mål %2.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Snapshot %1 er klargjort som reparasjonsmålets neste rot.
+
+Den forrige roten holdes som rulle tilbake angrepunkt og boot stable passerte forsoning. Den promoterte roten trer i kraft når reparasjonen målet neste støvler - omstart målet normalt når det er klart (gjenvinningsverten starter aldri det).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22080"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>øyeblikksbilde %1 rollback ikke fullført; cached diagnostikk og øyeblikksbilder ble ugyldiggjort. Regenerer diagnostikk og se gjennom operasjonsutgangen før neste reparasjon eller omstart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Hjem-øyeblikksbilde %1 er klargjort som den kjørende vertens /home til neste omstart.
+        <translation type="vanished">Hjem-øyeblikksbilde %1 er klargjort som den kjørende vertens /home til neste omstart.
 
 Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Den kjørende økten fortsetter å tilby det gjeldende /home-området til du starter på nytt.
 
 Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Hjem-øyeblikksbilde %1 er klargjort som reparasjonsmålets /home til neste oppstart.
+        <translation type="vanished">Hjem-øyeblikksbilde %1 er klargjort som reparasjonsmålets /home til neste oppstart.
 
 Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Det promoterte /home-området trer i kraft når reparasjonsmålet starter neste gang — start målet på nytt normalt når det er klart (gjenopprettingsverten starter det aldri på nytt).
 
@@ -8869,7 +8876,7 @@ Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt).</transl
     <message>
         <location filename="../src/MainWindow.cpp" line="22895"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
-        <translation>Running-host rulle tilbake kansellert ved utskiftingsvarsel; den tidligere scenede rulle tilbake forblir i kraft.</translation>
+        <translation>Running-host rulle tilbake kansellert ved utskiftingsvarsel; den tidligere klargjorte rulle tilbake forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
@@ -8905,7 +8912,7 @@ Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt).</transl
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>Running-host-omstart kansellert ved den andre bekreftelsen; den iscenesatte tilbaketrekkingen forblir i kraft.</translation>
+        <translation>Running-host-omstart kansellert ved den andre bekreftelsen; den klargjorte tilbaketrekkingen forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -8915,7 +8922,7 @@ Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt).</transl
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>Running-host restart var ikke planlagt; den iscenesatte rollback og påminnelsen forblir i kraft.</translation>
+        <translation>Running-host restart var ikke planlagt; den klargjorte rollback og påminnelsen forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -10229,7 +10236,7 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>Start påminnelsen på nytt skjult; den kjører-vert-rollback forblir iscenesatt til verten er omstartet.</translation>
+        <translation>Start påminnelsen på nytt skjult; den kjører-vert-rollback forblir klargjort til verten er omstartet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11885,7 +11892,7 @@ Ingen øyeblikksbilde eller målfil ble endret.</translation>
         <location filename="../src/MainWindow.cpp" line="21856"/>
         <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rollback already staged</source>
-        <translation>Rollback allerede iscenesatt</translation>
+        <translation>Rollback allerede klargjort</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
@@ -11908,9 +11915,9 @@ Ingen øyeblikksbilde eller målfil ble endret.</translation>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Rulle tilbake igjen bevarer den løpende roten som en ny @rollback-før-* sikkerhetskopi og erstatter det sceniserte øyeblikksbilde. Den tidligere iscenesatte roten forblir på disken, men er ikke lenger det registrerte angrepunktet.
+        <translation>Rulle tilbake igjen bevarer den løpende roten som en ny @rollback-før-* sikkerhetskopi og erstatter det klargjorte øyeblikksbilde. Den tidligere klargjorte roten forblir på disken, men er ikke lenger det registrerte angrepunktet.
 
-Fortsett bare hvis du har tenkt å erstatte den iscenesatte rollback.</translation>
+Fortsett bare hvis du har tenkt å erstatte den klargjorte rollback.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
@@ -11940,19 +11947,18 @@ Fortsett bare hvis du har tenkt å erstatte den iscenesatte rollback.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Running-host rollback staged</source>
-        <translation>Running-host rulle tilbake iscenesatt</translation>
+        <translation>Running-host rulle tilbake klargjort</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
-        <translation>Snapshot %1 er iscenesatt som den løpende vertens neste rot.</translation>
+        <translation>Snapshot %1 er klargjort som den løpende vertens neste rot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Start på nytt nødvendig — den løpende verten vil starte øyeblikksbilde %1 etter neste omstart. Den forrige roten ble beholdt som et @rollback-for-* angrepunkt og boot stabelen passerte forsoning.
+        <translation type="vanished">Start på nytt nødvendig — den løpende verten vil starte øyeblikksbilde %1 etter neste omstart. Den forrige roten ble beholdt som et @rollback-for-* angrepunkt og boot stabelen passerte forsoning.
 
 Bruk Reboot Nå for å omstarte umiddelbart, eller senere for å fortsette å fungere og starte om manuelt.</translation>
     </message>
@@ -11989,7 +11995,7 @@ Hjelpeutgangen bærer HOST ROLLBACK RECOVERY og alle KRITISKE linjer ordbok.</tr
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
-        <translation>Det tilbakerullede øyeblikksbildet er allerede iscenesatt og trer i kraft på neste oppstart. Omstart nå tegner ut alle brukere og stenger uløst arbeid.
+        <translation>Det tilbakerullede øyeblikksbildet er allerede klargjort og trer i kraft på neste oppstart. Omstart nå tegner ut alle brukere og stenger uløst arbeid.
 
 Verten starter først på nytt etter denne separate bekreftelsen.</translation>
     </message>
@@ -12017,7 +12023,7 @@ Verten starter først på nytt etter denne separate bekreftelsen.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>Den løpende verten planla ikke omstart. Den iscenesatte tilbaketuren og dens påminnelse forblir i kraft.</translation>
+        <translation>Den løpende verten planla ikke omstart. Den klargjorte tilbaketuren og dens påminnelse forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -12782,7 +12788,7 @@ Kilder:
     <message>
         <location filename="../src/MainWindow.cpp" line="21979"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Snapshot rollback iscenesatt. Se gjennom utgangen og lukk vinduet.</translation>
+        <translation>Snapshot rollback klargjort. Se gjennom utgangen og lukk vinduet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10869"/>
@@ -13244,13 +13250,39 @@ Se gjennom loggene for resultatet.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22190"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Hjem Snapshot rollback iscenesatt. Se gjennom utgangen og lukk vinduet.</translation>
+        <translation>Hjem Snapshot rollback klargjort. Se gjennom utgangen og lukk vinduet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
-        <translation>Hjem snapshot rollback iscenesatt</translation>
+        <translation>Hjem snapshot rollback klargjort</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Hjem øyeblikksbilde %1 er klargjort som den løpende vertens /home for neste omstart.
+
+Den forrige /home subvolume holdes som hjemmerulle tilbake angrepunkt; den kjører sesjonen fortsetter å betjene gjeldende /home til du starter på nytt.
+
+Fjern startsiden når som helst fra fanen Snapshots ( Avbryt).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Hjem øyeblikksbilde %1 er klargjort som reparasjonsmålets /home for neste oppstart.
+
+Den tidligere /home subvolume holdes som hjem rollback angrepunkt. Den promoterte /home trer i kraft når reparasjonen mål neste støvler - omstart målet normalt når det er klart (gjenvinningsverten starter det aldri).
+
+Fjern startsiden når som helst fra fanen Snapshots ( Avbryt).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Se gjennom loggene for resultatet.</translation>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home-bildeoppretting er ikke tilgjengelig for det valgte målet.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Start på nytt nødvendig — den løpende verten vil starte øyeblikksbilde %1 etter neste omstart. Den forrige roten holdes som rulle tilbake angrepunkt og boot stable passerte forsoning.
+
+Bruk Reboot Nå for å omstarte umiddelbart, eller senere for å fortsette å fungere og starte om manuelt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Se gjennom loggene for resultatet.</translation>
         <translation>Omstart kreves — den kjørende verten starter %1 etter neste omstart. Den nåværende roten beholdes som et @rollback-before-* angrepunkt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Snapshot-tilbakerulling av /home klargjort — det tilbakerullede /home-øyeblikksbildet trer i kraft ved neste omstart. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.</translation>
+        <translation type="vanished">Snapshot-tilbakerulling av /home klargjort — det tilbakerullede /home-øyeblikksbildet trer i kraft ved neste omstart. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Se gjennom loggene for resultatet.</translation>
         <translation type="vanished">Snapshot rollback iscenesatt - reparasjonsmålet vil starte øyeblikksbilde %1 når det neste støvler. Den forrige roten er bevart som et tidsstemplet rulle tilbake angrepunkt; omstart målet normalt når det er klart (gjenvinningsverten starter det aldri).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Snapshot-tilbakerulling av /home klargjort — reparasjonsmålet starter hjem-øyeblikksbilde %1 som /home neste gang det starter. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.</translation>
+        <translation type="vanished">Snapshot-tilbakerulling av /home klargjort — reparasjonsmålet starter hjem-øyeblikksbilde %1 som /home neste gang det starter. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13588,22 +13627,22 @@ Verten starter først på nytt etter denne separate bekreftelsen.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>Avbryt den iscenesatte kjører-host rollback</translation>
+        <translation>Avbryt den klargjorte kjører-host rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Forespørsel om at den iscenesatte kjører-vert rollback skal være un-staged: den bevarte pre-rollback roten gjenopprettes som standard rot og boot stabelen er gjenforenlig.</translation>
+        <translation>Forespørsel om at den klargjorte kjører-vert rollback skal være un-staged: den bevarte pre-rollback roten gjenopprettes som standard rot og boot stabelen er gjenforenlig.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
         <source>Cancel the staged running-host rollback</source>
-        <translation>Avbryt den iscenesatte løpsverten</translation>
+        <translation>Avbryt den klargjorte løpsverten</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Den iscenesatte kjøre-vert-rullebacken var ikke-stagelig: den bevarte forhåndsrulle roten er standard roten igjen, omstart påminnelsen ble ryddet og øyeblikksbilde inventaret ble lastet på nytt.</translation>
+        <translation>Den klargjorte kjøre-vert-rullebacken var ikke-stagelig: den bevarte forhåndsrulle roten er standard roten igjen, omstart påminnelsen ble ryddet og øyeblikksbilde inventaret ble lastet på nytt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13621,20 +13660,20 @@ Verten starter først på nytt etter denne separate bekreftelsen.</translation>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Den iscenesatte kjøringsverten var ustadiert.
+        <translation>Den klargjorte kjøringsverten var ustadiert.
 
-Den bevarte roten ble restaurert som standardroten og dens boot stabel passerte forsoning; den neste omstart starter den ORIGINALE roten. Den scenede øyeblikksbilde roten forblir på disken under et tidsstemplet navn.</translation>
+Den bevarte roten ble restaurert som standardroten og dens boot stabel passerte forsoning; den neste omstart starter den ORIGINALE roten. Den klargjorte øyeblikksbilde roten forblir på disken under et tidsstemplet navn.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Avbestillingen av kjøringsverten ble avslått på bekreftelsesprompten; den iscenesatte tilbaketrekkingen forblir i kraft.</translation>
+        <translation>Avbestillingen av kjøringsverten ble avslått på bekreftelsesprompten; den klargjorte tilbaketrekkingen forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>Ingen iscenesatt rollback oppdaget</translation>
+        <translation>Ingen klargjort rollback oppdaget</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13654,7 +13693,7 @@ Den bevarte roten ble restaurert som standardroten og dens boot stabel passerte 
     <message>
         <location filename="../src/MainWindow.cpp" line="24714"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
-        <translation>Den iscenesatte kjører-vert-rollback kunne ikke avbrytes; den øyeblikksbilde inventar ble lastet på nytt. Se gjennom operasjonsutgangen før neste reparasjon eller omstart.</translation>
+        <translation>Den klargjorte kjører-vert-rollback kunne ikke avbrytes; den øyeblikksbilde inventar ble lastet på nytt. Se gjennom operasjonsutgangen før neste reparasjon eller omstart.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24716"/>
@@ -13667,24 +13706,24 @@ Den bevarte roten ble restaurert som standardroten og dens boot stabel passerte 
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Den iscenesatte kjører-host rulle tilbake kunne ikke avbrytes og automatisk gjenoppretting kunne ikke bevises. Ikke reboot før du gjennomgår Snapshots utgang og logger, og reparere boot stabel fra et annet system om nødvendig.
+        <translation>Den klargjorte kjører-host rulle tilbake kunne ikke avbrytes og automatisk gjenoppretting kunne ikke bevises. Ikke reboot før du gjennomgår Snapshots utgang og logger, og reparere boot stabel fra et annet system om nødvendig.
 
 Hjelpeutgangen bærer HOST ROLLBACK CANCEL RECOVERY og alle KRITISKE linjer ordrett.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Den iscenesatte kjøringsverten kunne ikke avbrytes. Hjelperen rapporterer at den iscenesatte roten ble igjen promotert automatisk; den iscenesatte tilbakerullingen forblir i kraft. Se gjennom Snapshots-utgangen og loggene.</translation>
+        <translation>Den klargjorte kjøringsverten kunne ikke avbrytes. Hjelperen rapporterer at den klargjorte roten ble igjen promotert automatisk; den klargjorte tilbakerullingen forblir i kraft. Se gjennom Snapshots-utgangen og loggene.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
         <source>Cancelling the staged target rollback</source>
-        <translation>Avbryt den iscenesatte målrollen</translation>
+        <translation>Avbryt den klargjorte målrollen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Forespørsel om den iscenesatte reparasjons-mål-rullebacken skal være un-staged: den bevarte pre-rollback roten gjenopprettes som standard rot og boot stabelen er gjenforenlig.</translation>
+        <translation>Forespørsel om den klargjorte reparasjons-mål-rullebacken skal være un-staged: den bevarte pre-rollback roten gjenopprettes som standard rot og boot stabelen er gjenforenlig.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
@@ -13694,7 +13733,7 @@ Hjelpeutgangen bærer HOST ROLLBACK CANCEL RECOVERY og alle KRITISKE linjer ordr
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>Den iscenesatte reparasjonsmålrullingen var utrinnet: den bevarte forhåndsrulleroten er standardroten igjen, og øyeblikksbildeinventaret ble lastet på nytt.</translation>
+        <translation>Den klargjorte reparasjonsmålrullingen var utrinnet: den bevarte forhåndsrulleroten er standardroten igjen, og øyeblikksbildeinventaret ble lastet på nytt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13706,14 +13745,14 @@ Hjelpeutgangen bærer HOST ROLLBACK CANCEL RECOVERY og alle KRITISKE linjer ordr
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Den iscenesatte reparasjonsmålreisingen var ikke iscenesatt.
+        <translation>Den klargjorte reparasjonsmålreisingen var ikke klargjort.
 
-Den bevarte pre-rollback roten ble restaurert som standard rot og dens boot stabel passerte forsoning; reparasjonsmålet starter den ORIGINALE roten neste gang den støvler. Den scenede øyeblikksbilde roten forblir på disken under et tidsstemplet navn.</translation>
+Den bevarte pre-rollback roten ble restaurert som standard rot og dens boot stabel passerte forsoning; reparasjonsmålet starter den ORIGINALE roten neste gang den støvler. Den klargjorte øyeblikksbilde roten forblir på disken under et tidsstemplet navn.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Den iscenesatte reparasjon-mål rollback var allerede un-staged: den gjenopprettede opprinnelige roten er btrfs standard rot igjen. Ingenting ble endret, og det stole iscenesatte banneret ble ryddet.</translation>
+        <translation>Den klargjorte reparasjon-mål rollback var allerede un-staged: den gjenopprettede opprinnelige roten er btrfs standard rot igjen. Ingenting ble endret, og det stole klargjorte banneret ble ryddet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -13725,28 +13764,28 @@ Den bevarte pre-rollback roten ble restaurert som standard rot og dens boot stab
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>Den iscenesatte reparat-mål rollback var allerede reversert - den gjenopprettede originale roten er btrfs standard roten igjen.
+        <translation>Den klargjorte reparat-mål rollback var allerede reversert - den gjenopprettede originale roten er btrfs standard roten igjen.
 
 Ingenting var i vente og ingenting ble endret. Den staveformede banneren ble ryddet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Reparasjonsmålrullen ble avslått ved bekreftelsesprompten; den iscenesatte tilbakerullingen forblir i kraft.</translation>
+        <translation>Reparasjonsmålrullen ble avslått ved bekreftelsesprompten; den klargjorte tilbakerullingen forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Hjelperen fant ingen resolverbare iscenesatt reparasjon-mål rollback; det trappe iscenesatt banner ble ryddet. Se gjennom Snapshots-utgangen og loggene.</translation>
+        <translation>Hjelperen fant ingen resolverbare klargjort reparasjon-mål rollback; det trappe klargjort banner ble ryddet. Se gjennom Snapshots-utgangen og loggene.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Den privilegerte hjelperen fant ingen iscenesatt reparasjonsmål å avbryte.
+        <translation>Den privilegerte hjelperen fant ingen klargjort reparasjonsmål å avbryte.
 
-Ingenting ble endret, og det stale iscenesatte banneret ble ryddet. Se gjennom Snapshots-utgangen og loggene.</translation>
+Ingenting ble endret, og det stale klargjorte banneret ble ryddet. Se gjennom Snapshots-utgangen og loggene.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24885"/>
@@ -13756,7 +13795,7 @@ Ingenting ble endret, og det stale iscenesatte banneret ble ryddet. Se gjennom S
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Reparasjon-mål-rollback-avbestillingen ble stoppet på forespørselen din før endringen; den iscenesatte rollbacken forblir i kraft.</translation>
+        <translation>Reparasjon-mål-rollback-avbestillingen ble stoppet på forespørselen din før endringen; den klargjorte rollbacken forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13766,56 +13805,56 @@ Ingenting ble endret, og det stale iscenesatte banneret ble ryddet. Se gjennom S
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>Den iscenesatte reparasjon-mål rollback kunne ikke avbrytes; øyeblikksbilde inventaret ble lastet på nytt. Se gjennom driftsutgangen før neste reparasjon.</translation>
+        <translation>Den klargjorte reparasjon-mål rollback kunne ikke avbrytes; øyeblikksbilde inventaret ble lastet på nytt. Se gjennom driftsutgangen før neste reparasjon.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Den iscenesatte reparasjonsmål-rullebacken kunne ikke avbrytes og automatisk gjenoppretting kunne ikke bevises. Gjennomgå Snapshots utgang og logger, og reparere boot stabelen fra et annet system om nødvendig.
+        <translation>Den klargjorte reparasjonsmål-rullebacken kunne ikke avbrytes og automatisk gjenoppretting kunne ikke bevises. Gjennomgå Snapshots utgang og logger, og reparere boot stabelen fra et annet system om nødvendig.
 
 Hjelpeutgangen bærer ROLLBACK CANCEL RECOVERY og alle KRITISKE linjer ordrett.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Den iscenesatte reparat-mål rollback kan ikke avbrytes. Hjelperen rapporterer at den iscenesatte roten ble igjen promotert automatisk; den iscenesatte tilbakerullingen forblir i kraft. Se gjennom Snapshots-utgangen og loggene.</translation>
+        <translation>Den klargjorte reparat-mål rollback kan ikke avbrytes. Hjelperen rapporterer at den klargjorte roten ble igjen promotert automatisk; den klargjorte tilbakerullingen forblir i kraft. Se gjennom Snapshots-utgangen og loggene.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>Avbryt den iscenesatte kjører-vert /home rollback</translation>
+        <translation>Avbryt den klargjorte kjører-vert /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Forespørsel om den iscenesatte kjøreverten /home rulle tilbake for å bli un-staged: den bevarte pre-rollback hjem subvolume returnerer som /home.</translation>
+        <translation>Forespørsel om den klargjorte kjøreverten /home rulle tilbake for å bli un-staged: den bevarte pre-rollback hjem subvolume returnerer som /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>Avbryt den iscenesatte kjørevert /home rollback</translation>
+        <translation>Avbryt den klargjorte kjørevert /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Den iscenesatte kjører-host /home rollback var allerede ikke-staget; ingenting ble endret og den iscenesatte påminnelsen ble ryddet.</translation>
+        <translation>Den klargjorte kjører-host /home rollback var allerede ikke-staget; ingenting ble endret og den klargjorte påminnelsen ble ryddet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Den iscenesatte kjører-verten /home rulle tilbake un-stage ble avslått på bekreftelsesprompten; stableing forblir i kraft.</translation>
+        <translation>Den klargjorte kjører-verten /home rulle tilbake un-stage ble avslått på bekreftelsesprompten; stableing forblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
         <source>No staged running-host /home rollback was detected; nothing was changed.</source>
-        <translation>Ingen iscenesatt kjører-vert /home rollback ble oppdaget; ingenting ble endret.</translation>
+        <translation>Ingen klargjort kjører-vert /home rollback ble oppdaget; ingenting ble endret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25031"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>Den iscenesatte kjøreverten /home-rullebacken kunne ikke avbrytes; se på operasjonsutgangen før neste reparasjon eller omstart.</translation>
+        <translation>Den klargjorte kjøreverten /home-rullebacken kunne ikke avbrytes; se på operasjonsutgangen før neste reparasjon eller omstart.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25037"/>
@@ -13826,56 +13865,56 @@ Hjelpeutgangen bærer ROLLBACK CANCEL RECOVERY og alle KRITISKE linjer ordrett.<
     <message>
         <location filename="../src/MainWindow.cpp" line="25038"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
-        <translation>Den iscenesatte kjøreverten /home rollback kan ikke avbrytes. Gjennomgang av Snapshots-utgangen og -loggene; hjelperen prøver å re-promotere den sceniserte /home-tilstanden automatisk.</translation>
+        <translation>Den klargjorte kjøreverten /home rollback kan ikke avbrytes. Gjennomgang av Snapshots-utgangen og -loggene; hjelperen prøver å re-promotere den klargjorte /home-tilstanden automatisk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
         <source>Cancelling the staged target /home rollback</source>
-        <translation>Avbryte det iscenesatte målet /home rollback</translation>
+        <translation>Avbryte det klargjorte målet /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Forespørsel om den iscenesatte reparasjon-mål /home rollback å bli un-staged: den bevarte pre-rollback hjem subvolume returnerer som /home.</translation>
+        <translation>Forespørsel om den klargjorte reparasjon-mål /home rollback å bli un-staged: den bevarte pre-rollback hjem subvolume returnerer som /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
         <source>Cancel the staged repair-target /home rollback</source>
-        <translation>Avbryt iscenesatt reparasjonsmål /home rollback</translation>
+        <translation>Avbryt klargjort reparasjonsmål /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Den iscenesatte reparasjon-mål /home rollback var allerede utrinnet; ingenting ble endret og den iscenesatte påminnelsen ble ryddet.</translation>
+        <translation>Den klargjorte reparasjon-mål /home rollback var allerede utrinnet; ingenting ble endret og den klargjorte påminnelsen ble ryddet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Den iscenesatte reparasjonsmål /home rulle tilbake un-stage ble avslått ved bekreftelsesprompten; den iverksettes.</translation>
+        <translation>Den klargjorte reparasjonsmål /home rulle tilbake un-stage ble avslått ved bekreftelsesprompten; den iverksettes.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed.</source>
-        <translation>Ingen iscenesatt reparasjon-mål /home rollback ble oppdaget; ingenting ble endret.</translation>
+        <translation>Ingen klargjort reparasjon-mål /home rollback ble oppdaget; ingenting ble endret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>Den iscenesatte reparasjonsmål /home-rullebacken kunne ikke avbrytes; se på operasjonsutgangen før neste reparasjon eller omstart.</translation>
+        <translation>Den klargjorte reparasjonsmål /home-rullebacken kunne ikke avbrytes; se på operasjonsutgangen før neste reparasjon eller omstart.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Den iscenesatte reparasjonsmål /home rollback kunne ikke avbrytes og automatisk gjenoppretting kunne ikke bevises. Se gjennom Snapshots utgang og logger før reparasjonsmålet neste støvler.
+        <translation>Den klargjorte reparasjonsmål /home rollback kunne ikke avbrytes og automatisk gjenoppretting kunne ikke bevises. Se gjennom Snapshots utgang og logger før reparasjonsmålet neste støvler.
 
 Hjelpeutgangen bærer HOME ROLLBACK CANCEL RECOVERY og alle Kritiske linjer ordrett.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Den iscenesatte reparasjonsmål /home rollback kan ikke avbrytes. Hjelperen rapporterer den iscenesatte /home-tilstanden ble re-promotert automatisk; den iscenesatte tilbakerulling forblir i kraft. Se gjennom Snapshots-utgangen og loggene.</translation>
+        <translation>Den klargjorte reparasjonsmål /home rollback kan ikke avbrytes. Hjelperen rapporterer den klargjorte /home-tilstanden ble re-promotert automatisk; den klargjorte tilbakerulling forblir i kraft. Se gjennom Snapshots-utgangen og loggene.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16626,11 +16665,10 @@ Den løpende verten er uavhengig re-kontrollert og nektet av den privilegerte hj
         <translation>Ingen endringer ble gjort</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snapshot %1 er iscenesatt som reparasjonsmålets neste rot.
+        <translation type="vanished">Snapshot %1 er iscenesatt som reparasjonsmålets neste rot.
 
 Den forrige roten ble beholdt som et tidsstemplet rulle tilbake angrepunkt og boot stabelen passerte forsoning. Den promoterte roten trer i kraft når reparasjonen målet neste støvler - omstart målet normalt når det er klart (gjenvinningsverten starter aldri det).</translation>
     </message>
@@ -16727,9 +16765,19 @@ Den forrige roten ble beholdt som et tidsstemplet rulle tilbake angrepunkt og bo
         <translation>Staged rollback allerede snutt - den løpende roten er btrfs standard rot igjen, så ingenting er i vente. Avbryt sletter denne stange påminnelsen.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Hjem øyeblikksbilde tilbakerulling klargjort - den rullende tilbake /home øyeblikksbilde trer i kraft ved neste omstart (den forrige /home subvolume holdes som et angrepunkt).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Hjem øyeblikksbilde rollback klargjort - reparasjonsmålet vil starte hjem øyeblikksbilde %1 som /home i sin neste oppstart (den forrige /home subvolume holdes som et angrepunkt).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Den iscenesatte kjører-host rollback var allerede un-staged: den kjører roten er standard roten btrfs igjen. Ingenting ble endret, og den stale omstart påminnelsen ble ryddet.</translation>
+        <translation>Den klargjorte kjører-host rollback var allerede un-staged: den kjører roten er standard roten btrfs igjen. Ingenting ble endret, og den stale omstart påminnelsen ble ryddet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
@@ -16747,21 +16795,21 @@ Den forrige roten ble beholdt som et tidsstemplet rulle tilbake angrepunkt og bo
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>Den iscenesatte kjøringsverten var allerede reversert - den løpende roten er standardroten btrfs igjen.
+        <translation>Den klargjorte kjøringsverten var allerede reversert - den løpende roten er standardroten btrfs igjen.
 
 Ingenting var i vente og ingenting ble endret. Den trappe omstart påminnelse og dens banner ble ryddet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24671"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Hjelperen fant ingen resolutable iscenesatt kjøringsvert rollback; stave omstart påminnelse og dets banner ble ryddet. Se gjennom Snapshots-utgangen og loggene.</translation>
+        <translation>Hjelperen fant ingen resolutable klargjort kjøringsvert rollback; stave omstart påminnelse og dets banner ble ryddet. Se gjennom Snapshots-utgangen og loggene.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24674"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Den privilegerte hjelperen fant ingen iscenesatt kjøringsvert å avbryte.
+        <translation>Den privilegerte hjelperen fant ingen klargjort kjøringsvert å avbryte.
 
 Ingenting ble endret, og Stale restart påminnelsen og dets banner ble ryddet. Se gjennom Snapshots-utgangen og loggene.</translation>
     </message>

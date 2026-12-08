@@ -3875,7 +3875,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4122"/>
         <source>ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is not a block device on the selected target disk hint=%3</source>
-        <translation>Držák ESP: automontáž selhala: terč = důvod %1 = namontovaný zdroj %2 není blokovací zařízení na zvolené nápovědě cílového disku = %3</translation>
+        <translation>Držák ESP: automontáž selhala: cíl = důvod %1 = namontovaný zdroj %2 není blokovací zařízení na zvolené nápovědě cílového disku = %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4123"/>
@@ -4425,38 +4425,38 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING- HOST ROLLBACK CANCEL COMPLETE: zinscenovaný %1 kořen byl un- zinscenován, další restart začíná původní kořen.</translation>
+        <translation>RUNNING- HOST ROLLBACK CANCEL COMPLETE: připravený %1 kořen byl nepřipraven, další restart začíná původní kořen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: zinscenovaný návrat byl již nezinscenovaný - spuštěný %1 kořen je výchozí kořen btrfs znovu; nic nebylo v očekávání a nic se nezměnilo.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL: připravený návrat byl již nepřipravený - spuštěný %1 kořen je výchozí kořen btrfs znovu; nic nebylo v očekávání a nic se nezměnilo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>RUNNING- HOST ROLLBACK CANCEL SKIPPED: potvrzovací příkaz byl odmítnut nebo vypršel, zinscenovaný návrat zůstává v platnosti.</translation>
+        <translation>RUNNING- HOST ROLLBACK CANCEL SKIPPED: potvrzovací příkaz byl odmítnut nebo vypršel, připravený návrat zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Nebyl zjištěn žádný zinscenovaný návrat hostitele; nic se nezměnilo.</translation>
+        <translation>Nebyl zjištěn žádný připravený návrat hostitele; nic se nezměnilo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Running- host rollback zrušit plán: zachované %1 root bude obnoven jako výchozí %2 root; zinscenovaný root je zachován pod časovým razítkem -self-stagged jméno.</translation>
+        <translation>Running- host rollback zrušit plán: zachované %1 root bude obnoven jako výchozí %2 root; připravený root je zachován pod časovým razítkem -self-stagged jméno.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
         <source>HOST ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>HOST ROLLBACK Cancel Recovery: re-propagace zinscenovaného kořene.</translation>
+        <translation>HOST ROLLBACK Cancel Recovery: re-propagace připraveného kořene.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Nestadium selhalo; automaticky re- propaguji zinscenovaný kořen.</translation>
+        <translation>Nestadium selhalo; automaticky re- propaguji připravený kořen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4473,13 +4473,13 @@
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>Pass: zinscenovaný %1 kořen byl znovu podporován jako výchozí; zinscenovaný Rollback zůstává v platnosti.</translation>
+        <translation>Pass: připravený %1 kořen byl znovu podporován jako výchozí; připravený Rollback zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>Pass: zachovalý předrollback kořen a jeho bota stack byl obnoven, zinscenovaný rollback je zrušen. Skórovaný kořen zachován jako %1.</translation>
+        <translation>Pass: zachovalý předrollback kořen a jeho bota stack byl obnoven, připravený rollback je zrušen. Skórovaný kořen zachován jako %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4489,22 +4489,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>CÍL ROLLBACK CANCEL COMPLETE: zinscenovaný kořen %1 byl un- zinscenován; oprava cíl začíná původní kořen příště, kdy se obuje.</translation>
+        <translation>CÍL ROLLBACK CANCEL COMPLETE: připravený kořen %1 byl nepřipraven; oprava cíl začíná původní kořen příště, kdy se obuje.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: zinscenovaný návrat byl již nezinscenovaný - obnovený původní %1 kořen je opět výchozí kořen btrfs; nic nebylo v očekávání a nic se nezměnilo.</translation>
+        <translation>TARGET ROLLBACK CANCEL: připravený návrat byl již nepřipravený - obnovený původní %1 kořen je opět výchozí kořen btrfs; nic nebylo v očekávání a nic se nezměnilo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>CÍL ROLLBACK KANCEL SKIPPED: potvrzující výzva byla zamítnuta nebo vypršela; zinscenovaný zpětný prodej zůstává v platnosti.</translation>
+        <translation>CÍL ROLLBACK KANCEL SKIPPED: potvrzující výzva byla zamítnuta nebo vypršela; připravený zpětný prodej zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
-        <translation>Nebyl zjištěn žádný zinscenovaný návrat na opravu, nic se nezměnilo.</translation>
+        <translation>Nebyl zjištěn žádný připravený návrat na opravu, nic se nezměnilo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>
@@ -4524,12 +4524,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Repair- target rollback zrušit plán: zachovaný %1 kořen bude obnoven jako výchozí %2 kořen; zinscenovaný kořen je zachován pod časovým razítkem -self-stagged jméno.</translation>
+        <translation>Repair- target rollback zrušit plán: zachovaný %1 kořen bude obnoven jako výchozí %2 kořen; připravený kořen je zachován pod časovým razítkem -self-stagged jméno.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
         <source>TARGET ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>CÍL ROLLBACK KANCEL ZKOUŠKA: re- podpora zinscenovaného kořene.</translation>
+        <translation>CÍL ROLLBACK KANCEL ZKOUŠKA: re- podpora připraveného kořene.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>VAROVÁNÍ: inscenovaný kandidát na návrat %1 nemohl být odstraněn; zůstává pod svým uznávaným - nové- prezentační název, který snímek objev nikdy nepřijme jako kořen.</translation>
+        <translation>VAROVÁNÍ: připravený kandidát na návrat %1 nemohl být odstraněn; zůstává pod svým uznávaným - nové- prezentační název, který snímek objev nikdy nepřijme jako kořen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5421,17 +5421,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Domácí rollback zrušit plán: zachovalý domácí %1 se vrací jako domácí subvolume %2; zinscenovaný domov je zachován pod časovým razítkem -faiged- staging name.</translation>
+        <translation>Domácí rollback zrušit plán: zachovalý domácí %1 se vrací jako domácí subvolume %2; připravený domov je zachován pod časovým razítkem -faiged- staging name.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>HOME ROLLBACK CANCEL SKIPPED: potvrzení bylo odmítnuto nebo vypršelo; zinscenovaný návrat domů zůstává v platnosti.</translation>
+        <translation>HOME ROLLBACK CANCEL SKIPPED: potvrzení bylo odmítnuto nebo vypršelo; připravený návrat domů zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>DOMŮ ROLLBACK ZRUŠENO: zachovalý dům subvolume %1 je obnoven, zinscenovaný návrat domů NENÍ účinný.</translation>
+        <translation>DOMŮ ROLLBACK ZRUŠENO: zachovalý dům subvolume %1 je obnoven, připravený návrat domů NENÍ účinný.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
@@ -5441,22 +5441,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>Nebyl zjištěn žádný zinscenovaný návrat domů, nic se nezměnilo.</translation>
+        <translation>Nebyl zjištěn žádný připravený návrat domů, nic se nezměnilo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Domácí rollback un- stage obnovit neúspěšnou validaci; re-podpora zinscenovaný domácí stát.</translation>
+        <translation>Domácí rollback un- stage obnovit neúspěšnou validaci; re-podpora připravený domácí stát.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>DOMŮ ROLLBACK KANCEL RESTAGE: re-propagace zinscenovaného domu subvolume, takže zinscenovaný Rollback stojí.</translation>
+        <translation>DOMŮ ROLLBACK KANCEL RESTAGE: re-propagace připraveného domu subvolume, takže připravený Rollback stojí.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: zinscenovaný dům subvolume %1 je znovu podporován; zinscenovaný domácí rollback stojí.</translation>
+        <translation>PASS: připravený dům subvolume %1 je znovu podporován; připravený domácí rollback stojí.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5721,7 +5721,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>Zařízený zpětný ráz dokončen, ale jeho zdrojový snímek záznam nemohl přetrvávat; zinscenovaný snímek není chráněn před výmazem, dokud není záznam zapsán.</translation>
+        <translation>Zařízený zpětný ráz dokončen, ale jeho zdrojový snímek záznam nemohl přetrvávat; připravený snímek není chráněn před výmazem, dokud není záznam zapsán.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -7548,7 +7548,7 @@ Váš přeobjednaný výhled byl zachován, takže to můžete zkusit znovu. Úp
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Re- vyřešen zinscenovaný repair-terč rollback pro %1: snímek %2 je zinscenován jako další kořen a zachovaný bod zpět je %3. Nahraný banner a Zrušit jsou obnoveny.</translation>
+        <translation>Re- vyřešen připravený repair-cíl rollback pro %1: snímek %2 je připraven jako další kořen a zachovaný bod zpět je %3. Připravený banner a Zrušit jsou obnoveny.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -7693,7 +7693,7 @@ Projděte záznamy o výsledku.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
-        <translation>Running-host rollback zinscenován. Zkontrolujte výstup a zavřete okno.</translation>
+        <translation>Running-host rollback připraven. Zkontrolujte výstup a zavřete okno.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23041"/>
@@ -8764,7 +8764,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="21907"/>
         <source>Starting transactional Btrfs rollback to snapshot %1 on committed target %2.</source>
-        <translation>Zahajuji transakční návrat btrfs na snímek %1 na terč %2.</translation>
+        <translation>Zahajuji transakční návrat btrfs na snímek %1 na cíl %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22080"/>
@@ -8772,26 +8772,24 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
         <translation>Snímek %1 rollback nebyl dokončen; cached diagnostika a snímky byly neplatné. Regenerovat diagnostiku a zkontrolovat operační výstup před další opravou nebo restartem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home Snapshot %1 je připraven jako /home běžícího hostitele pro příští restart.
+        <translation type="vanished">Home Snapshot %1 je připraven jako /home běžícího hostitele pro příští restart.
 
 Předchozí /home subvolume byl zachován jako časově označený bod vrácení. Běžící relace dál poskytuje aktuální /home, dokud nerestartujete.
 
 Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home Snapshot %1 je připraven jako /home cíle opravy pro jeho příští spuštění.
+        <translation type="vanished">Home Snapshot %1 je připraven jako /home cíle opravy pro jeho příští spuštění.
 
 Předchozí /home subvolume byl zachován jako časově označený bod vrácení. Povýšené /home se projeví při příštím spuštění cíle opravy — restartujte cíl běžným způsobem, až bude připraven (hostitel obnovy ho nikdy nerestartuje).
 
@@ -8825,7 +8823,7 @@ Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit).</translat
     <message>
         <location filename="../src/MainWindow.cpp" line="22895"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
-        <translation>Running-host rollback zrušen při náhradním varování; dříve zinscenovaný rollback zůstává v platnosti.</translation>
+        <translation>Running-host rollback zrušen při náhradním varování; dříve připravený rollback zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
@@ -8861,7 +8859,7 @@ Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit).</translat
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>Running-host reboot zrušen při druhém potvrzení, zinscenovaný návrat zůstává v platnosti.</translation>
+        <translation>Running-host reboot zrušen při druhém potvrzení, připravený návrat zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -8871,7 +8869,7 @@ Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit).</translat
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>Running-host reboot nebyl naplánován; zinscenovaný návrat a jeho připomenutí zůstávají v platnosti.</translation>
+        <translation>Running-host reboot nebyl naplánován; připravený návrat a jeho připomenutí zůstávají v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -10185,7 +10183,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>Reboot připomínka skryta; running-host rollback zůstává zinscenován, dokud hostitel je restartován.</translation>
+        <translation>Reboot připomínka skryta; running-host rollback zůstává připraven, dokud hostitel je restartován.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11841,12 +11839,12 @@ No snapshot or target file was modified.</source>
         <location filename="../src/MainWindow.cpp" line="21856"/>
         <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rollback already staged</source>
-        <translation>Rollback již zinscenován</translation>
+        <translation>Rollback již připraven</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>Running-hostitel rollback do %1 je již zinscenován a nabývá účinku na další restart.</translation>
+        <translation>Running-hostitel rollback do %1 je již připraven a nabývá účinku na další restart.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11864,9 +11862,9 @@ No snapshot or target file was modified.</source>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Znovu válet zpět zachovává aktuální root jako nový @ rollback-before * backup a nahrazuje zinscenovaný snímek. Předchozí nahraný kořen zůstává na disku, ale již není zaznamenaným bodem zpět.
+        <translation>Znovu válet zpět zachovává aktuální root jako nový @ rollback-before * backup a nahrazuje připravený snímek. Předchozí nahraný kořen zůstává na disku, ale již není zaznamenaným bodem zpět.
 
-Pokračovat pouze pokud máte v úmyslu nahradit zinscenovaný návrat.</translation>
+Pokračovat pouze pokud máte v úmyslu nahradit připravený návrat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
@@ -11896,7 +11894,7 @@ Pokračovat pouze pokud máte v úmyslu nahradit zinscenovaný návrat.</transla
     <message>
         <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Running-host rollback staged</source>
-        <translation>Running-host rollback zinscenován</translation>
+        <translation>Running-host rollback připraven</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
@@ -11904,11 +11902,10 @@ Pokračovat pouze pokud máte v úmyslu nahradit zinscenovaný návrat.</transla
         <translation>Snímek %1 je nastaven jako další kořen moderátora.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Reboot required - po dalším restartu spustí běžící hostitel snímek %1. Předchozí kořen byl zachován jako @ rollback-before- * unv point a bota stack prošel smíření.
+        <translation type="vanished">Reboot required - po dalším restartu spustí běžící hostitel snímek %1. Předchozí kořen byl zachován jako @ rollback-before- * unv point a bota stack prošel smíření.
 
 Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v práci a restartovat ručně.</translation>
     </message>
@@ -11973,7 +11970,7 @@ Hostitel se restartuje až po tomto samostatném potvrzení.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>Běžící hostitel nenaplánoval restart. Zinscenovaný návrat a jeho připomenutí zůstávají v platnosti.</translation>
+        <translation>Běžící hostitel nenaplánoval restart. Zpřipravený návrat a jeho připomenutí zůstávají v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -12782,7 +12779,7 @@ Zdroje:
     <message>
         <location filename="../src/MainWindow.cpp" line="21979"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Snímek rollback zinscenován. Zkontrolujte výstup a zavřete okno.</translation>
+        <translation>Snímek rollback připraven. Zkontrolujte výstup a zavřete okno.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10869"/>
@@ -13183,6 +13180,15 @@ No snapshot or target file was modified.</source>
         <translation>Prohlédněte si snímek /home btrfs %1</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Snímek %1 je nastaven jako další kořen opravného cíle.
+
+Předchozí kořen je uchován jako vratný bod zpět a bota stack prošel smíření. Povýšený kořen nabývá účinku, když je cílem opravy další boty - restartovat cíl normálně, když je připraven (recovery hostitel nikdy restartovat).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Stáhnout zpět /home na snímek %1</translation>
@@ -13250,7 +13256,33 @@ Projděte záznamy o výsledku.</translation>
         <location filename="../src/MainWindow.cpp" line="22193"/>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
-        <translation>Domácí snímek rollback zinscenován</translation>
+        <translation>Domácí snímek rollback připraven</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Domácí snímek %1 je nastaven jako běží hostitel je /home pro další restart.
+
+Předchozí /home subvolume je uchován jako domácí rollback vrátit bod; běžící relace slouží aktuální /home až do restartu.
+
+Un- stage domácí rollback kdykoliv z karty Snapshots (Zrušit).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Domácí snímek %1 je nastaven jako oprava cíle /home pro jeho další bota.
+
+Předchozí /home subvolume je udržován jako domácí rollback vrátit bod. Povýšený /home nabude účinku, když oprava cíl další boty - restartovat cíl normálně, když je připraven (recovery hostitel nikdy restartovat).
+
+Un- stage domácí rollback kdykoliv z karty Snapshots (Zrušit).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Projděte záznamy o výsledku.</translation>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>Vytvoření snímku /home není pro vybraný cíl k dispozici.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Reboot required - po dalším restartu spustí běžící hostitel snímek %1. Předchozí kořen je uchován jako vratný bod zpět a bota stack prošel smíření.
+
+Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v práci a restartovat ručně.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Projděte záznamy o výsledku.</translation>
         <translation>Vyžadován restart — běžící hostitel po příštím restartu spustí %1. Aktuální kořen je zachován jako bod vrácení @rollback-before-*.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Rollback Snapshotu /home připraven — vrácený Snapshot /home se projeví při příštím restartu. Předchozí /home subvolume je zachován jako časově označený bod vrácení.</translation>
+        <translation type="vanished">Rollback Snapshotu /home připraven — vrácený Snapshot /home se projeví při příštím restartu. Předchozí /home subvolume je zachován jako časově označený bod vrácení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Projděte záznamy o výsledku.</translation>
         <translation type="vanished">Snímek rollback zinscenován - oprava cíl spustí snímek %1, když to další boty. Předchozí kořen je zachován jako čas razítko rollback zpět zpět bod; restartovat cíl normálně, když je připraven (hostitel recovery nikdy restartovat).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Rollback Snapshotu /home připraven — cíl opravy spustí home Snapshot %1 jako /home při příštím spuštění. Předchozí /home subvolume je zachován jako časově označený bod vrácení.</translation>
+        <translation type="vanished">Rollback Snapshotu /home připraven — cíl opravy spustí home Snapshot %1 jako /home při příštím spuštění. Předchozí /home subvolume je zachován jako časově označený bod vrácení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13588,22 +13627,22 @@ Hostitel se restartuje až po tomto samostatném potvrzení.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>Zrušení zinscenovaného running- host rollback</translation>
+        <translation>Zrušení připraveného running- host rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Požadavek na zinscenovaný running- host rollback být un- staged: zachovalý předrollback kořen je obnoven jako výchozí kořen a boot stack je znovu smířen.</translation>
+        <translation>Požadavek na připravený running- host rollback být un- staged: zachovalý předrollback kořen je obnoven jako výchozí kořen a boot stack je znovu smířen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
         <source>Cancel the staged running-host rollback</source>
-        <translation>Zrušit zinscenovaný running- host rollback</translation>
+        <translation>Zrušit připravený running- host rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Zinscenovaný Running- host rollback byl un- zinscenován: zachovaný předrollback kořen je opět výchozí kořen, restart připomínka byla odstraněna a snímek inventář byl znovu načten.</translation>
+        <translation>Zpřipravený Running- host rollback byl nepřipraven: zachovaný předrollback kořen je opět výchozí kořen, restart připomínka byla odstraněna a snímek inventář byl znovu načten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13621,20 +13660,20 @@ Hostitel se restartuje až po tomto samostatném potvrzení.</translation>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Nahraný running- hostitel rollback byl neinscenovaný.
+        <translation>Připravený running- hostitel rollback byl nepřipravený.
 
-Jako výchozí kořen byl obnoven zachovaný předrolový kořen a jeho kořen prošel smířením; další restart začíná Original kořen. Nahraný snímek kořene zůstane na disku pod časovým označením.</translation>
+Jako výchozí kořen byl obnoven zachovaný předrolový kořen a jeho kořen prošel smířením; další restart začíná Original kořen. Připravený snímek kořene zůstane na disku pod časovým označením.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Run-host rollback zrušení byl odmítnut na potvrzení výzvu; zinscenovaný rollback zůstává v platnosti.</translation>
+        <translation>Run-host rollback zrušení byl odmítnut na potvrzení výzvu; připravený rollback zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>Nebyl zjištěn žádný zinscenovaný návrat</translation>
+        <translation>Nebyl zjištěn žádný připravený návrat</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13644,7 +13683,7 @@ Jako výchozí kořen byl obnoven zachovaný předrolový kořen a jeho kořen p
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Run-host rollback zrušení byl zastaven na vaši žádost před jakoukoli změnou; zinscenovaný rollback zůstává v platnosti.</translation>
+        <translation>Run-host rollback zrušení byl zastaven na vaši žádost před jakoukoli změnou; připravený rollback zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13674,27 +13713,27 @@ Pomocný výstup přenáší HOST _ ROLLBACK _ CANCEL _ REAVERY a jakékoli KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Nahraný running- host rollback nemohl být zrušen. Pomocník hlásí, že zinscenovaný kořen byl automaticky obnoven; zinscenovaný návrat zůstává v platnosti. Zkontrolujte výstup Snapshots a Logs.</translation>
+        <translation>Připravený running- host rollback nemohl být zrušen. Pomocník hlásí, že připravený kořen byl automaticky obnoven; připravený návrat zůstává v platnosti. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
         <source>Cancelling the staged target rollback</source>
-        <translation>Zrušit zinscenovaný návrat cíle</translation>
+        <translation>Zrušit připravený návrat cíle</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Vyžaduje, aby se zinscenovaný repair-terč převrátil, aby se nezastavil: zachovalý předroll je obnoven jako výchozí kořen a stack je znovu-sladěn.</translation>
+        <translation>Vyžaduje, aby se připravený repair-cíl převrátil, aby se nezastavil: zachovalý předroll je obnoven jako výchozí kořen a stack je znovu-sladěn.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
         <source>Cancel the staged target rollback</source>
-        <translation>Zrušit zinscenovaný cíl rollback</translation>
+        <translation>Zrušit připravený cíl rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>Nahraný repair-target rollback byl un- zinscenován: zachovalý předrollback kořen je opět výchozí kořen a snímek inventář byl znovu načten.</translation>
+        <translation>Připravený repair-target rollback byl nepřipraven: zachovalý předrollback kořen je opět výchozí kořen a snímek inventář byl znovu načten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13706,19 +13745,19 @@ Pomocný výstup přenáší HOST _ ROLLBACK _ CANCEL _ REAVERY a jakékoli KRIT
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Naaranžovaná opravna-terč byla neinscenovaná.
+        <translation>Připravená opravna-cíl byla nepřipravená.
 
-Zachovaný předvalovací kořen byl obnoven jako výchozí kořen a jeho boot stack prošel smíření; oprava cíl začíná Original kořen příště, kdy se boty. Nahraný snímek kořene zůstane na disku pod časovým označením.</translation>
+Zachovaný předvalovací kořen byl obnoven jako výchozí kořen a jeho boot stack prošel smíření; oprava cíl začíná Original kořen příště, kdy se boty. Připravený snímek kořene zůstane na disku pod časovým označením.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Nahraný repair-target rollback byl již nezinscenovaný: obnovený původní kořen je opět výchozí kořen btrfs. Nic se nezměnilo a zatuchlý banner byl očištěn.</translation>
+        <translation>Připravený repair-target rollback byl již nepřipravený: obnovený původní kořen je opět výchozí kořen btrfs. Nic se nezměnilo a zatuchlý banner byl očištěn.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>Vyřazený cíl byl již neinscenovaný, zatuchlý banner byl odstraněn.</translation>
+        <translation>Vyřazený cíl byl již nepřipravený, zatuchlý banner byl odstraněn.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
@@ -13732,7 +13771,7 @@ Nic se nedělo a nic se nezměnilo. Ten zatuchlý banner byl očištěn.</transl
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Oprava-cíl rollback zrušení byl odmítnut na potvrzení výzvu; zinscenovaný rollback zůstává v platnosti.</translation>
+        <translation>Oprava-cíl rollback zrušení byl odmítnut na potvrzení výzvu; připravený rollback zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
@@ -13756,7 +13795,7 @@ Nic se nezměnilo a zatuchlý banner byl očištěn. Zkontrolujte výstup Snapsh
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Oprava-cíl rollback zrušení byla zastavena na vaši žádost před jakoukoli změnou; zinscenovaný rollback zůstává v platnosti.</translation>
+        <translation>Oprava-cíl rollback zrušení byla zastavena na vaši žádost před jakoukoli změnou; připravený rollback zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13780,37 +13819,37 @@ Pomocný výstup přenáší ROLLBACK _ CANCEL _ REAVERY a jakékoli KRITICKÉ l
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Naaranžovaná opravna-cíl rollback nemohl být zrušen. Pomocník hlásí, že zinscenovaný kořen byl automaticky obnoven; zinscenovaný návrat zůstává v platnosti. Zkontrolujte výstup Snapshots a Logs.</translation>
+        <translation>Připravená opravna-cíl rollback nemohl být zrušen. Pomocník hlásí, že připravený kořen byl automaticky obnoven; připravený návrat zůstává v platnosti. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>Zrušení zinscenovaného running- host /home rollback</translation>
+        <translation>Zrušení připraveného running- host /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Vyžaduje zinscenovaný running- host /home rollback, aby se nehrál: zachovalý prerollback home subvolume se vrací jako /home.</translation>
+        <translation>Vyžaduje připravený running- host /home rollback, aby se nehrál: zachovalý prerollback home subvolume se vrací jako /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>Zrušit zinscenovaný running- host /home rollback</translation>
+        <translation>Zrušit připravený running- host /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Zinscenovaný Running- host /home rollback byl již neinscenovaný; nic se nezměnilo a zinscenovaná připomínka byla očištěna.</translation>
+        <translation>Zpřipravený Running- host /home rollback byl již nepřipravený; nic se nezměnilo a připravená připomínka byla očištěna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Zinscenovaný running- host /home rollback un- stage byl odmítnut na potvrzovací příkaz, staging zůstává v platnosti.</translation>
+        <translation>Zpřipravený running- host /home rollback un- stage byl odmítnut na potvrzovací příkaz, staging zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
         <source>No staged running-host /home rollback was detected; nothing was changed.</source>
-        <translation>Nebylo zjištěno žádné zinscenované běžecké-hostitel /home rollback; nic se nezměnilo.</translation>
+        <translation>Nebylo zjištěno žádné připravené běžecké-hostitel /home rollback; nic se nezměnilo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25031"/>
@@ -13831,32 +13870,32 @@ Pomocný výstup přenáší ROLLBACK _ CANCEL _ REAVERY a jakékoli KRITICKÉ l
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
         <source>Cancelling the staged target /home rollback</source>
-        <translation>Zrušení zinscenovaného cíle /home</translation>
+        <translation>Zrušení připraveného cíle /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Vyžaduje, aby se zinscenovaný opravárenský terč /home vrátil zpět: zachovalý prerollback home subvolume se vrací jako /home.</translation>
+        <translation>Vyžaduje, aby se připravený opravárenský cíl /home vrátil zpět: zachovalý prerollback home subvolume se vrací jako /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
         <source>Cancel the staged repair-target /home rollback</source>
-        <translation>Zrušit zinscenovaný opravárenský cíl /home</translation>
+        <translation>Zrušit připravený opravárenský cíl /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Nahraný opravárenský terč /home byl již neinscenovaný; nic se nezměnilo a zinscenovaná připomínka byla očištěna.</translation>
+        <translation>Připravený opravárenský cíl /home byl již nepřipravený; nic se nezměnilo a připravená připomínka byla očištěna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Nastavený servisní terč /home byl odmítnut na potvrzovací příkaz, staging zůstává v platnosti.</translation>
+        <translation>Nastavený servisní cíl /home byl odmítnut na potvrzovací příkaz, staging zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed.</source>
-        <translation>Nebyl zjištěn žádný zinscenovaný servisní cíl /home, nic se nezměnilo.</translation>
+        <translation>Nebyl zjištěn žádný připravený servisní cíl /home, nic se nezměnilo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
@@ -16626,11 +16665,10 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
         <translation>nebyly provedeny žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snímek %1 je nastaven jako další kořen opravného cíle.
+        <translation type="vanished">Snímek %1 je nastaven jako další kořen opravného cíle.
 
 Předchozí kořen byl zachován jako časový razítko rollback vrátit bod a bota stack prošel smíření. Povýšený kořen nabývá účinku, když je cílem opravy další boty - restartovat cíl normálně, když je připraven (recovery hostitel nikdy restartovat).</translation>
     </message>
@@ -16727,14 +16765,24 @@ Předchozí kořen byl zachován jako časový razítko rollback vrátit bod a b
         <translation>Vyřazený zpětný válec je již obrácený - běžící kořen je opět výchozí kořen btrfs, takže nic není očekáváno. Zruš tu zatuchlou připomínku.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Domácí snímek rollback připraven - převrácený snímek /home nabývá účinku při příštím restartu (předchozí /home subvolume je udržován jako bod zpět).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Domácí snímek rollback připraven - cíl opravy se spustí domácí snímek %1 jako /home na jeho další bota (předchozí /home subvolume je držena jako bod zpět).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Zinscenovaný running- host rollback byl již un- zinscenován: běžící kořen je opět výchozí kořen btrfs. Nic se nezměnilo a ta zatuchlá připomínka byla očištěna.</translation>
+        <translation>Zpřipravený running- host rollback byl již nepřipraven: běžící kořen je opět výchozí kořen btrfs. Nic se nezměnilo a ta zatuchlá připomínka byla očištěna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Zinscenovaný Running- host rollback byl již un- zinscenován, stacionární restart připomínka byla odstraněna.</translation>
+        <translation>Zpřipravený Running- host rollback byl již nepřipraven, stacionární restart připomínka byla odstraněna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
@@ -16754,14 +16802,14 @@ Nic se nedělo a nic se nezměnilo. Ta zatuchlá připomínka a její prapor byl
     <message>
         <location filename="../src/MainWindow.cpp" line="24671"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Pomocník nenašel žádné řešení zinscenované Running- host rollback; zatuchlé restartování připomínka a jeho banner byly vymazány. Zkontrolujte výstup Snapshots a Logs.</translation>
+        <translation>Pomocník nenašel žádné řešení připravené Running- host rollback; zatuchlé restartování připomínka a jeho banner byly vymazány. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24674"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Laskavý pomocník nenašel žádné zinscenované running- hostitel rollback zrušit.
+        <translation>Laskavý pomocník nenašel žádné připravené running- hostitel rollback zrušit.
 
 Nic se nezměnilo a zatuchlá připomínka a její prapor byly vyčištěny. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>

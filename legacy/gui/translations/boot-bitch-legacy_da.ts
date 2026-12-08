@@ -3897,7 +3897,7 @@ The following target-system changes will run:
 - %3
 
 The running host is independently re-checked and refused by the privileged helper.</source>
-        <translation>Målskive: %1
+        <translation>Måldisk: %1
 Linux root: %2
 
 Følgende målsystemændringer vil køre:

@@ -5421,7 +5421,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Home rollback anulować plan: zachowany dom %1 powraca jako dom subvolume %2; dom wystawiony jest zachowany pod timested -failed-staging nazwę.</translation>
+        <translation>Home rollback anulować plan: zachowany dom %1 powraca jako dom subvolume %2; dom przygotowany jest zachowany pod timested -failed-staging nazwę.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
@@ -5451,7 +5451,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>HOME ROLLBACK CANCEL RESTAGE: repromocja scenicznego domu subvolume więc sfabrykowane rollback stoi.</translation>
+        <translation>HOME ROLLBACK CANCEL RESTAGE: repromocja przygotowanego domu subvolume więc sfabrykowane rollback stoi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
@@ -7586,7 +7586,7 @@ Sprawdź wyniki.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21857"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
-        <translation>Snapshot %1 jest już wystawiony do rollback - nie jest konieczne działanie lub zmiana.</translation>
+        <translation>Snapshot %1 jest już przygotowany do rollback - nie jest konieczne działanie lub zmiana.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21871"/>
@@ -8772,26 +8772,24 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
         <translation>migawki %1 nie ukończyły się; zdiagnozowanie i migawki zostały unieważnione. Regeneruj diagnostykę i przeglądaj wyjście pracy przed następną naprawą lub ponownym uruchomieniem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Snapshot /home %1 jest przygotowany jako /home działającego hosta na następne ponowne uruchomienie.
+        <translation type="vanished">Snapshot /home %1 jest przygotowany jako /home działającego hosta na następne ponowne uruchomienie.
 
 Poprzedni /home subvolume został zachowany jako oznaczony czasowo punkt cofania. Działająca sesja nadal udostępnia bieżący /home do momentu ponownego uruchomienia.
 
 Cofnij przywrócenie /home w dowolnym momencie z karty Snapshots (Anuluj).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Snapshot /home %1 jest przygotowany jako /home celu naprawy na jego następne uruchomienie.
+        <translation type="vanished">Snapshot /home %1 jest przygotowany jako /home celu naprawy na jego następne uruchomienie.
 
 Poprzedni /home subvolume został zachowany jako oznaczony czasowo punkt cofania. Promowany /home zaczyna obowiązywać przy następnym uruchomieniu celu naprawy — uruchom ponownie cel normalnie, gdy będzie gotowy (host odzyskiwania nigdy go nie uruchamia ponownie).
 
@@ -11841,12 +11839,12 @@ Nie zmodyfikowano migawki ani pliku docelowego.</translation>
         <location filename="../src/MainWindow.cpp" line="21856"/>
         <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rollback already staged</source>
-        <translation>Rollback już wystawiony</translation>
+        <translation>Rollback już przygotowany</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>Running-host rollback do %1 jest już wystawiony i zaczyna działać na następnym restarcie.</translation>
+        <translation>Running-host rollback do %1 jest już przygotowany i zaczyna działać na następnym restarcie.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11904,11 +11902,10 @@ Kontynuuj tylko wtedy, gdy masz zamiar zastąpić ustawione rollback.</translati
         <translation>Snapshot %1 jest ustawiony jako następny root uruchomionego hosta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Wymagany restart - uruchomiony host rozpocznie migawkę %1 po następnym restarcie. Poprzedni root został zachowany jako @ rollback-befor- * punkt cofnięcia i stos boot przeszedł pojednanie.
+        <translation type="vanished">Wymagany restart - uruchomiony host rozpocznie migawkę %1 po następnym restarcie. Poprzedni root został zachowany jako @ rollback-befor- * punkt cofnięcia i stos boot przeszedł pojednanie.
 
 Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracować i reboot ręcznie.</translation>
     </message>
@@ -13183,6 +13180,15 @@ Nie zmodyfikowano migawki ani pliku docelowego.</translation>
         <translation>Sprawdź /home btrfs migawka %1</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Myślenie %1 jest ustawione jako następny root celu naprawy.
+
+Poprzedni root jest zachowany jako punkt cofania cofania i stos boot przeszedł pojednanie. Promowane root jest skuteczne, gdy cel naprawy następne buty - restartuj cel normalnie, gdy gotowy (host odzyskiwania nigdy go nie restartuje).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Przetaczanie /home do migawki %1</translation>
@@ -13251,6 +13257,32 @@ Sprawdź wyniki.</translation>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
         <translation>Strona główna migawki rollback ustawiony</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Strona główna migawka %1 jest ustawiona jako uruchomiony host /home do następnego restartu.
+
+Poprzedni /home subvolume jest zachowany jako punkt cofania do domu; running session utrzymuje obsługę bieżącego /home aż do restartu.
+
+Odstawiaj rollback domu w każdej chwili z zakładki Snapshots (Anuluj).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Strona główna migawka %1 jest ustawiona jako cel naprawczy /home do jego następnego buta.
+
+Poprzednia wersja /home subvolume jest zachowana jako punkt zwrotny. Promowane /home wchodzi w życie, gdy cel naprawy następne buty - restartuj cel normalnie, gdy gotowy (host odzyskiwania nigdy go nie restartuje).
+
+Odstawiaj rollback domu w każdej chwili z zakładki Snapshots (Anuluj).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Sprawdź wyniki.</translation>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>Tworzenie migawki /home jest niedostępne dla wybranego celu.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Wymagany restart - uruchomiony host rozpocznie migawkę %1 po następnym restarcie. Poprzedni root jest zachowany jako punkt cofania cofania i stos boot przeszedł pojednanie.
+
+Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracować i reboot ręcznie.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Sprawdź wyniki.</translation>
         <translation>Wymagane ponowne uruchomienie — uruchomiony host rozpocznie %1 po następnym ponownym uruchomieniu. Bieżący root zostaje zachowany jako punkt cofnięcia @rollback-before-*.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Przywrócenie Snapshotu /home przygotowane — przywrócony Snapshot /home zaczyna obowiązywać przy następnym ponownym uruchomieniu. Poprzedni /home subvolume jest zachowany jako oznaczony czasowo punkt cofania.</translation>
+        <translation type="vanished">Przywrócenie Snapshotu /home przygotowane — przywrócony Snapshot /home zaczyna obowiązywać przy następnym ponownym uruchomieniu. Poprzedni /home subvolume jest zachowany jako oznaczony czasowo punkt cofania.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Sprawdź wyniki.</translation>
         <translation type="vanished">Migawka rollback ustawiony - cel naprawy rozpocznie migawki %1, gdy będzie następne buty. Poprzedni root jest zachowany jako timested rollback cofnij punkt; restartuj cel normalnie, gdy gotowy (host odzyskiwania nigdy go nie restartuje).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Przywrócenie Snapshotu /home przygotowane — cel naprawy uruchomi Snapshot /home %1 jako /home przy następnym uruchomieniu. Poprzedni /home subvolume jest zachowany jako oznaczony czasowo punkt cofania.</translation>
+        <translation type="vanished">Przywrócenie Snapshotu /home przygotowane — cel naprawy uruchomi Snapshot /home %1 jako /home przy następnym uruchomieniu. Poprzedni /home subvolume jest zachowany jako oznaczony czasowo punkt cofania.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13737,7 +13776,7 @@ Nic się nie zmieniło. Błyszczący baner został oczyszczony.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Pomocnik nie znalazł żadnych możliwych do rozwiązania, ustawionych naprawa-cel rollback; stale wystawiony baner został oczyszczony. Przejrzyj wyjścia snapshotów i logi.</translation>
+        <translation>Pomocnik nie znalazł żadnych możliwych do rozwiązania, ustawionych naprawa-cel rollback; stale przygotowany baner został oczyszczony. Przejrzyj wyjścia snapshotów i logi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
@@ -13790,7 +13829,7 @@ Wyjście pomocnika niesie ROLLBACK _ CANCEL _ ADEVERY i wszelkie linie krytyczne
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Prośba o prestrantowane running- host /home rollback, aby nie był wystawiony: zachowany prerollback dom subvolume zwraca jako /home.</translation>
+        <translation>Prośba o prestrantowane running- host /home rollback, aby nie był przygotowany: zachowany prerollback dom subvolume zwraca jako /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
@@ -16626,11 +16665,10 @@ Prowadzący host jest niezależnie sprawdzany i odrzucany przez uprzywilejowaneg
         <translation>nie wprowadzono żadnych zmian</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Myślenie %1 jest ustawione jako następny root celu naprawy.
+        <translation type="vanished">Myślenie %1 jest ustawione jako następny root celu naprawy.
 
 Poprzedni root został zachowany jako timested rollback cofnij punkt i stos boot przeszedł pojednanie. Promowane root jest skuteczne, gdy cel naprawy następne buty - restartuj cel normalnie, gdy gotowy (host odzyskiwania nigdy go nie restartuje).</translation>
     </message>
@@ -16725,6 +16763,16 @@ Poprzedni root został zachowany jako timested rollback cofnij punkt i stos boot
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Zainstalowane rollback już odwrócone - uruchomiony root jest domyślny root btrfs ponownie, więc nic nie jest oczekujące. Anuluj oczyszcza to nieświeże przypomnienie.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Strona główna migawki rollback przygotowany - migawka rolled- back /home staje się skuteczna w następnym reboot (poprzedni /home subvolume jest zachowany jako punkt cofnięcia).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Strona główna migawka rollback przygotowany - cel naprawy rozpocznie migawki domu %1 jako /home na jego następny boot (poprzedni /home subvolume jest przechowywany jako punkt cofnięcia).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>

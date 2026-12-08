@@ -5711,12 +5711,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>ولا يمكن حذف &amp;quot; Snapshot %1 &amp;quot; ، وهي الطلقة الدوارة المسرحة بنشاط - التي تلغي التراجع التدريجي أولا.</translation>
+        <translation>ولا يمكن حذف &amp;quot; Snapshot %1 &amp;quot; ، وهي الطلقة الدوارة المرحلية بنشاط - التي تلغي التراجع التدريجي أولا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>وتوجد حالة انكماش تدريجية ولكن لم يكن من الممكن حل طلقتها المصدرية؛ ولم يتم حماية الطلقة المسرحية من هذا الحذف.</translation>
+        <translation>وتوجد حالة انكماش تدريجية ولكن لم يكن من الممكن حل طلقتها المصدرية؛ ولم يتم حماية الطلقة المرحلية من هذا الحذف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
@@ -7548,7 +7548,7 @@ Your reordered view was kept so you can retry. Full helper output is available i
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. الشعار المسرحي و(كانسيل) قد استعيدا</translation>
+        <translation>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. الشعار المرحلي و(كانسيل) قد استعيدا</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -8772,22 +8772,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>ولم تكتمل عمليات الفرز المفاجئة من طراز %1؛ وبطلت التشخيصات المخبأة والطلقات. تجديد التشخيص واستعراض ناتج التشغيل قبل الإصلاح أو إعادة التشغيل التالية.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
-        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
-
-The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
-
-Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>الطلقة المنزلية %1 مجهزة كهدف التصليح (تي آر 107X) من أجل حذائها القادم
+        <translation type="vanished">الطلقة المنزلية %1 مجهزة كهدف التصليح (تي آر 107X) من أجل حذائها القادم
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
@@ -11855,9 +11845,9 @@ No snapshot or target file was modified.</source>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>ويحافظ التراجع مرة أخرى على الجذر الجاري حالياً كنسخة احتياطية جديدة من @rollback-قبل* ويحل محل الطلقة المسرحية. ولا يزال الجذر المرحل السابق على الأقراص ولكنه لم يعد نقطة التراجع المسجلة.
+        <translation>ويحافظ التراجع مرة أخرى على الجذر الجاري حالياً كنسخة احتياطية جديدة من @rollback-قبل* ويحل محل الطلقة المرحلية. ولا يزال الجذر المرحل السابق على الأقراص ولكنه لم يعد نقطة التراجع المسجلة.
 
-استمر فقط إذا كنت تنوي استبدال التراجع المسرحي.</translation>
+استمر فقط إذا كنت تنوي استبدال التراجع المرحلي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
@@ -11895,11 +11885,10 @@ Continue only if you intend to replace the staged rollback.</source>
         <translation>Snapshot %1 مجهزة كجذر المضيف الجاهز</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>يلزم إعادة التشغيل — سيبدأ المضيف قيد التشغيل من اللقطة %1 بعد إعادة التشغيل التالية. احتُفظ بالجذر السابق كنقطة تراجع @rollback-before-* واجتازت حزمة الإقلاع المطابقة.
+        <translation type="vanished">يلزم إعادة التشغيل — سيبدأ المضيف قيد التشغيل من اللقطة %1 بعد إعادة التشغيل التالية. احتُفظ بالجذر السابق كنقطة تراجع @rollback-before-* واجتازت حزمة الإقلاع المطابقة.
 
 استخدم «إعادة التشغيل الآن» لإعادة التشغيل فوراً، أو «لاحقاً» لمواصلة العمل وإعادة التشغيل يدوياً.</translation>
     </message>
@@ -13174,6 +13163,15 @@ No snapshot or target file was modified.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>أُدرجت اللقطة %1 مرحليًا كالجذر التالي لهدف الإصلاح.
+
+يُحفظ الجذر السابق كنقطة تراجع للتراجع واجتازت حزمة الإقلاع المطابقة. يصبح الجذر المفعّل ساريًا عندما يُقلع هدف الإصلاح في المرة التالية — أعد تشغيل الهدف بشكل طبيعي عندما يكون جاهزًا (مضيف الاسترداد لا يعيد تشغيله أبدًا).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation type="unfinished"></translation>
@@ -13240,6 +13238,32 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
         <translation>نكسة الطلقات المنزلية</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>أُدرجت لقطة /home %1 مرحليًا كـ /home للمضيف الجاري تشغيله لإعادة التشغيل التالية.
+
+يُحفظ /home subvolume السابق كنقطة تراجع للتراجع الرئيسي؛ تستمر الجلسة الجارية في تقديم /home الحالي حتى تعيد التشغيل.
+
+ألغِ تجهيز تراجع /home في أي وقت من علامة تبويب Snapshots (إلغاء).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>أُدرجت لقطة /home %1 مرحليًا كـ /home لهدف الإصلاح لإقلاعه التالي.
+
+يُحفظ /home subvolume السابق كنقطة تراجع للتراجع الرئيسي. يصبح /home المفعّل ساريًا عندما يُقلع هدف الإصلاح في المرة التالية — أعد تشغيل الهدف بشكل طبيعي عندما يكون جاهزًا (مضيف الاسترداد لا يعيد تشغيله أبدًا).
+
+ألغِ تجهيز تراجع /home في أي وقت من علامة تبويب Snapshots (إلغاء).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13360,6 +13384,15 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>ولا يمكن تحقيق هدف منتقاة هو إحداث طلقات من طراز /home.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>إعادة التشغيل مطلوبة — سيبدأ المضيف الجاري تشغيله اللقطة %1 بعد إعادة التشغيل التالية. يُحفظ الجذر السابق كنقطة تراجع واجتازت حزمة الإقلاع المطابقة.
+
+استخدم «إعادة التشغيل الآن» لإعادة التشغيل فورًا، أو «لاحقًا» لمتابعة العمل وإعادة التشغيل يدويًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13521,9 +13554,8 @@ Review the Logs for the outcome.</source>
         <translation>يلزم إعادة التشغيل — سيبدأ المضيف قيد التشغيل %1 بعد إعادة التشغيل التالية. يُحفَظ الجذر الحالي كنقطة تراجع @rollback-before-*.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>تسارع الطلقات المنبعثة - الطلقة الدوارة من طراز /home تُصبح نافذة عند إعادة التشغيل التالية. The previous /home subvolume is preserved as a timestamped home rollback undo point.</translation>
+        <translation type="vanished">تسارع الطلقات المنبعثة - الطلقة الدوارة من طراز /home تُصبح نافذة عند إعادة التشغيل التالية. The previous /home subvolume is preserved as a timestamped home rollback undo point.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13550,9 +13582,8 @@ Review the Logs for the outcome.</source>
         <translation>أُدرج تراجع اللقطة مرحليًا — سيبدأ هدف الإصلاح باللقطة %1 عند الإقلاع التالي (يُحفظ الجذر السابق كنقطة تراجع).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>تسارع الطلقات المنزلية - سيبدأ هدف التصليح في الطلقة من طراز %1 عند الأحذية التالية. The previous /home subvolume is preserved as a timestamped home rollback undo point.</translation>
+        <translation type="vanished">تسارع الطلقات المنزلية - سيبدأ هدف التصليح في الطلقة من طراز %1 عند الأحذية التالية. The previous /home subvolume is preserved as a timestamped home rollback undo point.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13628,7 +13659,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>لم يكتشف أي سطو مسرحي</translation>
+        <translation>لم يكتشف أي سطو مرحلي</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13707,7 +13738,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>The staged repair-target rollback was already un-staged: the restored original root is the btrfs default root again. لم يتغيّر شيء، وتمّ تطهير اللافتة المسرحية.</translation>
+        <translation>The staged repair-target rollback was already un-staged: the restored original root is the btrfs default root again. لم يتغيّر شيء، وتمّ تطهير اللافتة المرحلية.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -16619,11 +16650,10 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation>لم تطرأ أي تغييرات</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>أُدرجت اللقطة %1 مرحليًا كجذر هدف الإصلاح التالي.
+        <translation type="vanished">أُدرجت اللقطة %1 مرحليًا كجذر هدف الإصلاح التالي.
 
 احتُفظ بالجذر السابق كنقطة تراجع مؤرخة واجتازت حزمة الإقلاع عملية المطابقة. يصبح الجذر المروّج نافذًا عند الإقلاع التالي لهدف الإصلاح — أعد تشغيل الهدف بالطريقة المعتادة عندما تكون جاهزًا (مضيف الاسترداد لا يعيد تشغيله أبدًا).</translation>
     </message>
@@ -16718,6 +16748,16 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>تم عكس التراجع المُرحَّل بالفعل — الجذر قيد التشغيل هو الجذر الافتراضي لـ btrfs مرة أخرى، لذا لا يوجد شيء معلق. إلغاء يمسح هذا التذكير القديم.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>تم تجهيز تراجع لقطة /home — تصبح لقطة /home المتراجَع عنها سارية عند إعادة التشغيل التالية (يُحفظ /home subvolume السابق كنقطة تراجع).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>تم تجهيز تراجع لقطة /home — سيبدأ هدف الإصلاح لقطة /home %1 كـ /home عند إقلاعه التالي (يُحفظ /home subvolume السابق كنقطة تراجع).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>

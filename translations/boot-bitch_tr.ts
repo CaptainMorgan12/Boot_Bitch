@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Aktif olarak sahnelenen geri dönüş fotoğrafı - ilk önce sahnelenen rollback iptal.</translation>
+        <translation>Aktif olarak hazırlanan geri dönüş fotoğrafı - ilk önce hazırlanan rollback iptal.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4425,27 +4425,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: sahnelenen %1X kökü sahnesizdi; bir sonraki yeniden başlatma orijinal kökü başlatır.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: hazırlanan %1 kökü hazırlıksizdi; bir sonraki yeniden başlatma orijinal kökü başlatır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: sahnelenen rollback zaten sahnesizdi - çalışan %1 kökü yine btrfs varsayılan kökdür; hiçbir şey beklemedi ve hiçbir şey değişmedi.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL: hazırlanan rollback zaten hazırlıksizdi - çalışan %1 kökü yine btrfs varsayılan kökdür; hiçbir şey beklemedi ve hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: Onay geri alındı veya sona erdi; sahnelenen rollback etkide kalır.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: Onay geri alındı veya sona erdi; hazırlanan rollback etkide kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Hiçbir sahnesiz koşu-host rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
+        <translation>Hiçbir hazırlıksiz koşu-host rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Run-host rollback iptal planı: korunmuş %1 kökü varsayılan %2 kökü olarak restore edilecek; sahnelenmiş kök, bir zamanlar silinmiş bir isim altında tutulacaktır.</translation>
+        <translation>Run-host rollback iptal planı: korunmuş %1 kökü varsayılan %2 kökü olarak restore edilecek; hazırlanmış kök, bir zamanlar silinmiş bir isim altında tutulacaktır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
@@ -4456,30 +4456,30 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Aşama başarısız oldu; otomatik olarak sahnelenmiş kökü yeniden ortaya çıkardı.</translation>
+        <translation>Aşama başarısız oldu; otomatik olarak hazırlanmış kökü yeniden ortaya çıkardı.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before reboot.</source>
-        <translation>CRITICAL: Yeniden sahnelenmiş kökün önyükümsü de başarısız oldu. Manual boot onarımı yeniden başlatmadan önce gerekli olabilir.</translation>
+        <translation>CRITICAL: Yeniden hazırlanmış kökün önyükümsü de başarısız oldu. Manual boot onarımı yeniden başlatmadan önce gerekli olabilir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>CRITICAL: Başarısız bir sahneden sonra sahnelenen durumu yeniden ortaya çıkarabilir.</translation>
+        <translation>CRITICAL: Başarısız bir hazırlıktan sonra hazırlanan durumu yeniden ortaya çıkarabilir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: Sahnelenmiş %1 kökü varsayılan olarak yeniden ortaya çıktı; sahnelenen rollback etki altında kalır.</translation>
+        <translation>PASS: Sahnelenmiş %1 kökü varsayılan olarak yeniden ortaya çıktı; hazırlanan rollback etki altında kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: korunmuş ön kayıt kökü ve onun boot defteri restore edildi; sahnelenen geri dönüş iptal edildi. Aşamalı kök %1 olarak kaldı.</translation>
+        <translation>PASS: korunmuş ön kayıt kökü ve onun boot defteri restore edildi; hazırlanan geri dönüş iptal edildi. Aşamalı kök %1 olarak kaldı.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4489,22 +4489,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLBACK CANCEL COMPLETE: sahnelenmiş %1 kökü sahnesizdi; onarım hedefi, bir sonraki sefer botları başlatır.</translation>
+        <translation>TARGET ROLLBACK CANCEL COMPLETE: hazırlanmış %1 kökü hazırlıksizdi; onarım hedefi, bir sonraki sefer botları başlatır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: sahnesiz rollback zaten sahnesizdi - restore edilen orijinal %1 kökü yine btrfs varsayılan köküdür; hiçbir şey beklemedi ve hiçbir şey değişmedi.</translation>
+        <translation>TARGET ROLLBACK CANCEL: hazırlıksiz rollback zaten hazırlıksizdi - restore edilen orijinal %1 kökü yine btrfs varsayılan köküdür; hiçbir şey beklemedi ve hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>TARGET ROLLBACK CANCEL SKIPPED: Onay geri alındı veya sona erdi; sahnelenen rollback etkide kalır.</translation>
+        <translation>TARGET ROLLBACK CANCEL SKIPPED: Onay geri alındı veya sona erdi; hazırlanan rollback etkide kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
-        <translation>Hiçbir sahne onarım-target rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
+        <translation>Hiçbir hazırlık onarım-target rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: /home değişimi, sahnesiz sırasında restore edilemezdi; korunmuş /home geri kalan nokta %1 disk üzerinde kalır ve /home değişmekteydi. korunmuş geri alınan nokta orijinal /home kurtarılabilir tutar.</translation>
+        <translation>WARN: /home değişimi, hazırlıksiz sırasında restore edilemezdi; korunmuş /home geri kalan nokta %1 disk üzerinde kalır ve /home değişmekteydi. korunmuş geri alınan nokta orijinal /home kurtarılabilir tutar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -4524,7 +4524,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Onarım-target rollback iptal planı: korunmuş %1 kökü varsayılan %2 kökü olarak restore edilecek; sahnelenmiş kök, bir zamanlar silinmiş bir isim altında tutulacaktır.</translation>
+        <translation>Onarım-target rollback iptal planı: korunmuş %1 kökü varsayılan %2 kökü olarak restore edilecek; hazırlanmış kök, bir zamanlar silinmiş bir isim altında tutulacaktır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
@@ -4534,7 +4534,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before the target next boots.</source>
-        <translation>CRITICAL: Yeniden sahnelenmiş kökün önyükümsü de başarısız oldu. Kılavuz çizme onarımı bir sonraki botlardan önce gerekli olabilir.</translation>
+        <translation>CRITICAL: Yeniden hazırlanmış kökün önyükümsü de başarısız oldu. Kılavuz çizme onarımı bir sonraki botlardan önce gerekli olabilir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4264"/>
@@ -5421,42 +5421,42 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Home rollback iptal planı: korunmuş ev %1 ev subvolume %2 olarak geri döner; sahnelenmiş ev bir zamanlar silinmiş durumda kalır -failed- staging adı.</translation>
+        <translation>Home rollback iptal planı: korunmuş ev %1 ev subvolume %2 olarak geri döner; hazırlanmış ev bir zamanlar silinmiş durumda kalır -failed- staging adı.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>ANASAYFA ROLLBACK CANCEL SKIPPED: Onay azaldı ya da sona erdi; sahnelenmiş ev rollback etkide kaldı.</translation>
+        <translation>ANASAYFA ROLLBACK CANCEL SKIPPED: Onay azaldı ya da sona erdi; hazırlanmış ev rollback etkide kaldı.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>ANASAYFA ROLLBACK CANCELLED: korunmuş ev subvolume %1 restore edilir; sahnelenmiş ev rollback etkisi almaz.</translation>
+        <translation>ANASAYFA ROLLBACK CANCELLED: korunmuş ev subvolume %1 restore edilir; hazırlanmış ev rollback etkisi almaz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
-        <translation>Ev rollback zaten sahnesiz: korunmuş ev %1 yine ev subvolume; hiçbir şey değişmedi.</translation>
+        <translation>Ev rollback zaten hazırlıksiz: korunmuş ev %1 yine ev subvolume; hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>Hiçbir sahnesiz ev rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
+        <translation>Hiçbir hazırlıksiz ev rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Ev geri dönüşü olmayan geri yükleme başarısız bir şekilde geçerli değildi; sahnelenmiş ev devleti yeniden ortaya çıkardı.</translation>
+        <translation>Ev geri dönüşü olmayan geri yükleme başarısız bir şekilde geçerli değildi; hazırlanmış ev devleti yeniden ortaya çıkardı.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>ANASAYFA ROLLBACK CANCEL RESTAGE: Sahnedeki evi yeniden ifade etmek subvolume bu yüzden sahnelenen rollback duruyor.</translation>
+        <translation>ANASAYFA ROLLBACK CANCEL RESTAGE: Sahnedeki evi yeniden ifade etmek subvolume bu yüzden hazırlanan rollback duruyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: Sahnelenmiş ev subvolume %1 yeniden finanse edilir; sahnelenmiş ev rollback duruyor.</translation>
+        <translation>PASS: Sahnelenmiş ev subvolume %1 yeniden finanse edilir; hazırlanmış ev rollback duruyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5711,17 +5711,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Snapshot %1 silinemez: aktif olarak sahnelenen geri dönüş fotoğrafı - ilk önce sahnelenen rollback iptal.</translation>
+        <translation>Snapshot %1 silinemez: aktif olarak hazırlanan geri dönüş fotoğrafı - ilk önce hazırlanan rollback iptal.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>Bir sahneli rollback durumu var, ancak kaynağı snapshot id çözülemedi; sahnelenen snapshot bu deletion&apos;dan korunmuyor.</translation>
+        <translation>Bir hazırlıkli rollback durumu var, ancak kaynağı snapshot id çözülemedi; hazırlanan snapshot bu deletion&apos;dan korunmuyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>Sahneli rollback tamamlandı ancak kaynak anlık kaydı devam edilemezdi; sahnelenen anlık kayıt yazılı olana kadar deletion&apos;dan korunmuyor.</translation>
+        <translation>Hazırlanan rollback tamamlandı ancak kaynak anlık kaydı devam edilemezdi; hazırlanan anlık kayıt yazılı olana kadar deletion&apos;dan korunmuyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -7548,7 +7548,7 @@ Yeniden sipariş edilen görüşiniz devam etti, böylece yeniden deneme yapabil
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>%1 için sahnelenmiş onarım hedef geri dönüşlerini yeniden çözdü: anlık %2 bir sonraki kök olarak sahnelendi ve korunmuş geri kalan nokta %3. Sahneli bayrak ve Cancel restore edilmiştir.</translation>
+        <translation>%1 için hazırlanmış onarım hedef geri dönüşlerini yeniden çözdü: anlık %2 bir sonraki kök olarak hazırlandı ve korunmuş geri kalan nokta %3. Hazırlanan bayrak ve Cancel restore edilmiştir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -7586,7 +7586,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21857"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
-        <translation>Snapshot %1 zaten geri dönüş için sahnelendi - hiçbir eylem veya değişiklik gerekli değildir.</translation>
+        <translation>Snapshot %1 zaten geri dönüş için hazırlandı - hiçbir eylem veya değişiklik gerekli değildir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21871"/>
@@ -7693,7 +7693,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
-        <translation>Run-host rollback sahnelendi. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
+        <translation>Run-host rollback hazırlandı. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23041"/>
@@ -8619,7 +8619,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
     <message>
         <location filename="../src/MainWindow.cpp" line="20233"/>
         <source>Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.</source>
-        <translation>/home rollback planına uygun olarak, /home subvolume&apos;i seçilmiş ev snapshot&apos;ına yükleyin ve bir sonraki yeniden başlatma için sahneleyin. Bot ve kök asla dokunmaz.</translation>
+        <translation>/home rollback planına uygun olarak, /home subvolume&apos;i seçilmiş ev snapshot&apos;ına yükleyin ve bir sonraki yeniden başlatma için hazırlayın. Bot ve kök asla dokunmaz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20234"/>
@@ -8772,26 +8772,24 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
         <translation>%1 rollback tamamlanmadı; önbellekli tanı ve anlıklar geçersizydi. Yeniden teşhisler ve bir sonraki onarım veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home Snapshot %1, bir sonraki yeniden başlatma için çalışan ana bilgisayarın /home&apos;u olarak hazırlandı.
+        <translation type="vanished">Home Snapshot %1, bir sonraki yeniden başlatma için çalışan ana bilgisayarın /home&apos;u olarak hazırlandı.
 
 Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korundu. Çalışan oturum, siz yeniden başlatana kadar geçerli /home&apos;u sunmaya devam eder.
 
 Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home Snapshot %1, onarım hedefinin /home&apos;u olarak bir sonraki açılışı için hazırlandı.
+        <translation type="vanished">Home Snapshot %1, onarım hedefinin /home&apos;u olarak bir sonraki açılışı için hazırlandı.
 
 Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korundu. Yükseltilen /home, onarım hedefi bir sonraki açılışında yürürlüğe girer — hedef hazır olduğunda normal şekilde yeniden başlatın (kurtarma ana bilgisayarı onu asla yeniden başlatmaz).
 
@@ -8825,7 +8823,7 @@ Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal).<
     <message>
         <location filename="../src/MainWindow.cpp" line="22895"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
-        <translation>Run-host rollback yedek uyarıda iptal edildi; daha önce sahnelenen rollback etkide kalır.</translation>
+        <translation>Run-host rollback yedek uyarıda iptal edildi; daha önce hazırlanan rollback etkide kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
@@ -8861,7 +8859,7 @@ Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal).<
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>Run-host yeniden yapılanması ikinci onayda iptal edildi; sahnelenen rollback etkisi altında kalır.</translation>
+        <translation>Run-host yeniden yapılanması ikinci onayda iptal edildi; hazırlanan rollback etkisi altında kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -8871,7 +8869,7 @@ Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal).<
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>Run-host yeniden başlatma planlanmadı; sahneli rollback ve onun hatırlatıcısı etki içinde kalır.</translation>
+        <translation>Run-host yeniden başlatma planlanmadı; hazırlıkli rollback ve onun hatırlatıcısı etki içinde kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -10185,7 +10183,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>Reboot hatırlatma gizli; koşu-host rollback host yeniden başlatılıncaya kadar sahnelenir.</translation>
+        <translation>Reboot hatırlatma gizli; koşu-host rollback host yeniden başlatılıncaya kadar hazırlanır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11841,12 +11839,12 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
         <location filename="../src/MainWindow.cpp" line="21856"/>
         <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rollback already staged</source>
-        <translation>Rollback zaten sahnelendi</translation>
+        <translation>Rollback zaten hazırlandı</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>%1&apos;e bir koşu-host rollback zaten sahnelendi ve bir sonraki yeniden yürürlüğe girdi.</translation>
+        <translation>%1&apos;e bir koşu-host rollback zaten hazırlandı ve bir sonraki yeniden yürürlüğe girdi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11864,9 +11862,9 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Demiryolu tekrar, şu anda yeni bir @rollback-önce-* yedekleme olarak kök çalıştırıyor ve sahnelenmiş snapshot&apos;ı değiştiriyor. Daha önceki aşamalı kök diskte kalır, ancak artık kaydedilen geri sayı değildir.
+        <translation>Demiryolu tekrar, şu anda yeni bir @rollback-önce-* yedekleme olarak kök çalıştırıyor ve hazırlanmış snapshot&apos;ı değiştiriyor. Daha önceki aşamalı kök diskte kalır, ancak artık kaydedilen geri sayı değildir.
 
-Sadece sahnelenen geri dönüş yerini değiştirmek istiyorsanız devam edin.</translation>
+Sadece hazırlanan geri dönüş yerini değiştirmek istiyorsanız devam edin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
@@ -11896,19 +11894,18 @@ Sadece sahnelenen geri dönüş yerini değiştirmek istiyorsanız devam edin.</
     <message>
         <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Running-host rollback staged</source>
-        <translation>Run-host rollback sahnelendi</translation>
+        <translation>Run-host rollback hazırlandı</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
-        <translation>Snapshot %1, koşu ev sahibinin bir sonraki kökü olarak sahneleniyor.</translation>
+        <translation>Snapshot %1, koşu ev sahibinin bir sonraki kökü olarak hazırlanıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Reboot gerekli - koşu ev sahibi bir sonraki yeniden başlatmadan sonra anlık %1 başlayacak. Önceki kök @rollback- öncesi-* geri alınan bir nokta olarak muhafaza edildi ve bot uzlaşmaya geçti.
+        <translation type="vanished">Reboot gerekli - koşu ev sahibi bir sonraki yeniden başlatmadan sonra anlık %1 başlayacak. Önceki kök @rollback- öncesi-* geri alınan bir nokta olarak muhafaza edildi ve bot uzlaşmaya geçti.
 
 Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sürdürmek ve manuel olarak yeniden başlamak için.</translation>
     </message>
@@ -11945,7 +11942,7 @@ Yardımcı çıktı HOST ROLLBACK RECOVERY ve herhangi bir CRITICAL hatları fii
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
-        <translation>Yapılan geri yükleme zaten sahnelendi ve bir sonraki önyüklemede etkileniyor. Rebooting şimdi tüm kullanıcılarına işaret ediyor ve rahatsız olmayan bir çalışma.
+        <translation>Yapılan geri yükleme zaten hazırlandı ve bir sonraki önyüklemede etkileniyor. Rebooting şimdi tüm kullanıcılarına işaret ediyor ve rahatsız olmayan bir çalışma.
 
 Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     </message>
@@ -12782,7 +12779,7 @@ Kaynaklar:
     <message>
         <location filename="../src/MainWindow.cpp" line="21979"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Snapshot rollback sahnelendi. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
+        <translation>Snapshot rollback hazırlandı. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10869"/>
@@ -13183,6 +13180,15 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
         <translation>Inspect /home btrfs snapshot %1</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Snapshot %1, onarım hedefinin bir sonraki kökü olarak hazırlanıyor.
+
+Önceki kök geri dönüş noktası olarak tutulur ve boot yığını uzlaşmaya geçti. Desteklenen kök, bir sonraki botların onarımı sırasında etki alır - normalde hazır olduğunda hedefi yeniden başlatır ( kurtarma hostunu asla yeniden başlatmaz).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>/home, %1 anlık görüntüsüne geri alınıyor</translation>
@@ -13244,13 +13250,39 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22190"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Home snapshot rollback sahnelendi. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
+        <translation>Home snapshot rollback hazırlandı. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
-        <translation>Home snapshot rollback sahnelendi</translation>
+        <translation>Home snapshot rollback hazırlandı</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home snapshot %1, bir sonraki yeniden başlatma için koşu ev sahibi /home olarak hazırlanıyor.
+
+Önceki /home subvolume, eve geri dönüş noktası olarak tutuluyor; koşu seansı yeniden başlatmanıza kadar mevcut /home&apos;e hizmet ediyor.
+
+Un- stage the home rollback any time from the Snapshots sekmesi (Cancel)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home snapshot %1, bir sonraki boot için onarım hedefi /home olarak hazırlandı.
+
+Önceki /home subvolume, eve geri dönüş noktası olarak tutuluyor. Desteklenen /home, bir sonraki botların onarımı sırasında etkisini alır - normalde hazır olduğunda hedefi yeniden başlatır ( kurtarma hostu asla yeniden başlatmaz).
+
+Un- stage the home rollback any time from the Snapshots sekmesi (Cancel)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home anlık yaratım, seçilmiş hedef için mevcut değildir.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Reboot gerekli - koşu ev sahibi bir sonraki yeniden başlatmadan sonra anlık %1 başlayacak. Önceki kök geri dönüş noktası olarak tutulur ve boot yığını uzlaşmaya geçti.
+
+Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sürdürmek ve manuel olarak yeniden başlamak için.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
         <translation>Yeniden başlatma gerekli — çalışan ana makine, bir sonraki yeniden başlatmadan sonra %1&apos;i başlatır. Geçerli kök, @rollback-before-* geri alma noktası olarak korunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>/home Snapshot geri alma hazırlandı — geri alınan /home Snapshot bir sonraki yeniden başlatmada yürürlüğe girer. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.</translation>
+        <translation type="vanished">/home Snapshot geri alma hazırlandı — geri alınan /home Snapshot bir sonraki yeniden başlatmada yürürlüğe girer. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
         <translation type="vanished">Snapshot rollback sahnelendi - onarım hedefi bir sonraki botlar olduğunda anlık %1 başlayacak. Önceki kök, zamansız bir geri dönüş noktası olarak korunuyor; normalde hazır olduğunda hedefi yeniden yeniden başlatıyor ( kurtarma hostunu asla yeniden başlatmaz).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>/home Snapshot geri alma hazırlandı — onarım hedefi, bir sonraki açılışında home Snapshot %1&apos;ı /home olarak başlatacak. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.</translation>
+        <translation type="vanished">/home Snapshot geri alma hazırlandı — onarım hedefi, bir sonraki açılışında home Snapshot %1&apos;ı /home olarak başlatacak. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13588,22 +13627,22 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>Sahneli koşu-host rollback</translation>
+        <translation>Hazırlanan koşu-host rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Sahnesiz koşu-host rollback&apos;in sahnesiz olmasını talep edin: korunmuş ön kayıt kökü varsayılan kök olarak restore edilir ve boot yığını yeniden yapılandırılır.</translation>
+        <translation>Sahnesiz koşu-host rollback&apos;in hazırlıksiz olmasını talep edin: korunmuş ön kayıt kökü varsayılan kök olarak restore edilir ve boot yığını yeniden yapılandırılır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
         <source>Cancel the staged running-host rollback</source>
-        <translation>Sahneli koşu-host rollback</translation>
+        <translation>Hazırlanan koşu-host rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Sahneli koşu-host rollback sahnesizdi: korunmuş ön kayıt kök tekrar varsayılan kökdür, yeniden yeniden yeniden başlatılır ve anlık envanter yeniden yüklenmiştir.</translation>
+        <translation>Hazırlanan koşu-host rollback hazırlıksizdi: korunmuş ön kayıt kök tekrar varsayılan kökdür, yeniden yeniden yeniden başlatılır ve anlık envanter yeniden yüklenmiştir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13621,14 +13660,14 @@ Ev sahibi yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Sahneli koşu-host rollback sahnesizdi.
+        <translation>Hazırlanan koşu-host rollback hazırlıksizdi.
 
-Koruma öncesi kök varsayılan kök olarak restore edildi ve önyükleme bandı uzlaşmaya geçti; bir sonraki yeniden başlatma ORIGINAL köküne başlar. Sahneli snapshot kökü, bir zamanlar silinmiş bir isim altında diskte kalır.</translation>
+Koruma öncesi kök varsayılan kök olarak restore edildi ve önyükleme bandı uzlaşmaya geçti; bir sonraki yeniden başlatma ORIGINAL köküne başlar. Hazırlanan snapshot kökü, bir zamanlar silinmiş bir isim altında diskte kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Run-host rollback iptali onayda geri alındı; sahnelenen geri dönüş etkisi altında kalır.</translation>
+        <translation>Run-host rollback iptali onayda geri alındı; hazırlanan geri dönüş etkisi altında kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
@@ -13644,7 +13683,7 @@ Koruma öncesi kök varsayılan kök olarak restore edildi ve önyükleme bandı
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Run-host rollback iptali, herhangi bir değişiklik yapmadan önce isteğinizde durduruldu; sahnelenen rollback etki altında kalır.</translation>
+        <translation>Run-host rollback iptali, herhangi bir değişiklik yapmadan önce isteğinizde durduruldu; hazırlanan rollback etki altında kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13654,7 +13693,7 @@ Koruma öncesi kök varsayılan kök olarak restore edildi ve önyükleme bandı
     <message>
         <location filename="../src/MainWindow.cpp" line="24714"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
-        <translation>Sahneli koşu-host rollback iptal edilemezdi; anlık envanter yeniden yüklendi. Bir sonraki onarım veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
+        <translation>Hazırlanan koşu-host rollback iptal edilemezdi; anlık envanter yeniden yüklendi. Bir sonraki onarım veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24716"/>
@@ -13667,14 +13706,14 @@ Koruma öncesi kök varsayılan kök olarak restore edildi ve önyükleme bandı
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Sahneli koşu-host rollback iptal edilemez ve otomatik kurtarma kanıtlanamaz. Snapshots çıktısını ve Logs&apos;i gözden geçirinceye kadar REBOOT yapmayın ve gerekirse başka bir sistemden boot yığını tamir edin.
+        <translation>Hazırlanan koşu-host rollback iptal edilemez ve otomatik kurtarma kanıtlanamaz. Snapshots çıktısını ve Logs&apos;i gözden geçirinceye kadar REBOOT yapmayın ve gerekirse başka bir sistemden boot yığını tamir edin.
 
 Yardımcı çıktı HOST ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları fiilatim taşır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Sahneli koşu-host rollback iptal edilemezdi. Yardımcı kökün otomatik olarak yeniden yaygınlaştığını bildiriyor; sahnelenen geri dönüş etkisi altında kalır. Snapshots çıktısını gözden geçirin ve Logs.</translation>
+        <translation>Hazırlanan koşu-host rollback iptal edilemezdi. Yardımcı kökün otomatik olarak yeniden yaygınlaştığını bildiriyor; hazırlanan geri dönüş etkisi altında kalır. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13694,7 +13733,7 @@ Yardımcı çıktı HOST ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatla
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>Sahne onarımı-target rollback sahnesizdi: korunmuş ön kayıt kök tekrar varsayılan kökdür ve anlık envanter yeniden yüklenmiştir.</translation>
+        <translation>Sahne onarımı-target rollback hazırlıksizdi: korunmuş ön kayıt kök tekrar varsayılan kökdür ve anlık envanter yeniden yüklenmiştir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13706,33 +13745,33 @@ Yardımcı çıktı HOST ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatla
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Sahneli onarım-target rollback sahnesizdi.
+        <translation>Hazırlanan onarım-target rollback hazırlıksizdi.
 
-Koruma öncesi kök varsayılan kök olarak restore edildi ve önyükleme bandı uzlaşmaya geçti; onarım hedefi, ORIGINAL kökünü bir sonraki sefer başlatır. Sahneli snapshot kökü, bir zamanlar silinmiş bir isim altında diskte kalır.</translation>
+Koruma öncesi kök varsayılan kök olarak restore edildi ve önyükleme bandı uzlaşmaya geçti; onarım hedefi, ORIGINAL kökünü bir sonraki sefer başlatır. Hazırlanan snapshot kökü, bir zamanlar silinmiş bir isim altında diskte kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Sahne onarımı geri dönüş zaten sahnesizdi: restore edilen orijinal kök yine btrfs varsayılan kökdür. Hiçbir şey değişmedi ve durgun pankart temizlendi.</translation>
+        <translation>Sahne onarımı geri dönüş zaten hazırlıksizdi: restore edilen orijinal kök yine btrfs varsayılan kökdür. Hiçbir şey değişmedi ve durgun pankart temizlendi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>Aşamalı hedef rollback zaten sahnesizdi; merdiven bayrağı temizlendi.</translation>
+        <translation>Aşamalı hedef rollback zaten hazırlıksizdi; merdiven bayrağı temizlendi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>Sahneli onarım-target rollback zaten tersine döndü - restore edilen orijinal kök yine btrfs varsayılan kökdür.
+        <translation>Hazırlanan onarım-target rollback zaten tersine döndü - restore edilen orijinal kök yine btrfs varsayılan kökdür.
 
 Hiçbir şey beklemedi ve hiçbir şey değişmedi. Katlanmış pankart temizlendi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Onarım-target rollback iptali, onayda geri alındı; sahnelenen geri dönüş etkisi altında kalır.</translation>
+        <translation>Onarım-target rollback iptali, onayda geri alındı; hazırlanan geri dönüş etkisi altında kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
@@ -13756,7 +13795,7 @@ Hiçbir şey değişmedi ve durgun panjur temizlendi. Snapshots çıktısını g
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Onarım-target rollback iptali, herhangi bir değişiklik yapmadan önce isteğinizde durduruldu; sahnelenen rollback etki altında kalır.</translation>
+        <translation>Onarım-target rollback iptali, herhangi bir değişiklik yapmadan önce isteğinizde durduruldu; hazırlanan rollback etki altında kalır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13766,7 +13805,7 @@ Hiçbir şey değişmedi ve durgun panjur temizlendi. Snapshots çıktısını g
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>Sahneli onarım-target rollback iptal edilemezdi; anlık envanter yeniden yüklendi. Bir sonraki onarımdan önce operasyon çıktısını gözden geçirin.</translation>
+        <translation>Hazırlanan onarım-target rollback iptal edilemezdi; anlık envanter yeniden yüklendi. Bir sonraki onarımdan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
@@ -13780,12 +13819,12 @@ Yardımcı çıktı ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Sahneli onarım-target rollback iptal edilemezdi. Yardımcı kökün otomatik olarak yeniden yaygınlaştığını bildiriyor; sahnelenen geri dönüş etkisi altında kalır. Snapshots çıktısını gözden geçirin ve Logs.</translation>
+        <translation>Hazırlanan onarım-target rollback iptal edilemezdi. Yardımcı kökün otomatik olarak yeniden yaygınlaştığını bildiriyor; hazırlanan geri dönüş etkisi altında kalır. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>Sahneli koşu-host /home rollback</translation>
+        <translation>Hazırlanan koşu-host /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
@@ -13795,22 +13834,22 @@ Yardımcı çıktı ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>Sahneli koşu-host /home rollback</translation>
+        <translation>Hazırlanan koşu-host /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Sahnede çalışan /home rollback zaten sahnesizdi; hiçbir şey değişmedi ve sahnelenen hatırlatma temizlendi.</translation>
+        <translation>Sahnede çalışan /home rollback zaten hazırlıksizdi; hiçbir şey değişmedi ve hazırlanan hatırlatma temizlendi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Sahneli koşu-host /home rollback un- stage was lost at the default.</translation>
+        <translation>Hazırlanan koşu-host /home rollback un- stage was lost at the default.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
         <source>No staged running-host /home rollback was detected; nothing was changed.</source>
-        <translation>Hiçbir sahnesiz koşu-host /home rollback tespit edildi; hiçbir şey değişmedi.</translation>
+        <translation>Hiçbir hazırlıksiz koşu-host /home rollback tespit edildi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25031"/>
@@ -13826,7 +13865,7 @@ Yardımcı çıktı ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="25038"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
-        <translation>Sahnede çalışan /home rollback iptal edilemezdi. Snapshots çıktısını ve Logs&apos;i gözden geçirin; yardımcı, sahnelenen /home durumu otomatik olarak yeniden ortaya çıkarmaya çalışır.</translation>
+        <translation>Sahnede çalışan /home rollback iptal edilemezdi. Snapshots çıktısını ve Logs&apos;i gözden geçirin; yardımcı, hazırlanan /home durumu otomatik olarak yeniden ortaya çıkarmaya çalışır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
@@ -13846,7 +13885,7 @@ Yardımcı çıktı ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Sahne onarımı /home rollback zaten sahnesizdi; hiçbir şey değişmedi ve sahnelenen hatırlatma temizlendi.</translation>
+        <translation>Sahne onarımı /home rollback zaten hazırlıksizdi; hiçbir şey değişmedi ve hazırlanan hatırlatma temizlendi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
@@ -13856,26 +13895,26 @@ Yardımcı çıktı ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed.</source>
-        <translation>Hiçbir sahne onarımı hedefi /home rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
+        <translation>Hiçbir hazırlık onarımı hedefi /home rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>Sahneli onarım-target /home rollback iptal edilemez; bir sonraki onarımdan veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
+        <translation>Hazırlanan onarım-target /home rollback iptal edilemez; bir sonraki onarımdan veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Sahneli onarım hedefi /home rollback iptal edilemez ve otomatik kurtarma kanıtlanamaz. Snapshots çıktısını gözden geçirin ve bir sonraki botları onarımdan önce Logs.
+        <translation>Hazırlanan onarım hedefi /home rollback iptal edilemez ve otomatik kurtarma kanıtlanamaz. Snapshots çıktısını gözden geçirin ve bir sonraki botları onarımdan önce Logs.
 
 Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları fiilatim taşır.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Sahneli onarım-target /home rollback iptal edilemezdi. helper sahnelenen /home durumu otomatik olarak yeniden ortaya çıktı; sahnelenen rollback etkileniyor. Snapshots çıktısını gözden geçirin ve Logs.</translation>
+        <translation>Hazırlanan onarım-target /home rollback iptal edilemezdi. helper hazırlanan /home durumu otomatik olarak yeniden ortaya çıktı; hazırlanan rollback etkileniyor. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16626,11 +16665,10 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
         <translation>Hiçbir değişiklik yapılmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snapshot %1, onarım hedefinin bir sonraki kökü olarak sahneleniyor.
+        <translation type="vanished">Snapshot %1, onarım hedefinin bir sonraki kökü olarak sahneleniyor.
 
 Önceki kök, zamansız bir geri dönüş noktası olarak muhafaza edildi ve bot uzlaşmaya geçti. Desteklenen kök, bir sonraki botların onarımı sırasında etki alır - normalde hazır olduğunda hedefi yeniden başlatır ( kurtarma hostunu asla yeniden başlatmaz).</translation>
     </message>
@@ -16727,41 +16765,51 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <translation>Aşamalı rollback zaten tersine döndü - koşu kökü tekrar btrfs varsayılan köküdür, bu yüzden hiçbir şey beklemez. Bu durgun hatırlatmayı iptal edin.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Ev snapshot rollback hazırlandı - geri dönüş /home anlık bir sonraki yeniden yapılanma etkisi alır ( önceki /home subvolume geri dönüş noktası olarak tutulur).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Home snapshot rollback hazırlandı - onarım hedefi bir sonraki çizmede /home olarak ev snapshot %1&apos;e başlayacak (daha önceki /home subvolume geri dönüş noktası olarak tutuluyor).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Sahneli koşu-host rollback zaten sahnesizdi: koşu kökü yine btrfs varsayılan kök. Hiçbir şey değiştirilmedi ve merdiven yeniden başlatma hatırlatması temizlendi.</translation>
+        <translation>Hazırlanan koşu-host rollback zaten hazırlıksizdi: koşu kökü yine btrfs varsayılan kök. Hiçbir şey değiştirilmedi ve merdiven yeniden başlatma hatırlatması temizlendi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Aşamalı koşu-host rollback zaten sahnesizdi; merdiven yeniden başlatma hatırlatması temizlendi.</translation>
+        <translation>Aşamalı koşu-host rollback zaten hazırlıksizdi; merdiven yeniden başlatma hatırlatması temizlendi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Aşamalı rollback zaten sahnesiz</translation>
+        <translation>Aşamalı rollback zaten hazırlıksiz</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>Sahneli koşu-host rollback zaten tersine döndü - koşu kökü yeniden btrfs varsayılan kökü.
+        <translation>Hazırlanan koşu-host rollback zaten tersine döndü - koşu kökü yeniden btrfs varsayılan kökü.
 
 Hiçbir şey beklemedi ve hiçbir şey değişmedi. Garle yeniden hatırlatma ve bayrağı temizlendi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24671"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Kiracı, yönetilemez bir sahne bulamadı; durgun yeniden hatırlatma ve bayrağı temizlendi. Snapshots çıktısını gözden geçirin ve Logs.</translation>
+        <translation>Kiracı, yönetilemez bir hazırlık bulamadı; durgun yeniden hatırlatma ve bayrağı temizlendi. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24674"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>ayrıcalıklı yardımcı, iptal etmek için sahnesiz koşu-host rollback bulamadı.
+        <translation>ayrıcalıklı yardımcı, iptal etmek için hazırlıksiz koşu-host rollback bulamadı.
 
 Hiçbir şey değişmedi ve durgun yeniden hatırlatma ve bayrağı temizlendi. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>

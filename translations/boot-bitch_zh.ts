@@ -8811,31 +8811,38 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>在已提交的目标%2上开始向快照%1进行事务性btrfs回滚。</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>快照 %1 已暂存为修复目标的下一个根。
+
+原根保留为回滚撤销点，启动栈已通过一致性核对。提升的根将在修复目标下次启动时生效——准备就绪后正常重启目标（恢复主机从不重启它）。</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22080"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>快照%1回滚未完成;缓存诊断和快照无效. 在下一次修复或重启之前,重新生成诊断并审查操作输出.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>/home 快照 %1 已暂存为运行中的主机的 /home，供下次重启使用。
+        <translation type="vanished">/home 快照 %1 已暂存为运行中的主机的 /home，供下次重启使用。
 
 之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。运行中的会话在您重启前继续提供当前的 /home。
 
 可随时在快照选项卡中撤销 /home 回滚（取消）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>/home 快照 %1 已暂存为修复目标的 /home，供其下次启动使用。
+        <translation type="vanished">/home 快照 %1 已暂存为修复目标的 /home，供其下次启动使用。
 
 之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。提升的 /home 在修复目标下次启动时生效——准备就绪后正常重启目标（恢复主机从不重启它）。
 
@@ -11890,7 +11897,7 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>运行主机回滚至%1已经上演,并在下一次重启时生效.</translation>
+        <translation>运行主机回滚至%1已经暂存,并在下一次重启时生效.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11908,7 +11915,7 @@ No snapshot or target file was modified.</source>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>滚回再次保留了当前运行的根作为新的 @rollback-before-* 备份,并替换了已上演的快照. 较早阶段的根仍然留在磁盘上,但不再是记录的撤销点。
+        <translation>滚回再次保留了当前运行的根作为新的 @rollback-before-* 备份,并替换了已暂存的快照. 较早阶段的根仍然留在磁盘上,但不再是记录的撤销点。
 
 只有在您打算替换阶段回滚时才继续 。</translation>
     </message>
@@ -11945,14 +11952,13 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
-        <translation>Snapshot %1作为运行的主机的下一个根进行上演.</translation>
+        <translation>Snapshot %1作为运行的主机的下一个根进行暂存.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>需要重启——运行中的主机会在下一次重启后开始快照%1. 上一个根被保留为 @ rollback-before- * 撤消点, 启动堆栈通过调节 。
+        <translation type="vanished">需要重启——运行中的主机会在下一次重启后开始快照%1. 上一个根被保留为 @ rollback-before- * 撤消点, 启动堆栈通过调节 。
 
 使用Reboot Now立即重启,或Late继续手动运行和重启.</translation>
     </message>
@@ -13253,6 +13259,32 @@ Review the Logs for the outcome.</source>
         <translation>/home 快照回滚已暂存</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home 快照 %1 已暂存为运行中主机的 /home，将在下次重启时生效。
+
+原 /home 子卷保留为 home 回滚撤销点；在重启之前，当前会话继续提供当前的 /home。
+
+可随时在快照标签页取消暂存 home 回滚（取消）。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home 快照 %1 已暂存为修复目标的 /home，将在其下次启动时生效。
+
+原 /home 子卷保留为 home 回滚撤销点。提升的 /home 将在修复目标下次启动时生效——准备就绪后正常重启目标（恢复主机从不重启它）。
+
+可随时在快照标签页取消暂存 home 回滚（取消）。</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
         <source>Home snapshot %1 rollback was declined at the confirmation prompt; nothing was changed.</source>
         <translation>/home 快照 %1 的回滚在确认提示处被拒绝；未做任何更改。</translation>
@@ -13371,6 +13403,15 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>所选目标的 /home 快照创建不可用。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>需要重启——运行中的主机将在下次重启后启动快照 %1。原根保留为回滚撤销点，启动栈已通过一致性核对。
+
+使用「立即重启」立即重启，或使用「稍后」继续工作并手动重启。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Review the Logs for the outcome.</source>
         <translation>需要重启 — 运行中的主机将在下次重启后启动 %1。当前根保留为 @rollback-before-* 撤销点。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>/home 快照回滚已暂存——回滚后的 /home 快照将在下次重启时生效。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。</translation>
+        <translation type="vanished">/home 快照回滚已暂存——回滚后的 /home 快照将在下次重启时生效。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">快照回滚阶段——修理目标在下次启动时会开始快照%1. 前一个根被保存为一个时间标记的回滚取消点;在准备就绪时正常重启动目标(恢复主机从不重跳).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>/home 快照回滚已暂存——修复目标将在下次启动时把 home 快照 %1 作为 /home 启动。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。</translation>
+        <translation type="vanished">/home 快照回滚已暂存——修复目标将在下次启动时把 home 快照 %1 作为 /home 启动。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -16626,11 +16665,10 @@ Linux 根: %2
         <translation>未作改动</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snapshot %1作为修复目标的下一个根进行上演.
+        <translation type="vanished">Snapshot %1作为修复目标的下一个根进行上演.
 
 上一个根被保留为时间标注的回滚取消点,启动堆栈通过调节. 推进的根在修理目标下次启动时生效——在准备就绪时正常地重启目标(恢复主机从不重弹).</translation>
     </message>
@@ -16725,6 +16763,16 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>暂存回滚已被撤销 — 运行中的根再次成为 Btrfs 默认根，因此没有待处理事项。点击“取消”可清除这条过时的提醒。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Home 快照回滚已暂存——回滚后的 /home 快照将在下次重启时生效（原 /home 子卷保留为撤销点）。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Home 快照回滚已暂存——修复目标将在下次启动时将 home 快照 %1 作为 /home 启动（原 /home 子卷保留为撤销点）。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>

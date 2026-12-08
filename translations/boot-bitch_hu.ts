@@ -4467,7 +4467,7 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>KRITIKUS: nem tudta újra bizonyítani a beállított állam után sikertelen színpadon.</translation>
+        <translation>KRITIKUS: nem tudta újra bizonyítani a beállított állam után sikertelen előkészítve.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
@@ -5446,7 +5446,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Az otthoni visszaállítás a színpad nélküli helyreállítás sikertelen validálás; újra-támogatása a rendezett hazai állam.</translation>
+        <translation>Az otthoni visszaállítás a visszavont helyreállítás sikertelen validálás; újra-támogatása a rendezett hazai állam.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
@@ -8772,26 +8772,24 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
         <translation>a %1 pillanatfelvétel nem fejeződött be; a tárolt diagnosztika és a pillanatfelvétel érvénytelenné vált. Regenerálja diagnosztika és vizsgálja felül a művelet kimenetét, mielőtt a következő javítás vagy újraindítás.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>A home Snapshot %1 elő van készítve a futó gazdagép /home-jaként a következő újraindításhoz.
+        <translation type="vanished">A home Snapshot %1 elő van készítve a futó gazdagép /home-jaként a következő újraindításhoz.
 
 Az előző /home subvolume időbélyegzett visszavonási pontként maradt meg. A futó munkamenet az újraindításig tovább szolgálja az aktuális /home-ot.
 
 A /home visszaállítást bármikor visszavonhatja a Snapshots lapon (Mégse).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>A home Snapshot %1 elő van készítve a javítási cél /home-jaként a következő indításához.
+        <translation type="vanished">A home Snapshot %1 elő van készítve a javítási cél /home-jaként a következő indításához.
 
 Az előző /home subvolume időbélyegzett visszavonási pontként maradt meg. Az előléptetett /home akkor lép érvénybe, amikor a javítási cél legközelebb elindul — indítsa újra a célt szokásos módon, amikor kész (a helyreállító gazdagép soha nem indítja újra).
 
@@ -11904,11 +11902,10 @@ Csak akkor folytassa, ha ki akarja cserélni a beállított hátteret.</translat
         <translation>A Promóciós %1 a következő root.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Újraindítás szükséges - a futó host a következő újraindítás után elkezd fényképezni %1-et. Az előző gyökeret egy @ rollback-before - * undo point-ként tartották meg, és a boot stack átment a megbékélésen.
+        <translation type="vanished">Újraindítás szükséges - a futó host a következő újraindítás után elkezd fényképezni %1-et. Az előző gyökeret egy @ rollback-before - * undo point-ként tartották meg, és a boot stack átment a megbékélésen.
 
 Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuális újraindításhoz.</translation>
     </message>
@@ -13183,6 +13180,15 @@ Nem módosítottak pillanatképet vagy célfájlt.</translation>
         <translation>Inspect /home btrfs pillanatfelvétel %1</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>A Premier %1 a javítási cél következő gyökereként kerül megrendezésre.
+
+Az elõzõ gyökeret a visszafordítási pont és a bakancsköteg a kibékülés után őrzi meg. A támogatott gyökér akkor lép érvénybe, amikor a javítási cél a következő csizma - újraindítja a cél általában, ha készen áll (a helyreállítási host soha nem indul újra).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22104"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Tekerés vissza /home a pillanatfelvétel %1</translation>
@@ -13251,6 +13257,32 @@ Nézd át a naplót.</translation>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
         <translation>Otthoni pillanatfelvétel háttérkép megrendezett</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>A %1 házi pillanatfelvétel a következő újraindításhoz a futó /home-et jelenti.
+
+Az előző /home subvolume-et az otthoni visszafordítási pontként őrzik; a futó munkamenet az aktuális /home-et szolgálja, amíg újra nem indítja.
+
+A Snapshots fülről bármikor leállíthatja az otthoni visszafordítást (Törlés).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Házi pillanatfelvétel %1-et a javítási cél /home a következő boot.
+
+Az előző /home subvolume lesz a visszafordító pont. A támogatott /home akkor lép életbe, amikor a javítási cél a következő csizma - újraindítja a cél általában, ha készen áll (a helyreállítási host soha nem indítja újra).
+
+A Snapshots fülről bármikor leállíthatja az otthoni visszafordítást (Törlés).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Nézd át a naplót.</translation>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>A /home pillanatfelvétel nem érhető el a kiválasztott célhoz.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Újraindítás szükséges - a futó host a következő újraindítás után elkezd fényképezni %1-et. Az elõzõ gyökeret a visszafordítási pont és a bakancsköteg a kibékülés után őrzi meg.
+
+Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuális újraindításhoz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Nézd át a naplót.</translation>
         <translation>Újraindítás szükséges — a futó host a következő újraindítás után indítja el a(z) %1 elemet. Az aktuális gyökér @rollback-before-* visszavonási pontként marad meg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Snapshot-visszaállítás a /home számára előkészítve — a visszaállított /home Snapshot a következő újraindításkor lép érvénybe. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.</translation>
+        <translation type="vanished">Snapshot-visszaállítás a /home számára előkészítve — a visszaállított /home Snapshot a következő újraindításkor lép érvénybe. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Nézd át a naplót.</translation>
         <translation type="vanished">Prevention roll back színpadi - a javítási cél elkezd pillanatfelvétel %1, amikor a következő csizma. Az előző gyökér megőrzi, mint egy időbélyegző visszafordítási pont; újraindítja a cél általában, ha kész (a helyreállítási host soha nem indítja újra).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Snapshot-visszaállítás a /home számára előkészítve — a javítási cél a home Snapshotot %1 /home-ként indítja el a következő indításkor. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.</translation>
+        <translation type="vanished">Snapshot-visszaállítás a /home számára előkészítve — a javítási cél a home Snapshotot %1 /home-ként indítja el a következő indításkor. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -16626,11 +16665,10 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
         <translation>nem történt változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>A Premier %1 a javítási cél következő gyökereként kerül megrendezésre.
+        <translation type="vanished">A Premier %1 a javítási cél következő gyökereként kerül megrendezésre.
 
 Az előző gyökér maradt, mint egy időbélyegző visszafordítási pont, és a boot stack ment megbékélés. A támogatott gyökér akkor lép érvénybe, amikor a javítási cél a következő csizma - újraindítja a cél általában, ha készen áll (a helyreállítási host soha nem indul újra).</translation>
     </message>
@@ -16725,6 +16763,16 @@ Az előző gyökér maradt, mint egy időbélyegző visszafordítási pont, és 
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Staged roll back már fordított - a futó gyökér a btrfs alapértelmezett gyökér újra, így semmi sincs függőben. A lemondás törli ezt az üres emlékeztetőt.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Házi pillanatfelvétel tekercs beállított - a roll-back /home pillanatfelvétel érvénybe lép a következő újraindítás (az előző /home subvolume marad vissza pontot).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Otthoni pillanatfelvétel visszaállítás beállított - a javítási cél elkezd otthon pillanatfelvétel %1 mint /home a következő boot (az előző /home subvolume marad vissza).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>

@@ -21986,7 +21986,7 @@ void MainWindow::rollbackSelectedSnapshot()
         // machinery names it <root>-rollback-before-<stamp>, so the
         // "@rollback-before-*" hardcode is wrong on any non-@ layout such as
         // the stock anaconda subvol=root).
-        runOkDialog(this, tr("Snapshot rollback staged"), tr("Snapshot %1 is staged as the repair target's next root.\n\nThe previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).")
+        runOkDialog(this, tr("Snapshot rollback staged"), tr("Snapshot %1 is staged as the repair target's next root.\n\nThe previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).")
                                      .arg(snapshotId), QString(), QMessageBox::Information);
         return;
     }
@@ -22190,9 +22190,9 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
         finalizeSnapshotRollbackDialog(planDialog, tr(
             "Home snapshot rollback staged. Review the output, then close this window."));
         if (m_hostMaintenanceMode) {
-            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the running host's /home for the next reboot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).").arg(snapshotId), QString(), QMessageBox::Information);
+            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the running host's /home for the next reboot.\n\nThe previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).").arg(snapshotId), QString(), QMessageBox::Information);
         } else {
-            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).").arg(snapshotId), QString(), QMessageBox::Information);
+            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).").arg(snapshotId), QString(), QMessageBox::Information);
         }
         return;
     }
@@ -23016,7 +23016,7 @@ void MainWindow::rollbackHostSnapshot(const QString &snapshotId)
         success.setWindowTitle(tr("Running-host rollback staged"));
         success.setText(tr("Snapshot %1 is staged as the running host's next root.").arg(snapshotId));
         success.setInformativeText(tr(
-            "Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.\n\n"
+            "Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.\n\n"
             "Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.").arg(snapshotId));
         QPushButton *rebootNow = success.addButton(tr("Reboot Now"), QMessageBox::AcceptRole);
         QPushButton *later = success.addButton(tr("Later"), QMessageBox::RejectRole);
@@ -24235,7 +24235,7 @@ void MainWindow::updateHostRebootBanner()
             // banner (its own meaning, beside the home Cancel un-stage) —
             // never the Repair-tab generalized line.
             homeRollbackPending = true;
-            rollbackLines << tr("Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.");
+            rollbackLines << tr("Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).");
         } else {
             repairLines << tr("Reboot required for %1: %2")
                               .arg(rebootRepairLabel(entry.key), entry.detail);
@@ -24356,7 +24356,7 @@ void MainWindow::updateTargetRollbackBanner()
                      .arg(m_targetRollbackSnapshotId);
     }
     if (m_targetHomeRollbackStaged) {
-        lines << tr("Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.")
+        lines << tr("Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).")
                      .arg(m_targetHomeRollbackSnapshotId);
     }
     m_targetRollbackBannerLabel->setText(lines.join(QLatin1Char('\n')));

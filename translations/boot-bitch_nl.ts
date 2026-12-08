@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Het is de actief opgevoerde rollback snapshot</translation>
+        <translation>Het is de actief klaargezete rollback snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4351,12 +4351,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4218"/>
         <source>CRITICAL: could not move the failed host rollback candidate out of @; refusing to promote the preserved root.</source>
-        <translation>CRITISCH: kon de mislukte host rollback kandidaat niet verplaatsen uit @; weigeren om de bewaard gebleven wortel te promoten.</translation>
+        <translation>CRITISCH: kon de mislukte host rollback kandidaat niet verplaatsen uit @; weigeren om de bewaard gebleven root te promoten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4219"/>
         <source>CRITICAL: could not move the nested @/.snapshots child back into the preserved root.</source>
-        <translation>CRITISCH: kon het geneste @/.snapshots-kind niet terugzetten naar de bewaard gebleven wortel.</translation>
+        <translation>CRITISCH: kon het geneste @/.snapshots-kind niet terugzetten naar de bewaard gebleven root.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
@@ -4415,17 +4415,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4230"/>
         <source>Migrating nested @/.snapshots child subvolume into the promoted root.</source>
-        <translation>Migreren geneste @/.snapshots kind subvolume in de gepromoveerde wortel.</translation>
+        <translation>Migreren geneste @/.snapshots kind subvolume in de gepromoveerde root.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Staged state: het opnieuw bewaren van de draaiende %1 root als %2 en het verplaatsen van de eerder opgevoerde root opzij (het blijft op de schijf, niet langer het opgenomen undo punt).</translation>
+        <translation>Staged state: het opnieuw bewaren van de draaiende %1 root als %2 en het verplaatsen van de eerder klaargezete root opzij (het blijft op de schijf, niet langer het opgenomen undo punt).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL VOLLEDIG: de geënsceneerde %1 root was un-staged; de volgende reboot start de originele root.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL VOLLEDIG: de klaargezete %1 root was niet klaargezet; de volgende reboot start de originele root.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
@@ -4440,23 +4440,23 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Er werd geen geënsceneerde running-host rollback gedetecteerd; er werd niets veranderd.</translation>
+        <translation>Er werd geen klaargezete running-host rollback gedetecteerd; er werd niets veranderd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Running-host rollback annuleerplan: de bewaarde %1 root zal worden hersteld als de standaard %2 root; de geënsceneerde root wordt bewaard onder een getimede -failed- staging naam.</translation>
+        <translation>Running-host rollback annuleerplan: de bewaarde %1 root zal worden hersteld als de standaard %2 root; de klaargezete root wordt bewaard onder een getimede -failed- staging naam.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
         <source>HOST ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>HOST ROLLBACK CANCEL HRecoverY: het opnieuw bevorderen van de geënsceneerde wortel.</translation>
+        <translation>HOST ROLLBACK CANCEL HRecoverY: het opnieuw bevorderen van de klaargezete root.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>De un-stage is mislukt; de geënsceneerde root wordt automatisch opnieuw gepromoveerd.</translation>
+        <translation>De un-stage is mislukt; de klaargezete root wordt automatisch opnieuw gepromoveerd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4467,19 +4467,19 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>CRITISCH: kon de geënsceneerde toestand niet herstellen na een mislukte un-stage.</translation>
+        <translation>CRITISCH: kon de klaargezete toestand niet herstellen na een mislukte un-stage.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: de geënsceneerde %1 root werd opnieuw gepromoveerd als standaard; de geënsceneerde rollback blijft in werking.</translation>
+        <translation>PASS: de klaargezete %1 root werd opnieuw gepromoveerd als standaard; de klaargezete rollback blijft in werking.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: de bewaarde pre-rollback root en de boot stack zijn hersteld; de geënsceneerde rollback wordt geannuleerd. Staged root behouden als %1.</translation>
+        <translation>PASS: de bewaarde pre-rollback root en de boot stack zijn hersteld; de klaargezete rollback wordt geannuleerd. Staged root behouden als %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4489,7 +4489,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLBACK CANCEL VOLLEDIG: de geënsceneerde %1 root was un-staged; het repareren doel start de oorspronkelijke root de volgende keer dat het boot.</translation>
+        <translation>TARGET ROLLBACK CANCEL VOLLEDIG: de klaargezete %1 root was niet klaargezet; het repareren doel start de oorspronkelijke root de volgende keer dat het boot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
@@ -4504,7 +4504,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
-        <translation>Er werd geen geënsceneerde repareer-target rollback gedetecteerd; er werd niets veranderd.</translation>
+        <translation>Er werd geen klaargezete repareer-target rollback gedetecteerd; er werd niets veranderd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>
@@ -4524,12 +4524,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Repair-target rollback cancel plan: de bewaarde %1 root zal worden hersteld als de standaard %2 root; de geënsceneerde root wordt bewaard onder een getimestampte -failed- staging naam.</translation>
+        <translation>Repair-target rollback cancel plan: de bewaarde %1 root zal worden hersteld als de standaard %2 root; de klaargezete root wordt bewaard onder een getimestampte -failed- staging naam.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
         <source>TARGET ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>TARGET ROLLBACK CANCEL RECOVERY: het opnieuw bevorderen van de geënsceneerde root.</translation>
+        <translation>TARGET ROLLBACK CANCEL RECOVERY: het opnieuw bevorderen van de klaargezete root.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
@@ -4560,7 +4560,7 @@
         <location filename="../src/MainWindow.cpp" line="4268"/>
         <location filename="../src/MainWindow.cpp" line="4424"/>
         <source>CRITICAL: preserved root %1 is missing; refusing to move the active rollback candidate.</source>
-        <translation>KRITISCH: bewaard gebleven wortel %1 ontbreekt; weigert de actieve rollback kandidaat te verplaatsen.</translation>
+        <translation>KRITISCH: bewaard gebleven root %1 ontbreekt; weigert de actieve rollback kandidaat te verplaatsen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4269"/>
@@ -5146,12 +5146,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4394"/>
         <source>CRITICAL: could not move failed rollback candidate out of @; refusing to promote the preserved root.</source>
-        <translation>CRITISCH: kon niet verplaatsen mislukte terugrol kandidaat uit @; weigeren om de bewaard gebleven wortel te promoten.</translation>
+        <translation>CRITISCH: kon niet verplaatsen mislukte terugrol kandidaat uit @; weigeren om de bewaard gebleven root te promoten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4395"/>
         <source>CRITICAL: could not move the nested .snapshots child back into the preserved root.</source>
-        <translation>CRITISCH: kon het geneste .snapshots kind niet terug naar de bewaard gebleven wortel verplaatsen.</translation>
+        <translation>CRITISCH: kon het geneste .snapshots kind niet terug naar de bewaard gebleven root verplaatsen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4396"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>WAARSCHUWING: de geënsceneerde rollback candidate %1 kon niet worden verwijderd; het blijft onder de erkende -new- staging naam, die snapshot ontdekking nooit adopteert als een root.</translation>
+        <translation>WAARSCHUWING: de klaargezete rollback candidate %1 kon niet worden verwijderd; het blijft onder de erkende -new- staging naam, die snapshot ontdekking nooit adopteert als een root.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5236,7 +5236,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4414"/>
         <source>Migrating nested %1/.snapshots child subvolume into the promoted root.</source>
-        <translation>Het migreren van geneste %1/.snapshots kind subvolume in de bevorderde wortel.</translation>
+        <translation>Het migreren van geneste %1/.snapshots kind subvolume in de bevorderde root.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4415"/>
@@ -5316,7 +5316,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4432"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
-        <translation>/home insluiting OPTED IN: de afzonderlijke /home subvolume %1 rolt terug met de wortel (volledige restore semantiek; de huidige subvolume wordt bewaard als een ongedaan punt).</translation>
+        <translation>/home insluiting OPTED IN: de afzonderlijke /home subvolume %1 rolt terug met de root (volledige restore semantiek; de huidige subvolume wordt bewaard als een ongedaan punt).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4433"/>
@@ -5421,17 +5421,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Home rollback annuleerplan: de bewaard gebleven home %1 keert terug als de thuis subvolume %2; de geënsceneerde home wordt behouden onder een timestamped -failed- staging naam.</translation>
+        <translation>Home rollback annuleerplan: de bewaard gebleven home %1 keert terug als de thuis subvolume %2; de klaargezete home wordt behouden onder een timestamped -failed- staging naam.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>HOME ROLLBACK CANCEL SKIPPED: de bevestiging werd geweigerd of verlopen; de geënsceneerde home rollback blijft van kracht.</translation>
+        <translation>HOME ROLLBACK CANCEL SKIPPED: de bevestiging werd geweigerd of verlopen; de klaargezete home rollback blijft van kracht.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>HOME ROLLBACK GEANNULEERD: het bewaard gebleven huis subvolume %1 is hersteld; de geënsceneerde thuisrollback zal NIET van kracht worden.</translation>
+        <translation>HOME ROLLBACK GEANNULEERD: het bewaard gebleven huis subvolume %1 is hersteld; de klaargezete thuisrollback zal NIET van kracht worden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
@@ -5441,22 +5441,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>Er werd geen geënsceneerde rollback gevonden; er werd niets veranderd.</translation>
+        <translation>Er werd geen klaargezete rollback gevonden; er werd niets veranderd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>De home rollback un-stage herstel mislukte validatie; re-promoting van de geënsceneerde thuisstaat.</translation>
+        <translation>De home rollback un-stage herstel mislukte validatie; re-promoting van de klaargezete thuisstaat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>HOME ROLLBACK CANCEL RESTAGE: het opnieuw promoten van het opgevoerde huis subvolume zodat de opgevoerde rollback staat.</translation>
+        <translation>HOME ROLLBACK CANCEL RESTAGE: het opnieuw promoten van het klaargezete huis subvolume zodat de klaargezete rollback staat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: de geënsceneerde thuis subvolume %1 wordt opnieuw gepromoveerd; de geënsceneerde thuisrollback stands.</translation>
+        <translation>PASS: de klaargezete thuis subvolume %1 wordt opnieuw gepromoveerd; de klaargezete thuisrollback stands.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5486,7 +5486,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4473"/>
         <source>The selected repair target root (%1) is damaged or missing /etc/os-release. A snapshot rollback is required — open the Snapshots tab and roll back to a recent snapshot.</source>
-        <translation>De geselecteerde reparatiedoelwortel (%1) is beschadigd of ontbreekt /etc/os-release. Een snapshot-rollback is vereist.Open het tabblad Snapshots en rol terug naar een recente snapshot.</translation>
+        <translation>De geselecteerde reparatiedoelroot (%1) is beschadigd of ontbreekt /etc/os-release. Een snapshot-rollback is vereist.Open het tabblad Snapshots en rol terug naar een recente snapshot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4474"/>
@@ -5711,17 +5711,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Snapshot %1 kan niet worden verwijderd: het is de actief opgevoerde rollback snapshot</translation>
+        <translation>Snapshot %1 kan niet worden verwijderd: het is de actief klaargezete rollback snapshot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>Er bestaat een geënsceneerde rollback-status, maar de bron snapshot-id kon niet worden opgelost; de geënsceneerde snapshot is niet beschermd tegen deze verwijdering.</translation>
+        <translation>Er bestaat een klaargezete rollback-status, maar de bron snapshot-id kon niet worden opgelost; de klaargezete snapshot is niet beschermd tegen deze verwijdering.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>De geënsceneerde rollback voltooid maar de bron snapshot record kon niet worden aangehouden; de geënsceneerde snapshot is niet beschermd tegen verwijdering totdat het record is geschreven.</translation>
+        <translation>De klaargezete rollback voltooid maar de bron snapshot record kon niet worden aangehouden; de klaargezete snapshot is niet beschermd tegen verwijdering totdat het record is geschreven.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -5836,7 +5836,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4555"/>
         <source>CRITICAL: the detected root subvolume name is missing; refusing to restore the preserved root instead of guessing a name.</source>
-        <translation>CRITISCH: de gedetecteerde subvolumenaam ontbreekt; weigert de bewaard gebleven wortel te herstellen in plaats van een naam te raden.</translation>
+        <translation>CRITISCH: de gedetecteerde subvolumenaam ontbreekt; weigert de bewaard gebleven root te herstellen in plaats van een naam te raden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4556"/>
@@ -7543,12 +7543,12 @@ Je herordende weergave werd bewaard zodat je het opnieuw kunt proberen. Volledig
     <message>
         <location filename="../src/MainWindow.cpp" line="21101"/>
         <source>Resolve the staged target rollback state</source>
-        <translation>De geënsceneerde doel-rollback-status oplossen</translation>
+        <translation>De klaargezete doel-rollback-status oplossen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Opgelost de geënsceneerde reparatie-target rollback voor %1: snapshot %2 is geënsceneerd als de volgende root en de bewaarde undo punt is %3. De geënsceneerde banner en Annuleren zijn hersteld.</translation>
+        <translation>Opgelost de klaargezete reparatie-target rollback voor %1: snapshot %2 is klaargezet als de volgende root en de bewaarde undo punt is %3. De klaargezete banner en Annuleren zijn hersteld.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -7586,7 +7586,7 @@ Bekijk de Logs voor het resultaat.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21857"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
-        <translation>Snapshot %1 is al geënsceneerd voor het terugdraaien van het product.</translation>
+        <translation>Snapshot %1 is al klaargezet voor het terugdraaien van het product.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21871"/>
@@ -7693,7 +7693,7 @@ Bekijk de Logs voor het resultaat.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
-        <translation>Running-host rollback opgevoerd. Bekijk de uitvoer en sluit dit venster.</translation>
+        <translation>Running-host rollback klaargezet. Bekijk de uitvoer en sluit dit venster.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23041"/>
@@ -8663,12 +8663,12 @@ Gebruik Reboot Now om onmiddellijk opnieuw op te starten, of later om handmatig 
     <message>
         <location filename="../src/MainWindow.cpp" line="20233"/>
         <source>Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.</source>
-        <translation>Valideer een /home rollback plan, wissel de /home subvolume naar de geselecteerde home snapshot, en podium het voor de volgende reboot. De opstart stack en de wortel worden nooit aangeraakt.</translation>
+        <translation>Valideer een /home rollback plan, wissel de /home subvolume naar de geselecteerde home snapshot, en podium het voor de volgende reboot. De opstart stack en de root worden nooit aangeraakt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20234"/>
         <source>Validate a /home rollback plan and swap the repair target&apos;s /home subvolume to the selected home snapshot. The boot stack and the root are never touched.</source>
-        <translation>Valideer een /home rollback-plan en wissel /home subvolume van het reparatiedoel om naar de geselecteerde home snapshot. De opstart stack en de wortel worden nooit aangeraakt.</translation>
+        <translation>Valideer een /home rollback-plan en wissel /home subvolume van het reparatiedoel om naar de geselecteerde home snapshot. De opstart stack en de root worden nooit aangeraakt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20263"/>
@@ -8811,31 +8811,38 @@ Gebruik Reboot Now om onmiddellijk opnieuw op te starten, of later om handmatig 
         <translation>Start transactie btrfs rollback naar snapshot %1 op vastgelegd doel %2.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Snapshot %1 is klaargezet als de volgende root van het reparatiedoel.
+
+De vorige root blijft bewaard als het rollback-ongedaanmaakpunt en de boot-stack heeft de afstemming doorstaan. De geactiveerde root wordt van kracht wanneer het reparatiedoel de volgende keer opstart — herstart het doel normaal wanneer het klaar is (de herstelhost herstart het nooit).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22080"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>snapshot %1 rollback niet voltooid; gecachede diagnostiek en snapshots werden ongeldig gemaakt. Regenereer diagnostics en bekijk de werking output voor de volgende reparatie of reboot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home-Snapshot %1 is klaargezet als /home van de draaiende host voor de volgende herstart.
+        <translation type="vanished">Home-Snapshot %1 is klaargezet als /home van de draaiende host voor de volgende herstart.
 
 Het vorige /home-subvolume werd bewaard als tijdgestempeld ongedaanmaakpunt. De draaiende sessie blijft de huidige /home aanbieden totdat u herstart.
 
 Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Annuleren).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home-Snapshot %1 is klaargezet als /home van het reparatiedoel voor de volgende keer opstarten.
+        <translation type="vanished">Home-Snapshot %1 is klaargezet als /home van het reparatiedoel voor de volgende keer opstarten.
 
 Het vorige /home-subvolume werd bewaard als tijdgestempeld ongedaanmaakpunt. De gepromoveerde /home wordt van kracht wanneer het reparatiedoel de volgende keer opstart — herstart het doel normaal wanneer het klaar is (de herstelhost herstart het nooit).
 
@@ -8915,7 +8922,7 @@ Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Ann
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>Het starten van de host-reboot was niet gepland; de geënsceneerde terugrol en de herinnering blijven van kracht.</translation>
+        <translation>Het starten van de host-reboot was niet gepland; de klaargezete terugrol en de herinnering blijven van kracht.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -10229,7 +10236,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>Herstartherinnering verborgen; de running-host rollback blijft opgevoerd totdat de host opnieuw wordt opgestart.</translation>
+        <translation>Herstartherinnering verborgen; de running-host rollback blijft klaargezet totdat de host opnieuw wordt opgestart.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11885,12 +11892,12 @@ Geen snapshot of doelbestand is gewijzigd.</translation>
         <location filename="../src/MainWindow.cpp" line="21856"/>
         <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rollback already staged</source>
-        <translation>Terugrollen is al opgevoerd</translation>
+        <translation>Terugrollen is al klaargezet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>Een running-host rollback naar %1 is al opgevoerd en heeft effect op de volgende reboot.</translation>
+        <translation>Een running-host rollback naar %1 is al klaargezet en heeft effect op de volgende reboot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11908,9 +11915,9 @@ Geen snapshot of doelbestand is gewijzigd.</translation>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Terugrollen behoudt de huidige root als een nieuwe @rollback-before-* back-up en vervangt de geënsceneerde snapshot. De eerder geënsceneerde root blijft op schijf maar is niet langer het opgenomen undo punt.
+        <translation>Terugrollen behoudt de huidige root als een nieuwe @rollback-before-* back-up en vervangt de klaargezete snapshot. De eerder klaargezete root blijft op schijf maar is niet langer het opgenomen undo punt.
 
-Doorgaan alleen als u van plan bent om de geënsceneerde terugrol te vervangen.</translation>
+Doorgaan alleen als u van plan bent om de klaargezete terugrol te vervangen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
@@ -11940,19 +11947,18 @@ Doorgaan alleen als u van plan bent om de geënsceneerde terugrol te vervangen.<
     <message>
         <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Running-host rollback staged</source>
-        <translation>Running-host rollback geënsceneerd</translation>
+        <translation>Running-host rollback klaargezet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
-        <translation>Snapshot %1 wordt opgevoerd als de volgende root van de lopende host.</translation>
+        <translation>Snapshot %1 wordt klaargezet als de volgende root van de lopende host.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Opnieuw opstarten vereist — de draaiende host start snapshot %1 na de volgende herstart. De vorige root werd behouden als een @rollback-before-* ongedaanmaakpunt en de bootstack doorstond de afstemming.
+        <translation type="vanished">Opnieuw opstarten vereist — de draaiende host start snapshot %1 na de volgende herstart. De vorige root werd behouden als een @rollback-before-* ongedaanmaakpunt en de bootstack doorstond de afstemming.
 
 Gebruik Nu opnieuw opstarten om direct te herstarten, of Later om door te werken en handmatig te herstarten.</translation>
     </message>
@@ -11989,7 +11995,7 @@ De helper uitvoer draagt HOST ROLLBACK RECOVERY en elke kritische lijnen letterl
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
-        <translation>De roll-back snapshot is al opgevoerd en treedt in werking op de volgende boot. Herstarten tekent nu alle gebruikers en sluit niet opgeslagen werk.
+        <translation>De roll-back snapshot is al klaargezet en treedt in werking op de volgende boot. Herstarten tekent nu alle gebruikers en sluit niet opgeslagen werk.
 
 De host herstart alleen na deze aparte bevestiging.</translation>
     </message>
@@ -12017,7 +12023,7 @@ De host herstart alleen na deze aparte bevestiging.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>De lopende host heeft geen reboot gepland. De geënsceneerde terugrol en de herinnering blijven van kracht.</translation>
+        <translation>De lopende host heeft geen reboot gepland. De klaargezete terugrol en de herinnering blijven van kracht.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -12782,7 +12788,7 @@ Bronnen:
     <message>
         <location filename="../src/MainWindow.cpp" line="21979"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Snapshot rollback opgevoerd. Bekijk de uitvoer en sluit dit venster.</translation>
+        <translation>Snapshot rollback klaargezet. Bekijk de uitvoer en sluit dit venster.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10869"/>
@@ -13244,13 +13250,39 @@ Bekijk de Logs voor het resultaat.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22190"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Home snapshot rollback opgevoerd. Bekijk de uitvoer en sluit dit venster.</translation>
+        <translation>Home snapshot rollback klaargezet. Bekijk de uitvoer en sluit dit venster.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
-        <translation>Home snapshot rollback opgevoerd</translation>
+        <translation>Home snapshot rollback klaargezet</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home-snapshot %1 is klaargezet als /home van de draaiende host voor de volgende herstart.
+
+Het vorige /home-subvolume blijft bewaard als het home-rollback-ongedaanmaakpunt; de draaiende sessie blijft de huidige /home aanbieden totdat u opnieuw opstart.
+
+Hef de home-rollback op elk moment op via het tabblad Snapshots (Annuleren).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home-snapshot %1 is klaargezet als /home van het reparatiedoel voor zijn volgende opstart.
+
+Het vorige /home-subvolume blijft bewaard als het home-rollback-ongedaanmaakpunt. De geactiveerde /home wordt van kracht wanneer het reparatiedoel de volgende keer opstart — herstart het doel normaal wanneer het klaar is (de herstelhost herstart het nooit).
+
+Hef de home-rollback op elk moment op via het tabblad Snapshots (Annuleren).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Bekijk de Logs voor het resultaat.</translation>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home snapshot aanmaken is niet beschikbaar voor het geselecteerde doel.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Opnieuw opstarten vereist — de draaiende host start snapshot %1 na de volgende herstart. De vorige root blijft bewaard als het rollback-ongedaanmaakpunt en de boot-stack heeft de afstemming doorstaan.
+
+Gebruik Nu herstarten om onmiddellijk opnieuw op te starten, of Later om door te werken en handmatig opnieuw op te starten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Bekijk de Logs voor het resultaat.</translation>
         <translation>Opnieuw opstarten vereist — de draaiende host start %1 na de volgende herstart. De huidige root blijft behouden als een @rollback-before-* ongedaanmaakpunt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Snapshot-terugdraaiing van /home klaargezet — de teruggedraaide /home-Snapshot wordt van kracht bij de volgende herstart. Het vorige /home-subvolume blijft bewaard als tijdgestempeld ongedaanmaakpunt.</translation>
+        <translation type="vanished">Snapshot-terugdraaiing van /home klaargezet — de teruggedraaide /home-Snapshot wordt van kracht bij de volgende herstart. Het vorige /home-subvolume blijft bewaard als tijdgestempeld ongedaanmaakpunt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Bekijk de Logs voor het resultaat.</translation>
         <translation type="vanished">Snapshot rollback geënsceneerd de reparatie doel zal beginnen snapshot %1 wanneer het volgende laarzen. De vorige root wordt bewaard als een &quot;timestamped rollback undo point&quot;; herstart het doel normaal wanneer het klaar is (de recovery host herstart het nooit).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>Snapshot-terugdraaiing van /home klaargezet — het reparatiedoel start home-Snapshot %1 als /home bij de volgende keer opstarten. Het vorige /home-subvolume blijft bewaard als tijdgestempeld ongedaanmaakpunt.</translation>
+        <translation type="vanished">Snapshot-terugdraaiing van /home klaargezet — het reparatiedoel start home-Snapshot %1 als /home bij de volgende keer opstarten. Het vorige /home-subvolume blijft bewaard als tijdgestempeld ongedaanmaakpunt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13588,22 +13627,22 @@ De host herstart alleen na deze aparte bevestiging.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>Annuleren van de geënsceneerde running-host rollback</translation>
+        <translation>Annuleren van de klaargezete running-host rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>De geënsceneerde running-host rollback wordt niet gestaged: de bewaarde pre-rollback root wordt hersteld als de standaard root en de opstart stack wordt opnieuw samengevoegd.</translation>
+        <translation>De klaargezete running-host rollback wordt niet gestaged: de bewaarde pre-rollback root wordt hersteld als de standaard root en de opstart stack wordt opnieuw samengevoegd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
         <source>Cancel the staged running-host rollback</source>
-        <translation>Annuleer de geënsceneerde running-host rollback</translation>
+        <translation>Annuleer de klaargezete running-host rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>De geënsceneerde running-host rollback was un-staged: de bewaarde pre-rollback root is de standaard root weer, de reboot herinnering werd gewist en de snapshot inventaris werd opnieuw geladen.</translation>
+        <translation>De klaargezete running-host rollback was niet klaargezet: de bewaarde pre-rollback root is de standaard root weer, de reboot herinnering werd gewist en de snapshot inventaris werd opnieuw geladen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13621,9 +13660,9 @@ De host herstart alleen na deze aparte bevestiging.</translation>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>De geënsceneerde running-host rollback was niet gestaged.
+        <translation>De klaargezete running-host rollback was niet gestaged.
 
-De bewaard gebleven pre-rollback root werd hersteld als de standaard root en de boot stack passed verzoening; de volgende reboot start de ORIGINAL root. De geënsceneerde snapshot root blijft op schijf onder een getimede naam.</translation>
+De bewaard gebleven pre-rollback root werd hersteld als de standaard root en de boot stack passed verzoening; de volgende reboot start de ORIGINAL root. De klaargezete snapshot root blijft op schijf onder een getimede naam.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
@@ -13634,7 +13673,7 @@ De bewaard gebleven pre-rollback root werd hersteld als de standaard root en de 
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>Geen geënsceneerde terugrol gedetecteerd</translation>
+        <translation>Geen klaargezete terugrol gedetecteerd</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13644,7 +13683,7 @@ De bewaard gebleven pre-rollback root werd hersteld als de standaard root en de 
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>De running-host rollback annulering werd gestopt op uw verzoek voordat een wijziging; de geënsceneerde rollback blijft in werking.</translation>
+        <translation>De running-host rollback annulering werd gestopt op uw verzoek voordat een wijziging; de klaargezete rollback blijft in werking.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13654,7 +13693,7 @@ De bewaard gebleven pre-rollback root werd hersteld als de standaard root en de 
     <message>
         <location filename="../src/MainWindow.cpp" line="24714"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
-        <translation>De geënsceneerde running-host rollback kon niet worden geannuleerd; de snapshot inventaris werd herladen. Bekijk de uitvoer voor de volgende reparatie of herstart.</translation>
+        <translation>De klaargezete running-host rollback kon niet worden geannuleerd; de snapshot inventaris werd herladen. Bekijk de uitvoer voor de volgende reparatie of herstart.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24716"/>
@@ -13667,34 +13706,34 @@ De bewaard gebleven pre-rollback root werd hersteld als de standaard root en de 
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>De geënsceneerde running-host rollback kon niet worden geannuleerd en automatisch herstel kon niet worden bewezen. REBOET NIET totdat u de Snapshots output en Logs, en reparatie van de boot stack van een ander systeem indien nodig.
+        <translation>De klaargezete running-host rollback kon niet worden geannuleerd en automatisch herstel kon niet worden bewezen. REBOET NIET totdat u de Snapshots output en Logs, en reparatie van de boot stack van een ander systeem indien nodig.
 
 De helper uitvoer draagt HOST ROLLBACK CANCEL RECOVERY en elke kritische lijnen letterlijk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>De geënsceneerde running-host rollback kon niet worden geannuleerd. De helper meldt dat de geënsceneerde root automatisch opnieuw werd gepromoveerd; de geënsceneerde rollback blijft in werking. Bekijk de Snapshots output en Logs.</translation>
+        <translation>De klaargezete running-host rollback kon niet worden geannuleerd. De helper meldt dat de klaargezete root automatisch opnieuw werd gepromoveerd; de klaargezete rollback blijft in werking. Bekijk de Snapshots output en Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
         <source>Cancelling the staged target rollback</source>
-        <translation>Het geënsceneerde doel terugdraaien annuleren</translation>
+        <translation>Het klaargezete doel terugdraaien annuleren</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Verzoekt de geënsceneerde repareer-target rollback niet-staged te zijn: de bewaarde pre-rollback root wordt hersteld als de standaard root en de boot stack wordt opnieuw samengevoegd.</translation>
+        <translation>Verzoekt de klaargezete repareer-target rollback niet-staged te zijn: de bewaarde pre-rollback root wordt hersteld als de standaard root en de boot stack wordt opnieuw samengevoegd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
         <source>Cancel the staged target rollback</source>
-        <translation>Annuleer het geënsceneerde doel terugrollen</translation>
+        <translation>Annuleer het klaargezete doel terugrollen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>De geënsceneerde repareer-target rollback was niet gestaged: de bewaard gebleven pre-rollback root is de standaard root weer en de snapshot inventaris werd opnieuw geladen.</translation>
+        <translation>De klaargezete repareer-target rollback was niet gestaged: de bewaard gebleven pre-rollback root is de standaard root weer en de snapshot inventaris werd opnieuw geladen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13706,14 +13745,14 @@ De helper uitvoer draagt HOST ROLLBACK CANCEL RECOVERY en elke kritische lijnen 
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>De geënsceneerde reparatie-doel rollback was niet gestaged.
+        <translation>De klaargezete reparatie-doel rollback was niet gestaged.
 
-De bewaarde pre-rollback root werd hersteld als de standaard root en de boot stack passed combination; het reparatiedoel start de ORIGINAL root de volgende keer dat het boot. De geënsceneerde snapshot root blijft op schijf onder een getimede naam.</translation>
+De bewaarde pre-rollback root werd hersteld als de standaard root en de boot stack passed combination; het reparatiedoel start de ORIGINAL root de volgende keer dat het boot. De klaargezete snapshot root blijft op schijf onder een getimede naam.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>De geënsceneerde repareer-target rollback was al niet gestaged: de gerestaureerde originele root is de btrfs standaard root weer. Er werd niets veranderd en de oude geënsceneerde banner werd vrijgegeven.</translation>
+        <translation>De klaargezete repareer-target rollback was al niet gestaged: de gerestaureerde originele root is de btrfs standaard root weer. Er werd niets veranderd en de oude klaargezete banner werd vrijgegeven.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -13725,9 +13764,9 @@ De bewaarde pre-rollback root werd hersteld als de standaard root en de boot sta
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>De geënsceneerde repareer-target rollback was al teruggedraaid en de herstelde originele root is de btrfs standaard root weer.
+        <translation>De klaargezete repareer-target rollback was al teruggedraaid en de herstelde originele root is de btrfs standaard root weer.
 
-Er was niets aan de hand en er was niets veranderd. De oude geënsceneerde banner werd vrijgegeven.</translation>
+Er was niets aan de hand en er was niets veranderd. De oude klaargezete banner werd vrijgegeven.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
@@ -13737,16 +13776,16 @@ Er was niets aan de hand en er was niets veranderd. De oude geënsceneerde banne
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>De helper vond geen resolvable geënsceneerde reparatie-target rollback; de oude geënsceneerde banner werd gewist. Bekijk de Snapshots output en Logs.</translation>
+        <translation>De helper vond geen resolvable klaargezete reparatie-target rollback; de oude klaargezete banner werd gewist. Bekijk de Snapshots output en Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>De bevoorrechte helper vond geen geënsceneerde reparatie-doel rollback te annuleren.
+        <translation>De bevoorrechte helper vond geen klaargezete reparatie-doel rollback te annuleren.
 
-Er werd niets veranderd en de oude geënsceneerde banner werd vrijgegeven. Bekijk de Snapshots output en Logs.</translation>
+Er werd niets veranderd en de oude klaargezete banner werd vrijgegeven. Bekijk de Snapshots output en Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24885"/>
@@ -13766,56 +13805,56 @@ Er werd niets veranderd en de oude geënsceneerde banner werd vrijgegeven. Bekij
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>De geënsceneerde repareer-target rollback kon niet worden geannuleerd; de snapshot inventaris werd herladen. Bekijk de uitvoer voor de volgende reparatie.</translation>
+        <translation>De klaargezete repareer-target rollback kon niet worden geannuleerd; de snapshot inventaris werd herladen. Bekijk de uitvoer voor de volgende reparatie.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>De geënsceneerde reparatie-target terugrol kon niet worden geannuleerd en automatische herstel kon niet worden bewezen. Bekijk de Snapshots output en Logs, en repareer de boot stack van een ander systeem indien nodig.
+        <translation>De klaargezete reparatie-target terugrol kon niet worden geannuleerd en automatische herstel kon niet worden bewezen. Bekijk de Snapshots output en Logs, en repareer de boot stack van een ander systeem indien nodig.
 
 De helper uitvoer draagt ROLLBACK CANCEL RECOVERY en elke criticale lijnen letterlijk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>De geënsceneerde repareren-target kan niet worden geannuleerd. De helper meldt dat de geënsceneerde root automatisch opnieuw werd gepromoveerd; de geënsceneerde rollback blijft in werking. Bekijk de Snapshots output en Logs.</translation>
+        <translation>De klaargezete repareren-target kan niet worden geannuleerd. De helper meldt dat de klaargezete root automatisch opnieuw werd gepromoveerd; de klaargezete rollback blijft in werking. Bekijk de Snapshots output en Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>De geënsceneerde hardloophost /home rollback annuleren</translation>
+        <translation>De klaargezete hardloophost /home rollback annuleren</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>De geënsceneerde running-host /home rollback wordt niet gestaged: de bewaard gebleven pre-rollback subvolume keert terug als /home.</translation>
+        <translation>De klaargezete running-host /home rollback wordt niet gestaged: de bewaard gebleven pre-rollback subvolume keert terug als /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>Annuleer de geënsceneerde hardloophost /home rollback</translation>
+        <translation>Annuleer de klaargezete hardloophost /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>De geënsceneerde running-host /home rollback was al on-staged; er werd niets veranderd en de geënsceneerde herinnering werd gewist.</translation>
+        <translation>De klaargezete running-host /home rollback was al on-staged; er werd niets veranderd en de klaargezete herinnering werd gewist.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>De geënsceneerde running-host /home rollback un-stage werd geweigerd bij de bevestiging prompt; de enscenering blijft in werking.</translation>
+        <translation>De klaargezete running-host /home rollback un-stage werd geweigerd bij de bevestiging prompt; de enscenering blijft in werking.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
         <source>No staged running-host /home rollback was detected; nothing was changed.</source>
-        <translation>Er werd geen geënsceneerde running-host /home rollback gedetecteerd; er werd niets veranderd.</translation>
+        <translation>Er werd geen klaargezete running-host /home rollback gedetecteerd; er werd niets veranderd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25031"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>De geënsceneerde hardloophost /home rollback kon niet worden geannuleerd; bekijk de uitvoer van de operatie vóór de volgende reparatie of herstart.</translation>
+        <translation>De klaargezete hardloophost /home rollback kon niet worden geannuleerd; bekijk de uitvoer van de operatie vóór de volgende reparatie of herstart.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25037"/>
@@ -13826,37 +13865,37 @@ De helper uitvoer draagt ROLLBACK CANCEL RECOVERY en elke criticale lijnen lette
     <message>
         <location filename="../src/MainWindow.cpp" line="25038"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
-        <translation>De geënsceneerde hardloophost /home rollback kon niet worden geannuleerd. Bekijk de Snapshots output en Logs; de helper probeert de geënsceneerde /home status automatisch opnieuw te promoten.</translation>
+        <translation>De klaargezete hardloophost /home rollback kon niet worden geannuleerd. Bekijk de Snapshots output en Logs; de helper probeert de klaargezete /home status automatisch opnieuw te promoten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
         <source>Cancelling the staged target /home rollback</source>
-        <translation>Het geënsceneerde doel /home terugrollen annuleren</translation>
+        <translation>Het klaargezete doel /home terugrollen annuleren</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Het aanvragen van de geënsceneerde reparatie-target /home rollback worden niet-staged: de bewaard gebleven pre-rollback thuis subvolume keert terug als /home.</translation>
+        <translation>Het aanvragen van de klaargezete reparatie-target /home rollback worden niet-staged: de bewaard gebleven pre-rollback thuis subvolume keert terug als /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
         <source>Cancel the staged repair-target /home rollback</source>
-        <translation>Annuleer de geënsceneerde reparatie-doel /home rollback</translation>
+        <translation>Annuleer de klaargezete reparatie-doel /home rollback</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>De geënsceneerde reparatie-target /home rollback was al on-staged; er werd niets veranderd en de geënsceneerde herinnering werd gewist.</translation>
+        <translation>De klaargezete reparatie-target /home rollback was al on-staged; er werd niets veranderd en de klaargezete herinnering werd gewist.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>De geënsceneerde reparatie-doel /home rollback un-stage werd geweigerd bij de bevestiging prompt; de enscenering blijft van kracht.</translation>
+        <translation>De klaargezete reparatie-doel /home rollback un-stage werd geweigerd bij de bevestiging prompt; de enscenering blijft van kracht.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed.</source>
-        <translation>Er werd geen geënsceneerde reparatie-target /home rollback gedetecteerd; er werd niets veranderd.</translation>
+        <translation>Er werd geen klaargezete reparatie-target /home rollback gedetecteerd; er werd niets veranderd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
@@ -13875,7 +13914,7 @@ De helper uitvoer draagt HOME ROLLBACK CANCEL RECOVERY en elke kritische lijnen 
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>De geënsceneerde reparatie-doel /home rollback kon niet worden geannuleerd. De helper meldt dat de geënsceneerde /home staat automatisch opnieuw werd gepromoveerd; de geënsceneerde rollback blijft in werking. Bekijk de Snapshots output en Logs.</translation>
+        <translation>De klaargezete reparatie-doel /home rollback kon niet worden geannuleerd. De helper meldt dat de klaargezete /home staat automatisch opnieuw werd gepromoveerd; de klaargezete rollback blijft in werking. Bekijk de Snapshots output en Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16626,11 +16665,10 @@ De running host wordt onafhankelijk opnieuw gecontroleerd en geweigerd door de b
         <translation>er zijn geen wijzigingen aangebracht</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snapshot %1 wordt opgevoerd als de volgende root van het reparatiedoel.
+        <translation type="vanished">Snapshot %1 wordt opgevoerd als de volgende root van het reparatiedoel.
 
 De vorige root werd behouden als een timestamped rollback undo point en de boot stack voorbij verzoening. De gepromoveerde root wordt van kracht wanneer de reparatie doel volgende laarzen opnieuw opstarten het doel normaal wanneer klaar (de herstel host nooit opnieuw opstarten).</translation>
     </message>
@@ -16727,9 +16765,19 @@ De vorige root werd behouden als een timestamped rollback undo point en de boot 
         <translation>Staged rollback al teruggedraaid De root is de btrfs standaard root weer, dus er is niets in afwachting. Annuleren verwijdert deze oude herinnering.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Home-snapshot-rollback klaargezet — de teruggedraaide /home-snapshot wordt van kracht bij de volgende herstart (het vorige /home-subvolume blijft bewaard als een ongedaanmaakpunt).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Home-snapshot-rollback klaargezet — het reparatiedoel start home-snapshot %1 als /home bij zijn volgende opstart (het vorige /home-subvolume blijft bewaard als een ongedaanmaakpunt).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>De geënsceneerde running-host rollback was al niet gestaged: de root is de btrfs standaard root weer. Er is niets veranderd en de oude reboot herinnering is gewist.</translation>
+        <translation>De klaargezete running-host rollback was al niet gestaged: de root is de btrfs standaard root weer. Er is niets veranderd en de oude reboot herinnering is gewist.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
@@ -16754,14 +16802,14 @@ Er stond niets open en er is niets gewijzigd. De verouderde herstartherinnering 
     <message>
         <location filename="../src/MainWindow.cpp" line="24671"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>De helper vond geen resolveable geënsceneerde running-host rollback; de oude reboot herinnering en de banner werden gewist. Bekijk de Snapshots output en Logs.</translation>
+        <translation>De helper vond geen resolveable klaargezete running-host rollback; de oude reboot herinnering en de banner werden gewist. Bekijk de Snapshots output en Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24674"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>De bevoorrechte helper vond geen geënsceneerde running-host rollback te annuleren.
+        <translation>De bevoorrechte helper vond geen klaargezete running-host rollback te annuleren.
 
 Er werd niets veranderd, en de oude reboot herinnering en de banner werden gewist. Bekijk de Snapshots output en Logs.</translation>
     </message>

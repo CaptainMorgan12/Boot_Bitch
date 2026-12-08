@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>se on aktiivisesti lavastettu recrosback tilannekuva . Peru vaiheistettu paluu ensin.</translation>
+        <translation>se on aktiivisesti valmisteltu recrosback tilannekuva . Peru vaiheistettu paluu ensin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4420,17 +4420,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Vaiheinen tila: uudelleen Säilytetään käynnissä oleva %1-juuri %2:nä ja siirretään aikaisempia lavastettuja juuria sivuun (se pysyy levyllä, ei enää tallennettua peruutuspistettä).</translation>
+        <translation>Vaiheinen tila: uudelleen Säilytetään käynnissä oleva %1-juuri %2:nä ja siirretään aikaisempia valmisteltuja juuria sivuun (se pysyy levyllä, ei enää tallennettua peruutuspistettä).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING-HOST ROLLBACKEL CANCEL TÄYDELLINEN: lavastettu %1 root oli lavastettu; seuraava uudelleenkäynnistys aloittaa alkuperäisen juuren.</translation>
+        <translation>RUNNING-HOST ROLLBACKEL CANCEL TÄYDELLINEN: valmisteltu %1 root oli valmisteltu; seuraava uudelleenkäynnistys aloittaa alkuperäisen juuren.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLABack CANCEL: lavastettu rockback oli jo lavastamaton ... käynnissä oleva %1 root on btrfs oletusjuurta jälleen; mitään ei ollut vireillä eikä mikään ollut muuttunut.</translation>
+        <translation>RUNNING-HOST ROLLABack CANCEL: valmisteltu rockback oli jo lavastamaton ... käynnissä oleva %1 root on btrfs oletusjuurta jälleen; mitään ei ollut vireillä eikä mikään ollut muuttunut.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
@@ -4440,17 +4440,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Mitään lavastettua juoksu-hyökkäystä ei havaittu; mikään ei muuttunut.</translation>
+        <translation>Mitään valmisteltua juoksu-hyökkäystä ei havaittu; mikään ei muuttunut.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Running-host peruuttaa suunnitelma: säilynyt %1 root palautetaan oletuksena %2 root; lavastettu juuri säilytetään aikaleimalla - epäonnistui - vaihenimi.</translation>
+        <translation>Running-host peruuttaa suunnitelma: säilynyt %1 root palautetaan oletuksena %2 root; valmisteltu juuri säilytetään aikaleimalla - epäonnistui - vaihenimi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
         <source>HOST ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>Host Rollback CANCEL ELVYTYS: edistää uudelleen lavastettu juuri.</translation>
+        <translation>Host Rollback CANCEL ELVYTYS: edistää uudelleen valmisteltu juuri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4238"/>
@@ -4489,12 +4489,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLABACK CANCEL TÄYDELLINEN: vaiheistettu %1 root oli lavastettu; korjauskohde aloittaa alkuperäisen juuren seuraavan kerran se käynnistyy.</translation>
+        <translation>TARGET ROLLABACK CANCEL TÄYDELLINEN: vaiheistettu %1 root oli valmisteltu; korjauskohde aloittaa alkuperäisen juuren seuraavan kerran se käynnistyy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLABACK CANCEL: lavastettu rockback oli jo lavastamaton ... alkuperäinen %1 root on btrfs oletusjuuri jälleen; mitään ei ollut vireillä eikä mikään muuttunut.</translation>
+        <translation>TARGET ROLLABACK CANCEL: valmisteltu rockback oli jo lavastamaton ... alkuperäinen %1 root on btrfs oletusjuuri jälleen; mitään ei ollut vireillä eikä mikään muuttunut.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
@@ -4529,7 +4529,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
         <source>TARGET ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>TAVOITE ROLLBACK CANCEL RECOVERY: edistää lavastettu juuri.</translation>
+        <translation>TAVOITE ROLLBACK CANCEL RECOVERY: edistää valmisteltu juuri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
@@ -5421,22 +5421,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Kotiin paluun peruutussuunnitelma: säilynyt koti %1 palaa kotina subvolume %2; lavastettu koti säilytetään aikaleimalla - epäonnistunut- lavastusnimi.</translation>
+        <translation>Kotiin paluun peruutussuunnitelma: säilynyt koti %1 palaa kotina subvolume %2; valmisteltu koti säilytetään aikaleimalla - epäonnistunut- lavastusnimi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>HOME ROLLEBACK CANCEL SKIPPED: vahvistus hylättiin tai voimassaolo päättyi; lavastettu home rollback pysyy voimassa.</translation>
+        <translation>HOME ROLLEBACK CANCEL SKIPPED: vahvistus hylättiin tai voimassaolo päättyi; valmisteltu home rollback pysyy voimassa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>HOME ROLLABACK PERUUTETTU: säilynyt koti subvolume %1 on palautettu; lavastettu kotiin rollback ei tule voimaan.</translation>
+        <translation>HOME ROLLABACK PERUUTETTU: säilynyt koti subvolume %1 on palautettu; valmisteltu kotiin rollback ei tule voimaan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
-        <translation>Kotona rollback on jo lavastettu: säilynyt koti %1 on koti subvolume jälleen; mikään ei muuttunut.</translation>
+        <translation>Kotona rollback on jo valmisteltu: säilynyt koti %1 on koti subvolume jälleen; mikään ei muuttunut.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
@@ -5446,17 +5446,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Kotiinpaluu ilman vaihetta palauttaa epäonnistuneen validoinnin; edistää uudelleen lavastettu kotivaltio.</translation>
+        <translation>Kotiinpaluu ilman vaihetta palauttaa epäonnistuneen validoinnin; edistää uudelleen valmisteltu kotivaltio.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>HOME ROLLELBACK CANCEL RESTAGE: uudelleen edistää lavastettu kotiin subvolume niin lavastettu takaisin seisoo.</translation>
+        <translation>HOME ROLLELBACK CANCEL RESTAGE: uudelleen edistää valmisteltu kotiin subvolume niin valmisteltu takaisin seisoo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: lavastettu koti subvolume %1 on uudelleenedistetty; lavastettu home rollback seisoo.</translation>
+        <translation>PASS: valmisteltu koti subvolume %1 on uudelleenedistetty; valmisteltu home rollback seisoo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5711,7 +5711,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Snapshot %1:tä ei voida poistaa: se on aktiivisesti lavastettu rollback-kuvake .</translation>
+        <translation>Snapshot %1:tä ei voida poistaa: se on aktiivisesti valmisteltu rollback-kuvake .</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
@@ -7548,7 +7548,7 @@ Tilattu näkymä säilytettiin, jotta voit yrittää uudelleen. Täysi apuri tul
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Uudelleen ratkaistu vaiheistettu korjaus-kohde takaisin %1: tilannekuva %2 on lavastettu seuraavana juurena ja säilynyt perumispiste on %3. Lavastettu banner ja Peruuta palautetaan.</translation>
+        <translation>Uudelleen ratkaistu vaiheistettu korjaus-kohde takaisin %1: tilannekuva %2 on valmisteltu seuraavana juurena ja säilynyt perumispiste on %3. Valmisteltu banner ja Peruuta palautetaan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -7586,7 +7586,7 @@ Tarkista lokit tuloksen.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21857"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
-        <translation>Snapshot %1 on jo lavastettu varauksen ... mitään toimintaa tai muutosta ei tarvita.</translation>
+        <translation>Snapshot %1 on jo valmisteltu varauksen ... mitään toimintaa tai muutosta ei tarvita.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21871"/>
@@ -7693,7 +7693,7 @@ Tarkista lokit tuloksen.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23011"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
-        <translation>Juokseva isännällinen takaisku lavastettu. Tarkista tuloste ja sulje tämä ikkuna.</translation>
+        <translation>Juokseva isännällinen takaisku valmisteltu. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23041"/>
@@ -8811,31 +8811,38 @@ Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa
         <translation>Käynnistän btrfs:n varauksen %1-kuvaukseen sidotusta %2:stä.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="21989"/>
+        <source>Snapshot %1 is staged as the repair target&apos;s next root.
+
+The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
+        <translation>Snapshot %1 on valmisteltu korjauskohteen seuraavaksi rootiksi.
+
+Edellinen root säilytetään rollback-kumouspisteenä ja käynnistyspino läpäisi täsmäytyksen. Korotettu root astuu voimaan, kun korjauskohde käynnistyy seuraavan kerran — käynnistä kohde normaalisti uudelleen, kun se on valmis (palautusisäntä ei koskaan käynnistä sitä uudelleen).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="22080"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>Kuva %1:n kaatuminen ei ollut valmis; välimuistin diagnostiikka ja kuvat mitätöitiin. Uudista diagnostiikka ja tarkistaa toiminnan lähtö ennen seuraavaa korjausta tai käynnistää uudelleen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home-Snapshot %1 on valmisteltu käynnissä olevan isännän /home-kohteeksi seuraavaa uudelleenkäynnistystä varten.
+        <translation type="vanished">Home-Snapshot %1 on valmisteltu käynnissä olevan isännän /home-kohteeksi seuraavaa uudelleenkäynnistystä varten.
 
 Edellinen /home-subvolume säilytettiin aikaleimattuna kumouspisteenä. Käynnissä oleva istunto tarjoaa nykyistä /home-kohdetta, kunnes käynnistät uudelleen.
 
 Peru home-palautus milloin tahansa Snapshots-välilehdeltä (Peruuta).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Home-Snapshot %1 on valmisteltu korjauskohteen /home-kohteeksi sen seuraavaa käynnistystä varten.
+        <translation type="vanished">Home-Snapshot %1 on valmisteltu korjauskohteen /home-kohteeksi sen seuraavaa käynnistystä varten.
 
 Edellinen /home-subvolume säilytettiin aikaleimattuna kumouspisteenä. Ylennetty /home tulee voimaan, kun korjauskohde seuraavan kerran käynnistyy — käynnistä kohde normaalisti uudelleen, kun se on valmis (palautusisäntä ei koskaan käynnistä sitä uudelleen).
 
@@ -8915,7 +8922,7 @@ Peru home-palautus milloin tahansa Snapshots-välilehdeltä (Peruuta).</translat
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>Running-host uudelleenkäynnistys ei ollut suunniteltu; lavastettu takaisin ja sen muistutus pysyy voimassa.</translation>
+        <translation>Running-host uudelleenkäynnistys ei ollut suunniteltu; valmisteltu takaisin ja sen muistutus pysyy voimassa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -10229,7 +10236,7 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>Uudelleenkäynnistysmuistutus piilotettu; käynnissä-host takaisin pysyy lavastettu kunnes isäntä on uudelleenkäynnistetty.</translation>
+        <translation>Uudelleenkäynnistysmuistutus piilotettu; käynnissä-host takaisin pysyy valmisteltu kunnes isäntä on uudelleenkäynnistetty.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11890,7 +11897,7 @@ Katsausta tai kohdetiedostoa ei muutettu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
-        <translation>%1:n juoksuhyökkäys on jo lavastettu ja vaikuttaa seuraavaan uudelleenkäynnistykseen.</translation>
+        <translation>%1:n juoksuhyökkäys on jo valmisteltu ja vaikuttaa seuraavaan uudelleenkäynnistykseen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22889"/>
@@ -11908,9 +11915,9 @@ Katsausta tai kohdetiedostoa ei muutettu.</translation>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Takaisin kääntyminen säilyttää käynnissä olevan rootin uutena @rollback-ennen-* varmuuskopiona ja korvaa lavastetun tilannekuvan. Aiemmin lavastettu juuri pysyy levyllä, mutta se ei ole enää tallennettu perumispiste.
+        <translation>Takaisin kääntyminen säilyttää käynnissä olevan rootin uutena @rollback-ennen-* varmuuskopiona ja korvaa valmistellun tilannekuvan. Aiemmin valmisteltu juuri pysyy levyllä, mutta se ei ole enää tallennettu perumispiste.
 
-Jatka vain, jos aiot korvata lavastetun varauksen.</translation>
+Jatka vain, jos aiot korvata valmistellun varauksen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
@@ -11945,14 +11952,13 @@ Jatka vain, jos aiot korvata lavastetun varauksen.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
-        <translation>Snapshot %1 on lavastettu juoksuisännän seuraavaksi juureksi.</translation>
+        <translation>Snapshot %1 on valmisteltu juoksuisännän seuraavaksi juureksi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23018"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root was retained as an @rollback-before-* undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Uudelleenkäynnistys vaaditaan ... käynnissä isäntä aloittaa kuvan %1 jälkeen seuraavan uudelleenkäynnistyksen. Edellinen juuri säilytettiin @rollback-ennen-* peruuttaa kohta ja boot pino läpäisi täsmäytys.
+        <translation type="vanished">Uudelleenkäynnistys vaaditaan ... käynnissä isäntä aloittaa kuvan %1 jälkeen seuraavan uudelleenkäynnistyksen. Edellinen juuri säilytettiin @rollback-ennen-* peruuttaa kohta ja boot pino läpäisi täsmäytys.
 
 Käytä Reboot Nyt uudelleenkäynnistää välittömästi, tai Myöhemmin jatkaa työskentelyä ja uudelleenkäynnistä manuaalisesti.</translation>
     </message>
@@ -12782,7 +12788,7 @@ Lähteet:
     <message>
         <location filename="../src/MainWindow.cpp" line="21979"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Snapshot Randback lavastettiin. Tarkista tuloste ja sulje tämä ikkuna.</translation>
+        <translation>Snapshot Randback valmisteltuiin. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10869"/>
@@ -13244,13 +13250,39 @@ Tarkista lokit tuloksen.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22190"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Kodin kuvakaappaus lavastettu. Tarkista tuloste ja sulje tämä ikkuna.</translation>
+        <translation>Kodin kuvakaappaus valmisteltu. Tarkista tuloste ja sulje tämä ikkuna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
         <translation>Kotikuvan palautusvaihe</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
+
+The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home-snapshot %1 on valmisteltu käynnissä olevan isännän /home-kohteeksi seuraavaa uudelleenkäynnistystä varten.
+
+Edellinen /home-alivolyymi säilytetään home-rollback-kumouspisteenä; käynnissä oleva istunto tarjoaa nykyistä /home-hakemistoa, kunnes käynnistät uudelleen.
+
+Poista home-rollbackin valmistelu milloin tahansa Snapshots-välilehdeltä (Peruuta).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22195"/>
+        <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
+
+The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+
+Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Home-snapshot %1 on valmisteltu korjauskohteen /home-kohteeksi sen seuraavaa käynnistystä varten.
+
+Edellinen /home-alivolyymi säilytetään home-rollback-kumouspisteenä. Korotettu /home astuu voimaan, kun korjauskohde käynnistyy seuraavan kerran — käynnistä kohde normaalisti uudelleen, kun se on valmis (palautusisäntä ei koskaan käynnistä sitä uudelleen).
+
+Poista home-rollbackin valmistelu milloin tahansa Snapshots-välilehdeltä (Peruuta).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13371,6 +13403,15 @@ Tarkista lokit tuloksen.</translation>
         <location filename="../src/MainWindow.cpp" line="22718"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home-kuvan luonti ei ole käytettävissä valitulle kohteelle.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="23018"/>
+        <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
+
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
+        <translation>Uudelleenkäynnistys vaaditaan — käynnissä oleva isäntä käynnistää snapshotin %1 seuraavan uudelleenkäynnistyksen jälkeen. Edellinen root säilytetään rollback-kumouspisteenä ja käynnistyspino läpäisi täsmäytyksen.
+
+Käytä Käynnistä uudelleen nyt käynnistääksesi heti, tai Myöhemmin jatkaaksesi työskentelyä ja käynnistääksesi manuaalisesti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23165"/>
@@ -13532,9 +13573,8 @@ Tarkista lokit tuloksen.</translation>
         <translation>Uudelleenkäynnistys vaaditaan — käynnissä oleva isäntä käynnistää %1 seuraavan uudelleenkäynnistyksen jälkeen. Nykyinen juuri säilytetään @rollback-before-*-kumoamispisteenä.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>/home-Snapshot-palautus valmisteltu — palautettu /home-Snapshot tulee voimaan seuraavassa uudelleenkäynnistyksessä. Edellinen /home-subvolume säilytetään aikaleimattuna kumouspisteenä.</translation>
+        <translation type="vanished">/home-Snapshot-palautus valmisteltu — palautettu /home-Snapshot tulee voimaan seuraavassa uudelleenkäynnistyksessä. Edellinen /home-subvolume säilytetään aikaleimattuna kumouspisteenä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13556,9 +13596,8 @@ Tarkista lokit tuloksen.</translation>
         <translation type="vanished">Snapshot Randback lavastettu korjauskohde aloittaa kuvan %1, kun se saappaat. Edellinen juuri on säilynyt aikaleimattuna peruutuksen perumispisteenä; käynnistä kohde uudelleen normaalisti, kun se on valmis (elvytys isäntä ei koskaan käynnistä sitä uudelleen).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation>/home-Snapshot-palautus valmisteltu — korjauskohde käynnistää home-Snapshotin %1 /home-kohteena seuraavassa käynnistyksessään. Edellinen /home-subvolume säilytetään aikaleimattuna kumouspisteenä.</translation>
+        <translation type="vanished">/home-Snapshot-palautus valmisteltu — korjauskohde käynnistää home-Snapshotin %1 /home-kohteena seuraavassa käynnistyksessään. Edellinen /home-subvolume säilytetään aikaleimattuna kumouspisteenä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13588,17 +13627,17 @@ Isäntä käynnistyy vasta tämän erillisen vahvistuksen jälkeen.</translation
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>Perutaan lavastettu juoksu-isäntä takaisin</translation>
+        <translation>Perutaan valmisteltu juoksu-isäntä takaisin</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Pyydän lavastettua juoksu-host rockbackia olemaan lavastamatta: säilynyt rollback-juurta palautetaan oletuksena juuri ja boot-pino on uudelleensovitettu.</translation>
+        <translation>Pyydän valmisteltua juoksu-host rockbackia olemaan lavastamatta: säilynyt rollback-juurta palautetaan oletuksena juuri ja boot-pino on uudelleensovitettu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
         <source>Cancel the staged running-host rollback</source>
-        <translation>Peruuta lavastettu juoksevan isännän varasuunnitelma</translation>
+        <translation>Peruuta valmisteltu juoksevan isännän varasuunnitelma</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
@@ -13621,9 +13660,9 @@ Isäntä käynnistyy vasta tämän erillisen vahvistuksen jälkeen.</translation
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Lavastettu juoksija-hyökkäys ei ollut lavastettu.
+        <translation>Valmisteltu juoksija-hyökkäys ei ollut valmisteltu.
 
-Säilytetty pre-rollback juuri palautettiin oletusjuuri ja sen boot pino läpäisi täsmäytys; seuraava uudelleenkäynnistys alkaa ALKUPERÄINEN juuri. Lavastettu kuvan juuri pysyy levyllä aikaleimatulla nimellä.</translation>
+Säilytetty pre-rollback juuri palautettiin oletusjuuri ja sen boot pino läpäisi täsmäytys; seuraava uudelleenkäynnistys alkaa ALKUPERÄINEN juuri. Valmisteltu kuvan juuri pysyy levyllä aikaleimatulla nimellä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
@@ -13674,12 +13713,12 @@ Auttimen lähtö kuljettaa HOST ROLLBACK CANCEL RECOVERY ja kaikki CRITICAL linj
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Lavastettua juoksu-hyökkäystä ei voitu peruuttaa. Avustaja raportoi, että lavastettua juuria edistettiin automaattisesti uudelleen; vaiheittaista paluuta jatketaan. Tarkista Snapshots tuotos ja lokit.</translation>
+        <translation>Valmisteltua juoksu-hyökkäystä ei voitu peruuttaa. Avustaja raportoi, että valmisteltua juuria edistettiin automaattisesti uudelleen; vaiheittaista paluuta jatketaan. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
         <source>Cancelling the staged target rollback</source>
-        <translation>Perutaan lavastettu kohde</translation>
+        <translation>Perutaan valmisteltu kohde</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
@@ -13694,7 +13733,7 @@ Auttimen lähtö kuljettaa HOST ROLLBACK CANCEL RECOVERY ja kaikki CRITICAL linj
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>Lavastettu korjaus-kohde rollback oli lavastettu: säilynyt pre-rollback root on oletus juuri uudelleen ja tilannekuva varasto ladattiin uudelleen.</translation>
+        <translation>Valmisteltu korjaus-kohde rollback oli valmisteltu: säilynyt pre-rollback root on oletus juuri uudelleen ja tilannekuva varasto ladattiin uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13713,7 +13752,7 @@ Säilytetty pre-rollback root palautettiin oletuksena juuri ja sen boot pino lä
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Lavastettu korjaus-kohde rockback oli jo lavastamaton: palautettu alkuperäinen juuri on btrfs oletus juuri uudelleen. Mikään ei muuttunut ja lavastettu lippu tyhjennettiin.</translation>
+        <translation>Valmisteltu korjaus-kohde rockback oli jo lavastamaton: palautettu alkuperäinen juuri on btrfs oletus juuri uudelleen. Mikään ei muuttunut ja valmisteltu lippu tyhjennettiin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -13725,9 +13764,9 @@ Säilytetty pre-rollback root palautettiin oletuksena juuri ja sen boot pino lä
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>Lavastettu korjaus-kohde rockback oli jo käännetty ... alkuperäinen root on btrfs oletus juuri uudelleen.
+        <translation>Valmisteltu korjaus-kohde rockback oli jo käännetty ... alkuperäinen root on btrfs oletus juuri uudelleen.
 
-Mikään ei odottanut eikä mikään muuttunut. Vanha lavastettu lippu oli tyhjä.</translation>
+Mikään ei odottanut eikä mikään muuttunut. Vanha valmisteltu lippu oli tyhjä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
@@ -13737,16 +13776,16 @@ Mikään ei odottanut eikä mikään muuttunut. Vanha lavastettu lippu oli tyhj�
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Auttaja ei löytänyt ratkaistavissa korjaus-kohde takaisin; umpikujaan lavastettu banneri oli tyhjennetty. Tarkista Snapshots tuotos ja lokit.</translation>
+        <translation>Auttaja ei löytänyt ratkaistavissa korjaus-kohde takaisin; umpikujaan valmisteltu banneri oli tyhjennetty. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Etuoikeutettu auttaja ei löytänyt lavastettu korjaus-kohde uudelleen peruuttaa.
+        <translation>Etuoikeutettu auttaja ei löytänyt valmisteltu korjaus-kohde uudelleen peruuttaa.
 
-Mikään ei muuttunut ja lavastettu lippu tyhjennettiin. Tarkista Snapshots tuotos ja lokit.</translation>
+Mikään ei muuttunut ja valmisteltu lippu tyhjennettiin. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24885"/>
@@ -13780,27 +13819,27 @@ Auttimen lähtö kuljettaa ROLLEBACK CANCEL RECOVERY ja kaikki CRITICAL linjat s
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Lavastettua korjauskohdetta ei voitu peruuttaa. Avustaja raportoi, että lavastettua juuria edistettiin automaattisesti uudelleen; vaiheittaista paluuta jatketaan. Tarkista Snapshots tuotos ja lokit.</translation>
+        <translation>Valmisteltua korjauskohdetta ei voitu peruuttaa. Avustaja raportoi, että valmisteltua juuria edistettiin automaattisesti uudelleen; vaiheittaista paluuta jatketaan. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>Perutaan lavastettu juoksu-isäntä /home</translation>
+        <translation>Perutaan valmisteltu juoksu-isäntä /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Pyydämme lavastettua juoksu-isäntä /home:n paluuta olemaan lavastamatta: säilynyt pre-rollback-koti subvolume palaa /home:nä.</translation>
+        <translation>Pyydämme valmisteltua juoksu-isäntä /home:n paluuta olemaan lavastamatta: säilynyt pre-rollback-koti subvolume palaa /home:nä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>Peruuta lavastettu juoksu-isäntä /home</translation>
+        <translation>Peruuta valmisteltu juoksu-isäntä /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Lavastettu juoksu-isäntä /home oli jo lavastamaton; mikään ei muuttunut ja lavastettu muistutus tyhjennettiin.</translation>
+        <translation>Valmisteltu juoksu-isäntä /home oli jo lavastamaton; mikään ei muuttunut ja valmisteltu muistutus tyhjennettiin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
@@ -13831,7 +13870,7 @@ Auttimen lähtö kuljettaa ROLLEBACK CANCEL RECOVERY ja kaikki CRITICAL linjat s
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
         <source>Cancelling the staged target /home rollback</source>
-        <translation>Perutaan lavastettu kohde /home</translation>
+        <translation>Perutaan valmisteltu kohde /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
@@ -13846,7 +13885,7 @@ Auttimen lähtö kuljettaa ROLLEBACK CANCEL RECOVERY ja kaikki CRITICAL linjat s
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Lavastettu korjauskohde /home oli jo lavastamaton; mitään ei muutettu ja lavastettu muistutus tyhjennettiin.</translation>
+        <translation>Valmisteltu korjauskohde /home oli jo lavastamaton; mitään ei muutettu ja valmisteltu muistutus tyhjennettiin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
@@ -13875,7 +13914,7 @@ Auttimen lähtö kuljettaa HOME ROllBACK CANCEL RECOVERY ja kaikki CRITICAL linj
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Lavastettua korjauskohtetta /home ei voitu peruuttaa. Auttaja raportoi, että lavastettu /home-tila edisti sitä automaattisesti uudelleen. Tarkista Snapshots tuotos ja lokit.</translation>
+        <translation>Valmisteltua korjauskohtetta /home ei voitu peruuttaa. Auttaja raportoi, että valmisteltu /home-tila edisti sitä automaattisesti uudelleen. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16626,11 +16665,10 @@ Juokseva isäntä tarkastetaan itsenäisesti uudelleen ja etuoikeutettu avustaja
         <translation>muutoksia ei tehty</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21989"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Snapshot %1 on lavastettu korjauskohteen seuraavaksi juureksi.
+        <translation type="vanished">Snapshot %1 on lavastettu korjauskohteen seuraavaksi juureksi.
 
 Edellinen juuri säilytettiin aikaleimattuna peruutuksen mitätöintipisteenä ja boot pino läpäisi täsmäyksen. Edistetty root tulee voimaan, kun korjaustavoite seuraavat saappaat ... uudelleenkäynnistää kohteen normaalisti, kun se on valmis (elvytys isäntä ei koskaan käynnistä sitä uudelleen).</translation>
     </message>
@@ -16727,14 +16765,24 @@ Edellinen juuri säilytettiin aikaleimattuna peruutuksen mitätöintipisteenä j
         <translation>Lavastettu palautus on jo käännetty. Juokseva juuri on btrfs oletusjuuri, joten mitään ei ole vireillä. Peruuta tämä vanha muistutus.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="24238"/>
+        <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Home-snapshot-rollback valmisteltu — palautettu /home-snapshot astuu voimaan seuraavassa uudelleenkäynnistyksessä (edellinen /home-alivolyymi säilytetään kumouspisteenä).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24359"/>
+        <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
+        <translation>Home-snapshot-rollback valmisteltu — korjauskohde käynnistää home-snapshotin %1 /home-kohteena seuraavassa käynnistyksessään (edellinen /home-alivolyymi säilytetään kumouspisteenä).</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Lavastettu juoksu-host rockback oli jo lavastettu: käynnissä juuri on btrfs oletus juuri uudelleen. Mikään ei muuttunut ja vanha uudelleenkäynnistysmuistutus oli selvä.</translation>
+        <translation>Valmisteltu juoksu-host rockback oli jo valmisteltu: käynnissä juuri on btrfs oletus juuri uudelleen. Mikään ei muuttunut ja vanha uudelleenkäynnistysmuistutus oli selvä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Hyökkäys oli jo lavastettu.</translation>
+        <translation>Hyökkäys oli jo valmisteltu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
@@ -16761,7 +16809,7 @@ Mitään ei ollut vireillä eikä mitään muutettu. Vanhentunut uudelleenkäynn
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Etuoikeutettu apulainen ei löytänyt lavastettua juoksu-host takaisin peruuttaa.
+        <translation>Etuoikeutettu apulainen ei löytänyt valmisteltua juoksu-host takaisin peruuttaa.
 
 Mikään ei muuttunut, ja vanha uudelleenkäynnistys muistutus ja sen banderolli oli tyhjennetty. Tarkista Snapshots tuotos ja lokit.</translation>
     </message>
