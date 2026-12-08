@@ -1658,6 +1658,7 @@ A Boot Bitch operation is running in the background.
 A diagnostic or repair is still running; wait a moment and retry the command.
 A diagnostic or repair operation is already in progress.
 A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.
+A privileged operation (a snapshot load or the diagnostics regeneration) is still running; the button re-enables when it completes.
 A privileged operation is already running; the diagnostic was not started. Try again when it finishes.
 Add at least one source file or folder.
 Administrator authorization active for this Boot Bitch window

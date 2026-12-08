@@ -603,6 +603,7 @@ Boot Bitch не може гарантувати, що дані не буде в�
 Під час перезавантаження хоста всі користувачі виходять із системи, а незбережену роботу буде втрачено. Перезавантаження ніколи не є автоматичним."
 # --- round 110: the all-catalog translation sweep ---
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
+A privileged operation (a snapshot load or the diagnostics regeneration) is still running; the button re-enables when it completes.					특권한 가동(Snapshot 로드 또는 진단 재생)이 아직 실행 중입니다; 완료되면 버튼이 다시 활성화됩니다.	ولا تزال عملية متميزة (تحميل Snapshot أو إعادة إنشاء التشخيصات) جارية؛ ويُعاد تمكين الزر عند اكتمالها.	Stále běží privilegovaná operace (načítání Snapshotu nebo regenerace diagnostiky); tlačítko se po dokončení znovu aktivuje.	En privilegeret operation (en Snapshot-indlæsning eller regenerering af diagnostikken) kører stadig; knappen aktiveres igen, når den er færdig.	Μια προνομιακή λειτουργία (μια φόρτωση Snapshot ή η αναγέννηση διαγνωστικών) εξακολουθεί να εκτελείται· το κουμπί επανενεργοποιείται όταν ολοκληρωθεί.	Etuoikeutettu toiminta (Snapshot-lataus tai diagnostiikan regenerointi) on edelleen käynnissä; painike aktivoituu uudelleen, kun se valmistuu.	Egy kiváltságos művelet (Snapshot-betöltés vagy a diagnosztika regenerálása) még mindig fut; a gomb újra elérhetővé válik, ha befejeződik.			En privilegert operasjon (en Snapshot-innlasting eller regenerering av måldiagnostikken) kjører fortsatt; knappen aktiveres på nytt når den er fullført.		En privilegert operasjon (en Snapshot-innlasting eller regenerering av måldiagnostikker) kjører fortsatt; knappen aktiveres på nytt når den er fullført.		Uma operação privilegiada (uma carga instantânea ou a regeneração de diagnósticos) ainda está em execução; o botão é reativado quando ela termina.				Ayrıcalıklı bir işlem (bir Snapshot yüklemesi veya tanıların yeniden oluşturulması) hâlâ çalışıyor; tamamlandığında düğme yeniden etkinleştirilir.	一个特权操作（快照加载或诊断重新生成）仍在运行；完成后按钮会重新启用。
 Selected drive details	Details des ausgewählten Laufwerks	Détails du lecteur sélectionné	Detalles del disco seleccionado	Деталі вибраного диска	선택된 드라이브 세부 정보		Podrobnosti o vybraném disku	Detaljer for valgt drev	Επιλεγμένες λεπτομέρειες δίσκου	Valitun aseman yksityiskohdat	Kiválasztott meghajtó részletei	Dettagli dell'unità selezionata		Detaljer for valgt stasjon		Detaljer for valgt stasjon		Detalhes da unidade selecionada	Detalii despre unitatea selectată	Подробности о выбранном диске	Detaljer för vald enhet
 Committed target: none	Ausgewähltes Ziel: keines	Cible sélectionnée : aucune	Destino seleccionado: ninguno	Вибрана ціль: немає	선택된 대상: 없음	الهدف المحدد: لا شيء		Valgt mål: ingen	Επιλεγμένος στόχος: κανένας	Kohde: ei ole	Célpont: nincs		選択したターゲット:なし	Valgt mål: ingen		Valgt mål: ingen			Țintă selectată: niciuna	Цель: нет		Seçilmiş hedef: yok	选定目标:无
 Committed target: %1	Ausgewähltes Ziel: %1	Cible sélectionnée : %1	Destino seleccionado: %1	Вибрана ціль: %1	선택된 대상: %1	الهدف المحدد: %1		Valgt mål: %1	Επιλεγμένος στόχος: %1				選択したターゲット:%1	Valgt mål: %1		Valgt mål: %1			Țintă selectată: %1			Seçilmiş hedef: %1	选定目标:%1
@@ -1958,52 +1959,30 @@ Kernel build compiler: %1.	Kernel-Build-Compiler: %1.	Compilateur de constructio
 # argos gaps in ar/el/es/uk — hand-curated from each catalog's own
 # finished sibling terminology).
 "Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
-
 No snapshot or host file was modified."	"%1 Snapshot(s) + %2 Rollback-Backup(s) des laufenden Hosts schreibgeschützt unter %3 geladen. Wählen Sie eine Zeile und dann „Auswahl prüfen“, oder doppelklicken Sie auf eine Zeile, für die snapshot-spezifische Validierung.
-
 Es wurden kein Snapshot und keine Host-Datei verändert."	"%1 instantané(s) + %2 sauvegarde(s) de retour Btrfs de l'hôte en cours d'exécution chargé(s) en lecture seule dans %3. Sélectionnez une ligne et choisissez Inspecter la sélection, ou double-cliquez sur une ligne, pour une validation spécifique à l'instantané.
-
 Aucun instantané ni fichier de l'hôte n'a été modifié."	"Se cargaron %1 instantánea(s) + %2 copia(s) de seguridad de retroceso del host en ejecución en modo de solo lectura en %3. Seleccione una fila y elija Inspeccionar selección, o haga doble clic en una fila, para la validación específica de la instantánea.
-
 No se modificó ninguna instantánea ni ningún archivo del host."																"Încărcat %1 running-host Btrfs instantanee (s) + %2 copii de rezervă rollback citit numai la %3. Selectaţi un rând şi alegeţi Inspect Selected, sau dublu-click un rând, pentru validarea instantanee specifice.
-
 Nu a fost modificat niciun instantaneu sau fișier gazdă."				"装入了 %1快照(s) + %2回滚备份(s) 仅读于 %3. 选择一行并选择选中的“ 检查” , 或者双击一行, 进行特定快照验证 。
-
 没有修改快照或主机文件 。"
 "Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
-
 No snapshot or target file was modified."	"Geladen: %1 Snapshot(s) + %2 Rollback-Backup(s) schreibgeschützt unter %3. Wählen Sie eine Zeile und dann „Auswahl prüfen“, oder doppelklicken Sie auf eine Zeile, für die snapshot-spezifische Validierung.
-
 Keine Snapshot- oder Zieldatei wurde geändert."	"Instantané(s) racine %1 + %2 sauvegarde(s) de retour Btrfs chargé(s) en lecture seule à %3. Sélectionnez une ligne et choisissez Inspect Selected, ou double-cliquez sur une ligne, pour une validation spécifique à un instantané.
-
 Aucun instantané ou fichier cible n'a été modifié."	"%1 instantánea(s) + %2 copia(s) de seguridad de retroceso Btrfs sólo lectura en %3. Seleccione una fila y seleccione Inspeccionar Seleccione, o haga doble clic en una fila, para la validación específica de instantáneas.
-
 No se modificó ninguna instantánea o archivo de destino."																"Încărcat %1 Btrfs instantanee rădăcină (s) + %2 copii de rezervă rollback citit-doar la %3. Selectaţi un rând şi alegeţi Inspect Selected, sau dublu-click un rând, pentru validarea instantanee specifice.
-
 Nu a fost modificat niciun instantaneu sau fișier țintă."				"装入%1快照(s) + %2回滚备份(s)仅读于%3. 选择一行并选择选中的“ 检查” , 或者双击一行, 进行特定快照验证 。
-
 没有修改快照或目标文件 。"
 "Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
-
 No snapshot or host file was modified."	"%1 Rollback-Backup(s) des laufenden Hosts schreibgeschützt unter %2 geladen. Wählen Sie eine Zeile und dann „Auswahl prüfen“, oder doppelklicken Sie auf eine Zeile, für die backup-spezifische Validierung.
-
 Es wurden kein Snapshot und keine Host-Datei verändert."			"Завантажений %1 запущено-host Btrfs резервна копія (s) rollback читати-тільки на %2. Виберіть ряд і виберіть Inspect Selected, або double-click a ряд, для перевірки конкретної резервної копії.
-
 Не було змінено знімок або файл хосту."			"Načteno %1 running-host Btrfs rollback zálohování read-pouze na %2. Vyberte řádek a vyberte kontrolu zvolenou, nebo dvakrát klepněte na řádek, pro konkrétní ověření.
-
 Žádný snímek nebo hostitelský soubor nebyl upraven."																"装入了 %1回滚备份(s) 仅读于 %2. 选择一行并选择选中的“ 检查” , 或者双击一行, 进行特定备份验证 。
-
 没有修改快照或主机文件 。"
 "Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
-
 No snapshot or target file was modified."	"Geladen: %1 Rollback-Backup(s) schreibgeschützt unter %2. Wählen Sie eine Zeile und dann „Auswahl prüfen“, oder doppelklicken Sie auf eine Zeile, für die backup-spezifische Validierung.
-
 Keine Snapshot- oder Zieldatei wurde geändert."			"Завантажено %1 резервних копій rollback Btrfs лише для читання в %2. Виберіть рядок і оберіть «Огляд вибраного» або двічі клацніть рядок для перевірки конкретної резервної копії.
-
 Жоден знімок або файл цілі не було змінено."			"Načteno %1 Btrfs rollback zálohování pouze pro čtení na %2. Vyberte řádek a zvolte Zkontrolovat výběr, nebo na řádek dvakrát klepněte, pro ověření konkrétní zálohy.
-
 Žádný snímek ani cílový soubor nebyl upraven."																"装入%1回滚备份(s)仅读于%2. 选择一行并选择选中的“ 检查” , 或者双击一行, 进行特定备份验证 。
-
 没有修改快照或目标文件 。"
 Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.	%1 Snapshot(s) + %2 Rollback-Backup(s) des laufenden Hosts schreibgeschützt geladen.	Chargé %1 instantané(s) + %2 sauvegarde(s) de retour Btrfs de l'hôte en cours d'exécution en lecture seule.																	Încărcat %1 running-host btrfs instantaneu (s) + %2 copii de rezervă rollback doar citit.				装入了 %1快照(s) + %2回滚备份(s) 只读 。
 Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.	Geladen: %1 Snapshot(s) + %2 Rollback-Backup(s) schreibgeschützt für das ausgewählte Reparaturziel.	Snapshots %1 + %2 sauvegarde(s) de retour btrfs chargés en lecture seule pour la cible de réparation sélectionnée.	%1 instantánea(s) + %2 copia(s) de seguridad de retroceso btrfs solo para el objetivo de reparación seleccionado.																S-au încărcat %1 instantaneu(e) + %2 copii de rezervă rollback btrfs doar în citire pentru ținta de reparare selectată.				已装入 %1快照(s) + %2回滚备份(s) 只读用于选定修复目标 。
@@ -2021,7 +2000,7 @@ running-host snapshot %1 rollback staged the promoted root for the next reboot; 
 # next-boot/stamp prose was retired).  The row is now hand-curated in
 # every column from each catalog's own finished sibling terminology (the
 # round-172 precedent; the home-banner rows are the vocabulary source),
-# so the theatre "staged" fills (inszeniert/scened/escenificado/înscenat/
+"# so the theatre ""staged"" fills (inszeniert/scened/escenificado/înscenat/"
 # …) die with the verbose text in all 23 catalogs at once.
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
 Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).	Snapshot-Rollback bereitgestellt — das Reparaturziel startet Snapshot %1 beim nächsten Start (die vorherige Wurzel bleibt als Rücksetzpunkt erhalten).	Restauration de Snapshot préparée — la cible de réparation démarrera l'instantané %1 à son prochain démarrage (la racine précédente est conservée comme point d'annulation).	Reversión de Snapshot preparada — el objetivo de reparación iniciará la instantánea %1 en su próximo arranque (la raíz anterior se conserva como punto de deshacer).	Відкат Snapshot підготовлено — ціль ремонту запустить Snapshot %1 при наступному завантаженні (попередній корінь зберігається як точка скасування).	Snapshot 롤백 준비됨 — 수리 대상은 다음 부팅 시 Snapshot %1을 시작합니다 (이전 루트는 undo 지점으로 보존됩니다).	أُدرج تراجع اللقطة مرحليًا — سيبدأ هدف الإصلاح باللقطة %1 عند الإقلاع التالي (يُحفظ الجذر السابق كنقطة تراجع).	Rollback Snapshotu připraven — cíl opravy spustí Snapshot %1 při příštím spuštění (předchozí root je zachován jako bod vrácení).	Snapshot-rollback klargjort — reparationsmålet starter snapshot %1 ved næste opstart (den tidligere rod bevares som et fortrydelsespunkt).	Επαναφορά Snapshot σε αναμονή — ο στόχος επισκευής θα εκκινήσει το Snapshot %1 στην επόμενη εκκίνησή του (η προηγούμενη ρίζα διατηρείται ως σημείο αναίρεσης).	Snapshotin palautus valmisteltu — korjauskohde käynnistää Snapshotin %1 seuraavassa käynnistyksessään (edellinen root säilytetään kumouspisteenä).	Snapshot-visszaállítás előkészítve — a javítási cél a Snapshotot %1 indítja el a következő indításkor (a korábbi root visszavonási pontként marad meg).	Ripristino Snapshot preparato — l'obiettivo di riparazione avvierà lo Snapshot %1 al prossimo avvio (la root precedente è conservata come punto di annullamento).	Snapshot ロールバック準備済み — 修復対象は、次回の起動時に Snapshot %1 を開始します（以前の root は undoポイントとして保存されます）。	Snapshot-tilbakerulling klargjort — reparasjonsmålet starter øyeblikksbilde %1 ved neste oppstart (den tidligere rooten bevares som et tilbakestillingspunkt).	Snapshot-terugdraaiing klaargezet — het reparatiedoel start Snapshot %1 bij de volgende keer opstarten (de vorige root blijft bewaard als ongedaanmaakpunt).	Snapshot-tilbakerulling klargjort — reparasjonsmålet starter øyeblikksbilde %1 ved neste oppstart (den tidligere rooten bevares som et tilbakestillingspunkt).	Przywrócenie Snapshotu przygotowane — cel naprawy uruchomi Snapshot %1 przy następnym uruchomieniu (poprzedni root jest zachowany jako punkt cofania).	Reversão de Snapshot preparada — o alvo de reparo iniciará o Snapshot %1 na próxima inicialização (a raiz anterior é preservada como ponto de desfazer).	Restaurare Snapshot pregătită — ținta de reparații va porni instantaneul %1 la următoarea pornire (rădăcina anterioară este păstrată ca punct de anulare).	Откат Snapshot подготовлен — цель ремонта запустит Snapshot %1 при следующей загрузке (предыдущий корень сохраняется как точка отмены).	Snapshot-återställning förberedd — reparationsmålet startar snapshot %1 vid nästa start (den tidigare roten behålls som en ångringspunkt).	Snapshot geri alma hazırlandı — onarım hedefi, bir sonraki açılışında Snapshot %1'ı başlatacak (önceki root bir geri alma noktası olarak korunur).	快照回滚已暂存——修复目标将在下次启动时启动快照 %1（原根保留为回滚撤销点）。
@@ -2433,23 +2412,17 @@ wlgreet is not installed after the guarded install; refusing the greetd landing.
 ✓ marks the entry GRUB boots: the grubenv saved_entry under GRUB_DEFAULT=saved, the entry GRUB_DEFAULT names, or the first menu entry.																							✓ 标记 GRUB 将启动的条目：GRUB_DEFAULT=saved 下的 grubenv saved_entry、GRUB_DEFAULT 指定的条目，或第一个菜单条目。
 "%1 disk: %2
 Root: %3
-
 Reorder the boot menu to:
 %4
-
 The first entry becomes the boot default (on GRUB_DEFAULT=saved systems the saved default is updated to it; where the firmware/UKI boots first, the reorder governs the GRUB menu only). The verified helper re-checks the menu, writes it and restores the previous configuration on any mismatch."																							"%1 磁盘：%2
 根：%3
-
 将启动菜单重排为：
 %4
-
 第一个条目将成为启动默认项（在 GRUB_DEFAULT=saved 的系统上，保存的默认项会更新为它；固件/UKI 首先启动时，重排仅控制 GRUB 菜单）。经验证的助手会重新检查菜单、写入，并在任何不匹配时恢复先前的配置。"
 "The boot menu reorder failed:
 %1
-
 Your reordered view was kept so you can retry. Full helper output is available in Logs."																							"启动菜单重排失败：
 %1
-
 已保留您重排后的视图以便重试。完整的助手输出可在日志中查看。"
 # round 79b: the wrapped-row tooltip + the reworded default-indicator header tooltip.
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
@@ -2472,214 +2445,154 @@ Removed the DKMS state of kernel %1 for module %2 version %3 (the removed kernel
 The DKMS lineage sweep for kernel %1 hit its bound; the remaining DKMS entries were left for review.																							针对内核 %1 的 DKMS 谱系清理已达到其上限；剩余的 DKMS 条目被留待检查。
 The DKMS lineage sweep for kernel %1 could not complete; the removal's absence proof will fail closed.						تعذّر إكمال مسح سلالة DKMS للنواة %1؛ سيفشل إثبات غياب الإزالة بشكل آمن (يُرفض الإجراء).																	针对内核 %1 的 DKMS 谱系清理未能完成；移除的缺失证明将以安全方式失败（拒绝操作）。
 "Manage UEFI firmware boot entries. Entries are listed read-only; Move Up/Move Down reorder them in the table only, Delete Selected marks an entry for deletion and double-clicking the Label column stages a rename. Save commits all staged changes (reorder, delete and rename) through the verified helper. The active (BootCurrent) entry can never be deleted or renamed. Changes are verified and rolled back on any mismatch.
-
 Firmware boot entries live in the running host's UEFI NVRAM (there is only one firmware). In Host Maintenance you manage the running host's own entries; with a repair target selected you manage that drive's entries, which are the NVRAM entries whose PARTUUID points to that drive's EFI system partition. A repair target has no firmware of its own.
-
 These are the UEFI firmware entries; the GRUB boot menu (the list of kernels/OSes inside GRUB) is separate and is regenerated by the GRUB or boot-stack (reconciliation) repair.
-
 Class:
 • host — the entry boots the running host's own EFI system partition.
 • target — the entry boots the selected repair target's EFI system partition (shown in Host Maintenance only when a target is selected).
 • foreign — the entry points to a different drive or EFI partition (another OS, a USB stick, or an old disk).
 • unknown — the entry's device path could not be resolved to a GPT partition (typically firmware built-ins such as the setup menu).
-
 Common loader names:
 • EFI/BOOT/BOOTX64.EFI — the removable-media fallback; the default path firmware uses to boot a USB drive, not tied to one OS.
 • iPXE.efi — the WebFAI network-recovery loader (TUXEDO OS); booting it starts the network recovery/install environment.
 • oem##.efi — manufacturer/OEM boot applications (recovery or diagnostics); not part of the OS boot chain and left untouched.
 • EFI/BOOT/TUX.EFI — the TUXEDO OS unified kernel image (UKI).
-
 Distribution loaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi (then grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi is the Secure-Boot shim. Debian 4.0 ""Etch"" is BIOS-only and has no .efi boot entries.
-
 Boot menu:
 Use the view selector above to switch between the UEFI/UKI firmware entries and the boot menu. The boot menu lists the kernels/OS entries of the system's bootloader exactly as they appear in its configuration, in file order, with the current default entry marked with ✓. On GRUB systems this is the GRUB menu (grub.cfg); on BIOS/extlinux systems it is the extlinux/syslinux menu (/boot/extlinux.conf or a syslinux.cfg); on Debian Etch (GRUB legacy 0.97) it is the menu.lst menu (/boot/grub/menu.lst). On a GRUB menu, Move Up / Move Down reorder the top-level entries and Save commits the order through the verified helper (the first entry becomes the boot default); extlinux and GRUB legacy menus stay read-only."			"Administrar entradas de arranque de firmware UEFI. Las entradas se muestran en modo de solo lectura; Subir / Bajar las reordenan solo en la tabla, Eliminar selección marca una entrada para su eliminación y hacer doble clic en la columna Etiqueta prepara un cambio de nombre. Guardar confirma todos los cambios preparados (reordenar, eliminar y renombrar) a través del ayudante verificado. La entrada activa (BootCurrent) nunca puede eliminarse ni renombrarse. Los cambios se verifican y se revierten ante cualquier discrepancia.
-
 Las entradas de arranque de firmware viven en la NVRAM UEFI del host en ejecución (solo hay un firmware). En Mantenimiento del host gestionas las propias entradas del host en ejecución; con un objetivo de reparación seleccionado gestionas las entradas de ese disco, que son las entradas NVRAM cuyo PARTUUID apunta a la partición del sistema EFI de esa unidad. Un objetivo de reparación no tiene firmware propio.
-
 Estas son las entradas de firmware UEFI; el menú de arranque de GRUB (la lista de kernels/sistemas operativos dentro de GRUB) es independiente y lo regenera la reparación de GRUB o de pila de arranque (reconciliación).
-
 Clase:
 • host — la entrada arranca la propia partición del sistema EFI del host en ejecución.
 • target — la entrada arranca la partición del sistema EFI del objetivo de reparación seleccionado (se muestra en Mantenimiento del host solo cuando hay un objetivo seleccionado).
 • foreign — la entrada apunta a una unidad o partición EFI distinta (otro sistema operativo, una memoria USB o un disco antiguo).
 • unknown — la ruta de dispositivo de la entrada no pudo resolverse a una partición GPT (normalmente elementos integrados del firmware, como el menú de configuración).
-
 Nombres comunes de cargador:
 • EFI/BOOT/BOOTX64.EFI — el respaldo de medios extraíbles; la ruta predeterminada que el firmware usa para arrancar una unidad USB, no vinculada a un sistema operativo.
 • iPXE.efi — el cargador de recuperación de red WebFAI (TUXEDO OS); arrancarlo inicia el entorno de recuperación/instalación de red.
 • oem##.efi — aplicaciones de arranque del fabricante/OEM (recuperación o diagnóstico); no forman parte de la cadena de arranque del sistema operativo y se dejan intactas.
 • EFI/BOOT/TUX.EFI — la imagen de núcleo unificada (UKI) de TUXEDO OS.
-
 Cargadores de distribución: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi (y luego grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi es el shim de arranque seguro. Debian 4.0 ""Etch"" es solo BIOS y no tiene entradas de arranque .efi.
-
 Menú de arranque:
 Usa el selector de vista superior para alternar entre las entradas de firmware UEFI/UKI y el menú de arranque. El menú de arranque enumera las entradas de kernels/sistemas operativos del cargador de arranque del sistema exactamente como aparecen en su configuración, en orden de archivo, con la entrada predeterminada actual marcada con ✓. En sistemas GRUB este es el menú GRUB (grub.cfg); en sistemas BIOS/extlinux es el menú extlinux/syslinux (/boot/extlinux.conf o un syslinux.cfg); en Debian Etch (GRUB heredado 0.97) es el menú menu.lst (/boot/grub/menu.lst). En un menú GRUB, Subir / Bajar reordenan las entradas de nivel superior y Guardar confirma el orden mediante el ayudante verificado (la primera entrada se convierte en el arranque predeterminado); los menús extlinux y GRUB heredado permanecen en modo de solo lectura."		"UEFI 펌웨어 부팅 항목을 관리합니다. 항목은 읽기 전용으로 나열됩니다. 위로 이동 / 아래로 이동은 테이블에서만 순서를 바꾸고, 선택 항목 삭제는 항목을 삭제 대상으로 표시하며, 레이블 열을 두 번 클릭하면 이름 바꾸기를 준비합니다. 저장은 준비된 모든 변경(순서 변경, 삭제, 이름 바꾸기)을 검증된 도우미를 통해 확정합니다. 활성(BootCurrent) 항목은 삭제하거나 이름을 바꿀 수 없습니다. 변경 사항은 검증되며 불일치 시 롤백됩니다.
-
 펌웨어 부팅 항목은 실행 중인 호스트의 UEFI NVRAM에 저장됩니다(펌웨어는 하나뿐임). 호스트 유지 관리에서는 실행 중인 호스트 자체의 항목을 관리합니다. 수리 대상을 선택한 경우에는 해당 디스크의 항목, 즉 PARTUUID가 해당 디스크의 EFI 시스템 파티션을 가리키는 NVRAM 항목을 관리합니다. 수리 대상에는 자체 펌웨어가 없습니다.
-
 이것들은 UEFI 펌웨어 항목입니다. GRUB 부팅 메뉴(GRUB 내부의 커널/OS 목록)는 별개이며 GRUB 또는 부트 스택(조정) 수리를 통해 다시 생성됩니다.
-
 분류:
 • host — 항목은 실행 중인 호스트 자체의 EFI 시스템 파티션을 부팅합니다.
 • target — 항목은 선택된 수리 대상의 EFI 시스템 파티션을 부팅합니다(대상이 선택된 경우에만 호스트 유지 관리에 표시됨).
 • foreign — 항목은 다른 디스크 또는 EFI 파티션(다른 OS, USB 메모리 또는 오래된 디스크)을 가리킵니다.
 • unknown — 항목의 장치 경로를 GPT 파티션으로 해석할 수 없습니다(일반적으로 설정 메뉴와 같은 펌웨어 내장 항목).
-
 일반적인 로더 이름:
 • EFI/BOOT/BOOTX64.EFI — 이동식 미디어 대체 경로; 펌웨어가 USB 디스크를 부팅하는 데 사용하는 기본 경로로, 특정 OS에 묶이지 않습니다.
 • iPXE.efi — WebFAI 네트워크 복구 로더(TUXEDO OS); 이를 부팅하면 네트워크 복구/설치 환경이 시작됩니다.
 • oem##.efi — 제조업체/OEM 부팅 애플리케이션(복구 또는 진단); OS 부팅 체인의 일부가 아니며 건드리지 않습니다.
 • EFI/BOOT/TUX.EFI — TUXEDO OS 통합 커널 이미지(UKI).
-
 배포판 로더: Arch EFI/arch/grubx64.efi, Alpine(EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi(다음으로 grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi는 Secure Boot shim입니다. Debian 4.0 ""Etch""는 BIOS 전용이며 .efi 부팅 항목이 없습니다.
-
 부팅 메뉴:
 위의 보기 선택기를 사용하여 UEFI/UKI 펌웨어 항목과 부팅 메뉴 사이를 전환하십시오. 부팅 메뉴는 시스템 부트로더의 커널/OS 항목을 해당 구성에 나타나는 그대로 파일 순서로 나열하며 현재 기본 항목은 ✓로 표시됩니다. GRUB 시스템에서는 이것이 GRUB 메뉴(grub.cfg)입니다. BIOS/extlinux 시스템에서는 extlinux/syslinux 메뉴(/boot/extlinux.conf 또는 syslinux.cfg)입니다. Debian Etch(GRUB 레거시 0.97)에서는 menu.lst 메뉴(/boot/grub/menu.lst)입니다. GRUB 메뉴에서는 위로 이동 / 아래로 이동이 최상위 항목의 순서를 바꾸고 저장이 검증된 도우미를 통해 순서를 확정합니다(첫 번째 항목이 부팅 기본값이 됨). extlinux 및 GRUB 레거시 메뉴는 읽기 전용으로 유지됩니다."	"أدر مدخلات إقلاع البرامج الثابتة UEFI. تُعرض المدخلات للقراءة فقط؛ «تحريك لأعلى/لأسفل» يعيد ترتيبها في الجدول فقط، و«حذف المحدد» يعلّم مدخلًا للحذف، والنقر المزدوج على عمود التسمية يجهّز إعادة تسمية. يطبّق «حفظ» كل التغييرات المجهّزة (إعادة الترتيب والحذف وإعادة التسمية) عبر المساعد المُتحقق منه. لا يمكن أبدًا حذف أو إعادة تسمية المدخل النشط (BootCurrent). تُتحقق التغييرات ويُتراجع عنها عند أي عدم تطابق.
-
 تعيش مدخلات إقلاع البرامج الثابتة في NVRAM الخاص بـ UEFI للمضيف الحالي (توجد برامج ثابتة واحدة فقط). في صيانة المضيف تدير مدخلات المضيف الحالي نفسه؛ ومع هدف إصلاح محدد تدير مدخلات ذلك القرص، وهي مدخلات NVRAM التي يشير PARTUUID الخاص بها إلى قسم نظام EFI لذلك القرص. لا يملك هدف الإصلاح برامج ثابتة خاصة به.
-
 هذه هي مدخلات البرامج الثابتة UEFI؛ أما قائمة إقلاع GRUB (قائمة الأنوية/أنظمة التشغيل داخل GRUB) فمنفصلة ويعاد توليدها بواسطة إصلاح GRUB أو مكدس الإقلاع (المطابقة).
-
 التصنيف:
 • host — يُقلع المدخل من قسم نظام EFI الخاص بالمضيف الحالي.
 • target — يُقلع المدخل من قسم نظام EFI الخاص بهدف الإصلاح المحدد (يظهر في صيانة المضيف فقط عند تحديد هدف).
 • foreign — يشير المدخل إلى قرص أو قسم EFI مختلف (نظام تشغيل آخر، أو ذاكرة USB، أو قرص قديم).
 • unknown — تعذّر حل مسار جهاز المدخل إلى قسم GPT (عادةً عناصر مدمجة في البرامج الثابتة مثل قائمة الإعداد).
-
 أسماء المحمّلات الشائعة:
 • EFI/BOOT/BOOTX64.EFI — البديل لوسائط الإزالة؛ المسار الافتراضي الذي تستخدمه البرامج الثابتة لإقلاع قرص USB، غير مرتبط بنظام تشغيل واحد.
 • iPXE.efi — محمّل استرداد الشبكة WebFAI (TUXEDO OS)؛ إقلاعه يبدأ بيئة استرداد/تثبيت الشبكة.
 • oem##.efi — تطبيقات إقلاع المصنّع/OEM (استرداد أو تشخيص)؛ ليست جزءًا من سلسلة إقلاع نظام التشغيل وتُترك دون مساس.
 • EFI/BOOT/TUX.EFI — صورة النواة الموحدة (UKI) لنظام TUXEDO OS.
-
 محمّلات التوزيعات: Arch EFI/arch/grubx64.efi، وAlpine (EFI) EFI/alpine/grubx64.efi، وFedora EFI/fedora/shimx64.efi (ثم grubx64.efi)، وUbuntu/Debian EFI/ubuntu/shimx64.efi؛ وshim*.efi هو shim الخاص بالإقلاع الآمن. نظام Debian 4.0 «Etch» يعمل بـ BIOS فقط ولا يملك مدخلات إقلاع .efi.
-
 قائمة الإقلاع:
 استخدم محدّد العرض أعلاه للتبديل بين مدخلات البرامج الثابتة UEFI/UKI وقائمة الإقلاع. تعرض قائمة الإقلاع مدخلات الأنوية/أنظمة التشغيل الخاصة بمحمّل إقلاع النظام كما تظهر في إعداداته تمامًا، بترتيب الملف، مع تمييز المدخل الافتراضي الحالي بعلامة ✓. في أنظمة GRUB هذه هي قائمة GRUB (grub.cfg)؛ وفي أنظمة BIOS/extlinux هي قائمة extlinux/syslinux (/boot/extlinux.conf أو syslinux.cfg)؛ وفي Debian Etch (GRUB legacy 0.97) هي قائمة menu.lst (/boot/grub/menu.lst). في قائمة GRUB، يعيد «تحريك لأعلى/لأسفل» ترتيب المدخلات العليا ويطبّق «حفظ» الترتيب عبر المساعد المُتحقق منه (يصبح المدخل الأول هو الافتراضي للإقلاع)؛ تبقى قائمتا extlinux وGRUB legacy للقراءة فقط."				"Hallitse UEFI-laiteohjelmiston käynnistysmerkintöjä. Merkinnät on lueteltu vain luku -tilassa; Siirrä ylös / Siirrä alas järjestää ne uudelleen vain taulukossa, Poista valitut merkitsee merkinnän poistettavaksi ja Label-sarakkeen kaksoisnapsautus valmistelee uudelleennimeämisen. Tallenna vahvistaa kaikki valmistellut muutokset (uudelleenjärjestys, poisto ja uudelleennimeäminen) todennetun avustajan kautta. Aktiivista (BootCurrent) merkintää ei voi koskaan poistaa tai nimetä uudelleen. Muutokset varmennetaan ja peruutetaan mahdollisen poikkeaman ilmetessä.
-
 Laiteohjelmiston käynnistysmerkinnät sijaitsevat käynnissä olevan isännän UEFI NVRAM:ssa (laiteohjelmistoja on vain yksi). Isäntäylläpidossa hallitset käynnissä olevan isännän omia merkintöjä; kun korjauskohde on valittu, hallitset kyseisen levyn merkintöjä, jotka ovat NVRAM-merkintöjä, joiden PARTUUID osoittaa kyseisen levyn EFI-järjestelmäosioon. Korjauskohteella ei ole omaa laiteohjelmistoa.
-
 Nämä ovat UEFI-laiteohjelmistomerkinnät; GRUB-käynnistysvalikko (GRUB:n sisäinen ydin-/käyttöjärjestelmäluettelo) on erillinen, ja GRUB- tai käynnistyspinon (täsmäytys) korjaus luo sen uudelleen.
-
 Luokka:
 • host — merkintä käynnistää käynnissä olevan isännän oman EFI-järjestelmäosion.
 • target — merkintä käynnistää valitun korjauskohteen EFI-järjestelmäosion (näkyy Isäntäylläpidossa vain, kun kohde on valittu).
 • foreign — merkintä osoittaa eri levyyn tai EFI-osioon (toinen käyttöjärjestelmä, USB-muisti tai vanha levy).
 • unknown — merkinnän laitepolkua ei voitu selvittää GPT-osioksi (yleensä laiteohjelmiston sisäänrakennetut kohteet, kuten asetusvalikko).
-
 Yleiset lataajien nimet:
 • EFI/BOOT/BOOTX64.EFI — irrotettavan median varavaihtoehto; oletuspolku, jota laiteohjelmisto käyttää USB-levyn käynnistämiseen, ei ole sidottu yhteen käyttöjärjestelmään.
 • iPXE.efi — WebFAI-verkkopalautuslataaja (TUXEDO OS); sen käynnistäminen avaa verkkopalautus-/asennusympäristön.
 • oem##.efi — valmistajan/OEM:n käynnistyssovellukset (palautus tai diagnostiikka); eivät kuulu käyttöjärjestelmän käynnistysketjuun, ja ne jätetään koskematta.
 • EFI/BOOT/TUX.EFI — TUXEDO OS:n yhdistetty ydinvedos (UKI).
-
 Jakeluiden lataajat: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi (sitten grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi on Secure Boot -shim. Debian 4.0 ""Etch"" on vain BIOS -järjestelmä, eikä sillä ole .efi-käynnistysmerkintöjä.
-
 Käynnistysvalikko:
 Käytä yllä olevaa näkymävalitsinta vaihtaaksesi UEFI/UKI-laiteohjelmistomerkintöjen ja käynnistysvalikon välillä. Käynnistysvalikko luettelee järjestelmän käynnistyslataimen ydin-/käyttöjärjestelmämerkinnät juuri sellaisina kuin ne näkyvät sen kokoonpanossa, tiedostojärjestyksessä, ja nykyinen oletusmerkintä on merkitty ✓-merkillä. GRUB-järjestelmissä tämä on GRUB-valikko (grub.cfg); BIOS/extlinux-järjestelmissä se on extlinux/syslinux-valikko (/boot/extlinux.conf tai syslinux.cfg); Debian Etchissä (GRUB-perintö 0.97) se on menu.lst-valikko (/boot/grub/menu.lst). GRUB-valikossa Siirrä ylös / Siirrä alas järjestää ylimmän tason merkinnät uudelleen, ja Tallenna vahvistaa järjestyksen todennetun avustajan kautta (ensimmäisestä merkinnästä tulee käynnistysoletus); extlinux- ja GRUB-perintövalikot pysyvät vain luku -tilassa."		"Gestisci le voci di avvio del firmware UEFI. Le voci sono elencate in sola lettura; Sposta su / Sposta giù le riordinano solo nella tabella, Elimina selezionato contrassegna una voce per l'eliminazione e il doppio clic sulla colonna Etichetta prepara una rinomina. Salva conferma tutte le modifiche preparate (riordina, elimina e rinomina) tramite l'helper verificato. La voce attiva (BootCurrent) non può mai essere eliminata o rinominata. Le modifiche vengono verificate e ripristinate in caso di qualsiasi discrepanza.
-
 Le voci di avvio del firmware risiedono nella NVRAM UEFI dell'host in esecuzione (c'è un solo firmware). In Manutenzione host gestisci le voci dell'host in esecuzione; con un target di riparazione selezionato gestisci le voci di quell'unità, cioè le voci NVRAM il cui PARTUUID punta alla partizione di sistema EFI di quell'unità. Un target di riparazione non ha un firmware proprio.
-
 Queste sono le voci del firmware UEFI; il menu di avvio GRUB (l'elenco di kernel/sistemi operativi dentro GRUB) è separato e viene rigenerato dalla riparazione GRUB o della pila di avvio (riconciliazione).
-
 Classe:
 • host — la voce avvia la partizione di sistema EFI dell'host in esecuzione.
 • target — la voce avvia la partizione di sistema EFI del target di riparazione selezionato (mostrata in Manutenzione host solo quando è selezionato un target).
 • foreign — la voce punta a un'unità o partizione EFI diversa (un altro sistema operativo, una chiavetta USB o un vecchio disco).
 • unknown — il percorso di dispositivo della voce non è stato risolto in una partizione GPT (in genere elementi integrati del firmware, come il menu di configurazione).
-
 Nomi comuni dei caricatori:
 • EFI/BOOT/BOOTX64.EFI — il ripiego dei supporti rimovibili; il percorso predefinito che il firmware usa per avviare un'unità USB, non legato a un sistema operativo.
 • iPXE.efi — il caricatore di ripristino di rete WebFAI (TUXEDO OS); avviarlo fa partire l'ambiente di ripristino/installazione di rete.
 • oem##.efi — applicazioni di avvio del produttore/OEM (ripristino o diagnostica); non fanno parte della catena di avvio del sistema operativo e vengono lasciate intatte.
 • EFI/BOOT/TUX.EFI — l'immagine kernel unificata (UKI) di TUXEDO OS.
-
 Caricatori di distribuzione: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi (poi grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi è lo shim Secure Boot. Debian 4.0 ""Etch"" è solo BIOS e non ha voci di avvio .efi.
-
 Menu di avvio:
 Usa il selettore di visualizzazione in alto per passare tra le voci del firmware UEFI/UKI e il menu di avvio. Il menu di avvio elenca le voci kernel/sistema operativo del bootloader del sistema esattamente come appaiono nella sua configurazione, in ordine di file, con la voce predefinita corrente contrassegnata con ✓. Sui sistemi GRUB questo è il menu GRUB (grub.cfg); sui sistemi BIOS/extlinux è il menu extlinux/syslinux (/boot/extlinux.conf o un syslinux.cfg); su Debian Etch (GRUB legacy 0.97) è il menu menu.lst (/boot/grub/menu.lst). In un menu GRUB, Sposta su / Sposta giù riordinano le voci di primo livello e Salva conferma l'ordine tramite l'helper verificato (la prima voce diventa l'avvio predefinito); i menu extlinux e GRUB legacy restano in sola lettura."			"Beheer UEFI-firmware-opstartitems. De items worden alleen-lezen weergegeven; Omhoog / Omlaag herschikt ze alleen in de tabel, Geselecteerde verwijderen markeert een item voor verwijdering en dubbelklikken op de kolom Label bereidt een hernoeming voor. Opslaan bevestigt alle voorbereide wijzigingen (herschikken, verwijderen en hernoemen) via de geverifieerde helper. Het actieve (BootCurrent) item kan nooit worden verwijderd of hernoemd. Wijzigingen worden geverifieerd en bij elke afwijking teruggedraaid.
-
 Firmware-opstartitems bevinden zich in de UEFI NVRAM van de draaiende host (er is maar één firmware). In Hostonderhoud beheert u de eigen items van de draaiende host; met een geselecteerd reparatiedoel beheert u de items van die schijf, dat zijn de NVRAM-items waarvan de PARTUUID naar de EFI-systeempartitie van die schijf wijst. Een reparatiedoel heeft geen eigen firmware.
-
 Dit zijn de UEFI-firmware-items; het GRUB-opstartmenu (de lijst met kernels/besturingssystemen binnen GRUB) staat los daarvan en wordt opnieuw gegenereerd door de GRUB- of opstartstapelreparatie (reconciliatie).
-
 Klasse:
 • host — het item start de eigen EFI-systeempartitie van de draaiende host op.
 • target — het item start de EFI-systeempartitie van het geselecteerde reparatiedoel op (alleen zichtbaar in Hostonderhoud wanneer een doel is geselecteerd).
 • foreign — het item wijst naar een andere schijf of EFI-partitie (een ander besturingssysteem, een USB-stick of een oude schijf).
 • unknown — het apparaatpad van het item kon niet worden herleid tot een GPT-partitie (doorgaans ingebouwde firmware-items zoals het instellingenmenu).
-
 Veelvoorkomende loadernamen:
 • EFI/BOOT/BOOTX64.EFI — de terugval voor verwisselbare media; het standaardpad dat firmware gebruikt om een USB-schijf op te starten, niet gebonden aan één besturingssysteem.
 • iPXE.efi — de WebFAI-netwerkherstelloader (TUXEDO OS); het opstarten ervan start de netwerkherstel-/installatieomgeving.
 • oem##.efi — opstarttoepassingen van de fabrikant/OEM (herstel of diagnose); geen onderdeel van de opstartketen van het besturingssysteem en onaangeroerd gelaten.
 • EFI/BOOT/TUX.EFI — de unified kernel image (UKI) van TUXEDO OS.
-
 Distributieloaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi (vervolgens grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi is de Secure Boot-shim. Debian 4.0 ""Etch"" is alleen BIOS en heeft geen .efi-opstartitems.
-
 Opstartmenu:
 Gebruik de weergavekiezer hierboven om te schakelen tussen de UEFI/UKI-firmware-items en het opstartmenu. Het opstartmenu toont de kernel-/besturingssysteemitems van de bootloader van het systeem precies zoals ze in de configuratie staan, in bestandsvolgorde, met de huidige standaardinvoer gemarkeerd met ✓. Op GRUB-systemen is dit het GRUB-menu (grub.cfg); op BIOS/extlinux-systemen is het het extlinux/syslinux-menu (/boot/extlinux.conf of een syslinux.cfg); op Debian Etch (GRUB legacy 0.97) is het het menu.lst-menu (/boot/grub/menu.lst). In een GRUB-menu herschikken Omhoog / Omlaag de items op het hoogste niveau en bevestigt Opslaan de volgorde via de geverifieerde helper (het eerste item wordt de opstartstandaard); de extlinux- en GRUB legacy-menu's blijven alleen-lezen."				"Gestionați intrările de pornire ale firmware-ului UEFI. Intrările sunt listate doar pentru citire; Mută mai sus / Mută în jos le reordonează doar în tabel, Șterge selecția marchează o intrare pentru ștergere, iar dublu-clic pe coloana Etichetă pregătește o redenumire. Salvează confirmă toate modificările pregătite (reordonare, ștergere și redenumire) prin ajutorul verificat. Intrarea activă (BootCurrent) nu poate fi niciodată ștearsă sau redenumită. Modificările sunt verificate și anulate la orice nepotrivire.
-
 Intrările de pornire ale firmware-ului se află în NVRAM-ul UEFI al gazdei care rulează (există un singur firmware). În Întreținerea gazdei gestionați intrările proprii ale gazdei care rulează; cu o țintă de reparare selectată gestionați intrările acelui disc, adică intrările NVRAM al căror PARTUUID indică partiția de sistem EFI a acelui disc. O țintă de reparare nu are firmware propriu.
-
 Acestea sunt intrările de firmware UEFI; meniul de pornire GRUB (lista de nuclee/sisteme de operare din interiorul GRUB) este separat și este regenerat de repararea GRUB sau a stivei de pornire (reconciliere).
-
 Clasa:
 • host — intrarea pornește propria partiție de sistem EFI a gazdei care rulează.
 • target — intrarea pornește partiția de sistem EFI a țintei de reparare selectate (afișată în Întreținerea gazdei doar când este selectată o țintă).
 • foreign — intrarea indică un alt disc sau o altă partiție EFI (un alt sistem de operare, un stick USB sau un disc vechi).
 • unknown — calea dispozitivului intrării nu a putut fi rezolvată către o partiție GPT (de obicei elemente încorporate în firmware, cum ar fi meniul de configurare).
-
 Nume comune de încărcătoare:
 • EFI/BOOT/BOOTX64.EFI — soluția de rezervă pentru medii amovibile; calea implicită folosită de firmware pentru a porni o unitate USB, nelegată de un anumit sistem de operare.
 • iPXE.efi — încărcătorul de recuperare prin rețea WebFAI (TUXEDO OS); pornirea acestuia lansează mediul de recuperare/instalare prin rețea.
 • oem##.efi — aplicații de pornire ale producătorului/OEM (recuperare sau diagnosticare); nu fac parte din lanțul de pornire al sistemului de operare și sunt lăsate neatins.
 • EFI/BOOT/TUX.EFI — imaginea de nucleu unificată (UKI) a TUXEDO OS.
-
 Încărcătoare de distribuție: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi (apoi grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi este shim-ul Secure Boot. Debian 4.0 ""Etch"" este doar BIOS și nu are intrări de pornire .efi.
-
 Meniu de pornire:
 Folosiți selectorul de vizualizare de mai sus pentru a comuta între intrările de firmware UEFI/UKI și meniul de pornire. Meniul de pornire enumeră intrările de nuclee/sisteme de operare ale încărcătorului de pornire al sistemului exact așa cum apar în configurația acestuia, în ordinea fișierelor, cu intrarea implicită curentă marcată cu ✓. Pe sistemele GRUB acesta este meniul GRUB (grub.cfg); pe sistemele BIOS/extlinux este meniul extlinux/syslinux (/boot/extlinux.conf sau un syslinux.cfg); pe Debian Etch (GRUB moștenit 0.97) este meniul menu.lst (/boot/grub/menu.lst). Într-un meniu GRUB, Mută mai sus / Mută în jos reordonează intrările de nivel superior, iar Salvează confirmă ordinea prin ajutorul verificat (prima intrare devine implicită la pornire); meniurile extlinux și GRUB moștenit rămân doar pentru citire."			"UEFI donanım yazılımı önyükleme girdilerini yönetin. Girdiler salt okunur olarak listelenir; Move Up / Move Down bunları yalnızca tabloda yeniden sıralar, Delete Selected bir girdiyi silinmek üzere işaretler ve Etiket sütununa çift tıklamak bir yeniden adlandırma hazırlar. Kaydet, hazırlanan tüm değişiklikleri (yeniden sıralama, silme ve yeniden adlandırma) doğrulanmış yardımcı aracılığıyla onaylar. Etkin (BootCurrent) girdi asla silinemez veya yeniden adlandırılamaz. Değişiklikler doğrulanır ve herhangi bir uyuşmazlıkta geri alınır.
-
 Donanım yazılımı önyükleme girdileri, çalışan ana bilgisayarın UEFI NVRAM'ında bulunur (yalnızca tek bir donanım yazılımı vardır). Ana Bilgisayar Bakımı'nda çalışan ana bilgisayarın kendi girdilerini yönetirsiniz; bir onarım hedefi seçiliyken o diskin girdilerini, yani PARTUUID'si o diskin EFI sistem bölümünü işaret eden NVRAM girdilerini yönetirsiniz. Bir onarım hedefinin kendi donanım yazılımı yoktur.
-
 Bunlar UEFI donanım yazılımı girdileridir; GRUB önyükleme menüsü (GRUB içindeki çekirdeklerin/işletim sistemlerinin listesi) ayrıdır ve GRUB veya önyükleme yığını (uzlaştırma) onarımı tarafından yeniden oluşturulur.
-
 Sınıf:
 • host — girdi, çalışan ana bilgisayarın kendi EFI sistem bölümünü başlatır.
 • target — girdi, seçilen onarım hedefinin EFI sistem bölümünü başlatır (yalnızca bir hedef seçildiğinde Ana Bilgisayar Bakımı'nda gösterilir).
 • foreign — girdi farklı bir diski veya EFI bölümünü işaret eder (başka bir işletim sistemi, bir USB bellek veya eski bir disk).
 • unknown — girdinin aygıt yolu bir GPT bölümüne çözümlenemedi (genellikle kurulum menüsü gibi donanım yazılımı yerleşik öğeleri).
-
 Yaygın yükleyici adları:
 • EFI/BOOT/BOOTX64.EFI — çıkarılabilir medya yedeği; donanım yazılımının bir USB diski başlatmak için kullandığı varsayılan yol, tek bir işletim sistemine bağlı değildir.
 • iPXE.efi — WebFAI ağ kurtarma yükleyicisi (TUXEDO OS); başlatılması ağ kurtarma/kurulum ortamını açar.
 • oem##.efi — üretici/OEM önyükleme uygulamaları (kurtarma veya tanılama); işletim sisteminin önyükleme zincirinin parçası değildir ve dokunulmaz.
 • EFI/BOOT/TUX.EFI — TUXEDO OS birleşik çekirdek görüntüsü (UKI).
-
 Dağıtım yükleyicileri: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64.efi, Fedora EFI/fedora/shimx64.efi (ardından grubx64.efi), Ubuntu/Debian EFI/ubuntu/shimx64.efi; shim*.efi, Secure Boot shim'idir. Debian 4.0 ""Etch"" yalnızca BIOS'tur ve .efi önyükleme girdisi yoktur.
-
 Önyükleme menüsü:
 UEFI/UKI donanım yazılımı girdileri ile önyükleme menüsü arasında geçiş yapmak için yukarıdaki görünüm seçiciyi kullanın. Önyükleme menüsü, sistemin önyükleyicisinin çekirdek/işletim sistemi girdilerini yapılandırmasında göründükleri gibi dosya sırasıyla listeler ve geçerli varsayılan girdi ✓ ile işaretlenir. GRUB sistemlerinde bu GRUB menüsüdür (grub.cfg); BIOS/extlinux sistemlerinde extlinux/syslinux menüsüdür (/boot/extlinux.conf veya bir syslinux.cfg); Debian Etch'te (GRUB legacy 0.97) menu.lst menüsüdür (/boot/grub/menu.lst). Bir GRUB menüsünde Move Up / Move Down üst düzey girdileri yeniden sıralar ve Kaydet, sıralamayı doğrulanmış yardımcı aracılığıyla onaylar (ilk girdi önyükleme varsayılanı olur); extlinux ve GRUB legacy menüleri salt okunur kalır."	"管理 UEFI 固件启动条目。条目以只读方式列出；仅在表格中向上移动/向下移动会重排它们，删除选中内容会将条目标记为待删除，双击标签列会暂存重命名。保存通过已验证的助手提交所有暂存的更改（重排、删除和重命名）。活动（BootCurrent）条目永远不能被删除或重命名。更改在任何不匹配时都会被验证并回滚。
-
 固件启动条目保存在运行中主机的 UEFI NVRAM 中（固件只有一个）。在主机维护中，您管理运行中主机自身的条目；选择修复目标后，您管理该磁盘的条目，即其 PARTUUID 指向该磁盘 EFI 系统分区的 NVRAM 条目。修复目标没有自己的固件。
-
 这些是 UEFI 固件条目；GRUB 启动菜单（GRUB 内部的内核/操作系统列表）是分开的，由 GRUB 或引导栈（协调）修复重新生成。
-
 分类：
 • host — 条目启动运行中主机自身的 EFI 系统分区。
 • target — 条目启动所选修复目标的 EFI 系统分区（仅在选择目标时才显示在主机维护中）。
 • foreign — 条目指向不同的磁盘或 EFI 分区（另一个操作系统、USB 存储器或旧磁盘）。
 • unknown — 条目的设备路径无法解析到 GPT 分区（通常是固件内置项，例如设置菜单）。
-
 常见加载器名称：
 • EFI/BOOT/BOOTX64.EFI — 可移动介质回退路径；固件用于启动 USB 磁盘的默认路径，不绑定到某一操作系统。
 • iPXE.efi — WebFAI 网络恢复加载器（TUXEDO OS）；启动它会进入网络恢复/安装环境。
 • oem##.efi — 制造商/OEM 启动应用（恢复或诊断）；不属于操作系统启动链，保持不变。
 • EFI/BOOT/TUX.EFI — TUXEDO OS 统一内核映像（UKI）。
-
 发行版加载器：Arch 为 EFI/arch/grubx64.efi，Alpine（EFI）为 EFI/alpine/grubx64.efi，Fedora 为 EFI/fedora/shimx64.efi（然后是 grubx64.efi），Ubuntu/Debian 为 EFI/ubuntu/shimx64.efi；shim*.efi 是安全启动 shim。Debian 4.0 “Etch” 仅支持 BIOS，没有 .efi 启动条目。
-
 启动菜单：
 使用上方的视图选择器在 UEFI/UKI 固件条目与启动菜单之间切换。启动菜单按文件顺序列出系统引导加载程序配置中的内核/操作系统条目（与配置中的显示完全一致），当前默认条目以 ✓ 标记。在 GRUB 系统上这是 GRUB 菜单（grub.cfg）；在 BIOS/extlinux 系统上这是 extlinux/syslinux 菜单（/boot/extlinux.conf 或 syslinux.cfg）；在 Debian Etch（GRUB legacy 0.97）上这是 menu.lst 菜单（/boot/grub/menu.lst）。在 GRUB 菜单中，向上移动/向下移动可重排顶层条目，保存通过已验证的助手提交顺序（第一个条目成为启动默认项）；extlinux 和 GRUB legacy 菜单保持只读。"
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
@@ -2690,7 +2603,6 @@ Reboot reminder hidden; the pending repairs stay in effect until the host is reb
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
 Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.	Ein Neustart des laufenden Hosts wurde nicht geplant; die ausstehenden Reparaturen und ihre Erinnerung bleiben wirksam.	Le redémarrage de l’hôte en cours n’a pas été planifié ; les réparations en attente et leur rappel restent en vigueur.	No se programó el reinicio del host en ejecución; las reparaciones pendientes y su recordatorio siguen vigentes.																				运行主机未安排重启；待处理的修复及其提醒仍然有效。
 The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1	Ein Neustart des laufenden Hosts wurde nicht geplant. Die ausstehenden Reparaturen und ihre Erinnerung bleiben wirksam.%1	Le redémarrage de l’hôte en cours n’a pas été planifié. Les réparations en attente et leur rappel restent en vigueur.%1	No se programó el reinicio del host en ejecución. Las reparaciones pendientes y su recordatorio siguen vigentes.%1	Перезавантаження не було заплановане. Очікувані виправлення та нагадування залишаються чинними.%1	실행 호스트가 재부팅을 예약하지 않았습니다. 대기 중인 복구 및 알림이 그대로 유지됩니다.%1																		运行主机未安排重启。待处理的修复及其提醒仍然有效。%1
-
 # Debt wave P2b (D-C5 T1–T4 + D-C21): the translation-debt wave hand-writes —
 #   the greetd-corruption sweep rows above, the T3 drift-triage pins,
 #   the browse-picker curation (A/C/D), the T4 staged/banner fixes.
@@ -2705,13 +2617,9 @@ Browse the repaired system's folders read-only and stage the chosen folder.	Durc
 Unable to read this repaired-system folder. Review Logs for the helper error.	Dieser Ordner des reparierten Systems kann nicht gelesen werden. Prüfen Sie die Protokolle auf den Helferfehler.	Impossible de lire ce dossier du système réparé. Consultez les journaux pour l'erreur de l'assistant.	No se puede leer esta carpeta del sistema reparado. Consulte los registros para ver el error del ayudante.		이 수리 시스템 폴더를 읽을 수 없습니다. 도우미 오류에 대한 로그를 검토하십시오.	تعذّرت قراءة مجلد النظام المُصلَّح هذا. راجع السجلّات لمعرفة خطأ المساعد.			Αδυναμία ανάγνωσης αυτού του φακέλου του επισκευασμένου συστήματος. Ελέγξτε τα αρχεία καταγραφής για το σφάλμα του βοηθού.	Korjatun järjestelmän kansiota ei voitu lukea. Tarkista lokeista apuohjelman virhe.	Nem sikerült beolvasni ezt a javított rendszermappát. Ellenőrizze a naplókat a segédprogram hibájához.	Impossibile leggere questa cartella del sistema riparato. Consulta i log per l'errore dell'helper.		Kan ikke lese denne reparerte systemmappen. Se gjennom loggene for hjelpefeilen.	Kan deze map van het gerepareerde systeem niet lezen. Bekijk de logboeken voor de helperfout.	Kan ikke lese denne reparerte systemmappen. Se gjennom loggene for hjelpefeilen.		Não foi possível ler esta pasta do sistema reparado. Consulte os registos para ver o erro do auxiliar.	Nu s-a putut citi acest dosar al sistemului reparat. Consultați jurnalele pentru eroarea raportată de ajutor.	Невозможно прочитать эту папку отремонтированной системы. Просмотрите журналы, чтобы узнать об ошибке помощника.	Kan inte läsa den här mappen i det reparerade systemet. Granska loggarna för att se hjälpprogrammets fel.	Bu onarılmış sistem klasörü okunamıyor. Yardımcı hatası için günlükleri inceleyin.
 Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.	Neustart erforderlich — der laufende Host startet nach dem nächsten Neustart %1. Das aktuelle Root wird als @rollback-before-*-Wiederherstellungspunkt beibehalten.	Redémarrage requis : l'hôte en cours d'exécution démarrera %1 après le prochain redémarrage. La racine actuelle est conservée comme point d'annulation @rollback-before-*.	Reinicio requerido: el host en ejecución iniciará %1 después del siguiente reinicio. La raíz actual se conserva como un punto de deshacer @rollback-before-*.	Потрібне перезавантаження — запущений хост запустить %1 після наступного перезавантаження. Поточний корінь зберігається як точка скасування @rollback-before-*.	재부팅 필요 — 실행 중인 호스트는 다음 재부팅 후 %1이(가) 시작됩니다. 현재 루트는 @rollback-before-* 실행 취소 지점으로 보존됩니다.	يلزم إعادة التشغيل — سيبدأ المضيف قيد التشغيل %1 بعد إعادة التشغيل التالية. يُحفَظ الجذر الحالي كنقطة تراجع @rollback-before-*.	Vyžadován restart — běžící hostitel po příštím restartu spustí %1. Aktuální kořen je zachován jako bod vrácení @rollback-before-*.	Genstart påkrævet — den kørende vært starter %1 efter næste genstart. Den aktuelle rod bevares som et @rollback-before-* fortrydelsespunkt.	Απαιτείται επανεκκίνηση — ο τρέχων υπολογιστής θα ξεκινήσει %1 μετά την επόμενη επανεκκίνηση. Η τρέχουσα ρίζα διατηρείται ως σημείο αναίρεσης @rollback-before-*.	Uudelleenkäynnistys vaaditaan — käynnissä oleva isäntä käynnistää %1 seuraavan uudelleenkäynnistyksen jälkeen. Nykyinen juuri säilytetään @rollback-before-*-kumoamispisteenä.	Újraindítás szükséges — a futó host a következő újraindítás után indítja el a(z) %1 elemet. Az aktuális gyökér @rollback-before-* visszavonási pontként marad meg.	Riavvio richiesto — l'host in esecuzione avvierà %1 dopo il prossimo riavvio. La radice attuale è conservata come punto di annullamento @rollback-before-*.	再起動が必要です — 実行中のホストは次回の再起動後に %1 を開始します。現在のルートは @rollback-before-* の取り消しポイントとして保持されます。	Omstart kreves — den kjørende verten starter %1 etter neste omstart. Den nåværende roten beholdes som et @rollback-before-* angrepunkt.	Opnieuw opstarten vereist — de draaiende host start %1 na de volgende herstart. De huidige root blijft behouden als een @rollback-before-* ongedaanmaakpunt.	Omstart kreves — den kjørende verten starter %1 etter neste omstart. Den nåværende roten beholdes som et @rollback-before-* angrepunkt.	Wymagane ponowne uruchomienie — uruchomiony host rozpocznie %1 po następnym ponownym uruchomieniu. Bieżący root zostaje zachowany jako punkt cofnięcia @rollback-before-*.	É necessário reiniciar — o host em execução iniciará %1 após a próxima reinicialização. A raiz atual é preservada como um ponto de desfazer @rollback-before-*.	Este necesară repornirea — gazda în execuție va porni %1 după următoarea repornire. Rădăcina actuală este păstrată ca punct de anulare @rollback-before-*.	Требуется перезагрузка — работающий хост запустит %1 после следующей перезагрузки. Текущий корень сохраняется как точка отмены @rollback-before-*.	Omstart krävs — den körande värden startar %1 efter nästa omstart. Den aktuella roten bevaras som en @rollback-before-* ångra-punkt.	Yeniden başlatma gerekli — çalışan ana makine, bir sonraki yeniden başlatmadan sonra %1'i başlatır. Geçerli kök, @rollback-before-* geri alma noktası olarak korunur.	需要重启 — 运行中的主机将在下次重启后启动 %1。当前根保留为 @rollback-before-* 撤销点。
 "The following changes are staged and take effect at the next reboot:
-
 %1
-
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually."																				"Следующие изменения отложены и вступят в силу при следующей перезагрузке:
-
 %1
-
 Используйте «Перезагрузить сейчас», чтобы перезагрузиться немедленно, или «Позже», чтобы продолжить работу и перезагрузиться вручную."
 # Debt wave P2b (T3): the DRIFT-candidate triage pins — the fix-worthy
 #   candidates (wrong-words and sentence-shaped labels) pinned here; every
@@ -2755,43 +2663,27 @@ the rolled-back snapshot	den zurückgerollten Snapshot	l'instantané annulé	la 
 Reboots the running host after a separate confirmation; all users are signed out.	Startet den laufenden Host nach einer separaten Bestätigung neu; alle Benutzer werden abgemeldet.	Redémarre l'hôte en cours d'exécution après une confirmation séparée ; tous les utilisateurs sont déconnectés.	Reinicia el host en ejecución tras una confirmación aparte; se cierran las sesiones de todos los usuarios.	Перезавантажує запущений хост після окремого підтвердження; усіх користувачів буде виведено з системи.	별도 확인 후 실행 중인 호스트를 재부팅합니다. 모든 사용자가 로그아웃됩니다.	يعيد تشغيل المضيف قيد التشغيل بعد تأكيد منفصل؛ يتم تسجيل خروج جميع المستخدمين.	Po samostatném potvrzení restartuje běžícího hostitele; všichni uživatelé budou odhlášeni.	Genstarter den kørende vært efter en separat bekræftelse; alle brugere logges ud.	Επανεκκινεί τον τρέχοντα υπολογιστή μετά από ξεχωριστή επιβεβαίωση· όλοι οι χρήστες αποσυνδέονται.	Käynnistää käynnissä olevan isännän uudelleen erillisen vahvistuksen jälkeen; kaikki käyttäjät kirjataan ulos.	Külön megerősítés után újraindítja a futó gazdagépet; minden felhasználó ki lesz jelentkeztetve.	Riavvia l'host in esecuzione dopo una conferma separata; tutti gli utenti vengono disconnessi.	別途の確認後に実行中のホストを再起動します。すべてのユーザーがログアウトされます。	Starter den kjørende verten på nytt etter en separat bekreftelse; alle brukere logges ut.	Start de draaiende host opnieuw op na een afzonderlijke bevestiging; alle gebruikers worden afgemeld.	Starter den kjørende verten på nytt etter en separat bekreftelse; alle brukere logges ut.	Ponownie uruchamia działającego hosta po osobnym potwierdzeniu; wszyscy użytkownicy zostają wylogowani.	Reinicia o host em execução após uma confirmação separada; todos os utilizadores terminam sessão.	Repornește gazda în execuție după o confirmare separată; toți utilizatorii sunt deconectați.	Перезагружает работающий хост после отдельного подтверждения; все пользователи будут выведены из системы.	Startar om den körande värden efter en separat bekräftelse; alla användare loggas ut.	Ayrı bir onayın ardından çalışan ana makineyi yeniden başlatır; tüm kullanıcıların oturumu kapatılır.	在单独确认后重新启动运行中的主机；所有用户都将被注销。
 Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.	Blendet die Neustarterinnerung aus, bis die Host-Wartung erneut betreten wird; die vorbereiteten Reparaturen bleiben in Kraft.	Masque le rappel de redémarrage jusqu'à la prochaine entrée dans la maintenance de l'hôte ; les réparations préparées restent en vigueur.	Oculta el recordatorio de reinicio hasta que se vuelva a entrar en el mantenimiento del host; las reparaciones preparadas siguen vigentes.	Приховує нагадування про перезавантаження, доки ви знову не ввійдете в обслуговування хоста; підготовлені виправлення залишаються чинними.	호스트 유지 관리에 다시 들어갈 때까지 재부팅 알림을 숨깁니다. 준비된 수리는 계속 적용됩니다.	يُخفي تذكير إعادة التشغيل حتى إعادة الدخول إلى صيانة المضيف؛ تبقى الإصلاحات المجهّزة سارية.	Skryje připomenutí restartu, dokud znovu nevstoupíte do údržby hostitele; připravené opravy zůstávají v platnosti.	Skjuler genstartpåmindelsen, indtil værtsvedligeholdelse åbnes igen; de forberedte reparationer forbliver i kraft.	Αποκρύπτει την υπενθύμιση επανεκκίνησης έως ότου ξαναμπείτε στη συντήρηση υπολογιστή· οι προετοιμασμένες επισκευές παραμένουν σε ισχύ.	Piilottaa uudelleenkäynnistysmuistutuksen, kunnes isäntähuoltoon siirrytään uudelleen; valmistellut korjaukset pysyvät voimassa.	Elrejti az újraindítási emlékeztetőt, amíg újra be nem lép a host-karbantartásba; az előkészített javítások érvényben maradnak.	Nasconde il promemoria di riavvio finché non si rientra nella manutenzione dell'host; le riparazioni preparate restano in vigore.	ホストメンテナンスに再び入るまで再起動リマインダーを非表示にします。準備された修復は有効なままです。	Skjuler omstartspåminnelsen til vertsvedlikehold åpnes igjen; de forberedte reparasjonene forblir i kraft.	Verbergt de herstartherinnering tot Hostonderhoud opnieuw wordt geopend; de voorbereide reparaties blijven van kracht.	Skjuler omstartspåminnelsen til vertsvedlikehold åpnes igjen; de forberedte reparasjonene forblir i kraft.	Ukrywa przypomnienie o ponownym uruchomieniu do czasu ponownego wejścia do konserwacji hosta; przygotowane naprawy pozostają w mocy.	Oculta o lembrete de reinício até voltar a entrar na manutenção do host; as reparações preparadas permanecem em vigor.	Ascunde memento-ul de repornire până la reintrarea în întreținerea gazdei; reparațiile pregătite rămân în vigoare.	Скрывает напоминание о перезагрузке до повторного входа в обслуживание хоста; подготовленные исправления остаются в силе.	Döljer omstartspåminnelsen tills värdunderhåll öppnas igen; de förberedda reparationerna förblir i kraft.	Ana makine bakımına yeniden girilene kadar yeniden başlatma hatırlatıcısını gizler; hazırlanan onarımlar geçerli kalır.	隐藏重启提醒，直到再次进入主机维护；已暂存的修复保持生效。
 Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.	Hebt den ausstehenden Rollback des laufenden Hosts nach einer Bestätigung im Fenster auf; das erhaltene Root vor dem Rollback wird als Standard-Root wiederhergestellt.	Annule la préparation du rollback en attente de l'hôte en cours d'exécution après une confirmation dans la fenêtre ; la racine préservée avant le rollback est restaurée comme racine par défaut.	Quita la preparación del rollback pendiente del host en ejecución tras una confirmación en la ventana; la raíz conservada previa al rollback se restaura como raíz predeterminada.	Скасовує підготовку відкладеного відкочування запущеного хоста після підтвердження у вікні; збережений корінь до відкочування відновлюється як корінь за замовчуванням.	창 내 확인 후 실행 중인 호스트의 보류 중인 롤백 준비를 해제합니다. 롤백 전에 보존된 루트가 기본 루트로 복원됩니다.	يلغي تجهيز تراجع المضيف قيد التشغيل المعلّق بعد تأكيد داخل النافذة؛ يُعاد الجذر المحفوظ قبل التراجع كجذر افتراضي.	Po potvrzení v okně zruší přípravu čekajícího vrácení běžícího hostitele; zachovaný kořen před vrácením se obnoví jako výchozí kořen.	Afbryder den ventende tilbagerulning af den kørende vært efter en bekræftelse i vinduet; den bevarede rod før tilbagerulningen gendannes som standardrod.	Ακυρώνει την εκκρεμή επαναφορά του τρέχοντος υπολογιστή μετά από επιβεβαίωση εντός του παραθύρου· η διατηρημένη ρίζα πριν από την επαναφορά αποκαθίσταται ως προεπιλεγμένη ρίζα.	Peruuttaa käynnissä olevan isännän odottavan palautuksen ikkunassa annetun vahvistuksen jälkeen; säilytetty palautusta edeltävä juuri palautetaan oletusjuureksi.	Az ablakon belüli megerősítés után visszavonja a futó gazdagép függőben lévő visszaállításának előkészítését; a visszaállítás előtti megőrzött gyökér áll vissza alapértelmezett gyökérként.	Annulla la preparazione del rollback in sospeso dell'host in esecuzione dopo una conferma nella finestra; la radice preservata prima del rollback viene ripristinata come radice predefinita.	ウィンドウ内での確認後、実行中のホストの保留中のロールバックの準備を解除します。ロールバック前に保存されたルートがデフォルトのルートとして復元されます。	Avbryter den ventende tilbakerullingen av den kjørende verten etter en bekreftelse i vinduet; den bevarte roten før tilbakerullingen gjenopprettes som standardrot.	Maakt de voorbereide rollback van de draaiende host ongedaan na een bevestiging in het venster; de bewaarde root van vóór de rollback wordt hersteld als standaardroot.	Avbryter den ventende tilbakerullingen av den kjørende verten etter en bekreftelse i vinduet; den bevarte roten før tilbakerullingen gjenopprettes som standardrot.	Cofa przygotowanie oczekującego wycofania działającego hosta po potwierdzeniu w oknie; zachowany root sprzed wycofania zostaje przywrócony jako root domyślny.	Desfaz a preparação do rollback pendente do host em execução após uma confirmação na janela; a raiz preservada antes do rollback é restaurada como raiz predefinida.	Anulează pregătirea rollback-ului în așteptare al gazdei în execuție după o confirmare în fereastră; rădăcina păstrată dinaintea rollback-ului este restaurată ca rădăcină implicită.	Отменяет подготовку отложенного отката работающего хоста после подтверждения в окне; сохранённый корень до отката восстанавливается как корень по умолчанию.	Avbryter förberedelsen av den väntande återställningen av den körande värden efter en bekräftelse i fönstret; den bevarade roten före återställningen återställs som standardrot.	Pencere içinde onaylandıktan sonra çalışan ana makinenin bekleyen geri almasının hazırlığını kaldırır; geri alma öncesinde korunan kök, varsayılan kök olarak geri yüklenir.	在窗口内确认后取消暂存的运行中主机回滚；回滚前保留的根被恢复为默认根。
-
 # F5 P1 (2026-12-02) — the four multi-line home summary rows (quoted cells,
 # the csv loader keeps the embedded newlines; see the main F5 block below).
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
 "Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
-
 No snapshot or host file was modified."			"Cargados %1 instantáneas + %2 instantáneas de inicio + %3 copias de seguridad de reversión en solo lectura a las %4. Seleccione una fila y elija Inspeccionar seleccionada, o haga doble clic en una fila, para una validación específica de la instantánea.
-
 No se modificó ninguna instantánea ni archivo del host."			"تم تحميل %1 لقطة (لقطات) + %2 لقطة (لقطات) للدليل الرئيسي + %3 نسخة (نسخ) احتياطية للاسترجاع للقراءة فقط في %4. حدد صفًا واختر فحص المحدد، أو انقر نقرًا مزدوجًا فوق صف للتحقق الخاص باللقطة.
-
 لم يتم تعديل أي لقطة أو ملف مضيف."													"Încărcat %1 instantaneu(e) + %2 instantanee home + %3 copii de rezervă rollback doar citit la %4. Selectați un rând și alegeți Inspectare selectată, sau faceți dublu clic pe un rând, pentru validarea specifică instantaneului.
-
 Nu a fost modificat niciun instantaneu sau fișier al gazdei."				"已在 %4 以只读方式装入 %1 个快照 + %2 个主目录快照 + %3 个回滚备份。选择一行并点击“检查所选”，或双击一行，进行针对快照的验证。
-
 未修改任何快照或主机文件。"
 "Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
-
 No snapshot or target file was modified."			"Cargados %1 instantáneas + %2 instantáneas de inicio + %3 copias de seguridad de reversión en solo lectura a las %4. Seleccione una fila y elija Inspeccionar seleccionada, o haga doble clic en una fila, para una validación específica de la instantánea.
-
 No se modificó ninguna instantánea ni archivo del objetivo."			"تم تحميل %1 لقطة (لقطات) + %2 لقطة (لقطات) للدليل الرئيسي + %3 نسخة (نسخ) احتياطية للاسترجاع للقراءة فقط في %4. حدد صفًا واختر فحص المحدد، أو انقر نقرًا مزدوجًا فوق صف للتحقق الخاص باللقطة.
-
 لم يتم تعديل أي لقطة أو ملف هدف."													"Încărcat %1 instantaneu(e) + %2 instantanee home + %3 copii de rezervă rollback doar citit la %4. Selectați un rând și alegeți Inspectare selectată, sau faceți dublu clic pe un rând, pentru validarea specifică instantaneului.
-
 Nu a fost modificat niciun instantaneu sau fișier țintă."				"已在 %4 以只读方式装入 %1 个快照 + %2 个主目录快照 + %3 个回滚备份。选择一行并点击“检查所选”，或双击一行，进行针对快照的验证。
-
 未修改任何快照或目标文件。"
 "Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
-
 No snapshot or host file was modified."																							"已在 %3 以只读方式装入 %1 个快照 + %2 个主目录快照。选择一行并点击“检查所选”，或双击一行，进行针对快照的验证。
-
 未修改任何快照或主机文件。"
 "Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
-
 No snapshot or target file was modified."																							"已在 %3 以只读方式装入 %1 个快照 + %2 个主目录快照。选择一行并点击“检查所选”，或双击一行，进行针对快照的验证。
-
 未修改任何快照或目标文件。"
-
 # F5 B2 (P5): the home rollback + home-scope surface — curated de/fr/es,
 # hand-written zh and the round-31-style gate-class hand-writes for the
 # fill-refused cells (merged per source; multi-line cells csv-quoted).
@@ -2825,16 +2717,11 @@ HOME SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired;
 Home rollback backups are recovery artifacts; use Roll Back to restore one, never Inspect.	Home-Rollback-Sicherungen sind Wiederherstellungsartefakte; stellen Sie sie über „Zurücksetzen“ wieder her, nie über „Prüfen“.	Les sauvegardes de restauration de /home sont des artefacts de récupération; utilisez « Restaurer » pour en restaurer une, jamais « Inspecter ».	Las copias de reversión de /home son artefactos de recuperación; use «Revertir» para restaurarlas, nunca «Inspeccionar».														/home 回滚备份是恢复工件；请用“回滚”来恢复，切勿用“检查”。
 Home rollback preflight failed	Home-Rollback-Vorprüfung fehlgeschlagen	Échec de la préparation de la restauration de /home	Falló la verificación previa de la reversión de /home														/home 回滚预检失败
 "Home snapshot %1 is staged as the repair target's /home for its next boot.
-
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it)."													"Instantaneul /home %1 este pregătit ca /home al țintei de reparat la următoarea pornire.
-
 Subvolumul /home anterior a fost păstrat ca punct de anulare al rulării inverse cu marcaj de timp. /home-ul promovat intră în vigoare la următoarea pornire a țintei — reporniți ținta normal când sunteți pregătit (gazda de recuperare nu o repornește niciodată)."				"/home 快照 %1 已暂存为修复目标下次启动时的 /home。
-
 此前的 /home 子卷已保存为带时间戳的 /home 回滚撤销点。提升后的 /home 将在修复目标下次启动时生效——准备好后请正常重启目标（恢复主机绝不会重启它）。"
 "Home snapshot %1 is staged as the running host's /home for the next reboot.
-
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot."																	"/home 快照 %1 已暂存为运行主机下次重启时的 /home。
-
 此前的 /home 子卷已保存为带时间戳的 /home 回滚撤销点。在您重启之前，当前会话继续使用现有的 /home。"
 Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.	Das /home-Snapshot-Rollback %1 wurde vor jeglicher Änderung nicht abgeschlossen; es wurde nichts verändert und die zwischengespeicherten Belege bleiben gültig.	La restauration de l'instantané de /home %1 ne s'est pas terminée avant toute modification ; rien n'a été modifié et les preuves en cache restent valides.	La reversión de la instantánea de /home %1 no se completó antes de ningún cambio; no se modificó nada y la evidencia en caché sigue siendo válida.													Відкат знімка /home %1 не завершився до будь-якої зміни; нічого не було змінено, і кешовані докази залишаються чинними.	/home 快照 %1 的回滚未在任何更改前完成；未修改任何内容，缓存证据保持有效。
 Home snapshot %1 rollback preflight failed; no data was changed.	Die Vorprüfung des /home-Snapshot-Rollbacks %1 ist fehlgeschlagen; es wurden keine Daten geändert.	La préparation de la restauration de l'instantané de /home %1 a échoué ; aucune donnée n'a été modifiée.	La verificación previa de la reversión de la instantánea de /home %1 falló; no se modificaron datos.														/home 快照 %1 的回滚预检失败；未更改任何数据。
@@ -2845,14 +2732,10 @@ Home snapshot creation cancelled: %1 — the creation was cancelled before any c
 Home snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.																	/home 快照创建已取消：%1——更改开始后按您的请求停止；受影响的缓存诊断已失效，快照清单已重新加载。
 Home snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.																	/home 快照创建已跳过：%1——确认被拒绝或超时；未做任何更改。
 "Home snapshot deletion complete: %1
-
 %2"																	"/home 快照删除完成：%1
-
 %2"
 "Home snapshot deletion partially completed: %1
-
 %2"																	"/home 快照删除部分完成：%1
-
 %2"
 Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.																	/home 快照删除已跳过：%1——确认被拒绝或超时；未做任何更改。
 Home snapshot rollback	Home-Snapshot-Rollback	Restauration d'instantané /home	Reversión de instantánea de /home					Ripristino dell'istantanea di /home							/home anlık görüntüsü geri alma		/home 快照回滚
@@ -2903,17 +2786,11 @@ The manual /home snapshot was created; the snapshot inventory is reloaded in the
 The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.																	手动 /home 快照创建在确认提示处被拒绝；未做任何更改。
 The rollback source home snapshot will remain unchanged.	Der Home-Snapshot der Rollback-Quelle bleibt unverändert.	L'instantané de /home source de la restauration restera inchangé.	La instantánea de /home de origen de la reversión permanecerá sin cambios.														回滚来源的 /home 快照将保持不变。
 "The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
-
 Review the Logs for the outcome."	"Der ausgewählte Home-Snapshot hat die /home-Rollback-Vorprüfung nicht bestanden. Es wurde kein Rollback durchgeführt.
-
 Prüfen Sie die Protokolle für das Ergebnis."	"L'instantané de /home sélectionné n'a pas réussi la préparation de la restauration de /home. Aucune restauration n'a été effectuée.
-
 Consultez les journaux pour le résultat."	"La instantánea de /home seleccionada no superó la verificación previa de la reversión de /home. No se realizó ninguna reversión.
-
 Revise los Registros para conocer el resultado."													"Вибраний знімок /home не пройшов попередню перевірку відкату /home. Відкат не виконувався.
-
 Перегляньте журнали, щоб дізнатися результат."	"选定的 /home 快照未通过 /home 回滚预检。未执行回滚。
-
 请查看日志了解结果。"
 Validate a /home rollback plan and swap the repair target's /home subvolume to the selected home snapshot. The boot stack and the root are never touched.																	验证 /home 回滚计划，并将修复目标的 /home 子卷交换为所选 /home 快照。启动栈和根分区绝不会被改动。
 Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.																	验证 /home 回滚计划，将 /home 子卷交换为所选 /home 快照，并将其暂存到下次重启。启动栈和根分区绝不会被改动。
@@ -2963,7 +2840,6 @@ Recovered the home of %1 from the rollback undo point %2.	Das Home von %1 wurde 
 No /etc/skel template exists in the scope; the home of %1 was created empty with the standard permissions.	Im Bereich existiert keine /etc/skel-Vorlage; das Home von %1 wurde leer mit den Standardberechtigungen angelegt.	Aucun modèle /etc/skel n'existe dans la portée; le dossier personnel de %1 a été créé vide avec les permissions standard.	No existe una plantilla /etc/skel en el ámbito; la carpeta personal de %1 se creó vacía con los permisos estándar.	该范围中不存在 /etc/skel 模板；%1 的主目录已按标准权限创建为空目录。	لا يوجد قالب /etc/skel في النطاق؛ أُنشئ المجلد الرئيسي لـ %1 فارغًا بالأذونات القياسية.
 Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope's skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.	Führen Sie die Reparatur fehlender Home-Verzeichnisse mit den forensischen Belegen im Blick durch: Jedes Konto, dessen Home-Verzeichnis fehlt, wird aus der Skelett-Vorlage des Bereichs mit korrekten Besitzrechten neu angelegt oder – wenn vorhanden – aus einer nachgewiesenen Sicherungsquelle (einem Home-Snapshot oder dem Rollback-Wiederherstellungspunkt) wiederhergestellt. Es wird nichts angelegt oder kopiert, bis Sie die genaue Änderung bestätigen; ein als Ursache belegter Boot-Bitch-Rollback führt zur Home-Wiederherstellung statt zu einer blinden Neuanlage.	Parcourez la réparation de dossier personnel manquant avec les preuves forensiques à l'écran : chaque compte dont le dossier personnel manque est recréé depuis le modèle squelette de la portée avec les bons droits, ou récupéré depuis une source de sauvegarde prouvée (un instantané de /home ou le point de restauration) si elle existe. Rien n'est créé ou copié tant que vous n'avez pas confirmé le changement exact, et une restauration Boot Bitch prouvée comme cause redirige vers la restauration de /home au lieu d'une recréation aveugle.	Recorra la reparación de carpetas personales faltantes con las pruebas forenses en pantalla: cada cuenta cuya carpeta personal falta se recrea desde la plantilla esqueleto del ámbito con la propiedad correcta, o se recupera desde una fuente de respaldo probada (una instantánea de /home o el punto de deshacer de la reversión) si existe. No se crea ni copia nada hasta que confirme el cambio exacto, y una reversión de Boot Bitch evidenciada como causa se deriva a la reversión de /home en lugar de una recreación a ciegas.	在屏幕上的取证证据陪同下完成缺失主目录修复：每个主目录缺失的账户都会从该范围的骨架模板重新创建并赋予正确的所有权，或者在存在经证实的备份来源（/home 快照或回滚撤销点）时从该来源恢复。在您确认确切的更改之前不会创建或复制任何内容；若取证证实原因是 Boot Bitch 回滚，则转到 /home 回滚，而不是盲目重新创建。	أكمل إصلاح المجلد الرئيسي المفقود مع الأدلة الجنائية على الشاشة: يُعاد إنشاء كل حساب مجلدُه الرئيسي مفقود من قالب الهيكل العظمي للنطاق مع التصحيح المناسب للملكية، أو يُستعاد من مصدر نسخ احتياطي مُثبت (لقطة /home أو نقطة التراجع) إن وُجد. لا يُنشأ أو يُنسخ شيء حتى تؤكد التغيير الدقيق، ويُحوَّل تراجع Boot Bitch المُثبت كسبب إلى تراجع /home بدلًا من إعادة إنشاء عمياء.
 The backup source for the home of %1 (%2) no longer exists; nothing was copied.	Die Sicherungsquelle für das Home von %1 (%2) existiert nicht mehr; es wurde nichts kopiert.	La source de sauvegarde du dossier personnel de %1 (%2) n'existe plus; rien n'a été copié.	La fuente de respaldo de la carpeta personal de %1 (%2) ya no existe; no se copió nada.	%1（%2）主目录的备份来源已不存在；未复制任何内容。		%1 (%2) kezdőkönyvtárának biztonsági mentési forrása már nem létezik; semmi sem lett másolva.	%1 (%2) ana dizini için yedek kaynağı artık yok; hiçbir şey kopyalanmadı.
-
 # Round (2026-12-04) protected-term scope-label pins: the Snapshots Scope
 # dropdown labels Root/Home are PROTECTED terms and stay verbatim in every
 # catalog (the user's ruling — the tree-root/domestic-home wrong-sense
@@ -2978,13 +2854,9 @@ Root	Root	Root	Root	Root	Root	Root	Root	Root	Root	Root	Root	Root	Root	Root	Root	
 Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home	Home
 Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs	Initramfs
 fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab	fstab
-
 source	de	fr	es	uk	ko	es	fi	fr	hu	it	ja	ko	nb	nl	no	pl	pt	ro	ru	sv	tr	uk	zh
-
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
-
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
-
 source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
 All snapshots	Alle Snapshots	Tous les Snapshots	Todas las Snapshots	Всі Snapshots	모든 Snapshot	جميع Snapshots	Všechny Snapshots	Alle Snapshots	Όλα τα Snapshots	Kaikki Snapshots	Minden Snapshot	Tutte le Snapshot	すべての Snapshot	Alle Snapshots	Alle Snapshots	Alle Snapshots	Wszystkie Snapshots	Todos os Snapshots	Toate Snapshots	Все Snapshots	Alla Snapshots	Tüm Snapshots	所有 Snapshot
 Single snapshots	Einzelner Snapshot	Un seul Snapshot	Snapshot individual	Один Snapshot	단일 Snapshot	Snapshot واحد	Jednotlivý Snapshot	Enkelt Snapshot	Μονό Snapshot	Yksittäinen Snapshot	Egyszeri Snapshot	Snapshot singola	シングル Snapshot	Enkelt Snapshot	Enkele Snapshot	Enkelt Snapshot	Pojedynczy Snapshot	Snapshot único	Snapshot unic	Одиночный Snapshot	Enskild Snapshot	Tekil Snapshot	单个 Snapshot
@@ -3014,20 +2886,18 @@ Delete %1 home snapshot(s)…	%1 Home-Snapshot(s) löschen…	Supprimer %1 Snaps
 an earlier snapshot		un Snapshot antérieur	un Snapshot anterior	раніший Snapshot	이전 Snapshot	Snapshot سابق	dřívější Snapshot	en tidligere Snapshot	ένα προγενέστερο Snapshot	aiempi Snapshot	egy korábbi Snapshot	uno Snapshot precedente	以前の Snapshot	en tidligere Snapshot		en tidligere Snapshot	wcześniejszy Snapshot	um Snapshot anterior	un Snapshot anterior	более ранний Snapshot	en tidigare Snapshot	daha önceki bir Snapshot	较早的 Snapshot
 snapshot %1		Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1		Snapshot %1		Snapshot %1	Snapshot %1	Snapshot %1		Snapshot %1	Snapshot %1		Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1	Snapshot %1
 # D-C37 (the residue wave — the 5 pre-existing zh 靴子 cells): the
-# round-186 Boot→靴子 "boots" corruption class hand-writes (Branch B — the
+"# round-186 Boot→靴子 ""boots"" corruption class hand-writes (Branch B — the"
 # zh catalog is never machine-filled); the phrasing follows the established
-# catalog terminology ("Boot能力"行, 启动堆栈, 下次启动, 启动恢复).  ONE
-# merged row per source (the merge-semantics rule); the "Snapshot rollback
-# staged …" source joins the existing ar/ro row above (the extended zh
+"# catalog terminology (""Boot能力""行, 启动堆栈, 下次启动, 启动恢复).  ONE"
+"# merged row per source (the merge-semantics rule); the ""Snapshot rollback"
+"# staged …"" source joins the existing ar/ro row above (the extended zh"
 # column there), so only these four sources land here.
 source	de	fr	es	zh
 Boot restore verified: %1 matches the capture fingerprint.				启动恢复已核实:%1匹配捕获指纹.
 The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.				Snapper 根配置已经在运行的主机上存在;没有更改 。 能力证据被重印,所以“Boot能力”行反映了当前状态.
 The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.				Snapper 根配置已经在修复目标中存在; 没有更改 。 能力证据被重印,所以“Boot能力”行反映了当前状态.
 "Snapshot %1 is staged as the repair target's next root.
-
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it)."				"Snapshot %1作为修复目标的下一个根进行上演.
-
 上一个根被保留为时间标注的回滚取消点,启动堆栈通过调节. 推进的根在修理目标下次启动时生效——在准备就绪时正常地重启目标(恢复主机从不重弹)."
 source	de	fr	es	zh	uk	ro	tr
 /home is not on the scope's Btrfs root filesystem; a Snapper home snapshot configuration can never snapshot it	/home liegt nicht auf dem Btrfs-Wurzeldateisystem des Bereichs; eine Snapper-Home-Snapshot-Konfiguration kann davon nie einen Snapshot erstellen			/home 不在该范围的 Btrfs 根文件系统上；Snapper /home 快照配置永远无法对它创建快照
@@ -3050,34 +2920,20 @@ PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stan
 Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.	Das ausstehende /home-Rollback aufheben: das erhaltene Pre-Rollback-Home-Subvolume kehrt als /home zurück, sodass der nächste Neustart mit dem ursprünglichen Home startet.			撤销待处理的 /home 回滚：回滚前保留的 /home 子卷恢复为 /home，因此下次重启将使用原始 home。
 Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.	Das ausstehende Ziel-/home-Rollback aufheben: das erhaltene Pre-Rollback-Home-Subvolume kehrt als /home zurück, sodass das Reparaturziel beim nächsten Start mit dem ursprünglichen Home startet.			撤销待处理的目标 /home 回滚：回滚前保留的 /home 子卷恢复为 /home，因此修复目标将在下次启动时使用原始 home。
 "Home snapshot %1 is staged as the running host's /home for the next reboot.
-
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
-
 Un-stage the home rollback any time from the Snapshots tab (Cancel)."	"Home-Snapshot %1 ist als /home des laufenden Hosts für den nächsten Neustart bereitgestellt.
-
 Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Die laufende Sitzung stellt bis zum Neustart weiterhin das aktuelle /home bereit.
-
 Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen)."			"/home 快照 %1 已暂存为运行中的主机的 /home，供下次重启使用。
-
 之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。运行中的会话在您重启前继续提供当前的 /home。
-
 可随时在快照选项卡中撤销 /home 回滚（取消）。"
 "Home snapshot %1 is staged as the repair target's /home for its next boot.
-
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
-
 Un-stage the home rollback any time from the Snapshots tab (Cancel)."	"Home-Snapshot %1 ist als /home des Reparaturziels für dessen nächsten Start bereitgestellt.
-
 Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Das übernommene /home wird wirksam, wenn das Reparaturziel das nächste Mal startet — starten Sie das Ziel bei Bedarf normal neu (der Recovery-Host startet es nie neu).
-
 Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen)."			"/home 快照 %1 已暂存为修复目标的 /home，供其下次启动使用。
-
 之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。提升的 /home 在修复目标下次启动时生效——准备就绪后正常重启目标（恢复主机从不重启它）。
-
 可随时在快照选项卡中撤销 /home 回滚（取消）。"		"Instantaneul home %1 este înscenat ca /home al țintei de reparații pentru următoarea pornire.
-
 Subvolumul /home anterior a fost păstrat ca punct de anulare a rollback-ului home cu marcaj temporal. /home-ul promovat intră în vigoare la următoarea pornire a țintei de reparații — reporniți ținta normal când este gata (gazda de recuperare nu o repornește niciodată).
-
 Anulați rollback-ul home oricând din fila Snapshots (Cancel)."
 Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.	Home-Snapshot-Rollback bereitgestellt — der zurückgerollte /home-Snapshot wird beim nächsten Neustart wirksam. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.			/home 快照回滚已暂存——回滚后的 /home 快照将在下次重启时生效。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。
 Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.	Home-Snapshot-Rollback bereitgestellt — das Reparaturziel startet beim nächsten Start den Home-Snapshot %1 als /home. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.			/home 快照回滚已暂存——修复目标将在下次启动时把 home 快照 %1 作为 /home 启动。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。		Rollback-ul instantaneului home înscenat — ținta de reparații va porni instantaneul home %1 ca /home la următoarea pornire. Subvolumul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.
@@ -3098,13 +2954,9 @@ The staged repair-target /home rollback un-stage was declined at the confirmatio
 No staged repair-target /home rollback was detected; nothing was changed.	Es wurde kein bereitgestelltes /home-Rollback des Reparaturziels erkannt; nichts wurde geändert.			未检测到暂存的修复目标 /home 回滚；未做任何更改。
 The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.	Das bereitgestellte /home-Rollback des Reparaturziels konnte nicht abgebrochen werden; prüfen Sie die Vorgangsausgabe vor der nächsten Reparatur oder dem nächsten Neustart.			无法取消暂存的修复目标 /home 回滚；请在下一次修复或重启前查看操作输出。	Підготовлений відкат /home ремонтної цілі не вдалося скасувати; перегляньте вивід операції перед наступним ремонтом або перезавантаженням.
 "The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
-
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim."	"Das bereitgestellte /home-Rollback des Reparaturziels konnte nicht abgebrochen und die automatische Wiederherstellung nicht nachgewiesen werden. Prüfen Sie die Snapshots-Ausgabe und die Logs, bevor das Reparaturziel das nächste Mal startet.
-
 Die Helper-Ausgabe trägt HOME_ROLLBACK_CANCEL_RECOVERY und alle CRITICAL-Zeilen unverändert."			"无法取消暂存的修复目标 /home 回滚，也无法证明自动恢复成功。请在修复目标下次启动前查看快照输出和日志。
-
 助手输出原样携带 HOME_ROLLBACK_CANCEL_RECOVERY 及所有 CRITICAL 行。"	"Підготовлений відкат /home ремонтної цілі не вдалося скасувати, і автоматичне відновлення не вдалося підтвердити. Перегляньте вивід Snapshots і журнали, перш ніж ремонтна ціль завантажиться наступного разу.
-
 Вивід помічника дослівно містить HOME_ROLLBACK_CANCEL_RECOVERY та всі рядки CRITICAL."
 The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.	Das bereitgestellte /home-Rollback des Reparaturziels konnte nicht abgebrochen werden. Der Helper meldet, dass der bereitgestellte /home-Zustand automatisch erneut übernommen wurde; das bereitgestellte Rollback bleibt wirksam. Prüfen Sie die Snapshots-Ausgabe und die Logs.			无法取消暂存的修复目标 /home 回滚。助手报告暂存的 /home 状态已被自动重新提升；暂存的回滚仍然有效。请查看快照输出和日志。
 Enable /home snapshot configuration	/home-Snapshot-Konfiguration aktivieren			启用 /home 快照配置
@@ -3128,190 +2980,98 @@ source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
 Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.	Home-Snapshot-Rollback bereitgestellt — der zurückgerollte /home-Snapshot wird beim nächsten Neustart wirksam. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.	Restauration de Snapshot /home planifiée — le Snapshot /home restauré prend effet au prochain redémarrage. Le subvolume /home précédent est conservé comme point d'annulation horodaté.	Reversión de Snapshot de /home preparada — el Snapshot de /home revertido surte efecto en el próximo reinicio. El subvolume /home anterior se conserva como punto de deshacer de la reversión de /home con marca de tiempo.	Відкат Snapshot /home підготовлено — відкачений Snapshot /home набуває чинності при наступному перезавантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.	홈 Snapshot 롤백 준비됨 — 롤백된 /home Snapshot은 다음 재부팅 시 적용됩니다. 이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존됩니다.		Rollback Snapshotu /home připraven — vrácený Snapshot /home se projeví při příštím restartu. Předchozí /home subvolume je zachován jako časově označený bod vrácení.	Snapshot-rollback af /home klargjort — det tilbagerullede /home-Snapshot træder i kraft ved næste genstart. Det tidligere /home-subvolume bevares som et tidsstemplet fortrydelsespunkt.	Επαναφορά Snapshot /home σε αναμονή — το Snapshot /home που επαναφέρθηκε τίθεται σε ισχύ στην επόμενη επανεκκίνηση. Το προηγούμενο /home subvolume διατηρείται ως χρονοσφραγισμένο σημείο αναίρεσης.	/home-Snapshot-palautus valmisteltu — palautettu /home-Snapshot tulee voimaan seuraavassa uudelleenkäynnistyksessä. Edellinen /home-subvolume säilytetään aikaleimattuna kumouspisteenä.	Snapshot-visszaállítás a /home számára előkészítve — a visszaállított /home Snapshot a következő újraindításkor lép érvénybe. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.	Ripristino Snapshot di /home preparato — lo Snapshot /home ripristinato ha effetto al prossimo riavvio. Il subvolume /home precedente viene conservato come punto di annullamento con marca temporale.	ホーム Snapshot ロールバック準備済み — ロールバックした /home Snapshot は、次回の再起動で有効になります。以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されます。	Snapshot-tilbakerulling av /home klargjort — det tilbakerullede /home-øyeblikksbildet trer i kraft ved neste omstart. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.	Snapshot-terugdraaiing van /home klaargezet — de teruggedraaide /home-Snapshot wordt van kracht bij de volgende herstart. Het vorige /home-subvolume blijft bewaard als tijdgestempeld ongedaanmaakpunt.	Snapshot-tilbakerulling av /home klargjort — det tilbakerullede /home-øyeblikksbildet trer i kraft ved neste omstart. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.	Przywrócenie Snapshotu /home przygotowane — przywrócony Snapshot /home zaczyna obowiązywać przy następnym ponownym uruchomieniu. Poprzedni /home subvolume jest zachowany jako oznaczony czasowo punkt cofania.	Reversão de Snapshot de /home preparada — o Snapshot de /home revertido entra em vigor na próxima reinicialização. O subvolume /home anterior é preservado como ponto de desfazer com marca de tempo.	Rollback-ul instantaneului home înscenat — instantaneul /home restabilit intră în vigoare la următoarea repornire. subvolume-ul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.	Откат Snapshot /home подготовлен — откаченный Snapshot /home вступает в силу при следующей перезагрузке. Предыдущий /home subvolume сохраняется как точка отмены с отметкой времени.	Snapshot-återställning av /home förberedd — det återställda /home-ögonblicksbilden träder i kraft vid nästa omstart. Det tidigare /home-subvolume-en bevaras som en tidsstämplad ångringspunkt.	/home Snapshot geri alma hazırlandı — geri alınan /home Snapshot bir sonraki yeniden başlatmada yürürlüğe girer. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.	/home 快照回滚已暂存——回滚后的 /home 快照将在下次重启时生效。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。
 Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.	Home-Snapshot-Rollback bereitgestellt — das Reparaturziel startet beim nächsten Start den Home-Snapshot %1 als /home. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.	Restauration de Snapshot /home planifiée — la cible de réparation démarrera le Snapshot de /home %1 en tant que /home à son prochain démarrage. Le subvolume /home précédent est conservé comme point d'annulation horodaté.	Reversión de Snapshot de /home preparada — el objetivo de reparación iniciará el Snapshot de /home %1 como /home en su próximo arranque. El subvolume /home anterior se conserva como punto de deshacer de la reversión de /home con marca de tiempo.	Відкат Snapshot /home підготовлено — ремонтна ціль запустить Snapshot /home %1 як /home при наступному завантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.	홈 Snapshot 롤백 준비됨 — 수리 대상은 다음 부팅 시 홈 Snapshot %1을 /home으로 시작합니다. 이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존됩니다.		Rollback Snapshotu /home připraven — cíl opravy spustí home Snapshot %1 jako /home při příštím spuštění. Předchozí /home subvolume je zachován jako časově označený bod vrácení.	Snapshot-rollback af /home klargjort — reparationsmålet starter home-snapshot %1 som /home, næste gang det starter. Det tidligere /home-subvolume bevares som et tidsstemplet fortrydelsespunkt.	Επαναφορά Snapshot /home σε αναμονή — ο στόχος επισκευής θα εκκινήσει το home Snapshot %1 ως /home στην επόμενη εκκίνησή του. Το προηγούμενο /home subvolume διατηρείται ως χρονοσφραγισμένο σημείο αναίρεσης.	/home-Snapshot-palautus valmisteltu — korjauskohde käynnistää home-Snapshotin %1 /home-kohteena seuraavassa käynnistyksessään. Edellinen /home-subvolume säilytetään aikaleimattuna kumouspisteenä.	Snapshot-visszaállítás a /home számára előkészítve — a javítási cél a home Snapshotot %1 /home-ként indítja el a következő indításkor. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.	Ripristino Snapshot di /home preparato — l'obiettivo di riparazione avvierà lo Snapshot di /home %1 come /home al prossimo avvio. Il subvolume /home precedente viene conservato come punto di annullamento con marca temporale.	ホーム Snapshot ロールバック準備済み — 修復対象は、次回の起動時にホーム Snapshot %1 を /home として開始します。以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されます。	Snapshot-tilbakerulling av /home klargjort — reparasjonsmålet starter hjem-øyeblikksbilde %1 som /home neste gang det starter. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.	Snapshot-terugdraaiing van /home klaargezet — het reparatiedoel start home-Snapshot %1 als /home bij de volgende keer opstarten. Het vorige /home-subvolume blijft bewaard als tijdgestempeld ongedaanmaakpunt.	Snapshot-tilbakerulling av /home klargjort — reparasjonsmålet starter hjem-øyeblikksbilde %1 som /home neste gang det starter. Det tidligere /home-subvolume-et bevares som et tidsstemplet angrepunkt.	Przywrócenie Snapshotu /home przygotowane — cel naprawy uruchomi Snapshot /home %1 jako /home przy następnym uruchomieniu. Poprzedni /home subvolume jest zachowany jako oznaczony czasowo punkt cofania.	Reversão de Snapshot de /home preparada — o alvo de reparo iniciará o Snapshot de /home %1 como /home na próxima inicialização. O subvolume /home anterior é preservado como ponto de desfazer com marca de tempo.	Rollback-ul instantaneului home înscenat — ținta de reparații va porni instantaneul home %1 ca /home la următoarea pornire. subvolume-ul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.	Откат Snapshot /home подготовлен — цель ремонта запустит Snapshot /home %1 как /home при следующей загрузке. Предыдущий /home subvolume сохраняется как точка отмены с отметкой времени.	Snapshot-återställning av /home förberedd — reparationsmålet startar hem-ögonblicksbilden %1 som /home nästa gång det startar. Det tidigare /home-subvolume-en bevaras som en tidsstämplad ångringspunkt.	/home Snapshot geri alma hazırlandı — onarım hedefi, bir sonraki açılışında home Snapshot %1'ı /home olarak başlatacak. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.	/home 快照回滚已暂存——修复目标将在下次启动时把 home 快照 %1 作为 /home 启动。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。
 "Home snapshot %1 is staged as the running host's /home for the next reboot.
-
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
-
 Un-stage the home rollback any time from the Snapshots tab (Cancel)."	"Home-Snapshot %1 ist als /home des laufenden Hosts für den nächsten Neustart bereitgestellt.
-
 Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Die laufende Sitzung stellt bis zum Neustart weiterhin das aktuelle /home bereit.
-
 Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen)."	"Le Snapshot de /home %1 est planifié comme /home de l'hôte en cours d'exécution pour le prochain redémarrage.
-
 Le subvolume /home précédent a été conservé comme point d'annulation horodaté. La session en cours continue de servir le /home actuel jusqu'au redémarrage.
-
 Annulez la restauration /home à tout moment depuis l'onglet Snapshots (Annuler)."	"El Snapshot de /home %1 está preparado como /home del host en ejecución para el próximo reinicio.
-
 El subvolume /home anterior se conservó como punto de deshacer de la reversión de /home con marca de tiempo. La sesión en ejecución sigue sirviendo el /home actual hasta que reinicie.
-
 Deshaga la reversión de /home en cualquier momento desde la pestaña Snapshots (Cancelar)."	"Snapshot /home %1 підготовлено як /home запущеного хоста для наступного перезавантаження.
-
 Попередній subvolume /home збережено як точку скасування з позначкою часу. Запущений сеанс продовжує надавати поточний /home, доки ви не перезавантажитеся.
-
 Скасуйте відкат /home будь-коли на вкладці Snapshots (Скасувати)."	"홈 Snapshot %1이(가) 실행 중인 호스트의 /home으로 다음 재부팅에 대비해 준비되었습니다.
-
 이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존되었습니다. 실행 중인 세션은 재부팅할 때까지 현재 /home을 계속 제공합니다.
-
 Snapshots 탭에서 언제든지 홈 롤백을 취소할 수 있습니다(취소)."		"Home Snapshot %1 je připraven jako /home běžícího hostitele pro příští restart.
-
 Předchozí /home subvolume byl zachován jako časově označený bod vrácení. Běžící relace dál poskytuje aktuální /home, dokud nerestartujete.
-
 Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit)."	"Home-snapshot %1 er klargjort som den kørende værts /home til næste genstart.
-
 Det tidligere /home-subvolume blev bevaret som et tidsstemplet fortrydelsespunkt. Den kørende session leverer fortsat det aktuelle /home, indtil du genstarter.
-
 Annullér home-rollback når som helst fra fanen Snapshots (Annullér)."	"Το home Snapshot %1 έχει προγραμματιστεί ως /home του υπολογιστή σε λειτουργία για την επόμενη επανεκκίνηση.
-
 Το προηγούμενο /home subvolume διατηρήθηκε ως χρονοσφραγισμένο σημείο αναίρεσης. Η ενεργή συνεδρία συνεχίζει να παρέχει το τρέχον /home μέχρι την επανεκκίνηση.
-
 Ακυρώστε την επαναφορά /home οποτεδήποτε από την καρτέλα Snapshots (Ακύρωση)."	"Home-Snapshot %1 on valmisteltu käynnissä olevan isännän /home-kohteeksi seuraavaa uudelleenkäynnistystä varten.
-
 Edellinen /home-subvolume säilytettiin aikaleimattuna kumouspisteenä. Käynnissä oleva istunto tarjoaa nykyistä /home-kohdetta, kunnes käynnistät uudelleen.
-
 Peru home-palautus milloin tahansa Snapshots-välilehdeltä (Peruuta)."	"A home Snapshot %1 elő van készítve a futó gazdagép /home-jaként a következő újraindításhoz.
-
 Az előző /home subvolume időbélyegzett visszavonási pontként maradt meg. A futó munkamenet az újraindításig tovább szolgálja az aktuális /home-ot.
-
 A /home visszaállítást bármikor visszavonhatja a Snapshots lapon (Mégse)."	"Lo Snapshot di /home %1 è preparato come /home dell'host in esecuzione per il prossimo riavvio.
-
 Il subvolume /home precedente è stato conservato come punto di annullamento con marca temporale. La sessione in esecuzione continua a servire il /home attuale fino al riavvio.
-
 Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annulla)."	"ホーム Snapshot %1 は、実行中のホストの /home として次回の再起動に備えて準備されています。
-
 以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されました。実行中のセッションは、再起動するまで現在の /home を提供し続けます。
-
 ホームロールバックは、いつでも Snapshots タブから取り消せます（キャンセル）。"	"Hjem-øyeblikksbilde %1 er klargjort som den kjørende vertens /home til neste omstart.
-
 Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Den kjørende økten fortsetter å tilby det gjeldende /home-området til du starter på nytt.
-
 Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt)."	"Home-Snapshot %1 is klaargezet als /home van de draaiende host voor de volgende herstart.
-
 Het vorige /home-subvolume werd bewaard als tijdgestempeld ongedaanmaakpunt. De draaiende sessie blijft de huidige /home aanbieden totdat u herstart.
-
 Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Annuleren)."	"Hjem-øyeblikksbilde %1 er klargjort som den kjørende vertens /home til neste omstart.
-
 Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Den kjørende økten fortsetter å tilby det gjeldende /home-området til du starter på nytt.
-
 Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt)."	"Snapshot /home %1 jest przygotowany jako /home działającego hosta na następne ponowne uruchomienie.
-
 Poprzedni /home subvolume został zachowany jako oznaczony czasowo punkt cofania. Działająca sesja nadal udostępnia bieżący /home do momentu ponownego uruchomienia.
-
 Cofnij przywrócenie /home w dowolnym momencie z karty Snapshots (Anuluj)."	"O Snapshot de /home %1 está preparado como /home do host em execução para a próxima reinicialização.
-
 O subvolume /home anterior foi preservado como ponto de desfazer com marca de tempo. A sessão em execução continua a fornecer o /home atual até você reiniciar.
-
 Desfaça a reversão de /home a qualquer momento na guia Snapshots (Cancelar)."	"Instantaneul home %1 este înscenat ca /home al gazdei care rulează pentru următoarea repornire.
-
 subvolume-ul /home anterior a fost păstrat ca punct de anulare a rollback-ului home cu marcaj temporal. Sesiunea care rulează continuă să servească /home-ul curent până la repornire.
-
 Anulați rollback-ul home oricând din fila Snapshots (Anulare)."	"Snapshot /home %1 подготовлен как /home запущенного хоста для следующей перезагрузки.
-
 Предыдущий /home subvolume сохранён как точка отмены с отметкой времени. Работающий сеанс продолжает обслуживать текущий /home, пока вы не перезагрузитесь.
-
 Отмените откат /home в любой момент на вкладке Snapshots (Отмена)."	"Hem-ögonblicksbilden %1 är förberedd som den körande värdens /home inför nästa omstart.
-
 Det tidigare /home-subvolume-en bevarades som en tidsstämplad ångringspunkt. Den körande sessionen fortsätter att tillhandahålla det aktuella /home tills du startar om.
-
 Ångra hem-återställningen när som helst från fliken Snapshots (Avbryt)."	"Home Snapshot %1, bir sonraki yeniden başlatma için çalışan ana bilgisayarın /home'u olarak hazırlandı.
-
 Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korundu. Çalışan oturum, siz yeniden başlatana kadar geçerli /home'u sunmaya devam eder.
-
 Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal)."	"/home 快照 %1 已暂存为运行中的主机的 /home，供下次重启使用。
-
 之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。运行中的会话在您重启前继续提供当前的 /home。
-
 可随时在快照选项卡中撤销 /home 回滚（取消）。"
 "Home snapshot %1 is staged as the repair target's /home for its next boot.
-
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
-
 Un-stage the home rollback any time from the Snapshots tab (Cancel)."	"Home-Snapshot %1 ist als /home des Reparaturziels für dessen nächsten Start bereitgestellt.
-
 Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Das übernommene /home wird wirksam, wenn das Reparaturziel das nächste Mal startet — starten Sie das Ziel bei Bedarf normal neu (der Recovery-Host startet es nie neu).
-
 Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen)."	"Le Snapshot de /home %1 est planifié comme /home de la cible de réparation pour son prochain démarrage.
-
 Le subvolume /home précédent a été conservé comme point d'annulation horodaté. Le /home promu prend effet au prochain démarrage de la cible de réparation — redémarrez la cible normalement lorsqu'elle est prête (l'hôte de récupération ne la redémarre jamais).
-
 Annulez la restauration /home à tout moment depuis l'onglet Snapshots (Annuler)."	"El Snapshot de /home %1 está preparado como /home del objetivo de reparación para su próximo arranque.
-
 El subvolume /home anterior se conservó como punto de deshacer de la reversión de /home con marca de tiempo. El /home promovido surte efecto cuando el objetivo de reparación arranque la próxima vez — reinicie el objetivo con normalidad cuando esté listo (el host de recuperación nunca lo reinicia).
-
 Deshaga la reversión de /home en cualquier momento desde la pestaña Snapshots (Cancelar)."	"Snapshot /home %1 підготовлено як /home ремонтної цілі для її наступного завантаження.
-
 Попередній subvolume /home збережено як точку скасування з позначкою часу. Підвищений /home набуває чинності при наступному завантаженні ремонтної цілі — перезавантажте ціль звичайним чином, коли вона буде готова (хост відновлення ніколи її не перезавантажує).
-
 Скасуйте відкат /home будь-коли на вкладці Snapshots (Скасувати)."	"홈 Snapshot %1이(가) 수리 대상의 /home으로 다음 부팅에 대비해 준비되었습니다.
-
 이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존되었습니다. 승격된 /home은 수리 대상이 다음에 부팅할 때 적용됩니다 — 준비되면 대상을 정상적으로 재부팅합니다(복구 호스트가 재부팅하지는 않습니다).
-
 Snapshots 탭에서 언제든지 홈 롤백을 취소할 수 있습니다(취소)."		"Home Snapshot %1 je připraven jako /home cíle opravy pro jeho příští spuštění.
-
 Předchozí /home subvolume byl zachován jako časově označený bod vrácení. Povýšené /home se projeví při příštím spuštění cíle opravy — restartujte cíl běžným způsobem, až bude připraven (hostitel obnovy ho nikdy nerestartuje).
-
 Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit)."	"Home-snapshot %1 er klargjort som reparationsmålets /home til dets næste opstart.
-
 Det tidligere /home-subvolume blev bevaret som et tidsstemplet fortrydelsespunkt. Det promoverede /home træder i kraft, når reparationsmålet næste gang starter — genstart målet normalt, når det er klar (genopretningsværten genstarter det aldrig).
-
 Annullér home-rollback når som helst fra fanen Snapshots (Annullér)."	"Το home Snapshot %1 έχει προγραμματιστεί ως /home του στόχου επισκευής για την επόμενη εκκίνησή του.
-
 Το προηγούμενο /home subvolume διατηρήθηκε ως χρονοσφραγισμένο σημείο αναίρεσης. Το προωθημένο /home τίθεται σε ισχύ στην επόμενη εκκίνηση του στόχου επισκευής — επανεκκινήστε τον στόχο κανονικά όταν είναι έτοιμος (ο υπολογιστής ανάκτησης δεν τον επανεκκινεί ποτέ).
-
 Ακυρώστε την επαναφορά /home οποτεδήποτε από την καρτέλα Snapshots (Ακύρωση)."	"Home-Snapshot %1 on valmisteltu korjauskohteen /home-kohteeksi sen seuraavaa käynnistystä varten.
-
 Edellinen /home-subvolume säilytettiin aikaleimattuna kumouspisteenä. Ylennetty /home tulee voimaan, kun korjauskohde seuraavan kerran käynnistyy — käynnistä kohde normaalisti uudelleen, kun se on valmis (palautusisäntä ei koskaan käynnistä sitä uudelleen).
-
 Peru home-palautus milloin tahansa Snapshots-välilehdeltä (Peruuta)."	"A home Snapshot %1 elő van készítve a javítási cél /home-jaként a következő indításához.
-
 Az előző /home subvolume időbélyegzett visszavonási pontként maradt meg. Az előléptetett /home akkor lép érvénybe, amikor a javítási cél legközelebb elindul — indítsa újra a célt szokásos módon, amikor kész (a helyreállító gazdagép soha nem indítja újra).
-
 A /home visszaállítást bármikor visszavonhatja a Snapshots lapon (Mégse)."	"Lo Snapshot di /home %1 è preparato come /home dell'obiettivo di riparazione per il suo prossimo avvio.
-
 Il subvolume /home precedente è stato conservato come punto di annullamento con marca temporale. Il /home promosso ha effetto al prossimo avvio dell'obiettivo di riparazione — riavvia l'obiettivo normalmente quando è pronto (l'host di ripristino non lo riavvia mai).
-
 Annulla il ripristino di /home in qualsiasi momento dalla scheda Snapshots (Annulla)."	"ホーム Snapshot %1 は、修復対象の /home として次回の起動に備えて準備されています。
-
 以前の /home subvolume は、タイムスタンプ付きの undoポイントとして保存されました。昇格された /home は、修復対象が次回起動したときに有効になります — 準備ができたら対象を通常どおり再起動します（回復ホストが再起動することはありません）。
-
 ホームロールバックは、いつでも Snapshots タブから取り消せます（キャンセル）。"	"Hjem-øyeblikksbilde %1 er klargjort som reparasjonsmålets /home til neste oppstart.
-
 Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Det promoterte /home-området trer i kraft når reparasjonsmålet starter neste gang — start målet på nytt normalt når det er klart (gjenopprettingsverten starter det aldri på nytt).
-
 Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt)."	"Home-Snapshot %1 is klaargezet als /home van het reparatiedoel voor de volgende keer opstarten.
-
 Het vorige /home-subvolume werd bewaard als tijdgestempeld ongedaanmaakpunt. De gepromoveerde /home wordt van kracht wanneer het reparatiedoel de volgende keer opstart — herstart het doel normaal wanneer het klaar is (de herstelhost herstart het nooit).
-
 Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Annuleren)."	"Hjem-øyeblikksbilde %1 er klargjort som reparasjonsmålets /home til neste oppstart.
-
 Det tidligere /home-subvolume-et ble bevart som et tidsstemplet angrepunkt. Det promoterte /home-området trer i kraft når reparasjonsmålet starter neste gang — start målet på nytt normalt når det er klart (gjenopprettingsverten starter det aldri på nytt).
-
 Angre hjem-tilbakerullingen når som helst fra Snapshots-fanen (Avbryt)."	"Snapshot /home %1 jest przygotowany jako /home celu naprawy na jego następne uruchomienie.
-
 Poprzedni /home subvolume został zachowany jako oznaczony czasowo punkt cofania. Promowany /home zaczyna obowiązywać przy następnym uruchomieniu celu naprawy — uruchom ponownie cel normalnie, gdy będzie gotowy (host odzyskiwania nigdy go nie uruchamia ponownie).
-
 Cofnij przywrócenie /home w dowolnym momencie z karty Snapshots (Anuluj)."	"O Snapshot de /home %1 está preparado como /home do alvo de reparo para a próxima inicialização.
-
 O subvolume /home anterior foi preservado como ponto de desfazer com marca de tempo. O /home promovido entra em vigor quando o alvo de reparo inicializar na próxima vez — reinicie o alvo normalmente quando estiver pronto (o host de recuperação nunca o reinicia).
-
 Desfaça a reversão de /home a qualquer momento na guia Snapshots (Cancelar)."	"Instantaneul home %1 este înscenat ca /home al țintei de reparații pentru următoarea pornire.
-
 subvolume-ul /home anterior a fost păstrat ca punct de anulare a rollback-ului home cu marcaj temporal. /home-ul promovat intră în vigoare la următoarea pornire a țintei de reparații — reporniți ținta normal când este gata (gazda de recuperare nu o repornește niciodată).
-
 Anulați rollback-ul home oricând din fila Snapshots (Anulare)."	"Snapshot /home %1 подготовлен как /home цели ремонта для следующей загрузки.
-
 Предыдущий /home subvolume сохранён как точка отмены с отметкой времени. Продвинутый /home вступает в силу при следующей загрузке цели ремонта — перезагрузите цель обычным образом, когда она будет готова (хост восстановления никогда её не перезагружает).
-
 Отмените откат /home в любой момент на вкладке Snapshots (Отмена)."	"Hem-ögonblicksbilden %1 är förberedd som reparationsmålets /home inför nästa start.
-
 Det tidigare /home-subvolume-en bevarades som en tidsstämplad ångringspunkt. Den befordrade /home träder i kraft när reparationsmålet startar nästa gång — starta om målet normalt när det är klart (återställningsvärden startar det aldrig om).
-
 Ångra hem-återställningen när som helst från fliken Snapshots (Avbryt)."	"Home Snapshot %1, onarım hedefinin /home'u olarak bir sonraki açılışı için hazırlandı.
-
 Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korundu. Yükseltilen /home, onarım hedefi bir sonraki açılışında yürürlüğe girer — hedef hazır olduğunda normal şekilde yeniden başlatın (kurtarma ana bilgisayarı onu asla yeniden başlatmaz).
-
 Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal)."	"/home 快照 %1 已暂存为修复目标的 /home，供其下次启动使用。
-
 之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。提升的 /home 在修复目标下次启动时生效——准备就绪后正常重启目标（恢复主机从不重启它）。
-
 可随时在快照选项卡中撤销 /home 回滚（取消）。"
 # E8-4 / E8-4 follow-up (2026-12-06): the named cannot-verify reason keys —
 # the de cells are curated (terse style, the Snapshot term verbatim), the zh
@@ -3327,3 +3087,9 @@ WARNING: the staged rollback candidate %1 could not be removed; it remains under
 source	de	fr	el	fi	uk	ar	ru	pl	pt	ja	ko	cs
 The snapshot inventory could not be fully verified (%1); only the rows the btrfs tool could prove are listed.				Snapshot-inventaariota ei voitu täysin todentaa (%1); vain btrfs-työkalun todistamat rivit on lueteltu.	Не вдалося повністю перевірити інвентаризацію знімків (%1); вказані лише ті рядки, які може довести інструмент btrfs.	تعذّر التحقق الكامل من جرد Snapshot (%1)؛ تُسرد فقط الصفوف التي أمكن للأداة إثباتها.	Не удалось полностью проверить инвентаризацию Snapshot (%1); перечислены только строки, которые может доказать инструмент btrfs.	Nie można było w pełni zweryfikować inwentarza snapshota (%1); wymieniono tylko wiersze, które może udowodnić narzędzie btrfs.	O inventário de instantâneos não pôde ser totalmente verificado (%1); somente as linhas que a ferramenta btrfs poderia provar estão listadas.	スナップショットの在庫は完全に検証できませんでした(%1)。ツールが証明できる行のみがリストされています。	Snapshot 인벤토리를 완전히 검증할 수 없었습니다 (%1); btrfs 도구가 증명할 수 있는 행만 나열됩니다.	Inventuru snímku nelze plně ověřit (%1); jsou uvedeny pouze řádky, které nástroj btrfs mohl prokázat.
 WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.	WARNUNG: Der bereitgestellte Rollback-Kandidat %1 konnte nicht entfernt werden; er verbleibt unter seinem erkannten -new--Staging-Namen, den die Snapshot-Erkennung nie als Root übernimmt.	ATTENTION : le candidat au retournement progressif %1 n'a pas pu être supprimé ; il reste sous son nom de préparation -new- reconnu, que la découverte des instantanés n'adopte jamais comme racine.	ΠΡΟΕΙΔΟΠΟΙΗΣΗ: ο σκηνοθετημένος υποψήφιος αναστροφής %1 δεν μπόρεσε να αφαιρεθεί· παραμένει κάτω από το αναγνωρισμένο όνομα σταδίου -new-, το οποίο η ανακάλυψη στιγμιότυπων δεν υιοθετεί ποτε ως ρίζα.	VAROITUS: vaiheistettua palautusehdokasta %1 ei voitu poistaa; se jää tunnistetun -new--vaiheistusnimen alle, jota Snapshotin havaitseminen ei koskaan ota juureksi.	WARNING: не вдалося видалити поетапного кандидата на відкат %1; він залишається під своїм розпізнаним -new- проміжним іменем, яке виявлення знімків ніколи не приймає за корінь.	تحذير: تعذّرت إزالة مرشّح التراجع المُرحَّل %1؛ يبقى تحت اسم التجهيز -new- المعروف، الذي لا يعتمده اكتشاف اللقطات أبدًا كجذر.
+
+source	de	fr	es	uk	ko	ar	cs	da	el	fi	hu	it	ja	nb	nl	no	pl	pt	ro	ru	sv	tr	zh
+grubenv saved_entry re-pointed from %1 to %2 (all other keys preserved).		grubenv saved_entry réorienté de %1 à %2 (toutes les autres clés conservées).	grubenv saved_entry reasignado de %1 a %2 (se conservan todas las demás claves).	grubenv saved_entry перенаправлено з %1 на %2 (всі інші ключі збережено).		أُعيد توجيه grubenv saved_entry من %1 إلى %2 (تم الاحتفاظ بجميع المفاتيح الأخرى).	grubenv saved_entry byl přesměrován z %1 na %2 (všechny ostatní klíče zůstávají zachovány).	grubenv saved_entry blev omdirigeret fra %1 til %2 (alle andre nøgler bevares).			A grubenv saved_entry a(z) %1-ről a(z) %2-re lett átirányítva (minden más kulcs megmaradt).						grubenv saved_entry przekierowany z %1 na %2 (wszystkie pozostałe klucze zachowane).	grubenv saved_entry reapontado de %1 para %2 (todas as outras chaves preservadas).		grubenv saved_entry перенаправлен с %1 на %2 (все остальные ключи сохранены).			grubenv saved_entry 已从 %1 重新指向 %2（所有其它键均保留）。
+Re-point the running host's GRUB saved entry to %1	Den gespeicherten GRUB-Eintrag des laufenden Hosts auf %1 setzen.	Réorienter l'entrée GRUB enregistrée de l'hôte en cours d'exécution vers %1.	Reasignar la entrada GRUB guardada del host en ejecución a %1.	Перенаправити збережений запис GRUB запущеного хоста на %1.	실행 중인 호스트의 GRUB 저장 항목을 %1(으)로 다시 지정합니다.	أعد توجيه إدخال GRUB saved_entry الخاص بالمضيف الجاري إلى %1.	Přesměrovat uloženou položku GRUB běžícího hostitele na %1.				Irányítsa át a futó gazdagép GRUB mentett bejegyzését a(z) %1-re.								"Re-direcționați intrarea „saved entry"" GRUB a gazdei care rulează la %1."		Peka om den körande värdens GRUB-sparade post till %1.	Çalışan ev sahibinin GRUB kayıtlı girdisini %1'e yeniden yönlendirin.	将运行主机的 GRUB saved_entry 重新指向 %1。
+The rebuild finished, but the post-repair DKMS status still reports the module(s) %1 broken or with differences between the built and installed modules; the rebuild did not fully resolve them.						اكتملت إعادة البناء، لكن حالة DKMS بعد الإصلاح لا تزال تُبلغ عن الوحدة (الوحدات) %1 تالفة أو مختلفة بين الوحدات المُبنية والمثبتة؛ ولم تُحل إعادة البناء هذه المشكلة بالكامل.																Yeniden inşa tamamlandı, ancak onarım sonrası DKMS durumu %1 modül(ler)ini hâlâ bozuk veya derlenen ile kurulu modüller arasında farklı bildiriyor; yeniden inşa bunları tam olarak çözmedi.	重建已完成，但维修后的 DKMS 状态仍报告模块 %1 已损坏或与已安装模块之间存在差异；重建未能完全解决这些模块。
+WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.																						WARNING: DKMS yeniden inşası %1'i tam olarak çözmedi — onarım sonrası DKMS durumu hâlâ onu bozuk veya derlenen ile kurulu modüller arasında farklı bildiriyor.	警告：DKMS 重建未能完全解决 %1 — 维修后的 DKMS 状态仍报告其已损坏或与已安装模块之间存在差异。

@@ -664,6 +664,15 @@ private:
     // ---- Snapshots, shell and File Copy --------------------------------------
 
     void updateSnapshotControls();
+    // Round 232 (the snapshot-tab button gating audit): whether a snapshot-tab
+    // operation chain currently owns the single-request gate — the inventory
+    // reload, the post-delete/post-create/post-rollback diagnostics
+    // regeneration, or any other privileged request.  While busy the snapshot
+    // actions are disabled with the honest busy reason instead of being left
+    // clickable to hit the request-gate decline; they re-enable at the chain
+    // completion (the regeneration-completion hook + the reload completion).
+    bool snapshotTabBusy() const;
+    QString snapshotTabBusyReason() const;
     void updateSnapshotScopeDetails();
     // F5 B1 (P3/P4): the honest disabled-hint reason for the Home-scope
     // action buttons — the fail-closed home state the inventory reported

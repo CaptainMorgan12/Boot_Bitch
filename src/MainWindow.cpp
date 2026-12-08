@@ -18144,6 +18144,12 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                 window->m_diagnosticsCancelButton->setEnabled(false);
             }
             window->updateShellRunButtonState();
+            // Round 232 (the snapshot-tab button gating): the single-request
+            // gate flipped — re-evaluate the snapshot actions so a click can
+            // never land on an enabled button while a request owns the gate
+            // (the decline it would produce is exactly the failure popup the
+            // gating audit removes).
+            window->updateSnapshotControls();
         }
         ~GateGuard()
         {
@@ -18177,6 +18183,11 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
     }
     gate.armed = true;
     updateShellRunButtonState();
+    // Round 232 (the snapshot-tab button gating): the gate is claimed for this
+    // request — the snapshot actions disable NOW (synchronously, before the
+    // next event-loop turn can deliver a click) and re-enable when
+    // GateGuard::release() clears the gate at the request end.
+    updateSnapshotControls();
 
     // Immediate feedback: the busy indicator state set above only paints on
     // the next event-loop turn. Flush the paint now — before the potentially
@@ -20059,11 +20070,48 @@ void MainWindow::clearSnapshotResults()
     updateTabVisibility();
 }
 
+// Round 232 (the snapshot-tab button gating audit): the operation-state gate
+// the snapshot action buttons observe.  A snapshot operation's NORMAL chain
+// is: mutate (delete/create/rollback) -> the DONE-record scoped diagnostic
+// regeneration -> the X3 inventory reload -> idle.  Every leg of that chain
+// holds the single-request gate (m_privilegedOperationActive), so a click on
+// Create/Delete/Roll Back/Inspect during any leg was declined at the request
+// gate with a failure popup (the user's host finding: the create during the
+// post-delete "Regeneration der Zieldiagnostik").  The busy predicate is the
+// union of the chain's legs:
+//   - m_privilegedOperationActive: ANY privileged request owns the gate (the
+//     regeneration run, the inventory reload, or an unrelated request).
+//   - m_evidenceRefreshInProgress: the regeneration window around the gate
+//     claim (set before the run dispatches, cleared after it completes).
+//   - m_snapshotInventoryInFlight: the reload window around its gate claim.
+//   - m_snapshotPreloadDeferred: a reload remembered behind the running
+//     operation — it WILL claim the gate the moment the current request
+//     releases it, so it is still part of the chain.
+// The coalescing timer window (the refresh scheduled but not yet dispatched,
+// gate free) is deliberately NOT busy: a click there succeeds and the refresh
+// defers itself behind it — no decline, no popup (the round-22 deferral).
+bool MainWindow::snapshotTabBusy() const
+{
+    return m_privilegedOperationActive
+        || m_evidenceRefreshInProgress
+        || m_snapshotInventoryInFlight
+        || m_snapshotPreloadDeferred;
+}
+
+QString MainWindow::snapshotTabBusyReason() const
+{
+    // One concise sentence (the tooltip brevity contract): the disabled hint
+    // names the operation class, never a statistic.
+    return tr("A privileged operation (a snapshot load or the diagnostics regeneration) is still running; the button re-enables when it completes.");
+}
+
 void MainWindow::updateSnapshotControls()
 {
     if (!m_snapshotLoadButton || !m_snapshotInspectButton || !m_snapshotRollbackButton
         || !m_snapshotCreateButton || !m_snapshotDeleteButton
-        || !m_snapshotFilterCombo || !m_snapshotScopeCombo || !m_snapshotTable) {
+        || !m_snapshotFilterCombo || !m_snapshotScopeCombo || !m_snapshotTable
+        || !m_hostRebootCancelButton || !m_hostHomeRollbackCancelButton
+        || !m_targetRollbackCancelButton || !m_targetHomeRollbackCancelButton) {
         return;
     }
 
@@ -20075,6 +20123,36 @@ void MainWindow::updateSnapshotControls()
         // load from the previous scope can never satisfy the new one.
         ++m_snapshotScopeGeneration;
         clearSnapshotResults();
+    }
+
+    // Round 232 follow-up (the coordinator's routing): the banner un-stage
+    // (Cancel) buttons ride the SAME operation-state gate as the action
+    // buttons — disabled with the same busy reason while a snapshot operation
+    // chain is in flight, so an un-stage can never be declined at the
+    // single-request gate mid-chain.  The visibility stays the banner's own
+    // concern (the staged state, updateHostRebootBanner /
+    // updateTargetRollbackBanner); this pass only gates the click and swaps
+    // the tooltip.  The idle tooltips repeat the construction-time literals
+    // (the same tr() sources — no new catalog strings).
+    if (snapshotTabBusy()) {
+        const QString busyReason = snapshotTabBusyReason();
+        m_hostRebootCancelButton->setEnabled(false);
+        m_hostRebootCancelButton->setToolTip(busyReason);
+        m_hostHomeRollbackCancelButton->setEnabled(false);
+        m_hostHomeRollbackCancelButton->setToolTip(busyReason);
+        m_targetRollbackCancelButton->setEnabled(false);
+        m_targetRollbackCancelButton->setToolTip(busyReason);
+        m_targetHomeRollbackCancelButton->setEnabled(false);
+        m_targetHomeRollbackCancelButton->setToolTip(busyReason);
+    } else {
+        m_hostRebootCancelButton->setEnabled(true);
+        m_hostRebootCancelButton->setToolTip(tr("Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system."));
+        m_hostHomeRollbackCancelButton->setEnabled(true);
+        m_hostHomeRollbackCancelButton->setToolTip(tr("Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home."));
+        m_targetRollbackCancelButton->setEnabled(true);
+        m_targetRollbackCancelButton->setToolTip(tr("Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots."));
+        m_targetHomeRollbackCancelButton->setEnabled(true);
+        m_targetHomeRollbackCancelButton->setToolTip(tr("Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots."));
     }
 
     QString reason;
@@ -20089,6 +20167,30 @@ void MainWindow::updateSnapshotControls()
                 : tr("The selected Linux root is not Btrfs, so Btrfs snapshots are not available.");
         }
     }
+
+    // Round 232 (the snapshot-tab button gating): the busy override applied at
+    // BOTH branch exits (the home branch and the root branch) — while a
+    // snapshot operation chain is in flight the four gate-riding actions are
+    // disabled with the honest busy reason instead of being declined at the
+    // single-request gate.  The Load button is deliberately excluded: a manual
+    // load never declines, it defers itself behind the running operation (the
+    // round-22 deferred-load path).  The normal per-button capability/reason
+    // computations below still run, so the re-enable at the chain completion
+    // recomputes the exact same states as before this round.
+    const auto applyBusyOverride = [this] {
+        if (!snapshotTabBusy()) {
+            return;
+        }
+        const QString busyReason = snapshotTabBusyReason();
+        m_snapshotInspectButton->setEnabled(false);
+        m_snapshotInspectButton->setToolTip(busyReason);
+        m_snapshotRollbackButton->setEnabled(false);
+        m_snapshotRollbackButton->setToolTip(busyReason);
+        m_snapshotCreateButton->setEnabled(false);
+        m_snapshotCreateButton->setToolTip(busyReason);
+        m_snapshotDeleteButton->setEnabled(false);
+        m_snapshotDeleteButton->setToolTip(busyReason);
+    };
 
     m_snapshotLoadButton->setEnabled(ready);
     m_snapshotLoadButton->setToolTip(ready
@@ -20241,6 +20343,7 @@ void MainWindow::updateSnapshotControls()
         m_snapshotDeleteButton->setToolTip(deleteCandidate
             ? tr("Delete %1 home snapshot(s)…").arg(deletableSelected)
             : deleteReason);
+        applyBusyOverride();
         return;
     }
 
@@ -20358,6 +20461,7 @@ void MainWindow::updateSnapshotControls()
     m_snapshotDeleteButton->setToolTip(deleteCandidate
         ? tr("Delete %1 snapshot(s)…").arg(deletableSelected)
         : deleteReason);
+    applyBusyOverride();
 }
 
 // ---- MainWindow: snapshot scope accessors -----------------------------------
@@ -20497,6 +20601,9 @@ void MainWindow::scheduleSnapshotPreload()
                       QStringLiteral("INFO"), LogEntryKind::Snapshot);
         }
         m_snapshotPreloadDeferred = true;
+        // Round 232 (the snapshot-tab button gating): the deferred preload is a
+        // pending chain leg — keep the action buttons disabled through it.
+        updateSnapshotControls();
         return;
     }
     if (m_snapshotPreloadScheduled) {
@@ -20642,6 +20749,10 @@ void MainWindow::loadSnapshots(bool background)
                       QStringLiteral("INFO"), LogEntryKind::Snapshot);
         }
         m_snapshotPreloadDeferred = true;
+        // Round 232 (the snapshot-tab button gating): the deferred reload is
+        // part of the busy chain (it claims the gate the moment the running
+        // request releases it) — reflect the state on the action buttons.
+        updateSnapshotControls();
         if (m_snapshotDetails && m_snapshotTable && m_snapshotTable->rowCount() == 0) {
             m_snapshotDetails->setPlainText(tr("Loading Btrfs snapshots after the running operation finishes…"));
         }
@@ -20674,6 +20785,12 @@ void MainWindow::loadSnapshots(bool background)
     bool succeeded = false;
     m_snapshotInventoryInFlight = true;
     m_snapshotRequestScopeKey = requestScopeKey;
+    // Round 232 (the snapshot-tab button gating): the inventory reload is now
+    // in flight (a manual load, the X3 post-delete/create reload, or the
+    // scope-entry preload) — the snapshot actions disable synchronously so no
+    // click can race the reload's gate claim.  The completion branches below
+    // re-enable them.
+    updateSnapshotControls();
     appendLog(hostScope
                   ? tr("Loading running-host Btrfs snapshots read-only for %1 (%2).")
                         .arg(requestTargetPath, requestComponentPath)
@@ -32169,6 +32286,12 @@ void MainWindow::runScheduledEvidenceRefresh()
     const QString reason = m_evidenceRefreshReason;
     m_evidenceRefreshReason.clear();
     updateShellRunButtonState();
+    // Round 232 (the snapshot-tab button gating): the post-mutation diagnostic
+    // regeneration is now in flight — disable the snapshot actions
+    // synchronously (the user's reported case: a create fired during this
+    // regeneration was declined at the request gate with a failure popup).
+    // The completion hook at the end of this function re-enables them.
+    updateSnapshotControls();
     appendStatusLog(statusEntryIdentity(QStringLiteral("auto-refresh-running"), reason),
                     tr("Automatically regenerating read-only diagnostics (%1).")
                         .arg(reason.isEmpty() ? tr("stale evidence")
@@ -32228,6 +32351,11 @@ void MainWindow::runScheduledEvidenceRefresh()
     // by a fresh scope switch, not by this one.
     m_forceScopeEvidenceRefresh = false;
     updateShellRunButtonState();
+    // Round 232 (the regeneration-completion hook): the chain leg ended — the
+    // snapshot actions re-evaluate here (the gate may still be handed to the
+    // deferred X3 inventory reload on the next turn, which disables them again
+    // through its own in-flight flag).
+    updateSnapshotControls();
 }
 
 void MainWindow::scheduleBootEntriesRefresh(const QString &reason)
@@ -32319,6 +32447,11 @@ void MainWindow::runDeferredPrivilegedWork()
         m_scopeChangeRefreshReason.clear();
         scheduleEvidenceRefresh(reason);
     }
+    // Round 232 (the snapshot-tab button gating): the deferred chain state
+    // flipped (the preload is re-dispatched on the next turn, the refresh
+    // re-scheduled) — re-evaluate the snapshot actions for the gate-free
+    // moment between the chain legs.
+    updateSnapshotControls();
 }
 
 void MainWindow::copyDiagnosticResults()
