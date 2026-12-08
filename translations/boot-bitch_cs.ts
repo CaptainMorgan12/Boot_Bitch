@@ -15135,7 +15135,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Přejmenovat Boot%1 zinscenováno - stiskněte Uložit pro použití.</translation>
+        <translation>Přejmenovat Boot%1 připraveno - stiskněte Uložit pro použití.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -16767,12 +16767,12 @@ Předchozí kořen byl zachován jako časový razítko rollback vrátit bod a b
     <message>
         <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>Domácí snímek rollback připraven - převrácený snímek /home nabývá účinku při příštím restartu (předchozí /home subvolume je udržován jako bod zpět).</translation>
+        <translation>Rollback domácího snímku připraven — vrácený /home snímek se projeví při příštím restartu (předchozí /home subvolume zůstává jako bod vrácení).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>Domácí snímek rollback připraven - cíl opravy se spustí domácí snímek %1 jako /home na jeho další bota (předchozí /home subvolume je držena jako bod zpět).</translation>
+        <translation>Rollback domácího snímku připraven — cíl opravy spustí při příštím spuštění domácí snímek %1 jako /home (předchozí /home subvolume zůstává jako bod vrácení).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>

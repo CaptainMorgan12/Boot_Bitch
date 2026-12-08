@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>se on aktiivisesti valmisteltu recrosback tilannekuva . Peru vaiheistettu paluu ensin.</translation>
+        <translation>se on aktiivisesti valmisteltu recrosback tilannekuva . Peru valmisteltu paluu ensin.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4435,7 +4435,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: vahvistuskehotus hylättiin tai päättyi; vaiheistettu paluu pysyy voimassa.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: vahvistuskehotus hylättiin tai päättyi; valmisteltu paluu pysyy voimassa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Un-stage epäonnistui; automaattisesti edistää vaiheistettu juuri.</translation>
+        <translation>Un-stage epäonnistui; automaattisesti edistää valmisteltu juuri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4473,13 +4473,13 @@
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: vaiheistettua %1-juurta edistettiin uudelleen oletuksena; vaiheittaista paluuta jatketaan.</translation>
+        <translation>PASS: valmisteltua %1-juurta edistettiin uudelleen oletuksena; vaiheittaista paluuta jatketaan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: säilynyt pre-rollback root ja sen boot pino palautettiin; vaiheistettu rollback on peruutettu. Vaihettu juuri säilytettiin %1.</translation>
+        <translation>PASS: säilynyt pre-rollback root ja sen boot pino palautettiin; valmisteltu rollback on peruutettu. Valmisteltu juuri säilytettiin %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4489,7 +4489,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLABACK CANCEL TÄYDELLINEN: vaiheistettu %1 root oli valmisteltu; korjauskohde aloittaa alkuperäisen juuren seuraavan kerran se käynnistyy.</translation>
+        <translation>TARGET ROLLABACK CANCEL TÄYDELLINEN: valmisteltu %1 root oli valmisteltu; korjauskohde aloittaa alkuperäisen juuren seuraavan kerran se käynnistyy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
@@ -4524,7 +4524,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Korjaa-kohde peruuttaa suunnitelma: säilynyt %1 root palautetaan oletuksena %2 root; vaiheistettu juuri säilytetään aikaleimalla - epäonnistui- vaihe nimi.</translation>
+        <translation>Korjaa-kohde peruuttaa suunnitelma: säilynyt %1 root palautetaan oletuksena %2 root; valmisteltu juuri säilytetään aikaleimalla - epäonnistui- vaihe nimi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>VAROITUS: vaiheistettua palautusehdokasta %1 ei voitu poistaa; se jää tunnistetun -new--vaiheistusnimen alle, jota Snapshotin havaitseminen ei koskaan ota juureksi.</translation>
+        <translation>VAROITUS: valmisteltua palautusehdokasta %1 ei voitu poistaa; se jää tunnistetun -new--valmistelunimen alle, jota Snapshotin havaitseminen ei koskaan ota juureksi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5716,12 +5716,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>Lavastettu kääntötila on olemassa, mutta sen lähdekuvaa id ei voitu ratkaista; vaiheistettua kuvaa ei ole suojattu poistamiselta.</translation>
+        <translation>Valmisteltu kääntötila on olemassa, mutta sen lähdekuvaa id ei voitu ratkaista; valmisteltua kuvaa ei ole suojattu poistamiselta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>Lavastettu takaisinvienti valmistui, mutta sen lähdekuvaa ei voitu jatkaa; vaiheistettua kuvaa ei ole suojattu poistolta ennen kuin tietue on kirjoitettu.</translation>
+        <translation>Valmisteltu takaisinvienti valmistui, mutta sen lähdekuvaa ei voitu jatkaa; valmisteltua kuvaa ei ole suojattu poistolta ennen kuin tietue on kirjoitettu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -7548,7 +7548,7 @@ Tilattu näkymä säilytettiin, jotta voit yrittää uudelleen. Täysi apuri tul
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Uudelleen ratkaistu vaiheistettu korjaus-kohde takaisin %1: tilannekuva %2 on valmisteltu seuraavana juurena ja säilynyt perumispiste on %3. Valmisteltu banner ja Peruuta palautetaan.</translation>
+        <translation>Uudelleen ratkaistu valmisteltu korjaus-kohde takaisin %1: tilannekuva %2 on valmisteltu seuraavana juurena ja säilynyt perumispiste on %3. Valmisteltu banner ja Peruuta palautetaan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -13723,12 +13723,12 @@ Auttimen lähtö kuljettaa HOST ROLLBACK CANCEL RECOVERY ja kaikki CRITICAL linj
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Pyydän vaiheistettua korjaus-kohde-rollback olla lavastamaton: säilynyt pre-rollback juuri palautetaan oletusjuuri ja boot pino on uudelleen sovitettu.</translation>
+        <translation>Pyydän valmisteltua korjaus-kohde-rollback olla valmistelematta: säilynyt pre-rollback juuri palautetaan oletusjuuri ja boot pino on uudelleen sovitettu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
         <source>Cancel the staged target rollback</source>
-        <translation>Peru vaiheistettu kohde</translation>
+        <translation>Peru valmisteltu kohde</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
@@ -13865,7 +13865,7 @@ Auttimen lähtö kuljettaa ROLLEBACK CANCEL RECOVERY ja kaikki CRITICAL linjat s
     <message>
         <location filename="../src/MainWindow.cpp" line="25038"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
-        <translation>Lavastettua juoksu-isäntä /home:ää ei voitu peruuttaa. Tarkista Snapshots lähtö ja lokit; auttaja yrittää uudelleen edistää vaiheistettu /home tila automaattisesti.</translation>
+        <translation>Valmisteltua juoksu-isäntä /home:ää ei voitu peruuttaa. Tarkista Snapshots lähtö ja lokit; auttaja yrittää uudelleen edistää valmisteltu /home tila automaattisesti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
@@ -13875,12 +13875,12 @@ Auttimen lähtö kuljettaa ROLLEBACK CANCEL RECOVERY ja kaikki CRITICAL linjat s
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Vaaditaan vaiheistettua korjauskohde /home:n takaisinvetoa olemaan lavastamaton: säilynyt pre-rollback-koti subvolume palaa /home:nä.</translation>
+        <translation>Vaaditaan valmisteltua korjauskohde /home:n takaisinvetoa olemaan valmistelematta: säilynyt pre-rollback-koti subvolume palaa /home:nä.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
         <source>Cancel the staged repair-target /home rollback</source>
-        <translation>Peru vaiheistettu korjauskohde /home:n palautus</translation>
+        <translation>Peru valmisteltu korjauskohde /home:n palautus</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
@@ -15135,7 +15135,7 @@ Odotettaessa muutoksia pidettiin, jotta voit yrittää uudelleen. Täysi apuri t
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 uudelleennimeä vaiheistettu paina Tallenna soveltaa.</translation>
+        <translation>Boot%1 uudelleennimeä valmisteltu paina Tallenna soveltaa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>

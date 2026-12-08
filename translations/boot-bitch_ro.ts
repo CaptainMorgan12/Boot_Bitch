@@ -3048,7 +3048,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3933"/>
         <source>Private /dev filter: %1 allowed block devices/mappers copied; %2 non-essential device-tree entries refused (plain files, sockets, fifos, and devices outside the selected target disk).</source>
-        <translation>Filtru privat /dev: %1 permis dispozitive bloc/mappers copiate; %2 neesenţiale dispozitive-tree intrări refuzate (scenariu fişiere, prize, fifos, şi dispozitive în afara discului ţintă selectat).</translation>
+        <translation>Filtru privat /dev: %1 dispozitive bloc/mapper permise; %2 intrări neesențiale de dispozitive refuzate (fișiere simple, socketuri, fifo-uri și dispozitive din afara discului țintă selectat).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3934"/>
@@ -5441,7 +5441,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>Nu s-a detectat nici o înscenare; nimic nu s-a schimbat.</translation>
+        <translation>Nu a fost detectat niciun rollback home pregătit; nimic nu a fost schimbat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
@@ -5716,7 +5716,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>Există o stare de revenire în etape, dar id-ul sursei nu a putut fi rezolvat; instantaneul pregătit nu este protejat de această ștergere.</translation>
+        <translation>Există o stare de rollback pregătit, dar id-ul instantaneului sursă nu a putut fi rezolvat; instantaneul pregătit nu este protejat împotriva acestei ștergeri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
@@ -7543,7 +7543,7 @@ Vederea ta reordonată a fost păstrată ca să poţi încerca din nou. Ieșirea
     <message>
         <location filename="../src/MainWindow.cpp" line="21101"/>
         <source>Resolve the staged target rollback state</source>
-        <translation>Rezolvați starea de răsturnare a țintei în etape</translation>
+        <translation>Rezolvați starea rollback-ului țintă pregătit</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
@@ -8823,7 +8823,7 @@ Anulați rollback-ul home oricând din fila Snapshots (Anulare).</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="22895"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
-        <translation>Running-host rollback anulat la avertizarea de înlocuire; rollback în etapa anterioară rămâne în vigoare.</translation>
+        <translation>Rollback-ul gazdei care rulează a fost anulat la avertizarea de înlocuire; rollback-ul pregătit anterior rămâne în vigoare.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
@@ -13653,7 +13653,7 @@ Gazda reporneşte doar după această confirmare separată.</translation>
         <location filename="../src/MainWindow.cpp" line="24625"/>
         <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Staged rollback cancelled</source>
-        <translation>Retragere în etape anulată</translation>
+        <translation>Rollback pregătit anulat</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24626"/>
@@ -13673,7 +13673,7 @@ Rădăcina pre-rollback conservată a fost restaurată pe măsură ce rădăcina
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>Nu s-a detectat nicio revenire în etape</translation>
+        <translation>Nu a fost detectat niciun rollback pregătit</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13733,7 +13733,7 @@ Ieșirea ajutor poartă HOST ROLLBACK CANCEL RECOVERY și orice linii CRITICALE 
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>Redresarea în etapa de reparație-țintă a fost ne-etapată: rădăcina pre-rollback conservată este rădăcina implicită din nou și inventarul instantaneu a fost reîncărcat.</translation>
+        <translation>Rollback-ul pregătit al țintei de reparații a fost anulat: rădăcina pre-rollback conservată este din nou rădăcina implicită, iar inventarul de instantanee a fost reîncărcat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13752,7 +13752,7 @@ Rădăcina pre-rollback conservată a fost restaurată pe măsură ce rădăcina
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Redresarea în etapa de reparație-țintă a fost deja ne-stadiată: rădăcina originală restaurată este rădăcina implicită btrfs din nou. Nimic nu s-a schimbat şi bannerul vechi a fost curăţat.</translation>
+        <translation>Rollback-ul pregătit al țintei de reparații era deja anulat: rădăcina originală restaurată este din nou rădăcina implicită btrfs. Nimic nu a fost schimbat și bannerul pregătit învechit a fost eliminat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -13875,22 +13875,22 @@ Ieșirea ajutor poartă ROLLBACK CANCEL RECOVERY și orice linii CRITICALE verba
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Solicitarea de a se derula înapoi în etapa de reparații /home: pre-rollback acasă conservate subvolume se întoarce ca /home.</translation>
+        <translation>Se solicită anularea rollback-ului /home pregătit al țintei de reparații: subvolumul home pre-rollback conservat revine ca /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
         <source>Cancel the staged repair-target /home rollback</source>
-        <translation>Anulați etapa de reparații-țintă /home rollback</translation>
+        <translation>Anulați rollback-ul /home pregătit al țintei de reparații</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Reparație-țintă în etape /home rollback a fost deja ne-etapa; nimic nu a fost schimbat și memento pregătit a fost eliminat.</translation>
+        <translation>Rollback-ul /home pregătit al țintei de reparații era deja anulat; nimic nu a fost schimbat și memento-ul pregătit a fost eliminat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Reparație-țintă în etape /home rollback un-stage a fost refuzat la prompt de confirmare; montarea rămâne în vigoare.</translation>
+        <translation>Anularea rollback-ului /home pregătit al țintei de reparații a fost refuzată la promptul de confirmare; pregătirea rămâne în vigoare.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
@@ -13900,21 +13900,21 @@ Ieșirea ajutor poartă ROLLBACK CANCEL RECOVERY și orice linii CRITICALE verba
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>Reparație-țintă în etape /home rollback nu a putut fi anulat; revizuiți ieșirea de funcționare înainte de următoarea reparație sau repornire.</translation>
+        <translation>Rollback-ul /home pregătit al țintei de reparații nu a putut fi anulat; revizuiți ieșirea operațiunii înainte de următoarea reparație sau repornire.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Reparația-țintă în etape /home rollback nu a putut fi anulată și recuperarea automată nu a putut fi dovedită. Revizuiţi ieşirea Snapshots şi jurnale înainte de reparaţii ţintă cizme următoare.
+        <translation>Rollback-ul /home pregătit al țintei de reparații nu a putut fi anulat și recuperarea automată nu a putut fi dovedită. Revizuiți ieșirea Snapshots și Jurnalele înainte de următoarea pornire a țintei de reparații.
 
-Ieșirea ajutor poartă HOME ROLLBACK CANCEL RECOVERY și orice linii CRITICALE verbatim.</translation>
+Ieșirea ajutorului conține HOME_ROLLBACK_CANCEL_RECOVERY și orice linii CRITICE textual.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Retroversa /home nu a putut fi anulată. Asistentul raportează că starea /home pregătită a fost re-promovată automat; rollback-ul pregătit rămâne în vigoare. Review the Snapshots output and Logs.</translation>
+        <translation>Rollback-ul /home pregătit al țintei de reparații nu a putut fi anulat. Ajutorul raportează că starea /home pregătită a fost re-promovată automat; rollback-ul pregătit rămâne în vigoare. Revizuiți ieșirea Snapshots și Jurnalele.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16788,7 +16788,7 @@ Rădăcina anterioară a fost păstrată ca punct de desfacere cu timbru tempora
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Retroducere în etape deja neinscenată</translation>
+        <translation>Rollback pregătit deja anulat</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>

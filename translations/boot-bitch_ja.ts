@@ -16767,12 +16767,12 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>ホーム スナップショット ロールバック 準備済み — ロールバック /home スナップショットは、次のリブート時に有効になります (前の /home subvolume は undo ポイントとして保持されます)。</translation>
+        <translation>Home スナップショットのロールバックを準備しました — ロールバックされた /home スナップショットは次の再起動で有効になります（以前の /home サブボリュームは元に戻すポイントとして保持されます）。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>ホームスナップショットロールバック準備済み — 修理対象は、次のブートで/homeとしてホームスナップショット%1を起動します(前の/home subvolumeは、禁止点として保持されます)。</translation>
+        <translation>Home スナップショットのロールバックを準備しました — 修復対象は次の起動時に Home スナップショット %1 を /home として起動します（以前の /home サブボリュームは元に戻すポイントとして保持されます）。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>

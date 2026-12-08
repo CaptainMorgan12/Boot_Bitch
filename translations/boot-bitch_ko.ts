@@ -16767,12 +16767,12 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>홈 스냅 샷 롤백 준비된 — 압연 /home 스냅 샷은 다음 재부팅 (이전 /home subvolume는 undo point로 유지됩니다).</translation>
+        <translation>Home 스냅샷 롤백 준비됨 — 롤백된 /home 스냅샷은 다음 재부팅 시 적용됩니다(이전 /home 하위 볼륨은 실행 취소 지점으로 보존됩니다).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>홈 스냅 샷 롤백 준비된 - 수리 대상은 다음 부팅에서 /home로 홈 스냅 샷 %1를 시작합니다 (이전 /home subvolume는 undo point로 유지됩니다).</translation>
+        <translation>Home 스냅샷 롤백 준비됨 — 수리 대상은 다음 부팅 시 Home 스냅샷 %1을(를) /home으로 시작합니다(이전 /home 하위 볼륨은 실행 취소 지점으로 보존됩니다).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>

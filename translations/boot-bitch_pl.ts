@@ -4440,7 +4440,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Nie wykryto inscenizowanego running- host rollback; nic się nie zmieniło.</translation>
+        <translation>Nie wykryto przygotowanego running- host rollback; nic się nie zmieniło.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
@@ -4504,7 +4504,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
-        <translation>Nie wykryto żadnego celownika celowniczego; nic się nie zmieniło.</translation>
+        <translation>Nie wykryto przygotowanego rollbacka celu naprawy; nic nie zostało zmienione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>

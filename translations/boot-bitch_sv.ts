@@ -4440,7 +4440,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Ingen scenad running-host rollback upptäcktes; ingenting ändrades.</translation>
+        <translation>Ingen förberedd running-host rollback upptäcktes; ingenting ändrades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Un-scenen misslyckades; automatiskt återfrämja den förberedda roten.</translation>
+        <translation>Avförberedelsen misslyckades; den förberedda roten återfrämjas automatiskt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>VARN: /home-swappen kunde inte återställas under un-scenen; den bevarade /home undo-punkten %1 förblir på disken och /home stannar bytt. Den bevarade ångpunkten håller den ursprungliga /home återställningsbar.</translation>
+        <translation>VARNING: /home-bytet kunde inte återställas under avförberedelsen; den bevarade /home-ångringspunkten %1 finns kvar på disken och /home förblir bytt. Den bevarade ångringspunkten håller det ursprungliga /home återställningsbart.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -5446,7 +5446,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Hem återställning un-scen återställning misslyckades validering; åter främja den förberedda hem staten.</translation>
+        <translation>Hemrollbackens avförberedelseåterställning misslyckades med valideringen; det förberedda hemtillståndet återfrämjas.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
@@ -7183,7 +7183,7 @@
         <location filename="../src/MainWindow.cpp" line="10872"/>
         <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
-        <translation>Un-scen the pending target rollback: den bevarade pre-rollback-roten återställs som standardrot, så reparationsmålet startar det ursprungliga systemet nästa gång det stövlar.</translation>
+        <translation>Avförbered den väntande målrullningen: den bevarade pre-rollback-roten återställs som standardrot, så att reparationsmålet startar det ursprungliga systemet nästa gång det startar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10974"/>
@@ -8319,7 +8319,7 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
         <location filename="../src/MainWindow.cpp" line="10824"/>
         <location filename="../src/MainWindow.cpp" line="20151"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
-        <translation>Un-scenen den pågående /home-rullningen: det bevarade pre-rollback-hemmet subvolume returnerar som /home, så nästa omstart startar det ursprungliga hemmet.</translation>
+        <translation>Avförbered den väntande /home-rullningen: den bevarade pre-rollback-home-subvolymen återgår som /home, så att nästa omstart startar det ursprungliga hemmet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10878"/>
@@ -8663,7 +8663,7 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
     <message>
         <location filename="../src/MainWindow.cpp" line="20233"/>
         <source>Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.</source>
-        <translation>Validera en /home rollback plan, byta /home subvolume till den valda hem ögonblicksbild, och scen det för nästa omstart. Boot stack och roten är aldrig rörd.</translation>
+        <translation>Validera en /home rollback-plan, byt /home-subvolymen till den valda hem-ögonblicksbilden och förbered den för nästa omstart. Bootstacken och rooten berörs aldrig.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20234"/>
@@ -13844,7 +13844,7 @@ Hjälparutgången bär ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.<
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Den förberedda spring-host /home rollback un-scenen avböjdes vid bekräftelseprompten; staging stannar i kraft.</translation>
+        <translation>Avförberedelsen av den förberedda spring-host /home-rullningen avböjdes vid bekräftelseprompten; förberedelsen förblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>

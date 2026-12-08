@@ -4450,13 +4450,13 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
         <source>HOST ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>HOST ROLLBACK CANCEL RECOVERY: rimproverare la radice inscenata.</translation>
+        <translation>HOST ROLLBACK CANCEL RECOVERY: rimproverare la radice predisposta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Il non-stage fallì; rimproverando automaticamente la radice inscenata.</translation>
+        <translation>Il non-stage fallì; rimproverando automaticamente la radice predisposta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4467,7 +4467,7 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>CRITICA: non poteva riprovare lo stato inscenato dopo un fallito non-stadio.</translation>
+        <translation>CRITICA: non poteva riprovare lo stato predisposto dopo un fallito non-stadio.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
@@ -4529,7 +4529,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
         <source>TARGET ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>TARGET ROLLBACK CANCEL RECOVERY: rimproverare la radice inscenata.</translation>
+        <translation>TARGET ROLLBACK CANCEL RECOVERY: rimproverare la radice predisposta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>

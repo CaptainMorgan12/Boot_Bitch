@@ -16767,12 +16767,12 @@ La racine précédente a été retenue comme un point d&apos;arrêt de retour ho
     <message>
         <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>Home snapshot rollback staged — l&apos;instantané /home enroulé prend effet lors du prochain redémarrage (le /home subvolume précédent est conservé comme point d&apos;arrêt).</translation>
+        <translation>Rollback de l&apos;instantané home préparé — l&apos;instantané /home restauré prend effet au prochain redémarrage (le sous-volume /home précédent est conservé comme point d&apos;annulation).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>Home snapshot rollback staged — la cible de réparation va démarrer home snapshot %1 comme /home à son prochain démarrage (le /home subvolume précédent est conservé comme un point d&apos;arrêt).</translation>
+        <translation>Rollback de l&apos;instantané home préparé — la cible de réparation démarrera l&apos;instantané home %1 comme /home à son prochain démarrage (le sous-volume /home précédent est conservé comme point d&apos;annulation).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
