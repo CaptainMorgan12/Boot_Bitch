@@ -4122,7 +4122,7 @@ const MsgSpec kMsgSpecs[] = {
     { "esp-automount-not-block", QT_TRANSLATE_NOOP("MainWindow", "ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is not a block device on the selected target disk hint=%3") },
     { "esp-automount-not-fat", QT_TRANSLATE_NOOP("MainWindow", "ESP mount: auto-mount failed: target=%1 reason=mounted source %2 is %3, not FAT hint=%4") },
     { "esp-mount-cleanup", QT_TRANSLATE_NOOP("MainWindow", "ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3") },
-    { "esp-mount-preflight", QT_TRANSLATE_NOOP("MainWindow", "ESP mount preflight: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 verdict=%6 leaked-ro=%7") },
+    { "esp-mount-preflight", QT_TRANSLATE_NOOP("MainWindow", "ESP mount preflight: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 mode=%6 leaked-ro=%7") },
     { "esp-mounted", QT_TRANSLATE_NOOP("MainWindow", "ESP mount: mounted target=%1 source=%2 method=%3") },
     { "extlinux-backup", QT_TRANSLATE_NOOP("MainWindow", "Backed up the extlinux configuration under %1") },
     { "extlinux-candidate-count", QT_TRANSLATE_NOOP("MainWindow", "PASS: extlinux candidate references %1 boot artifact(s) present in the target") },
@@ -10839,8 +10839,10 @@ QWidget *MainWindow::buildSnapshotsPage()
     // only while the staged state is active).
     m_hostRebootCancelButton = new ElidedPushButton(tr("Cancel"));
     m_hostRebootCancelButton->setToolTip(tr("Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system."));
-    // D7 (the home cancel): the home un-stage button — shown only while a
-    // home-rollback pending entry exists (the home staged state).
+    // D7 (the home cancel): the home un-stage button object — kept hidden
+    // (the one-cancel-path ruling: the banner's single Abbrechen dispatches
+    // the un-stage for the current staged state; there is no separate home
+    // banner button).
     m_hostHomeRollbackCancelButton = new ElidedPushButton(tr("Cancel home rollback"));
     m_hostHomeRollbackCancelButton->setToolTip(tr("Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home."));
     makeButtonShrinkable(m_hostRebootNowButton);
@@ -10853,9 +10855,11 @@ QWidget *MainWindow::buildSnapshotsPage()
         updateHostRebootBanner();
         statusBar()->showMessage(tr("Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted."), 5000);
     });
-    connect(m_hostRebootCancelButton, &QPushButton::clicked, this, &MainWindow::confirmAndCancelHostRollback);
-    connect(m_hostHomeRollbackCancelButton, &QPushButton::clicked, this,
-            &MainWindow::confirmAndCancelHostHomeRollback);
+    // D7b (the one-cancel-path ruling): the banner's single Abbrechen
+    // dispatches the un-stage for the CURRENT staged state — the home entry
+    // when one is pending (the label names it), else the root staging.
+    connect(m_hostRebootCancelButton, &QPushButton::clicked, this,
+            &MainWindow::confirmAndCancelCurrentHostRollback);
     // The reflow owns the button placement (row 0 always; the Cancel wraps
     // to row 1 below the threshold).  The object is parented to the frame
     // and lives as long as the banner (the ResponsiveHeaderReflow pattern).
@@ -21252,6 +21256,17 @@ void MainWindow::probeHostRollbackStagedState()
         }
         if (!hasEntry) {
             recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
+        } else {
+            // A live staged verdict owns the record: drop a lingering
+            // post-cancel marker (a fresh staging replaces the cancel's
+            // reboot-pending entry with the clean staged record).
+            for (const PendingRebootEntry &entry : m_pendingReboots) {
+                if (entry.key == QStringLiteral("home-rollback")
+                    && entry.detail == QStringLiteral("home-rollback-cancel")) {
+                    recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
+                    break;
+                }
+            }
         }
     }
     updateHostRebootBanner();
@@ -21260,8 +21275,14 @@ void MainWindow::probeHostRollbackStagedState()
             appendLog(tr("Re-resolved the staged running-host /home rollback: the live /home mount still runs the preserved undo subvolume, so the staging is pending the next reboot. The staged banner and Cancel are restored."),
                       QStringLiteral("INFO"), LogEntryKind::Snapshot);
         } else if (verdict == QStringLiteral("none")) {
-            appendLog(tr("The live running-host evidence proves the staged /home rollback is already resolved; the reminder stays visible with the stale wording until Cancel clears it."),
-                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+            // The post-cancel record keeps its Reboot Required line on a
+            // live "resolved" verdict (the on-disk staging IS resolved;
+            // the running session still serves the current /home until
+            // the reboot) — no stale-wording log for it.
+            if (!homeRollbackCancelRebootPending()) {
+                appendLog(tr("The live running-host evidence proves the staged /home rollback is already resolved; the reminder stays visible with the stale wording until Cancel clears it."),
+                          QStringLiteral("INFO"), LogEntryKind::Snapshot);
+            }
         }
     }
 }
@@ -24332,6 +24353,20 @@ void MainWindow::reconcileHostRebootRequired()
                 appendLog(tr("Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.").arg(current),
                           QStringLiteral("INFO"), LogEntryKind::Snapshot);
             } else if (entry.key == QStringLiteral("home-rollback")) {
+                if (entry.detail == QStringLiteral("home-rollback-cancel")) {
+                    // The post-cancel record (the home un-stage completed
+                    // before this boot): the reboot returned the running
+                    // host to the original home — the state is fully
+                    // resolved, so the reminder clears (no lingering
+                    // resolved reminder for the cancel case — the user's
+                    // ruling).
+                    appendLog(tr("The running-host /home rollback cancel took effect at boot %1; the running host returned to the original home and the reminder was cleared.").arg(current),
+                              QStringLiteral("INFO"), LogEntryKind::Snapshot);
+                    removePersistedReboot(entry.key);
+                    m_pendingReboots.removeAt(i);
+                    bannerDirty = true;
+                    continue;
+                }
                 // Round 232 (the stale-record lifecycle): the reboot
                 // completed the home staging — the entry is NOT silently
                 // cleared: it stays visible with the honest stale wording +
@@ -24438,31 +24473,32 @@ void MainWindow::updateHostRebootBanner()
         } else if (entry.key == QStringLiteral("home-rollback")) {
             // D7: the home staged rollback renders on the Snapshots-tab
             // banner (its own meaning, beside the home Cancel un-stage) —
-            // never the Repair-tab generalized line.  The staged snapshot id
-            // is named (the root banner's numbered pattern), with the same
-            // fallback; the stale variant mirrors the root's honest
-            // already-reversed wording.  Round 232 (the stale-record
-            // lifecycle): the LIVE staged-state verdict leads — a live
-            // staging always shows the numbered line + the Cancel (even
-            // when the persisted record was cleared by an earlier outcome),
-            // a proven resolved state always shows the stale line + the
-            // Cancel; an absent/degraded verdict fails closed to the
-            // evidence cross-check (the record's claim).
+            // never the Repair-tab generalized line.  The user's wording
+            // alignment: the home line follows the ROOT line's shape (the
+            // two-sentence "Reboot required — the running host will start
+            // …" form with the home facts).  The post-cancel entry (the
+            // detail marker the cancel success records) is the honest
+            // reboot-pending state — the un-stage resolved the ON-DISK
+            // staging but the running session keeps serving the current
+            // /home until the reboot — so it renders its own Reboot
+            // Required line, never the stale line (the user's ruling: the
+            // stale line never lingers after the cancel resolved the
+            // state).  A live staged verdict always shows the numbered
+            // line + the Cancel; a proven resolved state shows the stale
+            // line + the Cancel (the round-232 lifecycle); an
+            // absent/degraded verdict fails closed to the record's claim.
             homeRollbackPending = true;
-            if (m_hostHomeStagedLiveState == QStringLiteral("staged")) {
-                const QString snapshot = m_hostHomeRollbackSnapshotId.isEmpty()
-                    ? tr("the rolled-back /home snapshot")
-                    : tr("snapshot %1").arg(m_hostHomeRollbackSnapshotId);
-                rollbackLines << tr("Home snapshot rollback staged — %1 takes effect at the next reboot (the previous /home subvolume is kept as an undo point).").arg(snapshot);
-            } else if (m_hostHomeStagedLiveState == QStringLiteral("none")) {
+            if (entry.detail == QStringLiteral("home-rollback-cancel")) {
+                rollbackLines << tr("Reboot required — the running host will start the original home after the next reboot. The running session keeps serving the current /home until then.");
+            } else if (m_hostHomeStagedLiveState == QStringLiteral("none")
+                       || (m_hostHomeStagedLiveState != QStringLiteral("staged")
+                           && homeRebootRecordStaleAgainstEvidence())) {
                 rollbackLines << tr("Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.");
-            } else if (homeRebootRecordStaleAgainstEvidence()) {
-                rollbackLines << tr("Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.");
+            } else if (m_hostHomeRollbackSnapshotId.isEmpty()) {
+                rollbackLines << tr("Reboot required — the running host will start the rolled-back /home snapshot after the next reboot. The previous /home subvolume is kept as an undo point.");
             } else {
-                const QString snapshot = m_hostHomeRollbackSnapshotId.isEmpty()
-                    ? tr("the rolled-back /home snapshot")
-                    : tr("snapshot %1").arg(m_hostHomeRollbackSnapshotId);
-                rollbackLines << tr("Home snapshot rollback staged — %1 takes effect at the next reboot (the previous /home subvolume is kept as an undo point).").arg(snapshot);
+                rollbackLines << tr("Reboot required — the running host will start home snapshot %1 after the next reboot. The previous /home subvolume is kept as an undo point.")
+                                    .arg(m_hostHomeRollbackSnapshotId);
             }
         } else {
             repairLines << tr("Reboot required for %1: %2")
@@ -24482,10 +24518,19 @@ void MainWindow::updateHostRebootBanner()
     }
     // The Cancel button is the rollback's deliberate un-stage — it shows
     // only while a rollback entry is actually pending (a numlock/input/...
-    // pending set has nothing to un-stage).  D7: the home Cancel shows only
-    // while a home staging is pending.
-    m_hostRebootCancelButton->setVisible(rollbackPending);
-    m_hostHomeRollbackCancelButton->setVisible(homeRollbackPending);
+    // pending set has nothing to un-stage).  D7b (the one-cancel-path
+    // ruling): the SAME Abbrechen serves the home staging too (the
+    // dispatch by the current staged state lives in
+    // confirmAndCancelCurrentHostRollback); the separate home banner
+    // button is never shown.
+    m_hostRebootCancelButton->setVisible(rollbackPending || homeRollbackPending);
+    m_hostHomeRollbackCancelButton->setVisible(false);
+    if (rollbackPending || homeRollbackPending) {
+        m_hostRebootCancelButton->setToolTip(
+            homeRollbackPending && !rollbackPending
+                ? tr("Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.")
+                : tr("Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system."));
+    }
 
     // The Repair tab's generalized banner (the line inline with its Reboot
     // Now/Later buttons, the round-231 structural form).
@@ -24592,12 +24637,17 @@ void MainWindow::reconcileStaleHostRollbackReminder()
             break;
         }
     }
-    if (homeRollbackRecordPending && homeRebootRecordStaleAgainstEvidence()) {
+    if (homeRollbackRecordPending && homeRebootRecordStaleAgainstEvidence()
+        && !homeRollbackCancelRebootPending()) {
         // Round 232 (the stale-record lifecycle): the refreshed evidence
         // proves the staged home rollback resolved — the reminder is NOT
         // silently cleared anymore: it flips to the honest stale line and
         // stays visible with the Cancel, which clears it deliberately (the
-        // helper's ALREADY_UNSTAGED answer performs no mutation).
+        // helper's ALREADY_UNSTAGED answer performs no mutation).  The
+        // post-cancel record (the home-rollback-cancel marker) is
+        // excluded: its Reboot Required line owns the reminder until the
+        // reboot (the user's ruling — the stale line never lingers after
+        // the cancel resolved the state).
         appendLog(tr("The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         m_hostHomeStagedLiveState = QStringLiteral("none");
@@ -24836,6 +24886,40 @@ void MainWindow::requestHostReboot()
 // host/rebootRequired* record and re-loads the snapshot inventory (the store
 // moved back into the restored root and the undo row is gone); the declined
 // and cancelled paths keep the staging.
+// D7b (the one-cancel-path ruling): the banner's single Abbrechen button
+// dispatches the un-stage for the CURRENT staged state — the home entry
+// when one is pending (the label names it), else the root staging.  One
+// button, one path; there is no separate home-cancel affordance on the
+// banner (the hidden m_hostHomeRollbackCancelButton object only carries
+// the busy-state gating).
+void MainWindow::confirmAndCancelCurrentHostRollback()
+{
+    for (const PendingRebootEntry &entry : m_pendingReboots) {
+        if (entry.key == QStringLiteral("home-rollback")) {
+            confirmAndCancelHostHomeRollback();
+            return;
+        }
+    }
+    confirmAndCancelHostRollback();
+}
+
+// D7b: the persisted post-cancel marker — the home-rollback pending entry
+// whose detail is "home-rollback-cancel" was recorded by the home cancel's
+// success completion: the un-stage resolved the on-disk staging, the
+// running session still serves the current /home until the next reboot,
+// and the boot-id reconciliation clears the entry when that reboot
+// completes.
+bool MainWindow::homeRollbackCancelRebootPending() const
+{
+    for (const PendingRebootEntry &entry : m_pendingReboots) {
+        if (entry.key == QStringLiteral("home-rollback")
+            && entry.detail == QStringLiteral("home-rollback-cancel")) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void MainWindow::confirmAndCancelHostRollback()
 {
     if (!m_hostMaintenanceMode || !m_hostRebootRequired) {
@@ -25278,22 +25362,29 @@ void MainWindow::confirmAndCancelHostHomeRollback()
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
         finishRollbackCancelOutcome(/*hostScope=*/true, /*home=*/true,
                                     /*changed=*/true);
-        // R-233 (the cancel cycle): the helper's post-un-stage re-probe
-        // named the REMAINING staged/undo state (the multi-undo pile a
-        // mangled session leaves — the demoted undo, the tombstone).
-        // Surface the next layer so the banner + the Cancel stay reachable
-        // until the scope is clean; the next cancel answers ALREADY_UNSTAGED
-        // and clears the reminder (the artifacts stay on disk as the
-        // recovery artifacts by design, never deleted).
-        if (output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_REMAINING=artifacts"))) {
-            m_hostHomeStagedLiveState = QStringLiteral("none");
-            recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
-            appendLog(tr("The staged running-host /home rollback was un-staged; leftover staging artifacts (an earlier undo point or the retained tombstone) remain on disk and are surfaced as a stale reminder — cancel again to clear it."),
-                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
-        } else if (output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_REMAINING=staged"))) {
+        // R-233 (the cancel cycle) refined by the user's ruling: the
+        // helper's post-un-stage re-probe names the REMAINING staged/undo
+        // state (the multi-undo pile a mangled session leaves — the
+        // demoted undo, the tombstone).  A further STAGED state keeps the
+        // staged banner + the Cancel (the cycle: the next cancel answers
+        // ALREADY_UNSTAGED and clears the reminder).  No staged state
+        // (artifacts/none/cannot-verify) means the un-stage resolved the
+        // ON-DISK staging — but the running session keeps serving the
+        // current /home until the next reboot, which returns to the
+        // original home, so the reboot is the honest pending state: the
+        // record is re-recorded with the cancel marker and the banner
+        // shows the Reboot Required line (never the stale line — the
+        // user's ruling).  The boot-id reconciliation clears the marker
+        // entry when the reboot completes.
+        if (output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_REMAINING=staged"))) {
             m_hostHomeStagedLiveState = QStringLiteral("staged");
             recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
             appendLog(tr("The staged running-host /home rollback was un-staged; a further staged home state remains and stays pending the next reboot."),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        } else {
+            recordRebootRequired(QStringLiteral("home-rollback"),
+                                 QStringLiteral("home-rollback-cancel"), /*hostScope=*/true);
+            appendLog(tr("The staged running-host /home rollback was un-staged; the running host keeps serving the current /home until the next reboot, which returns to the original home."),
                       QStringLiteral("INFO"), LogEntryKind::Snapshot);
         }
         return;

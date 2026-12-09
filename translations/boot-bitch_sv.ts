@@ -107,8 +107,8 @@
         <translation>Reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22919"/>
-        <location filename="../src/MainWindow.cpp" line="26889"/>
+        <location filename="../src/MainWindow.cpp" line="22768"/>
+        <location filename="../src/MainWindow.cpp" line="26666"/>
         <source>Host</source>
         <translation>Värd</translation>
     </message>
@@ -270,7 +270,7 @@
     <name>MainWindow</name>
     <message>
         <location filename="../src/MainWindow.cpp" line="2655"/>
-        <location filename="../src/MainWindow.cpp" line="4952"/>
+        <location filename="../src/MainWindow.cpp" line="4942"/>
         <source>Environment validation</source>
         <translation>Miljö validering</translation>
     </message>
@@ -291,7 +291,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
-        <location filename="../src/MainWindow.cpp" line="4953"/>
+        <location filename="../src/MainWindow.cpp" line="4943"/>
         <source>Distribution and boot backend profile</source>
         <translation>Distribution och boot backend profile</translation>
     </message>
@@ -312,7 +312,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
-        <location filename="../src/MainWindow.cpp" line="4954"/>
+        <location filename="../src/MainWindow.cpp" line="4944"/>
         <source>Package state</source>
         <translation>Paketstatus</translation>
     </message>
@@ -333,7 +333,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
-        <location filename="../src/MainWindow.cpp" line="4954"/>
+        <location filename="../src/MainWindow.cpp" line="4944"/>
         <source>Boot diagnostics</source>
         <translation>Boot diagnostics</translation>
     </message>
@@ -354,7 +354,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2659"/>
-        <location filename="../src/MainWindow.cpp" line="4955"/>
+        <location filename="../src/MainWindow.cpp" line="4945"/>
         <source>Boot evidence and selection history</source>
         <translation>Boot bevis och urvalshistoria</translation>
     </message>
@@ -375,7 +375,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
-        <location filename="../src/MainWindow.cpp" line="4956"/>
+        <location filename="../src/MainWindow.cpp" line="4946"/>
         <source>Kernel / initramfs</source>
         <translation>Kernel / initramfs</translation>
     </message>
@@ -396,9 +396,9 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
-        <location filename="../src/MainWindow.cpp" line="4957"/>
-        <location filename="../src/MainWindow.cpp" line="10611"/>
-        <location filename="../src/MainWindow.cpp" line="37829"/>
+        <location filename="../src/MainWindow.cpp" line="4947"/>
+        <location filename="../src/MainWindow.cpp" line="10590"/>
+        <location filename="../src/MainWindow.cpp" line="37546"/>
         <source>GRUB configuration</source>
         <translation>GRUB konfiguration</translation>
     </message>
@@ -419,7 +419,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2662"/>
-        <location filename="../src/MainWindow.cpp" line="4958"/>
+        <location filename="../src/MainWindow.cpp" line="4948"/>
         <source>EFI / UKI boot state</source>
         <translation>EFI / UKI boot state</translation>
     </message>
@@ -440,9 +440,9 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
-        <location filename="../src/MainWindow.cpp" line="4959"/>
-        <location filename="../src/MainWindow.cpp" line="10605"/>
-        <location filename="../src/MainWindow.cpp" line="37719"/>
+        <location filename="../src/MainWindow.cpp" line="4949"/>
+        <location filename="../src/MainWindow.cpp" line="10584"/>
+        <location filename="../src/MainWindow.cpp" line="37436"/>
         <source>Graphical login / display manager</source>
         <translation>Grafisk inloggning / display manager</translation>
     </message>
@@ -463,7 +463,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
-        <location filename="../src/MainWindow.cpp" line="4960"/>
+        <location filename="../src/MainWindow.cpp" line="4950"/>
         <source>Graphics / GPU driver stack</source>
         <translation>Grafik / GPU förarstack</translation>
     </message>
@@ -484,7 +484,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
-        <location filename="../src/MainWindow.cpp" line="4961"/>
+        <location filename="../src/MainWindow.cpp" line="4951"/>
         <source>Boot errors</source>
         <translation>Boot fel</translation>
     </message>
@@ -505,7 +505,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
-        <location filename="../src/MainWindow.cpp" line="4962"/>
+        <location filename="../src/MainWindow.cpp" line="4952"/>
         <source>Disk usage</source>
         <translation>Diskanvändning</translation>
     </message>
@@ -526,7 +526,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
-        <location filename="../src/MainWindow.cpp" line="4963"/>
+        <location filename="../src/MainWindow.cpp" line="4953"/>
         <source>File systems</source>
         <translation>Filsystem</translation>
     </message>
@@ -547,7 +547,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
-        <location filename="../src/MainWindow.cpp" line="4964"/>
+        <location filename="../src/MainWindow.cpp" line="4954"/>
         <source>fstab</source>
         <translation>fstab</translation>
     </message>
@@ -568,7 +568,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2677"/>
-        <location filename="../src/MainWindow.cpp" line="4965"/>
+        <location filename="../src/MainWindow.cpp" line="4955"/>
         <source>Btrfs status</source>
         <translation>Btrfs status</translation>
     </message>
@@ -589,7 +589,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
-        <location filename="../src/MainWindow.cpp" line="4966"/>
+        <location filename="../src/MainWindow.cpp" line="4956"/>
         <source>Mapper status</source>
         <translation>Mapper status</translation>
     </message>
@@ -610,7 +610,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
-        <location filename="../src/MainWindow.cpp" line="4967"/>
+        <location filename="../src/MainWindow.cpp" line="4957"/>
         <source>LUKS / crypttab</source>
         <translation>LUKS / crypttab</translation>
     </message>
@@ -631,8 +631,8 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
-        <location filename="../src/MainWindow.cpp" line="4968"/>
-        <location filename="../src/MainWindow.cpp" line="32400"/>
+        <location filename="../src/MainWindow.cpp" line="4958"/>
+        <location filename="../src/MainWindow.cpp" line="32117"/>
         <source>Full diagnostic report</source>
         <translation>Full diagnostisk rapport</translation>
     </message>
@@ -835,8 +835,8 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
-        <location filename="../src/MainWindow.cpp" line="10608"/>
-        <location filename="../src/MainWindow.cpp" line="37870"/>
+        <location filename="../src/MainWindow.cpp" line="10587"/>
+        <location filename="../src/MainWindow.cpp" line="37587"/>
         <source>Num Lock at early boot stages</source>
         <translation>Num Lock vid tidiga startstadier</translation>
     </message>
@@ -1950,12 +1950,12 @@
         <translation>Backup-källan för %1 (%2) finns inte längre; ingenting kopierades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4556"/>
+        <location filename="../src/MainWindow.cpp" line="4546"/>
         <source>The post-reboot evidence proves the Num Lock initrd set did not survive the boot handoff; the console-stage systemd getty fallback applies.</source>
         <translation>Post-reboot bevisar att Num Lock initrd-uppsättningen inte överlevde boot handoff; konsol-steg systemd-fängelse fallback gäller.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4557"/>
+        <location filename="../src/MainWindow.cpp" line="4547"/>
         <source>The systemd getty Num Lock drop-in was written (the console-stage fallback).</source>
         <translation>systemd Getty Num Lock drop-in skrevs (konsolen-scennedgången).</translation>
     </message>
@@ -3889,7 +3889,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
-        <source>ESP mount preflight: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 verdict=%6 leaked-ro=%7</source>
+        <source>ESP mount preflight: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 mode=%6 leaked-ro=%7</source>
         <translation>ESP montering preflight: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 verdict=%6 läckt-ro=%7</translation>
     </message>
     <message>
@@ -4564,7 +4564,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4269"/>
-        <location filename="../src/MainWindow.cpp" line="4515"/>
+        <location filename="../src/MainWindow.cpp" line="4509"/>
         <source>Previous root retained as: %1</source>
         <translation>Tidigare rot behålls som: %1</translation>
     </message>
@@ -5354,1919 +5354,1899 @@
         <translation>Migrating nested %1 /.snapshots barn subvolume (hemmet snapshot store) i det befordrade hemmet subvolume.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4446"/>
-        <source>Staged state: re-preserving the running %1 home as %2 and moving the earlier staged home aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Förberett tillstånd: bevarar det körande %1-hemmet på nytt som %2 och flyttar det tidigare förberedda hemmet åt sidan (det ligger kvar på disken, inte längre den registrerade ångringspunkten).</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="4447"/>
-        <source>Promoting the writable home rollback candidate %1 to the home subvolume %2.</source>
-        <translation>Befordrar den skrivbara home-återställningskandidaten %1 till home-subvolymen %2.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="4448"/>
-        <source>PASS: the promoted home subvolume %1 is verified (subvolume ID %2); the fstab /home entry resolves by name.</source>
-        <translation>PASS: den befordrade home-subvolymen %1 är verifierad (subvolym-ID %2); fstab-posten /home löses med namn.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="4449"/>
+        <location filename="../src/MainWindow.cpp" line="4443"/>
         <source>HOME ROLLBACK RECOVERY: restoring the preserved pre-rollback /home subvolume.</source>
         <translation>HOME ROLLBACK RECOVERY: återställa den bevarade pre-rollback /home subvolume.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4450"/>
+        <location filename="../src/MainWindow.cpp" line="4444"/>
         <source>PASS: the original /home subvolume was restored. Failed rollback candidate retained as %1.</source>
         <translation>PASS: originalet /home subvolume återställdes. Misslyckad rollback-kandidat behölls som %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4451"/>
+        <location filename="../src/MainWindow.cpp" line="4445"/>
         <source>CRITICAL: the home subvolume name was never detected; refusing to restore the preserved home subvolume.</source>
         <translation>CRITICAL: hemmet subvolume namn upptäcktes aldrig; vägrar att återställa den bevarade hem subvolume.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4452"/>
+        <location filename="../src/MainWindow.cpp" line="4446"/>
         <source>CRITICAL: could not move the failed home rollback candidate aside; refusing to promote the preserved home subvolume.</source>
         <translation>CRITICAL: kunde inte flytta den misslyckade hemåterbäringskandidaten åt sidan; vägrar att främja det bevarade hemmet subvolume.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4453"/>
+        <location filename="../src/MainWindow.cpp" line="4447"/>
         <source>CRITICAL: could not move the nested .snapshots child back into the preserved home subvolume.</source>
         <translation>CRITICAL: kunde inte flytta det nästlade .snapshots barnet tillbaka till det bevarade hemmet subvolume.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4454"/>
+        <location filename="../src/MainWindow.cpp" line="4448"/>
         <source>CRITICAL: the fstab /home entry no longer resolves by the preserved home subvolume name after the home rollback restore.</source>
         <translation>CRITICAL: fstab /home-posten löser inte längre med det bevarade hemmet subvolume-namnet efter återställningen av hemmet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4457"/>
+        <location filename="../src/MainWindow.cpp" line="4451"/>
         <source>The Snapper home snapshot configuration and its store already exist with snapshots; no changes were made.</source>
         <translation>snapper hem snapshot konfiguration och dess butik finns redan med snapshots; inga ändringar gjordes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4458"/>
+        <location filename="../src/MainWindow.cpp" line="4452"/>
         <source>HOME SNAPSHOT ENABLEMENT SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>HOME SNAPSHOT ENABLEMENT SKIPPED: bekräftelseprompten avböjdes eller löpte ut; inga ändringar gjordes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4459"/>
+        <location filename="../src/MainWindow.cpp" line="4453"/>
         <source>Creating the Snapper home snapshot configuration (/etc/snapper/configs/home).</source>
         <translation>Skapa snapper hem snapshot konfiguration ( / etc / snapper / configs / hem).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4460"/>
+        <location filename="../src/MainWindow.cpp" line="4454"/>
         <source>Creating the home snapshot store subvolume %1 (outside /home, so the home snapshots survive a /home deletion).</source>
         <translation>Skapa hem snapshot store subvolume %1 (utanför /home, så hemmet snapshots överlever en /home radering).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4461"/>
+        <location filename="../src/MainWindow.cpp" line="4455"/>
         <source>Updating the fstab entry that mounts the home snapshot store.</source>
         <translation>Uppdatering av fstab inträde som monterar hem snapshot butik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4462"/>
+        <location filename="../src/MainWindow.cpp" line="4456"/>
         <source>Creating the first home snapshot.</source>
         <translation>Skapa första hem ögonblicksbild.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4463"/>
+        <location filename="../src/MainWindow.cpp" line="4457"/>
         <source>HOME SNAPSHOT ENABLEMENT COMPLETE: the home snapshot configuration, the store and the first snapshot are in place on %1.</source>
         <translation>HOME SNAPSHOT ENABLEMENT COMPLETE: hemmet snapshot konfiguration, butiken och den första ögonblicksbilden finns på plats på %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4464"/>
+        <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
         <translation>Home Rollback Avbryt plan: det bevarade hem %1 returnerar som hemmet subvolume %2; det förberedda hemmet behålls under en tidsstämplad - misslyckad staging namn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4465"/>
+        <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
         <translation>HOME ROLLBACK CANCEL SKIPPED: Bekräftelsen avböjdes eller löpte ut; den förberedda hemrullningen stannar i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4466"/>
+        <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
         <translation>HOME ROLLBACK CANCELLED: det bevarade hemmet subvolume %1 återställs; den förberedda hemrullningen kommer inte att träda i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4467"/>
+        <location filename="../src/MainWindow.cpp" line="4461"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
         <translation>Husets återgång är redan avförberedd: det bevarade hemmet %1 är hemmet subvolume igen; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4468"/>
+        <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
         <translation>Ingen förberedd hemåtergång upptäcktes; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4469"/>
+        <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
         <translation>Hemrollbackens avförberedelseåterställning misslyckades med valideringen; det förberedda hemtillståndet återfrämjas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4470"/>
+        <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
         <translation>HOME ROLLBACK CANCEL RESTAGE: återfrämja den förberedda hem subvolume så den förberedda rollbacken står.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4471"/>
+        <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
         <translation>PASS: det förberedda hemmet subvolume %1 återfrämjas; den förberedda hemrullningen står.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4472"/>
+        <location filename="../src/MainWindow.cpp" line="4466"/>
         <source>Preserving the separate /home subvolume %1 as the undo point %2.</source>
         <translation>Bevara den separata /home subvolume %1 som ångpunkt %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4473"/>
+        <location filename="../src/MainWindow.cpp" line="4467"/>
         <source>The /home subvolume %1 now rolls back with the promoted root (full-restore opt-in).</source>
         <translation>/home subvolume %1 rullar nu tillbaka med den främjade roten (full-restore opt-in).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4474"/>
+        <location filename="../src/MainWindow.cpp" line="4468"/>
         <source>Root component: %1 (%2)</source>
         <translation>Rotkomponent: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4475"/>
+        <location filename="../src/MainWindow.cpp" line="4469"/>
         <source>Root component fallback: selected component %1 (%2) lacks /etc/os-release; resolved %3 (%4) from %5.</source>
         <translation>Rotkomponentnedgång: vald komponent %1 (%2) saknar /etc/os-release; löst %3 (%4) från %5.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4476"/>
+        <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
         <translation>Målrot %1 är redan monterad på %2; den befintliga monteringen antogs endast i sessionen (ingen andra montage försöktes).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4479"/>
+        <location filename="../src/MainWindow.cpp" line="4473"/>
         <source>The selected repair target root (%1) is damaged or missing /etc/os-release. A snapshot rollback is required — open the Snapshots tab and roll back to a recent snapshot.</source>
         <translation>Den valda reparationsmålroten (%1) är skadad eller saknad/etc/os-release. En snapshot rollback krävs - öppna fliken Snapshots och rulla tillbaka till en ny ögonblicksbild.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4480"/>
+        <location filename="../src/MainWindow.cpp" line="4474"/>
         <source>RPM missing-file repair: reinstalling %1 package(s) with missing files: %2</source>
         <translation>RPM saknas-fil reparation: ominstallera %1-paket med saknade filer: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4481"/>
+        <location filename="../src/MainWindow.cpp" line="4475"/>
         <source>RPM missing-file detection: no missing package files; recording read-only dnf5 dependency-check evidence.</source>
         <translation>RPM saknas-fil detektering: inga saknade paketfiler; inspelning av endast dnf5 beroendekontroll bevis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4482"/>
+        <location filename="../src/MainWindow.cpp" line="4476"/>
         <source>rpm preflight version: %1</source>
         <translation>rpm preflight version: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4483"/>
+        <location filename="../src/MainWindow.cpp" line="4477"/>
         <source>Running-host identity and boot-mount check: PASS</source>
         <translation>Running-host identitet och boot-mount check: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4484"/>
+        <location filename="../src/MainWindow.cpp" line="4478"/>
         <source>Security: host-to-repair copies keep -aHAX (modes, ownership and xattrs are copied from the trusted host source).</source>
         <translation>Säkerhet: host-to-repair kopior hålla -aHAX (modes, ägande och xattrs kopieras från den betrodda värdkällan).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4485"/>
+        <location filename="../src/MainWindow.cpp" line="4479"/>
         <source>Security: setuid/setgid bits and file capabilities are removed on repair-to-host copies.</source>
         <translation>Säkerhet: setuid/setgid bits och filfunktioner tas bort på reparation-till-värd kopior.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4486"/>
+        <location filename="../src/MainWindow.cpp" line="4480"/>
         <source>Selected EFI System Partition: %1 (%2) mounted at %3</source>
         <translation>Vald EFI System Partition: %1 (%2) monterad på %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4487"/>
+        <location filename="../src/MainWindow.cpp" line="4481"/>
         <source>SELinux enforcement: %1</source>
         <translation>SELinux verkställighet: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4488"/>
+        <location filename="../src/MainWindow.cpp" line="4482"/>
         <source>SELinux status: %1</source>
         <translation>SELinux status: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4489"/>
+        <location filename="../src/MainWindow.cpp" line="4483"/>
         <source>SELinux status: sestatus/getenforce are not installed in the target; recorded as unavailable.</source>
         <translation>SELinux status: sestatus/getenforce är inte installerade i målet; registrerade som otillgängliga.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4490"/>
+        <location filename="../src/MainWindow.cpp" line="4484"/>
         <source>========================================</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4491"/>
+        <location filename="../src/MainWindow.cpp" line="4485"/>
         <source>Session log was NOT appended into the target: unsafe target log path.</source>
         <translation>Sessionsloggen var INTE upptagen till målet: osäker målloggväg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4492"/>
+        <location filename="../src/MainWindow.cpp" line="4486"/>
         <source>Shell command changed diagnostic-relevant files.</source>
         <translation>Shell kommandot ändrade diagnostiska relevanta filer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4493"/>
+        <location filename="../src/MainWindow.cpp" line="4487"/>
         <source>Shell command made no diagnostic-relevant filesystem change; cached diagnostics remain valid.</source>
         <translation>Shell-kommandot gjorde ingen diagnostisk-relevant filsystemändring; cachad diagnostik förblir giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4494"/>
+        <location filename="../src/MainWindow.cpp" line="4488"/>
         <source>%1 reported nothing to do; no package or metadata change was applied, so cached diagnostics remain valid.</source>
         <translation>%1 rapporterade ingenting att göra; inget paket eller metadataförändring tillämpades, så cachade diagnostik förblir giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4495"/>
+        <location filename="../src/MainWindow.cpp" line="4489"/>
         <source>SIMULATE: apk %1 --simulate (no packages will be changed)</source>
         <translation>apk %1 -simulera (inga paket kommer att ändras)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4496"/>
+        <location filename="../src/MainWindow.cpp" line="4490"/>
         <source>SIMULATE: apt-get %1 (no packages will be changed)</source>
         <translation>Apt-get %1 (inga paket kommer att ändras)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4497"/>
+        <location filename="../src/MainWindow.cpp" line="4491"/>
         <source>SIMULATE CORRECTION: %1</source>
         <translation>SIMULATE CORRECTION: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4498"/>
+        <location filename="../src/MainWindow.cpp" line="4492"/>
         <source>SIMULATE: dnf5 %1 --assumeno (no packages will be changed)</source>
         <translation>SIMULATE: dnf5 %1 -Assumeno (inga paket kommer att ändras)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4499"/>
+        <location filename="../src/MainWindow.cpp" line="4493"/>
         <source>SIMULATE: apt-get --fix-broken install (no packages will be changed)</source>
         <translation>SIMULATE: apt-get-fix-broken install (inga paket kommer att ändras)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4500"/>
+        <location filename="../src/MainWindow.cpp" line="4494"/>
         <source>Simulation exit code for &apos;%1&apos;: %2</source>
         <translation>Simuleringsutgångskod för &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4501"/>
+        <location filename="../src/MainWindow.cpp" line="4495"/>
         <source>WARNING: skipping unresolved Btrfs fstab entry %1 -&gt; %2</source>
         <translation>VARNING: hoppa över olöst Btrfs fstab inträde %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4502"/>
+        <location filename="../src/MainWindow.cpp" line="4496"/>
         <source>WARNING: skipping unresolved data fstab entry %1 -&gt; %2</source>
         <translation>VARNING: hoppa över olöst data fstab inträde %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4503"/>
+        <location filename="../src/MainWindow.cpp" line="4497"/>
         <source>Target has snapper apt hooks; guarding the chroot shell against snapshots (temporary, read-only)</source>
         <translation>Target har snapper apt krokar; bevaka krotskalet mot snapshots (tillfällig, lättläst)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4504"/>
+        <location filename="../src/MainWindow.cpp" line="4498"/>
         <source>WARNING: could not bind the read-only snapper guard over %1; the chroot shell continues without the snapshot kill-switch.</source>
         <translation>VARNING: kunde inte binda den lätta snappervakten över %1; krotskalet fortsätter utan snapshot död-switch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4505"/>
+        <location filename="../src/MainWindow.cpp" line="4499"/>
         <source>Active writable root: @ (subvolume ID %1)</source>
         <translation>Aktiv skrivbar rot: @ (subvolume ID %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4506"/>
+        <location filename="../src/MainWindow.cpp" line="4500"/>
         <source>Initramfs/UKI/GRUB reconciliation: PASS</source>
         <translation>Initramfs/UKI/GRUB försoning: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4507"/>
+        <location filename="../src/MainWindow.cpp" line="4501"/>
         <source>Btrfs default subvolume now points to the promoted @.</source>
         <translation>Btrfs standard subvolume pekar nu på den främjade @.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4508"/>
+        <location filename="../src/MainWindow.cpp" line="4502"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
         <translation>Snapshot-inventering klar: %1 Snapshot(s) hittades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4509"/>
+        <location filename="../src/MainWindow.cpp" line="4503"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
         <translation>Snapshot-inventering klar: %1 Snapshot(s) + %2 rollback backup(s) hittades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4512"/>
+        <location filename="../src/MainWindow.cpp" line="4506"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
         <translation>Snapshot-inventering klar: %1 root Snapshot(s) + %2 hem Snapshot(s) hittades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4513"/>
+        <location filename="../src/MainWindow.cpp" line="4507"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
         <translation>Snapshot-inventering klar: %1 root Snapshot(s) + %2 hem Snapshot(s) + %3 rollback backup(s) hittades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4514"/>
+        <location filename="../src/MainWindow.cpp" line="4508"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
         <translation>Snapshot-inventering hoppades över: %1 är inte Btrfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4516"/>
+        <location filename="../src/MainWindow.cpp" line="4510"/>
         <source>SNAPSHOT ROLLBACK COMPLETE</source>
         <translation>SNAPSHOT ROLLBACK COMPLETE</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4517"/>
+        <location filename="../src/MainWindow.cpp" line="4511"/>
         <source>SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>SNAPSHOT ROLLBACK SKIPPED: bekräftelseprompten avböjdes eller löpte ut; inga ändringar gjordes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4518"/>
+        <location filename="../src/MainWindow.cpp" line="4512"/>
         <source>MANUAL SNAPSHOT SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>MANUAL SNAPSHOT SKIPPED: bekräftelseprompten avböjdes eller upphörde; inga ändringar gjordes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4519"/>
+        <location filename="../src/MainWindow.cpp" line="4513"/>
         <source>Manual snapshot created on %1: one single-type &apos;Boot Bitch manual snapshot&apos; was added to the snapshot store.</source>
         <translation>Manuell ögonblicksbild skapad på %1: en enda typ &quot;Boot Bitch manuell ögonblicksbild&quot; lades till i snapshot store.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4522"/>
+        <location filename="../src/MainWindow.cpp" line="4516"/>
         <source>SNAPSHOT DELETE SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>SNAPSHOT DELETE SKIPPED: bekräftelseprompten avböjdes eller löpte ut; inga ändringar gjordes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4523"/>
+        <location filename="../src/MainWindow.cpp" line="4517"/>
         <source>Snapshot %1 deleted.</source>
         <translation>Snapshot %1 raderas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4524"/>
+        <location filename="../src/MainWindow.cpp" line="4518"/>
         <source>Snapshot %1 was already gone; nothing was deleted.</source>
         <translation>Snapshot %1 var redan borta; ingenting togs bort.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4525"/>
+        <location filename="../src/MainWindow.cpp" line="4519"/>
         <source>Snapshot %1 could not be deleted: snapper refused it (exit code %2).</source>
         <translation>Snapshot %1 kunde inte raderas: snapper vägrade det (avslutningskod %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4526"/>
+        <location filename="../src/MainWindow.cpp" line="4520"/>
         <source>Snapshot %1: snapper reported success but the snapshot is still in the store; the outcome is recorded as a failure.</source>
         <translation>Snapshot %1: snapper rapporterade framgång men ögonblicksbilden är fortfarande i butiken; resultatet registreras som ett misslyckande.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4527"/>
+        <location filename="../src/MainWindow.cpp" line="4521"/>
         <source>Snapshot deletion complete: %1 deleted, %2 already gone, %3 failed.</source>
         <translation>Snapshot radering komplett: %1 bort, %2 redan borta, %3 misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4528"/>
+        <location filename="../src/MainWindow.cpp" line="4522"/>
         <source>Snapshot deletion partially completed: %1 deleted, %2 already gone, %3 failed.</source>
         <translation>Snapshot borttagning delvis slutförd: %1 bort, %2 redan gått, %3 misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4532"/>
+        <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
         <translation>Snapshot %1 kan inte raderas: det är den aktivt förberedda återgångssnapshoten - avbryta den förberedda återgången först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4533"/>
+        <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
         <translation>Ett förberedd återgångstillstånd existerar men dess källa snapshot id kunde inte lösas; den förberedda ögonblicksbilden är inte skyddad från denna radering.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4534"/>
+        <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
         <translation>Den förberedda rollbacken avslutad men dess källa snapshot rekord kunde inte bestå; den förberedda ögonblicksbilden är inte skyddad från radering tills rekordet är skrivet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4538"/>
-        <source>The persisted %1 staged-source record (snapshot %2) was stale — the live staged state is gone, so the record was cleared and the snapshot is no longer protected from deletion.</source>
-        <translation>Den bevarade %1-förberedelsekällposten (ögonblicksbild %2) var föråldrad — det live-förberedda tillståndet är borta, så posten rensades och ögonblicksbilden är inte längre skyddad mot radering.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="4539"/>
+        <location filename="../src/MainWindow.cpp" line="4529"/>
         <source>Selected snapshot: %1</source>
         <translation>Vald ögonblicksbild: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4540"/>
+        <location filename="../src/MainWindow.cpp" line="4530"/>
         <source>Source snapshot retained unchanged.</source>
         <translation>Källans ögonblicksbild behölls oförändrad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4541"/>
+        <location filename="../src/MainWindow.cpp" line="4531"/>
         <source>The Snapper root configuration already exists in this scope; no changes were made.</source>
         <translation>Snappers rotkonfiguration finns redan i denna omfattning; inga ändringar gjordes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4542"/>
+        <location filename="../src/MainWindow.cpp" line="4532"/>
         <source>Creating the initial Snapper root configuration.</source>
         <translation>Skapa den ursprungliga Snapper rot konfiguration.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4544"/>
+        <location filename="../src/MainWindow.cpp" line="4534"/>
         <source>The stale Snapper configuration registry entry (a config name without its configuration file) was removed so create-config can proceed.</source>
         <translation>Stale snapper-konfigurationsregistret (ett konfigurationsnamn utan dess konfigurationsfil) togs bort så att skapa-konfig kan fortsätta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4545"/>
+        <location filename="../src/MainWindow.cpp" line="4535"/>
         <source>The initial Snapper root configuration and the .snapshots store were created on %1.</source>
         <translation>Den ursprungliga Snapper rot konfiguration och .snapshots butik skapades på %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4546"/>
+        <location filename="../src/MainWindow.cpp" line="4536"/>
         <source>Snapshot configuration declined; nothing was changed.</source>
         <translation>Snapshot konfiguration minskade; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4547"/>
+        <location filename="../src/MainWindow.cpp" line="4537"/>
         <source>Creating the missing .snapshots snapshot store (the Snapper root configuration already exists).</source>
         <translation>Skapa de saknade .snapshots snapshot store (Snapper root konfiguration redan finns).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4549"/>
+        <location filename="../src/MainWindow.cpp" line="4539"/>
         <source>The empty plain-directory .snapshots placeholder was moved aside as %1 (preserved); the real Btrfs snapshot store subvolume is created at the path.</source>
         <translation>Den tomma plain-directory .snapshots placeholder flyttades åt sidan som %1 (bevarad); den verkliga btrfs snapshot store subvolume skapas på vägen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4550"/>
+        <location filename="../src/MainWindow.cpp" line="4540"/>
         <source>The .snapshots snapshot store was created on %1 (the Snapper root configuration already existed).</source>
         <translation>.snapshots snapshot store skapades på %1 (Snapper rotkonfiguration redan fanns).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4551"/>
+        <location filename="../src/MainWindow.cpp" line="4541"/>
         <source>Installing the missing snapshot prerequisite package(s): %1</source>
         <translation>Installera det saknade snapshot-förutsättningspaketet (er): %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4552"/>
+        <location filename="../src/MainWindow.cpp" line="4542"/>
         <source>Creating the first snapshot in the new store.</source>
         <translation>Skapa den första ögonblicksbilden i den nya butiken.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4553"/>
+        <location filename="../src/MainWindow.cpp" line="4543"/>
         <source>Snapshot enablement complete on %1: the packages, the initial Snapper root configuration, the .snapshots store and the first snapshot are in place.</source>
         <translation>Snapshot-tillfället komplett på %1: paketen, den ursprungliga Snapper-rotkonfigurationen, .snapshots-butiken och den första ögonblicksbilden finns på plats.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4554"/>
+        <location filename="../src/MainWindow.cpp" line="4544"/>
         <source>Num Lock early boot declined; nothing was changed.</source>
         <translation>Num Locks tidiga start minskade; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4555"/>
+        <location filename="../src/MainWindow.cpp" line="4545"/>
         <source>Num Lock early boot is already enabled; nothing was changed.</source>
         <translation>Num Lock tidig start är redan aktiverad; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4558"/>
+        <location filename="../src/MainWindow.cpp" line="4548"/>
         <source>The Num Lock module was written into the %1 initramfs integration.</source>
         <translation>Num Lock modulen skrevs in i %1 initramfs integration.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4559"/>
+        <location filename="../src/MainWindow.cpp" line="4549"/>
         <source>The Alpine mkinitfs initramfs carries no boot-time hook mechanism; the Num Lock payload is included but the initrd-side execution has no supported hook point — the console stage rides the OpenRC fallback instead.</source>
         <translation>Alpine mkinitfs initramfs bär ingen boot-time krok mekanism; Num Lock nyttolast ingår men initrd-side avrättningen har ingen stöds krokpunkt - konsolsteget rider openrc tillbaka i stället.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4560"/>
+        <location filename="../src/MainWindow.cpp" line="4550"/>
         <source>Num Lock early boot enabled: the module is integrated into the %1 initramfs and the initrd image(s) rebuilt.</source>
         <translation>Num Lock tidigt start aktiverad: modulen är integrerad i %1 initramfs och initrd bild(s) ombyggd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4561"/>
+        <location filename="../src/MainWindow.cpp" line="4551"/>
         <source>The change takes effect at the next boot — reboot and re-run the diagnostic to confirm.</source>
         <translation>Förändringen träder i kraft vid nästa start - starta om och kör om diagnostiken för att bekräfta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4562"/>
+        <location filename="../src/MainWindow.cpp" line="4552"/>
         <source>The OpenRC numlock service is enabled and started — the console login shows Num Lock on from the next login.</source>
         <translation>openrc numlock-tjänsten är aktiverad och startad - konsolinloggningen visar Num Lock på från nästa inloggning.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4563"/>
+        <location filename="../src/MainWindow.cpp" line="4553"/>
         <source>The mkinitcpio Num Lock drop-in was written with the derived hook order.</source>
         <translation>mkinitcpio Num Lock drop-in skrevs med den härledda krokordningen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4564"/>
+        <location filename="../src/MainWindow.cpp" line="4554"/>
         <source>The Num Lock payload was placed by the repair (the installed package predates it).</source>
         <translation>Num Lock payload placerades av reparationen (det installerade paketet föregår det).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4565"/>
+        <location filename="../src/MainWindow.cpp" line="4555"/>
         <source>CRITICAL: the detected root subvolume name is missing; refusing to restore the preserved root instead of guessing a name.</source>
         <translation>KRITISK: detekterade rotundervolymnamnet saknas; vägrar att återställa den bevarade roten istället för att gissa ett namn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4566"/>
+        <location filename="../src/MainWindow.cpp" line="4556"/>
         <source>Sources: %1</source>
         <translation>Källor: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4567"/>
+        <location filename="../src/MainWindow.cpp" line="4557"/>
         <source>Removed leaked Boot Bitch session mount at %1 (source=%2)</source>
         <translation>Ta bort läckt Boot Bitch session montering på %1 (källa = %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4568"/>
+        <location filename="../src/MainWindow.cpp" line="4558"/>
         <source>Removed propagated Boot Bitch session mount copy at %1 (source=%2, namespace pid=%3)</source>
         <translation>Ta bort propagerad Boot Bitch session monteringskopia på %1 (källa=%2, namnrymden pid=%3)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4569"/>
+        <location filename="../src/MainWindow.cpp" line="4559"/>
         <source>Removed a leftover Boot Bitch session artifact at %1 (%2)</source>
         <translation>Ta bort en vänster Boot Bitch session artefakt på %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4570"/>
+        <location filename="../src/MainWindow.cpp" line="4560"/>
         <source>Kept the Boot Bitch session artifact at %1 (%2)</source>
         <translation>Skicka Boot Bitch session artefakt på %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4571"/>
+        <location filename="../src/MainWindow.cpp" line="4561"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
         <translation>Target /dev: privata skrivbara tmpfs fyllda från återhämtningsvärden med en privat devpts på /dev /pts; den löpande värd /dev och dess ptys är inte modifierade eller läckta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4572"/>
+        <location filename="../src/MainWindow.cpp" line="4562"/>
         <source>Target disk: %1</source>
         <translation>Måldisk: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4573"/>
+        <location filename="../src/MainWindow.cpp" line="4563"/>
         <source>Target root mount: %1 (subvolume=%2)</source>
         <translation>Target root montering: %1 (subvolume=%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4574"/>
+        <location filename="../src/MainWindow.cpp" line="4564"/>
         <source>TRY exit code: %1 (%2)</source>
         <translation>TRY exit code: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4575"/>
+        <location filename="../src/MainWindow.cpp" line="4565"/>
         <source>TRY: %1</source>
         <translation>SANT: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4576"/>
+        <location filename="../src/MainWindow.cpp" line="4566"/>
         <source>PASS: TUXEDO UKI root/LUKS/subvolume binding verified.</source>
         <translation>PASS: TUXEDO UKI rot / LUKS / subvolum bindande verifierad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4577"/>
+        <location filename="../src/MainWindow.cpp" line="4567"/>
         <source>Captured complete firmware entry state before UKI rebuild: %1</source>
         <translation>Fångad komplett firmware inträdesstat innan UKI ombyggnad: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4578"/>
+        <location filename="../src/MainWindow.cpp" line="4568"/>
         <source>TUXEDO UKI cmdline: %1</source>
         <translation>TUXEDO UKI cmdline: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4579"/>
+        <location filename="../src/MainWindow.cpp" line="4569"/>
         <source>TUXEDO UKI embedded kernel: %1</source>
         <translation>TUXEDO UKI inbäddad kärna: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4580"/>
+        <location filename="../src/MainWindow.cpp" line="4570"/>
         <source>PASS: existing TUXEDO UKI validated for %1 on selected ESP %2; no replacement image was needed.</source>
         <translation>PASS: Befintlig TUXEDO UKI validerad för %1 på vald ESP %2; ingen ersättningsbild behövdes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4581"/>
+        <location filename="../src/MainWindow.cpp" line="4571"/>
         <source>KNOWN ISSUE: UKI kernel is stale; vendor UKI rebuild will correct it.</source>
         <translation>KNOWN ISSUE: UKI-kärnan är förföljd; leverantören UKI återuppbyggnad kommer att korrigera den.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4582"/>
+        <location filename="../src/MainWindow.cpp" line="4572"/>
         <source>TUXEDO UKI layout detected; simulating/prereflighting the vendor boot path before rebuild.</source>
         <translation>TUXEDO UKI layout detekteras; simulera/prereflighting leverantörsstarten innan den byggs om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4583"/>
+        <location filename="../src/MainWindow.cpp" line="4573"/>
         <source>TUXEDO UKI LUKS guard preflight: luks_uuid=%1 findmnt=%2</source>
         <translation>TUXEDO UKI LUKS vakt preflight: luks uuid=%1 findmnt=%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4584"/>
+        <location filename="../src/MainWindow.cpp" line="4574"/>
         <source>TUXEDO UKI LUKS findmnt guard installed; redirects the vendor LUKS-detection probe to the selected target&apos;s unlocked mapper.</source>
         <translation>TUXEDO UKI LUKS findmnt guard installerad; omdirigerar leverantören LUKS-detection sond till det valda målets upplåsta mapper.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4585"/>
+        <location filename="../src/MainWindow.cpp" line="4575"/>
         <source>TUXEDO UKI LUKS findmnt guard skipped: %1</source>
         <translation>TUXEDO UKI LUKS findmnt guard hoppad: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4586"/>
+        <location filename="../src/MainWindow.cpp" line="4576"/>
         <source>Resolved target LUKS UUID %2 from backing device %1.</source>
         <translation>Resolved target LUKS UUID %2 från backing enhet %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4587"/>
+        <location filename="../src/MainWindow.cpp" line="4577"/>
         <source>Target LUKS UUID unresolved: %1</source>
         <translation>Target LUKS UUID olöst: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4588"/>
+        <location filename="../src/MainWindow.cpp" line="4578"/>
         <source>KNOWN ISSUE: newest TUXEDO kernel %1 has no matching initramfs; rebuilding initramfs before UKI.</source>
         <translation>KNOWN ISSUE: nyaste TUXEDO-kärnan %1 har ingen matchning initramfs; ombyggnad initramfs före UKI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4589"/>
+        <location filename="../src/MainWindow.cpp" line="4579"/>
         <source>Writable UEFI variables/efibootmgr are unavailable; UKI file rebuild will proceed without BootOrder restoration.</source>
         <translation>Skriftliga UEFI variabler / efibootmgr är otillgängliga; UKI fil återuppbyggnad kommer att fortsätta utan BootOrder restaurering.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4590"/>
+        <location filename="../src/MainWindow.cpp" line="4580"/>
         <source>WARNING: objcopy could not inspect the rebuilt UKI .uname section.</source>
         <translation>VARNING: Objcopy kunde inte inspektera den ombyggda UKI .uname-sektionen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4591"/>
+        <location filename="../src/MainWindow.cpp" line="4581"/>
         <source>UKI preflight: current embedded kernel=%1; target newest kernel=%2</source>
         <translation>UKI preflight: nuvarande inbäddade kärna = %1; rikta nyaste kärna = %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4592"/>
+        <location filename="../src/MainWindow.cpp" line="4582"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
         <translation>PASS: TUXEDO UKI preflight förutsättningar är nöjda.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4593"/>
+        <location filename="../src/MainWindow.cpp" line="4583"/>
         <source>PASS: TUXEDO UKI rebuilt for %1 on selected ESP %2</source>
         <translation>TUXEDO UKI ombyggd för %1 på vald ESP %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4594"/>
+        <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
         <translation>TUXEDO UKI reparera endast preflight: PASS (%1, %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4595"/>
+        <location filename="../src/MainWindow.cpp" line="4585"/>
         <source>PASS: vendor UKI command produced a changed TUX.EFI image.</source>
         <translation>PASS: leverantör UKI kommandot producerade en ändrad TUX.EFI bild.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4596"/>
+        <location filename="../src/MainWindow.cpp" line="4586"/>
         <source>TUXEDO UKI vendor builder raw output (exit code %1), last 15 lines:</source>
         <translation>TUXEDO UKI leverantörsbyggare raw output (exit code %1), sista 15 rader:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4597"/>
+        <location filename="../src/MainWindow.cpp" line="4587"/>
         <source>TUXEDO UKI vendor script LUKS-detection block (lines 54-73):</source>
         <translation>TUXEDO UKI leverantör script LUKS-detection block (linjer 54-73):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4598"/>
+        <location filename="../src/MainWindow.cpp" line="4588"/>
         <source>TUXEDO UKI vendor script not found: %1</source>
         <translation>TUXEDO UKI leverantörsskript hittades inte: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4599"/>
+        <location filename="../src/MainWindow.cpp" line="4589"/>
         <source>TUXEDO UKI vendor script identity: %1</source>
         <translation>TUXEDO UKI leverantör script identitet: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4600"/>
+        <location filename="../src/MainWindow.cpp" line="4590"/>
         <source>KNOWN ISSUE: vendor UKI command left TUX.EFI stale (embedded %1, newest %2); rebuilding directly with ukify.</source>
         <translation>KNOWN ISSUE: leverantör UKI kommandot lämnade TUX.EFI stale (inbäddad %1, nyaste %2); återuppbygga direkt med ukify.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4601"/>
+        <location filename="../src/MainWindow.cpp" line="4591"/>
         <source>WARNING: vendor UKI command completed without changing TUX.EFI; the existing image will be validated against the selected target before this repair is reported successful.</source>
         <translation>VARNING: leverantör UKI kommandot slutfört utan att ändra TUX.EFI; den befintliga bilden kommer att valideras mot det valda målet innan denna reparation rapporteras framgångsrik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4602"/>
+        <location filename="../src/MainWindow.cpp" line="4592"/>
         <source>/boot: %1</source>
         <translation>Boot: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4603"/>
+        <location filename="../src/MainWindow.cpp" line="4593"/>
         <source>/boot/efi: %1</source>
         <translation>Boot/efi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4604"/>
+        <location filename="../src/MainWindow.cpp" line="4594"/>
         <source>Validation complete; no target files were changed.</source>
         <translation>Validering komplett; inga målfiler ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4605"/>
+        <location filename="../src/MainWindow.cpp" line="4595"/>
         <source>/etc/crypttab: %1</source>
         <translation>/etc/crypttab: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4606"/>
+        <location filename="../src/MainWindow.cpp" line="4596"/>
         <source>ESP mount candidate: %1</source>
         <translation>ESP montering kandidat: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4607"/>
+        <location filename="../src/MainWindow.cpp" line="4597"/>
         <source>/etc/fstab: %1</source>
         <translation>/etc/fstab: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4608"/>
+        <location filename="../src/MainWindow.cpp" line="4598"/>
         <source>GRUB config: %1</source>
         <translation>GRUB konfig: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4609"/>
+        <location filename="../src/MainWindow.cpp" line="4599"/>
         <source>Supported modifying backend: %1</source>
         <translation>Stödja modifiering backend: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4610"/>
+        <location filename="../src/MainWindow.cpp" line="4600"/>
         <source>OS: %1</source>
         <translation>OS: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4611"/>
+        <location filename="../src/MainWindow.cpp" line="4601"/>
         <source>Root: %1</source>
         <translation>Rot: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4612"/>
+        <location filename="../src/MainWindow.cpp" line="4602"/>
         <source>Root filesystem: %1</source>
         <translation>Rotfilsystem: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4613"/>
+        <location filename="../src/MainWindow.cpp" line="4603"/>
         <source>Root fs: %1</source>
         <translation>Rot fs: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4614"/>
+        <location filename="../src/MainWindow.cpp" line="4604"/>
         <source>Repair root mount source: %1</source>
         <translation>Reparationsrotmonteringskälla: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4615"/>
+        <location filename="../src/MainWindow.cpp" line="4605"/>
         <source>Root subvolume: %1</source>
         <translation>Rot subvolum: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4616"/>
+        <location filename="../src/MainWindow.cpp" line="4606"/>
         <source>Validation summary</source>
         <translation>Validering sammanfattning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4617"/>
+        <location filename="../src/MainWindow.cpp" line="4607"/>
         <source>Vendor command completed successfully: %1</source>
         <translation>Leverantörskommando slutförts framgångsrikt: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4618"/>
+        <location filename="../src/MainWindow.cpp" line="4608"/>
         <source>Repair-to-host capability scan: xattr inspection tooling is unavailable; the rsync security.capability filter was applied and trusted.</source>
         <translation>Repair-to-host-kapacitetsskanning: xattr inspektionsverktyg är otillgänglig; rsync-säkerheten. kapacitetsfilter tillämpades och betroddes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4619"/>
+        <location filename="../src/MainWindow.cpp" line="4609"/>
         <source>PASS: zpool scrub clean; clearing pool error counters with zpool clear.</source>
         <translation>PASS: zpool scrub clean; clearing pool fel räknare med zpool klart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4626"/>
+        <location filename="../src/MainWindow.cpp" line="4616"/>
         <source>Alpine apk audit --system (missing-file detection)</source>
         <translation>Alpin apk-revision - system (detektering av filer)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4627"/>
+        <location filename="../src/MainWindow.cpp" line="4617"/>
         <source>Alpine apk info --who-owns (%1 missing files)</source>
         <translation>Alpine apk info --who-owns (%1 saknade filer)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4628"/>
+        <location filename="../src/MainWindow.cpp" line="4618"/>
         <source>Arch pacman full transaction preflight</source>
         <translation>Arch pacman full transaktion preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4629"/>
+        <location filename="../src/MainWindow.cpp" line="4619"/>
         <source>Build and verify Fedora initramfs for %1 (temporary output only)</source>
         <translation>Bygg och verifiera Fedora initramfs för %1 (endast tillfällig produktion)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4630"/>
+        <location filename="../src/MainWindow.cpp" line="4620"/>
         <source>Check Alpine grub-install availability/version</source>
         <translation>Kontrollera Alpine grub-install tillgänglighet/version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4631"/>
+        <location filename="../src/MainWindow.cpp" line="4621"/>
         <source>Check grub-install availability/version</source>
         <translation>Kontrollera grub-install tillgänglighet/version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4633"/>
+        <location filename="../src/MainWindow.cpp" line="4623"/>
         <source>Complete interrupted package configuration before correction</source>
         <translation>Fullständig avbruten paketkonfiguration före korrigering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4634"/>
+        <location filename="../src/MainWindow.cpp" line="4624"/>
         <source>Create missing initramfs for %1</source>
         <translation>Skapa saknad initramfs för %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4635"/>
+        <location filename="../src/MainWindow.cpp" line="4625"/>
         <source>dnf5 dependency check (read-only evidence)</source>
         <translation>dnf5 beroendekontroll (läsbara bevis)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4636"/>
+        <location filename="../src/MainWindow.cpp" line="4626"/>
         <source>Inspect akmods state</source>
         <translation>Inspekt akmods stat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4637"/>
+        <location filename="../src/MainWindow.cpp" line="4627"/>
         <source>Inspect akms state</source>
         <translation>Inspekt akms stat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4638"/>
+        <location filename="../src/MainWindow.cpp" line="4628"/>
         <source>Inspect DKMS state</source>
         <translation>Inspektera DKMS stat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4639"/>
+        <location filename="../src/MainWindow.cpp" line="4629"/>
         <source>Inspect DKMS state for GPU driver</source>
         <translation>Inspektera DKMS-status för GPU-förare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4640"/>
+        <location filename="../src/MainWindow.cpp" line="4630"/>
         <source>Install package %1 into the repair target</source>
         <translation>Installera paket %1 i reparationsmålet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4641"/>
+        <location filename="../src/MainWindow.cpp" line="4631"/>
         <source>Install package %1 on the running host</source>
         <translation>Installera paket %1 på den löpande värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4642"/>
+        <location filename="../src/MainWindow.cpp" line="4632"/>
         <source>Post-repair akmods status</source>
         <translation>Post-repair akmods status</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4643"/>
+        <location filename="../src/MainWindow.cpp" line="4633"/>
         <source>Post-repair akms status</source>
         <translation>Post-repair akms status</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4644"/>
+        <location filename="../src/MainWindow.cpp" line="4634"/>
         <source>Post-repair DKMS status</source>
         <translation>Post-repair DKMS status</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4645"/>
+        <location filename="../src/MainWindow.cpp" line="4635"/>
         <source>Purge the wrong GPU driver</source>
         <translation>Rengör fel GPU-förare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4646"/>
+        <location filename="../src/MainWindow.cpp" line="4636"/>
         <source>Read Fedora grubenv (grub2-editenv list)</source>
         <translation>Läs Fedora grubenv (grub2-editenv-lista)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4647"/>
+        <location filename="../src/MainWindow.cpp" line="4637"/>
         <source>Rebuild akmods modules for kernel %1</source>
         <translation>Rebuild akmods moduler för kärn %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4648"/>
-        <location filename="../src/MainWindow.cpp" line="33340"/>
+        <location filename="../src/MainWindow.cpp" line="4638"/>
+        <location filename="../src/MainWindow.cpp" line="33057"/>
         <source>Rebuild AKMS modules</source>
         <translation>Ombyggda AKMS-moduler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4649"/>
+        <location filename="../src/MainWindow.cpp" line="4639"/>
         <source>Rebuild Alpine initramfs for %1 with mkinitfs</source>
         <translation>Ombygg Alpine initramfs för %1 med mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4650"/>
+        <location filename="../src/MainWindow.cpp" line="4640"/>
         <source>Rebuild Arch initramfs images with mkinitcpio -P</source>
         <translation>Rebuild Arch initramfs bilder med mkinitcpio -P</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4652"/>
+        <location filename="../src/MainWindow.cpp" line="4642"/>
         <source>Record Alpine apk version</source>
         <translation>Alpine apk version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4653"/>
+        <location filename="../src/MainWindow.cpp" line="4643"/>
         <source>Record dnf5 version</source>
         <translation>Record dnf5 version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4654"/>
+        <location filename="../src/MainWindow.cpp" line="4644"/>
         <source>Record dracut version</source>
         <translation>Record dracut version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4655"/>
+        <location filename="../src/MainWindow.cpp" line="4645"/>
         <source>Record grub2-install version</source>
         <translation>Record grub2-install version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4656"/>
+        <location filename="../src/MainWindow.cpp" line="4646"/>
         <source>Record rpm version</source>
         <translation>Record rpm version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4657"/>
+        <location filename="../src/MainWindow.cpp" line="4647"/>
         <source>Record SELinux enforcement mode</source>
         <translation>Record SELinux verkställighetsläge</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4658"/>
+        <location filename="../src/MainWindow.cpp" line="4648"/>
         <source>Record SELinux status</source>
         <translation>Record SELinux status</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4659"/>
+        <location filename="../src/MainWindow.cpp" line="4649"/>
         <source>Refresh dnf5 package metadata (dnf5 makecache)</source>
         <translation>Refresh dnf5-paketmetadata (dnf5 makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4660"/>
+        <location filename="../src/MainWindow.cpp" line="4650"/>
         <source>Regenerate extlinux configuration (overwrite=0 trial; no boot sector write)</source>
         <translation>Regenerera extlinux konfiguration (överskriv = 0 försök; ingen startsektor skriva)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4661"/>
+        <location filename="../src/MainWindow.cpp" line="4651"/>
         <source>Regenerate extlinux configuration (default=%1, overwrite=0 trial; no boot sector write)</source>
         <translation>Regenerera extlinux-konfiguration (default=%1, overwrite=0-studie; ingen startsektor skriver)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4662"/>
+        <location filename="../src/MainWindow.cpp" line="4652"/>
         <source>Regenerate Fedora GRUB2 configuration (grub2-mkconfig --no-grubenv-update)</source>
         <translation>Regenerera Fedora GRUB2-konfiguration (grub2-mkconfig-no-grubenv-uppdatering)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4664"/>
+        <location filename="../src/MainWindow.cpp" line="4654"/>
         <source>Regenerate GRUB configuration with grub-mkconfig</source>
         <translation>Regenerera GRUB konfiguration med grub-mkconfig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4665"/>
+        <location filename="../src/MainWindow.cpp" line="4655"/>
         <source>Reinstall Alpine GRUB EFI bootloader (--no-nvram)</source>
         <translation>Ominstallera Alpine GRUB EFI bootloader (-no-nvram)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4666"/>
+        <location filename="../src/MainWindow.cpp" line="4656"/>
         <source>Reinstall GRUB EFI bootloader</source>
         <translation>Ominstallera GRUB EFI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4667"/>
+        <location filename="../src/MainWindow.cpp" line="4657"/>
         <source>Reinstall GRUB EFI fallback loader (--removable)</source>
         <translation>Ominstallera GRUB EFI nedgångsladdare (-tagbar)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4668"/>
+        <location filename="../src/MainWindow.cpp" line="4658"/>
         <source>Reinstall GRUB EFI bootloader files</source>
         <translation>Ominstallera GRUB EFI bootloader filer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4669"/>
+        <location filename="../src/MainWindow.cpp" line="4659"/>
         <source>Reinstall GRUB2 BIOS boot code</source>
         <translation>Ominstallera GRUB2 BIOS boot code</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4670"/>
+        <location filename="../src/MainWindow.cpp" line="4660"/>
         <source>Reinstall protected kernel packages (rollback)</source>
         <translation>Ominstallera skyddade kärnpaket (rollback)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4671"/>
+        <location filename="../src/MainWindow.cpp" line="4661"/>
         <source>Remove the incomplete kernel</source>
         <translation>Ta bort den ofullständiga kernel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4672"/>
-        <location filename="../src/MainWindow.cpp" line="37536"/>
+        <location filename="../src/MainWindow.cpp" line="4662"/>
+        <location filename="../src/MainWindow.cpp" line="37253"/>
         <source>Remove orphaned kernel build support</source>
         <translation>Ta bort föräldralös kärna bygga stöd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4673"/>
+        <location filename="../src/MainWindow.cpp" line="4663"/>
         <source>Remove orphaned kernel headers</source>
         <translation>Ta bort föräldralösa kärnhuvuden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4674"/>
+        <location filename="../src/MainWindow.cpp" line="4664"/>
         <source>Remove superseded kernel packages</source>
         <translation>Ta bort supersedda kärnpaket</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4675"/>
+        <location filename="../src/MainWindow.cpp" line="4665"/>
         <source>Repair broken dependencies before known package correction</source>
         <translation>Reparera brutna beroenden innan känd paketkorrigering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4677"/>
+        <location filename="../src/MainWindow.cpp" line="4667"/>
         <source>Restore package selections after failed GPU repair</source>
         <translation>Återställ paketval efter misslyckad GPU-reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4678"/>
+        <location filename="../src/MainWindow.cpp" line="4668"/>
         <source>Retry DKMS autoinstall after header correction</source>
         <translation>Retry DKMS autoinstall efter rubrikkorrigering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4679"/>
+        <location filename="../src/MainWindow.cpp" line="4669"/>
         <source>Retry DKMS autoinstall after the module remedy</source>
         <translation>Försök DKMS autoinstall igen efter modulåtgärden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4680"/>
+        <location filename="../src/MainWindow.cpp" line="4670"/>
         <source>Retry GRUB configuration after mapper alias correction</source>
         <translation>Retry GRUB konfiguration efter mapper alias korrigering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4681"/>
+        <location filename="../src/MainWindow.cpp" line="4671"/>
         <source>Retry GRUB EFI bootloader files without NVRAM update</source>
         <translation>Retry GRUB EFI bootloader filer utan NVRAM uppdatering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4682"/>
+        <location filename="../src/MainWindow.cpp" line="4672"/>
         <source>Retry initramfs for %1 after mapper alias correction</source>
         <translation>Retry initramfs för %1 efter mapper alias korrigering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4683"/>
+        <location filename="../src/MainWindow.cpp" line="4673"/>
         <source>Retry trial initramfs build for %1 after mapper alias correction</source>
         <translation>Retry försök initramfs bygga för %1 efter mapper alias korrigering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4684"/>
+        <location filename="../src/MainWindow.cpp" line="4674"/>
         <source>RPM file ownership mapping (rpm -qf, %1 missing files)</source>
         <translation>RPM fil ägande mapping (rpm -qf, %1 saknade filer)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4685"/>
+        <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
         <translation>RPM-paketfilverifiering (rpm -Va -nofiledigest, skrivskyddat)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4686"/>
+        <location filename="../src/MainWindow.cpp" line="4676"/>
         <source>Set Fedora GRUB2 default BLS entry (%1)</source>
         <translation>Ställ in Fedora GRUB2 standard BLS-post (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4687"/>
+        <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>Re-point the running host&apos;s GRUB saved entry to %1</source>
         <translation>Peka om den körande värdens GRUB-sparade post till %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4688"/>
+        <location filename="../src/MainWindow.cpp" line="4678"/>
         <source>Set one-boot nomodeset next_entry</source>
         <translation>Ställ en-boot nomodeset next entry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4689"/>
+        <location filename="../src/MainWindow.cpp" line="4679"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
         <translation>Paket-muterande steg %1 (%2): bekräftelse avböjs eller avbryts; steget hoppades och planen fortsätter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4690"/>
+        <location filename="../src/MainWindow.cpp" line="4680"/>
         <source>Syntax-check %1 OpenRC init script</source>
         <translation>Syntax-check %1 OpenRC init script</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4691"/>
+        <location filename="../src/MainWindow.cpp" line="4681"/>
         <source>Syntax-check trial Fedora GRUB2 configuration</source>
         <translation>Syntax-check försök Fedora GRUB2 konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4692"/>
+        <location filename="../src/MainWindow.cpp" line="4682"/>
         <source>Syntax-check trial GRUB configuration</source>
         <translation>Syntax-check försök GRUB konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4693"/>
+        <location filename="../src/MainWindow.cpp" line="4683"/>
         <source>Trial initramfs build for %1 (temporary output only)</source>
         <translation>Trial initramfs bygger för %1 (endast tillfällig produktion)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4694"/>
+        <location filename="../src/MainWindow.cpp" line="4684"/>
         <source>Trial mkinitcpio build for %1 (temporary output only)</source>
         <translation>Trial mkinitcpio bygger för %1 (endast tillfällig produktion)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4695"/>
+        <location filename="../src/MainWindow.cpp" line="4685"/>
         <source>Trial mkinitfs build for %1 (temporary output only)</source>
         <translation>Trial mkinitfs bygger för %1 (endast tillfällig produktion)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4696"/>
+        <location filename="../src/MainWindow.cpp" line="4686"/>
         <source>Update initramfs for %1</source>
         <translation>Uppdatera initramfs för %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4697"/>
+        <location filename="../src/MainWindow.cpp" line="4687"/>
         <source>Upgrade installed packages (%1)</source>
         <translation>Uppgradera installerade paket (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4698"/>
+        <location filename="../src/MainWindow.cpp" line="4688"/>
         <source>Verify Fedora GRUB2 configuration syntax after boot-code reinstall</source>
         <translation>Verifiera Fedora GRUB2 konfigurationssyntax efter startkod ominstallation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4699"/>
+        <location filename="../src/MainWindow.cpp" line="4689"/>
         <source>Verify installed Fedora GRUB2 configuration syntax</source>
         <translation>Verifiera installerad Fedora GRUB2 konfigurationssyntax</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4700"/>
+        <location filename="../src/MainWindow.cpp" line="4690"/>
         <source>Verify installed GRUB configuration syntax</source>
         <translation>Verifiera installerad GRUB konfigurationssyntax</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4701"/>
+        <location filename="../src/MainWindow.cpp" line="4691"/>
         <source>Verify mkinitfs build inputs for %1 (mkinitfs -l)</source>
         <translation>Verifiera mkinitfs bygga ingångar för %1 (mkinitfs -l)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4702"/>
+        <location filename="../src/MainWindow.cpp" line="4692"/>
         <source>Verify %1 service exists (rc-service -e)</source>
         <translation>Verifiera %1-tjänsten finns (rc-service -e)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4709"/>
+        <location filename="../src/MainWindow.cpp" line="4699"/>
         <source>Alpine apk %1 simulation</source>
         <translation>Alpin apk %1-simulering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4710"/>
+        <location filename="../src/MainWindow.cpp" line="4700"/>
         <source>Repair Alpine package dependencies and missing files (apk fix --depends %1)</source>
         <translation>Reparera Alpine-paketberoende och saknade filer (apk fix - beror på %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4711"/>
+        <location filename="../src/MainWindow.cpp" line="4701"/>
         <source>Repair Alpine package dependencies (apk fix --depends)</source>
         <translation>Reparera alpina paketberoende (apk fix -beroende)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4712"/>
+        <location filename="../src/MainWindow.cpp" line="4702"/>
         <source>Upgrade installed Alpine packages (apk upgrade)</source>
         <translation>Uppgradera installerade Alpine-paket (apk-uppgradering)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4713"/>
+        <location filename="../src/MainWindow.cpp" line="4703"/>
         <source>Install the correct GPU driver</source>
         <translation>Installera rätt GPU-drivrutin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4714"/>
+        <location filename="../src/MainWindow.cpp" line="4704"/>
         <source>Install the missing %1 display manager</source>
         <translation>Installera den saknade %1 displayhanteraren</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4716"/>
+        <location filename="../src/MainWindow.cpp" line="4706"/>
         <source>Install the wlgreet graphical greeter</source>
         <translation>Installera den grafiska greetern wlgreet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4717"/>
+        <location filename="../src/MainWindow.cpp" line="4707"/>
         <source>Install missing kernel headers required by DKMS</source>
         <translation>Installera saknade kernel-huvuden som krävs av DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4718"/>
+        <location filename="../src/MainWindow.cpp" line="4708"/>
         <source>Install missing kernel headers for the newest kernel</source>
         <translation>Installera saknade kernel-rubriker för den senaste kernel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4719"/>
+        <location filename="../src/MainWindow.cpp" line="4709"/>
         <source>Install the repository-latest kernel</source>
         <translation>Installera repository-senaste kernel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4720"/>
+        <location filename="../src/MainWindow.cpp" line="4710"/>
         <source>Repair Arch package dependencies (pacman -Syu)</source>
         <translation>Repair Arch-paketberoende (pacman -Syu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4721"/>
+        <location filename="../src/MainWindow.cpp" line="4711"/>
         <source>Upgrade installed Arch packages (pacman -Syu)</source>
         <translation>Uppgradera installerade Arch-paket (pacman -Syu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4722"/>
+        <location filename="../src/MainWindow.cpp" line="4712"/>
         <source>Reinstall the incomplete kernel package(s)</source>
         <translation>Installera om det ofullständiga kernel-paketet/paketen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4723"/>
+        <location filename="../src/MainWindow.cpp" line="4713"/>
         <source>Reinstall the managed OEM/HWE kernel for GPU driver rebuild</source>
         <translation>Ominstallera den hanterade OEM / HWE kernel för GPU-drivrutin ombyggnad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4724"/>
+        <location filename="../src/MainWindow.cpp" line="4714"/>
         <source>Restore the TUXEDO desktop meta-package required for graphical login</source>
         <translation>Återställ TUXEDO skrivbordsmeta-paketet som krävs för grafisk inloggning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4725"/>
+        <location filename="../src/MainWindow.cpp" line="4715"/>
         <source>Repair RPM package files (dnf5 reinstall %1)</source>
         <translation>Reparera RPM-paketfiler (dnf5 ominstallation %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4726"/>
+        <location filename="../src/MainWindow.cpp" line="4716"/>
         <source>Upgrade installed RPM packages (dnf5 upgrade)</source>
         <translation>Uppgradera installerade RPM-paket (dnf5-uppgradering)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4728"/>
+        <location filename="../src/MainWindow.cpp" line="4718"/>
         <source>Removed the input module blacklist entries for %1.</source>
         <translation>Ta bort ingångsmodulen svartlistposter för %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4729"/>
+        <location filename="../src/MainWindow.cpp" line="4719"/>
         <source>Wrote the blacklist for the conflicting input module %1.</source>
         <translation>Skrev svartlistan för den motstridiga ingångsmodulen %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4730"/>
+        <location filename="../src/MainWindow.cpp" line="4720"/>
         <source>Added the input modules %1 to the initramfs inclusion configuration.</source>
         <translation>Lägg till ingångsmodulerna %1 till konfigurationen initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4733"/>
+        <location filename="../src/MainWindow.cpp" line="4723"/>
         <source>The input module %1 is not shipped by any kernel of this system and cannot be included in an initramfs image; every includable module was verified in the rebuilt image.</source>
         <translation>Ingångsmodulen %1 skickas inte av någon kärna i detta system och kan inte ingå i en initramfs-bild; varje inkluderbar modul verifierades i den ombyggda bilden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4734"/>
+        <location filename="../src/MainWindow.cpp" line="4724"/>
         <source>Install the input device driver package</source>
         <translation>Installera input device driver paketet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4735"/>
+        <location filename="../src/MainWindow.cpp" line="4725"/>
         <source>Could not load the input module %1 on the running host.</source>
         <translation>Kunde inte ladda ingångsmodulen %1 på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4736"/>
+        <location filename="../src/MainWindow.cpp" line="4726"/>
         <source>Loaded the input module %1 on the running host.</source>
         <translation>Loade ingångsmodulen %1 på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4737"/>
+        <location filename="../src/MainWindow.cpp" line="4727"/>
         <source>Wrote the Apple hid_apple fnmode quirk (config + initramfs rebuild; never applied live).</source>
         <translation>Skrev Apple hid apple fnmode quirk (konfig + initramfs ombyggnad; aldrig tillämpad live).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4738"/>
+        <location filename="../src/MainWindow.cpp" line="4728"/>
         <source>Re-verifying the input evidence in this window…</source>
         <translation>Omverifiera ingångsbeviset i detta fönster…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4739"/>
+        <location filename="../src/MainWindow.cpp" line="4729"/>
         <source>Input re-verify: FIXED — the evidence now reports a healthy input stack (verdict ok).</source>
         <translation>Input re-verify: FIXED - bevisen rapporterar nu en hälsosam ingångstack (verdict ok).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4740"/>
+        <location filename="../src/MainWindow.cpp" line="4730"/>
         <source>Input re-verify: NOT FIXED — the evidence still reports verdict %1; choose the next option.</source>
         <translation>Input re-verify: INTE FIXED - bevisen rapporterar fortfarande domen %1; välj nästa alternativ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4741"/>
+        <location filename="../src/MainWindow.cpp" line="4731"/>
         <source>Input re-verify: verdict %1 → %2.</source>
         <translation>Ingång återverifiera: dom %1 → %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4742"/>
+        <location filename="../src/MainWindow.cpp" line="4732"/>
         <source>Input device repair complete: %1.</source>
         <translation>Inmatningsenhet reparation komplett: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4743"/>
+        <location filename="../src/MainWindow.cpp" line="4733"/>
         <source>Removed the network module blacklist entries for %1.</source>
         <translation>Ta bort nätverksmodulen svartlistposter för %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4744"/>
+        <location filename="../src/MainWindow.cpp" line="4734"/>
         <source>Wrote the blacklist for the wrong network module %1.</source>
         <translation>Skrev svartlistan för fel nätverksmodul %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4745"/>
+        <location filename="../src/MainWindow.cpp" line="4735"/>
         <source>Added the network modules %1 to the initramfs inclusion configuration.</source>
         <translation>Lägg till nätverksmodulerna %1 till konfigurationen initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4746"/>
+        <location filename="../src/MainWindow.cpp" line="4736"/>
         <source>Install the network firmware package</source>
         <translation>Installera nätverket firmware paket</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4747"/>
+        <location filename="../src/MainWindow.cpp" line="4737"/>
         <source>Could not load the candidate network module %1 on the running host.</source>
         <translation>Kunde inte ladda kandidatnätverksmodulen %1 på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4748"/>
+        <location filename="../src/MainWindow.cpp" line="4738"/>
         <source>Loaded the candidate network module %1 on the running host.</source>
         <translation>Loade kandidatnätverksmodulen %1 på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4749"/>
+        <location filename="../src/MainWindow.cpp" line="4739"/>
         <source>Wrote the persistent modules-load.d entry for %1.</source>
         <translation>Krossa den ihållande moduler-load.d inträde för %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4750"/>
+        <location filename="../src/MainWindow.cpp" line="4740"/>
         <source>Re-verifying the network evidence in this window…</source>
         <translation>Omverifiera nätverksbeviset i detta fönster…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4751"/>
+        <location filename="../src/MainWindow.cpp" line="4741"/>
         <source>Network re-verify: FIXED — the evidence now classifies the network as verified.</source>
         <translation>Nätverksreverifiera: FIXED - bevisen klassificerar nu nätverket som verifierat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4752"/>
+        <location filename="../src/MainWindow.cpp" line="4742"/>
         <source>Network re-verify: NOT FIXED — the evidence still classifies %1; choose the next option.</source>
         <translation>Nätverksverifiera: INTE FIXED - bevisen klassificerar fortfarande %1; välj nästa alternativ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4753"/>
+        <location filename="../src/MainWindow.cpp" line="4743"/>
         <source>Network re-verify: classification %1 → %2.</source>
         <translation>Nätverksgenerering: klassificering %1 → %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4754"/>
+        <location filename="../src/MainWindow.cpp" line="4744"/>
         <source>Network repair complete: %1.</source>
         <translation>Nätverksreparation: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4757"/>
+        <location filename="../src/MainWindow.cpp" line="4747"/>
         <source>Wrote the apt Pin-Priority: -1 preference for package %1, version %2.</source>
         <translation>Skrev apt Pin-Priority: -1 preferens för paket %1, version %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4758"/>
-        <location filename="../src/MainWindow.cpp" line="4761"/>
+        <location filename="../src/MainWindow.cpp" line="4748"/>
+        <location filename="../src/MainWindow.cpp" line="4751"/>
         <source>Downgrading package %1 to the older version %2 (newest available: %3).</source>
         <translation>Nedgraderingspaket %1 till den äldre versionen %2 (nyast tillgänglig: %3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4759"/>
+        <location filename="../src/MainWindow.cpp" line="4749"/>
         <source>Install the older input driver package version %1=%2</source>
         <translation>Installera den äldre inmatningspaketversionen %1=%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4760"/>
+        <location filename="../src/MainWindow.cpp" line="4750"/>
         <source>Reinstall the input device driver package %1</source>
         <translation>Ominstallera inmatningsenheten förarpaketet %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4762"/>
+        <location filename="../src/MainWindow.cpp" line="4752"/>
         <source>Install the older network driver package version %1=%2</source>
         <translation>Installera den äldre nätverksförarpaketversionen %1=%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4763"/>
+        <location filename="../src/MainWindow.cpp" line="4753"/>
         <source>Reinstall the network driver package %1</source>
         <translation>Installera nätverksföraren %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4765"/>
+        <location filename="../src/MainWindow.cpp" line="4755"/>
         <source>Runtime swap: unloading the conflicting input module %1 and loading %2.</source>
         <translation>Runtime swap: lossa den motstridiga ingångsmodulen %1 och ladda %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4766"/>
+        <location filename="../src/MainWindow.cpp" line="4756"/>
         <source>Could not unload the input module %1 on the running host.</source>
         <translation>Kunde inte lossa ingångsmodulen %1 på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4767"/>
+        <location filename="../src/MainWindow.cpp" line="4757"/>
         <source>Runtime swap: unloading the conflicting network module %1 and loading %2.</source>
         <translation>Runtime swap: lossa den motstridiga nätverksmodulen %1 och ladda %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4768"/>
+        <location filename="../src/MainWindow.cpp" line="4758"/>
         <source>Could not unload the network module %1 on the running host.</source>
         <translation>Kunde inte lossa nätverksmodulen %1 på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4769"/>
+        <location filename="../src/MainWindow.cpp" line="4759"/>
         <source>Install the user-supplied driver package %1 through %2</source>
         <translation>Installera det användarlevererade förarpaketet %1 via %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4770"/>
+        <location filename="../src/MainWindow.cpp" line="4760"/>
         <source>Preflight for the user-supplied driver package: %1.</source>
         <translation>Preflight för det användarlevererade förarpaketet: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4771"/>
+        <location filename="../src/MainWindow.cpp" line="4761"/>
         <source>PASS: the user-supplied package %1 is now reported installed by the package manager (%2).</source>
         <translation>PASS: det användarlevererade paketet %1 rapporteras nu installerat av pakethanteraren (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4772"/>
+        <location filename="../src/MainWindow.cpp" line="4762"/>
         <source>WARNING: %1 is a user-supplied file that was NOT downloaded or verified by Boot Bitch; only the package-manager checks below apply.</source>
         <translation>VARNING: %1 är en användartillhandahållen fil som inte hämtades eller verifierades av Boot Bitch; endast pakethanteringskontrollerna nedan gäller.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4774"/>
+        <location filename="../src/MainWindow.cpp" line="4764"/>
         <source>Wrote the persistent DHCP configuration (%1) for: %2.</source>
         <translation>Krossa den ihållande DHCP-konfigurationen (%1) för: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4775"/>
+        <location filename="../src/MainWindow.cpp" line="4765"/>
         <source>Renewing the DHCP lease on %1 (%2).</source>
         <translation>Förnya DHCP leasing på %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4776"/>
+        <location filename="../src/MainWindow.cpp" line="4766"/>
         <source>The DHCP lease renew on %1 did not complete.</source>
         <translation>DHCP-hyresavtalet förnyades på %1 slutfördes inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4777"/>
+        <location filename="../src/MainWindow.cpp" line="4767"/>
         <source>Replaced the broken resolv.conf chain with a plain file.</source>
         <translation>Ersatt den trasiga resolv.conf-kedjan med en vanlig fil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4778"/>
+        <location filename="../src/MainWindow.cpp" line="4768"/>
         <source>Restarting the systemd-resolved resolver.</source>
         <translation>Starta om den systemd-resolved lösningsmedel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4779"/>
+        <location filename="../src/MainWindow.cpp" line="4769"/>
         <source>Wrote a plain resolv.conf from the lease DNS servers.</source>
         <translation>Skriv en vanlig resolv.conf från leasing DNS-servrarna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4780"/>
+        <location filename="../src/MainWindow.cpp" line="4770"/>
         <source>Applying the default route via %1 on %2.</source>
         <translation>Applicera standardrutten via %1 på %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4781"/>
+        <location filename="../src/MainWindow.cpp" line="4771"/>
         <source>Wrote the persistent gateway %1 (%2).</source>
         <translation>Skrev den ihållande porten %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4782"/>
+        <location filename="../src/MainWindow.cpp" line="4772"/>
         <source>Rolled back the failed default-route change on %1.</source>
         <translation>Rullas tillbaka den misslyckade standardvägen förändring på %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4950"/>
+        <location filename="../src/MainWindow.cpp" line="4940"/>
         <source>Running-host identity and boot-mount check</source>
         <translation>Running-host identitet och boot-mount check</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4951"/>
+        <location filename="../src/MainWindow.cpp" line="4941"/>
         <source>Repair capability probes</source>
         <translation>Reparera kapacitetsonder</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4969"/>
+        <location filename="../src/MainWindow.cpp" line="4959"/>
         <source>Damaged target snapshot recovery</source>
         <translation>Återställning av skadad mål-Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4978"/>
+        <location filename="../src/MainWindow.cpp" line="4968"/>
         <source>Block dependency tree for selected component:</source>
         <translation>Block beroende träd för vald komponent:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4979"/>
+        <location filename="../src/MainWindow.cpp" line="4969"/>
         <source>Boot evidence (read-only):</source>
         <translation>Boot evidens (skrivskyddat):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4980"/>
+        <location filename="../src/MainWindow.cpp" line="4970"/>
         <source>Btrfs filesystem:</source>
         <translation>btrfs filsystem:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4981"/>
+        <location filename="../src/MainWindow.cpp" line="4971"/>
         <source>Btrfs filesystem usage:</source>
         <translation>btrfs filsystemanvändning:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4982"/>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
         <source>Btrfs subvolumes:</source>
         <translation>btrfs subvolum:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4983"/>
+        <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Configured display manager:</source>
         <translation>Konfigurerad display manager:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4984"/>
+        <location filename="../src/MainWindow.cpp" line="4974"/>
         <source>Current recovery host kernel (context only):</source>
         <translation>Nuvarande återhämtningsvärd kernel (endast kontext):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4985"/>
+        <location filename="../src/MainWindow.cpp" line="4975"/>
         <source>Default runlevel:</source>
         <translation>Standard runlevel:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4986"/>
+        <location filename="../src/MainWindow.cpp" line="4976"/>
         <source>Detected boot chain (read-only):</source>
         <translation>Upptäckt boot chain (läs endast):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4987"/>
+        <location filename="../src/MainWindow.cpp" line="4977"/>
         <source>Device-mapper tree:</source>
         <translation>Enhetsmapper träd:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4988"/>
+        <location filename="../src/MainWindow.cpp" line="4978"/>
         <source>EFI fallback binary:</source>
         <translation>EFI fallback binär:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4989"/>
+        <location filename="../src/MainWindow.cpp" line="4979"/>
         <source>EFI fallback binary (present, not the active boot path for this legacy BIOS boot):</source>
         <translation>EFI fallback binär (nuvarande, inte den aktiva startvägen för detta arv BIOS boot):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4990"/>
+        <location filename="../src/MainWindow.cpp" line="4980"/>
         <source>EFI files:</source>
         <translation>EFI filer:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4991"/>
+        <location filename="../src/MainWindow.cpp" line="4981"/>
         <source>Embedded command line:</source>
         <translation>Inbäddad kommandorad:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4992"/>
+        <location filename="../src/MainWindow.cpp" line="4982"/>
         <source>Encrypted/mapped ancestry:</source>
         <translation>Krypterad/mappad anor:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4993"/>
+        <location filename="../src/MainWindow.cpp" line="4983"/>
         <source>Extlinux entry keys (normalized):</source>
         <translation>extlinux ingångsnycklar (normaliserad):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4994"/>
+        <location filename="../src/MainWindow.cpp" line="4984"/>
         <source>Filesystem usage:</source>
         <translation>Filsystemanvändning:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4995"/>
+        <location filename="../src/MainWindow.cpp" line="4985"/>
         <source>Firmware boot selection and ownership (host NVRAM context):</source>
         <translation>Firmware boot val och ägande (host NVRAM sammanhang):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4996"/>
+        <location filename="../src/MainWindow.cpp" line="4986"/>
         <source>GRUB2 BLS loader entries (/boot/loader/entries):</source>
         <translation>GRUB2 BLS loader poster (/boot/loader/entries):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4997"/>
+        <location filename="../src/MainWindow.cpp" line="4987"/>
         <source>GRUB environment (saved/next selection):</source>
         <translation>GRUB miljö (sparat/nästa urval):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4998"/>
+        <location filename="../src/MainWindow.cpp" line="4988"/>
         <source>Grub menu entry keys (normalized):</source>
         <translation>GRUB menyinmatningsnycklar (normaliserad):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4999"/>
+        <location filename="../src/MainWindow.cpp" line="4989"/>
         <source>Installed display managers and OpenRC services:</source>
         <translation>Installerade displayhanterare och OpenRC-tjänster:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <location filename="../src/MainWindow.cpp" line="4990"/>
         <source>Installed display managers and units:</source>
         <translation>Installerade displayhanterare och enheter:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5001"/>
+        <location filename="../src/MainWindow.cpp" line="4991"/>
         <source>Initramfs backend switchover evidence (read-only):</source>
         <translation>initramfs backend växlingsbevis (läs endast):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5002"/>
+        <location filename="../src/MainWindow.cpp" line="4992"/>
         <source>Kernel/initramfs pairing:</source>
         <translation>kernel/initramfs parning:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5003"/>
+        <location filename="../src/MainWindow.cpp" line="4993"/>
         <source>LUKS metadata/keyslot state (volume key and passphrase are never read):</source>
         <translation>LUKS metadata/keyslot state (volymnyckel och passfras läses aldrig):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5004"/>
+        <location filename="../src/MainWindow.cpp" line="4994"/>
         <source>OpenRC service manager:</source>
         <translation>OpenRC-tjänstehanterare:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5005"/>
+        <location filename="../src/MainWindow.cpp" line="4995"/>
         <source>Repair capability evidence (read-only):</source>
         <translation>Reparationskapacitetsbevis (läs endast):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5006"/>
+        <location filename="../src/MainWindow.cpp" line="4996"/>
         <source>Repair capability probes (read-only, selected target):</source>
         <translation>Reparationskapacitetsprober (endast valt mål):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5007"/>
+        <location filename="../src/MainWindow.cpp" line="4997"/>
         <source>Snapshot selection evidence:</source>
         <translation>Bevis för val av Snapshot:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5008"/>
+        <location filename="../src/MainWindow.cpp" line="4998"/>
         <source>SysVinit display-manager scripts:</source>
         <translation>SysVinit-skript för displayhanteraren:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5009"/>
+        <location filename="../src/MainWindow.cpp" line="4999"/>
         <source>Systemd default target:</source>
         <translation>Systemerat standardmål:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5010"/>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>TUXEDO EFI-side GRUB handoff (/boot/efi/EFI/TUXEDO/grub.cfg):</source>
         <translation>TUXEDO EFI-side GRUB handoff (/boot/EFI/EFI/TUXEDO/GRUB.cfg):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5011"/>
+        <location filename="../src/MainWindow.cpp" line="5001"/>
         <source>Unlock / master-password attempt evidence (passphrases redacted):</source>
         <translation>Lås upp / master-password försök bevis (passfraser redacted):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5012"/>
+        <location filename="../src/MainWindow.cpp" line="5002"/>
         <source>Unlock prompt visibility / console routing (read-only):</source>
         <translation>Lås upp snabb synlighet / konsol routing (läs endast):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5013"/>
+        <location filename="../src/MainWindow.cpp" line="5003"/>
         <source>ZFS datasets:</source>
         <translation>ZFS dataset:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5014"/>
+        <location filename="../src/MainWindow.cpp" line="5004"/>
         <source>ZFS pool layout:</source>
         <translation>ZFS poollayout:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5015"/>
+        <location filename="../src/MainWindow.cpp" line="5005"/>
         <source>ZFS pool properties:</source>
         <translation>ZFS pool egenskaper:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5016"/>
+        <location filename="../src/MainWindow.cpp" line="5006"/>
         <source>ZFS pool status:</source>
         <translation>ZFS-poolstatus:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5017"/>
+        <location filename="../src/MainWindow.cpp" line="5007"/>
         <source>systemd-boot loader layout:</source>
         <translation>systemd-boot-laddarlayout:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5018"/>
+        <location filename="../src/MainWindow.cpp" line="5008"/>
         <source>systemd-boot loader selection:</source>
         <translation>systemd-boot loader urval:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5094"/>
+        <location filename="../src/MainWindow.cpp" line="5084"/>
         <source>Diagnostic:</source>
         <translation>Diagnostik:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5102"/>
+        <location filename="../src/MainWindow.cpp" line="5092"/>
         <source>Title:</source>
         <translation>Titel:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5110"/>
+        <location filename="../src/MainWindow.cpp" line="5100"/>
         <source>Repair Target</source>
         <translation>Reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5112"/>
+        <location filename="../src/MainWindow.cpp" line="5102"/>
         <source>Running Host</source>
         <translation>Running värd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5114"/>
-        <location filename="../src/MainWindow.cpp" line="11061"/>
+        <location filename="../src/MainWindow.cpp" line="5104"/>
+        <location filename="../src/MainWindow.cpp" line="11040"/>
         <source>Scope:</source>
         <translation>Omfattning:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5122"/>
+        <location filename="../src/MainWindow.cpp" line="5112"/>
         <source>What was actually run:</source>
         <translation>Vad som faktiskt kördes:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5141"/>
+        <location filename="../src/MainWindow.cpp" line="5131"/>
         <source>Time:</source>
         <translation>Tid:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5221"/>
-        <location filename="../src/MainWindow.cpp" line="29069"/>
+        <location filename="../src/MainWindow.cpp" line="5211"/>
+        <location filename="../src/MainWindow.cpp" line="28792"/>
         <source>Repair tool %1 is unavailable.</source>
         <translation>Reparationsverktyget %1 är inte tillgängligt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5227"/>
-        <location filename="../src/MainWindow.cpp" line="29074"/>
+        <location filename="../src/MainWindow.cpp" line="5217"/>
+        <location filename="../src/MainWindow.cpp" line="28797"/>
         <source>Repair tool %1 has unknown or unavailable diagnostic evidence.</source>
         <translation>Reparationsverktyget %1 har okända eller otillgängliga diagnostiska bevis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5234"/>
-        <location filename="../src/MainWindow.cpp" line="29077"/>
+        <location filename="../src/MainWindow.cpp" line="5224"/>
+        <location filename="../src/MainWindow.cpp" line="28800"/>
         <source>No capability evidence for repair tool %1 in the selected scope. Run diagnostics first.</source>
         <translation>Inga kapacitetsbevis för reparationsverktyg %1 i vald omfattning. Kör diagnostik först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5364"/>
-        <location filename="../src/MainWindow.cpp" line="5369"/>
-        <location filename="../src/MainWindow.cpp" line="5440"/>
+        <location filename="../src/MainWindow.cpp" line="5354"/>
+        <location filename="../src/MainWindow.cpp" line="5359"/>
+        <location filename="../src/MainWindow.cpp" line="5430"/>
         <source>Running-host default boot entry selection is unavailable.</source>
         <translation>Running-host standard boot inträde urval är otillgängligt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5379"/>
-        <location filename="../src/MainWindow.cpp" line="5398"/>
+        <location filename="../src/MainWindow.cpp" line="5369"/>
+        <location filename="../src/MainWindow.cpp" line="5388"/>
         <source>The helper did not identify a bootable running-host default entry.</source>
         <translation>Hjälparen identifierade inte en startbar körvärd standardpost.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6831"/>
-        <location filename="../src/MainWindow.cpp" line="25691"/>
+        <location filename="../src/MainWindow.cpp" line="6821"/>
+        <location filename="../src/MainWindow.cpp" line="25468"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7035"/>
+        <location filename="../src/MainWindow.cpp" line="7025"/>
         <source>About %1</source>
         <translation>Om %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7609"/>
-        <location filename="../src/MainWindow.cpp" line="16064"/>
-        <location filename="../src/MainWindow.cpp" line="20000"/>
+        <location filename="../src/MainWindow.cpp" line="7599"/>
+        <location filename="../src/MainWindow.cpp" line="16037"/>
+        <location filename="../src/MainWindow.cpp" line="19973"/>
         <source>Linux detected — %1</source>
         <translation>Linux upptäckt - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7618"/>
+        <location filename="../src/MainWindow.cpp" line="7608"/>
         <source>Unlocked Linux filesystem — inspect to confirm</source>
         <translation>Lås upp Linux-filsystem – inspekt för att bekräfta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7621"/>
+        <location filename="../src/MainWindow.cpp" line="7611"/>
         <source>Likely Linux — inspect to confirm</source>
         <translation>Likaså Linux - inspekt för att bekräfta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7624"/>
+        <location filename="../src/MainWindow.cpp" line="7614"/>
         <source>Likely Linux — encrypted</source>
         <translation>Likaså Linux - krypterad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7627"/>
+        <location filename="../src/MainWindow.cpp" line="7617"/>
         <source>Encrypted — unlock to inspect</source>
         <translation>Krypterad - lås till inspekt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7630"/>
+        <location filename="../src/MainWindow.cpp" line="7620"/>
         <source>Linux-capable — inspect to confirm</source>
         <translation>Linux-kompatibel - inspekt för att bekräfta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7632"/>
+        <location filename="../src/MainWindow.cpp" line="7622"/>
         <source>Available for inspection</source>
         <translation>Tillgänglig för inspektion</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7652"/>
+        <location filename="../src/MainWindow.cpp" line="7642"/>
         <source>Encrypted volume</source>
         <translation>Krypterad volym</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7654"/>
+        <location filename="../src/MainWindow.cpp" line="7644"/>
         <source>%1 volume</source>
         <translation>%1 volym</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7656"/>
+        <location filename="../src/MainWindow.cpp" line="7646"/>
         <source>Partition</source>
         <translation>Partition</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7661"/>
+        <location filename="../src/MainWindow.cpp" line="7651"/>
         <source>Unnamed device</source>
         <translation>Unnamed Enhet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8482"/>
+        <location filename="../src/MainWindow.cpp" line="8472"/>
         <source>Preparing the Boot Bitch administrator session; authorization may be requested before the action starts.</source>
         <translation>Förbereda Boot Bitch-administratörssessionen; tillstånd kan begäras innan åtgärden börjar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8513"/>
-        <location filename="../src/MainWindow.cpp" line="14017"/>
+        <location filename="../src/MainWindow.cpp" line="8503"/>
+        <location filename="../src/MainWindow.cpp" line="13996"/>
         <source>Send</source>
         <translation>Skicka</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10426"/>
-        <location filename="../src/MainWindow.cpp" line="10433"/>
+        <location filename="../src/MainWindow.cpp" line="10405"/>
+        <location filename="../src/MainWindow.cpp" line="10412"/>
         <source>Reboot reminder hidden; the pending repairs stay in effect until the host is rebooted.</source>
         <translation>Reboot påminnelse gömd; de väntande reparationerna stannar i kraft tills värden startas om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10841"/>
-        <location filename="../src/MainWindow.cpp" line="20184"/>
+        <location filename="../src/MainWindow.cpp" line="10820"/>
+        <location filename="../src/MainWindow.cpp" line="20157"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Avförbered den väntande återställningen: den bevarade pre-rollback roten återställs som standardrot, så nästa omstart startar det ursprungliga systemet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10893"/>
-        <location filename="../src/MainWindow.cpp" line="20188"/>
+        <location filename="../src/MainWindow.cpp" line="10872"/>
+        <location filename="../src/MainWindow.cpp" line="20161"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
         <translation>Avförbered den väntande målrullningen: den bevarade pre-rollback-roten återställs som standardrot, så att reparationsmålet startar det ursprungliga systemet nästa gång det startar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10995"/>
+        <location filename="../src/MainWindow.cpp" line="10974"/>
         <source>Create Snapshot</source>
         <translation>Skapa Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11015"/>
+        <location filename="../src/MainWindow.cpp" line="10994"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos;.</source>
         <translation>Skapa en enda typ &quot;Boot Bitch manuell ögonblicksbild&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11018"/>
+        <location filename="../src/MainWindow.cpp" line="10997"/>
         <source>Delete the selected Snapper snapshots after the confirmation prompt.</source>
         <translation>Ta bort de valda snapper ögonblicksbilderna efter bekräftelseprompten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11037"/>
+        <location filename="../src/MainWindow.cpp" line="11016"/>
         <source>Show:</source>
         <translation>Visa:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11043"/>
+        <location filename="../src/MainWindow.cpp" line="11022"/>
         <source>All snapshots</source>
         <translation>Alla Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11044"/>
+        <location filename="../src/MainWindow.cpp" line="11023"/>
         <source>Single snapshots</source>
         <translation>Enskild Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11045"/>
+        <location filename="../src/MainWindow.cpp" line="11024"/>
         <source>Pre snapshots</source>
         <translation>Pre-Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11046"/>
+        <location filename="../src/MainWindow.cpp" line="11025"/>
         <source>Post snapshots</source>
         <translation>Post-Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11048"/>
+        <location filename="../src/MainWindow.cpp" line="11027"/>
         <source>Filter the snapshot list by Snapper type.</source>
         <translation>Filtrera snapshot listan med Snapper typ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11064"/>
+        <location filename="../src/MainWindow.cpp" line="11043"/>
         <source>Root</source>
         <translation>Root</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11065"/>
+        <location filename="../src/MainWindow.cpp" line="11044"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11067"/>
+        <location filename="../src/MainWindow.cpp" line="11046"/>
         <source>Filter the snapshot list by store scope: the Btrfs root store (including its rollback backups) or the separate /home store.</source>
         <translation>Filtrera snapshot-listan med butiksomfattning: btrfs-rotbutiken (inklusive dess återgångsbackup) eller den separata /home-butiken.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11701"/>
+        <location filename="../src/MainWindow.cpp" line="11680"/>
         <source>Manage UEFI firmware boot entries. Entries are listed read-only; Move Up/Move Down reorder them in the table only, Delete Selected marks an entry for deletion and double-clicking the Label column stages a rename. Save commits all staged changes (reorder, delete and rename) through the verified helper. The active (BootCurrent) entry can never be deleted or renamed. Changes are verified and rolled back on any mismatch.
 
 Firmware boot entries live in the running host&apos;s UEFI NVRAM (there is only one firmware). In Host Maintenance you manage the running host&apos;s own entries; with a repair target selected you manage that drive&apos;s entries, which are the NVRAM entries whose PARTUUID points to that drive&apos;s EFI system partition. A repair target has no firmware of its own.
@@ -7313,87 +7293,87 @@ Boot meny:
 Använd vyn väljare ovan för att växla mellan UEFI / UKI firmware poster och startmenyn. Startmenyn listar kärnorna/OS-posterna i systemets bootloader precis som de visas i dess konfiguration, i filordning, med den aktuella standardinmatningen markerad med ✓. På GRUB-system är detta GRUB-menyn (grub.cfg); på BIOS / extlinux-system är det extlinux / syslinux-menyn (/boot / extlinux.conf eller en syslinux.cfg); på Debian Etch (GRUB-arv 0,97) är det menyn.lst-menyn (/boot / GRUB / menu.lst). På en GRUB-meny, Flytta upp / Flytta ner omordnar högnivåposterna och Spara begår ordern genom den verifierade hjälparen (den första posten blir startstandarden); extlinux och GRUB-arvsmenyer förblir lättlästa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11946"/>
+        <location filename="../src/MainWindow.cpp" line="11925"/>
         <source>Generated boot menu in file order; Move Up/Down reorder the top-level entries and Save applies the order.</source>
         <translation>Genererad startmeny i filorder; Flytta upp / ner omordnar högnivåposterna och Spara tillämpar ordern.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13098"/>
+        <location filename="../src/MainWindow.cpp" line="13077"/>
         <source>Move the selected boot menu entry up; not applied until Save.</source>
         <translation>Flytta den valda startmenyn inmatning; inte tillämpas förrän Spara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13102"/>
-        <location filename="../src/MainWindow.cpp" line="13116"/>
-        <location filename="../src/MainWindow.cpp" line="13130"/>
-        <location filename="../src/MainWindow.cpp" line="13598"/>
+        <location filename="../src/MainWindow.cpp" line="13081"/>
+        <location filename="../src/MainWindow.cpp" line="13095"/>
+        <location filename="../src/MainWindow.cpp" line="13109"/>
+        <location filename="../src/MainWindow.cpp" line="13577"/>
         <source>Reorder is available for the GRUB boot menu only.</source>
         <translation>Reorder är endast tillgänglig för GRUB startmenyn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13106"/>
-        <location filename="../src/MainWindow.cpp" line="13120"/>
+        <location filename="../src/MainWindow.cpp" line="13085"/>
+        <location filename="../src/MainWindow.cpp" line="13099"/>
         <source>Nested entries move with their parent; select a top-level entry to reorder.</source>
         <translation>Nödvändiga poster flytta med sin förälder; välj en toppnivåpost för att ombesörja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13107"/>
+        <location filename="../src/MainWindow.cpp" line="13086"/>
         <source>The first boot menu entry is already at the top.</source>
         <translation>Den första startmenyn är redan högst upp.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13112"/>
+        <location filename="../src/MainWindow.cpp" line="13091"/>
         <source>Move the selected boot menu entry down; not applied until Save.</source>
         <translation>Flytta den valda startmenyn ingången; inte tillämpas förrän Spara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13121"/>
+        <location filename="../src/MainWindow.cpp" line="13100"/>
         <source>The last boot menu entry is already at the bottom.</source>
         <translation>Den sista startmenyn är redan på botten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13126"/>
+        <location filename="../src/MainWindow.cpp" line="13105"/>
         <source>Apply the boot menu reorder; the first entry becomes the default.</source>
         <translation>Applicera startmenyn omordnar; den första posten blir standard.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13131"/>
+        <location filename="../src/MainWindow.cpp" line="13110"/>
         <source>No pending boot menu reorder. Move rows first.</source>
         <translation>Ingen pågående boot meny reorder. Flytta rader först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13468"/>
+        <location filename="../src/MainWindow.cpp" line="13447"/>
         <source>firmware boot entry changes were incomplete after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>firmware boot entry förändringar var ofullständig efter en modifierande åtgärd. Regenerera diagnostik innan nästa reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13590"/>
+        <location filename="../src/MainWindow.cpp" line="13569"/>
         <source>Save boot menu order refused: %1</source>
         <translation>Spara boot meny order vägrade: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13594"/>
+        <location filename="../src/MainWindow.cpp" line="13573"/>
         <source>Save boot menu order unavailable</source>
         <translation>Spara boot meny order otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13603"/>
+        <location filename="../src/MainWindow.cpp" line="13582"/>
         <source>No pending boot menu reorder to save.</source>
         <translation>Ingen pågående boot meny omordnad att spara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13616"/>
+        <location filename="../src/MainWindow.cpp" line="13595"/>
         <source>Apply the boot menu reorder?</source>
         <translation>Applicera startmenyn omordnar?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13617"/>
-        <location filename="../src/MainWindow.cpp" line="13637"/>
+        <location filename="../src/MainWindow.cpp" line="13596"/>
+        <location filename="../src/MainWindow.cpp" line="13616"/>
         <source>Save boot menu order</source>
         <translation>Spara boot meny order</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13618"/>
+        <location filename="../src/MainWindow.cpp" line="13597"/>
         <source>%1 disk: %2
 Root: %3
 
@@ -7410,37 +7390,37 @@ Beställ startmenyn till:
 Den första posten blir start standard (på GRUB DEFAULT = sparade system den sparade standarden uppdateras till den; där firmware / UKI stövlar först, reorder styr GRUB menyn bara). Den verifierade hjälparen återkontrollerar menyn, skriver den och återställer den tidigare konfigurationen på någon felmatch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13620"/>
+        <location filename="../src/MainWindow.cpp" line="13599"/>
         <source>%1 (first)</source>
         <translation>%1 (först)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13627"/>
+        <location filename="../src/MainWindow.cpp" line="13606"/>
         <source>Starting privileged boot menu reorder on %1 (%2).</source>
         <translation>Starta privilegierad startmeny omordnad på %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13660"/>
+        <location filename="../src/MainWindow.cpp" line="13639"/>
         <source>Boot menu order saved.</source>
         <translation>Boot meny order sparad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13664"/>
+        <location filename="../src/MainWindow.cpp" line="13643"/>
         <source>Boot menu reorder failed: %1</source>
         <translation>Boot Menu Reorder misslyckades: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13668"/>
+        <location filename="../src/MainWindow.cpp" line="13647"/>
         <source>Boot menu order save failed.</source>
         <translation>Boot meny order spara misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13669"/>
+        <location filename="../src/MainWindow.cpp" line="13648"/>
         <source>Boot menu order save failed</source>
         <translation>Boot meny order spara misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13669"/>
+        <location filename="../src/MainWindow.cpp" line="13648"/>
         <source>The boot menu reorder failed:
 %1
 
@@ -7451,132 +7431,132 @@ Your reordered view was kept so you can retry. Full helper output is available i
 Din omordnade syn hölls så att du kan retry. Full helper output finns i Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14772"/>
-        <location filename="../src/MainWindow.cpp" line="14849"/>
+        <location filename="../src/MainWindow.cpp" line="14751"/>
+        <location filename="../src/MainWindow.cpp" line="14828"/>
         <source>Packages</source>
         <translation>Paket</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16734"/>
-        <location filename="../src/MainWindow.cpp" line="17041"/>
+        <location filename="../src/MainWindow.cpp" line="16707"/>
+        <location filename="../src/MainWindow.cpp" line="17014"/>
         <source>Authorization attempt: exit %1, class %2, first-popup %3</source>
         <translation>Auktoriseringsförsök: exit %1, klass %2, första-popup %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16773"/>
-        <location filename="../src/MainWindow.cpp" line="17089"/>
+        <location filename="../src/MainWindow.cpp" line="16746"/>
+        <location filename="../src/MainWindow.cpp" line="17062"/>
         <source>The administrator password was not accepted. Try again — the password prompt will reopen.</source>
         <translation>Administratörens lösenord accepterades inte. Försök igen - lösenordsprompten öppnas igen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16776"/>
-        <location filename="../src/MainWindow.cpp" line="17092"/>
+        <location filename="../src/MainWindow.cpp" line="16749"/>
+        <location filename="../src/MainWindow.cpp" line="17065"/>
         <source>The administrator authorization failed. Try again — press Authorize to reopen the password prompt.</source>
         <translation>Administratörstillståndet misslyckades. Försök igen - tryck på Auktorisera att öppna lösenordsprompten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16949"/>
+        <location filename="../src/MainWindow.cpp" line="16922"/>
         <source>In-app authorization agent registration failed: %1 (external-agent fallback)</source>
         <translation>In-app auktorisation agent registrering misslyckades: %1 (extern-agent fallback)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16955"/>
+        <location filename="../src/MainWindow.cpp" line="16928"/>
         <source>In-app authorization agent registered for process %1</source>
         <translation>In-app auktorisationsagent registrerad för process %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17390"/>
+        <location filename="../src/MainWindow.cpp" line="17363"/>
         <source>Administrator authorization</source>
         <translation>Administratörstillstånd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17409"/>
+        <location filename="../src/MainWindow.cpp" line="17382"/>
         <source>User: %1</source>
         <translation>Användare: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17453"/>
+        <location filename="../src/MainWindow.cpp" line="17426"/>
         <source>In-app authorization agent: the password dialog was dismissed — quiet outcome.</source>
         <translation>In-app-auktoriseringsagent: lösenordsdialogen avfärdades - tyst resultat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17470"/>
+        <location filename="../src/MainWindow.cpp" line="17443"/>
         <source>In-app authorization agent: the password was not accepted — one popup + one re-open.</source>
         <translation>In-app auktorisationsagent: lösenordet accepterades inte - en popup + en omöppning.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17476"/>
+        <location filename="../src/MainWindow.cpp" line="17449"/>
         <source>In-app authorization agent: initiateAuthentication for %1 (%2)</source>
         <translation>In-app auktorisationsagent: initieraAuthentication för %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17486"/>
+        <location filename="../src/MainWindow.cpp" line="17459"/>
         <source>Polkit agent: a foreign action (%1) was refused while the Boot Bitch authorization was pending.</source>
         <translation>Polkit agent: en utländsk åtgärd (%1) vägrades medan Boot Bitch-tillståndet väntades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17990"/>
+        <location filename="../src/MainWindow.cpp" line="17963"/>
         <source>%1 stage(s) reported changes before the stop; those changes are applied and the affected diagnostics were regenerated</source>
         <translation>%1-steg (er) rapporterade förändringar före stoppet; dessa förändringar tillämpas och den drabbade diagnostiken regenererades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20140"/>
+        <location filename="../src/MainWindow.cpp" line="20113"/>
         <source>A privileged operation (a snapshot load or the diagnostics regeneration) is still running; the button re-enables when it completes.</source>
         <translation>En privilegierad operation (en snapshot-belastning eller diagnostikregenerering) körs fortfarande; knappen aktiveras när den slutförs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20439"/>
+        <location filename="../src/MainWindow.cpp" line="20412"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the running host after the confirmation prompt.</source>
         <translation>Skapa en enda typ &quot;Boot Bitch manuell ögonblicksbild&quot; på den löpande värden efter bekräftelsen omedelbar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20440"/>
+        <location filename="../src/MainWindow.cpp" line="20413"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target after the confirmation prompt.</source>
         <translation>Skapa en enda typ &quot;Boot Bitch manuell ögonblicksbild&quot; på reparationsmålet efter bekräftelseprompten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20368"/>
-        <location filename="../src/MainWindow.cpp" line="20488"/>
+        <location filename="../src/MainWindow.cpp" line="20341"/>
+        <location filename="../src/MainWindow.cpp" line="20461"/>
         <source>Rollback undo points are recovery artifacts and cannot be deleted.</source>
         <translation>Rollback undo poäng är återställning artefakter och kan inte raderas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20489"/>
+        <location filename="../src/MainWindow.cpp" line="20462"/>
         <source>Select one or more snapshots first.</source>
         <translation>Välj en eller flera ögonblicksbilder först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20497"/>
+        <location filename="../src/MainWindow.cpp" line="20470"/>
         <source>Delete %1 snapshot(s)…</source>
         <translation>Ta bort %1 ögonblicksbild(s)…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20912"/>
+        <location filename="../src/MainWindow.cpp" line="20885"/>
         <source>Snapshot inventory failed: %1</source>
         <translation>Snapshot inventering misslyckades: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20920"/>
+        <location filename="../src/MainWindow.cpp" line="20893"/>
         <source>Btrfs snapshot inventory failed: %1</source>
         <translation>btrfs snapshot inventering misslyckades: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21143"/>
+        <location filename="../src/MainWindow.cpp" line="21109"/>
         <source>Resolve the staged target rollback state</source>
         <translation>Lös det förberedda målet rollback state</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21184"/>
+        <location filename="../src/MainWindow.cpp" line="21150"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
         <translation>Re-resolved den förberedda reparationsmålsrullningen för %1: snapshot %2 förbereds som nästa rot och den bevarade ångpunkten är %3. Den förberedda bannern och Cancel återställs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21696"/>
+        <location filename="../src/MainWindow.cpp" line="21582"/>
         <source>The automatic inspection of snapshot %1 did not complete; choose Inspect Selected to retry.</source>
         <translation>Den automatiska inspektionen av snapshot %1 slutfördes inte; välj Inspekt vald för att retry.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22047"/>
+        <location filename="../src/MainWindow.cpp" line="21910"/>
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7585,7 +7565,7 @@ Review the Logs for the outcome.</source>
 Granska Logs för resultatet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23098"/>
+        <location filename="../src/MainWindow.cpp" line="22947"/>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7594,393 +7574,391 @@ Review the Logs for the outcome.</source>
 Granska Logs för resultatet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23435"/>
+        <location filename="../src/MainWindow.cpp" line="23290"/>
         <source>The new snapshot could not be identified in the reloaded inventory; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Den nya ögonblicksbilden kunde inte identifieras i det omladdade lagret; välj den i snapshot-listan och välj Inspect Selected.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23436"/>
+        <location filename="../src/MainWindow.cpp" line="23291"/>
         <source>The automatic inspection of the new snapshot did not complete; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Den automatiska inspektionen av den nya ögonblicksbilden slutfördes inte; välj den i snapshot-listan och välj Inspect Selected.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22002"/>
+        <location filename="../src/MainWindow.cpp" line="21865"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
         <translation>Snapshot %1 är redan förberedd för rollback - ingen åtgärd eller förändring är nödvändig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22016"/>
+        <location filename="../src/MainWindow.cpp" line="21879"/>
         <source>Snapshot rollback</source>
         <translation>Snapshot-återställning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22020"/>
+        <location filename="../src/MainWindow.cpp" line="21883"/>
         <source>The transactional rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>Den transaktionella rullningsplanen förbereds. Planen visas nedan; bekräftelseprompten besvaras i detta fönster innan något ändras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22045"/>
+        <location filename="../src/MainWindow.cpp" line="21908"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
         <translation>Rullback preflight misslyckades; inga måldata ändrades. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22144"/>
+        <location filename="../src/MainWindow.cpp" line="22007"/>
         <source>Snapshot %1 rollback was declined at the confirmation prompt; no target data was changed.</source>
         <translation>Snapshot %1 rollback avböjdes vid bekräftelseprompten; inga måldata ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22146"/>
+        <location filename="../src/MainWindow.cpp" line="22009"/>
         <source>Snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Snapshot rollback hoppade över - bekräftelsen avböjdes eller gick ut; inga förändringar gjordes. Stäng detta fönster för att fortsätta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22184"/>
+        <location filename="../src/MainWindow.cpp" line="22047"/>
         <source>Snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Snapshot %1-rullningen stoppades på din begäran efter att mutationsavsikten sattes; den drabbade cachade diagnostiken var ogiltig och snapshot-inventeringen rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22187"/>
+        <location filename="../src/MainWindow.cpp" line="22050"/>
         <source>Snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot %1 rollback avbröts innan någon förändring; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22191"/>
+        <location filename="../src/MainWindow.cpp" line="22054"/>
         <source>Snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>Snapshot rollback inställd. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22193"/>
+        <location filename="../src/MainWindow.cpp" line="22056"/>
         <source>Snapshot rollback stopped at your request.</source>
         <translation>Snapshot rollback stannade på din begäran.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22194"/>
+        <location filename="../src/MainWindow.cpp" line="22057"/>
         <source>Snapshot rollback cancelled</source>
         <translation>Snapshot rollback avbruten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22196"/>
+        <location filename="../src/MainWindow.cpp" line="22059"/>
         <source>The snapshot rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Snapshot-rullningen stoppades på din begäran efter mutationen började; den drabbade cachade diagnostiken var ogiltig och kommer att regenereras automatiskt. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22197"/>
+        <location filename="../src/MainWindow.cpp" line="22060"/>
         <source>The snapshot rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>Snapshot-rullningen stoppades på din begäran innan någon förändring gjordes. Ingenting modifierades; snapshot inventeringen och den cachade diagnostiken förblir giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22227"/>
+        <location filename="../src/MainWindow.cpp" line="22090"/>
         <source>The snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Snapshot-rullningen slutfördes inte framgångsrikt. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22610"/>
-        <location filename="../src/MainWindow.cpp" line="22653"/>
+        <location filename="../src/MainWindow.cpp" line="22459"/>
+        <location filename="../src/MainWindow.cpp" line="22502"/>
         <source>A manual snapshot can be created on the running host after the confirmation.</source>
         <translation>En manuell ögonblicksbild kan skapas på den löpande värden efter bekräftelsen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22611"/>
-        <location filename="../src/MainWindow.cpp" line="22654"/>
+        <location filename="../src/MainWindow.cpp" line="22460"/>
+        <location filename="../src/MainWindow.cpp" line="22503"/>
         <source>A manual snapshot can be created on the repair target after the confirmation.</source>
         <translation>En manuell ögonblicksbild kan skapas på reparationsmålet efter bekräftelsen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22670"/>
+        <location filename="../src/MainWindow.cpp" line="22519"/>
         <source>Running-host snapshot creation is unavailable.</source>
         <translation>Running-host snapshot skapelse är otillgänglig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22671"/>
+        <location filename="../src/MainWindow.cpp" line="22520"/>
         <source>Snapshot creation is unavailable for the selected target.</source>
         <translation>Snapshot skapelse är inte tillgänglig för det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23067"/>
+        <location filename="../src/MainWindow.cpp" line="22916"/>
         <source>Running-host snapshot rollback</source>
         <translation>Återställning av ögonblicksbild på den körande värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23071"/>
+        <location filename="../src/MainWindow.cpp" line="22920"/>
         <source>The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>Den löpande rollback-planen förbereds. Planen visas nedan; bekräftelseprompten besvaras i detta fönster innan något ändras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23096"/>
+        <location filename="../src/MainWindow.cpp" line="22945"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
         <translation>Den löpande rollback preflight misslyckades; ingen värddata ändrades. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23170"/>
+        <location filename="../src/MainWindow.cpp" line="23019"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
         <translation>Running-host rollback förberedd. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23194"/>
+        <location filename="../src/MainWindow.cpp" line="23049"/>
         <source>Running-host snapshot %1 rollback was declined at the confirmation prompt; no host data was changed.</source>
         <translation>Running-host snapshot %1 rollback avböjdes vid bekräftelseprompten; ingen värddata ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23196"/>
+        <location filename="../src/MainWindow.cpp" line="23051"/>
         <source>Running-host rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Running-host rollback hoppade över - bekräftelsen avböjdes eller löpte ut; inga förändringar gjordes. Stäng detta fönster för att fortsätta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23234"/>
+        <location filename="../src/MainWindow.cpp" line="23089"/>
         <source>Running-host snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached host diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Running-host snapshot %1 rollback stoppades på din begäran efter mutationsintentet sattes; den drabbade cachade värddiagnostiken var ogiltig och snapshot inventeringen rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23237"/>
+        <location filename="../src/MainWindow.cpp" line="23092"/>
         <source>Running-host snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Running-host snapshot %1 rollback avbröts innan någon förändring; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23241"/>
+        <location filename="../src/MainWindow.cpp" line="23096"/>
         <source>Running-host rollback cancelled. Review the output, then close this window.</source>
         <translation>Running-host rollback avbryts. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23243"/>
+        <location filename="../src/MainWindow.cpp" line="23098"/>
         <source>Running-host rollback stopped at your request.</source>
         <translation>Running-host rollback stannade på din begäran.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23244"/>
+        <location filename="../src/MainWindow.cpp" line="23099"/>
         <source>Running-host rollback cancelled</source>
         <translation>Running-host rollback inställd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23246"/>
+        <location filename="../src/MainWindow.cpp" line="23101"/>
         <source>The running-host rollback was stopped at your request after the mutation began; the affected cached host diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Den löpande rollbacken stoppades på din begäran efter mutationen började; den drabbade cachade värddiagnostiken ogiltigförklarades och kommer att regenereras automatiskt. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23247"/>
+        <location filename="../src/MainWindow.cpp" line="23102"/>
         <source>The running-host rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached host diagnostics remain valid.</source>
         <translation>Den löpande rollbacken stoppades på din begäran innan någon förändring gjordes. Ingenting modifierades; snapshot inventeringen och den cachade värddiagnostiken förblir giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23278"/>
+        <location filename="../src/MainWindow.cpp" line="23133"/>
         <source>The running-host rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Den löpande rollbacken slutfördes inte framgångsrikt. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23304"/>
-        <location filename="../src/MainWindow.cpp" line="23309"/>
+        <location filename="../src/MainWindow.cpp" line="23159"/>
+        <location filename="../src/MainWindow.cpp" line="23164"/>
         <source>Snapshot creation unavailable</source>
         <translation>Snapshot skapelse otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23319"/>
+        <location filename="../src/MainWindow.cpp" line="23174"/>
         <source>Creating a manual snapshot on the running host</source>
         <translation>Skapa en manuell ögonblicksbild på den löpande värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23322"/>
+        <location filename="../src/MainWindow.cpp" line="23177"/>
         <source>Creating a manual snapshot on the repair target</source>
         <translation>Skapa en manuell ögonblicksbild på reparationsmålet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23329"/>
+        <location filename="../src/MainWindow.cpp" line="23184"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the running host %1 (%2).</source>
         <translation>Skapa en enda typ &quot;Boot Bitch manuell ögonblicksbild&quot; på den löpande värden %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23334"/>
+        <location filename="../src/MainWindow.cpp" line="23189"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target %1 (%2).</source>
         <translation>Skapa en enda typ &quot;Boot Bitch manuell ögonblicksbild&quot; på reparationsmålet %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23346"/>
+        <location filename="../src/MainWindow.cpp" line="23201"/>
         <source>Create a manual snapshot on the running host</source>
         <translation>Skapa en manuell ögonblicksbild på den löpande värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23349"/>
+        <location filename="../src/MainWindow.cpp" line="23204"/>
         <source>Create a manual snapshot on the repair target</source>
         <translation>Skapa en manuell ögonblicksbild på reparationsmålet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23454"/>
+        <location filename="../src/MainWindow.cpp" line="23309"/>
         <source>The manual snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Den manuella ögonblicksbild skapelsen avböjdes vid bekräftelsen omedelbar; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23513"/>
+        <location filename="../src/MainWindow.cpp" line="23368"/>
         <source>The manual snapshot creation failed.</source>
         <translation>Den manuella ögonblicksbild skapandet misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23515"/>
+        <location filename="../src/MainWindow.cpp" line="23370"/>
         <source>Snapshot creation failed</source>
         <translation>Snapshot skapelse misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24458"/>
-        <location filename="../src/MainWindow.cpp" line="24460"/>
+        <location filename="../src/MainWindow.cpp" line="24257"/>
         <source>Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Förberedd /home-återställning redan återställd — den aktiva /home är åter det kanoniska /home-subvolymen, inget väntar. Avbryt rensar denna inaktuella påminnelse.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24454"/>
-        <location filename="../src/MainWindow.cpp" line="24463"/>
+        <location filename="../src/MainWindow.cpp" line="24260"/>
         <source>the rolled-back /home snapshot</source>
         <translation>den återställda /home-ögonblicksbilden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24456"/>
-        <location filename="../src/MainWindow.cpp" line="24465"/>
+        <location filename="../src/MainWindow.cpp" line="24262"/>
         <source>Home snapshot rollback staged — %1 takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
         <translation>Förberedd /home-ögonblicksbild-återställning — %1 träder i kraft vid nästa omstart (den tidigare /home-subvolymen behålls som ångringspunkt).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24584"/>
+        <location filename="../src/MainWindow.cpp" line="24391"/>
         <source>The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared.</source>
         <translation>Den uppfriskande run-host snapshot bevisar den förberedda rollbacken var redan omvänd; den föråldrade omstart påminnelse och dess banner rensades.</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="24403"/>
         <source>The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the stale home-rollback reminder, its banner and its staged record were cleared.</source>
-        <translation type="vanished">Den uppfriskande run-host snapshot bevisar den förberedda home rollbacken var redan omvänd; den föråldrade home-rollback påminnelse, dess banner och dess förberedda rekord rensades.</translation>
+        <translation>Den uppfriskande run-host snapshot bevisar den förberedda home rollbacken var redan omvänd; den föråldrade home-rollback påminnelse, dess banner och dess förberedda rekord rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25323"/>
+        <location filename="../src/MainWindow.cpp" line="25100"/>
         <source>No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared.</source>
         <translation>Ingen förberedd spring-host /home rollback upptäcktes; ingenting ändrades, och den föråldrade hem-rullning påminnelse och dess banner rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25397"/>
+        <location filename="../src/MainWindow.cpp" line="25174"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared.</source>
         <translation>Inget förberedd reparationsmål /home-rullning upptäcktes; ingenting ändrades, och föråldrad home-rollback banner rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26851"/>
+        <location filename="../src/MainWindow.cpp" line="26628"/>
         <source>Installed</source>
         <translation>Installerad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27233"/>
-        <location filename="../src/MainWindow.cpp" line="27275"/>
+        <location filename="../src/MainWindow.cpp" line="27010"/>
+        <location filename="../src/MainWindow.cpp" line="27052"/>
         <source>Enable snapshot configuration</source>
         <translation>Aktivera snapshot konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27237"/>
+        <location filename="../src/MainWindow.cpp" line="27014"/>
         <source>Enable snapshot configuration on the running host</source>
         <translation>Aktivera snapshot konfiguration på den löpande värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27248"/>
-        <location filename="../src/MainWindow.cpp" line="27259"/>
-        <location filename="../src/MainWindow.cpp" line="27290"/>
-        <location filename="../src/MainWindow.cpp" line="27301"/>
+        <location filename="../src/MainWindow.cpp" line="27025"/>
+        <location filename="../src/MainWindow.cpp" line="27036"/>
+        <location filename="../src/MainWindow.cpp" line="27067"/>
+        <location filename="../src/MainWindow.cpp" line="27078"/>
         <source>Enable snapshot configuration output
 %1</source>
         <translation>Aktivera snapshot konfiguration output
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27250"/>
-        <location filename="../src/MainWindow.cpp" line="27292"/>
+        <location filename="../src/MainWindow.cpp" line="27027"/>
+        <location filename="../src/MainWindow.cpp" line="27069"/>
         <source>Enable snapshot configuration failed</source>
         <translation>Aktivera snapshot konfiguration misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27251"/>
-        <location filename="../src/MainWindow.cpp" line="27293"/>
+        <location filename="../src/MainWindow.cpp" line="27028"/>
+        <location filename="../src/MainWindow.cpp" line="27070"/>
         <source>The guarded snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Den skyddade ögonblicksbilden konfiguration skapande misslyckades. Granska den fångade hjälparutgången i Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27279"/>
+        <location filename="../src/MainWindow.cpp" line="27056"/>
         <source>Enable snapshot configuration for the repair target</source>
         <translation>Aktivera ögonblicksbildkonfiguration för reparationsmålet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27337"/>
+        <location filename="../src/MainWindow.cpp" line="27114"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>Snapshot-konfigurationen avböjdes; ingenting ändrades på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27338"/>
+        <location filename="../src/MainWindow.cpp" line="27115"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>Snapshotkonfigurationen avböjdes; ingenting ändrades i reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27344"/>
+        <location filename="../src/MainWindow.cpp" line="27121"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snappers rotkonfiguration finns redan på den löpande värden; inga ändringar gjordes. Kapacitetsbeviset är återprobed så Boot-funktionernas rad speglar det nuvarande tillståndet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27345"/>
+        <location filename="../src/MainWindow.cpp" line="27122"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snappers rotkonfiguration finns redan i reparationsmålet; inga ändringar gjordes. Kapacitetsbeviset är återprobed så Boot-funktionernas rad speglar det nuvarande tillståndet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27528"/>
-        <location filename="../src/MainWindow.cpp" line="27537"/>
+        <location filename="../src/MainWindow.cpp" line="27305"/>
+        <location filename="../src/MainWindow.cpp" line="27314"/>
         <source>Enable</source>
         <translation>Aktivera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29382"/>
+        <location filename="../src/MainWindow.cpp" line="29105"/>
         <source>GRUB EFI tooling</source>
         <translation>GRUB EFI verktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29384"/>
+        <location filename="../src/MainWindow.cpp" line="29107"/>
         <source>TUXEDO UKI builder</source>
         <translation>TUXEDO UKI byggare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29386"/>
-        <location filename="../src/MainWindow.cpp" line="29404"/>
+        <location filename="../src/MainWindow.cpp" line="29109"/>
+        <location filename="../src/MainWindow.cpp" line="29127"/>
         <source>GRUB installation tooling</source>
         <translation>GRUB installationsverktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29388"/>
-        <location filename="../src/MainWindow.cpp" line="29408"/>
+        <location filename="../src/MainWindow.cpp" line="29111"/>
+        <location filename="../src/MainWindow.cpp" line="29131"/>
         <source>GRUB configuration tooling</source>
         <translation>GRUB konfigurationsverktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29396"/>
+        <location filename="../src/MainWindow.cpp" line="29119"/>
         <source>mkinitfs</source>
         <translation>mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29398"/>
+        <location filename="../src/MainWindow.cpp" line="29121"/>
         <source>mkinitcpio</source>
         <translation>mkinitcpio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29400"/>
+        <location filename="../src/MainWindow.cpp" line="29123"/>
         <source>dracut</source>
         <translation>dracut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29402"/>
+        <location filename="../src/MainWindow.cpp" line="29125"/>
         <source>initramfs-tools</source>
         <translation>Initramfs-verktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29406"/>
+        <location filename="../src/MainWindow.cpp" line="29129"/>
         <source>boot-stack prerequisite</source>
         <translation>Boot-stack förutsättning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29439"/>
+        <location filename="../src/MainWindow.cpp" line="29162"/>
         <source>Missing %1: install the matching package(s) %2 from the Boot capabilities table.</source>
         <translation>Saknar %1: installera matchningspaketet (s) %2 från tabellen Boot kapacitet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29446"/>
+        <location filename="../src/MainWindow.cpp" line="29169"/>
         <source>Missing %1: install the matching package from the Boot capabilities table.</source>
         <translation>Saknar %1: installera matchningspaketet från tabellen Boot kapacitet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30310"/>
+        <location filename="../src/MainWindow.cpp" line="30033"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
         <translation>- Planen stoppades på din begäran; de stadier som rapporterade ändringar innan stoppet förblir tillämpad.</translation>
     </message>
@@ -7989,12 +7967,12 @@ Granska Logs för resultatet.</translation>
         <translation type="vanished">Gå en evidensdriven session för att reparera den grafiska inloggningen: återställ standardinloggningshanteraren (härledd från de installerade paketens bevis, aldrig en hårdkodad karta) eller byt till en annan hanterare bakom en bekräftelse som namnger bytet, varje steg omverifieras här. Om uppstarten förväntar sig en diskupplåsningsprompt repareras konsolrouten så att prompten förblir synlig; hjälparen startar aldrig själv en grafisk session.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37728"/>
+        <location filename="../src/MainWindow.cpp" line="37445"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>Upptäckt backend GDM (Fedora-namngivning): konfiguration i /etc/gdm/custom.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37731"/>
+        <location filename="../src/MainWindow.cpp" line="37448"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>Upptäckt backend GDM3: konfiguration i /etc/gdm3/daemon.conf.</translation>
     </message>
@@ -8003,52 +7981,52 @@ Granska Logs för resultatet.</translation>
         <translation type="vanished">Med OpenRC återställs standard-runlevel-symlänken utan att hanteraren startas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37756"/>
+        <location filename="../src/MainWindow.cpp" line="37473"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Gå en evidensdriven interaktiv session för att reparera GPU-drivrutinen; menyn anpassar sig till diagnostiska bevis, varje bevakat steg åter verifieras i detta fönster innan nästa alternativ, och en en-start nomodeset fallback håller en konsol nåbar på en trasig förare.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37766"/>
+        <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>Gå en evidensdriven interaktiv session för att reparera tangentbord, mus och touchpad ingång; menyn anpassar sig till diagnostiska bevis, varje åtgärd åter verifieras i detta fönster före nästa alternativ, och de skyddade stegen täcker drivrutiner, moduler, firmware, svartlistor, HID nedgången och initramfs tangentbord moduler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37777"/>
+        <location filename="../src/MainWindow.cpp" line="37494"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>Gå en evidensdriven interaktiv session för att reparera nätverksstacken; menyn anpassar sig till diagnostiska bevis, varje åtgärd är omverifierad i detta fönster före nästa alternativ, och de skyddade stegen täcker förare, moduler, firmware, svartlistor, initramfs NIC-moduler, adressering, rutter och DNS. Live-anslutningsförändringar rör aldrig gränssnittet som håller standardrutten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37799"/>
+        <location filename="../src/MainWindow.cpp" line="37516"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>Reparera startvägen med den upptäckta backends bevakade installationsprogram eller leverantörsbyggare: en verifierad standardladdarpost återställs, och de övriga ESP-enheternas fastvaruposter och BootOrder bevaras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37802"/>
+        <location filename="../src/MainWindow.cpp" line="37519"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>Leverantörs-UKI (t.ex. TUXEDO TUX.EFI-byggaren): ombyggd eller omregistrerad via sin officiella byggare.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37805"/>
+        <location filename="../src/MainWindow.cpp" line="37522"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS: reparerar startkoden i en BIOS-layout och lämnar /boot/grub2/grub.cfg och BLS-posterna intakta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37808"/>
+        <location filename="../src/MainWindow.cpp" line="37525"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux: repareras via sin konfiguration och startkod, aldrig via EFI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37811"/>
+        <location filename="../src/MainWindow.cpp" line="37528"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI: en skyddad grub-install på den validerade ESP-en, som återställer en verifierad leverantörsladdarpost om installationsprogrammet bara skriver filer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37816"/>
+        <location filename="../src/MainWindow.cpp" line="37533"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>En misslyckad installation återställer ESP-säkerhetskopian; orelaterade poster på andra diskar tas aldrig bort.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37848"/>
+        <location filename="../src/MainWindow.cpp" line="37565"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>Kontrollera den körvärd eller valda reparationssystemets rot, / start, ESP och /home-filsystemen först och sedan reparera bara de enheter som rapporterade fel med deras upptäckta inhemska kontrollverktyg, rapporterade varje resultat tillbaka i det här fönstret. Offline reparation vägrar fortfarande monterade filsystem, den löpande värd roten repareras aldrig offline, och ostödda filsystem rapporteras snarare än gissade om.</translation>
     </message>
@@ -8065,27 +8043,27 @@ Granska Logs för resultatet.</translation>
         <translation type="vanished">Gå igenom den saknade hemreparationen med rättsmedicinska bevis på skärmen: varje konto vars hemkatalog saknas återskapas från omfattningens skelettmall med rätt ägande, eller återhämtat sig från en beprövad säkerhetskopieringskälla (ett hem ögonblicksbild eller rullningen ångpunkt) när man existerar. Ingenting skapas eller kopieras tills du bekräftar den exakta förändringen, och en Boot Bitch-rullning som framgår av orsaksvägarna till hemrullningen istället för en blind re-create.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37890"/>
+        <location filename="../src/MainWindow.cpp" line="37607"/>
         <source>Repair Missing Homes</source>
         <translation>Reparera saknade hem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38029"/>
+        <location filename="../src/MainWindow.cpp" line="37746"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>Gå igenom återskapa eller återställa de saknade användarhemmen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39497"/>
+        <location filename="../src/MainWindow.cpp" line="39214"/>
         <source>Reboot required</source>
         <translation>Reboot krävs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39498"/>
+        <location filename="../src/MainWindow.cpp" line="39215"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>Reboot krävs för den färdiga förändringen att träda i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39499"/>
+        <location filename="../src/MainWindow.cpp" line="39216"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8098,41 +8076,41 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Använd Starta om nu för att starta om omedelbart, eller Senare för att fortsätta arbeta och starta om manuellt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39879"/>
+        <location filename="../src/MainWindow.cpp" line="39596"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>Användarkonton reparation vägrade: kör %1 diagnostik först (ingen cachad miljö bevis).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39881"/>
+        <location filename="../src/MainWindow.cpp" line="39598"/>
         <source>User accounts repair unavailable</source>
         <translation>Användarkonton reparerar otillgängliga</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39881"/>
+        <location filename="../src/MainWindow.cpp" line="39598"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>Kör %1-diagnostiken innan du startar användarkonton reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40047"/>
+        <location filename="../src/MainWindow.cpp" line="39764"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Full Repair plan färdig med misslyckanden. Granska resultaten per steg (%1) i Logs, stäng sedan det här fönstret.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40049"/>
+        <location filename="../src/MainWindow.cpp" line="39766"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Full Repair plan färdig. Granska resultaten per steg (%1) i Logs, stäng sedan det här fönstret.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6759"/>
-        <location filename="../src/MainWindow.cpp" line="6867"/>
-        <location filename="../src/MainWindow.cpp" line="8532"/>
-        <location filename="../src/MainWindow.cpp" line="8879"/>
-        <location filename="../src/MainWindow.cpp" line="10124"/>
-        <location filename="../src/MainWindow.cpp" line="10840"/>
-        <location filename="../src/MainWindow.cpp" line="10892"/>
-        <location filename="../src/MainWindow.cpp" line="13951"/>
-        <location filename="../src/MainWindow.cpp" line="17427"/>
-        <location filename="../src/MainWindow.cpp" line="19304"/>
+        <location filename="../src/MainWindow.cpp" line="6749"/>
+        <location filename="../src/MainWindow.cpp" line="6857"/>
+        <location filename="../src/MainWindow.cpp" line="8522"/>
+        <location filename="../src/MainWindow.cpp" line="8869"/>
+        <location filename="../src/MainWindow.cpp" line="10103"/>
+        <location filename="../src/MainWindow.cpp" line="10819"/>
+        <location filename="../src/MainWindow.cpp" line="10871"/>
+        <location filename="../src/MainWindow.cpp" line="13930"/>
+        <location filename="../src/MainWindow.cpp" line="17400"/>
+        <location filename="../src/MainWindow.cpp" line="19277"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
@@ -8152,783 +8130,768 @@ Använd Starta om nu för att starta om omedelbart, eller Senare för att forts�
         <translation>Varje kandidatförarmodul är redan laddad på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8539"/>
+        <location filename="../src/MainWindow.cpp" line="8529"/>
         <source>Stop the running operation.</source>
         <translation>Stoppa driften.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8769"/>
-        <location filename="../src/MainWindow.cpp" line="36944"/>
-        <location filename="../src/MainWindow.cpp" line="40459"/>
+        <location filename="../src/MainWindow.cpp" line="8759"/>
+        <location filename="../src/MainWindow.cpp" line="36661"/>
+        <location filename="../src/MainWindow.cpp" line="40176"/>
         <source>Repair file system errors</source>
         <translation>Reparera filsystem fel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8779"/>
+        <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
         <translation>Den lätta kontrollen hittade filsystemfel i %1. Välj enheterna för att reparera och läget att använda. Varje reparation körs separat efter att hjälparen upprepar omfattningen, monterings-och verktygspreflights.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8792"/>
-        <location filename="../src/MainWindow.cpp" line="10389"/>
-        <location filename="../src/MainWindow.cpp" line="10390"/>
+        <location filename="../src/MainWindow.cpp" line="8782"/>
+        <location filename="../src/MainWindow.cpp" line="10368"/>
+        <location filename="../src/MainWindow.cpp" line="10369"/>
         <source>Repair</source>
         <translation>Reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8792"/>
-        <location filename="../src/MainWindow.cpp" line="9860"/>
+        <location filename="../src/MainWindow.cpp" line="8782"/>
+        <location filename="../src/MainWindow.cpp" line="9839"/>
         <source>Device</source>
         <translation>Enhet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8793"/>
+        <location filename="../src/MainWindow.cpp" line="8783"/>
         <source>File system</source>
         <translation>Filsystem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8793"/>
+        <location filename="../src/MainWindow.cpp" line="8783"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8794"/>
+        <location filename="../src/MainWindow.cpp" line="8784"/>
         <source>Issue summary</source>
         <translation>Issue sammanfattning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9224"/>
+        <location filename="../src/MainWindow.cpp" line="9214"/>
         <source>Select and inspect the protected host and repair targets.</source>
         <translation>Välj och kontrollera de skyddade värd-och reparationsmålen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9225"/>
+        <location filename="../src/MainWindow.cpp" line="9215"/>
         <source>Run read-only diagnostics for the current scope.</source>
         <translation>Kör lätt diagnostik för det aktuella omfattningen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9226"/>
-        <location filename="../src/MainWindow.cpp" line="23027"/>
+        <location filename="../src/MainWindow.cpp" line="9216"/>
+        <location filename="../src/MainWindow.cpp" line="22876"/>
         <source>Manage UEFI firmware boot entries and view the boot menu.</source>
         <translation>Hantera UEFI firmware startposter och se startmenyn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9227"/>
+        <location filename="../src/MainWindow.cpp" line="9217"/>
         <source>Run guarded repair tools and the Full Repair plan.</source>
         <translation>Kör bevakade reparationsverktyg och hela reparationsplanen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9228"/>
-        <location filename="../src/MainWindow.cpp" line="23030"/>
+        <location filename="../src/MainWindow.cpp" line="9218"/>
+        <location filename="../src/MainWindow.cpp" line="22879"/>
         <source>Inspect and roll back Btrfs root snapshots.</source>
         <translation>Inspektera och rulla tillbaka Btrfs root snapshots.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9230"/>
+        <location filename="../src/MainWindow.cpp" line="9220"/>
         <source>Copy files between the host and the repair system.</source>
         <translation>Kopiera filer mellan värd och reparationssystemet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9231"/>
+        <location filename="../src/MainWindow.cpp" line="9221"/>
         <source>Review the session log and diagnostic history.</source>
         <translation>Granska sessionsloggen och diagnostikhistorien.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9232"/>
+        <location filename="../src/MainWindow.cpp" line="9222"/>
         <source>Configure the Full Repair plan and preferences.</source>
         <translation>Konfigurera Full Repair plan och preferenser.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9368"/>
+        <location filename="../src/MainWindow.cpp" line="9347"/>
         <source>Boot Bitch %1 started in guarded repair mode.</source>
         <translation>Boot Bitch %1 startade i bevakat reparationsläge.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9664"/>
+        <location filename="../src/MainWindow.cpp" line="9643"/>
         <source>Administrator authorization session was explicitly locked by the user. Boot Bitch-owned temporary mounts were already released after each request and any Boot Bitch-owned LUKS mapper was asked to close.</source>
         <translation>Administratörens auktoriseringssession låstes uttryckligen av användaren. Tillfälliga monteringar som ägs av Boot Bitch frigavs redan efter varje begäran, och alla LUKS-mappare som ägs av Boot Bitch ombads att stänga.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9927"/>
-        <location filename="../src/MainWindow.cpp" line="17523"/>
+        <location filename="../src/MainWindow.cpp" line="9906"/>
+        <location filename="../src/MainWindow.cpp" line="17496"/>
         <source>Authorization deferred; press Authorize.</source>
         <translation>auktorisation uppskjuten; tryck på auktorisera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10127"/>
+        <location filename="../src/MainWindow.cpp" line="10106"/>
         <source>Stop the running diagnostic.</source>
         <translation>Sluta köra diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10142"/>
+        <location filename="../src/MainWindow.cpp" line="10121"/>
         <source>Select a target configuration file to inspect or edit.</source>
         <translation>Välj en målkonfigurationsfil för att kontrollera eller redigera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10149"/>
+        <location filename="../src/MainWindow.cpp" line="10128"/>
         <source>Edit Target File</source>
         <translation>Redigera målfil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10473"/>
+        <location filename="../src/MainWindow.cpp" line="10452"/>
         <source>Configure Plan</source>
         <translation>Konfigurera plan</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10486"/>
-        <location filename="../src/MainWindow.cpp" line="10667"/>
+        <location filename="../src/MainWindow.cpp" line="10465"/>
+        <location filename="../src/MainWindow.cpp" line="10646"/>
         <source>Select a repair drive, or enter Host Maintenance.</source>
         <translation>Välj en reparationsenhet eller ange värdunderhåll.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10606"/>
-        <location filename="../src/MainWindow.cpp" line="37752"/>
-        <location filename="../src/MainWindow.cpp" line="39784"/>
+        <location filename="../src/MainWindow.cpp" line="10585"/>
+        <location filename="../src/MainWindow.cpp" line="37469"/>
+        <location filename="../src/MainWindow.cpp" line="39501"/>
         <source>GPU driver repair</source>
         <translation>GPU förare reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10607"/>
-        <location filename="../src/MainWindow.cpp" line="37762"/>
-        <location filename="../src/MainWindow.cpp" line="39810"/>
+        <location filename="../src/MainWindow.cpp" line="10586"/>
+        <location filename="../src/MainWindow.cpp" line="37479"/>
+        <location filename="../src/MainWindow.cpp" line="39527"/>
         <source>Input device repair</source>
         <translation>Input enhet reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10609"/>
-        <location filename="../src/MainWindow.cpp" line="37772"/>
-        <location filename="../src/MainWindow.cpp" line="39833"/>
+        <location filename="../src/MainWindow.cpp" line="10588"/>
+        <location filename="../src/MainWindow.cpp" line="37489"/>
+        <location filename="../src/MainWindow.cpp" line="39550"/>
         <source>Network / connectivity repair</source>
         <translation>Nätverk / anslutningsreparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12193"/>
+        <location filename="../src/MainWindow.cpp" line="12172"/>
         <source>Boot entries refresh refused: %1</source>
         <translation>Boot poster uppdaterade vägrade: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12233"/>
+        <location filename="../src/MainWindow.cpp" line="12212"/>
         <source>Loading %1 UEFI firmware boot entries read-only for %2 (%3).</source>
         <translation>Ladda %1 UEFI firmware start poster lätt för %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12234"/>
-        <location filename="../src/MainWindow.cpp" line="12327"/>
-        <location filename="../src/MainWindow.cpp" line="12366"/>
-        <location filename="../src/MainWindow.cpp" line="12548"/>
-        <location filename="../src/MainWindow.cpp" line="28154"/>
-        <location filename="../src/MainWindow.cpp" line="28166"/>
+        <location filename="../src/MainWindow.cpp" line="12213"/>
+        <location filename="../src/MainWindow.cpp" line="12306"/>
+        <location filename="../src/MainWindow.cpp" line="12345"/>
+        <location filename="../src/MainWindow.cpp" line="12527"/>
+        <location filename="../src/MainWindow.cpp" line="27931"/>
+        <location filename="../src/MainWindow.cpp" line="27943"/>
         <source>running-host</source>
         <translation>running-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12234"/>
-        <location filename="../src/MainWindow.cpp" line="12327"/>
-        <location filename="../src/MainWindow.cpp" line="12366"/>
-        <location filename="../src/MainWindow.cpp" line="12548"/>
+        <location filename="../src/MainWindow.cpp" line="12213"/>
+        <location filename="../src/MainWindow.cpp" line="12306"/>
+        <location filename="../src/MainWindow.cpp" line="12345"/>
+        <location filename="../src/MainWindow.cpp" line="12527"/>
         <source>repair-target</source>
         <translation>Reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12293"/>
+        <location filename="../src/MainWindow.cpp" line="12272"/>
         <source>Firmware boot entry list failed.</source>
         <translation>Firmware boot entry list misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12325"/>
+        <location filename="../src/MainWindow.cpp" line="12304"/>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
         <translation>Loaded %1 %2 firmware start entr%3 skrivskyddat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12341"/>
+        <location filename="../src/MainWindow.cpp" line="12320"/>
         <source>Boot menu refresh refused: %1</source>
         <translation>Startmenyuppdatering vägrade: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12365"/>
+        <location filename="../src/MainWindow.cpp" line="12344"/>
         <source>Loading %1 boot menu read-only for %2 (%3).</source>
         <translation>Ledande %1 startmeny läs-bara för %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12427"/>
+        <location filename="../src/MainWindow.cpp" line="12406"/>
         <source>Boot menu list failed.</source>
         <translation>Boot menylista misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12473"/>
+        <location filename="../src/MainWindow.cpp" line="12452"/>
         <source>extlinux boot menu list failed.</source>
         <translation>extlinux boot meny lista misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12483"/>
+        <location filename="../src/MainWindow.cpp" line="12462"/>
         <source>Loaded %1 extlinux menu entr%2 read-only.</source>
         <translation>Loaded %1 extlinux menyn entr%2 skrivskyddat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12507"/>
+        <location filename="../src/MainWindow.cpp" line="12486"/>
         <source>GRUB legacy boot menu list failed.</source>
         <translation>GRUB legacy boot meny lista misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12515"/>
+        <location filename="../src/MainWindow.cpp" line="12494"/>
         <source>Loaded %1 GRUB legacy menu entr%2 read-only.</source>
         <translation>Loaded %1 GRUB äldre meny entr%2 skrivskyddat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12535"/>
+        <location filename="../src/MainWindow.cpp" line="12514"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
         <translation>Loaded 0 boot meny poster skrivskyddat (ingen GRUB, extlinux eller GRUB legacy config).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12546"/>
+        <location filename="../src/MainWindow.cpp" line="12525"/>
         <source>Loaded %1 %2 GRUB menu entr%3 read-only.</source>
         <translation>Loaded %1 %2 GRUB menyn entr%3 skrivskyddat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13235"/>
+        <location filename="../src/MainWindow.cpp" line="13214"/>
         <source>Save firmware boot entry changes refused: %1</source>
         <translation>Spara firmware start ändringar vägrade: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13324"/>
+        <location filename="../src/MainWindow.cpp" line="13303"/>
         <source>Starting privileged firmware boot entry changes on %1 (%2).</source>
         <translation>Starta privilegierade firmware boot entry förändringar på %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30844"/>
+        <location filename="../src/MainWindow.cpp" line="30567"/>
         <source>firmware boot entries were changed by the Save action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>firmware boot poster ändrades av Spara åtgärder. Stale cachade diagnostiska sektioner: %1. De kommer att regenereras automatiskt före nästa reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13452"/>
+        <location filename="../src/MainWindow.cpp" line="13431"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmware boot entry förändringar ofullständig: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10614"/>
-        <location filename="../src/MainWindow.cpp" line="37886"/>
-        <location filename="../src/MainWindow.cpp" line="39892"/>
+        <location filename="../src/MainWindow.cpp" line="10593"/>
+        <location filename="../src/MainWindow.cpp" line="37603"/>
+        <location filename="../src/MainWindow.cpp" line="39609"/>
         <source>Missing home repair</source>
         <translation>Saknar hem reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10844"/>
-        <location filename="../src/MainWindow.cpp" line="10898"/>
+        <location filename="../src/MainWindow.cpp" line="10823"/>
+        <location filename="../src/MainWindow.cpp" line="10877"/>
         <source>Cancel home rollback</source>
         <translation>Avbryt hem Rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10845"/>
-        <location filename="../src/MainWindow.cpp" line="20186"/>
+        <location filename="../src/MainWindow.cpp" line="10824"/>
+        <location filename="../src/MainWindow.cpp" line="20159"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
         <translation>Avförbered den väntande /home-rullningen: den bevarade pre-rollback-home-subvolymen återgår som /home, så att nästa omstart startar det ursprungliga hemmet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10899"/>
-        <location filename="../src/MainWindow.cpp" line="20190"/>
+        <location filename="../src/MainWindow.cpp" line="10878"/>
+        <location filename="../src/MainWindow.cpp" line="20163"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
         <translation>Avförbered den väntande /home-återställningen för målet: det bevarade pre-rollback hem subvolume returnerar som /home, så reparationsmålet startar det ursprungliga hemmet nästa gång det stövlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13681"/>
+        <location filename="../src/MainWindow.cpp" line="13660"/>
         <source>Boot entry delete refused: %1</source>
         <translation>Boot inträde rad vägrade: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13732"/>
+        <location filename="../src/MainWindow.cpp" line="13711"/>
         <source>Deletion of Boot%1 cancelled (still pending until Save).</source>
         <translation>Borttagning av Boot%1 inställd (fortfarande i väntan tills Spara).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13739"/>
+        <location filename="../src/MainWindow.cpp" line="13718"/>
         <source>Boot%1 marked for deletion (pending until Save).</source>
         <translation>Boot%1 markerad för radering (i väntan tills Spara).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13764"/>
+        <location filename="../src/MainWindow.cpp" line="13743"/>
         <source>Boot entry rename refused: %1</source>
         <translation>Boot Entry Rename vägrade: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13799"/>
+        <location filename="../src/MainWindow.cpp" line="13778"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
         <translation>Boot%1 namnbyte till &quot;%2&quot; förberett (väntar tills Spara).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13850"/>
-        <location filename="../src/MainWindow.cpp" line="13861"/>
+        <location filename="../src/MainWindow.cpp" line="13829"/>
+        <location filename="../src/MainWindow.cpp" line="13840"/>
         <source>Boot entries restore refused: %1</source>
         <translation>Boot-poster återställs vägrat: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13912"/>
-        <location filename="../src/MainWindow.cpp" line="26326"/>
-        <location filename="../src/MainWindow.cpp" line="26353"/>
+        <location filename="../src/MainWindow.cpp" line="13891"/>
+        <location filename="../src/MainWindow.cpp" line="26103"/>
+        <location filename="../src/MainWindow.cpp" line="26130"/>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Kör ett kommando i det valda reparationssystemet som root (sudo behövs inte). Kommandon utförs ett i taget i ett nytt chroot. När ett kommando ställer en fråga visas det inbäddat i utdatafönstret och du svarar i svarsraden under utdata; om du avbryter (eller lämnar svaret tomt) stoppas kommandot. Icke-interaktiva flaggor som dnf update -y eller apt-get -y upgrade rekommenderas fortfarande för obevakade körningar. Utdata sparas i det här fönstret och i programloggen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13954"/>
+        <location filename="../src/MainWindow.cpp" line="13933"/>
         <source>Stop the running shell command.</source>
         <translation>Sluta köra Shell kommandot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14129"/>
-        <location filename="../src/MainWindow.cpp" line="25485"/>
-        <location filename="../src/MainWindow.cpp" line="25563"/>
+        <location filename="../src/MainWindow.cpp" line="14108"/>
+        <location filename="../src/MainWindow.cpp" line="25262"/>
+        <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
         <translation>Bläddra i det reparerade systemets mappar skrivskyddat och välj mappen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14213"/>
+        <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
         <translation>File Copy-riktningen ändrades till %1; förberedda vägar rensades för att undvika att blanda käll-/destinationsnamnspaces.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14718"/>
+        <location filename="../src/MainWindow.cpp" line="14697"/>
         <source>Capabilities and dependencies</source>
         <translation>Förmågor och beroenden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14747"/>
-        <location filename="../src/MainWindow.cpp" line="14839"/>
+        <location filename="../src/MainWindow.cpp" line="14726"/>
+        <location filename="../src/MainWindow.cpp" line="14818"/>
         <source>Repair target</source>
         <translation>Reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14749"/>
+        <location filename="../src/MainWindow.cpp" line="14728"/>
         <source>Choose which cached scope&apos;s capabilities the table shows.</source>
         <translation>Välj vilken cached omfattningens kapacitet som tabellen visar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14759"/>
+        <location filename="../src/MainWindow.cpp" line="14738"/>
         <source>Show capabilities for:</source>
         <translation>Visa kapacitet för:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14772"/>
+        <location filename="../src/MainWindow.cpp" line="14751"/>
         <source>Action</source>
         <translation>Action</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15241"/>
+        <location filename="../src/MainWindow.cpp" line="15214"/>
         <source>lsblk scan completed successfully.</source>
         <translation>Lsblk scan slutfördes framgångsrikt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15248"/>
+        <location filename="../src/MainWindow.cpp" line="15221"/>
         <source>Discovered %1 top-level physical disk(s).</source>
         <translation>Upptäckt %1 toppnivå fysiska disk (er).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15260"/>
+        <location filename="../src/MainWindow.cpp" line="15233"/>
         <source>Launch detection: %1 device(s) scanned; protected running host %2; repair target %3; privileged helper %4 (%5); pkexec %6.</source>
         <translation>Starta upptäckt: %1-enheter skannade; skyddad körvärd %2; reparera mål %3; privilegierad hjälpare %4 (%5); pkexec %6.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15263"/>
+        <location filename="../src/MainWindow.cpp" line="15236"/>
         <source>not selected</source>
         <translation>inte valt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15663"/>
-        <location filename="../src/MainWindow.cpp" line="16286"/>
+        <location filename="../src/MainWindow.cpp" line="15636"/>
+        <location filename="../src/MainWindow.cpp" line="16259"/>
         <source>Preparing Target diagnostics…</source>
         <translation>Förbereda måldiagnostik…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15688"/>
+        <location filename="../src/MainWindow.cpp" line="15661"/>
         <source>Running-host maintenance deselected; ordinary repair-target mode restored. Diagnostics scope returned to Repair Target.</source>
         <translation>Running-host underhåll deselected; vanlig reparation-målläge återställs. Diagnostikområdet återvände till Repair Target.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15808"/>
+        <location filename="../src/MainWindow.cpp" line="15781"/>
         <source>Preparing Host diagnostics…</source>
         <translation>Förbereda värd diagnostik…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15822"/>
+        <location filename="../src/MainWindow.cpp" line="15795"/>
         <source>Running host selected for explicit maintenance: %1 (%2). All supported repair stages are available in this deliberate host scope; running-host Snapper @ snapshots are available in the Snapshots tab, while the chroot shell and file-copy workflows remain separate target tools.</source>
         <translation>Running värd vald för explicit underhåll: %1 (%2). Alla stödda reparationssteg finns i denna avsiktliga värdomfattning; löpande värd Snapper @ snapshots finns i fliken Snapshots, medan kroten Shell och filkopierade arbetsflöden förblir separata målverktyg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15869"/>
+        <location filename="../src/MainWindow.cpp" line="15842"/>
         <source>Make Default refused: %1</source>
         <translation>Gör standard vägrat: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15899"/>
+        <location filename="../src/MainWindow.cpp" line="15872"/>
         <source>Starting privileged default boot entry operation on %1 (%2).</source>
         <translation>Starta privilegierad standard start ingång operation på %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15933"/>
-        <location filename="../src/MainWindow.cpp" line="39161"/>
+        <location filename="../src/MainWindow.cpp" line="15906"/>
+        <location filename="../src/MainWindow.cpp" line="38878"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>Den privilegierade hjälparen återvände ingen diagnostisk utgång.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15938"/>
+        <location filename="../src/MainWindow.cpp" line="15911"/>
         <source>Host default output</source>
         <translation>Värd standardutgång</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15979"/>
-        <location filename="../src/MainWindow.cpp" line="30565"/>
-        <location filename="../src/MainWindow.cpp" line="30576"/>
-        <location filename="../src/MainWindow.cpp" line="30746"/>
-        <location filename="../src/MainWindow.cpp" line="40096"/>
-        <location filename="../src/MainWindow.cpp" line="40409"/>
-        <location filename="../src/MainWindow.cpp" line="40605"/>
+        <location filename="../src/MainWindow.cpp" line="15952"/>
+        <location filename="../src/MainWindow.cpp" line="30288"/>
+        <location filename="../src/MainWindow.cpp" line="30299"/>
+        <location filename="../src/MainWindow.cpp" line="30469"/>
+        <location filename="../src/MainWindow.cpp" line="39813"/>
+        <location filename="../src/MainWindow.cpp" line="40126"/>
+        <location filename="../src/MainWindow.cpp" line="40322"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>Inga systemförändringar upptäcktes; cachade diagnostik förblir giltiga.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16005"/>
+        <location filename="../src/MainWindow.cpp" line="15978"/>
         <source>Host default not verified: %1</source>
         <translation>Värd standard inte verifierad: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16012"/>
+        <location filename="../src/MainWindow.cpp" line="15985"/>
         <source>Host default operation stopped at your request.</source>
         <translation>Värd standard operation stannade på din begäran.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16013"/>
+        <location filename="../src/MainWindow.cpp" line="15986"/>
         <source>Host default operation stopped</source>
         <translation>Värd standard operation stoppad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16013"/>
+        <location filename="../src/MainWindow.cpp" line="15986"/>
         <source>The host default operation was stopped at your request. Review Logs for the complete helper output.</source>
         <translation>Värdinställningen stoppades på din begäran. Granska Logs för hela hjälparutgången.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16116"/>
+        <location filename="../src/MainWindow.cpp" line="16089"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
         <translation>Kommitterat reparationsmål. Reparera, Diagnostics, Snapshots och File Copy rikta denna enhet tills Select Target väljer en annan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16681"/>
-        <location filename="../src/MainWindow.cpp" line="16897"/>
+        <location filename="../src/MainWindow.cpp" line="16654"/>
+        <location filename="../src/MainWindow.cpp" line="16870"/>
         <source>Administrator authorization session established. The GUI remains unprivileged.</source>
         <translation>Administratörstillståndssession etablerad. GUI förblir oprivilegierad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16743"/>
-        <location filename="../src/MainWindow.cpp" line="16912"/>
-        <location filename="../src/MainWindow.cpp" line="17007"/>
+        <location filename="../src/MainWindow.cpp" line="16716"/>
+        <location filename="../src/MainWindow.cpp" line="16885"/>
+        <location filename="../src/MainWindow.cpp" line="16980"/>
         <source>Authorization session: %1</source>
         <translation>Behörighetssession: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16799"/>
-        <location filename="../src/MainWindow.cpp" line="16819"/>
+        <location filename="../src/MainWindow.cpp" line="16772"/>
+        <location filename="../src/MainWindow.cpp" line="16792"/>
         <source>The privileged Boot Bitch helper could not be prepared for pkexec: %1</source>
         <translation>Boot Bitchs privilegierade hjälpare kunde inte förberedas för pkexec: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16808"/>
+        <location filename="../src/MainWindow.cpp" line="16781"/>
         <source>Privileged helper: %1 (%2).</source>
         <translation>%1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16811"/>
+        <location filename="../src/MainWindow.cpp" line="16784"/>
         <source>resolution detail unavailable</source>
         <translation>resolutionsdetalj otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16848"/>
+        <location filename="../src/MainWindow.cpp" line="16821"/>
         <source>Administrator authorization session ended (helper exit code %1). The next privileged action will request authorization again.</source>
         <translation>Administratörstillstånd avslutades (hjälpare exit code %1). Nästa privilegierade åtgärd kommer att begära tillstånd igen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17292"/>
-        <location filename="../src/MainWindow.cpp" line="17344"/>
+        <location filename="../src/MainWindow.cpp" line="17265"/>
+        <location filename="../src/MainWindow.cpp" line="17317"/>
         <source>Administrator authorization was deferred; the next privileged action will request it again.</source>
         <translation>Administratörstillstånd uppskjuts; nästa privilegierade åtgärd kommer att begära det igen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17298"/>
+        <location filename="../src/MainWindow.cpp" line="17271"/>
         <source>Authorization retry failed: %1</source>
         <translation>Tillståndsretry misslyckades: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17553"/>
-        <location filename="../src/MainWindow.cpp" line="17591"/>
+        <location filename="../src/MainWindow.cpp" line="17526"/>
+        <location filename="../src/MainWindow.cpp" line="17564"/>
         <source>Cancelling diagnostic run…</source>
         <translation>Annullera diagnostic run…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17698"/>
+        <location filename="../src/MainWindow.cpp" line="17671"/>
         <source>Cancel Operation</source>
         <translation>Avbryt driften</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17698"/>
+        <location filename="../src/MainWindow.cpp" line="17671"/>
         <source>Keep Running</source>
         <translation>Fortsätt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19156"/>
-        <location filename="../src/MainWindow.cpp" line="19433"/>
+        <location filename="../src/MainWindow.cpp" line="19129"/>
+        <location filename="../src/MainWindow.cpp" line="19406"/>
         <source>The privileged operation was stopped at your request. Review the output before closing; the affected cached diagnostic sections were invalidated.</source>
         <translation>Den privilegierade operationen stoppades på din begäran. Granska utgången innan stängning; de drabbade cachade diagnostiska sektionerna ogiltigförklarades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19388"/>
+        <location filename="../src/MainWindow.cpp" line="19361"/>
         <source>The read-only diagnostic &apos;%1&apos; was stopped because the application is closing.</source>
         <translation>Den lättlästa diagnostiska &quot;%1&quot; stoppades eftersom programmet stängs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19397"/>
+        <location filename="../src/MainWindow.cpp" line="19370"/>
         <source>%1: aborted because the application is closing.</source>
         <translation>%1: aborterad eftersom ansökan stängs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19415"/>
+        <location filename="../src/MainWindow.cpp" line="19388"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted mid-run: some of its changes may already have been applied. The affected cached diagnostic sections were invalidated; run the diagnostics again before retrying any repair.</source>
         <translation>Den privilegierade operationen &quot;%1&quot; stoppades på din begäran. Det avbröts mitten av körningen: några av dess förändringar kan redan ha tillämpats. De drabbade cachade diagnostiska sektionerna var ogiltigförklarade; kör diagnostiken igen innan du försöker någon reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19429"/>
+        <location filename="../src/MainWindow.cpp" line="19402"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); a stage had reported a change, so the affected diagnostic sections were invalidated.</source>
         <translation>%1: stoppas av användaren mitten (hjälpare exit kod %2); ett stadium hade rapporterat en förändring, så de drabbade diagnostiska sektionerna var ogiltiga.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19490"/>
-        <location filename="../src/MainWindow.cpp" line="30792"/>
+        <location filename="../src/MainWindow.cpp" line="19463"/>
+        <location filename="../src/MainWindow.cpp" line="30515"/>
         <source>a cancelled repair reported a change before the abort. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>En inställd reparation rapporterade en förändring innan aborten. Stale cachade diagnostiska sektioner: %1. De kommer att regenereras automatiskt före nästa reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19498"/>
+        <location filename="../src/MainWindow.cpp" line="19471"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); no stage reported a change before the stop, so cached diagnostics were kept.</source>
         <translation>%1: stoppas av användaren mitten (hjälpare exit kod %2); inget steg rapporterade en förändring före stoppet, så cachade diagnostik hölls.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19519"/>
+        <location filename="../src/MainWindow.cpp" line="19492"/>
         <source>%1: the privileged helper did not return a protocol DONE record; treating the request as failed.</source>
         <translation>%1: Den privilegierade hjälparen returnerade inte ett protokoll DONE-post; behandla begäran som misslyckats.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19527"/>
+        <location filename="../src/MainWindow.cpp" line="19500"/>
         <source>%1 finished with exit code %2 (success).</source>
         <translation>%1 färdig med exit code %2 (framgång).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19528"/>
+        <location filename="../src/MainWindow.cpp" line="19501"/>
         <source>%1 finished with exit code %2 (error).</source>
         <translation>%1 färdig med exit code %2 (error).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19567"/>
+        <location filename="../src/MainWindow.cpp" line="19540"/>
         <source>Retained protocol status lines (the earlier output was truncated for the log):</source>
         <translation>Behållna protokollstatuslinjer (den tidigare utgången var trunkerad för loggen):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19610"/>
+        <location filename="../src/MainWindow.cpp" line="19583"/>
         <source>Unlocking the LUKS target — queued behind the running operation</source>
         <translation>Låser upp LUKS-målet — köad bakom den pågående åtgärden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19808"/>
+        <location filename="../src/MainWindow.cpp" line="19781"/>
         <source>Starting privileged LUKS unlock for %1 on %2. Passphrase is not logged.</source>
         <translation>Börja privilegierad LUKS låsa upp för %1 på %2. Passfras är inte inloggad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19839"/>
+        <location filename="../src/MainWindow.cpp" line="19812"/>
         <source>LUKS passphrase was not accepted for %1; offering retry without re-authorizing the administrator session.</source>
         <translation>LUKS passfras accepterades inte för %1; erbjuder retry utan att re-auktorisera administratörssessionen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19844"/>
+        <location filename="../src/MainWindow.cpp" line="19817"/>
         <source>Try Again</source>
         <translation>Försök igen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19851"/>
+        <location filename="../src/MainWindow.cpp" line="19824"/>
         <source>LUKS unlock did not complete for %1.</source>
         <translation>LUKS låsa inte färdigt för %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19857"/>
+        <location filename="../src/MainWindow.cpp" line="19830"/>
         <source>LUKS volume unlocked for %1; refreshing device topology.</source>
         <translation>LUKS volym upplåst för %1; uppfriskande enhet topologi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20259"/>
-        <location filename="../src/MainWindow.cpp" line="20302"/>
+        <location filename="../src/MainWindow.cpp" line="20232"/>
+        <location filename="../src/MainWindow.cpp" line="20275"/>
         <source>Select a home snapshot row first.</source>
         <translation>Välj ett hem snapshot rad först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20268"/>
+        <location filename="../src/MainWindow.cpp" line="20241"/>
         <source>Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.</source>
         <translation>Validera en /home rollback-plan, byt /home-subvolymen till den valda hem-ögonblicksbilden och förbered den för nästa omstart. Bootstacken och rooten berörs aldrig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20269"/>
+        <location filename="../src/MainWindow.cpp" line="20242"/>
         <source>Validate a /home rollback plan and swap the repair target&apos;s /home subvolume to the selected home snapshot. The boot stack and the root are never touched.</source>
         <translation>Validera en /home rullningsplan och byta reparationsmålets /home subvolume till den valda hemsnapshoten. Boot stack och roten är aldrig rörd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20298"/>
+        <location filename="../src/MainWindow.cpp" line="20271"/>
         <source>Inspect the selected home snapshot read-only.</source>
         <translation>Inspektera den valda hem ögonblicksbilden lättläst.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20301"/>
+        <location filename="../src/MainWindow.cpp" line="20274"/>
         <source>Home rollback backups are recovery artifacts; use Roll Back to restore one, never Inspect.</source>
         <translation>Hem återställning backups är återställning artefakter; använd Roll Back för att återställa en, aldrig inspektera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20320"/>
+        <location filename="../src/MainWindow.cpp" line="20293"/>
         <source>Create one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host /home after the confirmation prompt.</source>
         <translation>Skapa en enda typ &quot;Boot Bitch manuell hem ögonblicksbild&quot; på den löpande värden /home efter bekräftelsen omedelbar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20321"/>
+        <location filename="../src/MainWindow.cpp" line="20294"/>
         <source>Create one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target /home after the confirmation prompt.</source>
         <translation>Skapa en enda typ &quot;Boot Bitch manuell hem ögonblicksbild&quot; på reparationsmålet /home efter bekräftelse prompt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20370"/>
+        <location filename="../src/MainWindow.cpp" line="20343"/>
         <source>Select one or more home snapshots first.</source>
         <translation>Välj en eller flera hem ögonblicksbilder först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20379"/>
+        <location filename="../src/MainWindow.cpp" line="20352"/>
         <source>Delete %1 home snapshot(s)…</source>
         <translation>Ta bort %1 home Snapshot(s)…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20555"/>
+        <location filename="../src/MainWindow.cpp" line="20528"/>
         <source>The queued Btrfs snapshot load was resolved without a new request: %1</source>
         <translation>Den köade btrfs-ögonblicksbildsinläsningen löstes utan ny begäran: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20602"/>
+        <location filename="../src/MainWindow.cpp" line="20575"/>
         <source>no repair scope is committed, so there is no snapshot inventory to load.</source>
         <translation>Ingen reparation omfattning begås, så det finns ingen snapshot inventering att ladda.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20617"/>
+        <location filename="../src/MainWindow.cpp" line="20590"/>
         <source>the snapshot inventory for this scope is already loaded.</source>
         <translation>snapshot-inventeringen för denna omfattning är redan laddad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20625"/>
+        <location filename="../src/MainWindow.cpp" line="20598"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
         <translation>en snapshot inventering begäran om denna omfattning är redan igång.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20702"/>
+        <location filename="../src/MainWindow.cpp" line="20675"/>
         <source>The deferred Btrfs snapshot load was not dispatched because the scope is not ready: %1.</source>
         <translation>Den uppskjutna btrfs-ögonblicksbildsinläsningen skickades inte eftersom omfattningen inte är klar: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20732"/>
+        <location filename="../src/MainWindow.cpp" line="20705"/>
         <source>Btrfs snapshot inventory is not applicable for the running host: the root filesystem is %1, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs snapshot inventering är inte tillämplig för den löpande värden: rotfilsystemet är %1, inte btrfs. Inga snapshots laddades och ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20733"/>
+        <location filename="../src/MainWindow.cpp" line="20706"/>
         <source>Btrfs snapshot inventory is not applicable for %1: the selected target filesystem is %2, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs snapshot inventering är inte tillämplig för %1: det valda målfilsystemet är %2, inte btrfs. Inga snapshots laddades och ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20800"/>
+        <location filename="../src/MainWindow.cpp" line="20773"/>
         <source>Loading Btrfs snapshots — queued behind the running operation</source>
         <translation>Loading btrfs snapshots - köad bakom driften</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20830"/>
+        <location filename="../src/MainWindow.cpp" line="20803"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
         <translation>Loading running-host btrfs snapshots skrivskyddat för %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20832"/>
+        <location filename="../src/MainWindow.cpp" line="20805"/>
         <source>Loading Btrfs snapshots read-only for %1 (%2).</source>
         <translation>Loading btrfs ögonblicksbilder läs-bara för %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20865"/>
+        <location filename="../src/MainWindow.cpp" line="20838"/>
         <source>Discarded the Btrfs snapshot inventory for %1 (%2) because the active scope changed while the request was running.</source>
         <translation>Kasserade btrfs snapshot inventering för %1 (%2) eftersom den aktiva omfattningen ändrades medan begäran kördes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20887"/>
+        <location filename="../src/MainWindow.cpp" line="20860"/>
         <source>the completed snapshot inventory request for this scope already covers it.</source>
         <translation>Den färdiga snapshot inventering begäran om detta omfattning redan täcker det.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20919"/>
+        <location filename="../src/MainWindow.cpp" line="20892"/>
         <source>Btrfs snapshot inventory failed.</source>
         <translation>btrfs snapshot inventering misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21084"/>
+        <location filename="../src/MainWindow.cpp" line="21057"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
         <translation>Loaded %1 running-host btrfs ögonblicksbild(s) lättläst.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21085"/>
+        <location filename="../src/MainWindow.cpp" line="21058"/>
         <source>Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 btrfs snapshot(s) läs-bara för det valda reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21207"/>
-        <source>Resolve the staged running-host rollback state</source>
-        <translation>Fastställ den förberedda återställningsstatusen för den körande värden</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="21260"/>
-        <source>Re-resolved the staged running-host /home rollback: the live /home mount still runs the preserved undo subvolume, so the staging is pending the next reboot. The staged banner and Cancel are restored.</source>
-        <translation>Den förberedda /home-återställningen för den körande värden löstes igen: live-monteringen av /home kör fortfarande på den bevarade ångringspunkts-subvolymen, så förberedelsen väntar på nästa omstart. Förberedelsebannern och Avbryt återställdes.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="21263"/>
-        <source>The live running-host evidence proves the staged /home rollback is already resolved; the reminder stays visible with the stale wording until Cancel clears it.</source>
-        <translation>Live-bevisen från den körande värden bevisar att den förberedda /home-återställningen redan är löst; påminnelsen förblir synlig med den föråldrade ordalydelsen tills Avbryt rensar den.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="21589"/>
+        <location filename="../src/MainWindow.cpp" line="21475"/>
         <source>Inspecting running-host Btrfs snapshot %1 read-only.</source>
         <translation>Inspektera körvärd btrfs ögonblicksbild %1 lättläst.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21592"/>
+        <location filename="../src/MainWindow.cpp" line="21478"/>
         <source>Inspecting Btrfs snapshot %1 read-only.</source>
         <translation>Inspektera btrfs ögonblicksbild %1 lättläst.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21617"/>
+        <location filename="../src/MainWindow.cpp" line="21503"/>
         <source>Snapshot %1 read-only inspection completed.</source>
         <translation>Snapshot %1 lätt inspektion färdig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21618"/>
+        <location filename="../src/MainWindow.cpp" line="21504"/>
         <source>Snapshot %1 read-only inspection failed.</source>
         <translation>Snapshot %1 lätt inspektion misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22029"/>
+        <location filename="../src/MainWindow.cpp" line="21892"/>
         <source>Preparing read-only transactional rollback plan for Btrfs snapshot %1.</source>
         <translation>Förbereda endast transaktionsåterbäringsplan för btrfs snapshot %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22043"/>
+        <location filename="../src/MainWindow.cpp" line="21906"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
         <translation>Snapshot %1 rollback preflight misslyckades; inga måldata ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22052"/>
+        <location filename="../src/MainWindow.cpp" line="21915"/>
         <source>Starting transactional Btrfs rollback to snapshot %1 on committed target %2.</source>
         <translation>Starta transaktions btrfs återgång till snapshot %1 på engagerade mål %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22134"/>
+        <location filename="../src/MainWindow.cpp" line="21997"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
@@ -8937,7 +8900,7 @@ The previous root is kept as the rollback undo point and the boot stack passed r
 Den tidigare roten hålls som rollback undo-punkten och startstacken passerade försoning. Den främjade roten träder i kraft när reparationsmålet nästa stövlar - startar om målet normalt när det är klart (återställningsvärden startar aldrig om det).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22225"/>
+        <location filename="../src/MainWindow.cpp" line="22088"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>Snapshot %1 rollback slutfördes inte; cachade diagnostik och ögonblicksbilder var ogiltiga. Regenerera diagnostik och granska operationsutgången innan nästa reparation eller omstart.</translation>
     </message>
@@ -8966,290 +8929,290 @@ Det tidigare /home-subvolume-en bevarades som en tidsstämplad ångringspunkt. D
 Ångra hem-återställningen när som helst från fliken Snapshots (Avbryt).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22509"/>
-        <location filename="../src/MainWindow.cpp" line="22518"/>
+        <location filename="../src/MainWindow.cpp" line="22358"/>
+        <location filename="../src/MainWindow.cpp" line="22367"/>
         <source>Snapshot rollback is unavailable for the selected target.</source>
         <translation>Snapshot rollback är inte tillgänglig för det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22512"/>
-        <location filename="../src/MainWindow.cpp" line="22665"/>
+        <location filename="../src/MainWindow.cpp" line="22361"/>
+        <location filename="../src/MainWindow.cpp" line="22514"/>
         <source>Snapshot rollback has unknown capability evidence.</source>
         <translation>Snapshot rollback har okänt kapacitetsbevis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22519"/>
-        <location filename="../src/MainWindow.cpp" line="22674"/>
-        <location filename="../src/MainWindow.cpp" line="22763"/>
-        <location filename="../src/MainWindow.cpp" line="22880"/>
+        <location filename="../src/MainWindow.cpp" line="22368"/>
+        <location filename="../src/MainWindow.cpp" line="22523"/>
+        <location filename="../src/MainWindow.cpp" line="22612"/>
+        <location filename="../src/MainWindow.cpp" line="22729"/>
         <source>Run read-only diagnostics for the selected target first.</source>
         <translation>Kör endast diagnostik för det valda målet först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22522"/>
+        <location filename="../src/MainWindow.cpp" line="22371"/>
         <source>Snapshot rollback is available for the selected target.</source>
         <translation>Snapshot rollback är tillgänglig för det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23054"/>
+        <location filename="../src/MainWindow.cpp" line="22903"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
         <translation>Running-host rollback avbryts vid ersättningsvarningen; den tidigare förberedda rollbacken förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23080"/>
+        <location filename="../src/MainWindow.cpp" line="22929"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
         <translation>Förbereda lätt kör-host rollback plan för snapshot %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23094"/>
+        <location filename="../src/MainWindow.cpp" line="22943"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
         <translation>Running-host snapshot %1 rollback preflight misslyckades; ingen värddata ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23103"/>
+        <location filename="../src/MainWindow.cpp" line="22952"/>
         <source>Starting running-host Btrfs rollback to snapshot %1 on %2.</source>
         <translation>Starta running-host btrfs återgång till snapshot %1 på %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23276"/>
+        <location filename="../src/MainWindow.cpp" line="23131"/>
         <source>running-host snapshot %1 rollback did not complete; cached host diagnostics and snapshots were invalidated. Review the operation output before the next repair or reboot.</source>
         <translation>spring-host snapshot %1 rollback inte slutfördes; cachade värddiagnostik och ögonblicksbilder var ogiltiga. Granska operationen innan nästa reparation eller omstart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24305"/>
-        <location filename="../src/MainWindow.cpp" line="24332"/>
+        <location filename="../src/MainWindow.cpp" line="24157"/>
+        <location filename="../src/MainWindow.cpp" line="24184"/>
         <source>Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.</source>
         <translation>Tidigare löpande rollback trädde i kraft vid start %1; omstart påminnelsen rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24650"/>
+        <location filename="../src/MainWindow.cpp" line="24452"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).</source>
         <translation>Snapshot-återställning förberedd — reparationsmålet startar snapshot %1 vid nästa start (den tidigare roten behålls som en ångringspunkt).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24776"/>
+        <location filename="../src/MainWindow.cpp" line="24571"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
         <translation>Running-host omstart avbryts vid den andra bekräftelsen; den förberedda återgången förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24808"/>
+        <location filename="../src/MainWindow.cpp" line="24603"/>
         <source>Running-host reboot scheduled by the privileged helper.</source>
         <translation>Running-host omstart planerad av den privilegierade hjälparen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24813"/>
+        <location filename="../src/MainWindow.cpp" line="24608"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
         <translation>Running-host omstart var inte schemalagd; den förberedda rollbacken och dess påminnelse förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25484"/>
-        <location filename="../src/MainWindow.cpp" line="25562"/>
-        <location filename="../src/MainWindow.cpp" line="26010"/>
+        <location filename="../src/MainWindow.cpp" line="25261"/>
+        <location filename="../src/MainWindow.cpp" line="25339"/>
+        <location filename="../src/MainWindow.cpp" line="25787"/>
         <source>Select the repair drive in Systems before choosing a source folder inside it.</source>
         <translation>Välj reparationsenheten i Systems innan du väljer en källmapp inuti den.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25526"/>
-        <location filename="../src/MainWindow.cpp" line="26154"/>
+        <location filename="../src/MainWindow.cpp" line="25303"/>
+        <location filename="../src/MainWindow.cpp" line="25931"/>
         <source>A diagnostic run is still in progress for this scope; file copy unlocks automatically when the run completes.</source>
         <translation>En diagnostisk körning pågår fortfarande för denna omfattning; filkopia låser automatiskt när körningen slutförs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25616"/>
+        <location filename="../src/MainWindow.cpp" line="25393"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
         <translation>Förberedd reparation → Värd destination: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25716"/>
+        <location filename="../src/MainWindow.cpp" line="25493"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
         <translation>Förberedd värd → Reparationsdestination: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26055"/>
+        <location filename="../src/MainWindow.cpp" line="25832"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Tillagd reparations-system filväg till Repair → Host förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26071"/>
+        <location filename="../src/MainWindow.cpp" line="25848"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
         <translation>Tillagd %1 värdfil (er) till Host → Repair förberedelselista. Ingen kopia inträffade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26022"/>
-        <location filename="../src/MainWindow.cpp" line="26105"/>
+        <location filename="../src/MainWindow.cpp" line="25799"/>
+        <location filename="../src/MainWindow.cpp" line="25882"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Tillagd reparations-system mappväg till Repair → Host förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26118"/>
+        <location filename="../src/MainWindow.cpp" line="25895"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
         <translation>Tillagd värdmapp till Host → Repair förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26539"/>
+        <location filename="../src/MainWindow.cpp" line="26316"/>
         <source>[running…]</source>
         <translation>[Running…]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26555"/>
+        <location filename="../src/MainWindow.cpp" line="26332"/>
         <source>[exit 0]</source>
         <translation>[Exit 0]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26577"/>
+        <location filename="../src/MainWindow.cpp" line="26354"/>
         <source>[command failed]</source>
         <translation>[befallning misslyckades]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26581"/>
+        <location filename="../src/MainWindow.cpp" line="26358"/>
         <source>(no command output)</source>
         <translation>(ingen kommandoproduktion)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26586"/>
+        <location filename="../src/MainWindow.cpp" line="26363"/>
         <source>%1 output</source>
         <translation>%1 utgång</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26596"/>
+        <location filename="../src/MainWindow.cpp" line="26373"/>
         <source>%1 command completed: %2</source>
         <translation>%1 kommandot slutfört: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26600"/>
+        <location filename="../src/MainWindow.cpp" line="26377"/>
         <source>%1 command failed: %2</source>
         <translation>%1 kommandot misslyckades: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26638"/>
+        <location filename="../src/MainWindow.cpp" line="26415"/>
         <source>%1 repository metadata change accepted for %2; retrying once with Acquire::AllowReleaseInfoChange=true: %3</source>
         <translation>%1 repository metadata change accepteras för %2; retrying en gång med Acquire:: AllowReleaseInfoChange=true: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26643"/>
+        <location filename="../src/MainWindow.cpp" line="26420"/>
         <source>%1 repository metadata change for %2 was not accepted; the original failure stands.</source>
         <translation>%1 repository metadata förändring för %2 accepterades inte; det ursprungliga misslyckandet står.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26674"/>
+        <location filename="../src/MainWindow.cpp" line="26451"/>
         <source>Host shell command made no diagnostic-relevant filesystem change; cached host diagnostics remain usable.</source>
         <translation>Värd Shell kommandot gjorde ingen diagnostisk-relevant filsystemändring; cachad värddiagnostik förbli användbar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26675"/>
+        <location filename="../src/MainWindow.cpp" line="26452"/>
         <source>Chroot shell command made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Chroot Shell-kommandot gjorde ingen diagnostikrelevant filsystemändring; cachad diagnostik förblir användbar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26691"/>
+        <location filename="../src/MainWindow.cpp" line="26468"/>
         <source>Host shell command was cancelled after it reported a filesystem change; the affected cached host diagnostic sections were invalidated by the cancel path.</source>
         <translation>Värd Shell kommandot avbröts efter det rapporterade en filsystemändring; de drabbade cachade värddiagnostiska sektionerna ogiltigförklarades av avbokningsvägen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26692"/>
+        <location filename="../src/MainWindow.cpp" line="26469"/>
         <source>Chroot shell command was cancelled after it reported a filesystem change; the affected cached diagnostic sections were invalidated by the cancel path.</source>
         <translation>Chroot Shell kommandot avbröts efter det rapporterade en filsystemförändring; de drabbade cachade diagnostiska sektionerna ogiltigförklarades av avbokningsvägen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26694"/>
+        <location filename="../src/MainWindow.cpp" line="26471"/>
         <source>Host shell command was cancelled before it reported a filesystem change; cached host diagnostics remain valid.</source>
         <translation>Värd Shell kommandot avbröts innan det rapporterade en filsystemändring; cachad värddiagnostik förblir giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26695"/>
+        <location filename="../src/MainWindow.cpp" line="26472"/>
         <source>Chroot shell command was cancelled before it reported a filesystem change; cached diagnostics remain valid.</source>
         <translation>Chroot Shell-kommandot avbröts innan det rapporterade en filsystemändring; cachad diagnostik förblir giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26748"/>
+        <location filename="../src/MainWindow.cpp" line="26525"/>
         <source>Starting File Copy preview (%1).</source>
         <translation>Starta File Copy förhandsgranskning (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26822"/>
+        <location filename="../src/MainWindow.cpp" line="26599"/>
         <source>Starting verified File Copy (%1) to %2.</source>
         <translation>Starta verifierad filkopia (%1) till %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26893"/>
+        <location filename="../src/MainWindow.cpp" line="26670"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
         <translation>Kör kör-host diagnostik i Värd Underhåll för att fylla denna tabell.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26897"/>
+        <location filename="../src/MainWindow.cpp" line="26674"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
         <translation>Inga cachade diagnostiker tillhör det valda målet. Kör måldiagnostik först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26904"/>
+        <location filename="../src/MainWindow.cpp" line="26681"/>
         <source>Run read-only target diagnostics to populate this table.</source>
         <translation>Kör lätta måldiagnostik för att fylla denna tabell.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26925"/>
+        <location filename="../src/MainWindow.cpp" line="26702"/>
         <source>No capability evidence cached</source>
         <translation>Inga kapacitetsbevis cachade</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27045"/>
+        <location filename="../src/MainWindow.cpp" line="26822"/>
         <source>Host capability evidence refreshed from the cached running-host diagnostics.</source>
         <translation>Värd kapacitet bevis uppdateras från den cached running-host diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31058"/>
+        <location filename="../src/MainWindow.cpp" line="30781"/>
         <source>Package &apos;%1&apos; was already installed on the running host; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Paket &quot;%1&quot; installerades redan på den löpande värden; inga paketändringar gjordes. Kapacitetsbeviset är återprobed så Boot-funktionernas rad speglar det nuvarande tillståndet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31059"/>
+        <location filename="../src/MainWindow.cpp" line="30782"/>
         <source>Package &apos;%1&apos; was already installed in the repair target; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Paketet %1 installerades redan i reparationsmålet; inga paketändringar gjordes. Kapacitetsbeviset är återprobed så Boot-funktionernas rad speglar det nuvarande tillståndet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27078"/>
-        <location filename="../src/MainWindow.cpp" line="27153"/>
-        <location filename="../src/MainWindow.cpp" line="27528"/>
+        <location filename="../src/MainWindow.cpp" line="26855"/>
+        <location filename="../src/MainWindow.cpp" line="26930"/>
+        <location filename="../src/MainWindow.cpp" line="27305"/>
         <source>Install</source>
         <translation>Installera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27565"/>
+        <location filename="../src/MainWindow.cpp" line="27342"/>
         <source>Install %1 into the selected repair target.</source>
         <translation>Installera %1 i det valda reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27072"/>
-        <location filename="../src/MainWindow.cpp" line="27272"/>
-        <location filename="../src/MainWindow.cpp" line="27423"/>
+        <location filename="../src/MainWindow.cpp" line="26849"/>
+        <location filename="../src/MainWindow.cpp" line="27049"/>
+        <location filename="../src/MainWindow.cpp" line="27200"/>
         <source>Repair target required</source>
         <translation>Reparationsmål krävs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27076"/>
+        <location filename="../src/MainWindow.cpp" line="26853"/>
         <source>Install into repair target</source>
         <translation>Installera i reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27077"/>
+        <location filename="../src/MainWindow.cpp" line="26854"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Installera paketet &quot;%1&quot; i det valda reparationsmålet genom den skyddade paketbackend? Detta ändrar reparationsmålet och ogiltigförklarar cached diagnostics.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27082"/>
-        <location filename="../src/MainWindow.cpp" line="27157"/>
+        <location filename="../src/MainWindow.cpp" line="26859"/>
+        <location filename="../src/MainWindow.cpp" line="26934"/>
         <source>Install %1</source>
         <translation>Installera %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27093"/>
+        <location filename="../src/MainWindow.cpp" line="26870"/>
         <source>Install %1 into the repair target</source>
         <translation>Installera %1 i reparationsmålet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27110"/>
-        <location filename="../src/MainWindow.cpp" line="27123"/>
-        <location filename="../src/MainWindow.cpp" line="27185"/>
-        <location filename="../src/MainWindow.cpp" line="27198"/>
+        <location filename="../src/MainWindow.cpp" line="26887"/>
+        <location filename="../src/MainWindow.cpp" line="26900"/>
+        <location filename="../src/MainWindow.cpp" line="26962"/>
+        <location filename="../src/MainWindow.cpp" line="26975"/>
         <source>Install output
 Package: %1
 %2</source>
@@ -9258,223 +9221,223 @@ Paket: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27112"/>
-        <location filename="../src/MainWindow.cpp" line="27187"/>
+        <location filename="../src/MainWindow.cpp" line="26889"/>
+        <location filename="../src/MainWindow.cpp" line="26964"/>
         <source>Install failed</source>
         <translation>Installera misslyckad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27112"/>
-        <location filename="../src/MainWindow.cpp" line="27187"/>
+        <location filename="../src/MainWindow.cpp" line="26889"/>
+        <location filename="../src/MainWindow.cpp" line="26964"/>
         <source>The guarded package install failed. Review the captured helper output in Logs.</source>
         <translation>Den skyddade paketinstallationen misslyckades. Granska den fångade hjälparutgången i Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28096"/>
+        <location filename="../src/MainWindow.cpp" line="27873"/>
         <source>Running Host diagnostics</source>
         <translation>Köra värd diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28097"/>
+        <location filename="../src/MainWindow.cpp" line="27874"/>
         <source>Running Host diagnostic</source>
         <translation>Köra värd diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28100"/>
+        <location filename="../src/MainWindow.cpp" line="27877"/>
         <source>Running Target diagnostics</source>
         <translation>Running Target diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28101"/>
+        <location filename="../src/MainWindow.cpp" line="27878"/>
         <source>Running Target diagnostic</source>
         <translation>Running Target diagnostic</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29207"/>
-        <location filename="../src/MainWindow.cpp" line="29230"/>
-        <location filename="../src/MainWindow.cpp" line="29231"/>
-        <location filename="../src/MainWindow.cpp" line="37571"/>
-        <location filename="../src/MainWindow.cpp" line="37573"/>
-        <location filename="../src/MainWindow.cpp" line="37959"/>
-        <location filename="../src/MainWindow.cpp" line="37972"/>
-        <location filename="../src/MainWindow.cpp" line="39766"/>
-        <location filename="../src/MainWindow.cpp" line="39768"/>
-        <location filename="../src/MainWindow.cpp" line="39797"/>
-        <location filename="../src/MainWindow.cpp" line="39799"/>
-        <location filename="../src/MainWindow.cpp" line="39820"/>
-        <location filename="../src/MainWindow.cpp" line="39822"/>
-        <location filename="../src/MainWindow.cpp" line="39847"/>
-        <location filename="../src/MainWindow.cpp" line="39849"/>
-        <location filename="../src/MainWindow.cpp" line="39879"/>
-        <location filename="../src/MainWindow.cpp" line="39881"/>
+        <location filename="../src/MainWindow.cpp" line="28930"/>
+        <location filename="../src/MainWindow.cpp" line="28953"/>
+        <location filename="../src/MainWindow.cpp" line="28954"/>
+        <location filename="../src/MainWindow.cpp" line="37288"/>
+        <location filename="../src/MainWindow.cpp" line="37290"/>
+        <location filename="../src/MainWindow.cpp" line="37676"/>
+        <location filename="../src/MainWindow.cpp" line="37689"/>
+        <location filename="../src/MainWindow.cpp" line="39483"/>
+        <location filename="../src/MainWindow.cpp" line="39485"/>
+        <location filename="../src/MainWindow.cpp" line="39514"/>
+        <location filename="../src/MainWindow.cpp" line="39516"/>
+        <location filename="../src/MainWindow.cpp" line="39537"/>
+        <location filename="../src/MainWindow.cpp" line="39539"/>
+        <location filename="../src/MainWindow.cpp" line="39564"/>
+        <location filename="../src/MainWindow.cpp" line="39566"/>
+        <location filename="../src/MainWindow.cpp" line="39596"/>
+        <location filename="../src/MainWindow.cpp" line="39598"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29312"/>
+        <location filename="../src/MainWindow.cpp" line="29035"/>
         <source>Missing module-build system (%1): install the %2 package from the Boot capabilities table.</source>
         <translation>Saknar modulbyggnadssystem (%1): installera %2-paketet från Boot-kapacitetsbordet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29343"/>
+        <location filename="../src/MainWindow.cpp" line="29066"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
         <translation>Saknade kärnan bygga träd: installera matchande %1 paketet för denna kärna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29353"/>
+        <location filename="../src/MainWindow.cpp" line="29076"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
         <translation>Saknar %1: installera %2-paketet från tabellen Boot-kapacitet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32950"/>
+        <location filename="../src/MainWindow.cpp" line="32667"/>
         <source>Clear the action register and cached diagnostics?</source>
         <translation>Rensa åtgärdsregistret och cachad diagnostik?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32951"/>
+        <location filename="../src/MainWindow.cpp" line="32668"/>
         <source>Cached diagnostics will also be cleared, and repair tools will be disabled until diagnostics are regenerated.</source>
         <translation>Cachad diagnostik kommer också att rensas, och reparationsverktyg kommer att inaktiveras tills diagnostiken regenereras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32976"/>
+        <location filename="../src/MainWindow.cpp" line="32693"/>
         <source>Cached diagnostics cleared; repair tools are disabled until diagnostics are regenerated.</source>
         <translation>Cached diagnostics cleared; reparationsverktyg är inaktiverade tills diagnostiken regenereras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33337"/>
+        <location filename="../src/MainWindow.cpp" line="33054"/>
         <source>Rebuild akmods modules</source>
         <translation>Rebuild akmods moduler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33349"/>
+        <location filename="../src/MainWindow.cpp" line="33066"/>
         <source>Rebuild akmods</source>
         <translation>Bygg akmods</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33352"/>
+        <location filename="../src/MainWindow.cpp" line="33069"/>
         <source>Rebuild AKMS</source>
         <translation>Bygg AKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37174"/>
-        <location filename="../src/MainWindow.cpp" line="37176"/>
-        <location filename="../src/MainWindow.cpp" line="37181"/>
-        <location filename="../src/MainWindow.cpp" line="37183"/>
-        <location filename="../src/MainWindow.cpp" line="37760"/>
-        <location filename="../src/MainWindow.cpp" line="37770"/>
-        <location filename="../src/MainWindow.cpp" line="37782"/>
-        <location filename="../src/MainWindow.cpp" line="37892"/>
-        <location filename="../src/MainWindow.cpp" line="37901"/>
+        <location filename="../src/MainWindow.cpp" line="36891"/>
+        <location filename="../src/MainWindow.cpp" line="36893"/>
+        <location filename="../src/MainWindow.cpp" line="36898"/>
+        <location filename="../src/MainWindow.cpp" line="36900"/>
+        <location filename="../src/MainWindow.cpp" line="37477"/>
+        <location filename="../src/MainWindow.cpp" line="37487"/>
+        <location filename="../src/MainWindow.cpp" line="37499"/>
+        <location filename="../src/MainWindow.cpp" line="37609"/>
+        <location filename="../src/MainWindow.cpp" line="37618"/>
         <source>Interactive tool — run individually</source>
         <translation>Interaktivt verktyg - kör individuellt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37361"/>
+        <location filename="../src/MainWindow.cpp" line="37078"/>
         <source>Running kernel: %1.</source>
         <translation>Kärnsten: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37364"/>
+        <location filename="../src/MainWindow.cpp" line="37081"/>
         <source>Newest installed kernel: %1.</source>
         <translation>Nyaste installerade kärna: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37380"/>
+        <location filename="../src/MainWindow.cpp" line="37097"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
         <translation>Repository senaste kärna: %1 (nyare än den installerade nyaste).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37384"/>
+        <location filename="../src/MainWindow.cpp" line="37101"/>
         <source>No superseded (older) kernels are installed.</source>
         <translation>Inga supersedda (äldre) kärnor är installerade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37386"/>
+        <location filename="../src/MainWindow.cpp" line="37103"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
         <translation>Supersededed kernel(s) tillgängliga för borttagning: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37399"/>
+        <location filename="../src/MainWindow.cpp" line="37116"/>
         <source>Approximately %1 MB would be restored.</source>
         <translation>Cirka %1 MB skulle återställas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37419"/>
+        <location filename="../src/MainWindow.cpp" line="37136"/>
         <source>Missing headers (latest kernel has no matching headers): %1.</source>
         <translation>Saknade rubriker (senaste kärnan har inga matchande rubriker): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37427"/>
+        <location filename="../src/MainWindow.cpp" line="37144"/>
         <source>Orphaned kernel components (no owning package): %1.</source>
         <translation>Föräldralösa kärnkomponenter (inget eget paket): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37431"/>
+        <location filename="../src/MainWindow.cpp" line="37148"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
         <translation>Föräldralös kärna bygga stöd (kernel borta): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <location filename="../src/MainWindow.cpp" line="37152"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
         <translation>Ofullständiga kärnor (installerat paket utan dess on-disk filer): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37520"/>
+        <location filename="../src/MainWindow.cpp" line="37237"/>
         <source>Remove oldest/superseded kernel(s)</source>
         <translation>Ta bort äldsta/överskådade kärnor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37524"/>
+        <location filename="../src/MainWindow.cpp" line="37241"/>
         <source>Remove newest kernel</source>
         <translation>Ta bort nyaste kärna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37528"/>
+        <location filename="../src/MainWindow.cpp" line="37245"/>
         <source>Remove orphaned headers</source>
         <translation>Ta bort föräldralösa rubriker</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37532"/>
+        <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Remove orphaned kernel components</source>
         <translation>Ta bort föräldralösa kärnkomponenter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37540"/>
+        <location filename="../src/MainWindow.cpp" line="37257"/>
         <source>Install missing headers</source>
         <translation>Installera saknade rubriker</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37544"/>
+        <location filename="../src/MainWindow.cpp" line="37261"/>
         <source>Reinstall/complete a kernel</source>
         <translation>Ominstallera/fullborda en kärna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37548"/>
+        <location filename="../src/MainWindow.cpp" line="37265"/>
         <source>Install repository-latest kernel</source>
         <translation>Installera repository-senaste kärnan</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37571"/>
+        <location filename="../src/MainWindow.cpp" line="37288"/>
         <source>Kernel repair refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Kernel reparation vägrade: kör %1 diagnostik först (ingen cachade kärnbevis).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37573"/>
+        <location filename="../src/MainWindow.cpp" line="37290"/>
         <source>Kernel repair unavailable</source>
         <translation>Kernel reparation otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37573"/>
+        <location filename="../src/MainWindow.cpp" line="37290"/>
         <source>Run the %1 diagnostic before starting kernel repair.</source>
         <translation>Kör %1-diagnostiken innan du startar kärnreparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37707"/>
+        <location filename="../src/MainWindow.cpp" line="37424"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>Denna karta direkt till Inställningar → Upgrade installerade paket.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37713"/>
+        <location filename="../src/MainWindow.cpp" line="37430"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Rebuild out-of-tree kernel moduler för kärnor installerade i den löpande värden eller valda reparationssystem med detekterade %1 byggsystemet. Hjälparen vägrar denna åtgärd när det upptäckta byggsystemet inte är installerat i det valda systemet.</translation>
     </message>
@@ -9483,178 +9446,178 @@ Paket: %1
         <translation type="vanished">Stäm av roten med dess startartefakter efter en partiell uppdatering eller ögonblicksbild-återställning: validera mapper/crypttab, bygg om de installerade kärnornas initramfs-avbildningar, reparera starthanterarvägen och regenerera konfigurationen, varje steg omverifieras här; en EFI / UKI-reparation som redan körts i denna session återanvänds medan mapper/crypttab-validering och initramfs-avstämning fortfarande körs. Kärnor och orelaterade startposter raderas aldrig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37863"/>
+        <location filename="../src/MainWindow.cpp" line="37580"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>Fedora BIOS-mål regenererar bara dracut-avbildningarna och GRUB2-konfigurationen; den skyddade ominstallationen av startkoden stannar i GRUB-steget.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37942"/>
-        <location filename="../src/MainWindow.cpp" line="37951"/>
-        <location filename="../src/MainWindow.cpp" line="37980"/>
+        <location filename="../src/MainWindow.cpp" line="37659"/>
+        <location filename="../src/MainWindow.cpp" line="37668"/>
+        <location filename="../src/MainWindow.cpp" line="37697"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 Status: otillgänglig – %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37974"/>
+        <location filename="../src/MainWindow.cpp" line="37691"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 Status: otillgänglig – saknad diagnostik: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38007"/>
+        <location filename="../src/MainWindow.cpp" line="37724"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>Rebuild %1 kärnmoduler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38027"/>
+        <location filename="../src/MainWindow.cpp" line="37744"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Välj en kärnreparationsåtgärd från bevisen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10623"/>
+        <location filename="../src/MainWindow.cpp" line="10602"/>
         <source>Mirrors the Settings → Full Repair plan checkbox.</source>
         <translation>Speglar inställningarna → Full Repair plan checkbox.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11014"/>
+        <location filename="../src/MainWindow.cpp" line="10993"/>
         <source>Load Btrfs root snapshots read-only.</source>
         <translation>Load Btrfs rot snapshots läs-bara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12611"/>
+        <location filename="../src/MainWindow.cpp" line="12590"/>
         <source>Marked for deletion; Save applies it.</source>
         <translation>Markerad för radering; Spara tillämpar den.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13136"/>
+        <location filename="../src/MainWindow.cpp" line="13115"/>
         <source>Move the selected boot entry up; not applied until Save.</source>
         <translation>Flytta det valda startinmatningen upp; inte tillämpas förrän Spara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13142"/>
+        <location filename="../src/MainWindow.cpp" line="13121"/>
         <source>Move the selected boot entry down; not applied until Save.</source>
         <translation>Flytta det valda startinmatningen ner; inte tillämpas förrän Spara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13174"/>
+        <location filename="../src/MainWindow.cpp" line="13153"/>
         <source>Read-only; switch to the EFI/UKI view to restore.</source>
         <translation>Växla bara till EFI / UKI-vyn för att återställa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17509"/>
+        <location filename="../src/MainWindow.cpp" line="17482"/>
         <source>Authorization request already running.</source>
         <translation>Tillståndsbegäran som redan körs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19954"/>
+        <location filename="../src/MainWindow.cpp" line="19927"/>
         <source>Host maintenance is active; file copy and chroot stay target-only.</source>
         <translation>Värdunderhåll är aktivt; filkopia och krot stannar endast mål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25589"/>
+        <location filename="../src/MainWindow.cpp" line="25366"/>
         <source>Run a guarded rsync dry-run.</source>
         <translation>Kör en skyddad rsync torr-run.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33901"/>
+        <location filename="../src/MainWindow.cpp" line="33618"/>
         <source>Entries from this window.</source>
         <translation>Inlägg från detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37116"/>
+        <location filename="../src/MainWindow.cpp" line="36833"/>
         <source>Run the selected stages using the cached diagnostics.</source>
         <translation>Kör de valda stegen med hjälp av den cachade diagnostiken.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37745"/>
+        <location filename="../src/MainWindow.cpp" line="37462"/>
         <source>The runlevel link is restored.</source>
         <translation>Rulelevel-länken återställs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37758"/>
+        <location filename="../src/MainWindow.cpp" line="37475"/>
         <source>Repair GPU driver</source>
         <translation>Reparera GPU-förare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37995"/>
+        <location filename="../src/MainWindow.cpp" line="37712"/>
         <source>Run the read-only safety preflight.</source>
         <translation>Kör den lätta säkerhetspreflighten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37997"/>
+        <location filename="../src/MainWindow.cpp" line="37714"/>
         <source>Check and repair the detected file systems.</source>
         <translation>Kontrollera och reparera de upptäckta filsystemen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37999"/>
+        <location filename="../src/MainWindow.cpp" line="37716"/>
         <source>Complete interrupted package configuration.</source>
         <translation>Fullständig avbruten paketkonfiguration.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38001"/>
+        <location filename="../src/MainWindow.cpp" line="37718"/>
         <source>Repair broken package dependencies.</source>
         <translation>Reparera brutna paketberoende.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38003"/>
+        <location filename="../src/MainWindow.cpp" line="37720"/>
         <source>Refresh package metadata.</source>
         <translation>Refresh paketmetadata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38005"/>
+        <location filename="../src/MainWindow.cpp" line="37722"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>Simulera och tillämpa en säker paketuppgradering.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38009"/>
+        <location filename="../src/MainWindow.cpp" line="37726"/>
         <source>Restore the graphical login manager.</source>
         <translation>Återställ den grafiska inloggningshanteraren.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38017"/>
+        <location filename="../src/MainWindow.cpp" line="37734"/>
         <source>Rebuild initramfs images.</source>
         <translation>Bygg initramfs bilder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38019"/>
+        <location filename="../src/MainWindow.cpp" line="37736"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>Reparera EFI / UKI startväg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38021"/>
+        <location filename="../src/MainWindow.cpp" line="37738"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>Ange GRUB2-konfigurationen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38021"/>
+        <location filename="../src/MainWindow.cpp" line="37738"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>Regenerera konfigurationen GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38023"/>
+        <location filename="../src/MainWindow.cpp" line="37740"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>Regenerera konfigurationen extlinux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38025"/>
+        <location filename="../src/MainWindow.cpp" line="37742"/>
         <source>Reconcile the boot stack.</source>
         <translation>Försona boot stack.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38031"/>
+        <location filename="../src/MainWindow.cpp" line="37748"/>
         <source>No repair workflow is registered.</source>
         <translation>Inget reparationsarbete registreras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38039"/>
+        <location filename="../src/MainWindow.cpp" line="37756"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>Återanvänder denna sessions bootloader reparation; mapper/crypttab och initramfs kör fortfarande.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8847"/>
+        <location filename="../src/MainWindow.cpp" line="8837"/>
         <source>The read-only check reported issues.</source>
         <translation>Den lätta kontrollen rapporterade problem.</translation>
     </message>
@@ -9704,343 +9667,343 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <translation>Det valda rotfilsystemet är %1, inte btrfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8862"/>
+        <location filename="../src/MainWindow.cpp" line="8852"/>
         <source>Offline repair modes refuse mounted filesystems; btrfs scrub and zpool scrub are online modes and require a mounted filesystem. btrfs check --repair asks for an extra backup warning before it runs.</source>
         <translation>Offline reparationslägen vägrar monterade filsystem; btrfs scrub och zpool scrub är online-lägen och kräver ett monterat filsystem. btrfs check-repair ber om en extra säkerhetskopieringsvarning innan den körs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8876"/>
+        <location filename="../src/MainWindow.cpp" line="8866"/>
         <source>Run Selected Repairs</source>
         <translation>Valda reparationer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9091"/>
+        <location filename="../src/MainWindow.cpp" line="9081"/>
         <source>Linux recovery and boot-repair utility</source>
         <translation>Linux återhämtning och boot-repair verktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9094"/>
+        <location filename="../src/MainWindow.cpp" line="9084"/>
         <source>GUARDED REPAIR  •  %1</source>
         <translation>GARDED REPAIR • %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9126"/>
-        <location filename="../src/MainWindow.cpp" line="9130"/>
+        <location filename="../src/MainWindow.cpp" line="9116"/>
+        <location filename="../src/MainWindow.cpp" line="9120"/>
         <source>A Boot Bitch operation is running in the background.</source>
         <translation>En Boot Bitch operation körs i bakgrunden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9179"/>
+        <location filename="../src/MainWindow.cpp" line="9169"/>
         <source>Show previous tab</source>
         <translation>Visa tidigare flik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9184"/>
+        <location filename="../src/MainWindow.cpp" line="9174"/>
         <source>Show next tab</source>
         <translation>Visa nästa flik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9212"/>
-        <location filename="../src/MainWindow.cpp" line="9675"/>
-        <location filename="../src/MainWindow.cpp" line="9725"/>
-        <location filename="../src/MainWindow.cpp" line="9726"/>
+        <location filename="../src/MainWindow.cpp" line="9202"/>
+        <location filename="../src/MainWindow.cpp" line="9654"/>
+        <location filename="../src/MainWindow.cpp" line="9704"/>
+        <location filename="../src/MainWindow.cpp" line="9705"/>
         <source>Systems</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9213"/>
-        <location filename="../src/MainWindow.cpp" line="9677"/>
-        <location filename="../src/MainWindow.cpp" line="10100"/>
-        <location filename="../src/MainWindow.cpp" line="10102"/>
-        <location filename="../src/MainWindow.cpp" line="14466"/>
-        <location filename="../src/MainWindow.cpp" line="14644"/>
+        <location filename="../src/MainWindow.cpp" line="9203"/>
+        <location filename="../src/MainWindow.cpp" line="9656"/>
+        <location filename="../src/MainWindow.cpp" line="10079"/>
+        <location filename="../src/MainWindow.cpp" line="10081"/>
+        <location filename="../src/MainWindow.cpp" line="14445"/>
+        <location filename="../src/MainWindow.cpp" line="14623"/>
         <source>Diagnostics</source>
         <translation>Diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9214"/>
-        <location filename="../src/MainWindow.cpp" line="11698"/>
-        <location filename="../src/MainWindow.cpp" line="11700"/>
-        <location filename="../src/MainWindow.cpp" line="12093"/>
-        <location filename="../src/MainWindow.cpp" line="23026"/>
+        <location filename="../src/MainWindow.cpp" line="9204"/>
+        <location filename="../src/MainWindow.cpp" line="11677"/>
+        <location filename="../src/MainWindow.cpp" line="11679"/>
+        <location filename="../src/MainWindow.cpp" line="12072"/>
+        <location filename="../src/MainWindow.cpp" line="22875"/>
         <source>EFI boot entries</source>
         <translation>EFI startposter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9215"/>
+        <location filename="../src/MainWindow.cpp" line="9205"/>
         <source>Repair</source>
         <comment>tab noun</comment>
         <translation>Reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9216"/>
-        <location filename="../src/MainWindow.cpp" line="10769"/>
-        <location filename="../src/MainWindow.cpp" line="23029"/>
+        <location filename="../src/MainWindow.cpp" line="9206"/>
+        <location filename="../src/MainWindow.cpp" line="10748"/>
+        <location filename="../src/MainWindow.cpp" line="22878"/>
         <source>Snapshots</source>
         <translation>Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9217"/>
-        <location filename="../src/MainWindow.cpp" line="13911"/>
-        <location filename="../src/MainWindow.cpp" line="26328"/>
-        <location filename="../src/MainWindow.cpp" line="26372"/>
+        <location filename="../src/MainWindow.cpp" line="9207"/>
+        <location filename="../src/MainWindow.cpp" line="13890"/>
+        <location filename="../src/MainWindow.cpp" line="26105"/>
+        <location filename="../src/MainWindow.cpp" line="26149"/>
         <source>Chroot Shell</source>
         <translation>Chroot-skal</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9218"/>
-        <location filename="../src/MainWindow.cpp" line="14061"/>
+        <location filename="../src/MainWindow.cpp" line="9208"/>
+        <location filename="../src/MainWindow.cpp" line="14040"/>
         <source>File Copy</source>
         <translation>Filkopiering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9219"/>
-        <location filename="../src/MainWindow.cpp" line="9679"/>
-        <location filename="../src/MainWindow.cpp" line="14377"/>
+        <location filename="../src/MainWindow.cpp" line="9209"/>
+        <location filename="../src/MainWindow.cpp" line="9658"/>
+        <location filename="../src/MainWindow.cpp" line="14356"/>
         <source>Logs</source>
         <translation>Loggar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9220"/>
-        <location filename="../src/MainWindow.cpp" line="9681"/>
+        <location filename="../src/MainWindow.cpp" line="9210"/>
+        <location filename="../src/MainWindow.cpp" line="9660"/>
         <source>Settings</source>
         <translation>Inställningar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9341"/>
+        <location filename="../src/MainWindow.cpp" line="9320"/>
         <source>Ready — guarded repair mode</source>
         <translation>Redo – bevakat reparationsläge</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9648"/>
+        <location filename="../src/MainWindow.cpp" line="9627"/>
         <source>&amp;File</source>
         <translation>-&amp;fil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9649"/>
-        <location filename="../src/MainWindow.cpp" line="9729"/>
+        <location filename="../src/MainWindow.cpp" line="9628"/>
+        <location filename="../src/MainWindow.cpp" line="9708"/>
         <source>Refresh Devices</source>
         <translation>Refresh Devices</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9655"/>
+        <location filename="../src/MainWindow.cpp" line="9634"/>
         <source>Lock Administrator Session</source>
         <translation>Lock Administrator Session</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9666"/>
+        <location filename="../src/MainWindow.cpp" line="9645"/>
         <source>Administrator session locked — owned target resources released; the next privileged action will request authorization.</source>
         <translation>Administratörssession låst - ägda målresurser som släpptes; nästa privilegierade åtgärd kommer att begära tillstånd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9670"/>
+        <location filename="../src/MainWindow.cpp" line="9649"/>
         <source>Quit</source>
         <translation>Avsluta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9674"/>
+        <location filename="../src/MainWindow.cpp" line="9653"/>
         <source>&amp;View</source>
         <translation>&amp;View</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9685"/>
+        <location filename="../src/MainWindow.cpp" line="9664"/>
         <source>Auto-size Device Columns</source>
         <translation>Autostorlek Device Columns</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9688"/>
+        <location filename="../src/MainWindow.cpp" line="9667"/>
         <source>Wrap Log Lines</source>
         <translation>Wrap Log Lines</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9693"/>
+        <location filename="../src/MainWindow.cpp" line="9672"/>
         <source>&amp;Help</source>
         <translation>&amp;Hjälp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9694"/>
-        <location filename="../src/MainWindow.cpp" line="35493"/>
+        <location filename="../src/MainWindow.cpp" line="9673"/>
+        <location filename="../src/MainWindow.cpp" line="35210"/>
         <source>Using Boot Bitch</source>
         <translation>Använda Boot Bitch</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9697"/>
-        <location filename="../src/MainWindow.cpp" line="35516"/>
+        <location filename="../src/MainWindow.cpp" line="9676"/>
+        <location filename="../src/MainWindow.cpp" line="35233"/>
         <source>About Boot Bitch</source>
         <translation>Om Boot Bitch</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9727"/>
+        <location filename="../src/MainWindow.cpp" line="9706"/>
         <source>Select a physical drive; Boot Bitch resolves the most likely Linux system volume automatically. The running host stays protected from ordinary target repairs, with a separate explicit host-maintenance path for its own system.</source>
         <translation>Välj en fysisk enhet; Boot Bitch löser den mest sannolika Linux-systemvolymen automatiskt. Den löpande värden förblir skyddad från vanliga målreparationer, med en separat explicit värdunderhållsväg för sitt eget system.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9730"/>
+        <location filename="../src/MainWindow.cpp" line="9709"/>
         <source>Re-scan connected storage and repair targets.</source>
         <translation>Re-scan anslutna lagrings-och reparationsmål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9767"/>
+        <location filename="../src/MainWindow.cpp" line="9746"/>
         <source>Detecting running system…</source>
         <translation>Detektera körsystem…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9778"/>
+        <location filename="../src/MainWindow.cpp" line="9757"/>
         <source>Detecting protected storage…</source>
         <translation>Upptäck skyddad lagring…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9798"/>
+        <location filename="../src/MainWindow.cpp" line="9777"/>
         <source>PROTECTED</source>
         <translation>Protekterad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9804"/>
+        <location filename="../src/MainWindow.cpp" line="9783"/>
         <source>The running host remains protected from ordinary repair-target operations.</source>
         <translation>Den löpande värden förblir skyddad från vanliga reparationsmål operationer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9807"/>
+        <location filename="../src/MainWindow.cpp" line="9786"/>
         <source>Details</source>
         <translation>Detaljer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9809"/>
+        <location filename="../src/MainWindow.cpp" line="9788"/>
         <source>Show read-only details for the protected running host.</source>
         <translation>Visa endast detaljer för den skyddade körvärden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9813"/>
-        <location filename="../src/MainWindow.cpp" line="15666"/>
+        <location filename="../src/MainWindow.cpp" line="9792"/>
+        <location filename="../src/MainWindow.cpp" line="15639"/>
         <source>Host Maintenance</source>
         <translation>Värd underhåll</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9820"/>
-        <location filename="../src/MainWindow.cpp" line="15893"/>
+        <location filename="../src/MainWindow.cpp" line="9799"/>
+        <location filename="../src/MainWindow.cpp" line="15866"/>
         <source>Make Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9837"/>
+        <location filename="../src/MainWindow.cpp" line="9816"/>
         <source>Available repair targets</source>
         <translation>Tillgängliga reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9838"/>
+        <location filename="../src/MainWindow.cpp" line="9817"/>
         <source>Repair targets</source>
         <translation>Reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9839"/>
+        <location filename="../src/MainWindow.cpp" line="9818"/>
         <source>Drives are ranked by visible Linux, EFI, filesystem and encryption evidence. Select the top-level drive; partitions and mapped volumes are informational.</source>
         <translation>Körningar rankas av synliga Linux, EFI, filsystem och krypteringsbevis. Välj den övre körningen; partitioner och mappade volymer är informativa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9841"/>
+        <location filename="../src/MainWindow.cpp" line="9820"/>
         <source>Most likely first</source>
         <translation>Mest troligt första</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9859"/>
+        <location filename="../src/MainWindow.cpp" line="9838"/>
         <source>Model / Label</source>
         <translation>Modell / Label</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9859"/>
-        <location filename="../src/MainWindow.cpp" line="10909"/>
-        <location filename="../src/MainWindow.cpp" line="14772"/>
-        <location filename="../src/MainWindow.cpp" line="14840"/>
+        <location filename="../src/MainWindow.cpp" line="9838"/>
+        <location filename="../src/MainWindow.cpp" line="10888"/>
+        <location filename="../src/MainWindow.cpp" line="14751"/>
+        <location filename="../src/MainWindow.cpp" line="14819"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9859"/>
+        <location filename="../src/MainWindow.cpp" line="9838"/>
         <source>Connection</source>
         <translation>Anslutning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9860"/>
+        <location filename="../src/MainWindow.cpp" line="9839"/>
         <source>Size</source>
         <translation>Storlek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9860"/>
+        <location filename="../src/MainWindow.cpp" line="9839"/>
         <source>Filesystem</source>
         <translation>Filsystem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9904"/>
+        <location filename="../src/MainWindow.cpp" line="9883"/>
         <source>Select Target</source>
         <translation>Välj mål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9908"/>
-        <location filename="../src/MainWindow.cpp" line="15565"/>
-        <location filename="../src/MainWindow.cpp" line="16151"/>
-        <location filename="../src/MainWindow.cpp" line="17423"/>
-        <location filename="../src/MainWindow.cpp" line="19779"/>
+        <location filename="../src/MainWindow.cpp" line="9887"/>
+        <location filename="../src/MainWindow.cpp" line="15538"/>
+        <location filename="../src/MainWindow.cpp" line="16124"/>
+        <location filename="../src/MainWindow.cpp" line="17396"/>
+        <location filename="../src/MainWindow.cpp" line="19752"/>
         <source>Unlock</source>
         <translation>Lås upp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9910"/>
-        <location filename="../src/MainWindow.cpp" line="15567"/>
+        <location filename="../src/MainWindow.cpp" line="9889"/>
+        <location filename="../src/MainWindow.cpp" line="15540"/>
         <source>Select a drive whose detected target is a locked LUKS volume.</source>
         <translation>Välj en enhet vars detekterade mål är en låst LUKS-volym.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9931"/>
+        <location filename="../src/MainWindow.cpp" line="9910"/>
         <source>Authorize</source>
         <translation>Auktorisera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9939"/>
-        <location filename="../src/MainWindow.cpp" line="19951"/>
+        <location filename="../src/MainWindow.cpp" line="9918"/>
+        <location filename="../src/MainWindow.cpp" line="19924"/>
         <source>Committed target: none</source>
         <translation>Kommitterat mål: ingen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9945"/>
+        <location filename="../src/MainWindow.cpp" line="9924"/>
         <source>Unlock status</source>
         <translation>Lås upp status</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9959"/>
-        <location filename="../src/MainWindow.cpp" line="15570"/>
+        <location filename="../src/MainWindow.cpp" line="9938"/>
+        <location filename="../src/MainWindow.cpp" line="15543"/>
         <source>Select a drive to see unlock status.</source>
         <translation>Välj en enhet för att se låsa upp status.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9960"/>
-        <location filename="../src/MainWindow.cpp" line="16146"/>
-        <location filename="../src/MainWindow.cpp" line="17742"/>
+        <location filename="../src/MainWindow.cpp" line="9939"/>
+        <location filename="../src/MainWindow.cpp" line="16119"/>
+        <location filename="../src/MainWindow.cpp" line="17715"/>
         <source>No unlock operation recorded for this drive in the current session.</source>
         <translation>Ingen låsoperation registrerad för den här enheten i den aktuella sessionen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9964"/>
+        <location filename="../src/MainWindow.cpp" line="9943"/>
         <source>Selected drive details</source>
         <translation>Detaljer för vald enhet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10004"/>
+        <location filename="../src/MainWindow.cpp" line="9983"/>
         <source>Drive:</source>
         <translation>Kör:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10005"/>
+        <location filename="../src/MainWindow.cpp" line="9984"/>
         <source>Detected target:</source>
         <translation>Upptäckt mål:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10006"/>
+        <location filename="../src/MainWindow.cpp" line="9985"/>
         <source>Model / label:</source>
         <translation>Modell/etikett:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5134"/>
-        <location filename="../src/MainWindow.cpp" line="10007"/>
+        <location filename="../src/MainWindow.cpp" line="5124"/>
+        <location filename="../src/MainWindow.cpp" line="9986"/>
         <source>Status:</source>
         <translation>Status:</translation>
     </message>
@@ -10060,1226 +10023,1226 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <translation>VÄGRAT: &apos;%1&apos; är inte en giltig kernel-version eller variantnamn; dess komponenter på disken rensades inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4477"/>
+        <location filename="../src/MainWindow.cpp" line="4471"/>
         <source>Selected component %1 (%2) is already mounted at %3. Read-only image filesystems are not Linux install disks, so the existing mount is never adopted into the repair session.</source>
         <translation>Vald komponent %1 (%2) är redan monterad på %3. Endast bildfilsystem är inte Linux installera diskar, så den befintliga monteringen antas aldrig i reparationssessionen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4478"/>
+        <location filename="../src/MainWindow.cpp" line="4472"/>
         <source>Selected component %1 (%2) is already mounted at %3 and carries no /etc/os-release: it is not a Linux install disk. The existing mount is never re-mounted, and the not-a-Linux-install check runs against it.</source>
         <translation>Vald komponent %1 (%2) är redan monterad på %3 och bär ingen /etc/os-release: det är inte en Linux-installationsdisk. Den befintliga monteringen återmonteras aldrig, och kontrollen inte-a-Linux-install går emot den.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10008"/>
+        <location filename="../src/MainWindow.cpp" line="9987"/>
         <source>Size:</source>
         <translation>Storlek:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10009"/>
+        <location filename="../src/MainWindow.cpp" line="9988"/>
         <source>Connection:</source>
         <translation>Anslutning:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10010"/>
+        <location filename="../src/MainWindow.cpp" line="9989"/>
         <source>Filesystem:</source>
         <translation>Filsystem:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10011"/>
+        <location filename="../src/MainWindow.cpp" line="9990"/>
         <source>UUID:</source>
         <translation>UUID:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10012"/>
+        <location filename="../src/MainWindow.cpp" line="9991"/>
         <source>Mounts:</source>
         <translation>Mounts:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10013"/>
+        <location filename="../src/MainWindow.cpp" line="9992"/>
         <source>Protection:</source>
         <translation>Skydd:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10103"/>
+        <location filename="../src/MainWindow.cpp" line="10082"/>
         <source>Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while Host Maintenance is active. Running Host diagnostics are available only inside the explicit Host Maintenance scope: enter Host Maintenance on the protected running-host card in Systems first. Both scopes provide read-only diagnostics; host EFI/UKI checks inspect the active ESP and firmware entries, while repair-drive checks mount only that system read-only.</source>
         <translation>Diagnostik följer sidan System: den valda reparationsenheten medan Värd Underhåll är avstängd, eller den skyddade körvärden medan Värd Underhåll är aktiv. Köra värddiagnostik finns endast i det explicita Host Maintenance-området: ange värdunderhåll på det skyddade körkortet i System först. Båda omfattningarna ger lätt diagnostik; värd EFI / UKI kontroller inspektera de aktiva ESP och firmware poster, medan reparation-drive kontroller monterar bara det systemet lätt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10112"/>
-        <location filename="../src/MainWindow.cpp" line="10393"/>
-        <location filename="../src/MainWindow.cpp" line="10772"/>
-        <location filename="../src/MainWindow.cpp" line="11724"/>
-        <location filename="../src/MainWindow.cpp" line="13917"/>
-        <location filename="../src/MainWindow.cpp" line="14065"/>
-        <location filename="../src/MainWindow.cpp" line="19893"/>
+        <location filename="../src/MainWindow.cpp" line="10091"/>
+        <location filename="../src/MainWindow.cpp" line="10372"/>
+        <location filename="../src/MainWindow.cpp" line="10751"/>
+        <location filename="../src/MainWindow.cpp" line="11703"/>
+        <location filename="../src/MainWindow.cpp" line="13896"/>
+        <location filename="../src/MainWindow.cpp" line="14044"/>
+        <location filename="../src/MainWindow.cpp" line="19866"/>
         <source>Target: none selected</source>
         <translation>Mål: ingen vald</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10117"/>
-        <location filename="../src/MainWindow.cpp" line="31327"/>
-        <location filename="../src/MainWindow.cpp" line="31452"/>
-        <location filename="../src/MainWindow.cpp" line="31533"/>
-        <location filename="../src/MainWindow.cpp" line="32361"/>
-        <location filename="../src/MainWindow.cpp" line="32423"/>
+        <location filename="../src/MainWindow.cpp" line="10096"/>
+        <location filename="../src/MainWindow.cpp" line="31047"/>
+        <location filename="../src/MainWindow.cpp" line="31160"/>
+        <location filename="../src/MainWindow.cpp" line="31247"/>
+        <location filename="../src/MainWindow.cpp" line="32078"/>
+        <location filename="../src/MainWindow.cpp" line="32140"/>
         <source>Run All</source>
         <translation>Kör alla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10118"/>
+        <location filename="../src/MainWindow.cpp" line="10097"/>
         <source>Run All — run every available read-only diagnostic for the current scope.</source>
         <translation>Kör alla - kör varje tillgänglig lätt diagnostik för nuvarande omfattning.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10157"/>
+        <location filename="../src/MainWindow.cpp" line="10136"/>
         <source>Target configuration:</source>
         <translation>Målkonfiguration:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10168"/>
+        <location filename="../src/MainWindow.cpp" line="10147"/>
         <source>Diagnostic checks</source>
         <translation>Diagnostiska kontroller</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10197"/>
+        <location filename="../src/MainWindow.cpp" line="10176"/>
         <source>Selected diagnostic</source>
         <translation>Vald diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10202"/>
-        <location filename="../src/MainWindow.cpp" line="27707"/>
+        <location filename="../src/MainWindow.cpp" line="10181"/>
+        <location filename="../src/MainWindow.cpp" line="27484"/>
         <source>Select a diagnostic</source>
         <translation>Välj en diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10214"/>
-        <location filename="../src/MainWindow.cpp" line="27708"/>
+        <location filename="../src/MainWindow.cpp" line="10193"/>
+        <location filename="../src/MainWindow.cpp" line="27485"/>
         <source>Choose a diagnostic from the list.</source>
         <translation>Välj en diagnostik från listan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10218"/>
-        <location filename="../src/MainWindow.cpp" line="26191"/>
-        <location filename="../src/MainWindow.cpp" line="38909"/>
+        <location filename="../src/MainWindow.cpp" line="10197"/>
+        <location filename="../src/MainWindow.cpp" line="25968"/>
+        <location filename="../src/MainWindow.cpp" line="38626"/>
         <source>Ready</source>
         <translation>Redo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10231"/>
+        <location filename="../src/MainWindow.cpp" line="10210"/>
         <source>Results</source>
         <translation>Resultat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10234"/>
-        <location filename="../src/MainWindow.cpp" line="27710"/>
-        <location filename="../src/MainWindow.cpp" line="27784"/>
-        <location filename="../src/MainWindow.cpp" line="27793"/>
-        <location filename="../src/MainWindow.cpp" line="27832"/>
+        <location filename="../src/MainWindow.cpp" line="10213"/>
+        <location filename="../src/MainWindow.cpp" line="27487"/>
+        <location filename="../src/MainWindow.cpp" line="27561"/>
+        <location filename="../src/MainWindow.cpp" line="27570"/>
+        <location filename="../src/MainWindow.cpp" line="27609"/>
         <source>Run Diagnostic</source>
         <translation>Kör diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10242"/>
+        <location filename="../src/MainWindow.cpp" line="10221"/>
         <source>Diagnostic results appear here.</source>
         <translation>Diagnostiska resultat visas här.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10279"/>
+        <location filename="../src/MainWindow.cpp" line="10258"/>
         <source>Copy Results</source>
         <translation>Kopiera resultat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10280"/>
+        <location filename="../src/MainWindow.cpp" line="10259"/>
         <source>Save Results…</source>
         <translation>Spara resultat…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10391"/>
+        <location filename="../src/MainWindow.cpp" line="10370"/>
         <source>Run one repair tool or use the Full Repair plan against the selected repair drive. Choose Host Maintenance on Systems to run the same supported, guarded stages against the protected Running Host. Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (EFI / UKI bootloader, GRUB or extlinux configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance.</source>
         <translation>Kör ett reparationsverktyg eller använd Full Repair-planen mot den valda reparationsenheten. Välj värdunderhåll på system för att köra samma stödda, skyddade stadier mot den skyddade löpande värden. Välj Full Repair-steg i Inställningar. Aktiverade stadier körs i den ordning som visas. Varje konfigurerbart stadium visas också nedan som ett individuellt verktyg; Full Repair-kolumnen speglar dess nuvarande inställningar. Boot-verktygen (EFI / UKI bootloader, GRUB eller extlinux konfiguration, boot-stack försoning och Make Default) är oberoende: kör dem i någon ordning, och en senare åtgärd verifierar vad en tidigare ändrade och rapporterar sitt eget resultat. Den aktiva omfattningen visas bredvid Repair: vald reparationsenhet eller Running Host-underhåll.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10440"/>
-        <location filename="../src/MainWindow.cpp" line="14666"/>
+        <location filename="../src/MainWindow.cpp" line="10419"/>
+        <location filename="../src/MainWindow.cpp" line="14645"/>
         <source>Full Repair plan</source>
         <translation>Full reparation plan</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10452"/>
-        <location filename="../src/MainWindow.cpp" line="37041"/>
+        <location filename="../src/MainWindow.cpp" line="10431"/>
+        <location filename="../src/MainWindow.cpp" line="36758"/>
         <source>No stages selected</source>
         <translation>Inga steg valda</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10458"/>
+        <location filename="../src/MainWindow.cpp" line="10437"/>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
         <translation>Kör alla diagnostik för det valda målet eller körvärden innan du startar Full Repair. Rapporten är lättbevis som används för att välja och bekräfta reparationsstadier.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10474"/>
+        <location filename="../src/MainWindow.cpp" line="10453"/>
         <source>Open Settings to choose which Full Repair stages are part of the plan.</source>
         <translation>Öppna inställningar för att välja vilka Full Repair-steg som ingår i planen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10483"/>
-        <location filename="../src/MainWindow.cpp" line="39945"/>
+        <location filename="../src/MainWindow.cpp" line="10462"/>
+        <location filename="../src/MainWindow.cpp" line="39662"/>
         <source>Run Full Repair</source>
         <translation>Fullständig reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10545"/>
+        <location filename="../src/MainWindow.cpp" line="10524"/>
         <source>Individual repair tools</source>
         <translation>Individuella reparationsverktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10551"/>
+        <location filename="../src/MainWindow.cpp" line="10530"/>
         <source>Tool</source>
         <translation>Verktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10551"/>
-        <location filename="../src/MainWindow.cpp" line="39907"/>
-        <location filename="../src/MainWindow.cpp" line="40007"/>
-        <location filename="../src/MainWindow.cpp" line="40021"/>
+        <location filename="../src/MainWindow.cpp" line="10530"/>
+        <location filename="../src/MainWindow.cpp" line="39624"/>
+        <location filename="../src/MainWindow.cpp" line="39724"/>
+        <location filename="../src/MainWindow.cpp" line="39738"/>
         <source>Full Repair</source>
         <translation>Full reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10596"/>
-        <location filename="../src/MainWindow.cpp" line="37647"/>
+        <location filename="../src/MainWindow.cpp" line="10575"/>
+        <location filename="../src/MainWindow.cpp" line="37364"/>
         <source>Validate environment</source>
         <translation>Validera miljö</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10597"/>
-        <location filename="../src/MainWindow.cpp" line="37844"/>
-        <location filename="../src/MainWindow.cpp" line="40400"/>
-        <location filename="../src/MainWindow.cpp" line="40431"/>
+        <location filename="../src/MainWindow.cpp" line="10576"/>
+        <location filename="../src/MainWindow.cpp" line="37561"/>
+        <location filename="../src/MainWindow.cpp" line="40117"/>
+        <location filename="../src/MainWindow.cpp" line="40148"/>
         <source>File system repair</source>
         <translation>Filsystem reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10598"/>
-        <location filename="../src/MainWindow.cpp" line="37655"/>
-        <location filename="../src/MainWindow.cpp" line="39579"/>
+        <location filename="../src/MainWindow.cpp" line="10577"/>
+        <location filename="../src/MainWindow.cpp" line="37372"/>
+        <location filename="../src/MainWindow.cpp" line="39296"/>
         <source>Complete package configuration</source>
         <translation>Komplett paketkonfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10599"/>
-        <location filename="../src/MainWindow.cpp" line="37662"/>
-        <location filename="../src/MainWindow.cpp" line="39583"/>
+        <location filename="../src/MainWindow.cpp" line="10578"/>
+        <location filename="../src/MainWindow.cpp" line="37379"/>
+        <location filename="../src/MainWindow.cpp" line="39300"/>
         <source>Repair broken dependencies</source>
         <translation>Reparera brutna beroenden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10600"/>
-        <location filename="../src/MainWindow.cpp" line="14677"/>
-        <location filename="../src/MainWindow.cpp" line="36947"/>
-        <location filename="../src/MainWindow.cpp" line="37673"/>
-        <location filename="../src/MainWindow.cpp" line="38752"/>
-        <location filename="../src/MainWindow.cpp" line="39587"/>
+        <location filename="../src/MainWindow.cpp" line="10579"/>
+        <location filename="../src/MainWindow.cpp" line="14656"/>
+        <location filename="../src/MainWindow.cpp" line="36664"/>
+        <location filename="../src/MainWindow.cpp" line="37390"/>
+        <location filename="../src/MainWindow.cpp" line="38469"/>
+        <location filename="../src/MainWindow.cpp" line="39304"/>
         <source>Refresh package metadata</source>
         <translation>Refresh paket metadata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10601"/>
-        <location filename="../src/MainWindow.cpp" line="36948"/>
-        <location filename="../src/MainWindow.cpp" line="37684"/>
-        <location filename="../src/MainWindow.cpp" line="39591"/>
+        <location filename="../src/MainWindow.cpp" line="10580"/>
+        <location filename="../src/MainWindow.cpp" line="36665"/>
+        <location filename="../src/MainWindow.cpp" line="37401"/>
+        <location filename="../src/MainWindow.cpp" line="39308"/>
         <source>Upgrade installed packages</source>
         <translation>Uppgradera installerade paket</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10604"/>
-        <location filename="../src/MainWindow.cpp" line="37784"/>
+        <location filename="../src/MainWindow.cpp" line="10583"/>
+        <location filename="../src/MainWindow.cpp" line="37501"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10610"/>
-        <location filename="../src/MainWindow.cpp" line="37796"/>
+        <location filename="../src/MainWindow.cpp" line="10589"/>
+        <location filename="../src/MainWindow.cpp" line="37513"/>
         <source>EFI / UKI bootloader</source>
         <translation>EFI / UKI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10612"/>
-        <location filename="../src/MainWindow.cpp" line="37837"/>
+        <location filename="../src/MainWindow.cpp" line="10591"/>
+        <location filename="../src/MainWindow.cpp" line="37554"/>
         <source>extlinux configuration</source>
         <translation>extlinux konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10613"/>
-        <location filename="../src/MainWindow.cpp" line="37855"/>
+        <location filename="../src/MainWindow.cpp" line="10592"/>
+        <location filename="../src/MainWindow.cpp" line="37572"/>
         <source>Boot stack reconciliation</source>
         <translation>Boot Stack försoning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10641"/>
+        <location filename="../src/MainWindow.cpp" line="10620"/>
         <source>Selected tool</source>
         <translation>Valt verktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10662"/>
-        <location filename="../src/MainWindow.cpp" line="37599"/>
+        <location filename="../src/MainWindow.cpp" line="10641"/>
+        <location filename="../src/MainWindow.cpp" line="37316"/>
         <source>Select a repair tool</source>
         <translation>Välj ett reparationsverktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10665"/>
-        <location filename="../src/MainWindow.cpp" line="37602"/>
+        <location filename="../src/MainWindow.cpp" line="10644"/>
+        <location filename="../src/MainWindow.cpp" line="37319"/>
         <source>Run Tool</source>
         <translation>Kör</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10677"/>
+        <location filename="../src/MainWindow.cpp" line="10656"/>
         <source>Select a tool to review its repair action.</source>
         <translation>Välj ett verktyg för att granska dess reparationsåtgärder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10768"/>
+        <location filename="../src/MainWindow.cpp" line="10747"/>
         <source>Btrfs snapshots</source>
         <translation>Btrfs-Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10770"/>
+        <location filename="../src/MainWindow.cpp" line="10749"/>
         <source>Inspect Btrfs root snapshots and perform a transactional rollback. Rollback keeps the source snapshot unchanged, preserves the current @ root, promotes a writable copy to @, rebuilds the boot stack and automatically restores the old root if post-switch validation fails. In Host Maintenance the same workflow targets the running host through Snapper @ snapshots and Boot Bitch @rollback-before-* undo points; the running host starts the promoted root only after a reboot.</source>
         <translation>Inspektera Btrfs rot snapshots och utföra en transaktionsrullning. Rollback håller källan snapshot oförändrad, bevarar den nuvarande @ root, främjar en skrivbar kopia till @, återuppbygger startstacken och återställer automatiskt den gamla roten om post-switch validering misslyckas. I Host Maintenance samma arbetsflöde riktar sig den löpande värden genom Snapper @ snapshots och Boot Bitch @rollback-före-* undo poäng; den löpande värden startar den främjade roten först efter en omstart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10423"/>
-        <location filename="../src/MainWindow.cpp" line="10833"/>
-        <location filename="../src/MainWindow.cpp" line="21952"/>
-        <location filename="../src/MainWindow.cpp" line="24763"/>
-        <location filename="../src/MainWindow.cpp" line="24775"/>
-        <location filename="../src/MainWindow.cpp" line="39503"/>
+        <location filename="../src/MainWindow.cpp" line="10402"/>
+        <location filename="../src/MainWindow.cpp" line="10812"/>
+        <location filename="../src/MainWindow.cpp" line="23029"/>
+        <location filename="../src/MainWindow.cpp" line="24558"/>
+        <location filename="../src/MainWindow.cpp" line="24570"/>
+        <location filename="../src/MainWindow.cpp" line="39220"/>
         <source>Reboot Now</source>
         <translation>Starta om</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10425"/>
-        <location filename="../src/MainWindow.cpp" line="10835"/>
-        <location filename="../src/MainWindow.cpp" line="21953"/>
-        <location filename="../src/MainWindow.cpp" line="39504"/>
+        <location filename="../src/MainWindow.cpp" line="10404"/>
+        <location filename="../src/MainWindow.cpp" line="10814"/>
+        <location filename="../src/MainWindow.cpp" line="23030"/>
+        <location filename="../src/MainWindow.cpp" line="39221"/>
         <source>Later</source>
         <translation>Senare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10854"/>
+        <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
         <translation>Reboot påminnelse gömd; den löpande rollbacken förblir förberedd tills värden är omstartad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10909"/>
+        <location filename="../src/MainWindow.cpp" line="10888"/>
         <source>Snapshot</source>
         <translation>Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10909"/>
+        <location filename="../src/MainWindow.cpp" line="10888"/>
         <source>Created</source>
         <translation>Skapad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10909"/>
+        <location filename="../src/MainWindow.cpp" line="10888"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10909"/>
+        <location filename="../src/MainWindow.cpp" line="10888"/>
         <source>Description</source>
         <translation>Beskrivning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10962"/>
+        <location filename="../src/MainWindow.cpp" line="10941"/>
         <source>Load snapshots to inspect recovery points. Snapshot discovery runs through the guarded read-only helper, so root-owned Snapper metadata does not need to be readable by the desktop user.</source>
         <translation>Load snapshots för att inspektera återhämtningspunkter. Snapshot-upptäckten går igenom den skyddade lättläst hjälpare, så rotägda Snapper-metadata behöver inte läsas av skrivbordsanvändaren.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10974"/>
+        <location filename="../src/MainWindow.cpp" line="10953"/>
         <source>Snapshot inventory</source>
         <translation>Snapshot-inventering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10994"/>
+        <location filename="../src/MainWindow.cpp" line="10973"/>
         <source>Load Snapshots</source>
         <translation>Ladda Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10996"/>
+        <location filename="../src/MainWindow.cpp" line="10975"/>
         <source>Inspect Selected</source>
         <translation>Inspektera vald</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10997"/>
+        <location filename="../src/MainWindow.cpp" line="10976"/>
         <source>Roll Back to Selected</source>
         <translation>Rulla tillbaka till vald</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11139"/>
+        <location filename="../src/MainWindow.cpp" line="11118"/>
         <source>Boot %1</source>
         <translation>Boot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11140"/>
-        <location filename="../src/MainWindow.cpp" line="11248"/>
+        <location filename="../src/MainWindow.cpp" line="11119"/>
+        <location filename="../src/MainWindow.cpp" line="11227"/>
         <source>Label: %1</source>
         <translation>Etikett: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11141"/>
+        <location filename="../src/MainWindow.cpp" line="11120"/>
         <source>Loader: %1</source>
         <translation>Laddare: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11142"/>
-        <location filename="../src/MainWindow.cpp" line="11194"/>
+        <location filename="../src/MainWindow.cpp" line="11121"/>
+        <location filename="../src/MainWindow.cpp" line="11173"/>
         <source>Class: %1</source>
         <translation>Klass: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11143"/>
+        <location filename="../src/MainWindow.cpp" line="11122"/>
         <source>Role: %1</source>
         <translation>Roll: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11144"/>
+        <location filename="../src/MainWindow.cpp" line="11123"/>
         <source>PARTUUID: %1</source>
         <translation>PARTUUID: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11146"/>
+        <location filename="../src/MainWindow.cpp" line="11125"/>
         <source>Drive: %1</source>
         <translation>Kör: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11149"/>
+        <location filename="../src/MainWindow.cpp" line="11128"/>
         <source>Listed in BootOrder: yes</source>
         <translation>Listat i BootOrder: Ja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11150"/>
+        <location filename="../src/MainWindow.cpp" line="11129"/>
         <source>Listed in BootOrder: no (omitted by firmware)</source>
         <translation>Listad i BootOrder: Nej (utgiven av firmware)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11152"/>
+        <location filename="../src/MainWindow.cpp" line="11131"/>
         <source>This entry is currently active (BootCurrent).</source>
         <translation>Denna post är för närvarande aktiv (BootCurrent).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11164"/>
+        <location filename="../src/MainWindow.cpp" line="11143"/>
         <source>GRUB menu</source>
         <translation>GRUB meny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11167"/>
+        <location filename="../src/MainWindow.cpp" line="11146"/>
         <source>Direct (UKI)</source>
         <translation>Direkt (UKI)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11170"/>
+        <location filename="../src/MainWindow.cpp" line="11149"/>
         <source>Network</source>
         <translation>Nätverk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11173"/>
+        <location filename="../src/MainWindow.cpp" line="11152"/>
         <source>Fallback</source>
         <translation>Fallback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11176"/>
+        <location filename="../src/MainWindow.cpp" line="11155"/>
         <source>Firmware</source>
         <translation>Brandware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11178"/>
+        <location filename="../src/MainWindow.cpp" line="11157"/>
         <source>Other</source>
         <translation>Andra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11193"/>
-        <location filename="../src/MainWindow.cpp" line="11268"/>
+        <location filename="../src/MainWindow.cpp" line="11172"/>
+        <location filename="../src/MainWindow.cpp" line="11247"/>
         <source>Menu entry: %1</source>
         <translation>Meny inträde: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11194"/>
+        <location filename="../src/MainWindow.cpp" line="11173"/>
         <source>(none)</source>
         <translation>(ingen)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11196"/>
+        <location filename="../src/MainWindow.cpp" line="11175"/>
         <source>Menuentry id: %1</source>
         <translation>Meny id: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11199"/>
+        <location filename="../src/MainWindow.cpp" line="11178"/>
         <source>Source: foreign (detected by os-prober)</source>
         <translation>Källa: främmande (upptäckt av os-prober)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11200"/>
+        <location filename="../src/MainWindow.cpp" line="11179"/>
         <source>Source: native</source>
         <translation>Källa: Infödd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11202"/>
+        <location filename="../src/MainWindow.cpp" line="11181"/>
         <source>This entry is the current GRUB default.</source>
         <translation>Denna post är den nuvarande GRUB standard.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11208"/>
+        <location filename="../src/MainWindow.cpp" line="11187"/>
         <source>Loads: %1</source>
         <translation>Loads: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11225"/>
+        <location filename="../src/MainWindow.cpp" line="11204"/>
         <source>Firmware boot entries on this disk</source>
         <translation>Firmware boot poster på denna disk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11227"/>
+        <location filename="../src/MainWindow.cpp" line="11206"/>
         <source>Switch to the EFI/UKI entries view and load it to list this disk&apos;s firmware entries.</source>
         <translation>Byt till EFI / UKI-postervyn och ladda den för att lista den här diskens firmwareposter.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11235"/>
+        <location filename="../src/MainWindow.cpp" line="11214"/>
         <source>Boot%1 — %2 — %3 (%4)</source>
         <translation>Boot%1 - %2 - %3 (%4)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11728"/>
+        <location filename="../src/MainWindow.cpp" line="11707"/>
         <source>EFI/UKI entries</source>
         <translation>EFI/UKI-poster</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11749"/>
+        <location filename="../src/MainWindow.cpp" line="11728"/>
         <source>Boot</source>
         <translation>Start</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11749"/>
+        <location filename="../src/MainWindow.cpp" line="11728"/>
         <source>Label</source>
         <translation>Etikett</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11749"/>
+        <location filename="../src/MainWindow.cpp" line="11728"/>
         <source>Loader</source>
         <translation>Loader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11749"/>
+        <location filename="../src/MainWindow.cpp" line="11728"/>
         <source>Boots</source>
         <translation>Stövlar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11749"/>
-        <location filename="../src/MainWindow.cpp" line="11900"/>
+        <location filename="../src/MainWindow.cpp" line="11728"/>
+        <location filename="../src/MainWindow.cpp" line="11879"/>
         <source>Class</source>
         <translation>Klass</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11749"/>
+        <location filename="../src/MainWindow.cpp" line="11728"/>
         <source>Drive</source>
         <translation>Drive</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11777"/>
+        <location filename="../src/MainWindow.cpp" line="11756"/>
         <source>What booting this firmware entry does.</source>
         <translation>Vad startar denna firmware inträde gör.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11801"/>
+        <location filename="../src/MainWindow.cpp" line="11780"/>
         <source>Select Host Maintenance on the protected running-host card, or a repair target in Systems, to manage firmware boot entries. Load Entries lists the current scope&apos;s UEFI entries read-only.</source>
         <translation>Välj Värd Underhåll på det skyddade kör-host-kortet, eller ett reparationsmål i Systems, för att hantera firmware startposter. Load Entries listar det aktuella omfattningens UEFI-poster som endast är lästa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11812"/>
+        <location filename="../src/MainWindow.cpp" line="11791"/>
         <source>Firmware boot entries</source>
         <translation>Firmware boot poster</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11822"/>
+        <location filename="../src/MainWindow.cpp" line="11801"/>
         <source>Load Entries</source>
         <translation>Ladda poster</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11823"/>
-        <location filename="../src/MainWindow.cpp" line="11975"/>
+        <location filename="../src/MainWindow.cpp" line="11802"/>
+        <location filename="../src/MainWindow.cpp" line="11954"/>
         <source>Move Up</source>
         <translation>Flytta upp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11824"/>
-        <location filename="../src/MainWindow.cpp" line="11976"/>
+        <location filename="../src/MainWindow.cpp" line="11803"/>
+        <location filename="../src/MainWindow.cpp" line="11955"/>
         <source>Move Down</source>
         <translation>Flytta ner</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11002"/>
-        <location filename="../src/MainWindow.cpp" line="11826"/>
+        <location filename="../src/MainWindow.cpp" line="10981"/>
+        <location filename="../src/MainWindow.cpp" line="11805"/>
         <source>Delete Selected</source>
         <translation>Radera vald</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11827"/>
-        <location filename="../src/MainWindow.cpp" line="13873"/>
+        <location filename="../src/MainWindow.cpp" line="11806"/>
+        <location filename="../src/MainWindow.cpp" line="13852"/>
         <source>EFI-/UKI Restore</source>
         <translation>EFI-/UKI Återställ</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11900"/>
+        <location filename="../src/MainWindow.cpp" line="11879"/>
         <source>Menu entry</source>
         <translation>Menu inträde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11900"/>
+        <location filename="../src/MainWindow.cpp" line="11879"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11969"/>
+        <location filename="../src/MainWindow.cpp" line="11948"/>
         <source>Load Menu</source>
         <translation>Load Menu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12156"/>
+        <location filename="../src/MainWindow.cpp" line="12135"/>
         <source>Select Host Maintenance on the running host, or a repair target in Systems, to manage firmware boot entries.</source>
         <translation>Välj Värd Underhåll på den löpande värden, eller ett reparationsmål i Systems, för att hantera firmware startposter.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12231"/>
+        <location filename="../src/MainWindow.cpp" line="12210"/>
         <source>Loading firmware boot entries</source>
         <translation>Loading firmware boot poster</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12242"/>
-        <location filename="../src/MainWindow.cpp" line="12260"/>
+        <location filename="../src/MainWindow.cpp" line="12221"/>
+        <location filename="../src/MainWindow.cpp" line="12239"/>
         <source>List firmware boot entries</source>
         <translation>Lista firmware boot poster</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12290"/>
+        <location filename="../src/MainWindow.cpp" line="12269"/>
         <source>Firmware boot entries could not be loaded. See Logs for details.</source>
         <translation>Firmware boot poster kunde inte laddas. Se Logs för detaljer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12330"/>
+        <location filename="../src/MainWindow.cpp" line="12309"/>
         <source>Loaded %1 firmware boot entries.</source>
         <translation>Loaded %1 firmware boot poster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12626"/>
+        <location filename="../src/MainWindow.cpp" line="12605"/>
         <source>Double-click to rename this boot entry. Blank labels are refused.</source>
         <translation>Dubbelklicka för att byta namn på denna startpost. Blanka etiketter vägras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13015"/>
-        <location filename="../src/MainWindow.cpp" line="13026"/>
+        <location filename="../src/MainWindow.cpp" line="12994"/>
+        <location filename="../src/MainWindow.cpp" line="13005"/>
         <source>Running-host</source>
         <translation>Running-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13015"/>
-        <location filename="../src/MainWindow.cpp" line="13026"/>
+        <location filename="../src/MainWindow.cpp" line="12994"/>
+        <location filename="../src/MainWindow.cpp" line="13005"/>
         <source>Repair-target</source>
         <translation>Reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13025"/>
+        <location filename="../src/MainWindow.cpp" line="13004"/>
         <source>%1 firmware entry management is available. Load Entries to list the UEFI entries read-only.</source>
         <translation>%1 firmware entry management är tillgänglig. Load Entries för att lista UEFI-posterna läsbara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13049"/>
+        <location filename="../src/MainWindow.cpp" line="13028"/>
         <source>Load the %1 UEFI firmware boot entries read-only.</source>
         <translation>Ladda %1 UEFI firmware start poster lätt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13050"/>
-        <location filename="../src/MainWindow.cpp" line="13057"/>
+        <location filename="../src/MainWindow.cpp" line="13029"/>
+        <location filename="../src/MainWindow.cpp" line="13036"/>
         <source>running host&apos;s</source>
         <translation>running host&apos;s</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13050"/>
-        <location filename="../src/MainWindow.cpp" line="13057"/>
+        <location filename="../src/MainWindow.cpp" line="13029"/>
+        <location filename="../src/MainWindow.cpp" line="13036"/>
         <source>repair target&apos;s</source>
         <translation>Reparationsmålets</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13137"/>
-        <location filename="../src/MainWindow.cpp" line="13143"/>
-        <location filename="../src/MainWindow.cpp" line="13157"/>
+        <location filename="../src/MainWindow.cpp" line="13116"/>
+        <location filename="../src/MainWindow.cpp" line="13122"/>
+        <location filename="../src/MainWindow.cpp" line="13136"/>
         <source>Select a boot entry row first.</source>
         <translation>Välj en boot inträde rad först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13685"/>
+        <location filename="../src/MainWindow.cpp" line="13664"/>
         <source>Boot entry delete unavailable</source>
         <translation>Boot inträde radera otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13690"/>
+        <location filename="../src/MainWindow.cpp" line="13669"/>
         <source>Select a boot entry to delete first.</source>
         <translation>Välj en startpost för att ta bort först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13703"/>
+        <location filename="../src/MainWindow.cpp" line="13682"/>
         <source>Boot%1 is the currently active firmware entry (BootCurrent) and cannot be deleted.</source>
         <translation>Boot%1 är den aktiva firmwareposten (BootCurrent) och kan inte raderas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13707"/>
-        <location filename="../src/MainWindow.cpp" line="13723"/>
+        <location filename="../src/MainWindow.cpp" line="13686"/>
+        <location filename="../src/MainWindow.cpp" line="13702"/>
         <source>Cannot delete boot entry</source>
         <translation>Kan inte ta bort startinmatning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13717"/>
+        <location filename="../src/MainWindow.cpp" line="13696"/>
         <source>Boot%1 belongs to the running host&apos;s own firmware and cannot be deleted while a repair target is selected.</source>
         <translation>Boot%1 tillhör den löpande värdens egen firmware och kan inte raderas medan ett reparationsmål väljs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13720"/>
-        <location filename="../src/MainWindow.cpp" line="13782"/>
+        <location filename="../src/MainWindow.cpp" line="13699"/>
+        <location filename="../src/MainWindow.cpp" line="13761"/>
         <source>To manage the running host&apos;s own entries, switch to Host Maintenance first.</source>
         <translation>För att hantera den löpande värdens egna poster, byt till Host Maintenance först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13905"/>
-        <location filename="../src/MainWindow.cpp" line="26317"/>
-        <location filename="../src/MainWindow.cpp" line="26531"/>
+        <location filename="../src/MainWindow.cpp" line="13884"/>
+        <location filename="../src/MainWindow.cpp" line="26094"/>
+        <location filename="../src/MainWindow.cpp" line="26308"/>
         <source>Chroot shell</source>
         <translation>Chroot Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13944"/>
-        <location filename="../src/MainWindow.cpp" line="26346"/>
+        <location filename="../src/MainWindow.cpp" line="13923"/>
+        <location filename="../src/MainWindow.cpp" line="26123"/>
         <source>Run Command</source>
         <translation>Kör kommando</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13946"/>
-        <location filename="../src/MainWindow.cpp" line="26270"/>
+        <location filename="../src/MainWindow.cpp" line="13925"/>
+        <location filename="../src/MainWindow.cpp" line="26047"/>
         <source>Execute the command inside the selected repair system as root.</source>
         <translation>Utför kommandot i det valda reparationssystemet som rot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13997"/>
+        <location filename="../src/MainWindow.cpp" line="13976"/>
         <source>Command output will appear here.</source>
         <translation>Kommandoproduktion kommer att visas här.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13914"/>
-        <location filename="../src/MainWindow.cpp" line="26357"/>
+        <location filename="../src/MainWindow.cpp" line="13893"/>
+        <location filename="../src/MainWindow.cpp" line="26134"/>
         <source>Commands can modify the target system. Review each command before running it.</source>
         <translation>Kommandon kan ändra målsystemet. Granska varje kommando innan du kör det.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13965"/>
+        <location filename="../src/MainWindow.cpp" line="13944"/>
         <source>Clear Output</source>
         <translation>Clear Output</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14059"/>
+        <location filename="../src/MainWindow.cpp" line="14038"/>
         <source>File copy</source>
         <translation>File copy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14062"/>
+        <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
         <translation>Kopiera och verifiera filer i båda riktningarna. Värd att reparera tar bara bort det valda målfilsystemet som lässkrivits efter säkerhetskontroller. Reparation till värd håller reparationsmålet lättläst. Bläddra Target Folders läser det valda reparationsträdet genom tillfälliga lättlästa fästen, medan överföringar använder rsync utan - ta bort, baninnehåll, ägande validering och efter kopieringsverifiering.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14074"/>
+        <location filename="../src/MainWindow.cpp" line="14053"/>
         <source>Preview Changes</source>
         <translation>Förhandsgranska ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14075"/>
-        <location filename="../src/MainWindow.cpp" line="26805"/>
+        <location filename="../src/MainWindow.cpp" line="14054"/>
+        <location filename="../src/MainWindow.cpp" line="26582"/>
         <source>Copy and Verify</source>
         <translation>Kopiera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14078"/>
+        <location filename="../src/MainWindow.cpp" line="14057"/>
         <source>Run an rsync dry-run through the guarded helper. No files are changed.</source>
         <translation>Kör en rsync torr kör genom den skyddade hjälparen. Inga filer ändras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14093"/>
+        <location filename="../src/MainWindow.cpp" line="14072"/>
         <source>Direction:</source>
         <translation>Riktning:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14095"/>
-        <location filename="../src/MainWindow.cpp" line="26749"/>
-        <location filename="../src/MainWindow.cpp" line="26764"/>
+        <location filename="../src/MainWindow.cpp" line="14074"/>
+        <location filename="../src/MainWindow.cpp" line="26526"/>
+        <location filename="../src/MainWindow.cpp" line="26541"/>
         <source>Host → Repair</source>
         <translation>Värd → reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14096"/>
-        <location filename="../src/MainWindow.cpp" line="26749"/>
-        <location filename="../src/MainWindow.cpp" line="26764"/>
+        <location filename="../src/MainWindow.cpp" line="14075"/>
+        <location filename="../src/MainWindow.cpp" line="26526"/>
+        <location filename="../src/MainWindow.cpp" line="26541"/>
         <source>Repair → Host</source>
         <translation>Reparera → Host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14097"/>
+        <location filename="../src/MainWindow.cpp" line="14076"/>
         <source>Choose which system supplies the source files and which system receives them.</source>
         <translation>Välj vilket system som levererar källfilerna och vilket system som får dem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14122"/>
-        <location filename="../src/MainWindow.cpp" line="25493"/>
+        <location filename="../src/MainWindow.cpp" line="14101"/>
+        <location filename="../src/MainWindow.cpp" line="25270"/>
         <source>Add Files…</source>
         <translation>Lägg till filer…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14123"/>
-        <location filename="../src/MainWindow.cpp" line="25494"/>
+        <location filename="../src/MainWindow.cpp" line="14102"/>
+        <location filename="../src/MainWindow.cpp" line="25271"/>
         <source>Add Folder…</source>
         <translation>Lägg till mapp…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14136"/>
+        <location filename="../src/MainWindow.cpp" line="14115"/>
         <source>Remove</source>
         <translation>Ta bort</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14137"/>
+        <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>Remove the selected staged source entries from this list.</source>
         <translation>Ta bort de valda källposterna från den här listan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14138"/>
-        <location filename="../src/MainWindow.cpp" line="32954"/>
+        <location filename="../src/MainWindow.cpp" line="14117"/>
+        <location filename="../src/MainWindow.cpp" line="32671"/>
         <source>Clear</source>
         <translation>Clear</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14139"/>
+        <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
         <translation>Rensa varje förberedd källpost från denna lista.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14174"/>
+        <location filename="../src/MainWindow.cpp" line="14153"/>
         <source>Choose Path…</source>
         <translation>Välj Path…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14180"/>
+        <location filename="../src/MainWindow.cpp" line="14159"/>
         <source>3. Ownership and copy policy</source>
         <translation>3. Ägarskap och kopieringspolicy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14183"/>
+        <location filename="../src/MainWindow.cpp" line="14162"/>
         <source>Ownership:</source>
         <translation>Ägarskap:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14185"/>
+        <location filename="../src/MainWindow.cpp" line="14164"/>
         <source>Smart destination ownership (recommended)</source>
         <translation>Smart destinationsägande (rekommenderas)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14186"/>
+        <location filename="../src/MainWindow.cpp" line="14165"/>
         <source>Preserve source numeric UID/GID</source>
         <translation>Bevara numeriska UID/GID</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14376"/>
+        <location filename="../src/MainWindow.cpp" line="14355"/>
         <source>Application log</source>
         <translation>Applikationslogg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14378"/>
+        <location filename="../src/MainWindow.cpp" line="14357"/>
         <source>Shows this application&apos;s session activity. Session files are listed on the left; Save a copy when you need to share troubleshooting details.</source>
         <translation>Visar denna ansökan session aktivitet. Sessionsfiler listas till vänster; Spara en kopia när du behöver dela felsökningsuppgifter.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14380"/>
+        <location filename="../src/MainWindow.cpp" line="14359"/>
         <source>Save As…</source>
         <translation>Spara…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14381"/>
-        <location filename="../src/MainWindow.cpp" line="32949"/>
+        <location filename="../src/MainWindow.cpp" line="14360"/>
+        <location filename="../src/MainWindow.cpp" line="32666"/>
         <source>Clear Register</source>
         <translation>Clear Register</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14400"/>
+        <location filename="../src/MainWindow.cpp" line="14379"/>
         <source>Session logs</source>
         <translation>Session loggar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14414"/>
+        <location filename="../src/MainWindow.cpp" line="14393"/>
         <source>New Session Log</source>
         <translation>Ny Session Log</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14415"/>
-        <location filename="../src/MainWindow.cpp" line="34159"/>
+        <location filename="../src/MainWindow.cpp" line="14394"/>
+        <location filename="../src/MainWindow.cpp" line="33876"/>
         <source>Delete</source>
         <translation>Ta bort</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13371"/>
+        <location filename="../src/MainWindow.cpp" line="13350"/>
         <source>Delete firmware boot entry</source>
         <translation>Delete firmware boot entry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13768"/>
+        <location filename="../src/MainWindow.cpp" line="13747"/>
         <source>Boot entry rename unavailable</source>
         <translation>Boot Entry Rename Otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13779"/>
+        <location filename="../src/MainWindow.cpp" line="13758"/>
         <source>Boot%1 belongs to the running host&apos;s own firmware and cannot be renamed while a repair target is selected.</source>
         <translation>Boot%1 tillhör den löpande värdens egen firmware och kan inte byta namn medan ett reparationsmål väljs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13791"/>
+        <location filename="../src/MainWindow.cpp" line="13770"/>
         <source>Cannot rename boot entry</source>
         <translation>Kan inte byta namn boot inträde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13401"/>
+        <location filename="../src/MainWindow.cpp" line="13380"/>
         <source>Rename firmware boot entry</source>
         <translation>Rename firmware boot entry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13826"/>
+        <location filename="../src/MainWindow.cpp" line="13805"/>
         <source>Boot entry labels cannot be blank; the previous label was kept.</source>
         <translation>Boot entry etiketter kan inte vara tomma; den tidigare etiketten hölls.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13827"/>
+        <location filename="../src/MainWindow.cpp" line="13806"/>
         <source>Boot entry label</source>
         <translation>Boot Entry label</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13827"/>
+        <location filename="../src/MainWindow.cpp" line="13806"/>
         <source>A blank boot entry label is not allowed. The previous label was kept.</source>
         <translation>En blank boot entry etikett är inte tillåtet. Den tidigare etiketten hölls.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13835"/>
+        <location filename="../src/MainWindow.cpp" line="13814"/>
         <source>Boot%1 rename cancelled.</source>
         <translation>Boot%1 byta namn inställt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13854"/>
+        <location filename="../src/MainWindow.cpp" line="13833"/>
         <source>Restore boot entries unavailable</source>
         <translation>Återställ boot poster otillgängliga</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13874"/>
+        <location filename="../src/MainWindow.cpp" line="13853"/>
         <source>Reinstall the EFI/UKI bootloader and re-create or re-label missing firmware entries</source>
         <translation>Ominstallera EFI / UKI bootloader och återskapa eller återmärkning saknade firmwareposter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13883"/>
+        <location filename="../src/MainWindow.cpp" line="13862"/>
         <source>Restore / regenerate boot entries</source>
         <translation>Återställ / regenerera startposter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14417"/>
-        <location filename="../src/MainWindow.cpp" line="25797"/>
+        <location filename="../src/MainWindow.cpp" line="14396"/>
+        <location filename="../src/MainWindow.cpp" line="25574"/>
         <source>Refresh</source>
         <translation>Uppdatera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14421"/>
-        <location filename="../src/MainWindow.cpp" line="34042"/>
-        <location filename="../src/MainWindow.cpp" line="34053"/>
-        <location filename="../src/MainWindow.cpp" line="34083"/>
-        <location filename="../src/MainWindow.cpp" line="34117"/>
+        <location filename="../src/MainWindow.cpp" line="14400"/>
+        <location filename="../src/MainWindow.cpp" line="33759"/>
+        <location filename="../src/MainWindow.cpp" line="33770"/>
+        <location filename="../src/MainWindow.cpp" line="33800"/>
+        <location filename="../src/MainWindow.cpp" line="33834"/>
         <source>Add Note</source>
         <translation>Lägg till anteckning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14422"/>
+        <location filename="../src/MainWindow.cpp" line="14401"/>
         <source>Append a timestamped NOTE entry to the current session log.</source>
         <translation>Appendera en tidsstämplad Note-post till den aktuella sessionsloggen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14439"/>
+        <location filename="../src/MainWindow.cpp" line="14418"/>
         <source>Search log:</source>
         <translation>Sök logga:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14448"/>
+        <location filename="../src/MainWindow.cpp" line="14427"/>
         <source>Filter application log (fuzzy match; use @section, e.g. @errors, for whole diagnostic sections)…</source>
         <translation>Filterapplikationslogg (fuzzy match; använd @sektion, t.ex. @errors, för hela diagnostiska sektioner)…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14465"/>
+        <location filename="../src/MainWindow.cpp" line="14444"/>
         <source>All entries</source>
         <translation>Alla inlägg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14467"/>
+        <location filename="../src/MainWindow.cpp" line="14446"/>
         <source>Repairs</source>
         <translation>Reparationer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14621"/>
+        <location filename="../src/MainWindow.cpp" line="14600"/>
         <source>Device discovery</source>
         <translation>Device discovery</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14623"/>
+        <location filename="../src/MainWindow.cpp" line="14602"/>
         <source>Show devices without an identified Linux installation</source>
         <translation>Visa enheter utan identifierad Linux-installation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14624"/>
+        <location filename="../src/MainWindow.cpp" line="14603"/>
         <source>Show removable and USB storage</source>
         <translation>Visa flyttbar och USB-lagring</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14625"/>
+        <location filename="../src/MainWindow.cpp" line="14604"/>
         <source>Show encrypted devices before unlocking</source>
         <translation>Visa krypterade enheter innan du låser upp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14672"/>
+        <location filename="../src/MainWindow.cpp" line="14651"/>
         <source>Repair file system errors (read-only check first)</source>
         <translation>Reparera filsystemfel (läs endast kontrollera först)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4632"/>
-        <location filename="../src/MainWindow.cpp" line="14675"/>
-        <location filename="../src/MainWindow.cpp" line="36945"/>
-        <location filename="../src/MainWindow.cpp" line="39925"/>
+        <location filename="../src/MainWindow.cpp" line="4622"/>
+        <location filename="../src/MainWindow.cpp" line="14654"/>
+        <location filename="../src/MainWindow.cpp" line="36662"/>
+        <location filename="../src/MainWindow.cpp" line="39642"/>
         <source>Complete interrupted package configuration</source>
         <translation>Fullständig avbruten paketkonfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4676"/>
-        <location filename="../src/MainWindow.cpp" line="14676"/>
-        <location filename="../src/MainWindow.cpp" line="36946"/>
-        <location filename="../src/MainWindow.cpp" line="38749"/>
+        <location filename="../src/MainWindow.cpp" line="4666"/>
+        <location filename="../src/MainWindow.cpp" line="14655"/>
+        <location filename="../src/MainWindow.cpp" line="36663"/>
+        <location filename="../src/MainWindow.cpp" line="38466"/>
         <source>Repair broken package dependencies</source>
         <translation>Reparera brutna paketberoende</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14678"/>
-        <location filename="../src/MainWindow.cpp" line="38755"/>
+        <location filename="../src/MainWindow.cpp" line="14657"/>
+        <location filename="../src/MainWindow.cpp" line="38472"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>Uppgradera installerade paket (adaptiv APT-simulering)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4651"/>
-        <location filename="../src/MainWindow.cpp" line="33342"/>
+        <location filename="../src/MainWindow.cpp" line="4641"/>
+        <location filename="../src/MainWindow.cpp" line="33059"/>
         <source>Rebuild DKMS modules</source>
         <translation>Ombygga DKMS-moduler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14681"/>
-        <location filename="../src/MainWindow.cpp" line="38763"/>
+        <location filename="../src/MainWindow.cpp" line="14660"/>
+        <location filename="../src/MainWindow.cpp" line="38480"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Återställ upptäckt grafisk inloggningshanterare och grafisk. målmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14680"/>
-        <location filename="../src/MainWindow.cpp" line="36954"/>
-        <location filename="../src/MainWindow.cpp" line="38766"/>
+        <location filename="../src/MainWindow.cpp" line="14659"/>
+        <location filename="../src/MainWindow.cpp" line="36671"/>
+        <location filename="../src/MainWindow.cpp" line="38483"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>Rebuild initramfs efter mapper/crypttab validering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14682"/>
-        <location filename="../src/MainWindow.cpp" line="38743"/>
+        <location filename="../src/MainWindow.cpp" line="14661"/>
+        <location filename="../src/MainWindow.cpp" line="38460"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>Reparera EFI / UKI startväg (explicit mål ESP reparation)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14683"/>
-        <location filename="../src/MainWindow.cpp" line="36957"/>
-        <location filename="../src/MainWindow.cpp" line="38746"/>
+        <location filename="../src/MainWindow.cpp" line="14662"/>
+        <location filename="../src/MainWindow.cpp" line="36674"/>
+        <location filename="../src/MainWindow.cpp" line="38463"/>
         <source>Update GRUB configuration</source>
         <translation>Uppdatera GRUB konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14684"/>
-        <location filename="../src/MainWindow.cpp" line="36958"/>
-        <location filename="../src/MainWindow.cpp" line="38769"/>
+        <location filename="../src/MainWindow.cpp" line="14663"/>
+        <location filename="../src/MainWindow.cpp" line="36675"/>
+        <location filename="../src/MainWindow.cpp" line="38486"/>
         <source>Update extlinux configuration</source>
         <translation>Uppdatera extlinux konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14646"/>
+        <location filename="../src/MainWindow.cpp" line="14625"/>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
         <translation>Regenerera automatiskt lätt diagnostik efter reparationer eller måländringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14919"/>
+        <location filename="../src/MainWindow.cpp" line="14898"/>
         <source>Mandatory safety controls</source>
         <translation>Obligatoriska säkerhetskontroller</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14923"/>
+        <location filename="../src/MainWindow.cpp" line="14902"/>
         <source>Protect every physical device backing /, /boot and /boot/efi</source>
         <translation>Skydda varje fysisk enhet som stöder /, /start och /boot/efi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14924"/>
+        <location filename="../src/MainWindow.cpp" line="14903"/>
         <source>Require explicit confirmation before package installation or repair actions</source>
         <translation>Kräver uttrycklig bekräftelse innan paketinstallation eller reparationsåtgärder</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14925"/>
+        <location filename="../src/MainWindow.cpp" line="14904"/>
         <source>Require mapper/crypttab consistency before initramfs rebuild</source>
         <translation>Kräver mapper/crypttab konsistens innan initramfs återuppbyggs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14926"/>
+        <location filename="../src/MainWindow.cpp" line="14905"/>
         <source>Preserve pre-rollback Btrfs root and auto-restore it on validation failure</source>
         <translation>Bevara pre-rollback Btrfs rot och auto-återställa det på valideringsfel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14927"/>
+        <location filename="../src/MainWindow.cpp" line="14906"/>
         <source>Never log LUKS passphrases or authentication secrets</source>
         <translation>Logga aldrig LUKS-passfraser eller autentiseringshemligheter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14762"/>
+        <location filename="../src/MainWindow.cpp" line="14741"/>
         <source>Distribution:</source>
         <translation>Distribution:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14763"/>
+        <location filename="../src/MainWindow.cpp" line="14742"/>
         <source>Package manager family:</source>
         <translation>Paketchefsfamilj:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14764"/>
+        <location filename="../src/MainWindow.cpp" line="14743"/>
         <source>KAuth build support:</source>
         <translation>KAuth bygger stöd:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14771"/>
-        <location filename="../src/MainWindow.cpp" line="14822"/>
+        <location filename="../src/MainWindow.cpp" line="14750"/>
+        <location filename="../src/MainWindow.cpp" line="14801"/>
         <source>Feature</source>
         <translation>Funktion</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14771"/>
-        <location filename="../src/MainWindow.cpp" line="14828"/>
+        <location filename="../src/MainWindow.cpp" line="14750"/>
+        <location filename="../src/MainWindow.cpp" line="14807"/>
         <source>Command</source>
         <translation>Kommando</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14771"/>
-        <location filename="../src/MainWindow.cpp" line="14837"/>
+        <location filename="../src/MainWindow.cpp" line="14750"/>
+        <location filename="../src/MainWindow.cpp" line="14816"/>
         <source>Scope</source>
         <translation>Scope</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14772"/>
+        <location filename="../src/MainWindow.cpp" line="14751"/>
         <source>Notes</source>
         <translation>Anteckningar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14905"/>
+        <location filename="../src/MainWindow.cpp" line="14884"/>
         <source>Refresh Capabilities</source>
         <translation>Refresh kapacitet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15214"/>
+        <location filename="../src/MainWindow.cpp" line="15187"/>
         <source>Scanning block devices…</source>
         <translation>Scanning block enheter…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15225"/>
-        <location filename="../src/MainWindow.cpp" line="15226"/>
+        <location filename="../src/MainWindow.cpp" line="15198"/>
+        <location filename="../src/MainWindow.cpp" line="15199"/>
         <source>Device scan failed</source>
         <translation>Enhetsskanning misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15267"/>
+        <location filename="../src/MainWindow.cpp" line="15240"/>
         <source>Device scan complete — discovery did not modify storage</source>
         <translation>Enhetsskanning komplett - upptäckten ändrade inte lagring</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15326"/>
+        <location filename="../src/MainWindow.cpp" line="15299"/>
         <source>Showing %1 of %2 repair candidate disk(s); %3 running-system disk(s) protected</source>
         <translation>Visa %1 av %2 reparera kandidatdisk (er); %3-systemdisk (er) skyddade</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15396"/>
+        <location filename="../src/MainWindow.cpp" line="15369"/>
         <source>Running system protection unresolved</source>
         <translation>Körsystemskydd olöst</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15397"/>
+        <location filename="../src/MainWindow.cpp" line="15370"/>
         <source>No protected physical backing disk was identified</source>
         <translation>Ingen skyddad fysisk backing disk identifierades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15407"/>
+        <location filename="../src/MainWindow.cpp" line="15380"/>
         <source>Current running Linux system</source>
         <translation>Nuvarande Linux-system</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15411"/>
+        <location filename="../src/MainWindow.cpp" line="15384"/>
         <source>Protected running-system storage</source>
         <translation>Skyddad operativsystemlagring</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15412"/>
+        <location filename="../src/MainWindow.cpp" line="15385"/>
         <source>Critical mounts: %1</source>
         <translation>Kritiska fästen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15631"/>
+        <location filename="../src/MainWindow.cpp" line="15604"/>
         <source>Showing protected running-host details</source>
         <translation>Visa skyddad löpande information</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15754"/>
+        <location filename="../src/MainWindow.cpp" line="15727"/>
         <source>Host maintenance unavailable</source>
         <translation>Värd underhåll otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15811"/>
+        <location filename="../src/MainWindow.cpp" line="15784"/>
         <source>Exit Host Maintenance</source>
         <translation>Exit Host Underhåll</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15873"/>
+        <location filename="../src/MainWindow.cpp" line="15846"/>
         <source>Host default unavailable</source>
         <translation>Värd standard otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15891"/>
+        <location filename="../src/MainWindow.cpp" line="15864"/>
         <source>Make host the default boot entry</source>
         <translation>Gör värd för standard boot inträde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15892"/>
+        <location filename="../src/MainWindow.cpp" line="15865"/>
         <source>Restore/ensure and select the running host&apos;s default boot entry?</source>
         <translation>Återställ/säkerställa och välj den löpande värdens standard startinmatning?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15879"/>
-        <location filename="../src/MainWindow.cpp" line="29147"/>
+        <location filename="../src/MainWindow.cpp" line="15852"/>
+        <location filename="../src/MainWindow.cpp" line="28870"/>
         <source>default boot entry</source>
         <translation>Default Boot Entry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15880"/>
-        <location filename="../src/MainWindow.cpp" line="29148"/>
+        <location filename="../src/MainWindow.cpp" line="15853"/>
+        <location filename="../src/MainWindow.cpp" line="28871"/>
         <source>%1 default boot entry</source>
         <translation>%1 standard boot inträde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15883"/>
+        <location filename="../src/MainWindow.cpp" line="15856"/>
         <source>Host disk: %1
 Root: %2
 
@@ -11290,7 +11253,7 @@ Rot: %2
 Boot Bitch kommer att identifiera värden ESP, återställa/säkerställa den verifierade %3, och placera den först i BootOrder. Nackdelen / återhämtningsrutten och alla andra firmware-inmatning stannar startbara och raderas aldrig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15887"/>
+        <location filename="../src/MainWindow.cpp" line="15860"/>
         <source>Host disk: %1
 Root: %2
 
@@ -11301,22 +11264,22 @@ Rot: %2
 Boot Bitch kommer att identifiera den löpande värdens startkonfiguration, återställa/säkerställa den verifierade %3 och välj den som standard. Varje annan startpost stannar startbar och raderas aldrig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15904"/>
+        <location filename="../src/MainWindow.cpp" line="15877"/>
         <source>Make host default boot entry</source>
         <translation>Gör värd default boot inträde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15999"/>
+        <location filename="../src/MainWindow.cpp" line="15972"/>
         <source>Host default set to %1</source>
         <translation>Värd standard till %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16000"/>
+        <location filename="../src/MainWindow.cpp" line="15973"/>
         <source>Host default verified</source>
         <translation>Värd standard verifierad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16000"/>
+        <location filename="../src/MainWindow.cpp" line="15973"/>
         <source>%1
 
 Full helper output is available in Logs.</source>
@@ -11325,27 +11288,27 @@ Full helper output is available in Logs.</source>
 Full helper output finns i Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16007"/>
+        <location filename="../src/MainWindow.cpp" line="15980"/>
         <source>Host default not verified: the helper did not name a verified boot entry.</source>
         <translation>Värd standard inte verifierad: Hjälparen inte namngav en verifierad startpost.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16008"/>
+        <location filename="../src/MainWindow.cpp" line="15981"/>
         <source>Host default not verified</source>
         <translation>Värd standard inte verifierad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16015"/>
+        <location filename="../src/MainWindow.cpp" line="15988"/>
         <source>Host default operation failed: %1</source>
         <translation>Värd standard operation misslyckades: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16016"/>
+        <location filename="../src/MainWindow.cpp" line="15989"/>
         <source>Host default operation failed</source>
         <translation>Värd standard operation misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16016"/>
+        <location filename="../src/MainWindow.cpp" line="15989"/>
         <source>The host default operation failed: %1
 
 Full helper output is available in Logs.</source>
@@ -11354,379 +11317,379 @@ Full helper output is available in Logs.</source>
 Full helper output finns i Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16061"/>
+        <location filename="../src/MainWindow.cpp" line="16034"/>
         <source>Pending inspection</source>
         <translation>I väntan på inspektion</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16084"/>
+        <location filename="../src/MainWindow.cpp" line="16057"/>
         <source>PROTECTED — running system; read-only details only</source>
         <translation>PROTECTED - körsystem; lätta detaljer endast</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16086"/>
+        <location filename="../src/MainWindow.cpp" line="16059"/>
         <source>Live / installer media — not selectable</source>
         <translation>Live / installer media - inte valbart</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16088"/>
+        <location filename="../src/MainWindow.cpp" line="16061"/>
         <source>Unlock required before selection</source>
         <translation>Lås upp krävs innan valet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16089"/>
+        <location filename="../src/MainWindow.cpp" line="16062"/>
         <source>Eligible repair candidate</source>
         <translation>Berättigad reparation kandidat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16118"/>
+        <location filename="../src/MainWindow.cpp" line="16091"/>
         <source>Commit this physical drive as the repair target.</source>
         <translation>Välj denna fysiska enhet som reparationsmål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16121"/>
+        <location filename="../src/MainWindow.cpp" line="16094"/>
         <source>Live / installer media is read-only boot media and cannot be selected as a repair target.</source>
         <translation>Live / installer media är lätt startmedia och kan inte väljas som ett reparationsmål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16123"/>
+        <location filename="../src/MainWindow.cpp" line="16096"/>
         <source>Unlock the encrypted volume first; Select Target becomes available after a Linux filesystem is detected.</source>
         <translation>Lås upp den krypterade volymen först; Välj Target blir tillgängligt efter att ett Linux-filsystem har upptäckts.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16126"/>
+        <location filename="../src/MainWindow.cpp" line="16099"/>
         <source>No selectable repair target was detected on this drive.</source>
         <translation>Inget valbart reparationsmål upptäcktes på denna enhet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16127"/>
+        <location filename="../src/MainWindow.cpp" line="16100"/>
         <source>The protected running host cannot be selected as a repair target.</source>
         <translation>Den skyddade körvärden kan inte väljas som ett reparationsmål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16143"/>
+        <location filename="../src/MainWindow.cpp" line="16116"/>
         <source>Already unlocked before this Boot Bitch session. No unlock operation was performed here; the visible mapper will be reused and will not be closed by Boot Bitch.</source>
         <translation>Redan låst före denna Boot Bitch session. Ingen låsning utfördes här; den synliga kartboken återanvänds och kommer inte att stängas av Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16151"/>
+        <location filename="../src/MainWindow.cpp" line="16124"/>
         <source>Already Unlocked</source>
         <translation>Redan låst</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16161"/>
+        <location filename="../src/MainWindow.cpp" line="16134"/>
         <source>No locked LUKS component is currently visible on this selected drive.</source>
         <translation>Ingen låst LUKS-komponent syns för närvarande på den här valda enheten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16163"/>
+        <location filename="../src/MainWindow.cpp" line="16136"/>
         <source>The protected running host cannot be unlocked or modified by Boot Bitch.</source>
         <translation>Den skyddade körvärden kan inte låsas upp eller ändras av Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16186"/>
-        <location filename="../src/MainWindow.cpp" line="16226"/>
+        <location filename="../src/MainWindow.cpp" line="16159"/>
+        <location filename="../src/MainWindow.cpp" line="16199"/>
         <source>Target unavailable</source>
         <translation>Mål otillgängliga</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16186"/>
+        <location filename="../src/MainWindow.cpp" line="16159"/>
         <source>The selected drive is no longer available. Refresh devices and select it again.</source>
         <translation>Den valda enheten är inte längre tillgänglig. Uppdatera enheter och välj det igen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16199"/>
+        <location filename="../src/MainWindow.cpp" line="16172"/>
         <source>Protected system</source>
         <translation>Skyddat system</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16199"/>
+        <location filename="../src/MainWindow.cpp" line="16172"/>
         <source>The running system cannot be selected as a repair target.</source>
         <translation>Körsystemet kan inte väljas som ett reparationsmål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16208"/>
+        <location filename="../src/MainWindow.cpp" line="16181"/>
         <source>Live / installer media cannot be selected</source>
         <translation>Live / installer media kan inte väljas</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16208"/>
+        <location filename="../src/MainWindow.cpp" line="16181"/>
         <source>This drive carries read-only live/installer media. Insert or select a data drive instead; the boot media itself is never a repair target.</source>
         <translation>Den här enheten bär endast live/installer media. Sätt in eller välj en dataenhet istället; startmedia i sig är aldrig ett reparationsmål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16222"/>
+        <location filename="../src/MainWindow.cpp" line="16195"/>
         <source>Unlock or select a Linux system first</source>
         <translation>Lås upp eller välj ett Linux-system först</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16222"/>
+        <location filename="../src/MainWindow.cpp" line="16195"/>
         <source>This encrypted drive has no visible Linux filesystem yet. Use Unlock, refresh devices, and select the target after its Linux root is detected.</source>
         <translation>Denna krypterade enhet har inget synligt Linux-filsystem än. Använd Lås upp, uppdatera enheter och välj målet efter att Linux-roten upptäcks.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16226"/>
+        <location filename="../src/MainWindow.cpp" line="16199"/>
         <source>This drive has no resolvable target component. Refresh devices and select it again.</source>
         <translation>Denna enhet har ingen resolvable målkomponent. Uppdatera enheter och välj det igen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16305"/>
+        <location filename="../src/MainWindow.cpp" line="16278"/>
         <source>Repair drive selected: %1</source>
         <translation>Reparationsenhet vald: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16637"/>
+        <location filename="../src/MainWindow.cpp" line="16610"/>
         <source>Requesting administrator authorization</source>
         <translation>Begär administratörstillstånd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16682"/>
-        <location filename="../src/MainWindow.cpp" line="16898"/>
+        <location filename="../src/MainWindow.cpp" line="16655"/>
+        <location filename="../src/MainWindow.cpp" line="16871"/>
         <source>Administrator authorization active for this Boot Bitch window</source>
         <translation>Administratörstillstånd aktivt för detta Boot Bitch-fönster</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17508"/>
+        <location filename="../src/MainWindow.cpp" line="17481"/>
         <source>Requesting administrator authorization…</source>
         <translation>Begär administratörstillstånd…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17521"/>
+        <location filename="../src/MainWindow.cpp" line="17494"/>
         <source>Administrator authorization deferred — diagnostics will regenerate after you authorize.</source>
         <translation>Administratörstillstånd uppskjutet - diagnostik kommer att regenerera efter att du godkänt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17528"/>
+        <location filename="../src/MainWindow.cpp" line="17501"/>
         <source>Administrator authorization failed — press Authorize to retry.</source>
         <translation>Administratörstillstånd misslyckades - tryck på Auktorisera att gå tillbaka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18117"/>
-        <location filename="../src/MainWindow.cpp" line="19599"/>
+        <location filename="../src/MainWindow.cpp" line="18090"/>
+        <location filename="../src/MainWindow.cpp" line="19572"/>
         <source>another privileged operation</source>
         <translation>en annan privilegierad operation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18121"/>
+        <location filename="../src/MainWindow.cpp" line="18094"/>
         <source>superseded by the scope change to %1 and was not queued</source>
         <translation>supersedd av omfattningen förändring till %1 och var inte köad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18122"/>
+        <location filename="../src/MainWindow.cpp" line="18095"/>
         <source>refused because &apos;%1&apos; is still running and was not queued. Wait for it to finish and retry, or cancel it</source>
         <translation>vägrade eftersom &quot;%1&quot; fortfarande körs och inte köas. Vänta på att det ska slutföra och retry, eller avbryta det</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18123"/>
+        <location filename="../src/MainWindow.cpp" line="18096"/>
         <source>Privileged request &apos;%1&apos; was %2.</source>
         <translation>Privilegierad begäran &quot;%1&quot; var %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18126"/>
+        <location filename="../src/MainWindow.cpp" line="18099"/>
         <source>ERROR: Privileged request &apos;%1&apos; was %2.
 </source>
         <translation>ERROR: Privileged request &quot;%1&quot; var %2.
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18302"/>
+        <location filename="../src/MainWindow.cpp" line="18275"/>
         <source>The administrator authorization session could not be established.</source>
         <translation>Administratörstillståndet kunde inte fastställas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16769"/>
-        <location filename="../src/MainWindow.cpp" line="16772"/>
-        <location filename="../src/MainWindow.cpp" line="16775"/>
-        <location filename="../src/MainWindow.cpp" line="17085"/>
-        <location filename="../src/MainWindow.cpp" line="17088"/>
-        <location filename="../src/MainWindow.cpp" line="17091"/>
-        <location filename="../src/MainWindow.cpp" line="18325"/>
+        <location filename="../src/MainWindow.cpp" line="16742"/>
+        <location filename="../src/MainWindow.cpp" line="16745"/>
+        <location filename="../src/MainWindow.cpp" line="16748"/>
+        <location filename="../src/MainWindow.cpp" line="17058"/>
+        <location filename="../src/MainWindow.cpp" line="17061"/>
+        <location filename="../src/MainWindow.cpp" line="17064"/>
+        <location filename="../src/MainWindow.cpp" line="18298"/>
         <source>Authorization unavailable</source>
         <translation>Tillstånd otillgängligt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18336"/>
+        <location filename="../src/MainWindow.cpp" line="18309"/>
         <source>The privileged helper session is not running; the plan stopped before its request started.</source>
         <translation>Den privilegierade hjälparsessionen är inte igång; planen stannade innan begäran började.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18349"/>
+        <location filename="../src/MainWindow.cpp" line="18322"/>
         <source>Using the authorized Boot Bitch administrator session. The GUI itself is still running as your normal user.</source>
         <translation>Använda den auktoriserade Boot Bitch-administratörssessionen. GUI körs fortfarande som din vanliga användare.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18518"/>
+        <location filename="../src/MainWindow.cpp" line="18491"/>
         <source>Privileged request &apos;%1&apos; exceeded the %2 safety limit; aborting the request and closing the unresponsive helper session so the UI cannot stay busy indefinitely.</source>
         <translation>Privilegierad begäran &quot;%1&quot; översteg %2-säkerhetsgränsen; abortera begäran och stänga den oansvariga hjälparsessionen så att UI inte kan hålla sig upptagen på obestämd tid.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18521"/>
+        <location filename="../src/MainWindow.cpp" line="18494"/>
         <source>The privileged operation exceeded the %1 safety limit and was aborted. Review the output before retrying.</source>
         <translation>Den privilegierade operationen översteg %1-säkerhetsgränsen och avbröts. Granska utgången innan du retrying.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18868"/>
+        <location filename="../src/MainWindow.cpp" line="18841"/>
         <source>ERROR: The privileged request exceeded the interactive prompt budget; treating the request as a protocol failure.</source>
         <translation>ERROR: Den privilegierade begäran översteg den interaktiva snabbbudgeten; behandla begäran som protokollfel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14015"/>
+        <location filename="../src/MainWindow.cpp" line="13994"/>
         <source>Answer (for example: y, n, Y, I, N, Z, or a word)</source>
         <translation>Svar (till exempel: y, n, Y, I, N, Z eller ett ord)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19160"/>
+        <location filename="../src/MainWindow.cpp" line="19133"/>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this Boot Bitch window.</source>
         <translation>Den privilegierade operationen slutfördes framgångsrikt. Administratörstillståndet är fortfarande aktivt för detta Boot Bitch-fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19161"/>
+        <location filename="../src/MainWindow.cpp" line="19134"/>
         <source>Privileged operation stopped with an error. Administrator authorization remains active; review the output before closing.</source>
         <translation>Den privilegierade operationen stannade med ett fel. Administratörstillstånd är fortfarande aktivt; granska utgången innan du stänger.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19223"/>
+        <location filename="../src/MainWindow.cpp" line="19196"/>
         <source>The privileged helper session ended unexpectedly. The next root action will require authorization again.</source>
         <translation>Den privilegierade hjälparsessionen slutade oväntat. Nästa rotaktion kommer att kräva tillstånd igen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19375"/>
+        <location filename="../src/MainWindow.cpp" line="19348"/>
         <source>ERROR: Privileged request &apos;%1&apos; exceeded the %2 safety limit; the request was aborted and the unresponsive helper session was closed. The operation may not have completed.</source>
         <translation>ERROR: Privileged request &quot;%1&quot; översteg säkerhetsgränsen för %2; begäran avbröts och den oansvariga hjälparsessionen stängdes. Operationen kanske inte har slutförts.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19661"/>
+        <location filename="../src/MainWindow.cpp" line="19634"/>
         <source>Unlock not required</source>
         <translation>Lås inte nödvändigt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19662"/>
+        <location filename="../src/MainWindow.cpp" line="19635"/>
         <source>This drive already has an unlocked Linux filesystem. Boot Bitch will reuse the existing mapper.</source>
         <translation>Den här enheten har redan ett låst Linux-filsystem. Boot Bitch återanvänder den befintliga mappen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19663"/>
+        <location filename="../src/MainWindow.cpp" line="19636"/>
         <source>The selected drive does not currently contain a locked LUKS component that needs to be opened.</source>
         <translation>Den valda enheten innehåller för närvarande inte en låst LUKS-komponent som måste öppnas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19670"/>
-        <location filename="../src/MainWindow.cpp" line="19693"/>
+        <location filename="../src/MainWindow.cpp" line="19643"/>
+        <location filename="../src/MainWindow.cpp" line="19666"/>
         <source>Unlock unavailable</source>
         <translation>Lås upp otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16802"/>
-        <location filename="../src/MainWindow.cpp" line="19670"/>
-        <location filename="../src/MainWindow.cpp" line="38898"/>
-        <location filename="../src/MainWindow.cpp" line="38935"/>
+        <location filename="../src/MainWindow.cpp" line="16775"/>
+        <location filename="../src/MainWindow.cpp" line="19643"/>
+        <location filename="../src/MainWindow.cpp" line="38615"/>
+        <location filename="../src/MainWindow.cpp" line="38652"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>Den privilegierade Boot Bitch-hjälparen hittades inte. Bygg eller installera detta källträd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19677"/>
+        <location filename="../src/MainWindow.cpp" line="19650"/>
         <source>Unlocking %1</source>
         <translation>Lås upp %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19703"/>
+        <location filename="../src/MainWindow.cpp" line="19676"/>
         <source>Unlock LUKS repair target</source>
         <translation>Lås upp LUKS reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19734"/>
+        <location filename="../src/MainWindow.cpp" line="19707"/>
         <source>LUKS volume:</source>
         <translation>LUKS volym:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19754"/>
+        <location filename="../src/MainWindow.cpp" line="19727"/>
         <source>Enter the passphrase to unlock this volume.</source>
         <translation>Ange passfrasen för att låsa upp denna volym.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19761"/>
+        <location filename="../src/MainWindow.cpp" line="19734"/>
         <source>LUKS passphrase</source>
         <translation>LUKS passfras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19766"/>
+        <location filename="../src/MainWindow.cpp" line="19739"/>
         <source>Administrator authorization is already active. The passphrase is sent only to cryptsetup over the privileged helper pipe and is never logged or placed on a command line.</source>
         <translation>Administratörstillstånd är redan aktivt. Passfrasen skickas endast för att kryptera över den privilegierade hjälparrör och är aldrig inloggad eller placerad på en kommandorad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19800"/>
+        <location filename="../src/MainWindow.cpp" line="19773"/>
         <source>Passphrase required</source>
         <translation>Passfras krävs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19800"/>
+        <location filename="../src/MainWindow.cpp" line="19773"/>
         <source>An empty passphrase was not submitted. Enter the LUKS passphrase or choose Cancel.</source>
         <translation>En tom passfras lämnades inte in. Ange LUKS-passfrasen eller välj Avbryt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19812"/>
+        <location filename="../src/MainWindow.cpp" line="19785"/>
         <source>Unlock LUKS target</source>
         <translation>Lås upp LUKS-mål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19841"/>
+        <location filename="../src/MainWindow.cpp" line="19814"/>
         <source>Passphrase not accepted</source>
         <translation>Passfras inte accepterad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19842"/>
+        <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>The LUKS passphrase was not accepted.</source>
         <translation>LUKS-passfrasen accepterades inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19843"/>
+        <location filename="../src/MainWindow.cpp" line="19816"/>
         <source>Try again? Administrator authorization remains active, so only the disk passphrase will be requested again.</source>
         <translation>Försök igen? Administratörstillståndet förblir aktivt, så endast diskfrasen kommer att begäras igen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19882"/>
+        <location filename="../src/MainWindow.cpp" line="19855"/>
         <source>Encrypted target unlocked — select or reselect the repair target</source>
         <translation>Krypterat mål låst - välj eller återställ reparationsmålet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19897"/>
-        <location filename="../src/MainWindow.cpp" line="19949"/>
+        <location filename="../src/MainWindow.cpp" line="19870"/>
+        <location filename="../src/MainWindow.cpp" line="19922"/>
         <source>Host maintenance: %1</source>
         <translation>Värd underhåll: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19902"/>
+        <location filename="../src/MainWindow.cpp" line="19875"/>
         <source>Target: %1</source>
         <translation>Mål: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19903"/>
+        <location filename="../src/MainWindow.cpp" line="19876"/>
         <source>Selected physical repair drive: %1</source>
         <translation>Vald fysisk reparation: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19952"/>
+        <location filename="../src/MainWindow.cpp" line="19925"/>
         <source>Committed target: %1</source>
         <translation>Kommitterat mål: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20041"/>
+        <location filename="../src/MainWindow.cpp" line="20014"/>
         <source>✓ SELECTED TARGET  •  %1</source>
         <translation>✓ Valt mål • %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20201"/>
+        <location filename="../src/MainWindow.cpp" line="20174"/>
         <source>The running host root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>Den löpande värdroten är inte Btrfs, så Btrfs ögonblicksbilder är inte tillgängliga.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20202"/>
+        <location filename="../src/MainWindow.cpp" line="20175"/>
         <source>The selected Linux root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>Den valda Linux-roten är inte Btrfs, så Btrfs-snapshots är inte tillgängliga.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11016"/>
-        <location filename="../src/MainWindow.cpp" line="20388"/>
+        <location filename="../src/MainWindow.cpp" line="10995"/>
+        <location filename="../src/MainWindow.cpp" line="20361"/>
         <source>Inspect the selected snapshot read-only.</source>
         <translation>Inspektera den valda ögonblicksbilden lättläst.</translation>
     </message>
@@ -11741,112 +11704,112 @@ Full helper output finns i Logs.</translation>
         <translation>FAIL: kernel borttagning exit %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11785"/>
+        <location filename="../src/MainWindow.cpp" line="11764"/>
         <source>Select an entry to enable actions; double-click Label to rename.</source>
         <translation>Välj en post för att aktivera åtgärder; dubbelklicka på etiketten för att byta namn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11835"/>
-        <location filename="../src/MainWindow.cpp" line="13171"/>
+        <location filename="../src/MainWindow.cpp" line="11814"/>
+        <location filename="../src/MainWindow.cpp" line="13150"/>
         <source>Re-create or re-label missing UKI/fallback/WebFAI/iPXE entries.</source>
         <translation>Återskapa eller återmärkning saknas UKI/fallback/WebFAI/iPXE-poster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13148"/>
+        <location filename="../src/MainWindow.cpp" line="13127"/>
         <source>Apply pending reorder, delete and rename changes.</source>
         <translation>Applicera pågående reorder, radera och byta namn ändringar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13156"/>
+        <location filename="../src/MainWindow.cpp" line="13135"/>
         <source>Mark the selected entry for deletion; Save applies it.</source>
         <translation>Markera den valda posten för radering; Spara tillämpar den.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13936"/>
-        <location filename="../src/MainWindow.cpp" line="26339"/>
+        <location filename="../src/MainWindow.cpp" line="13915"/>
+        <location filename="../src/MainWindow.cpp" line="26116"/>
         <source>Command to run, for example: refresh package metadata</source>
         <translation>Kommando att köra, till exempel: uppdatera paketmetadata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13937"/>
-        <location filename="../src/MainWindow.cpp" line="26340"/>
+        <location filename="../src/MainWindow.cpp" line="13916"/>
+        <location filename="../src/MainWindow.cpp" line="26117"/>
         <source>Command to run, for example: %1</source>
         <translation>Kommando att köra, till exempel: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17695"/>
+        <location filename="../src/MainWindow.cpp" line="17668"/>
         <source>Cancel operation</source>
         <translation>Avbryt drift</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17696"/>
+        <location filename="../src/MainWindow.cpp" line="17669"/>
         <source>Cancel the running operation? Changes already applied cannot be undone.</source>
         <translation>Avbryt driften? Ändringar som redan tillämpas kan inte ångras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17702"/>
+        <location filename="../src/MainWindow.cpp" line="17675"/>
         <source>Stopping the running operation…</source>
         <translation>Sluta köra operation…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18125"/>
+        <location filename="../src/MainWindow.cpp" line="18098"/>
         <source>ERROR: Privileged request &apos;%1&apos; was %2.</source>
         <translation>ERROR: Privileged request &quot;%1&quot; var %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18808"/>
+        <location filename="../src/MainWindow.cpp" line="18781"/>
         <source>Protocol note: a PROMPT record exceeded the 16384-byte payload bound and was dropped; the helper was answered with an empty ANSWER record.</source>
         <translation>Protokollnot: ett PROMPT-rekord översteg 16384-bytesbetalningsgränsen och släpptes; hjälparen besvarades med ett tomt ANSWER-rekord.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19157"/>
-        <location filename="../src/MainWindow.cpp" line="19502"/>
+        <location filename="../src/MainWindow.cpp" line="19130"/>
+        <location filename="../src/MainWindow.cpp" line="19475"/>
         <source>The privileged operation was stopped at your request before any stage reported a change. Review the output before closing; cached diagnostics remain valid.</source>
         <translation>Den privilegierade operationen stoppades på din begäran innan något skede rapporterade en förändring. Granska utgången innan stängning; cachad diagnostik förblir giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19417"/>
+        <location filename="../src/MainWindow.cpp" line="19390"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted before any stage reported a change, so cached diagnostics remain valid.</source>
         <translation>Den privilegierade operationen &quot;%1&quot; stoppades på din begäran. Det avbröts innan något skede rapporterade en förändring, så cachade diagnostik förblir giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19611"/>
+        <location filename="../src/MainWindow.cpp" line="19584"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; is waiting for the running &apos;%1&apos; to finish and will start as soon as it does.</source>
         <translation>Privileged request &apos;Unlock LUKS mål&apos; väntar på att den löpande &apos;%1&apos; slutar och börjar så snart det gör det.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19620"/>
+        <location filename="../src/MainWindow.cpp" line="19593"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; waited for the running &apos;%1&apos; but it did not finish in time; the request was refused.</source>
         <translation>Privileged begäran &quot;Unlock LUKS mål&quot; väntade på att köra &quot;%1&quot; men det slutade inte i tid; begäran vägrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19623"/>
+        <location filename="../src/MainWindow.cpp" line="19596"/>
         <source>Unlock refused: another privileged operation is still running.</source>
         <translation>Lås upp vägrat: en annan privilegierad operation är fortfarande igång.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20389"/>
+        <location filename="../src/MainWindow.cpp" line="20362"/>
         <source>Select a snapshot row first.</source>
         <translation>Välj en snapshot rad först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20398"/>
-        <location filename="../src/MainWindow.cpp" line="20411"/>
+        <location filename="../src/MainWindow.cpp" line="20371"/>
+        <location filename="../src/MainWindow.cpp" line="20384"/>
         <source>Select a valid Linux root snapshot first.</source>
         <translation>Välj en giltig Linux rot snapshot först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20634"/>
+        <location filename="../src/MainWindow.cpp" line="20607"/>
         <source>Btrfs snapshot preload for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>Btrfs snapshot preload för %1 uppskjuts tills den löpande privilegierade operationen avslutas; begäran var inte kö.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20652"/>
+        <location filename="../src/MainWindow.cpp" line="20625"/>
         <source>Loading Btrfs snapshots in the background…</source>
         <translation>Laddar Btrfs ögonblicksbilder i bakgrunden…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20728"/>
+        <location filename="../src/MainWindow.cpp" line="20701"/>
         <source>Btrfs snapshot inventory is not applicable: the running host root filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the running host was not modified.</source>
@@ -11855,7 +11818,7 @@ No snapshot was loaded and the running host was not modified.</source>
 Ingen snapshot laddades och den löpande värden ändrades inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20729"/>
+        <location filename="../src/MainWindow.cpp" line="20702"/>
         <source>Btrfs snapshot inventory is not applicable: the selected target filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the target was not modified.</source>
@@ -11864,47 +11827,47 @@ No snapshot was loaded and the target was not modified.</source>
 Ingen snapshot laddades och målet ändrades inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20753"/>
+        <location filename="../src/MainWindow.cpp" line="20726"/>
         <source>Snapshot inventory unavailable</source>
         <translation>Snapshot inventering otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20782"/>
+        <location filename="../src/MainWindow.cpp" line="20755"/>
         <source>Btrfs snapshot inventory for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>Btrfs snapshot inventering för %1 uppskjuts tills den löpande privilegierade operationen avslutas; begäran var inte kö.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20792"/>
+        <location filename="../src/MainWindow.cpp" line="20765"/>
         <source>Loading Btrfs snapshots after the running operation finishes…</source>
         <translation>Laddar Btrfs-snapshots efter körningen slutar…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20810"/>
+        <location filename="../src/MainWindow.cpp" line="20783"/>
         <source>Loading running-host Btrfs snapshots</source>
         <translation>Loading running-host Btrfs snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20811"/>
+        <location filename="../src/MainWindow.cpp" line="20784"/>
         <source>Loading Btrfs snapshots</source>
         <translation>Loading Btrfs snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20836"/>
+        <location filename="../src/MainWindow.cpp" line="20809"/>
         <source>Load running-host Btrfs snapshots</source>
         <translation>Load running-host Btrfs snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20837"/>
+        <location filename="../src/MainWindow.cpp" line="20810"/>
         <source>Load Btrfs snapshots</source>
         <translation>Load Btrfs snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20909"/>
+        <location filename="../src/MainWindow.cpp" line="20882"/>
         <source>Snapshot inventory failed. See Logs for details.</source>
         <translation>Snapshot inventering misslyckades. Se Logs för detaljer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21049"/>
+        <location filename="../src/MainWindow.cpp" line="21022"/>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -11913,7 +11876,7 @@ No snapshot or host file was modified.</source>
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21051"/>
+        <location filename="../src/MainWindow.cpp" line="21024"/>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -11922,37 +11885,37 @@ No snapshot or target file was modified.</source>
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21056"/>
+        <location filename="../src/MainWindow.cpp" line="21029"/>
         <source>No Snapper-style Btrfs root snapshots or Boot Bitch rollback backups were found on the running host. The scan was read-only.</source>
         <translation>Inga Snapper-stil Btrfs rot snapshots eller Boot Bitch-rullbackups hittades på den löpande värden. Skanningen var lättläst.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21057"/>
+        <location filename="../src/MainWindow.cpp" line="21030"/>
         <source>No Snapper-style Btrfs root snapshots were found on the selected target. The scan was read-only.</source>
         <translation>Inga Snapper-stil Btrfs root ögonblicksbilder hittades på det valda målet. Skanningen var lättläst.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21580"/>
+        <location filename="../src/MainWindow.cpp" line="21466"/>
         <source>Inspecting running-host snapshot %1</source>
         <translation>Inspektera spring-host snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21583"/>
+        <location filename="../src/MainWindow.cpp" line="21469"/>
         <source>Inspecting snapshot %1</source>
         <translation>Inspektera ögonblicksbild %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21604"/>
+        <location filename="../src/MainWindow.cpp" line="21490"/>
         <source>Inspect running-host Btrfs snapshot %1</source>
         <translation>Inspektera körvärd Btrfs ögonblicksbild %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21607"/>
+        <location filename="../src/MainWindow.cpp" line="21493"/>
         <source>Inspect Btrfs snapshot %1</source>
         <translation>Inspekt Btrfs ögonblicksbild %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21562"/>
+        <location filename="../src/MainWindow.cpp" line="21448"/>
         <source>Captured: %1
 
 %2</source>
@@ -11961,90 +11924,89 @@ Ingen snapshot eller målfil ändrades.</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22008"/>
+        <location filename="../src/MainWindow.cpp" line="21871"/>
         <source>Rolling back snapshot %1</source>
         <translation>Rolling back snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22032"/>
+        <location filename="../src/MainWindow.cpp" line="21895"/>
         <source>Preflight snapshot rollback %1</source>
         <translation>Preflight snapshot rollback %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22047"/>
+        <location filename="../src/MainWindow.cpp" line="21910"/>
         <source>Rollback preflight failed</source>
         <translation>Rollback preflight misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22064"/>
+        <location filename="../src/MainWindow.cpp" line="21927"/>
         <source>Roll back to Btrfs snapshot %1</source>
         <translation>Rulla tillbaka till Btrfs ögonblicksbild %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22229"/>
+        <location filename="../src/MainWindow.cpp" line="22092"/>
         <source>Snapshot rollback failed</source>
         <translation>Snapshot rollback misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22229"/>
+        <location filename="../src/MainWindow.cpp" line="22092"/>
         <source>The rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved @ automatically when post-switch validation fails.</source>
         <translation>Rollbacken slutfördes inte framgångsrikt. Starta inte om förrän du granskar Snapshots utgång och Logs. Hjälparen försöker återställa den bevarade @ automatiskt när post-switch validering misslyckas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22439"/>
+        <location filename="../src/MainWindow.cpp" line="22288"/>
         <source>Running-host snapshot rollback is only available in Host Maintenance.</source>
         <translation>Running-host snapshot rollback är endast tillgänglig i Host Maintenance.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22456"/>
-        <location filename="../src/MainWindow.cpp" line="22465"/>
+        <location filename="../src/MainWindow.cpp" line="22305"/>
+        <location filename="../src/MainWindow.cpp" line="22314"/>
         <source>Running-host snapshot rollback is unavailable.</source>
         <translation>Running-host snapshot rollback är otillgänglig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22459"/>
+        <location filename="../src/MainWindow.cpp" line="22308"/>
         <source>Running-host snapshot rollback has unknown capability evidence.</source>
         <translation>Running-host snapshot rollback har okänt kapacitet bevis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22466"/>
-        <location filename="../src/MainWindow.cpp" line="22673"/>
-        <location filename="../src/MainWindow.cpp" line="22762"/>
-        <location filename="../src/MainWindow.cpp" line="22879"/>
+        <location filename="../src/MainWindow.cpp" line="22315"/>
+        <location filename="../src/MainWindow.cpp" line="22522"/>
+        <location filename="../src/MainWindow.cpp" line="22611"/>
+        <location filename="../src/MainWindow.cpp" line="22728"/>
         <source>Run running-host diagnostics in Host Maintenance first.</source>
         <translation>Kör kör-host diagnostik i värd underhåll först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22469"/>
+        <location filename="../src/MainWindow.cpp" line="22318"/>
         <source>Running-host snapshot rollback is available.</source>
         <translation>Running-host snapshot rollback är tillgänglig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22001"/>
-        <location filename="../src/MainWindow.cpp" line="23045"/>
+        <location filename="../src/MainWindow.cpp" line="21864"/>
+        <location filename="../src/MainWindow.cpp" line="22894"/>
         <source>Rollback already staged</source>
         <translation>Rollback redan förberedd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23046"/>
+        <location filename="../src/MainWindow.cpp" line="22895"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
         <translation>En löpande rollback till %1 är redan förberedd och träder i kraft nästa omstart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23048"/>
+        <location filename="../src/MainWindow.cpp" line="22897"/>
         <source>an earlier snapshot</source>
         <translation>en tidigare Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23049"/>
-        <location filename="../src/MainWindow.cpp" line="24435"/>
-        <location filename="../src/MainWindow.cpp" line="24455"/>
-        <location filename="../src/MainWindow.cpp" line="24464"/>
+        <location filename="../src/MainWindow.cpp" line="22898"/>
+        <location filename="../src/MainWindow.cpp" line="24245"/>
+        <location filename="../src/MainWindow.cpp" line="24261"/>
         <source>snapshot %1</source>
         <translation>Snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23050"/>
+        <location filename="../src/MainWindow.cpp" line="22899"/>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
@@ -12053,37 +12015,37 @@ Continue only if you intend to replace the staged rollback.</source>
 Fortsätt bara om du tänker ersätta den förberedda återgången.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23053"/>
+        <location filename="../src/MainWindow.cpp" line="22902"/>
         <source>Replace Staged Rollback</source>
         <translation>Ersätt förberedd återställning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23060"/>
+        <location filename="../src/MainWindow.cpp" line="22909"/>
         <source>Rolling back running-host snapshot %1</source>
         <translation>Rolling back-host snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23083"/>
+        <location filename="../src/MainWindow.cpp" line="22932"/>
         <source>Preflight running-host rollback %1</source>
         <translation>Preflight running-host rollback %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23098"/>
+        <location filename="../src/MainWindow.cpp" line="22947"/>
         <source>Host rollback preflight failed</source>
         <translation>Host Rollback Preflight misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23115"/>
+        <location filename="../src/MainWindow.cpp" line="22964"/>
         <source>Roll back the running host to snapshot %1</source>
         <translation>Rulla tillbaka den löpande värden för att snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23179"/>
+        <location filename="../src/MainWindow.cpp" line="23024"/>
         <source>Running-host rollback staged</source>
         <translation>Running-host rollback förberedd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23180"/>
+        <location filename="../src/MainWindow.cpp" line="23025"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
         <translation>Snapshot %1 förbereds som den löpande värdens nästa rot.</translation>
     </message>
@@ -12096,13 +12058,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Använd Reboot Now för att starta om omedelbart, eller senare för att fortsätta arbeta och starta om manuellt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23281"/>
-        <location filename="../src/MainWindow.cpp" line="23283"/>
+        <location filename="../src/MainWindow.cpp" line="23136"/>
+        <location filename="../src/MainWindow.cpp" line="23138"/>
         <source>Host rollback failed</source>
         <translation>Host Rollback misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23281"/>
+        <location filename="../src/MainWindow.cpp" line="23136"/>
         <source>The running-host rollback did not complete and automatic recovery could not be proven. DO NOT REBOOT. Review the Snapshots output and Logs, and repair the boot stack from another system before rebooting.
 
 The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12111,20 +12073,20 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
 Hjälparutgången bär HOST ROLLBACK RECOVERY och eventuella CRITICAL-linjer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23283"/>
+        <location filename="../src/MainWindow.cpp" line="23138"/>
         <source>The running-host rollback did not complete. The helper reports the preserved @ was restored automatically; do not reboot until you review the Snapshots output and Logs.</source>
         <translation>Den löpande rollbacken slutfördes inte. Hjälparen rapporterar det bevarade @ återställdes automatiskt; starta inte om förrän du granskar Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24756"/>
-        <location filename="../src/MainWindow.cpp" line="24757"/>
-        <location filename="../src/MainWindow.cpp" line="24770"/>
-        <location filename="../src/MainWindow.cpp" line="24771"/>
+        <location filename="../src/MainWindow.cpp" line="24551"/>
+        <location filename="../src/MainWindow.cpp" line="24552"/>
+        <location filename="../src/MainWindow.cpp" line="24565"/>
+        <location filename="../src/MainWindow.cpp" line="24566"/>
         <source>Reboot the running host now?</source>
         <translation>Starta om den löpande värden nu?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24772"/>
+        <location filename="../src/MainWindow.cpp" line="24567"/>
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
@@ -12133,387 +12095,387 @@ The host reboots only after this separate confirmation.</source>
 Värden startar först efter denna separata bekräftelse.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24794"/>
+        <location filename="../src/MainWindow.cpp" line="24589"/>
         <source>Rebooting running host</source>
         <translation>Rebooting running host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24799"/>
+        <location filename="../src/MainWindow.cpp" line="24594"/>
         <source>Reboot the running host</source>
         <translation>Reboot the running host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24807"/>
+        <location filename="../src/MainWindow.cpp" line="24602"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
         <translation>Running-host omstart schemalagd; värden startar om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24815"/>
-        <location filename="../src/MainWindow.cpp" line="24824"/>
+        <location filename="../src/MainWindow.cpp" line="24610"/>
+        <location filename="../src/MainWindow.cpp" line="24619"/>
         <source>Host reboot not scheduled</source>
         <translation>Värd omstart inte schemalagd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24816"/>
+        <location filename="../src/MainWindow.cpp" line="24611"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
         <translation>Den löpande värden planerade inte en omstart. Den förberedda återgången och påminnelsen förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25466"/>
+        <location filename="../src/MainWindow.cpp" line="25243"/>
         <source>Repair → Host file copy</source>
         <translation>Reparation → Värd fil copy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25467"/>
+        <location filename="../src/MainWindow.cpp" line="25244"/>
         <source>Host → Repair file copy</source>
         <translation>Värd → Repair filkopia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25471"/>
+        <location filename="../src/MainWindow.cpp" line="25248"/>
         <source>1. Select source paths from repaired system</source>
         <translation>1. Välj källvägar från reparerat system</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25472"/>
+        <location filename="../src/MainWindow.cpp" line="25249"/>
         <source>2. Choose destination on this host</source>
         <translation>2. Välj destination på denna värd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25473"/>
+        <location filename="../src/MainWindow.cpp" line="25250"/>
         <source>Add File Path…</source>
         <translation>Lägg till filsökväg…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25474"/>
+        <location filename="../src/MainWindow.cpp" line="25251"/>
         <source>Add Folder Path…</source>
         <translation>Lägg till mappsökväg…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25476"/>
-        <location filename="../src/MainWindow.cpp" line="25555"/>
+        <location filename="../src/MainWindow.cpp" line="25253"/>
+        <location filename="../src/MainWindow.cpp" line="25332"/>
         <source>Enter an absolute folder path as it appears inside the repaired system.</source>
         <translation>Ange en absolut mappbana som den visas i det reparerade systemet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25487"/>
+        <location filename="../src/MainWindow.cpp" line="25264"/>
         <source>Choose a host destination folder</source>
         <translation>Välj en värd destination mapp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14128"/>
-        <location filename="../src/MainWindow.cpp" line="25488"/>
+        <location filename="../src/MainWindow.cpp" line="14107"/>
+        <location filename="../src/MainWindow.cpp" line="25265"/>
         <source>Browse…</source>
         <translation>Browse…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25491"/>
+        <location filename="../src/MainWindow.cpp" line="25268"/>
         <source>1. Select source files or folders from this host</source>
         <translation>1. Välj källfiler eller mappar från denna värd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25492"/>
+        <location filename="../src/MainWindow.cpp" line="25269"/>
         <source>2. Choose destination in repaired system</source>
         <translation>2. Välj destination i reparerat system</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25495"/>
-        <location filename="../src/MainWindow.cpp" line="25552"/>
+        <location filename="../src/MainWindow.cpp" line="25272"/>
+        <location filename="../src/MainWindow.cpp" line="25329"/>
         <source>Choose one or more source files from the running host.</source>
         <translation>Välj en eller flera källfiler från den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25496"/>
-        <location filename="../src/MainWindow.cpp" line="25556"/>
+        <location filename="../src/MainWindow.cpp" line="25273"/>
+        <location filename="../src/MainWindow.cpp" line="25333"/>
         <source>Choose a source folder from the running host.</source>
         <translation>Välj en källmapp från den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25501"/>
+        <location filename="../src/MainWindow.cpp" line="25278"/>
         <source>Select a repair target first</source>
         <translation>Välj ett reparationsmål först</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25502"/>
+        <location filename="../src/MainWindow.cpp" line="25279"/>
         <source>Choose an absolute destination path inside the repaired system</source>
         <translation>Välj en absolut destinationsväg inuti det reparerade systemet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25503"/>
+        <location filename="../src/MainWindow.cpp" line="25280"/>
         <source>Browse Target Folders…</source>
         <translation>Bläddra bland målmappar…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25610"/>
+        <location filename="../src/MainWindow.cpp" line="25387"/>
         <source>Choose host destination folder</source>
         <translation>Välj värd destination mapp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25624"/>
-        <location filename="../src/MainWindow.cpp" line="26010"/>
+        <location filename="../src/MainWindow.cpp" line="25401"/>
+        <location filename="../src/MainWindow.cpp" line="25787"/>
         <source>Select a repair target</source>
         <translation>Välj ett reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25624"/>
+        <location filename="../src/MainWindow.cpp" line="25401"/>
         <source>Select the repair drive in Systems before choosing a destination inside it.</source>
         <translation>Välj reparationsenheten i Systems innan du väljer en destination inuti den.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25634"/>
+        <location filename="../src/MainWindow.cpp" line="25411"/>
         <source>Select repair-system destination</source>
         <translation>Välj destination för reparationssystem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25648"/>
+        <location filename="../src/MainWindow.cpp" line="25425"/>
         <source>Choose a destination folder inside the repaired system</source>
         <translation>Välj en destination mapp inuti det reparerade systemet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25671"/>
+        <location filename="../src/MainWindow.cpp" line="25448"/>
         <source>Absolute path inside repaired system (for example /home/user/Recovered)</source>
         <translation>Absolut väg inuti reparerat system (t.ex. /home/user/Recovered)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25673"/>
+        <location filename="../src/MainWindow.cpp" line="25450"/>
         <source>Browse repair folders…</source>
         <translation>Bläddra i reparationsmappar…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25745"/>
-        <location filename="../src/MainWindow.cpp" line="25935"/>
+        <location filename="../src/MainWindow.cpp" line="25522"/>
+        <location filename="../src/MainWindow.cpp" line="25712"/>
         <source>Browse repaired-system folders</source>
         <translation>Bläddra i reparerade systemmappar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25760"/>
+        <location filename="../src/MainWindow.cpp" line="25537"/>
         <source>Choose a folder from the repaired system</source>
         <translation>Välj en mapp från det reparerade systemet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25795"/>
+        <location filename="../src/MainWindow.cpp" line="25572"/>
         <source>Up</source>
         <translation>Upp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25796"/>
+        <location filename="../src/MainWindow.cpp" line="25573"/>
         <source>Open Selected</source>
         <translation>Öppna valda</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25798"/>
+        <location filename="../src/MainWindow.cpp" line="25575"/>
         <source>Show the parent folder in the repaired system.</source>
         <translation>Visa modermappen i det reparerade systemet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25799"/>
+        <location filename="../src/MainWindow.cpp" line="25576"/>
         <source>Open the selected repaired-system folder.</source>
         <translation>Öppna den valda reparations-system mappen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25800"/>
+        <location filename="../src/MainWindow.cpp" line="25577"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
         <translation>Ladda om den här reparerade systemmappen genom en ny lättmonterad montering.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25807"/>
+        <location filename="../src/MainWindow.cpp" line="25584"/>
         <source>Read-only target view; no files are modified.</source>
         <translation>Endast målvy; inga filer ändras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25814"/>
+        <location filename="../src/MainWindow.cpp" line="25591"/>
         <source>Choose This Folder</source>
         <translation>Välj den här mappen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25867"/>
-        <location filename="../src/MainWindow.cpp" line="25977"/>
+        <location filename="../src/MainWindow.cpp" line="25644"/>
+        <location filename="../src/MainWindow.cpp" line="25754"/>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
         <translation>Kan inte läsa den här mappen i det reparerade systemet. Granska loggarna för att se hjälpprogrammets fel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25853"/>
-        <location filename="../src/MainWindow.cpp" line="25876"/>
+        <location filename="../src/MainWindow.cpp" line="25630"/>
+        <location filename="../src/MainWindow.cpp" line="25653"/>
         <source>Current repaired-system folder: %1</source>
         <translation>Aktuell reparationssystemmapp: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25868"/>
+        <location filename="../src/MainWindow.cpp" line="25645"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
         <translation>Läs-bara målvy; %1 undermapp(s) hittades. Ingenting modifierades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25708"/>
-        <location filename="../src/MainWindow.cpp" line="26048"/>
-        <location filename="../src/MainWindow.cpp" line="26098"/>
+        <location filename="../src/MainWindow.cpp" line="25485"/>
+        <location filename="../src/MainWindow.cpp" line="25825"/>
+        <location filename="../src/MainWindow.cpp" line="25875"/>
         <source>Invalid repair path</source>
         <translation>Ogiltig reparationsväg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25708"/>
-        <location filename="../src/MainWindow.cpp" line="26048"/>
-        <location filename="../src/MainWindow.cpp" line="26098"/>
+        <location filename="../src/MainWindow.cpp" line="25485"/>
+        <location filename="../src/MainWindow.cpp" line="25825"/>
+        <location filename="../src/MainWindow.cpp" line="25875"/>
         <source>Use an absolute path inside the repaired system. Parent-directory escape paths are not accepted.</source>
         <translation>Använd en absolut väg inuti det reparerade systemet. Föräldraledande flyktvägar accepteras inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26038"/>
+        <location filename="../src/MainWindow.cpp" line="25815"/>
         <source>Repair-system source file</source>
         <translation>Repair-system source fil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26039"/>
+        <location filename="../src/MainWindow.cpp" line="25816"/>
         <source>Enter an absolute file path inside the repaired system:</source>
         <translation>Ange en absolut filväg inuti det reparerade systemet:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26062"/>
+        <location filename="../src/MainWindow.cpp" line="25839"/>
         <source>Select host files</source>
         <translation>Välj värdfiler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26088"/>
+        <location filename="../src/MainWindow.cpp" line="25865"/>
         <source>Repair-system source folder</source>
         <translation>Repair-system källmapp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26089"/>
+        <location filename="../src/MainWindow.cpp" line="25866"/>
         <source>Enter an absolute folder path inside the repaired system:</source>
         <translation>Ange en absolut mappväg inuti det reparerade systemet:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26112"/>
+        <location filename="../src/MainWindow.cpp" line="25889"/>
         <source>Select host folder</source>
         <translation>Välj värd mapp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26164"/>
+        <location filename="../src/MainWindow.cpp" line="25941"/>
         <source>Add at least one source file or folder.</source>
         <translation>Lägg till minst en källfil eller mapp.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26168"/>
+        <location filename="../src/MainWindow.cpp" line="25945"/>
         <source>Choose a destination folder.</source>
         <translation>Välj en destinationsmapp.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26172"/>
+        <location filename="../src/MainWindow.cpp" line="25949"/>
         <source>rsync is required for verified File Copy.</source>
         <translation>rsync krävs för verifierad filkopia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26181"/>
+        <location filename="../src/MainWindow.cpp" line="25958"/>
         <source>Repair → Host requires an existing, non-symlink host destination folder.</source>
         <translation>Reparation → Värd kräver en befintlig, icke-symlink värd destination mapp.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26186"/>
+        <location filename="../src/MainWindow.cpp" line="25963"/>
         <source>Host → Repair requires a specific absolute path inside the repaired system.</source>
         <translation>Värd → Repair kräver en specifik absolut väg inuti det reparerade systemet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26269"/>
-        <location filename="../src/MainWindow.cpp" line="26375"/>
+        <location filename="../src/MainWindow.cpp" line="26046"/>
+        <location filename="../src/MainWindow.cpp" line="26152"/>
         <source>Execute a command on the running host as root.</source>
         <translation>Utför ett kommando på den löpande värden som rot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26317"/>
-        <location filename="../src/MainWindow.cpp" line="26531"/>
+        <location filename="../src/MainWindow.cpp" line="26094"/>
+        <location filename="../src/MainWindow.cpp" line="26308"/>
         <source>Host shell</source>
         <translation>Värdskal</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26346"/>
+        <location filename="../src/MainWindow.cpp" line="26123"/>
         <source>Run on Host</source>
         <translation>Kör på Host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26356"/>
+        <location filename="../src/MainWindow.cpp" line="26133"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
         <translation>Kommandon kan ändra den löpande värden. Granska varje kommando innan du kör det.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26371"/>
+        <location filename="../src/MainWindow.cpp" line="26148"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26372"/>
+        <location filename="../src/MainWindow.cpp" line="26149"/>
         <source>Host Shell</source>
         <translation>Värds-skal</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9229"/>
-        <location filename="../src/MainWindow.cpp" line="26376"/>
+        <location filename="../src/MainWindow.cpp" line="9219"/>
+        <location filename="../src/MainWindow.cpp" line="26153"/>
         <source>Execute a command inside the selected repair system as root.</source>
         <translation>Utför ett kommando i det valda reparationssystemet som rot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10602"/>
-        <location filename="../src/MainWindow.cpp" line="37587"/>
-        <location filename="../src/MainWindow.cpp" line="37894"/>
+        <location filename="../src/MainWindow.cpp" line="10581"/>
+        <location filename="../src/MainWindow.cpp" line="37304"/>
+        <location filename="../src/MainWindow.cpp" line="37611"/>
         <source>Kernel repair</source>
         <translation>Kernel reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26416"/>
+        <location filename="../src/MainWindow.cpp" line="26193"/>
         <source>• %1: %2 changed from &apos;%3&apos; to &apos;%4&apos;</source>
         <translation>• %1: %2 ändrades från &quot;%3&quot; till &quot;%4&quot;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26481"/>
+        <location filename="../src/MainWindow.cpp" line="26258"/>
         <source>A diagnostic or repair is still running; wait a moment and retry the command.</source>
         <translation>En diagnostik eller reparation körs fortfarande; vänta ett ögonblick och retry kommandot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26487"/>
+        <location filename="../src/MainWindow.cpp" line="26264"/>
         <source>Host shell unavailable</source>
         <translation>Värdskal otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26488"/>
+        <location filename="../src/MainWindow.cpp" line="26265"/>
         <source>Chroot shell unavailable</source>
         <translation>Chroot skal otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26503"/>
+        <location filename="../src/MainWindow.cpp" line="26280"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
         <translation>Den löpande identiteten är olöst; ingen värd skal kommandot skickades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26504"/>
+        <location filename="../src/MainWindow.cpp" line="26281"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
         <translation>Reparationsmålidentiteten är ofullständig; inget kommando för kromskal skickades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26527"/>
+        <location filename="../src/MainWindow.cpp" line="26304"/>
         <source>Running host shell command</source>
         <translation>Running host shell kommando</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26528"/>
+        <location filename="../src/MainWindow.cpp" line="26305"/>
         <source>Running chroot shell command</source>
         <translation>Running chroot shell kommandot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26621"/>
+        <location filename="../src/MainWindow.cpp" line="26398"/>
         <source>the affected repository</source>
         <translation>det drabbade förvaret</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26634"/>
+        <location filename="../src/MainWindow.cpp" line="26411"/>
         <source>Repository metadata changed</source>
         <translation>Repository metadata ändras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26635"/>
+        <location filename="../src/MainWindow.cpp" line="26412"/>
         <source>The repository changed its release metadata:
 %1</source>
         <translation>Förvaret ändrade sin släppmetadata:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26629"/>
+        <location filename="../src/MainWindow.cpp" line="26406"/>
         <source>The package manager refused the change. Allowing it re-runs the command once with Acquire::AllowReleaseInfoChange=true; the change is accepted for this retry only. Signature, key and package verification remain enforced.
 
 Retry command:
@@ -12524,63 +12486,63 @@ Retry kommando:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26637"/>
+        <location filename="../src/MainWindow.cpp" line="26414"/>
         <source>Allow and Retry</source>
         <translation>Tillåt och retry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26653"/>
+        <location filename="../src/MainWindow.cpp" line="26430"/>
         <source>Host shell response incomplete</source>
         <translation>Värdskal svar ofullständig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26653"/>
+        <location filename="../src/MainWindow.cpp" line="26430"/>
         <source>Chroot shell response incomplete</source>
         <translation>Chroot Shell svar ofullständig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26653"/>
+        <location filename="../src/MainWindow.cpp" line="26430"/>
         <source>The privileged helper did not return a complete response for this command. The request was treated as failed; review the output and Logs before retrying.</source>
         <translation>Den privilegierade hjälparen återvände inte ett fullständigt svar för detta kommando. Begäran behandlades som misslyckad; granska output och Logs innan du går tillbaka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26731"/>
-        <location filename="../src/MainWindow.cpp" line="26758"/>
+        <location filename="../src/MainWindow.cpp" line="26508"/>
+        <location filename="../src/MainWindow.cpp" line="26535"/>
         <source>File Copy unavailable</source>
         <translation>File Copy otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26740"/>
+        <location filename="../src/MainWindow.cpp" line="26517"/>
         <source>Previewing file copy</source>
         <translation>Förhandsgranska filkopia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26751"/>
+        <location filename="../src/MainWindow.cpp" line="26528"/>
         <source>Preview File Copy</source>
         <translation>Preview File Copy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26765"/>
+        <location filename="../src/MainWindow.cpp" line="26542"/>
         <source>Smart destination ownership</source>
         <translation>Smart destination ägande</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26788"/>
+        <location filename="../src/MainWindow.cpp" line="26565"/>
         <source>… %1 more item(s)</source>
         <translation>… %1 fler objekt (er)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26802"/>
+        <location filename="../src/MainWindow.cpp" line="26579"/>
         <source>Confirm File Copy</source>
         <translation>Bekräfta File Copy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26803"/>
+        <location filename="../src/MainWindow.cpp" line="26580"/>
         <source>%1 — copy and verify %2 source item(s)?</source>
         <translation>%1 - kopiera och verifiera %2 källpost (er)?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26791"/>
+        <location filename="../src/MainWindow.cpp" line="26568"/>
         <source>Destination: %1
 Ownership: %2
 
@@ -12597,7 +12559,7 @@ Källor:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26794"/>
+        <location filename="../src/MainWindow.cpp" line="26571"/>
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
@@ -12606,7 +12568,7 @@ Källor:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26796"/>
+        <location filename="../src/MainWindow.cpp" line="26573"/>
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
@@ -12615,7 +12577,7 @@ Källor:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26798"/>
+        <location filename="../src/MainWindow.cpp" line="26575"/>
         <source>SENSITIVE TARGET PATH: this destination can change boot or operating-system files.
 
 </source>
@@ -12624,247 +12586,247 @@ Källor:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26801"/>
+        <location filename="../src/MainWindow.cpp" line="26578"/>
         <source>rsync does not use --delete, so unrelated destination files remain. A second checksum/metadata pass and SHA-256 verification of regular files run after the copy.</source>
         <translation>rsync använder inte - ta bort, så orelaterade destinationsfiler kvarstår. Ett andra checksum/metadatapass och SHA-256-verifiering av regelbundna filer körs efter kopian.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26809"/>
+        <location filename="../src/MainWindow.cpp" line="26586"/>
         <source>Copying files</source>
         <translation>Kopiera filer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26824"/>
+        <location filename="../src/MainWindow.cpp" line="26601"/>
         <source>File Copy — %1</source>
         <translation>Filkopia - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26870"/>
+        <location filename="../src/MainWindow.cpp" line="26647"/>
         <source>Available — KF6 KAuth linked</source>
         <translation>Tillgänglig – KF6 KAuth länkad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26872"/>
+        <location filename="../src/MainWindow.cpp" line="26649"/>
         <source>Not compiled — optional integration unavailable</source>
         <translation>Inte sammanställd - valfri integration otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26854"/>
+        <location filename="../src/MainWindow.cpp" line="26631"/>
         <source>Available</source>
         <translation>Finns tillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26859"/>
+        <location filename="../src/MainWindow.cpp" line="26636"/>
         <source>Missing</source>
         <translation>Saknar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27665"/>
+        <location filename="../src/MainWindow.cpp" line="27442"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Köra värddiagnostik kräver värd underhåll. Välj Enter Host Maintenance på det skyddade körkortet i Systems först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27762"/>
+        <location filename="../src/MainWindow.cpp" line="27539"/>
         <source>Individual diagnostics have changed. Please re-run all diagnostics.</source>
         <translation>Individuell diagnostik har förändrats. Vänligen kör alla diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27783"/>
+        <location filename="../src/MainWindow.cpp" line="27560"/>
         <source>Select a repair target in Systems.</source>
         <translation>Välj ett reparationsmål i Systems.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27811"/>
+        <location filename="../src/MainWindow.cpp" line="27588"/>
         <source>Cached: %1 result</source>
         <translation>Cached: %1 resultat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27815"/>
+        <location filename="../src/MainWindow.cpp" line="27592"/>
         <source>Cached: %1 — protected running-host result.</source>
         <translation>Cached: %1 – skyddat löpande värdresultat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27831"/>
+        <location filename="../src/MainWindow.cpp" line="27608"/>
         <source>Re-run Diagnostic</source>
         <translation>Re-run Diagnostic</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27805"/>
+        <location filename="../src/MainWindow.cpp" line="27582"/>
         <source>Please re-run this diagnostic after the last repair or target configuration change.</source>
         <translation>Vänligen kör denna diagnostik efter den senaste reparationen eller målkonfigurationsändringen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27819"/>
+        <location filename="../src/MainWindow.cpp" line="27596"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
         <translation>Tillgänglig – endast utvald reparationssysteminspektion; administratörstillstånd är redan aktivt för detta Boot Bitch-fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27820"/>
+        <location filename="../src/MainWindow.cpp" line="27597"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
         <translation>Tillgänglig - endast utvald reparationssysteminspektion; den första rothandlingen kommer att begära administratörstillstånd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27806"/>
+        <location filename="../src/MainWindow.cpp" line="27583"/>
         <source>Please re-run this diagnostic after the last repair action.</source>
         <translation>Vänligen kör denna diagnostik efter den sista reparationsåtgärden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27822"/>
+        <location filename="../src/MainWindow.cpp" line="27599"/>
         <source>Available — protected running host</source>
         <translation>Tillgänglig – skyddad löpvärd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28157"/>
+        <location filename="../src/MainWindow.cpp" line="27934"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
         <translation>Starta lätt %1 diagnostisk &quot;%2&quot; på %3 (%4).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28168"/>
+        <location filename="../src/MainWindow.cpp" line="27945"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
         <translation>Läs-bara %1 diagnostisk &quot;%2&quot; %3.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5130"/>
-        <location filename="../src/MainWindow.cpp" line="28170"/>
+        <location filename="../src/MainWindow.cpp" line="5120"/>
+        <location filename="../src/MainWindow.cpp" line="27947"/>
         <source>completed</source>
         <translation>färdigställd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5132"/>
-        <location filename="../src/MainWindow.cpp" line="28170"/>
+        <location filename="../src/MainWindow.cpp" line="5122"/>
+        <location filename="../src/MainWindow.cpp" line="27947"/>
         <source>failed</source>
         <translation>Misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28208"/>
-        <location filename="../src/MainWindow.cpp" line="28294"/>
+        <location filename="../src/MainWindow.cpp" line="27985"/>
+        <location filename="../src/MainWindow.cpp" line="28071"/>
         <source>%1 finished with exit code 0 (success).</source>
         <translation>%1 färdig med exit code 0 (framgång).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28223"/>
-        <location filename="../src/MainWindow.cpp" line="28346"/>
+        <location filename="../src/MainWindow.cpp" line="28000"/>
+        <location filename="../src/MainWindow.cpp" line="28123"/>
         <source>Target diagnostic unavailable</source>
         <translation>Måldiagnostik otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28248"/>
+        <location filename="../src/MainWindow.cpp" line="28025"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
         <translation>Kasserade den lättlästa måldiagnostiken &quot;%1&quot; eftersom det aktiva reparationsmålet ändrades medan begäran kördes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28310"/>
-        <location filename="../src/MainWindow.cpp" line="28345"/>
+        <location filename="../src/MainWindow.cpp" line="28087"/>
+        <location filename="../src/MainWindow.cpp" line="28122"/>
         <source>Host diagnostic unavailable</source>
         <translation>Värd diagnostisk otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28847"/>
+        <location filename="../src/MainWindow.cpp" line="28570"/>
         <source>No repair target is ready for diagnostics.</source>
         <translation>Inget reparationsmål är redo för diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28850"/>
+        <location filename="../src/MainWindow.cpp" line="28573"/>
         <source>The selected repair target is ready for diagnostics.</source>
         <translation>Det valda reparationsmålet är redo för diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28855"/>
+        <location filename="../src/MainWindow.cpp" line="28578"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Köra värddiagnostik kräver värd underhåll. Välj värdunderhåll på det skyddade körkortet i System först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28861"/>
+        <location filename="../src/MainWindow.cpp" line="28584"/>
         <source>The running host is not resolved for diagnostics.</source>
         <translation>Den löpande värden är inte löst för diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28864"/>
+        <location filename="../src/MainWindow.cpp" line="28587"/>
         <source>The running host is ready for diagnostics.</source>
         <translation>Den löpande värden är redo för diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28879"/>
+        <location filename="../src/MainWindow.cpp" line="28602"/>
         <source>Target diagnostics were invalidated by a repair or target change.</source>
         <translation>Måldiagnostik ogiltigförklarades av en reparation eller målbyte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28883"/>
+        <location filename="../src/MainWindow.cpp" line="28606"/>
         <source>Target diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Måldiagnostiska sektioner ogiltigförklarades av en reparationsåtgärd och väntar på regenerering.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28887"/>
+        <location filename="../src/MainWindow.cpp" line="28610"/>
         <source>No cached diagnostics belong to the selected target.</source>
         <translation>Inga cachade diagnostiker tillhör det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28891"/>
+        <location filename="../src/MainWindow.cpp" line="28614"/>
         <source>No cached diagnostics exist for the selected target.</source>
         <translation>Ingen cachad diagnostik finns för det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28898"/>
+        <location filename="../src/MainWindow.cpp" line="28621"/>
         <source>Running-host diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Running-host diagnostiska sektioner ogiltigförklarades av en reparation åtgärd och väntar på regenerering.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28902"/>
+        <location filename="../src/MainWindow.cpp" line="28625"/>
         <source>No cached running-host diagnostics exist.</source>
         <translation>Inga cachade running-host diagnostik finns.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28959"/>
+        <location filename="../src/MainWindow.cpp" line="28682"/>
         <source>Automatic diagnostics regeneration is disabled in Settings.</source>
         <translation>Automatisk diagnostik regenerering är inaktiverad i Inställningar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28962"/>
+        <location filename="../src/MainWindow.cpp" line="28685"/>
         <source>A diagnostic or repair operation is already in progress.</source>
         <translation>En diagnostisk eller reparationsoperation pågår redan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28979"/>
-        <location filename="../src/MainWindow.cpp" line="32533"/>
-        <location filename="../src/MainWindow.cpp" line="32535"/>
-        <location filename="../src/MainWindow.cpp" line="32687"/>
+        <location filename="../src/MainWindow.cpp" line="28702"/>
+        <location filename="../src/MainWindow.cpp" line="32250"/>
+        <location filename="../src/MainWindow.cpp" line="32252"/>
+        <location filename="../src/MainWindow.cpp" line="32404"/>
         <source>Current-scope diagnostic evidence is fresh.</source>
         <translation>Nuvarande-scope diagnostiska bevis är färska.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29005"/>
+        <location filename="../src/MainWindow.cpp" line="28728"/>
         <source>Unknown repair tool: %1.</source>
         <translation>Okänd reparationsverktyg: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29009"/>
-        <location filename="../src/MainWindow.cpp" line="29215"/>
-        <location filename="../src/MainWindow.cpp" line="38878"/>
+        <location filename="../src/MainWindow.cpp" line="28732"/>
+        <location filename="../src/MainWindow.cpp" line="28938"/>
+        <location filename="../src/MainWindow.cpp" line="38595"/>
         <source>Select a repair target in Systems first.</source>
         <translation>Välj ett reparationsmål i System först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22492"/>
-        <location filename="../src/MainWindow.cpp" line="22582"/>
-        <location filename="../src/MainWindow.cpp" line="22731"/>
-        <location filename="../src/MainWindow.cpp" line="22797"/>
-        <location filename="../src/MainWindow.cpp" line="29012"/>
-        <location filename="../src/MainWindow.cpp" line="29044"/>
+        <location filename="../src/MainWindow.cpp" line="22341"/>
+        <location filename="../src/MainWindow.cpp" line="22431"/>
+        <location filename="../src/MainWindow.cpp" line="22580"/>
+        <location filename="../src/MainWindow.cpp" line="22646"/>
+        <location filename="../src/MainWindow.cpp" line="28735"/>
+        <location filename="../src/MainWindow.cpp" line="28767"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
         <translation>Diagnostiska bevis hör till ett annat mål. Kör diagnostik för det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26325"/>
+        <location filename="../src/MainWindow.cpp" line="26102"/>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Kör ett kommando på den löpande värden som rot (sudo behövs inte). Kommandon utförs direkt på det aktiva systemet. När ett kommando ställer en fråga visas det inline i utgångsfönstret och du svarar på det i svarslinjen nedanför utgången; annullering (eller lämnar svaret tomt) stoppar kommandot. Icke-interaktiva flaggor som apt-get-y-uppgradering rekommenderas för obevakade körningar. Utgången hålls i detta fönster och i applikationsloggen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27566"/>
+        <location filename="../src/MainWindow.cpp" line="27343"/>
         <source>Install %1 on the running host.</source>
         <translation>Installera %1 på löparvärden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27151"/>
+        <location filename="../src/MainWindow.cpp" line="26928"/>
         <source>Install on the running host</source>
         <translation>Installera på den löpande värden</translation>
     </message>
@@ -12894,38 +12856,38 @@ Källor:
         <translation>Det begärda paketet &quot;%1&quot; är inte längre tillgängligt på den inspelade versionen; ominstallationen återlöstes till den för närvarande installerade versionen av &quot;%2&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14631"/>
+        <location filename="../src/MainWindow.cpp" line="14610"/>
         <source>Show squashfs loop devices</source>
         <translation>Visa squashfs loop enheter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14632"/>
+        <location filename="../src/MainWindow.cpp" line="14611"/>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
         <translation>När du är av, döljer endast squashfs behållare volymer (snap-stil) som inte kan Linux installera mål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16125"/>
+        <location filename="../src/MainWindow.cpp" line="16098"/>
         <source>Read-only squashfs container volumes (snap-style) are not Linux install targets; enable Show squashfs loop devices in Settings to inspect this volume.</source>
         <translation>Läs-bara squashfs behållare volymer (snap-stil) är inte Linux installera mål; aktivera Visa squashfs loop enheter i Inställningar för att inspektera denna volym.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16216"/>
+        <location filename="../src/MainWindow.cpp" line="16189"/>
         <source>Squashfs container cannot be selected</source>
         <translation>squashfs behållare kan inte väljas</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16216"/>
+        <location filename="../src/MainWindow.cpp" line="16189"/>
         <source>This loop device carries a read-only squashfs container volume (snap-style) and is not a Linux install target. Enable “Show squashfs loop devices” in Settings to inspect it.</source>
         <translation>Denna loop-enhet bär en lättläst squashfs behållarvolym (snap-stil) och är inte ett Linux-installationsmål. Aktivera &quot;Show squashfs loop enheter&quot; i Inställningar för att inspektera det.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22124"/>
+        <location filename="../src/MainWindow.cpp" line="21987"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
         <translation>Snapshot rollback förberedd. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10890"/>
-        <location filename="../src/MainWindow.cpp" line="22134"/>
+        <location filename="../src/MainWindow.cpp" line="10869"/>
+        <location filename="../src/MainWindow.cpp" line="21997"/>
         <source>Snapshot rollback staged</source>
         <translation>Snapshot-återställning förberedd</translation>
     </message>
@@ -12990,54 +12952,54 @@ Källor:
         <translation>Ställ in målets nästa start standard till den tidigare kärnan %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11935"/>
+        <location filename="../src/MainWindow.cpp" line="11914"/>
         <source>✓ marks the current GRUB default: the grubenv saved_entry under GRUB_DEFAULT=saved, the entry GRUB_DEFAULT names, or the first menu entry.</source>
         <translation>✓ markerar det aktuella GRUB-standarden: grubenv sparad entry under GRUB DEFAULT = sparad, inträdet GRUB DEFAULT-namnen eller den första menyn inträde.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13104"/>
-        <location filename="../src/MainWindow.cpp" line="13118"/>
+        <location filename="../src/MainWindow.cpp" line="13083"/>
+        <location filename="../src/MainWindow.cpp" line="13097"/>
         <source>This entry is generated inside a conditional block and cannot be reordered.</source>
         <translation>Denna post genereras inuti ett villkorat block och kan inte ordnas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23412"/>
-        <location filename="../src/MainWindow.cpp" line="23432"/>
+        <location filename="../src/MainWindow.cpp" line="23267"/>
+        <location filename="../src/MainWindow.cpp" line="23287"/>
         <source>Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Manuell ögonblicksbild skapad: %1 - snapshot inventeringen laddas om i bakgrunden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23416"/>
+        <location filename="../src/MainWindow.cpp" line="23271"/>
         <source>The manual snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>Den manuella ögonblicksbilden skapades; snapshot inventeringen laddas om i bakgrunden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23450"/>
+        <location filename="../src/MainWindow.cpp" line="23305"/>
         <source>Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Snapshot skapelse hoppade: %1 - bekräftelsen avböjdes eller upphörde; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23488"/>
+        <location filename="../src/MainWindow.cpp" line="23343"/>
         <source>Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Snapshot skapandet avbryts: %1 - skapelsen stoppades på din begäran efter mutationen började; den drabbade cachade diagnostiken var ogiltig och snapshot inventeringen laddas om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23497"/>
+        <location filename="../src/MainWindow.cpp" line="23352"/>
         <source>Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot skapelse avbröt: %1 - skapelsen avbröts innan någon förändring; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23510"/>
+        <location filename="../src/MainWindow.cpp" line="23365"/>
         <source>Manual snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Manuell ögonblicksbild skapande misslyckades: %1 - skapelsen slutfördes inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23518"/>
+        <location filename="../src/MainWindow.cpp" line="23373"/>
         <source>The manual snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>Den manuella snapshot skapelsen slutfördes inte. Granska Logs för resultatet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23727"/>
+        <location filename="../src/MainWindow.cpp" line="23582"/>
         <source>Snapshot deletion complete: %1
 
 %2</source>
@@ -13046,30 +13008,30 @@ Källor:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23740"/>
-        <location filename="../src/MainWindow.cpp" line="23797"/>
+        <location filename="../src/MainWindow.cpp" line="23595"/>
+        <location filename="../src/MainWindow.cpp" line="23652"/>
         <source>The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Den återstående ögonblicksbilden kunde inte identifieras i den omladdade inventeringen; välj en i snapshot-listan och välj Inspect Selected.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23741"/>
-        <location filename="../src/MainWindow.cpp" line="23798"/>
+        <location filename="../src/MainWindow.cpp" line="23596"/>
+        <location filename="../src/MainWindow.cpp" line="23653"/>
         <source>The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Den automatiska inspektionen av den återstående snapshot slutfördes inte; välj en i snapshot-listan och välj Inspekt Selected.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23742"/>
-        <location filename="../src/MainWindow.cpp" line="23799"/>
+        <location filename="../src/MainWindow.cpp" line="23597"/>
+        <location filename="../src/MainWindow.cpp" line="23654"/>
         <source>No snapshots remain in the store; there is no snapshot to inspect.</source>
         <translation>Inga snapshots finns kvar i butiken; det finns ingen snapshot att inspektera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23757"/>
+        <location filename="../src/MainWindow.cpp" line="23612"/>
         <source>Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Snapshot deletion hoppade: %1 - bekräftelsen avböjdes eller gick ut; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23781"/>
+        <location filename="../src/MainWindow.cpp" line="23636"/>
         <source>Snapshot deletion partially completed: %1
 
 %2</source>
@@ -13078,69 +13040,69 @@ Källor:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23819"/>
+        <location filename="../src/MainWindow.cpp" line="23674"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was stopped at your request after the first deletion; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Snapshot deletion avbröts: %1 - raderingen stoppades på din begäran efter den första raderingen; den drabbade cachade diagnostiken var ogiltig och snapshot inventeringen laddas om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23825"/>
+        <location filename="../src/MainWindow.cpp" line="23680"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot borttagning avbryts: %1 - raderingen avbröts innan någon förändring; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23840"/>
+        <location filename="../src/MainWindow.cpp" line="23695"/>
         <source>Snapshot deletion failed: %1 — the deletion did not complete.</source>
         <translation>Snapshot borttagning misslyckades: %1 - raderingen slutfördes inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23855"/>
+        <location filename="../src/MainWindow.cpp" line="23710"/>
         <source>The snapshot deletion did not complete. Review the Logs for the outcome.</source>
         <translation>Den snapshot raderingen slutfördes inte. Granska Logs för resultatet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23867"/>
+        <location filename="../src/MainWindow.cpp" line="23722"/>
         <source>the Num Lock early-boot repair</source>
         <translation>Num Lock tidig start reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23870"/>
+        <location filename="../src/MainWindow.cpp" line="23725"/>
         <source>the display manager switch</source>
         <translation>display manager switch</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23873"/>
+        <location filename="../src/MainWindow.cpp" line="23728"/>
         <source>the input-device repair</source>
         <translation>Input-device reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23876"/>
+        <location filename="../src/MainWindow.cpp" line="23731"/>
         <source>the network repair</source>
         <translation>nätverksreparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23879"/>
+        <location filename="../src/MainWindow.cpp" line="23734"/>
         <source>the kernel repair</source>
         <translation>Kernel reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23882"/>
+        <location filename="../src/MainWindow.cpp" line="23737"/>
         <source>the firmware boot-entry change</source>
         <translation>firmware boot-entry förändring</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23885"/>
+        <location filename="../src/MainWindow.cpp" line="23740"/>
         <source>the running-host rollback</source>
         <translation>The running-host rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24347"/>
+        <location filename="../src/MainWindow.cpp" line="24194"/>
         <source>The %1 repair took effect at boot %2; the reboot reminder was cleared.</source>
         <translation>%1-reparationen trädde i kraft vid start %2; omstart påminnelsen rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24205"/>
-        <location filename="../src/MainWindow.cpp" line="24468"/>
-        <location filename="../src/MainWindow.cpp" line="24753"/>
+        <location filename="../src/MainWindow.cpp" line="24057"/>
+        <location filename="../src/MainWindow.cpp" line="24265"/>
+        <location filename="../src/MainWindow.cpp" line="24548"/>
         <source>Reboot required for %1: %2</source>
         <translation>Reboot krävs för %1: %2</translation>
     </message>
@@ -13165,7 +13127,7 @@ Källor:
         <translation>Omfattningens btrfs-verktyg är närvarande men kan inte utföras; btrfs-snapshotstaten kan inte bevisas eller ändras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21024"/>
+        <location filename="../src/MainWindow.cpp" line="20997"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13174,7 +13136,7 @@ No snapshot or host file was modified.</source>
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21026"/>
+        <location filename="../src/MainWindow.cpp" line="20999"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13183,7 +13145,7 @@ No snapshot or target file was modified.</source>
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21030"/>
+        <location filename="../src/MainWindow.cpp" line="21003"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13192,7 +13154,7 @@ No snapshot or host file was modified.</source>
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21032"/>
+        <location filename="../src/MainWindow.cpp" line="21005"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13201,7 +13163,7 @@ No snapshot or target file was modified.</source>
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21037"/>
+        <location filename="../src/MainWindow.cpp" line="21010"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13210,7 +13172,7 @@ No snapshot or host file was modified.</source>
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21039"/>
+        <location filename="../src/MainWindow.cpp" line="21012"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13219,7 +13181,7 @@ No snapshot or target file was modified.</source>
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21043"/>
+        <location filename="../src/MainWindow.cpp" line="21016"/>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13228,7 +13190,7 @@ No snapshot or host file was modified.</source>
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21045"/>
+        <location filename="../src/MainWindow.cpp" line="21018"/>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13237,132 +13199,132 @@ No snapshot or target file was modified.</source>
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21063"/>
+        <location filename="../src/MainWindow.cpp" line="21036"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.</source>
         <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) + %3 återgång backup(s) skrivskyddat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21064"/>
+        <location filename="../src/MainWindow.cpp" line="21037"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) + %3 återgång backup(s) lätt för det valda reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21068"/>
+        <location filename="../src/MainWindow.cpp" line="21041"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.</source>
         <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) skrivskyddat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21069"/>
+        <location filename="../src/MainWindow.cpp" line="21042"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) lättläst för det valda reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21074"/>
+        <location filename="../src/MainWindow.cpp" line="21047"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.</source>
         <translation>Loaded %1 snapshot(s) + %2 återgång backup(s) skrivskyddat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21075"/>
+        <location filename="../src/MainWindow.cpp" line="21048"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 snapshot(s) + %2 återgång backup(s) läs-bara för det valda reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21079"/>
+        <location filename="../src/MainWindow.cpp" line="21052"/>
         <source>Loaded %1 rollback backup(s) read-only.</source>
         <translation>Loaded %1 running-host btrfs rullbackup(s) lättläst.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21080"/>
+        <location filename="../src/MainWindow.cpp" line="21053"/>
         <source>Loaded %1 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 rollback backup(s) lättläst för det valda reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21457"/>
+        <location filename="../src/MainWindow.cpp" line="21343"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
         <translation>Inga home Snapshots listas: %1 Skanningen var skrivskyddad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21462"/>
+        <location filename="../src/MainWindow.cpp" line="21348"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
         <translation>Inga home Snapshots hittades på den körande värden. Skanningen var skrivskyddad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21463"/>
+        <location filename="../src/MainWindow.cpp" line="21349"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
         <translation>Inga home Snapshots hittades på det valda målet. Skanningen var skrivskyddad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21579"/>
+        <location filename="../src/MainWindow.cpp" line="21465"/>
         <source>Inspecting running-host /home snapshot %1</source>
         <translation>Inspektera körvärd /home ögonblicksbild %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21582"/>
+        <location filename="../src/MainWindow.cpp" line="21468"/>
         <source>Inspecting /home snapshot %1</source>
         <translation>Inspektera /home ögonblicksbild %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21588"/>
+        <location filename="../src/MainWindow.cpp" line="21474"/>
         <source>Inspecting running-host /home Btrfs snapshot %1 read-only.</source>
         <translation>Inspektera /home btrfs ögonblicksbild %1 lättläst.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21591"/>
+        <location filename="../src/MainWindow.cpp" line="21477"/>
         <source>Inspecting /home Btrfs snapshot %1 read-only.</source>
         <translation>Inspektera /home btrfs ögonblicksbild %1 lättläst.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21603"/>
+        <location filename="../src/MainWindow.cpp" line="21489"/>
         <source>Inspect running-host /home Btrfs snapshot %1</source>
         <translation>Inspektera körvärd /home btrfs ögonblicksbild %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21606"/>
+        <location filename="../src/MainWindow.cpp" line="21492"/>
         <source>Inspect /home Btrfs snapshot %1</source>
         <translation>Inspekt /home btrfs ögonblicksbild %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22249"/>
+        <location filename="../src/MainWindow.cpp" line="22112"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Rulla tillbaka /home för att ögonblicksbilda %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22253"/>
+        <location filename="../src/MainWindow.cpp" line="22116"/>
         <source>Home snapshot rollback</source>
         <translation>Home Snapshot Rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22257"/>
+        <location filename="../src/MainWindow.cpp" line="22120"/>
         <source>The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>/home rullningsplanen förbereds. Planen visas nedan; bekräftelseprompten besvaras i detta fönster innan något ändras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22270"/>
+        <location filename="../src/MainWindow.cpp" line="22133"/>
         <source>Preparing read-only /home rollback plan for home snapshot %1.</source>
         <translation>Förbered lätt /home rollback plan för hem ögonblicksbild %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22273"/>
+        <location filename="../src/MainWindow.cpp" line="22136"/>
         <source>Preflight /home rollback %1</source>
         <translation>Förkontroll av /home-återställning %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22284"/>
+        <location filename="../src/MainWindow.cpp" line="22147"/>
         <source>Home snapshot %1 rollback preflight failed; no data was changed.</source>
         <translation>Home snapshot %1 rollback preflight misslyckades; inga data ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22286"/>
+        <location filename="../src/MainWindow.cpp" line="22149"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
         <translation>/home rollback preflight misslyckades; inga data ändrades. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22288"/>
+        <location filename="../src/MainWindow.cpp" line="22151"/>
         <source>Home rollback preflight failed</source>
         <translation>Home Rollback Preflight misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22288"/>
+        <location filename="../src/MainWindow.cpp" line="22151"/>
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -13371,40 +13333,41 @@ Review the Logs for the outcome.</source>
 Granska Logs för resultatet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22293"/>
+        <location filename="../src/MainWindow.cpp" line="22156"/>
         <source>Starting Btrfs /home rollback to home snapshot %1.</source>
         <translation>Börjar btrfs /home återgång till hem ögonblicksbild %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22300"/>
+        <location filename="../src/MainWindow.cpp" line="22163"/>
         <source>Roll back /home to snapshot %1</source>
         <translation>Rulla tillbaka /home för att ögonblicksbilda %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22335"/>
+        <location filename="../src/MainWindow.cpp" line="22198"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
         <translation>Home snapshot rollback förberedd. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22345"/>
-        <location filename="../src/MainWindow.cpp" line="22354"/>
+        <location filename="../src/MainWindow.cpp" line="22201"/>
+        <location filename="../src/MainWindow.cpp" line="22203"/>
         <source>Home snapshot rollback staged</source>
         <translation>Home Snapshot Rollback förberedd</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="22201"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.
 
 The previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation type="vanished">Hem ögonblicksbild %1 förbereds som den löpande värden /home för nästa omstart.
+        <translation>Hem ögonblicksbild %1 förbereds som den löpande värden /home för nästa omstart.
 
 Den tidigare /home subvolume hålls som hemmet rollback undo-punkt; löpningssessionen fortsätter att tjäna den nuvarande /home tills du startar om.
 
 Avförbered hem-återställningen när som helst från fliken Snapshots (Avbryt).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22354"/>
+        <location filename="../src/MainWindow.cpp" line="22203"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
@@ -13417,127 +13380,127 @@ Den tidigare /home subvolume hålls som hemmet rollback undo punkt. Den främjad
 Avförbered hem-återställningen när som helst från fliken Snapshots (Avbryt).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22364"/>
+        <location filename="../src/MainWindow.cpp" line="22213"/>
         <source>Home snapshot %1 rollback was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Home snapshot %1 rollback avböjdes vid bekräftelseprompten; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22366"/>
+        <location filename="../src/MainWindow.cpp" line="22215"/>
         <source>Home snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Home snapshot rollback hoppade över - bekräftelsen avböjdes eller löpte ut; inga förändringar gjordes. Stäng detta fönster för att fortsätta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22384"/>
+        <location filename="../src/MainWindow.cpp" line="22233"/>
         <source>Home snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded.</source>
         <translation>Home snapshot %1-rullningen stoppades på din begäran efter att mutationsavsikten sattes; den drabbade cachade diagnostiken var ogiltig och hemsnapshot-inventeringen laddades om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22387"/>
+        <location filename="../src/MainWindow.cpp" line="22236"/>
         <source>Home snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Home snapshot %1 rollback avbröts innan någon förändring; ingenting modifierades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22391"/>
+        <location filename="../src/MainWindow.cpp" line="22240"/>
         <source>Home snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>Home Snapshot Rollback Avbryts. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22393"/>
+        <location filename="../src/MainWindow.cpp" line="22242"/>
         <source>Home snapshot rollback stopped at your request.</source>
         <translation>Home snapshot rollback stannade på din begäran.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22394"/>
+        <location filename="../src/MainWindow.cpp" line="22243"/>
         <source>Home snapshot rollback cancelled</source>
         <translation>Home Snapshot Rollback Avbokad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22396"/>
+        <location filename="../src/MainWindow.cpp" line="22245"/>
         <source>The /home rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>/home-rullningen stoppades på din begäran efter mutationen började; den drabbade cachade diagnostiken var ogiltig och kommer att regenereras automatiskt. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22397"/>
+        <location filename="../src/MainWindow.cpp" line="22246"/>
         <source>The /home rollback was stopped at your request before any change was made. Nothing was modified; the home snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>/home-rullningen stoppades på din begäran innan någon förändring gjordes. Ingenting modifierades; hemmet snapshot inventering och cachade diagnostik förbli giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22419"/>
+        <location filename="../src/MainWindow.cpp" line="22268"/>
         <source>the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>/home-rullningen slutfördes inte; den drabbade cachade diagnostiken var ogiltig och heminventeringen laddades om. Regenerera diagnostik och granska operationsutgången innan nästa reparation eller omstart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22420"/>
+        <location filename="../src/MainWindow.cpp" line="22269"/>
         <source>Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.</source>
         <translation>Home snapshot %1 rollback slutfördes inte innan någon förändring; ingenting ändrades och cachade bevis förblir giltigt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22422"/>
+        <location filename="../src/MainWindow.cpp" line="22271"/>
         <source>The home snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Hemmet snapshot rollback inte slutfördes framgångsrikt. Granska utgången, stäng sedan detta fönster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22424"/>
+        <location filename="../src/MainWindow.cpp" line="22273"/>
         <source>Home snapshot rollback failed</source>
         <translation>Home Snapshot Rollback Misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22424"/>
+        <location filename="../src/MainWindow.cpp" line="22273"/>
         <source>The /home rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved /home subvolume automatically when the post-switch validation fails.</source>
         <translation>/home-rullningen slutfördes inte framgångsrikt. Starta inte om förrän du granskar Snapshots utgång och Logs. Hjälparen försöker återställa den bevarade /home subvolume automatiskt när post-switch validering misslyckas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22748"/>
-        <location filename="../src/MainWindow.cpp" line="22759"/>
+        <location filename="../src/MainWindow.cpp" line="22597"/>
+        <location filename="../src/MainWindow.cpp" line="22608"/>
         <source>Running-host /home snapshot rollback is unavailable.</source>
         <translation>Running-host /home snapshot rollback är otillgänglig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22749"/>
-        <location filename="../src/MainWindow.cpp" line="22760"/>
+        <location filename="../src/MainWindow.cpp" line="22598"/>
+        <location filename="../src/MainWindow.cpp" line="22609"/>
         <source>/home snapshot rollback is unavailable for the selected target.</source>
         <translation>/home snapshot rollback är inte tillgänglig för det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22752"/>
-        <location filename="../src/MainWindow.cpp" line="22871"/>
+        <location filename="../src/MainWindow.cpp" line="22601"/>
+        <location filename="../src/MainWindow.cpp" line="22720"/>
         <source>Home snapshot rollback has unknown capability evidence.</source>
         <translation>Home snapshot rollback har okänt kapacitetsbevis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22767"/>
+        <location filename="../src/MainWindow.cpp" line="22616"/>
         <source>Running-host /home snapshot rollback is available.</source>
         <translation>Running-host /home snapshot rollback är tillgänglig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22768"/>
+        <location filename="../src/MainWindow.cpp" line="22617"/>
         <source>/home snapshot rollback is available for the selected target.</source>
         <translation>/home snapshot rollback är tillgänglig för det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22824"/>
-        <location filename="../src/MainWindow.cpp" line="22859"/>
+        <location filename="../src/MainWindow.cpp" line="22673"/>
+        <location filename="../src/MainWindow.cpp" line="22708"/>
         <source>A manual /home snapshot can be created on the running host after the confirmation.</source>
         <translation>En manuell /home ögonblicksbild kan skapas på den löpande värden efter bekräftelsen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22825"/>
-        <location filename="../src/MainWindow.cpp" line="22860"/>
+        <location filename="../src/MainWindow.cpp" line="22674"/>
+        <location filename="../src/MainWindow.cpp" line="22709"/>
         <source>A manual /home snapshot can be created on the repair target after the confirmation.</source>
         <translation>En manuell /home ögonblicksbild kan skapas på reparationsmålet efter bekräftelsen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22876"/>
+        <location filename="../src/MainWindow.cpp" line="22725"/>
         <source>Running-host /home snapshot creation is unavailable.</source>
         <translation>Running-host /home ögonblicksbild skapande är otillgänglig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22877"/>
+        <location filename="../src/MainWindow.cpp" line="22726"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home ögonblicksbild skapande är inte tillgängligt för det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23181"/>
+        <location filename="../src/MainWindow.cpp" line="23026"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
@@ -13546,113 +13509,113 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Använd Reboot Now för att starta om omedelbart, eller senare för att fortsätta arbeta och starta om manuellt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23318"/>
+        <location filename="../src/MainWindow.cpp" line="23173"/>
         <source>Creating a manual /home snapshot on the running host</source>
         <translation>Skapa en manuell /home ögonblicksbild på den löpande värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23321"/>
+        <location filename="../src/MainWindow.cpp" line="23176"/>
         <source>Creating a manual /home snapshot on the repair target</source>
         <translation>Skapa en manuell /home ögonblicksbild på reparationsmålet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23327"/>
+        <location filename="../src/MainWindow.cpp" line="23182"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host %1 (%2 /home).</source>
         <translation>Skapa en enda typ &quot;Boot Bitch manuell hem ögonblicksbild&quot; på den löpande värden %1 (%2 /home).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23332"/>
+        <location filename="../src/MainWindow.cpp" line="23187"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target %1 (%2 /home).</source>
         <translation>Skapa en enda typ &quot;Boot Bitch manuell hem ögonblicksbild&quot; på reparationsmålet %1 (%2 /home).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23345"/>
+        <location filename="../src/MainWindow.cpp" line="23200"/>
         <source>Create a manual /home snapshot on the running host</source>
         <translation>Skapa en manuell /home ögonblicksbild på den löpande värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23348"/>
+        <location filename="../src/MainWindow.cpp" line="23203"/>
         <source>Create a manual /home snapshot on the repair target</source>
         <translation>Skapa en manuell /home ögonblicksbild på reparationsmålet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23410"/>
-        <location filename="../src/MainWindow.cpp" line="23430"/>
+        <location filename="../src/MainWindow.cpp" line="23265"/>
+        <location filename="../src/MainWindow.cpp" line="23285"/>
         <source>Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Manuell /home ögonblicksbild skapad: %1 - snapshot inventeringen laddas om i bakgrunden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23415"/>
+        <location filename="../src/MainWindow.cpp" line="23270"/>
         <source>The manual /home snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>Den manuella /home snapshot skapades; snapshot inventeringen laddas om i bakgrunden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23448"/>
+        <location filename="../src/MainWindow.cpp" line="23303"/>
         <source>Home snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Hem ögonblicksbild skapande hoppade: %1 - bekräftelsen avböjdes eller gick ut; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23453"/>
+        <location filename="../src/MainWindow.cpp" line="23308"/>
         <source>The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Den manuella hem ögonblicksbild skapelsen avböjdes vid bekräftelsen omedelbar; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23486"/>
+        <location filename="../src/MainWindow.cpp" line="23341"/>
         <source>Home snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Hem ögonblicksbild skapandet avbryts: %1 - skapelsen stoppades på din begäran efter mutationen började; den drabbade cachade diagnostiken var ogiltig och snapshot inventeringen laddas om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23495"/>
+        <location filename="../src/MainWindow.cpp" line="23350"/>
         <source>Home snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Hem ögonblicksbild skapandet avbryts: %1 - skapelsen avbröts innan någon förändring; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23509"/>
+        <location filename="../src/MainWindow.cpp" line="23364"/>
         <source>Manual /home snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Manuell /home ögonblicksbild skapande misslyckades: %1 - skapelsen slutfördes inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23512"/>
+        <location filename="../src/MainWindow.cpp" line="23367"/>
         <source>The manual /home snapshot creation failed.</source>
         <translation>Den manuella /home ögonblicksbild skapandet misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23517"/>
+        <location filename="../src/MainWindow.cpp" line="23372"/>
         <source>The manual /home snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>Den manuella /home ögonblicksbild skapelsen inte slutfördes. Granska Logs för resultatet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23623"/>
+        <location filename="../src/MainWindow.cpp" line="23478"/>
         <source>Deleting running-host /home snapshots</source>
         <translation>Radera running-host /home snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23626"/>
+        <location filename="../src/MainWindow.cpp" line="23481"/>
         <source>Deleting /home snapshots</source>
         <translation>Ta bort /home snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23639"/>
+        <location filename="../src/MainWindow.cpp" line="23494"/>
         <source>Deleting %1 running-host /home Btrfs snapshot(s): %2.</source>
         <translation>Radera %1 spring-host /home btrfs ögonblicksbild(s): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23644"/>
+        <location filename="../src/MainWindow.cpp" line="23499"/>
         <source>Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>Ta bort %1 /home btrfs snapshot(s) för reparationsmålet: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23651"/>
+        <location filename="../src/MainWindow.cpp" line="23506"/>
         <source>Delete running-host /home Btrfs snapshots</source>
         <translation>Radera spring-host /home btrfs snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23654"/>
+        <location filename="../src/MainWindow.cpp" line="23509"/>
         <source>Delete /home Btrfs snapshots</source>
         <translation>Ta bort /home btrfs snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23726"/>
+        <location filename="../src/MainWindow.cpp" line="23581"/>
         <source>Home snapshot deletion complete: %1
 
 %2</source>
@@ -13661,22 +13624,22 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23731"/>
+        <location filename="../src/MainWindow.cpp" line="23586"/>
         <source>The /home snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>/home snapshot deletion färdig (%1); snapshot inventeringen laddas om i bakgrunden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23756"/>
+        <location filename="../src/MainWindow.cpp" line="23611"/>
         <source>Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Home snapshot deletion hoppade: %1 - bekräftelsen avböjdes eller gick ut; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23759"/>
+        <location filename="../src/MainWindow.cpp" line="23614"/>
         <source>The /home snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>/home snapshot radering avböjdes vid bekräftelse prompt; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23780"/>
+        <location filename="../src/MainWindow.cpp" line="23635"/>
         <source>Home snapshot deletion partially completed: %1
 
 %2</source>
@@ -13685,22 +13648,22 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23787"/>
+        <location filename="../src/MainWindow.cpp" line="23642"/>
         <source>The /home snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>Den /home snapshot radering delvis slutförd: %1. Granska per-id resultat i Snapshots detaljer pane och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23888"/>
+        <location filename="../src/MainWindow.cpp" line="23743"/>
         <source>the /home snapshot rollback</source>
         <translation>/home snapshot rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24434"/>
+        <location filename="../src/MainWindow.cpp" line="24244"/>
         <source>the rolled-back snapshot</source>
         <translation>den återställda ögonblicksbilden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24436"/>
+        <location filename="../src/MainWindow.cpp" line="24246"/>
         <source>Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.</source>
         <translation>Omstart krävs — den körande värden startar %1 efter nästa omstart. Den aktuella roten bevaras som en @rollback-before-* ångra-punkt.</translation>
     </message>
@@ -13709,17 +13672,17 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
         <translation type="vanished">Snapshot-återställning av /home förberedd — det återställda /home-ögonblicksbilden träder i kraft vid nästa omstart. Det tidigare /home-subvolume-en bevaras som en tidsstämplad ångringspunkt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24502"/>
+        <location filename="../src/MainWindow.cpp" line="24299"/>
         <source>Reboots the running host after a separate confirmation; all users are signed out.</source>
         <translation>Startar om den körande värden efter en separat bekräftelse; alla användare loggas ut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24503"/>
+        <location filename="../src/MainWindow.cpp" line="24300"/>
         <source>Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.</source>
         <translation>Döljer omstartspåminnelsen tills värdunderhåll öppnas igen; de förberedda reparationerna förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24504"/>
+        <location filename="../src/MainWindow.cpp" line="24301"/>
         <source>Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.</source>
         <translation>Avbryter förberedelsen av den väntande återställningen av den körande värden efter en bekräftelse i fönstret; den bevarade roten före återställningen återställs som standardrot.</translation>
     </message>
@@ -13732,7 +13695,7 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
         <translation type="vanished">Snapshot-återställning av /home förberedd — reparationsmålet startar hem-ögonblicksbilden %1 som /home nästa gång det startar. Det tidigare /home-subvolume-en bevaras som en tidsstämplad ångringspunkt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24758"/>
+        <location filename="../src/MainWindow.cpp" line="24553"/>
         <source>The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.
 
 The following repairs are pending:
@@ -13747,48 +13710,48 @@ Följande reparationer väntar:
 Värden startar först efter denna separata bekräftelse.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24819"/>
+        <location filename="../src/MainWindow.cpp" line="24614"/>
         <source>Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.</source>
         <translation>Running-host omstart var inte schemalagd; de pågående reparationerna och deras påminnelse förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24825"/>
+        <location filename="../src/MainWindow.cpp" line="24620"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
         <translation>Den löpande värden planerade inte en omstart. De pågående reparationerna och deras påminnelse förblir i kraft. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24845"/>
+        <location filename="../src/MainWindow.cpp" line="24640"/>
         <source>Cancelling the staged running-host rollback</source>
         <translation>Avbryt den förberedda running-host rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24847"/>
+        <location filename="../src/MainWindow.cpp" line="24642"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Begär avförberedelse av den förberedda running-host-rullningen: den bevarade pre-rullback-roten återställs som standardrot och boot-stacken återförenas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24866"/>
+        <location filename="../src/MainWindow.cpp" line="24661"/>
         <source>Cancel the staged running-host rollback</source>
         <translation>Avbryt den förberedda running-host rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24920"/>
+        <location filename="../src/MainWindow.cpp" line="24715"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
         <translation>Den förberedda running-host rollback avförbereddes: den bevarade pre-rollback roten är standardroten igen, omstart påminnelsen rensades och snapshot inventeringen laddades om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24922"/>
+        <location filename="../src/MainWindow.cpp" line="24717"/>
         <source>Staged running-host rollback cancelled; the next reboot starts the original root.</source>
         <translation>Förberedd running-host rollback avbryts; nästa omstart startar den ursprungliga roten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24923"/>
-        <location filename="../src/MainWindow.cpp" line="25107"/>
+        <location filename="../src/MainWindow.cpp" line="24718"/>
+        <location filename="../src/MainWindow.cpp" line="24902"/>
         <source>Staged rollback cancelled</source>
         <translation>Förberedd rollback avbruten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24924"/>
+        <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -13797,44 +13760,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Den bevarade pre-rollback roten återställdes som standard roten och dess boot stack passerade försoning; nästa omstart börjar den ORIGINAL roten. Den förberedda snapshot roten stannar på disken under ett tidsstämplat namn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24954"/>
+        <location filename="../src/MainWindow.cpp" line="24749"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Den löpande rollback avbokningen avböjdes vid bekräftelseprompten; den förberedda rollbacken förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24973"/>
-        <location filename="../src/MainWindow.cpp" line="25158"/>
+        <location filename="../src/MainWindow.cpp" line="24768"/>
+        <location filename="../src/MainWindow.cpp" line="24953"/>
         <source>No staged rollback detected</source>
         <translation>Ingen förberedd rollback upptäckt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24992"/>
+        <location filename="../src/MainWindow.cpp" line="24787"/>
         <source>The running-host rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Den löpande rollback avbokningen stoppades på din begäran efter mutationen började; snapshot inventeringen laddades om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24995"/>
+        <location filename="../src/MainWindow.cpp" line="24790"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Den löpande rollback avbokningen stoppades på din begäran innan någon förändring; den förberedda återgången förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24998"/>
+        <location filename="../src/MainWindow.cpp" line="24793"/>
         <source>Running-host rollback cancel stopped at your request.</source>
         <translation>Running-host rollback avbrytning stoppas på din begäran.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25014"/>
+        <location filename="../src/MainWindow.cpp" line="24809"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
         <translation>Den förberedda spring-host rollback kunde inte avbrytas; snapshot inventeringen laddades om. Granska operationen innan nästa reparation eller omstart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25016"/>
-        <location filename="../src/MainWindow.cpp" line="25201"/>
+        <location filename="../src/MainWindow.cpp" line="24811"/>
+        <location filename="../src/MainWindow.cpp" line="24996"/>
         <source>Rollback cancel failed</source>
         <translation>Rollback avbryt misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25018"/>
+        <location filename="../src/MainWindow.cpp" line="24813"/>
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13843,37 +13806,37 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Hjälparutgången bär HOST ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25019"/>
+        <location filename="../src/MainWindow.cpp" line="24814"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Den förberedda löpande rollbacken kunde inte avbrytas. Hjälparen rapporterar den förberedda roten återflyttas automatiskt; den förberedda återgången förblir i kraft. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25039"/>
+        <location filename="../src/MainWindow.cpp" line="24834"/>
         <source>Cancelling the staged target rollback</source>
         <translation>Annullera den förberedda målrullningen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25041"/>
+        <location filename="../src/MainWindow.cpp" line="24836"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Begär avförberedelse av den förberedda reparationsmålsrullningen: den bevarade pre-rollback roten återställs som standard roten och boot stack återförenas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25060"/>
+        <location filename="../src/MainWindow.cpp" line="24855"/>
         <source>Cancel the staged target rollback</source>
         <translation>Annullera den förberedda måluppgången</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25104"/>
+        <location filename="../src/MainWindow.cpp" line="24899"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
         <translation>Den förberedda reparationsmålet rollback avförbereddes: den bevarade pre-rollback roten är standardroten igen och snapshot inventeringen laddades om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25106"/>
+        <location filename="../src/MainWindow.cpp" line="24901"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
         <translation>Förberedd målrollback avbryts; målet startar den ursprungliga roten nästa gång den stövlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25108"/>
+        <location filename="../src/MainWindow.cpp" line="24903"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -13882,17 +13845,17 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Den bevarade pre-rollback-rot återställdes som standardrot och dess startstack passerade försoning; reparationsmålet startar ORIGINAL-roten nästa gång den stövlar. Den förberedda snapshot roten stannar på disken under ett tidsstämplat namn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25128"/>
+        <location filename="../src/MainWindow.cpp" line="24923"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
         <translation>Den förberedda reparationsmålsrullningen var redan avförberedd: den återställda ursprungliga roten är btrfs-standardroten igen. Ingenting ändrades och den stale förberedda bannern rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25130"/>
+        <location filename="../src/MainWindow.cpp" line="24925"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
         <translation>Förberedd målrollback var redan avförberedd; stalbannern rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25132"/>
+        <location filename="../src/MainWindow.cpp" line="24927"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
@@ -13901,17 +13864,17 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
 Ingenting var pågående och ingenting ändrades. Stale förberedd banner rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25141"/>
+        <location filename="../src/MainWindow.cpp" line="24936"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Reparationsmålets återgångsavbrott avböjdes vid bekräftelseprompten; den förberedda återgången förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25156"/>
+        <location filename="../src/MainWindow.cpp" line="24951"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
         <translation>Hjälparen fann ingen resolvable förberedd reparationsmålsrullning; den förföljda bannern rensades. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25159"/>
+        <location filename="../src/MainWindow.cpp" line="24954"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
@@ -13920,27 +13883,27 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 Ingenting ändrades, och stalen förberedd banner rensades. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25177"/>
+        <location filename="../src/MainWindow.cpp" line="24972"/>
         <source>The repair-target rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Reparationsmålet avbrytning stoppades på din begäran efter mutationen började; snapshot inventeringen laddades om.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25180"/>
+        <location filename="../src/MainWindow.cpp" line="24975"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Reparationsmålets återgångsavbrott stoppades på din begäran innan någon förändring; den förberedda återgången förblir i kraft.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25183"/>
+        <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Target rollback cancel stopped at your request.</source>
         <translation>Target Rullback Avbryt stoppas på din begäran.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25199"/>
+        <location filename="../src/MainWindow.cpp" line="24994"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
         <translation>Den förberedda reparationsmålsrullningen kunde inte avbrytas; snapshotinventeringen laddades om. Granska operationen innan nästa reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25203"/>
+        <location filename="../src/MainWindow.cpp" line="24998"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13949,32 +13912,32 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
 Hjälparutgången bär ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25204"/>
+        <location filename="../src/MainWindow.cpp" line="24999"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Den förberedda reparationsmålsrullningen kunde inte avbrytas. Hjälparen rapporterar den förberedda roten återflyttas automatiskt; den förberedda återgången förblir i kraft. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25250"/>
+        <location filename="../src/MainWindow.cpp" line="25045"/>
         <source>Cancelling the staged running-host /home rollback</source>
         <translation>Avbryt den förberedda running-host /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25252"/>
+        <location filename="../src/MainWindow.cpp" line="25047"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>Begär avförberedelse av den förberedda running-host /home-rullningen: det bevarade pre-rollback-hemmet subvolume återvänder som /home.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25261"/>
+        <location filename="../src/MainWindow.cpp" line="25056"/>
         <source>Cancel the staged running-host /home rollback</source>
         <translation>Avbryt den förberedda running-host /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25304"/>
+        <location filename="../src/MainWindow.cpp" line="25081"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>Den förberedda löpande /home-rullningen var redan avförberedd; ingenting ändrades och den förberedda påminnelsen rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25309"/>
+        <location filename="../src/MainWindow.cpp" line="25086"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>Avförberedelsen av den förberedda spring-host /home-rullningen avböjdes vid bekräftelseprompten; förberedelsen förblir i kraft.</translation>
     </message>
@@ -13983,43 +13946,43 @@ Hjälparutgången bär ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.<
         <translation type="vanished">Inget förberedd spring-host /home rollback upptäcktes; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25327"/>
+        <location filename="../src/MainWindow.cpp" line="25104"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>Den förberedda löpande /home-rullningen kunde inte annulleras; granska operationsutgången före nästa reparation eller omstart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25333"/>
-        <location filename="../src/MainWindow.cpp" line="25408"/>
+        <location filename="../src/MainWindow.cpp" line="25110"/>
+        <location filename="../src/MainWindow.cpp" line="25185"/>
         <source>Home rollback cancel failed</source>
         <translation>Home Rollback Avbryt Misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25334"/>
+        <location filename="../src/MainWindow.cpp" line="25111"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
         <translation>Den förberedda /home-rullningen kunde inte avbrytas. Granska Snapshots utgång och Logs; Hjälparen försöker återfrämja det förberedda /home-tillståndet automatiskt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25344"/>
+        <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>Cancelling the staged target /home rollback</source>
         <translation>Annullera det förberedda målet /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25346"/>
+        <location filename="../src/MainWindow.cpp" line="25123"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>Begär avförberedelse av den förberedda reparationsmålet /home-rullningen: det bevarade pre-rollback-hemmet subvolume återvänder som /home.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25355"/>
+        <location filename="../src/MainWindow.cpp" line="25132"/>
         <source>Cancel the staged repair-target /home rollback</source>
         <translation>Avbryt det förberedda reparationsmålet /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25380"/>
+        <location filename="../src/MainWindow.cpp" line="25157"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>Den förberedda reparationsmålet /home rollback var redan avförberedd; ingenting ändrades och den förberedda påminnelsen rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25385"/>
+        <location filename="../src/MainWindow.cpp" line="25162"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>Avförberedelsen av den förberedda reparationsmålet /home rollback avböjdes vid bekräftelseprompten; förberedelsen förblir i kraft.</translation>
     </message>
@@ -14028,12 +13991,12 @@ Hjälparutgången bär ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.<
         <translation type="vanished">Inget förberedd reparationsmål /home rollback upptäcktes; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25401"/>
+        <location filename="../src/MainWindow.cpp" line="25178"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>Den förberedda reparationsmålet /home-rullningen kunde inte avbrytas; granska operationsutgången före nästa reparation eller omstart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25410"/>
+        <location filename="../src/MainWindow.cpp" line="25187"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -14042,1151 +14005,1151 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Hjälparutgången bär HOME ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25411"/>
+        <location filename="../src/MainWindow.cpp" line="25188"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Den förberedda reparationsmålet /home-rullningen kunde inte annulleras. Hjälparen rapporterar att det förberedda /home-tillståndet återfårs automatiskt; den förberedda återgången förblir i kraft. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25658"/>
+        <location filename="../src/MainWindow.cpp" line="25435"/>
         <source>Browse the repaired system&apos;s folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.</source>
         <translation>Bläddra i det reparerade systemets mappar via tillfälliga skrivskyddade monteringar. Bläddring skriver ingenting, och varje kopia kontrollerar den valda sökvägen på nytt innan den skriver.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25674"/>
+        <location filename="../src/MainWindow.cpp" line="25451"/>
         <source>Open a read-only folder view; the mount is released when the browser closes.</source>
         <translation>Öppna en skrivskyddad mappvy; monteringen frigörs när webbläsaren stängs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25770"/>
+        <location filename="../src/MainWindow.cpp" line="25547"/>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
         <translation>Det valda reparationsfilsystemet är monterat skrivskyddat under hela webbläsarsessionen. Monteringen frigörs när webbläsaren stängs; värdfilsystemet används aldrig som mappträd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26571"/>
+        <location filename="../src/MainWindow.cpp" line="26348"/>
         <source>[exit %1 — declined; nothing was changed]</source>
         <translation>[Avsluta %1 - avböjt; ingenting ändrades]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26572"/>
+        <location filename="../src/MainWindow.cpp" line="26349"/>
         <source>[exit %1 — failed; nothing was changed]</source>
         <translation>[Avsluta %1 - misslyckades; ingenting ändrades]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26574"/>
+        <location filename="../src/MainWindow.cpp" line="26351"/>
         <source>[declined; nothing was changed]</source>
         <translation>[declined; ingenting ändrades]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26575"/>
+        <location filename="../src/MainWindow.cpp" line="26352"/>
         <source>[failed; nothing was changed]</source>
         <translation>[misslyckades; ingenting ändrades]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26598"/>
+        <location filename="../src/MainWindow.cpp" line="26375"/>
         <source>%1 command was declined at an interactive prompt; nothing was changed: %2</source>
         <translation>%1-kommandot avböjdes vid en interaktiv prompt; ingenting ändrades: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27046"/>
+        <location filename="../src/MainWindow.cpp" line="26823"/>
         <source>Target capability evidence refreshed from the cached target diagnostics.</source>
         <translation>Målsystemets funktionsbevis uppdaterades från den cachelagrade måldiagnostiken.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27152"/>
+        <location filename="../src/MainWindow.cpp" line="26929"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
         <translation>Installera paketet &quot;%1&quot; på den löpande värden genom den skyddade paketbackend? Detta ändrar den löpande värden och ogiltigförklarar cached running-host diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27168"/>
+        <location filename="../src/MainWindow.cpp" line="26945"/>
         <source>Install %1 on the running host</source>
         <translation>Installera %1 på värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27384"/>
-        <location filename="../src/MainWindow.cpp" line="27426"/>
+        <location filename="../src/MainWindow.cpp" line="27161"/>
+        <location filename="../src/MainWindow.cpp" line="27203"/>
         <source>Enable /home snapshot configuration</source>
         <translation>Aktivera /home snapshot konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27388"/>
+        <location filename="../src/MainWindow.cpp" line="27165"/>
         <source>Enable /home snapshot configuration on the running host</source>
         <translation>Aktivera /home snapshot konfiguration på den löpande värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27399"/>
-        <location filename="../src/MainWindow.cpp" line="27410"/>
-        <location filename="../src/MainWindow.cpp" line="27441"/>
-        <location filename="../src/MainWindow.cpp" line="27452"/>
+        <location filename="../src/MainWindow.cpp" line="27176"/>
+        <location filename="../src/MainWindow.cpp" line="27187"/>
+        <location filename="../src/MainWindow.cpp" line="27218"/>
+        <location filename="../src/MainWindow.cpp" line="27229"/>
         <source>Enable /home snapshot configuration output
 %1</source>
         <translation>Aktivera /home snapshot konfigurationsutgång
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27401"/>
-        <location filename="../src/MainWindow.cpp" line="27443"/>
+        <location filename="../src/MainWindow.cpp" line="27178"/>
+        <location filename="../src/MainWindow.cpp" line="27220"/>
         <source>Enable /home snapshot configuration failed</source>
         <translation>Aktivera /home snapshot konfiguration misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27402"/>
-        <location filename="../src/MainWindow.cpp" line="27444"/>
+        <location filename="../src/MainWindow.cpp" line="27179"/>
+        <location filename="../src/MainWindow.cpp" line="27221"/>
         <source>The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Den skyddade /home snapshot konfiguration skapande misslyckades. Granska den fångade hjälparutgången i Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27430"/>
+        <location filename="../src/MainWindow.cpp" line="27207"/>
         <source>Enable /home snapshot configuration for the repair target</source>
         <translation>Aktivera /home snapshot konfiguration för reparationsmålet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27478"/>
+        <location filename="../src/MainWindow.cpp" line="27255"/>
         <source>The /home snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>/home snapshot konfigurationen avböjdes; ingenting ändrades på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27479"/>
+        <location filename="../src/MainWindow.cpp" line="27256"/>
         <source>The /home snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>/home snapshot-konfigurationen avböjdes; ingenting ändrades i reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27485"/>
+        <location filename="../src/MainWindow.cpp" line="27262"/>
         <source>The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>snapper /home-konfigurationen finns redan på den löpande värden; inga ändringar gjordes. Kapacitetsbeviset är återprobed så Boot-funktionernas rad speglar det nuvarande tillståndet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27486"/>
+        <location filename="../src/MainWindow.cpp" line="27263"/>
         <source>The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>snapper /home-konfigurationen finns redan i reparationsmålet; inga ändringar gjordes. Kapacitetsbeviset är återprobed så Boot-funktionernas rad speglar det nuvarande tillståndet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27531"/>
+        <location filename="../src/MainWindow.cpp" line="27308"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.</source>
         <translation>Skapa den ursprungliga Snapper snapshot konfiguration och den första ögonblicksbilden för det valda reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27532"/>
+        <location filename="../src/MainWindow.cpp" line="27309"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot on the running host.</source>
         <translation>Skapa den ursprungliga Snapper snapshot-konfigurationen och den första ögonblicksbilden på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27539"/>
+        <location filename="../src/MainWindow.cpp" line="27316"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.</source>
         <translation>Skapa den ursprungliga snapper /home snapshot konfiguration, butiken (utanför /home) och den första ögonblicksbilden för det valda reparationsmålet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27540"/>
+        <location filename="../src/MainWindow.cpp" line="27317"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host.</source>
         <translation>Skapa den ursprungliga snapper /home snapshot konfiguration, butiken (utanför /home) och den första ögonblicksbilden på den löpande värden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27546"/>
+        <location filename="../src/MainWindow.cpp" line="27323"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Installera de saknade Snapper-förutsättningarna i reparationsmålet, skapa sedan den ursprungliga ögonblicksbildkonfigurationen och den första ögonblicksbilden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27547"/>
+        <location filename="../src/MainWindow.cpp" line="27324"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Installera de saknade Snapper-förutsättningarna på den löpande värden, skapa sedan den ursprungliga ögonblicksbildkonfigurationen och den första ögonblicksbilden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27553"/>
+        <location filename="../src/MainWindow.cpp" line="27330"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Installera de saknade snapper-förutsättningarna i reparationsmålet, skapa sedan den ursprungliga /home-snapshotkonfigurationen, butiken (utanför /home) och den första ögonblicksbilden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27554"/>
+        <location filename="../src/MainWindow.cpp" line="27331"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Installera de saknade snapper-förutsättningarna på den löpande värden, skapa sedan den ursprungliga /home-snapshotkonfigurationen, butiken (utanför /home) och den första ögonblicksbilden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27559"/>
+        <location filename="../src/MainWindow.cpp" line="27336"/>
         <source>Install %1 on the running host (the recovery environment that runs the filesystem check tools).</source>
         <translation>Installera %1 på den löpande värden (återställningsmiljön som kör filsystemets kontrollverktyg).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27838"/>
+        <location filename="../src/MainWindow.cpp" line="27615"/>
         <source>Run diagnostic — %1</source>
         <translation>Kör diagnostik - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28154"/>
-        <location filename="../src/MainWindow.cpp" line="28166"/>
+        <location filename="../src/MainWindow.cpp" line="27931"/>
+        <location filename="../src/MainWindow.cpp" line="27943"/>
         <source>target</source>
         <translation>målmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28795"/>
-        <location filename="../src/MainWindow.cpp" line="30484"/>
-        <location filename="../src/MainWindow.cpp" line="30772"/>
+        <location filename="../src/MainWindow.cpp" line="28518"/>
+        <location filename="../src/MainWindow.cpp" line="30207"/>
+        <location filename="../src/MainWindow.cpp" line="30495"/>
         <source>Display walk-through: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Visa genomgång: de drabbade diagnostiska sektionerna regenererades på plats (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28799"/>
-        <location filename="../src/MainWindow.cpp" line="30486"/>
-        <location filename="../src/MainWindow.cpp" line="30774"/>
+        <location filename="../src/MainWindow.cpp" line="28522"/>
+        <location filename="../src/MainWindow.cpp" line="30209"/>
+        <location filename="../src/MainWindow.cpp" line="30497"/>
         <source>Interactive repair session: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Interaktiv reparationssession: de drabbade diagnostiska sektionerna regenererades på plats (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29020"/>
+        <location filename="../src/MainWindow.cpp" line="28743"/>
         <source>Target state changed after the last diagnostic or repair action. Please regenerate diagnostics before starting another repair.</source>
         <translation>Målstatus ändrades efter den sista diagnostiska eller reparationsåtgärder. Regenerera diagnostik innan du startar en annan reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29024"/>
-        <location filename="../src/MainWindow.cpp" line="29063"/>
+        <location filename="../src/MainWindow.cpp" line="28747"/>
+        <location filename="../src/MainWindow.cpp" line="28786"/>
         <source>Repair tool %1 is available in the selected scope&apos;s cached diagnostics.</source>
         <translation>Reparationsverktyg %1 är tillgängligt i det valda omfattningens cachade diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29115"/>
+        <location filename="../src/MainWindow.cpp" line="28838"/>
         <source>Unrecognised running-host default-entry capability evidence: %1. Run running-host diagnostics again, and update Boot Bitch if the helper format changed.</source>
         <translation>Unrecognised running-host default-entry kapacitet bevis: %1. Kör kör-host-diagnostik igen och uppdatera Boot Bitch om hjälpformatet ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29121"/>
+        <location filename="../src/MainWindow.cpp" line="28844"/>
         <source>The running host&apos;s verified default boot entry can be restored or promoted.</source>
         <translation>Den löpande värdens verifierade startpost kan återställas eller marknadsföras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29127"/>
+        <location filename="../src/MainWindow.cpp" line="28850"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
         <translation>Den cachade körvärddiagnostiken bestämmer inte om värdstandardinmatningen kan återställas. Regenerera körvärd diagnostik i Host Maintenance och uppdatera Boot Bitch om hjälpformatet ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29128"/>
+        <location filename="../src/MainWindow.cpp" line="28851"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
         <translation>Ingen löpande värd standard-inmatningskapacitet bevis är cachad. Kör endast rinnande värddiagnostik i värdunderhåll innan du använder Gör standard.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29173"/>
+        <location filename="../src/MainWindow.cpp" line="28896"/>
         <source>A background refresh that follows the completed diagnostics is still finishing; this repair unlocks automatically in a moment.</source>
         <translation>En bakgrundsuppdatering som följer den färdiga diagnostiken är fortfarande avslutande; denna reparation låser automatiskt i ett ögonblick.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29187"/>
-        <location filename="../src/MainWindow.cpp" line="37952"/>
+        <location filename="../src/MainWindow.cpp" line="28910"/>
+        <location filename="../src/MainWindow.cpp" line="37669"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>En diagnostisk körning pågår fortfarande för denna omfattning; denna reparation låser upp automatiskt när körningen slutförs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29207"/>
+        <location filename="../src/MainWindow.cpp" line="28930"/>
         <source>Run the %1 diagnostic for the protected running host before starting this maintenance action.</source>
         <translation>Kör %1-diagnostiken för den skyddade körvärden innan du startar denna underhållsåtgärd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29210"/>
+        <location filename="../src/MainWindow.cpp" line="28933"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
         <translation>Krävs att endast rinnande värddiagnostik är cachade för denna underhållsåtgärd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29219"/>
+        <location filename="../src/MainWindow.cpp" line="28942"/>
         <source>Run the selected target diagnostic before starting this repair.</source>
         <translation>Kör den valda måldiagnostiken innan du påbörjar denna reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29230"/>
+        <location filename="../src/MainWindow.cpp" line="28953"/>
         <source>Target state changed after the last diagnostic or repair action. Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Målstatus ändrades efter den sista diagnostiska eller reparationsåtgärder. Kör %1-diagnostiken för detta mål innan du påbörjar denna reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29231"/>
+        <location filename="../src/MainWindow.cpp" line="28954"/>
         <source>Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Kör %1-diagnostiken för detta mål innan du påbörjar denna reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29234"/>
+        <location filename="../src/MainWindow.cpp" line="28957"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
         <translation>Krävs endast diagnostiska bevis cachas för detta reparationsverktyg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29965"/>
+        <location filename="../src/MainWindow.cpp" line="29688"/>
         <source>package metadata refreshed — changes were applied</source>
         <translation>paketmetadata uppdaterade - förändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29966"/>
+        <location filename="../src/MainWindow.cpp" line="29689"/>
         <source>package metadata already current — no changes</source>
         <translation>paketmetadata som redan är aktuell - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29967"/>
+        <location filename="../src/MainWindow.cpp" line="29690"/>
         <source>package metadata refresh failed</source>
         <translation>paketmetadatauppdatering misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29968"/>
+        <location filename="../src/MainWindow.cpp" line="29691"/>
         <source>package metadata refresh not checked</source>
         <translation>paketmetadatauppdatering inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29969"/>
+        <location filename="../src/MainWindow.cpp" line="29692"/>
         <source>package metadata refresh did not run</source>
         <translation>paketmetadatauppdatering inte körs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29971"/>
+        <location filename="../src/MainWindow.cpp" line="29694"/>
         <source>package configuration completed — changes were applied</source>
         <translation>paketkonfiguration färdig - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29972"/>
+        <location filename="../src/MainWindow.cpp" line="29695"/>
         <source>nothing to configure</source>
         <translation>Inget att konfigurera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29973"/>
+        <location filename="../src/MainWindow.cpp" line="29696"/>
         <source>package configuration failed</source>
         <translation>paketkonfiguration misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29974"/>
+        <location filename="../src/MainWindow.cpp" line="29697"/>
         <source>package configuration not checked</source>
         <translation>paketkonfiguration som inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29975"/>
+        <location filename="../src/MainWindow.cpp" line="29698"/>
         <source>package configuration did not run</source>
         <translation>paketkonfiguration körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29977"/>
+        <location filename="../src/MainWindow.cpp" line="29700"/>
         <source>broken dependencies repaired — changes were applied</source>
         <translation>brutna beroenden reparerade - förändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29978"/>
+        <location filename="../src/MainWindow.cpp" line="29701"/>
         <source>no broken dependencies</source>
         <translation>Inga brutna beroenden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29979"/>
+        <location filename="../src/MainWindow.cpp" line="29702"/>
         <source>broken dependency repair failed</source>
         <translation>bruten beroende reparation misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29980"/>
+        <location filename="../src/MainWindow.cpp" line="29703"/>
         <source>broken dependency repair not checked</source>
         <translation>bruten beroende reparation inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29981"/>
+        <location filename="../src/MainWindow.cpp" line="29704"/>
         <source>broken dependency repair did not run</source>
         <translation>bruten beroende reparation körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29983"/>
+        <location filename="../src/MainWindow.cpp" line="29706"/>
         <source>packages upgraded — changes were applied</source>
         <translation>paket uppgraderade - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29984"/>
+        <location filename="../src/MainWindow.cpp" line="29707"/>
         <source>no packages to upgrade</source>
         <translation>Inga paket för att uppgradera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29985"/>
+        <location filename="../src/MainWindow.cpp" line="29708"/>
         <source>package upgrade failed</source>
         <translation>paketuppgradering misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29986"/>
+        <location filename="../src/MainWindow.cpp" line="29709"/>
         <source>package upgrade not checked</source>
         <translation>paketuppgradering inte kontrollerad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29987"/>
+        <location filename="../src/MainWindow.cpp" line="29710"/>
         <source>package upgrade did not run</source>
         <translation>paketuppgradering körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29989"/>
+        <location filename="../src/MainWindow.cpp" line="29712"/>
         <source>DKMS modules rebuilt — changes were applied</source>
         <translation>DKMS-moduler byggdes om - förändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29990"/>
+        <location filename="../src/MainWindow.cpp" line="29713"/>
         <source>DKMS modules already current — no changes</source>
         <translation>DKMS-moduler som redan är aktuella – inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29991"/>
+        <location filename="../src/MainWindow.cpp" line="29714"/>
         <source>DKMS rebuild failed</source>
         <translation>DKMS ombyggnad misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29992"/>
+        <location filename="../src/MainWindow.cpp" line="29715"/>
         <source>DKMS rebuild not checked</source>
         <translation>DKMS ombyggd inte kontrollerad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29993"/>
+        <location filename="../src/MainWindow.cpp" line="29716"/>
         <source>DKMS rebuild did not run</source>
         <translation>DKMS rebuild körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29995"/>
+        <location filename="../src/MainWindow.cpp" line="29718"/>
         <source>display manager repaired — changes were applied</source>
         <translation>display manager reparerad - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29996"/>
+        <location filename="../src/MainWindow.cpp" line="29719"/>
         <source>display manager already correct — no changes</source>
         <translation>display manager redan rätt - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29997"/>
+        <location filename="../src/MainWindow.cpp" line="29720"/>
         <source>display manager repair failed</source>
         <translation>display manager reparation misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29998"/>
+        <location filename="../src/MainWindow.cpp" line="29721"/>
         <source>display manager repair not checked</source>
         <translation>display manager reparation inte kontrollerad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29999"/>
+        <location filename="../src/MainWindow.cpp" line="29722"/>
         <source>display manager repair did not run</source>
         <translation>display manager reparation kördes inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30001"/>
+        <location filename="../src/MainWindow.cpp" line="29724"/>
         <source>initramfs rebuilt — images regenerated</source>
         <translation>initramfs ombyggd - bilder regenererade</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30002"/>
+        <location filename="../src/MainWindow.cpp" line="29725"/>
         <source>initramfs already current — no changes</source>
         <translation>initramfs redan aktuell - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30003"/>
+        <location filename="../src/MainWindow.cpp" line="29726"/>
         <source>initramfs rebuild failed</source>
         <translation>initramfs ombyggnad misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30004"/>
+        <location filename="../src/MainWindow.cpp" line="29727"/>
         <source>initramfs rebuild not checked</source>
         <translation>initramfs ombyggnad inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30005"/>
+        <location filename="../src/MainWindow.cpp" line="29728"/>
         <source>initramfs rebuild did not run</source>
         <translation>initramfs rebuild körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30007"/>
+        <location filename="../src/MainWindow.cpp" line="29730"/>
         <source>EFI boot path repaired — changes were applied</source>
         <translation>EFI startväg reparerad - förändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30008"/>
+        <location filename="../src/MainWindow.cpp" line="29731"/>
         <source>EFI boot path already correct — no changes</source>
         <translation>EFI startväg redan rätt - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30009"/>
+        <location filename="../src/MainWindow.cpp" line="29732"/>
         <source>EFI boot path repair failed</source>
         <translation>EFI startväg reparation misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30010"/>
+        <location filename="../src/MainWindow.cpp" line="29733"/>
         <source>EFI boot path repair not checked</source>
         <translation>EFI startväg reparation inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30011"/>
+        <location filename="../src/MainWindow.cpp" line="29734"/>
         <source>EFI boot path repair did not run</source>
         <translation>EFI boot path reparation kördes inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30013"/>
+        <location filename="../src/MainWindow.cpp" line="29736"/>
         <source>GRUB configuration regenerated — changes were applied</source>
         <translation>GRUB konfiguration regenererad - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30014"/>
+        <location filename="../src/MainWindow.cpp" line="29737"/>
         <source>GRUB configuration already current — no changes</source>
         <translation>GRUB-konfigurationen är redan aktuell - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30015"/>
+        <location filename="../src/MainWindow.cpp" line="29738"/>
         <source>GRUB regeneration failed</source>
         <translation>GRUB regenerering misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30016"/>
+        <location filename="../src/MainWindow.cpp" line="29739"/>
         <source>GRUB regeneration not checked</source>
         <translation>GRUB regenerering inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30017"/>
+        <location filename="../src/MainWindow.cpp" line="29740"/>
         <source>GRUB regeneration did not run</source>
         <translation>GRUB regenerering körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30019"/>
+        <location filename="../src/MainWindow.cpp" line="29742"/>
         <source>extlinux configuration regenerated — changes were applied</source>
         <translation>extlinux konfiguration regenererad - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30020"/>
+        <location filename="../src/MainWindow.cpp" line="29743"/>
         <source>extlinux configuration already current — no changes</source>
         <translation>extlinux-konfigurationen är redan aktuell - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30021"/>
+        <location filename="../src/MainWindow.cpp" line="29744"/>
         <source>extlinux regeneration failed</source>
         <translation>extlinux regenerering misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30022"/>
+        <location filename="../src/MainWindow.cpp" line="29745"/>
         <source>extlinux regeneration not checked</source>
         <translation>extlinux regenerering inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30023"/>
+        <location filename="../src/MainWindow.cpp" line="29746"/>
         <source>extlinux regeneration did not run</source>
         <translation>extlinux regenerering körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30025"/>
+        <location filename="../src/MainWindow.cpp" line="29748"/>
         <source>file system repaired — changes were applied</source>
         <translation>Reparerade filsystem - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30026"/>
+        <location filename="../src/MainWindow.cpp" line="29749"/>
         <source>no file system errors found — no changes</source>
         <translation>inga filsystemfel hittades - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30027"/>
+        <location filename="../src/MainWindow.cpp" line="29750"/>
         <source>file system repair failed</source>
         <translation>Filsystem reparation misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30028"/>
+        <location filename="../src/MainWindow.cpp" line="29751"/>
         <source>not all filesystems were checked</source>
         <translation>inte alla filsystem kontrollerades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30029"/>
+        <location filename="../src/MainWindow.cpp" line="29752"/>
         <source>file system repair did not run</source>
         <translation>Filsystem reparation kördes inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30031"/>
+        <location filename="../src/MainWindow.cpp" line="29754"/>
         <source>boot stack reconciled — changes were applied</source>
         <translation>Boot stack försonade - förändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30032"/>
+        <location filename="../src/MainWindow.cpp" line="29755"/>
         <source>boot stack already current — no changes</source>
         <translation>Boot Stack redan aktuell - inga förändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30033"/>
+        <location filename="../src/MainWindow.cpp" line="29756"/>
         <source>boot stack repair failed</source>
         <translation>boot stack reparation misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30034"/>
+        <location filename="../src/MainWindow.cpp" line="29757"/>
         <source>boot stack not checked</source>
         <translation>Boot Stack inte kontrollerad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30035"/>
+        <location filename="../src/MainWindow.cpp" line="29758"/>
         <source>boot stack repair did not run</source>
         <translation>boot stack reparation körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30037"/>
+        <location filename="../src/MainWindow.cpp" line="29760"/>
         <source>validation completed — changes were applied</source>
         <translation>validering färdig - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30038"/>
+        <location filename="../src/MainWindow.cpp" line="29761"/>
         <source>validation is read-only — no changes</source>
         <translation>validering är lättläst - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30039"/>
+        <location filename="../src/MainWindow.cpp" line="29762"/>
         <source>validation failed</source>
         <translation>validering misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30040"/>
+        <location filename="../src/MainWindow.cpp" line="29763"/>
         <source>validation not checked</source>
         <translation>validering som inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30041"/>
+        <location filename="../src/MainWindow.cpp" line="29764"/>
         <source>validation did not run</source>
         <translation>validering kördes inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30043"/>
+        <location filename="../src/MainWindow.cpp" line="29766"/>
         <source>host boot default updated — changes were applied</source>
         <translation>värd boot default uppdaterad - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30044"/>
+        <location filename="../src/MainWindow.cpp" line="29767"/>
         <source>host boot default already correct — no changes</source>
         <translation>värd boot standard redan korrekt - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30045"/>
+        <location filename="../src/MainWindow.cpp" line="29768"/>
         <source>host boot default update failed</source>
         <translation>värd boot default update misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30046"/>
+        <location filename="../src/MainWindow.cpp" line="29769"/>
         <source>host boot default not checked</source>
         <translation>värd boot default inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30047"/>
+        <location filename="../src/MainWindow.cpp" line="29770"/>
         <source>host boot default update did not run</source>
         <translation>värd boot default update kördes inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30049"/>
+        <location filename="../src/MainWindow.cpp" line="29772"/>
         <source>firmware boot order updated — changes were applied</source>
         <translation>firmware boot order uppdaterad - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30050"/>
+        <location filename="../src/MainWindow.cpp" line="29773"/>
         <source>firmware boot order already current — no changes</source>
         <translation>firmware boot order redan aktuell - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30051"/>
+        <location filename="../src/MainWindow.cpp" line="29774"/>
         <source>firmware boot order update failed</source>
         <translation>firmware boot order update misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30052"/>
+        <location filename="../src/MainWindow.cpp" line="29775"/>
         <source>firmware boot order not checked</source>
         <translation>firmware boot order inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30053"/>
+        <location filename="../src/MainWindow.cpp" line="29776"/>
         <source>firmware boot order update did not run</source>
         <translation>firmware boot order update körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30055"/>
+        <location filename="../src/MainWindow.cpp" line="29778"/>
         <source>firmware boot entry deleted — changes were applied</source>
         <translation>firmware boot inträde raderas - ändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30056"/>
+        <location filename="../src/MainWindow.cpp" line="29779"/>
         <source>firmware boot entry was already absent — no changes</source>
         <translation>firmware boot inträde var redan frånvarande - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30057"/>
+        <location filename="../src/MainWindow.cpp" line="29780"/>
         <source>firmware boot entry delete failed</source>
         <translation>firmware boot entry rad misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30058"/>
-        <location filename="../src/MainWindow.cpp" line="30064"/>
+        <location filename="../src/MainWindow.cpp" line="29781"/>
+        <location filename="../src/MainWindow.cpp" line="29787"/>
         <source>firmware boot entry not checked</source>
         <translation>firmware boot inträde inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30059"/>
+        <location filename="../src/MainWindow.cpp" line="29782"/>
         <source>firmware boot entry delete did not run</source>
         <translation>firmware boot inträde rad inte körs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30061"/>
+        <location filename="../src/MainWindow.cpp" line="29784"/>
         <source>firmware boot entry renamed — changes were applied</source>
         <translation>firmware boot inträde omdöpt - förändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30062"/>
+        <location filename="../src/MainWindow.cpp" line="29785"/>
         <source>firmware boot entry label already correct — no changes</source>
         <translation>firmware boot entry label redan rätt - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30063"/>
+        <location filename="../src/MainWindow.cpp" line="29786"/>
         <source>firmware boot entry rename failed</source>
         <translation>firmware boot entry rename misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30065"/>
+        <location filename="../src/MainWindow.cpp" line="29788"/>
         <source>firmware boot entry rename did not run</source>
         <translation>firmware boot entry rename körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30067"/>
+        <location filename="../src/MainWindow.cpp" line="29790"/>
         <source>repair successful — changes were applied</source>
         <translation>reparation framgångsrik - förändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30068"/>
+        <location filename="../src/MainWindow.cpp" line="29791"/>
         <source>no repair needed — no changes were detected</source>
         <translation>ingen reparation behövs - inga förändringar upptäcktes</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30069"/>
+        <location filename="../src/MainWindow.cpp" line="29792"/>
         <source>repair failed</source>
         <translation>reparation misslyckad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30070"/>
+        <location filename="../src/MainWindow.cpp" line="29793"/>
         <source>not checked — no repair was attempted</source>
         <translation>inte kontrolleras - ingen reparation försöktes</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30071"/>
+        <location filename="../src/MainWindow.cpp" line="29794"/>
         <source>repair did not run</source>
         <translation>reparation kördes inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30083"/>
+        <location filename="../src/MainWindow.cpp" line="29806"/>
         <source>%1 modules rebuilt — changes were applied</source>
         <translation>%1-moduler byggdes om - förändringar tillämpades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30084"/>
+        <location filename="../src/MainWindow.cpp" line="29807"/>
         <source>%1 modules already current — no changes</source>
         <translation>%1-moduler som redan är aktuella - inga ändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30085"/>
+        <location filename="../src/MainWindow.cpp" line="29808"/>
         <source>%1 rebuild failed</source>
         <translation>%1 ombyggnad misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30086"/>
+        <location filename="../src/MainWindow.cpp" line="29809"/>
         <source>%1 rebuild not checked</source>
         <translation>%1 ombyggnad inte kontrolleras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30087"/>
+        <location filename="../src/MainWindow.cpp" line="29810"/>
         <source>%1 rebuild did not run</source>
         <translation>%1 rebuild körde inte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30143"/>
-        <location filename="../src/MainWindow.cpp" line="30197"/>
+        <location filename="../src/MainWindow.cpp" line="29866"/>
+        <location filename="../src/MainWindow.cpp" line="29920"/>
         <source>aborted — stopped at your request</source>
         <translation>aborterad - stoppad på din begäran</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30159"/>
+        <location filename="../src/MainWindow.cpp" line="29882"/>
         <source>the privileged helper reported a failure</source>
         <translation>Den privilegierade hjälparen rapporterade ett misslyckande</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30182"/>
-        <location filename="../src/MainWindow.cpp" line="30267"/>
-        <location filename="../src/MainWindow.cpp" line="30282"/>
-        <location filename="../src/MainWindow.cpp" line="30296"/>
+        <location filename="../src/MainWindow.cpp" line="29905"/>
+        <location filename="../src/MainWindow.cpp" line="29990"/>
+        <location filename="../src/MainWindow.cpp" line="30005"/>
+        <location filename="../src/MainWindow.cpp" line="30019"/>
         <source>unknown</source>
         <translation>Okänd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30255"/>
+        <location filename="../src/MainWindow.cpp" line="29978"/>
         <source>✓ %1 successful · ✗ %2 failed · ▪ %3 no repair needed</source>
         <translation>✓ %1 framgångsrik · ✗ %2 misslyckades · ▪ %3 ingen reparation behövs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30271"/>
-        <location filename="../src/MainWindow.cpp" line="30286"/>
-        <location filename="../src/MainWindow.cpp" line="30300"/>
+        <location filename="../src/MainWindow.cpp" line="29994"/>
+        <location filename="../src/MainWindow.cpp" line="30009"/>
+        <location filename="../src/MainWindow.cpp" line="30023"/>
         <source>see the %1 stage line</source>
         <translation>Se %1-scenlinjen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30272"/>
-        <location filename="../src/MainWindow.cpp" line="30287"/>
-        <location filename="../src/MainWindow.cpp" line="30301"/>
+        <location filename="../src/MainWindow.cpp" line="29995"/>
+        <location filename="../src/MainWindow.cpp" line="30010"/>
+        <location filename="../src/MainWindow.cpp" line="30024"/>
         <source>see the stage lines for %1</source>
         <translation>Se scenlinjerna för %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30273"/>
+        <location filename="../src/MainWindow.cpp" line="29996"/>
         <source> · ▪ %1 not checked — %2</source>
         <translation>▪ %1 inte kontrolleras - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30288"/>
+        <location filename="../src/MainWindow.cpp" line="30011"/>
         <source> · ▪ %1 not run — %2</source>
         <translation>▪ %1 körs inte - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30306"/>
+        <location filename="../src/MainWindow.cpp" line="30029"/>
         <source> — review the failed stages in Logs.</source>
         <translation>- granska de misslyckade stadierna i Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30312"/>
+        <location filename="../src/MainWindow.cpp" line="30035"/>
         <source> — the plan was stopped at your request.</source>
         <translation>Planen stoppades på din begäran.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30314"/>
+        <location filename="../src/MainWindow.cpp" line="30037"/>
         <source> — the plan stopped before any stage completed.</source>
         <translation>planen stannade innan något stadium slutfördes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30316"/>
+        <location filename="../src/MainWindow.cpp" line="30039"/>
         <source> — no changes were applied; some checks were skipped.</source>
         <translation>inga ändringar tillämpades; vissa kontroller hoppades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30318"/>
+        <location filename="../src/MainWindow.cpp" line="30041"/>
         <source> — no repair was needed; cached diagnostics remain valid.</source>
         <translation>- ingen reparation behövdes; cachad diagnostik är fortfarande giltig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30320"/>
+        <location filename="../src/MainWindow.cpp" line="30043"/>
         <source> — changes were applied.</source>
         <translation>förändringar tillämpades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30512"/>
+        <location filename="../src/MainWindow.cpp" line="30235"/>
         <source>repair failed after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>reparation misslyckades efter en ändring åtgärd. Regenerera diagnostik innan nästa reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30514"/>
-        <location filename="../src/MainWindow.cpp" line="40128"/>
+        <location filename="../src/MainWindow.cpp" line="30237"/>
+        <location filename="../src/MainWindow.cpp" line="39845"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>valt system ändrades genom reparationsåtgärder. Regenerera diagnostik innan nästa reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30516"/>
-        <location filename="../src/MainWindow.cpp" line="30884"/>
-        <location filename="../src/MainWindow.cpp" line="30988"/>
-        <location filename="../src/MainWindow.cpp" line="31024"/>
-        <location filename="../src/MainWindow.cpp" line="40129"/>
+        <location filename="../src/MainWindow.cpp" line="30239"/>
+        <location filename="../src/MainWindow.cpp" line="30607"/>
+        <location filename="../src/MainWindow.cpp" line="30711"/>
+        <location filename="../src/MainWindow.cpp" line="30747"/>
+        <location filename="../src/MainWindow.cpp" line="39846"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>valt system ändrades genom reparationsåtgärder. Stale cachade diagnostiska sektioner: %1. De kommer att regenereras automatiskt före nästa reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30518"/>
+        <location filename="../src/MainWindow.cpp" line="30241"/>
         <source>capability evidence re-probed after a package install that made no package changes. Stale cached diagnostic sections: %1. They will be regenerated automatically.</source>
         <translation>Förmågebevis omprobed efter en paketinstallation som inte gjorde några paketändringar. Stale cachade diagnostiska sektioner: %1. De kommer att regenereras automatiskt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30891"/>
-        <location filename="../src/MainWindow.cpp" line="30995"/>
+        <location filename="../src/MainWindow.cpp" line="30614"/>
+        <location filename="../src/MainWindow.cpp" line="30718"/>
         <source>the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>den förberedda återställningen var redan avställd; ögonblicksbilds-diagnosavsnitten (%1) kontrolleras på nytt mot det faktiska tillståndet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31030"/>
+        <location filename="../src/MainWindow.cpp" line="30753"/>
         <source>the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>den förberedda /home-återställningen var redan avställd; ögonblicksbilds-diagnosavsnitten (%1) kontrolleras på nytt mot det faktiska tillståndet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31100"/>
+        <location filename="../src/MainWindow.cpp" line="30823"/>
         <source>selected system was modified by a shell command. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>det valda systemet ändrades av ett Shell-kommando. Inaktuella cachade diagnostiksektioner: %1. De regenereras automatiskt före nästa reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31183"/>
+        <location filename="../src/MainWindow.cpp" line="30906"/>
         <source>Automatic running-host diagnostics regeneration skipped: Host Maintenance is not active.</source>
         <translation>Automatisk kör-host diagnostik regenerering hoppade: Värd underhåll är inte aktiv.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31212"/>
+        <location filename="../src/MainWindow.cpp" line="30935"/>
         <source>Regenerating target diagnostics</source>
         <translation>Regenerera måldiagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31213"/>
+        <location filename="../src/MainWindow.cpp" line="30936"/>
         <source>Regenerating running-host diagnostics</source>
         <translation>Regenerera drift-host diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31227"/>
-        <location filename="../src/MainWindow.cpp" line="32173"/>
+        <location filename="../src/MainWindow.cpp" line="30950"/>
+        <location filename="../src/MainWindow.cpp" line="31889"/>
         <source>Running…</source>
         <translation>Running…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18747"/>
-        <location filename="../src/MainWindow.cpp" line="31229"/>
-        <location filename="../src/MainWindow.cpp" line="32254"/>
+        <location filename="../src/MainWindow.cpp" line="18720"/>
+        <location filename="../src/MainWindow.cpp" line="30952"/>
+        <location filename="../src/MainWindow.cpp" line="31971"/>
         <source>Running Target diagnostics…</source>
         <translation>Running Target diagnostics…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18746"/>
-        <location filename="../src/MainWindow.cpp" line="31229"/>
-        <location filename="../src/MainWindow.cpp" line="32254"/>
+        <location filename="../src/MainWindow.cpp" line="18719"/>
+        <location filename="../src/MainWindow.cpp" line="30952"/>
+        <location filename="../src/MainWindow.cpp" line="31971"/>
         <source>Running Host diagnostics…</source>
         <translation>Kör värd diagnostik…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31315"/>
-        <location filename="../src/MainWindow.cpp" line="31444"/>
-        <location filename="../src/MainWindow.cpp" line="31672"/>
-        <location filename="../src/MainWindow.cpp" line="32348"/>
+        <location filename="../src/MainWindow.cpp" line="31035"/>
+        <location filename="../src/MainWindow.cpp" line="31152"/>
+        <location filename="../src/MainWindow.cpp" line="31386"/>
+        <location filename="../src/MainWindow.cpp" line="32065"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
         <translation>Kasserad %1-diagnostik eftersom den aktiva omfattningen ändrades medan begäran kördes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31324"/>
-        <location filename="../src/MainWindow.cpp" line="31449"/>
-        <location filename="../src/MainWindow.cpp" line="31677"/>
-        <location filename="../src/MainWindow.cpp" line="32358"/>
+        <location filename="../src/MainWindow.cpp" line="31044"/>
+        <location filename="../src/MainWindow.cpp" line="31157"/>
+        <location filename="../src/MainWindow.cpp" line="31391"/>
+        <location filename="../src/MainWindow.cpp" line="32075"/>
         <source>scope changed during diagnostics</source>
         <translation>omfattning ändras under diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31345"/>
-        <location filename="../src/MainWindow.cpp" line="31471"/>
+        <location filename="../src/MainWindow.cpp" line="31065"/>
+        <location filename="../src/MainWindow.cpp" line="31179"/>
         <source>Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Diagnostik körs inställd av användaren; cachade bevis för denna omfattning var ogiltigförklarad. Kör diagnostiken igen innan någon reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31356"/>
+        <location filename="../src/MainWindow.cpp" line="31076"/>
         <source>The multi-section diagnostics regeneration failed; the requested sections stay stale.</source>
         <translation>Regenereringen av multisektionsdiagnostik misslyckades; de begärda sektionerna förblir förföljda.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31388"/>
-        <location filename="../src/MainWindow.cpp" line="31525"/>
-        <location filename="../src/MainWindow.cpp" line="31863"/>
+        <location filename="../src/MainWindow.cpp" line="31108"/>
+        <location filename="../src/MainWindow.cpp" line="31239"/>
+        <location filename="../src/MainWindow.cpp" line="31579"/>
         <source>%1 diagnostic run: %2</source>
         <translation>%1 diagnostisk körning: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13316"/>
-        <location filename="../src/MainWindow.cpp" line="13619"/>
-        <location filename="../src/MainWindow.cpp" line="31316"/>
-        <location filename="../src/MainWindow.cpp" line="31389"/>
-        <location filename="../src/MainWindow.cpp" line="31445"/>
-        <location filename="../src/MainWindow.cpp" line="31526"/>
-        <location filename="../src/MainWindow.cpp" line="31631"/>
-        <location filename="../src/MainWindow.cpp" line="31673"/>
-        <location filename="../src/MainWindow.cpp" line="31863"/>
-        <location filename="../src/MainWindow.cpp" line="32349"/>
-        <location filename="../src/MainWindow.cpp" line="32396"/>
-        <location filename="../src/MainWindow.cpp" line="32608"/>
+        <location filename="../src/MainWindow.cpp" line="13295"/>
+        <location filename="../src/MainWindow.cpp" line="13598"/>
+        <location filename="../src/MainWindow.cpp" line="31036"/>
+        <location filename="../src/MainWindow.cpp" line="31109"/>
+        <location filename="../src/MainWindow.cpp" line="31153"/>
+        <location filename="../src/MainWindow.cpp" line="31240"/>
+        <location filename="../src/MainWindow.cpp" line="31345"/>
+        <location filename="../src/MainWindow.cpp" line="31387"/>
+        <location filename="../src/MainWindow.cpp" line="31579"/>
+        <location filename="../src/MainWindow.cpp" line="32066"/>
+        <location filename="../src/MainWindow.cpp" line="32113"/>
+        <location filename="../src/MainWindow.cpp" line="32325"/>
         <source>Target</source>
         <translation>Mål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9101"/>
+        <location filename="../src/MainWindow.cpp" line="9091"/>
         <source>Ordinary repairs need a non-host target; the host uses its own maintenance mode.</source>
         <translation>Vanliga reparationer behöver ett icke-värdmål; värden använder sitt eget underhållsläge.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9657"/>
+        <location filename="../src/MainWindow.cpp" line="9636"/>
         <source>End the privileged session and close Boot Bitch-owned LUKS mappings.</source>
         <translation>Avsluta den privilegierade sessionen och stänga Boot Bitch-ägda LUKS kartläggningar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9822"/>
+        <location filename="../src/MainWindow.cpp" line="9801"/>
         <source>Restore the host&apos;s default boot entry and make it default.</source>
         <translation>Återställ värdens standard boot inträde och gör det standard.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9941"/>
+        <location filename="../src/MainWindow.cpp" line="9920"/>
         <source>No repair target committed; rows are inspection-only until Select Target.</source>
         <translation>Inget reparationsmål begåtts; rader är inspektionsbara tills Välj mål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10014"/>
-        <location filename="../src/MainWindow.cpp" line="16073"/>
+        <location filename="../src/MainWindow.cpp" line="9993"/>
+        <location filename="../src/MainWindow.cpp" line="16046"/>
         <source>Best component visible before privileged probing.</source>
         <translation>Bästa komponent synlig före privilegierad probing.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10151"/>
+        <location filename="../src/MainWindow.cpp" line="10130"/>
         <source>Read or edit the selected target configuration file.</source>
         <translation>Läs eller redigera den valda målkonfigurationsfilen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10281"/>
+        <location filename="../src/MainWindow.cpp" line="10260"/>
         <source>Copy the diagnostic results to the clipboard.</source>
         <translation>Kopiera diagnostiska resultat till klippbordet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10282"/>
+        <location filename="../src/MainWindow.cpp" line="10261"/>
         <source>Save the diagnostic results to a file.</source>
         <translation>Spara diagnostiska resultat till en fil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10424"/>
-        <location filename="../src/MainWindow.cpp" line="10834"/>
+        <location filename="../src/MainWindow.cpp" line="10403"/>
+        <location filename="../src/MainWindow.cpp" line="10813"/>
         <source>Reboot the host after confirmation; all users are signed out.</source>
         <translation>Starta om värden efter bekräftelse; alla användare är signerade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10836"/>
+        <location filename="../src/MainWindow.cpp" line="10815"/>
         <source>Hide the reminder until Host Maintenance is re-entered.</source>
         <translation>Göm påminnelsen tills Värd Underhåll återinträds.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11017"/>
+        <location filename="../src/MainWindow.cpp" line="10996"/>
         <source>Run a read-only rollback preflight, then promote a writable copy to @.</source>
         <translation>Kör en lätt återgång preflight, sedan främja en skrivbar kopia till @.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11250"/>
-        <location filename="../src/MainWindow.cpp" line="11270"/>
+        <location filename="../src/MainWindow.cpp" line="11229"/>
+        <location filename="../src/MainWindow.cpp" line="11249"/>
         <source>Kernel: %1</source>
         <translation>Kernel: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11253"/>
-        <location filename="../src/MainWindow.cpp" line="11273"/>
+        <location filename="../src/MainWindow.cpp" line="11232"/>
+        <location filename="../src/MainWindow.cpp" line="11252"/>
         <source>Initramfs: %1</source>
         <translation>Initramfs: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11256"/>
+        <location filename="../src/MainWindow.cpp" line="11235"/>
         <source>This entry is the current extlinux default.</source>
         <translation>Denna post är den nuvarande extlinux standard.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11729"/>
-        <location filename="../src/MainWindow.cpp" line="11961"/>
-        <location filename="../src/MainWindow.cpp" line="12092"/>
+        <location filename="../src/MainWindow.cpp" line="11708"/>
+        <location filename="../src/MainWindow.cpp" line="11940"/>
+        <location filename="../src/MainWindow.cpp" line="12071"/>
         <source>Boot menu</source>
         <translation>Boot meny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11731"/>
+        <location filename="../src/MainWindow.cpp" line="11710"/>
         <source>Switch between the UEFI/UKI firmware entries and the read-only boot menu.</source>
         <translation>Byt mellan UEFI / UKI firmwareposter och den lätta startmenyn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11825"/>
-        <location filename="../src/MainWindow.cpp" line="11977"/>
-        <location filename="../src/MainWindow.cpp" line="13318"/>
-        <location filename="../src/MainWindow.cpp" line="13621"/>
+        <location filename="../src/MainWindow.cpp" line="11804"/>
+        <location filename="../src/MainWindow.cpp" line="11956"/>
+        <location filename="../src/MainWindow.cpp" line="13297"/>
+        <location filename="../src/MainWindow.cpp" line="13600"/>
         <source>Save</source>
         <translation>Spara</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11951"/>
+        <location filename="../src/MainWindow.cpp" line="11930"/>
         <source>Switch the view selector to Boot menu to list the current scope&apos;s boot menu read-only.</source>
         <translation>Växla vyn väljare att starta menyn för att lista det aktuella omfattningens startmeny lätt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12321"/>
+        <location filename="../src/MainWindow.cpp" line="12300"/>
         <source>No UEFI firmware boot entries were found — this system is BIOS/legacy or lacks efibootmgr, so there is no firmware boot order to manage.</source>
         <translation>Inga UEFI firmware start poster hittades - detta system är BIOS / legacy eller saknar efibootmgr, så det finns ingen firmware boot order att hantera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12364"/>
+        <location filename="../src/MainWindow.cpp" line="12343"/>
         <source>Loading boot menu</source>
         <translation>Loading boot meny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12382"/>
-        <location filename="../src/MainWindow.cpp" line="12402"/>
-        <location filename="../src/MainWindow.cpp" line="12463"/>
-        <location filename="../src/MainWindow.cpp" line="12497"/>
+        <location filename="../src/MainWindow.cpp" line="12361"/>
+        <location filename="../src/MainWindow.cpp" line="12381"/>
+        <location filename="../src/MainWindow.cpp" line="12442"/>
+        <location filename="../src/MainWindow.cpp" line="12476"/>
         <source>List boot menu</source>
         <translation>List boot meny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12424"/>
+        <location filename="../src/MainWindow.cpp" line="12403"/>
         <source>The boot menu could not be loaded. See Logs for details.</source>
         <translation>Startmenyn kunde inte laddas. Se Logs för detaljer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12537"/>
+        <location filename="../src/MainWindow.cpp" line="12516"/>
         <source>No boot menu entries were found.</source>
         <translation>Inga boot menyposter hittades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12487"/>
-        <location filename="../src/MainWindow.cpp" line="12519"/>
-        <location filename="../src/MainWindow.cpp" line="12557"/>
+        <location filename="../src/MainWindow.cpp" line="12466"/>
+        <location filename="../src/MainWindow.cpp" line="12498"/>
+        <location filename="../src/MainWindow.cpp" line="12536"/>
         <source>Loaded %1 boot menu entries.</source>
         <translation>Loaded %1 boot menyposter.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12621"/>
+        <location filename="../src/MainWindow.cpp" line="12600"/>
         <source>Renamed to &quot;%1&quot; — Save applies it.</source>
         <translation>Omdöpt till &quot;%1&quot; - Spara tillämpar det.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12988"/>
+        <location filename="../src/MainWindow.cpp" line="12967"/>
         <source>Boot menu on %1</source>
         <translation>Startmeny på %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13010"/>
+        <location filename="../src/MainWindow.cpp" line="12989"/>
         <source>%1 boot menu entries loaded read-only.</source>
         <translation>%1 boot meny poster laddade lätt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13013"/>
+        <location filename="../src/MainWindow.cpp" line="12992"/>
         <source>%1 boot menu viewing is available. Load Menu to list the boot menu read-only.</source>
         <translation>%1 boot menyvisning är tillgänglig. Load Menu för att lista startmenyn läsbara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13023"/>
+        <location filename="../src/MainWindow.cpp" line="13002"/>
         <source>%1 firmware boot entries loaded. Reorder rows, edit labels or mark an entry for deletion, then Save to apply all changes.</source>
         <translation>%1 firmware boot poster laddade. Beställ rader, redigera etiketter eller markera en post för radering, sedan Spara för att tillämpa alla ändringar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13056"/>
+        <location filename="../src/MainWindow.cpp" line="13035"/>
         <source>Load the %1 boot menu read-only.</source>
         <translation>Ladda %1 startmenyn läs-bara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13150"/>
+        <location filename="../src/MainWindow.cpp" line="13129"/>
         <source>No pending firmware boot entry changes. Reorder rows, edit labels or mark an entry for deletion first.</source>
         <translation>Inga pågående firmware boot inträde ändras. Beställ rader, redigera etiketter eller markera en post för radering först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13239"/>
+        <location filename="../src/MainWindow.cpp" line="13218"/>
         <source>Save firmware boot entry changes unavailable</source>
         <translation>Spara firmware boot inträde ändras otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13243"/>
+        <location filename="../src/MainWindow.cpp" line="13222"/>
         <source>Load boot entries before saving changes.</source>
         <translation>Load boot poster innan du sparar ändringar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13257"/>
+        <location filename="../src/MainWindow.cpp" line="13236"/>
         <source>No pending firmware boot entry changes to save.</source>
         <translation>Inga pågående firmware boot inträde ändras för att spara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13299"/>
+        <location filename="../src/MainWindow.cpp" line="13278"/>
         <source>Reorder firmware boot order to: %1</source>
         <translation>Reorder firmware boot order till: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13303"/>
+        <location filename="../src/MainWindow.cpp" line="13282"/>
         <source>Delete Boot%1 (%2)</source>
         <translation>Delete Boot%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13309"/>
+        <location filename="../src/MainWindow.cpp" line="13288"/>
         <source>Rename Boot%1 (%2) to &quot;%3&quot;</source>
         <translation>Rename Boot%1 (%2) till &quot;%3&quot;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13314"/>
+        <location filename="../src/MainWindow.cpp" line="13293"/>
         <source>Save firmware boot entry changes</source>
         <translation>Spara firmware boot entry förändringar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13313"/>
+        <location filename="../src/MainWindow.cpp" line="13292"/>
         <source>Apply all pending firmware boot entry changes?</source>
         <translation>Applicera alla pågående firmware boot entry förändringar?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13315"/>
+        <location filename="../src/MainWindow.cpp" line="13294"/>
         <source>%1 disk: %2
 Root: %3
 
@@ -15201,59 +15164,59 @@ Rot: %3
 Varje förändring går igenom den verifierade hjälparen, som återkontrollerar inträdet, skriver det, läser det tillbaka och återställer det tidigare tillståndet på någon missmatchning.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13316"/>
-        <location filename="../src/MainWindow.cpp" line="13619"/>
-        <location filename="../src/MainWindow.cpp" line="14748"/>
-        <location filename="../src/MainWindow.cpp" line="31316"/>
-        <location filename="../src/MainWindow.cpp" line="31389"/>
-        <location filename="../src/MainWindow.cpp" line="31445"/>
-        <location filename="../src/MainWindow.cpp" line="31526"/>
-        <location filename="../src/MainWindow.cpp" line="31631"/>
-        <location filename="../src/MainWindow.cpp" line="31673"/>
-        <location filename="../src/MainWindow.cpp" line="31863"/>
-        <location filename="../src/MainWindow.cpp" line="32349"/>
-        <location filename="../src/MainWindow.cpp" line="32396"/>
-        <location filename="../src/MainWindow.cpp" line="32608"/>
+        <location filename="../src/MainWindow.cpp" line="13295"/>
+        <location filename="../src/MainWindow.cpp" line="13598"/>
+        <location filename="../src/MainWindow.cpp" line="14727"/>
+        <location filename="../src/MainWindow.cpp" line="31036"/>
+        <location filename="../src/MainWindow.cpp" line="31109"/>
+        <location filename="../src/MainWindow.cpp" line="31153"/>
+        <location filename="../src/MainWindow.cpp" line="31240"/>
+        <location filename="../src/MainWindow.cpp" line="31345"/>
+        <location filename="../src/MainWindow.cpp" line="31387"/>
+        <location filename="../src/MainWindow.cpp" line="31579"/>
+        <location filename="../src/MainWindow.cpp" line="32066"/>
+        <location filename="../src/MainWindow.cpp" line="32113"/>
+        <location filename="../src/MainWindow.cpp" line="32325"/>
         <source>Host</source>
         <translation>Värd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13337"/>
+        <location filename="../src/MainWindow.cpp" line="13316"/>
         <source>Save firmware boot order</source>
         <translation>Spara firmware boot order</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13359"/>
+        <location filename="../src/MainWindow.cpp" line="13338"/>
         <source>reorder: %1</source>
         <translation>Reorder: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13388"/>
+        <location filename="../src/MainWindow.cpp" line="13367"/>
         <source>delete Boot%1: %2</source>
         <translation>Ta bort Boot%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13418"/>
+        <location filename="../src/MainWindow.cpp" line="13397"/>
         <source>rename Boot%1: %2</source>
         <translation>byta namn Boot%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13448"/>
+        <location filename="../src/MainWindow.cpp" line="13427"/>
         <source>Firmware boot entry changes saved.</source>
         <translation>Firmware boot entry förändringar sparas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13473"/>
+        <location filename="../src/MainWindow.cpp" line="13452"/>
         <source>Firmware boot entry changes failed: %1</source>
         <translation>Firmware boot entry förändringar misslyckades: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13475"/>
+        <location filename="../src/MainWindow.cpp" line="13454"/>
         <source>Firmware boot entry changes failed</source>
         <translation>Firmware boot entry förändringar misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13475"/>
+        <location filename="../src/MainWindow.cpp" line="13454"/>
         <source>One or more firmware boot entry changes failed:
 %1
 
@@ -15264,855 +15227,821 @@ Pending changes were kept so you can retry. Full helper output is available in L
 I väntan på förändringar hölls så att du kan retry. Full helper output finns i Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13734"/>
+        <location filename="../src/MainWindow.cpp" line="13713"/>
         <source>Deletion of Boot%1 cancelled.</source>
         <translation>Borttagning av Boot%1 inställd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13741"/>
+        <location filename="../src/MainWindow.cpp" line="13720"/>
         <source>Boot%1 marked for deletion — press Save to apply.</source>
         <translation>Boot%1 markerad för radering - tryck Spara att tillämpa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13802"/>
+        <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
         <translation>Boot%1 namnbyte förberett — tryck Spara för att tillämpa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13967"/>
+        <location filename="../src/MainWindow.cpp" line="13946"/>
         <source>Clear the command output window.</source>
         <translation>Rensa kommandoutgångsfönstret.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14079"/>
-        <location filename="../src/MainWindow.cpp" line="25590"/>
+        <location filename="../src/MainWindow.cpp" line="14058"/>
+        <location filename="../src/MainWindow.cpp" line="25367"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
         <translation>Kopiera förberedda objekt och verifiera dem; samma namn destinationer är överskrivna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14188"/>
+        <location filename="../src/MainWindow.cpp" line="14167"/>
         <source>Smart mode validates UID/GID mapping and falls back to the destination owner.</source>
         <translation>Smart läge validerar UID / GID-kartläggning och faller tillbaka till destinationsägaren.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14382"/>
+        <location filename="../src/MainWindow.cpp" line="14361"/>
         <source>Save the application log to a file.</source>
         <translation>Spara ansökningsloggen till en fil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14383"/>
+        <location filename="../src/MainWindow.cpp" line="14362"/>
         <source>Clear the on-screen action register.</source>
         <translation>Rensa handlingsregistret på skärmen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14418"/>
+        <location filename="../src/MainWindow.cpp" line="14397"/>
         <source>Start a new session log file.</source>
         <translation>Starta en ny sessionsloggfil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14419"/>
+        <location filename="../src/MainWindow.cpp" line="14398"/>
         <source>Delete the selected session log.</source>
         <translation>Ta bort den valda sessionsloggen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14420"/>
+        <location filename="../src/MainWindow.cpp" line="14399"/>
         <source>Refresh the session log list.</source>
         <translation>Uppdatera sessionslogglistan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14450"/>
+        <location filename="../src/MainWindow.cpp" line="14429"/>
         <source>Fuzzy filter; a term starting with @ selects a whole diagnostic section.</source>
         <translation>Fuzzy filter; en term som börjar med @ väljer en hel diagnostisk sektion.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14476"/>
+        <location filename="../src/MainWindow.cpp" line="14455"/>
         <source>Filter the log by entry kind.</source>
         <translation>Filtrera loggen genom entry kind.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14673"/>
+        <location filename="../src/MainWindow.cpp" line="14652"/>
         <source>Read-only check of root, /boot, ESP and /home, then per-device repair.</source>
         <translation>Läs-bara kontroll av rot, / start, ESP och /home, sedan per-enhet reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14647"/>
+        <location filename="../src/MainWindow.cpp" line="14626"/>
         <source>Regenerate cached diagnostics after repairs or target changes.</source>
         <translation>Regenerera cachad diagnostik efter reparationer eller måländringar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14907"/>
+        <location filename="../src/MainWindow.cpp" line="14886"/>
         <source>Re-probe the available repair capabilities.</source>
         <translation>Re-probe tillgängliga reparationsfunktioner.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8511"/>
+        <location filename="../src/MainWindow.cpp" line="8501"/>
         <source>Number of the action (0 = Abort)</source>
         <translation>Antal åtgärder (0 = Abort)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20052"/>
+        <location filename="../src/MainWindow.cpp" line="20025"/>
         <source>Committed repair target: %1</source>
         <translation>Kommitterat reparationsmål: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20233"/>
+        <location filename="../src/MainWindow.cpp" line="20206"/>
         <source>List host root snapshots read-only.</source>
         <translation>List host root ögonblickshots skrivskyddat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20234"/>
+        <location filename="../src/MainWindow.cpp" line="20207"/>
         <source>List root snapshots read-only.</source>
         <translation>Lista rot snapshots läs-bara.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20416"/>
+        <location filename="../src/MainWindow.cpp" line="20389"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the boot stack.</source>
         <translation>Validera en återgångsplan, främja en skrivbar kopia till @ och förena boot stack.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20417"/>
+        <location filename="../src/MainWindow.cpp" line="20390"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the bootloader.</source>
         <translation>Validera en återgångsplan, främja en skrivbar kopia till @ och förena bootloader.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21347"/>
+        <location filename="../src/MainWindow.cpp" line="21233"/>
         <source>Snapshot #%1 · %2</source>
         <translation>Snapshot #%1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25475"/>
-        <location filename="../src/MainWindow.cpp" line="25551"/>
+        <location filename="../src/MainWindow.cpp" line="25252"/>
+        <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>Absolute path inside the repaired system, e.g. /home/user/document.txt.</source>
         <translation>Absolut väg inuti det reparerade systemet, t.ex. /home/user/document.txt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25504"/>
-        <location filename="../src/MainWindow.cpp" line="25570"/>
+        <location filename="../src/MainWindow.cpp" line="25281"/>
+        <location filename="../src/MainWindow.cpp" line="25347"/>
         <source>Browse read-only and choose an absolute destination path.</source>
         <translation>Bläddra bara läsa och välj en absolut destinationsväg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26265"/>
+        <location filename="../src/MainWindow.cpp" line="26042"/>
         <source>Commands stay disabled until diagnostics generation completes.</source>
         <translation>Kommandon förbli funktionshindrade tills diagnostikgenerering slutförs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29150"/>
+        <location filename="../src/MainWindow.cpp" line="28873"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
         <translation>Återställ värdens %1 och placera den först i BootOrder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29151"/>
+        <location filename="../src/MainWindow.cpp" line="28874"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
         <translation>Återställ värdens %1 och gör det standard.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31580"/>
+        <location filename="../src/MainWindow.cpp" line="31294"/>
         <source>A privileged operation is already running; the diagnostic was not started. Try again when it finishes.</source>
         <translation>En privilegierad operation är redan igång; diagnostiken startades inte. Försök igen när det slutar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31596"/>
-        <location filename="../src/MainWindow.cpp" line="32123"/>
+        <location filename="../src/MainWindow.cpp" line="31310"/>
+        <location filename="../src/MainWindow.cpp" line="31839"/>
         <source>Host diagnostic refused: %1</source>
         <translation>Värd diagnostik vägrade: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27147"/>
-        <location filename="../src/MainWindow.cpp" line="27230"/>
-        <location filename="../src/MainWindow.cpp" line="27381"/>
-        <location filename="../src/MainWindow.cpp" line="31600"/>
-        <location filename="../src/MainWindow.cpp" line="32127"/>
+        <location filename="../src/MainWindow.cpp" line="26924"/>
+        <location filename="../src/MainWindow.cpp" line="27007"/>
+        <location filename="../src/MainWindow.cpp" line="27158"/>
+        <location filename="../src/MainWindow.cpp" line="31314"/>
+        <location filename="../src/MainWindow.cpp" line="31843"/>
         <source>Host Maintenance required</source>
         <translation>Värd underhåll krävs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31880"/>
-        <location filename="../src/MainWindow.cpp" line="32137"/>
+        <location filename="../src/MainWindow.cpp" line="31596"/>
+        <location filename="../src/MainWindow.cpp" line="31853"/>
         <source>No repair target selected</source>
         <translation>Inget reparationsmål valt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31887"/>
+        <location filename="../src/MainWindow.cpp" line="31603"/>
         <source>Read target configuration</source>
         <translation>Läs målkonfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31891"/>
+        <location filename="../src/MainWindow.cpp" line="31607"/>
         <source>Configuration unavailable</source>
         <translation>Konfiguration otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31902"/>
+        <location filename="../src/MainWindow.cpp" line="31618"/>
         <source>Edit target %1</source>
         <translation>Redigera målet %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31905"/>
+        <location filename="../src/MainWindow.cpp" line="31621"/>
         <source>Edit this target file through the guarded administrator helper. A successful save invalidates cached diagnostics; rerun diagnostics before repair. Generated files such as /boot/grub/grub.cfg may be replaced by the next bootloader update.</source>
         <translation>Redigera denna målfil genom den bevakade administratörshjälparen. En framgångsrik spara ogiltigförklarar cached diagnostics; kör diagnostik före reparation. Genererade filer som /boot/grub/grub.cfg kan ersättas med nästa bootloader-uppdatering.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31921"/>
+        <location filename="../src/MainWindow.cpp" line="31637"/>
         <source>Save Target File</source>
         <translation>Spara målfil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31925"/>
-        <location filename="../src/MainWindow.cpp" line="31964"/>
+        <location filename="../src/MainWindow.cpp" line="31641"/>
+        <location filename="../src/MainWindow.cpp" line="31680"/>
         <source>Write target configuration</source>
         <translation>Skriv målkonfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31926"/>
+        <location filename="../src/MainWindow.cpp" line="31642"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Skriv det redigerade innehållet till %1? Detta ändrar reparationsmålet och ogiltigförklarar cached diagnostics.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31937"/>
+        <location filename="../src/MainWindow.cpp" line="31653"/>
         <source>Configuration write refused</source>
         <translation>Konfigurationsskrivning vägrade</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31937"/>
+        <location filename="../src/MainWindow.cpp" line="31653"/>
         <source>The edited content contains NUL bytes; the guarded write refuses it.</source>
         <translation>Det redigerade innehållet innehåller NUL byte, den bevakade skriva vägrar det.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31942"/>
+        <location filename="../src/MainWindow.cpp" line="31658"/>
         <source>File too large</source>
         <translation>Fil för stor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31942"/>
+        <location filename="../src/MainWindow.cpp" line="31658"/>
         <source>The edited file is larger than 1 MiB; the guarded write refuses it. Edit the file from a console instead.</source>
         <translation>Den redigerade filen är större än 1 MiB; den bevakade skrivan vägrar den. Redigera filen från en konsol istället.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31947"/>
+        <location filename="../src/MainWindow.cpp" line="31663"/>
         <source>Configuration write unavailable</source>
         <translation>Konfigurationen skriver otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31947"/>
+        <location filename="../src/MainWindow.cpp" line="31663"/>
         <source>The edited content could not be written to a private temporary file in the application log directory; the write was not started.</source>
         <translation>Det redigerade innehållet kunde inte skrivas till en privat tillfällig fil i applikationsloggkatalogen; skrivandet startades inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31975"/>
+        <location filename="../src/MainWindow.cpp" line="31691"/>
         <source>Configuration write failed</source>
         <translation>Configuration write misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31983"/>
+        <location filename="../src/MainWindow.cpp" line="31699"/>
         <source>target configuration edited: %1. Regenerate diagnostics before the next repair.</source>
         <translation>målkonfiguration redigerad: %1. Regenerera diagnostik innan nästa reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31996"/>
+        <location filename="../src/MainWindow.cpp" line="31712"/>
         <source>Configuration saved</source>
         <translation>Konfiguration sparad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32104"/>
+        <location filename="../src/MainWindow.cpp" line="31820"/>
         <source>The full diagnostic report is already running; results appear when it completes.</source>
         <translation>Den fullständiga diagnostiska rapporten är redan igång; resultaten visas när den slutförs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32108"/>
+        <location filename="../src/MainWindow.cpp" line="31824"/>
         <source>Full diagnostics will run after the current diagnostic finishes.</source>
         <translation>Full diagnostics kommer att köras efter den aktuella diagnostiska finishen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32137"/>
+        <location filename="../src/MainWindow.cpp" line="31853"/>
         <source>Select a repair target in Systems, or enter Host Maintenance for running-host diagnostics.</source>
         <translation>Välj ett reparationsmål i System, eller ange värdunderhåll för rinnande värddiagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32398"/>
+        <location filename="../src/MainWindow.cpp" line="32115"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
         <translation>Starta alla tillgängliga lättläst diagnostik (%1 omfattning).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32419"/>
+        <location filename="../src/MainWindow.cpp" line="32136"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
         <translation>Alla tillgängliga lätta diagnostiska sammanfattningar som genereras och cachas av diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32420"/>
+        <location filename="../src/MainWindow.cpp" line="32137"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
         <translation>Kör alla diagnostik misslyckades; misslyckad produktion cachades inte som framgångsrika diagnostiska data.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32569"/>
+        <location filename="../src/MainWindow.cpp" line="32286"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
         <translation>Automatisk lättläst diagnostisk regenerering skjuts upp tills den löpande privilegierade operationen avslutas (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32599"/>
+        <location filename="../src/MainWindow.cpp" line="32316"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
         <translation>Automatisk lättläst diagnostisk regenerering väntar tills administratörstillstånd är aktivt (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32607"/>
+        <location filename="../src/MainWindow.cpp" line="32324"/>
         <source>%1 diagnostics queued — waiting for administrator authorization…</source>
         <translation>%1 diagnostik köade - väntar på administratör auktorisation…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32624"/>
+        <location filename="../src/MainWindow.cpp" line="32341"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
         <translation>Automatisk lättläst diagnostisk regenerering schemalagd efter %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32710"/>
+        <location filename="../src/MainWindow.cpp" line="32427"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
         <translation>Automatiskt regenerera lätt diagnostik (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32711"/>
+        <location filename="../src/MainWindow.cpp" line="32428"/>
         <source>stale evidence</source>
         <translation>Stale bevis</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32714"/>
+        <location filename="../src/MainWindow.cpp" line="32431"/>
         <source>Regenerating read-only diagnostics…</source>
         <translation>Regenerera lätt diagnostik…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32752"/>
+        <location filename="../src/MainWindow.cpp" line="32469"/>
         <source>Read-only diagnostics regenerated automatically.</source>
         <translation>Läs-bara diagnostik regenereras automatiskt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32753"/>
+        <location filename="../src/MainWindow.cpp" line="32470"/>
         <source>Automatic diagnostics regeneration did not complete; repair actions remain disabled until diagnostics are regenerated.</source>
         <translation>Automatisk diagnostisk regenerering slutfördes inte; reparationsåtgärder förblir funktionshindrade tills diagnostiken regenereras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32757"/>
+        <location filename="../src/MainWindow.cpp" line="32474"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
         <translation>Automatisk lättläst diagnostisk regenerering slutförd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32758"/>
+        <location filename="../src/MainWindow.cpp" line="32475"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
         <translation>Automatisk lättläst diagnostisk regenerering misslyckades; cachade bevis förblir stale.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32879"/>
+        <location filename="../src/MainWindow.cpp" line="32596"/>
         <source>Diagnostic results copied</source>
         <translation>Diagnostiska resultat kopierade</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32880"/>
+        <location filename="../src/MainWindow.cpp" line="32597"/>
         <source>Diagnostic results copied to the clipboard.</source>
         <translation>Diagnostiska resultat kopierade till klippbordet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32904"/>
+        <location filename="../src/MainWindow.cpp" line="32621"/>
         <source>Unable to save diagnostics</source>
         <translation>Kan inte spara diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32910"/>
+        <location filename="../src/MainWindow.cpp" line="32627"/>
         <source>Diagnostics saved to %1</source>
         <translation>Diagnostik sparad till %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32919"/>
+        <location filename="../src/MainWindow.cpp" line="32636"/>
         <source>Save application log</source>
         <translation>Spara applikationslogg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32928"/>
+        <location filename="../src/MainWindow.cpp" line="32645"/>
         <source>Unable to save log</source>
         <translation>Kan inte spara logg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32936"/>
+        <location filename="../src/MainWindow.cpp" line="32653"/>
         <source>Log saved to %1</source>
         <translation>Log sparad till %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32975"/>
+        <location filename="../src/MainWindow.cpp" line="32692"/>
         <source>Action register cleared. No persistent target logs were modified.</source>
         <translation>Åtgärdsregistret cleared. Inga ihållande målloggar ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33041"/>
-        <location filename="../src/MainWindow.cpp" line="33896"/>
+        <location filename="../src/MainWindow.cpp" line="32758"/>
+        <location filename="../src/MainWindow.cpp" line="33613"/>
         <source> · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33069"/>
+        <location filename="../src/MainWindow.cpp" line="32786"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33822"/>
+        <location filename="../src/MainWindow.cpp" line="33539"/>
         <source>Session log %1 generated %2</source>
         <translation>Session log %1 genererad %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33888"/>
+        <location filename="../src/MainWindow.cpp" line="33605"/>
         <source>Current session</source>
         <translation>Nuvarande session</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33892"/>
+        <location filename="../src/MainWindow.cpp" line="33609"/>
         <source>Current session — not started</source>
         <translation>Aktuell session – inte påbörjad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30158"/>
-        <location filename="../src/MainWindow.cpp" line="30167"/>
-        <location filename="../src/MainWindow.cpp" line="30172"/>
-        <location filename="../src/MainWindow.cpp" line="33894"/>
+        <location filename="../src/MainWindow.cpp" line="29881"/>
+        <location filename="../src/MainWindow.cpp" line="29890"/>
+        <location filename="../src/MainWindow.cpp" line="29895"/>
+        <location filename="../src/MainWindow.cpp" line="33611"/>
         <source> — %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22346"/>
-        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.</source>
-        <translation>/home-ögonblicksbilden %1 är förberedd som den körande värdens /home vid nästa omstart.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="22347"/>
-        <source>Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.
-
-Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Omstart krävs — den körande värden startar home-ögonblicksbilden %1 som /home efter nästa omstart. Den tidigare /home-subvolymen behålls som home-återställningens ångringspunkt, och den körande sessionen fortsätter att betjäna det aktuella /home tills du startar om.
-
-Använd Starta om nu för att starta om omedelbart, eller Senare för att fortsätta arbeta och starta om manuellt. Home-återställningen kan avförberedas när som helst från fliken Ögonblicksbilder (Avbryt).</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24340"/>
-        <source>The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.</source>
-        <translation>Den körande värdens /home-återställning trädde i kraft vid start %1; påminnelsen förblir synlig som löst tills Avbryt rensar den.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24601"/>
-        <source>The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it.</source>
-        <translation>De uppdaterade ögonblicksbildbevisen från den körande värden bevisar att den förberedda /home-återställningen redan har ångrats; påminnelsen förblir synlig som löst tills Avbryt rensar den.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24796"/>
+        <location filename="../src/MainWindow.cpp" line="24591"/>
         <source>Requesting an explicit running-host reboot.</source>
         <translation>Begär en explicit running-host reboot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25291"/>
-        <source>The staged running-host /home rollback was un-staged; leftover staging artifacts (an earlier undo point or the retained tombstone) remain on disk and are surfaced as a stale reminder — cancel again to clear it.</source>
-        <translation>Den förberedda /home-återställningen för den körande värden avförbereddes; kvarvarande förberedelseartefakter (en tidigare ångringspunkt eller den behållna gravstenen) ligger kvar på disken och visas som en föråldrad påminnelse — avbryt igen för att rensa den.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="25296"/>
-        <source>The staged running-host /home rollback was un-staged; a further staged home state remains and stays pending the next reboot.</source>
-        <translation>Den förberedda /home-återställningen för den körande värden avförbereddes; ytterligare ett förberett home-tillstånd återstår och väntar på nästa omstart.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="30303"/>
+        <location filename="../src/MainWindow.cpp" line="30026"/>
         <source>%1 aborted — %2</source>
         <translation>%1 aborterad - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33961"/>
+        <location filename="../src/MainWindow.cpp" line="33678"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
         <translation>Visa tidigare session log %1 - genererad %2 - läs bara</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33986"/>
+        <location filename="../src/MainWindow.cpp" line="33703"/>
         <source>Started a new session log; earlier files remain available in the session list.</source>
         <translation>Startade en ny sessionslogg; tidigare filer finns tillgängliga i sessionslistan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34062"/>
+        <location filename="../src/MainWindow.cpp" line="33779"/>
         <source>Note:</source>
         <translation>Notera:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34101"/>
-        <location filename="../src/MainWindow.cpp" line="34114"/>
+        <location filename="../src/MainWindow.cpp" line="33818"/>
+        <location filename="../src/MainWindow.cpp" line="33831"/>
         <source>NOTE: %1</source>
         <translation>OBS: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34157"/>
-        <location filename="../src/MainWindow.cpp" line="34194"/>
-        <location filename="../src/MainWindow.cpp" line="34218"/>
+        <location filename="../src/MainWindow.cpp" line="33874"/>
+        <location filename="../src/MainWindow.cpp" line="33911"/>
+        <location filename="../src/MainWindow.cpp" line="33935"/>
         <source>Delete session log</source>
         <translation>Delete session log</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34158"/>
+        <location filename="../src/MainWindow.cpp" line="33875"/>
         <source>Delete %1 permanently? This cannot be undone.</source>
         <translation>Ta bort %1 permanent? Detta kan inte vara ogjort.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34220"/>
+        <location filename="../src/MainWindow.cpp" line="33937"/>
         <source>Unable to delete %1.</source>
         <translation>Kan inte ta bort %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34224"/>
+        <location filename="../src/MainWindow.cpp" line="33941"/>
         <source>Deleted prior session log %1.</source>
         <translation>Ta bort tidigare sessionslogg %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34277"/>
-        <location filename="../src/MainWindow.cpp" line="34338"/>
+        <location filename="../src/MainWindow.cpp" line="33994"/>
+        <location filename="../src/MainWindow.cpp" line="34055"/>
         <source>Session log retention removed %1 older file(s); at most 20 files / 10 MB are kept.</source>
         <translation>Session log retention bort %1 äldre fil(s); på de flesta 20 filer / 10 MB hålls.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35128"/>
+        <location filename="../src/MainWindow.cpp" line="34845"/>
         <source>(no matching entries for this filter)</source>
         <translation>(inga matchande poster för detta filter)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35225"/>
+        <location filename="../src/MainWindow.cpp" line="34942"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
         <translation>Rot komponentnedgång vägrade: löst komponent %1 backar det skyddade körsystemet; hålla %2 som den engagerade komponenten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35235"/>
+        <location filename="../src/MainWindow.cpp" line="34952"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
         <translation>Rot komponentnedgång vägrade: löst komponent %1 är inte bevisligen på samma toppnivå enhet som %2; hålla %2 som den engagerade komponenten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35244"/>
+        <location filename="../src/MainWindow.cpp" line="34961"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
         <translation>Målrotkomponent bekräftad av privilegierade bevis: %1 (var %2). Det kommitterade målet använder nu den lösta komponenten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35494"/>
+        <location filename="../src/MainWindow.cpp" line="35211"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
         <translation>Boot Bitch måste köras från en annan startad Linux-miljö än systemet som repareras. Använd en Linux live USB eller en annan Linux-installation på en annan fysisk enhet. Den löpande värden skyddas från vanliga reparationsmål val, men det kan uttryckligen väljas genom värdunderhåll för bevakad inhemsk diagnostik och stöds underhållssteg. Diagnostik följer sidan System: den valda reparationsenheten medan värdunderhåll är avstängd, eller den skyddade körvärden medan den är aktiv. Den första root-åtgärden begär administratörstillstånd en gång för detta Boot Bitch-fönster; File → Lock Administrator Session slutar att hjälparsessionen omedelbart.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35509"/>
+        <location filename="../src/MainWindow.cpp" line="35226"/>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35510"/>
+        <location filename="../src/MainWindow.cpp" line="35227"/>
         <source>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35512"/>
+        <location filename="../src/MainWindow.cpp" line="35229"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Guarded Reparationsläge:&lt;/b&gt; lättläst diagnostik kan inspektera antingen den skyddade körvärden eller en explicit vald reparationsenhet. Debian/Ubuntu-family-reparationer kan köras genom en privilegierad hjälpare efter bekräftelse; Host Maintenance möjliggör samma stödda stadier infödda på det aktiva systemet efter att ha upprepat värdidentiteten och startkontrollerna.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35513"/>
+        <location filename="../src/MainWindow.cpp" line="35230"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Arch-family system exponerar backend profilering och bevakat paket, initramfs, GRUB och konventionella EFI reparationer när deras transaktionsspecifika preflights passerar. Fedora/RPM-familjesystem exponerar bevakade dnf-pakettransaktioner, dracut initramfs-rebuilds, GRUB2-konfiguration och boot-code-reparation, och den systemd GDM-displayvägen från samma sond-bevis; andra RPM-familjesystem förblir diagnostik endast tills deras transaktionsbackend implementeras.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35514"/>
+        <location filename="../src/MainWindow.cpp" line="35231"/>
         <source>&lt;p&gt;The first privileged action authorizes one narrow helper session for the current Boot Bitch window while the Qt GUI remains unprivileged. It can be ended at any time from File → Lock Administrator Session.&lt;/p&gt;</source>
         <translation>Den första privilegierade åtgärden tillåter en smal hjälparsession för det aktuella Boot Bitch-fönstret medan Qt GUI förblir oprivilegierad. Det kan avslutas när som helst från File → Lock Administrator Session.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35515"/>
+        <location filename="../src/MainWindow.cpp" line="35232"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
         <translation>&lt;p&gt;LUKS-målupplåsning, verifierad bidirectional File Copy, lätt värd / reparationsdiagnostik, transaktions Btrfs-snapshot-rullning, offline-grafisk inloggningsåterställning, distributionsmedveten EFI / UKI-reparation och boot-stack-försoning aktiveras genom den skyddade hjälparen. Snapshot rollback bevarar den tidigare @ och återställer den automatiskt om kritisk efterkoppling misslyckas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36955"/>
-        <location filename="../src/MainWindow.cpp" line="39864"/>
+        <location filename="../src/MainWindow.cpp" line="36672"/>
+        <location filename="../src/MainWindow.cpp" line="39581"/>
         <source>Restore detected graphical login manager</source>
         <translation>Återställ upptäckt grafisk inloggningshanterare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36956"/>
+        <location filename="../src/MainWindow.cpp" line="36673"/>
         <source>Reinstall EFI bootloader</source>
         <translation>Reinstallera EFI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36970"/>
-        <location filename="../src/MainWindow.cpp" line="38804"/>
+        <location filename="../src/MainWindow.cpp" line="36687"/>
+        <location filename="../src/MainWindow.cpp" line="38521"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>Ominstallera Alpine GRUB EFI loader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36972"/>
-        <location filename="../src/MainWindow.cpp" line="38807"/>
+        <location filename="../src/MainWindow.cpp" line="36689"/>
+        <location filename="../src/MainWindow.cpp" line="38524"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Regenerera Alpine GRUB konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36982"/>
-        <location filename="../src/MainWindow.cpp" line="38777"/>
+        <location filename="../src/MainWindow.cpp" line="36699"/>
+        <location filename="../src/MainWindow.cpp" line="38494"/>
         <source>Update GRUB2 configuration</source>
         <translation>Uppdatera GRUB2-konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36984"/>
-        <location filename="../src/MainWindow.cpp" line="38780"/>
+        <location filename="../src/MainWindow.cpp" line="36701"/>
+        <location filename="../src/MainWindow.cpp" line="38497"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>Ominstallera GRUB2 bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36991"/>
-        <location filename="../src/MainWindow.cpp" line="38851"/>
+        <location filename="../src/MainWindow.cpp" line="36708"/>
+        <location filename="../src/MainWindow.cpp" line="38568"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>Rebuild initramfs (dracut)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37034"/>
+        <location filename="../src/MainWindow.cpp" line="36751"/>
         <source>%1. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37036"/>
+        <location filename="../src/MainWindow.cpp" line="36753"/>
         <source>Execution order %1: %2</source>
         <translation>Avrättningsorder %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37049"/>
+        <location filename="../src/MainWindow.cpp" line="36766"/>
         <source>1 stage selected</source>
         <translation>1 etapp vald</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37050"/>
+        <location filename="../src/MainWindow.cpp" line="36767"/>
         <source>%1 stages selected</source>
         <translation>%1-steg valda</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37094"/>
+        <location filename="../src/MainWindow.cpp" line="36811"/>
         <source>No selected stages are available. %1</source>
         <translation>Inga utvalda steg finns tillgängliga. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37101"/>
+        <location filename="../src/MainWindow.cpp" line="36818"/>
         <source> Please regenerate diagnostics before starting another repair.</source>
         <translation>Regenerera diagnostik innan du startar en annan reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37104"/>
+        <location filename="../src/MainWindow.cpp" line="36821"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
         <translation>Klar: krävs cachad lätt diagnostik är tillgängliga för de valda stadierna. Granska dem i diagnostik eller loggar innan du bekräftar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37110"/>
-        <location filename="../src/MainWindow.cpp" line="39907"/>
+        <location filename="../src/MainWindow.cpp" line="36827"/>
+        <location filename="../src/MainWindow.cpp" line="39624"/>
         <source>No Full Repair stages are selected.</source>
         <translation>Inga fullständiga reparationssteg väljs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37139"/>
+        <location filename="../src/MainWindow.cpp" line="36856"/>
         <source>Disabled in Settings</source>
         <translation>Inaktiverad i inställningar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37146"/>
+        <location filename="../src/MainWindow.cpp" line="36863"/>
         <source>Enabled in Settings</source>
         <translation>Aktiverad i Inställningar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37147"/>
+        <location filename="../src/MainWindow.cpp" line="36864"/>
         <source>Disabled in Settings — enable it to include this stage</source>
         <translation>Inaktiverad i inställningar - gör det möjligt att inkludera detta steg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37151"/>
+        <location filename="../src/MainWindow.cpp" line="36868"/>
         <source>Always preflight</source>
         <translation>Alltid preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37193"/>
-        <location filename="../src/MainWindow.cpp" line="37195"/>
-        <location filename="../src/MainWindow.cpp" line="37201"/>
+        <location filename="../src/MainWindow.cpp" line="36910"/>
+        <location filename="../src/MainWindow.cpp" line="36912"/>
+        <location filename="../src/MainWindow.cpp" line="36918"/>
         <source>Manual recovery tool</source>
         <translation>Manuell återvinningsverktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37206"/>
+        <location filename="../src/MainWindow.cpp" line="36923"/>
         <source>Unavailable: %1</source>
         <translation>Otillgänglig: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37423"/>
+        <location filename="../src/MainWindow.cpp" line="37140"/>
         <source>Orphaned headers (no matching kernel): %1.</source>
         <translation>Föräldralösa rubriker (ingen matchande kärna): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37600"/>
+        <location filename="../src/MainWindow.cpp" line="37317"/>
         <source>Select a tool to review its workflow.</source>
         <translation>Välj ett verktyg för att granska arbetsflödet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37648"/>
+        <location filename="../src/MainWindow.cpp" line="37365"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>Kontrollera den löpande värden eller valda reparationssystemets fästen, filsystem metadata, startfiler, mapper konsistens och beroendeberedskap innan någon reparation åtgärd. Detta är en oberoende säkerhetspreflight snarare än en valfri Full Repair-fas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37651"/>
+        <location filename="../src/MainWindow.cpp" line="37368"/>
         <source>Validate</source>
         <translation>Validera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37653"/>
+        <location filename="../src/MainWindow.cpp" line="37370"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>Full Repair: automatisk säkerhetspreflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37656"/>
+        <location filename="../src/MainWindow.cpp" line="37373"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>Fullständig avbruten dpkg-paketkonfiguration i den löpande värden eller valda reparationssystemet. Detta är samma steg som styrs av Inställningar → Full Repair-planen → Complete avbruten paketkonfiguration, men det kan också köras självständigt här.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37658"/>
+        <location filename="../src/MainWindow.cpp" line="37375"/>
         <source>Complete Configuration</source>
         <translation>Fullständig konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37660"/>
-        <location filename="../src/MainWindow.cpp" line="37671"/>
-        <location filename="../src/MainWindow.cpp" line="37682"/>
-        <location filename="../src/MainWindow.cpp" line="37710"/>
-        <location filename="../src/MainWindow.cpp" line="37717"/>
-        <location filename="../src/MainWindow.cpp" line="37750"/>
-        <location filename="../src/MainWindow.cpp" line="37793"/>
-        <location filename="../src/MainWindow.cpp" line="37820"/>
-        <location filename="../src/MainWindow.cpp" line="37835"/>
-        <location filename="../src/MainWindow.cpp" line="37842"/>
-        <location filename="../src/MainWindow.cpp" line="37853"/>
+        <location filename="../src/MainWindow.cpp" line="37377"/>
+        <location filename="../src/MainWindow.cpp" line="37388"/>
+        <location filename="../src/MainWindow.cpp" line="37399"/>
+        <location filename="../src/MainWindow.cpp" line="37427"/>
+        <location filename="../src/MainWindow.cpp" line="37434"/>
+        <location filename="../src/MainWindow.cpp" line="37467"/>
+        <location filename="../src/MainWindow.cpp" line="37510"/>
+        <location filename="../src/MainWindow.cpp" line="37537"/>
+        <location filename="../src/MainWindow.cpp" line="37552"/>
+        <location filename="../src/MainWindow.cpp" line="37559"/>
+        <location filename="../src/MainWindow.cpp" line="37570"/>
         <source>Full Repair plan: %1</source>
         <translation>Full reparationsplan: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37663"/>
+        <location filename="../src/MainWindow.cpp" line="37380"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>Reparationspaketberoende i driftvärden eller valt reparationssystem efter den obligatoriska säkerhetspreflighten. Debian / Ubuntu använder APT; Arch använder en sandbox-preflighted full pacman-transaktion; Alpine använder apk fix med en simulering först. Detta kartlägger direkt till Inställningar → Repair brutna paketberoende.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37666"/>
+        <location filename="../src/MainWindow.cpp" line="37383"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora/RPM återställer saknade eller korrupta paketfiler via en simulerad dnf ominstallation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37669"/>
+        <location filename="../src/MainWindow.cpp" line="37386"/>
         <source>Repair Dependencies</source>
         <translation>Reparationsberoende</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37674"/>
+        <location filename="../src/MainWindow.cpp" line="37391"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Uppdatera Debian/Ubuntu APT-metadata i driftvärden eller valt reparationssystem utan att uppgradera installerade paket. Arch och Alpine vägrar medvetet en delvis metadatatransaktion; deras bevakade uppgradering uppdaterar själva paketindexet. Detta kartlägger direkt till Inställningar → Refresh paketmetadata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37677"/>
+        <location filename="../src/MainWindow.cpp" line="37394"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora använder dnf makecache som sitt fristående metadatastadium.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37680"/>
+        <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Refresh Metadata</source>
         <translation>Refresh Metadata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37708"/>
+        <location filename="../src/MainWindow.cpp" line="37425"/>
         <source>Simulate and Upgrade</source>
         <translation>Simulera och uppgradera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33354"/>
+        <location filename="../src/MainWindow.cpp" line="33071"/>
         <source>Rebuild DKMS</source>
         <translation>Ombyggd DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37748"/>
+        <location filename="../src/MainWindow.cpp" line="37465"/>
         <source>Restore Graphical Login</source>
         <translation>Återställ grafisk inloggning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37785"/>
+        <location filename="../src/MainWindow.cpp" line="37502"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>Ombygga initramfs-bilder för den löpande värden eller valda reparationssystemet först efter kartläggning och crypttab konsistenskontroller passerar. Hjälparen använder update-initramfs på Debian / Ubuntu, transaktionsspecifika mkinitcpio-försök på Arch och mkinitfs-försök på Alpine.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37791"/>
+        <location filename="../src/MainWindow.cpp" line="37508"/>
         <source>Rebuild Initramfs</source>
         <translation>Rebuild Initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37818"/>
+        <location filename="../src/MainWindow.cpp" line="37535"/>
         <source>Repair EFI / UKI</source>
         <translation>Reparation EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37823"/>
+        <location filename="../src/MainWindow.cpp" line="37540"/>
         <source>GRUB2 configuration</source>
         <translation>GRUB2 konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37827"/>
+        <location filename="../src/MainWindow.cpp" line="37544"/>
         <source>Regenerate GRUB2</source>
         <translation>Regenerera GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37830"/>
+        <location filename="../src/MainWindow.cpp" line="37547"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Regenerera körvärden eller det valda reparationssystemets GRUB-meny/konfiguration efter den obligatoriska säkerhetspreflighten. Debian / Ubuntu använder update-grub; Arch och Alpine använder grub-mkconfig med en isolerad provutgång, en ingångsbevarande vakt och en återgång när en tidigare meny inträde skulle gå förlorad. Detta installerar inte EFI loader filer; använd EFI / UKI bootloader när firmware loader själv behöver reparera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37832"/>
+        <location filename="../src/MainWindow.cpp" line="37549"/>
         <source>Regenerate GRUB</source>
         <translation>Regenerera GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37838"/>
+        <location filename="../src/MainWindow.cpp" line="37555"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>Regenerera den löpande värden eller valda reparationssystemets extlinux bootloader konfiguration efter obligatorisk säkerhetspreflight. Den upptäckta syslinux / extlinux backend använder uppdatering-extlinux med en post-bevarande vakt och en boot-artifact backup; befintliga startposter tappas aldrig. Detta regenererar konfigurationen bara och installerar inte startladdare filer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37840"/>
+        <location filename="../src/MainWindow.cpp" line="37557"/>
         <source>Regenerate extlinux</source>
         <translation>Regenerera extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37851"/>
+        <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Check File Systems</source>
         <translation>Kontrollera filsystem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37866"/>
+        <location filename="../src/MainWindow.cpp" line="37583"/>
         <source>Reconcile Boot Stack</source>
         <translation>Reconcile Boot Stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37868"/>
-        <location filename="../src/MainWindow.cpp" line="37876"/>
+        <location filename="../src/MainWindow.cpp" line="37585"/>
+        <location filename="../src/MainWindow.cpp" line="37593"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>Full reparationsplan: Manuell återställningsverktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37899"/>
+        <location filename="../src/MainWindow.cpp" line="37616"/>
         <source>Repair kernels</source>
         <translation>Repair kernels</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37903"/>
+        <location filename="../src/MainWindow.cpp" line="37620"/>
         <source>Unknown repair tool</source>
         <translation>Okänd reparation verktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37904"/>
+        <location filename="../src/MainWindow.cpp" line="37621"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>Inget reparationsarbete registreras för detta objekt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26857"/>
-        <location filename="../src/MainWindow.cpp" line="37905"/>
+        <location filename="../src/MainWindow.cpp" line="26634"/>
+        <location filename="../src/MainWindow.cpp" line="37622"/>
         <source>Unavailable</source>
         <translation>Otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37724"/>
+        <location filename="../src/MainWindow.cpp" line="37441"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>Gå en evidensdriven session för att reparera den grafiska inloggningen: återställ standardinloggningshanteraren (härledd från de installerade paketens bevis, aldrig en hårdkodad karta) eller byt till en annan hanterare bakom en bekräftelse som namnger bytet, varje steg omverifieras här. En förväntad diskupplåsningsprompt får sin konsolrutt reparerad så att den förblir synlig; hjälparen startar aldrig själv en grafisk session.</translation>
     </message>
@@ -16121,155 +16050,155 @@ Använd Starta om nu för att starta om omedelbart, eller Senare för att forts�
         <translation type="vanished">På openrc återställs löpnivålänken utan att starta chefen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37859"/>
+        <location filename="../src/MainWindow.cpp" line="37576"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>Stäm av roten med dess startartefakter efter en partiell uppdatering eller ögonblicksbild-återställning: validera mapper/crypttab, bygg om de installerade kärnornas initramfs-avbildningar, reparera starthanterarvägen och regenerera konfigurationen, varje steg omverifieras här; en EFI / UKI-reparation som redan körts i denna session återanvänds. Kärnor och orelaterade startposter raderas aldrig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37887"/>
+        <location filename="../src/MainWindow.cpp" line="37604"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>Gå igenom reparationen av saknade hemkataloger med de kriminaltekniska bevisen på skärmen: varje konto vars hemkatalog saknas återskapas från skelettmallen med korrekt ägarskap, eller återställs från en beprövad säkerhetskopieringskälla (en /home-ögonblicksbild eller ångra-punkten) när en sådan finns. Ingenting skapas eller kopieras förrän du bekräftar ändringen; en Boot Bitch-återställning som bevisats vara orsaken leder till /home-återställningen i stället för en blind återskapning.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37907"/>
+        <location filename="../src/MainWindow.cpp" line="37624"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Full reparation plan: otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37931"/>
+        <location filename="../src/MainWindow.cpp" line="37648"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Återanvändning: Bootloader-reparationen från denna session kommer att återanvändas (den dubbla bootloader rebuild och GRUB regenerering är hoppade).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38710"/>
+        <location filename="../src/MainWindow.cpp" line="38427"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>Detta steg är av som standard: välj det här för att inkludera det i Full Repair.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38787"/>
+        <location filename="../src/MainWindow.cpp" line="38504"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>Reparera brutna paketberoende (alla upptäckta pakethanterare)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38790"/>
+        <location filename="../src/MainWindow.cpp" line="38507"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>Uppgradera installerade paket (alla upptäckta pakethanterare)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38797"/>
+        <location filename="../src/MainWindow.cpp" line="38514"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>Reparera alpina paket (apk fix)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38800"/>
+        <location filename="../src/MainWindow.cpp" line="38517"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>Uppgradera Alpine-paket (apk-uppgradering)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38816"/>
+        <location filename="../src/MainWindow.cpp" line="38533"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>Repair Arch-paketberoende (full pacman-transaktion)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38819"/>
+        <location filename="../src/MainWindow.cpp" line="38536"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>Uppgradera Arch-paket (full pacman-transaktion)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38827"/>
+        <location filename="../src/MainWindow.cpp" line="38544"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>Reparera Fedora-paket (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38830"/>
+        <location filename="../src/MainWindow.cpp" line="38547"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>Refresh paket metadata (dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38833"/>
+        <location filename="../src/MainWindow.cpp" line="38550"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Uppgradera Fedora-paket (dnf-uppgradering)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38838"/>
+        <location filename="../src/MainWindow.cpp" line="38555"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Återställ upptäckt grafisk inloggningshanterare (OpenRC runlevel)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38846"/>
+        <location filename="../src/MainWindow.cpp" line="38563"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>Återställ upptäckt grafisk inloggningshanterare (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38855"/>
+        <location filename="../src/MainWindow.cpp" line="38572"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>Bygg initramfs (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38859"/>
+        <location filename="../src/MainWindow.cpp" line="38576"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>Bygg initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38864"/>
-        <location filename="../src/MainWindow.cpp" line="39632"/>
+        <location filename="../src/MainWindow.cpp" line="38581"/>
+        <location filename="../src/MainWindow.cpp" line="39349"/>
         <source>Regenerate extlinux configuration</source>
         <translation>Regenerera extlinux konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38885"/>
+        <location filename="../src/MainWindow.cpp" line="38602"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>Den löpande värden är skyddad och kan inte repareras från sig själv.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38889"/>
+        <location filename="../src/MainWindow.cpp" line="38606"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>Den valda Linux-roten är fortfarande LUKS-krypterad. Lås upp det först, uppdatera enheter, välj sedan det mappade filsystemet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38893"/>
+        <location filename="../src/MainWindow.cpp" line="38610"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>Inget monterbart Linux-rotfilsystem har identifierats på det valda målet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38904"/>
+        <location filename="../src/MainWindow.cpp" line="38621"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>pkexec/Polkit krävs för att tillåta reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38924"/>
+        <location filename="../src/MainWindow.cpp" line="38641"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>Den löpande värddisken och rotkomponenten kunde inte lösas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38931"/>
+        <location filename="../src/MainWindow.cpp" line="38648"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>Den valda värdidentiteten är inte längre markerad som det skyddade körsystemet. Förfriska enheter innan du retrying.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38941"/>
+        <location filename="../src/MainWindow.cpp" line="38658"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec/Polkit krävs för att godkänna värdunderhåll.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38946"/>
+        <location filename="../src/MainWindow.cpp" line="38663"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>Running värd är redo för explicit bevakat underhåll.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38954"/>
+        <location filename="../src/MainWindow.cpp" line="38671"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>Välj värdunderhåll på det skyddade körkortet först.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38964"/>
+        <location filename="../src/MainWindow.cpp" line="38681"/>
         <source>Confirm changes to the running host</source>
         <translation>Bekräfta ändringar i den löpande värden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38965"/>
+        <location filename="../src/MainWindow.cpp" line="38682"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -16286,12 +16215,12 @@ Följande bevakade ändringar kommer att löpa infödd på det aktiva systemet:
 Hjälparen kontrollerar självständigt att den valda disken backar /, /boot och /boot/efi, och tillämpar samma paket, mapper, EFI/NVRAM och GRUB bevarandeskydd som används för reparationsmål.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38973"/>
+        <location filename="../src/MainWindow.cpp" line="38690"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>Bekräfta ändringar i det valda reparationssystemet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38974"/>
+        <location filename="../src/MainWindow.cpp" line="38691"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -16308,178 +16237,178 @@ Följande ändringar av målsystemet kommer att löpa:
 Den löpande värden är självständigt kontrolleras och vägras av den privilegierade hjälparen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38971"/>
-        <location filename="../src/MainWindow.cpp" line="38980"/>
+        <location filename="../src/MainWindow.cpp" line="38688"/>
+        <location filename="../src/MainWindow.cpp" line="38697"/>
         <source>Run Repair</source>
         <translation>Kör reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38998"/>
+        <location filename="../src/MainWindow.cpp" line="38715"/>
         <source>Repair unavailable</source>
         <translation>Reparation otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39406"/>
+        <location filename="../src/MainWindow.cpp" line="39123"/>
         <source>%1 failed</source>
         <translation>%1 misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39406"/>
+        <location filename="../src/MainWindow.cpp" line="39123"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>Reparationsåtgärderna misslyckades. Granska den fångade hjälparutgången i Logs för det misslyckade stadiet och dess anledning.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39526"/>
+        <location filename="../src/MainWindow.cpp" line="39243"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>En filsystemkontroll och reparation körs redan. Vänta på att det ska avslutas innan du startar en annan reparation; denna begäran var inte köad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39530"/>
+        <location filename="../src/MainWindow.cpp" line="39247"/>
         <source>File system repair in progress</source>
         <translation>Filsystem reparation pågående</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39548"/>
-        <location filename="../src/MainWindow.cpp" line="39914"/>
+        <location filename="../src/MainWindow.cpp" line="39265"/>
+        <location filename="../src/MainWindow.cpp" line="39631"/>
         <source>Repair diagnostics required</source>
         <translation>Reparationsdiagnostik krävs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13865"/>
-        <location filename="../src/MainWindow.cpp" line="39552"/>
-        <location filename="../src/MainWindow.cpp" line="39705"/>
+        <location filename="../src/MainWindow.cpp" line="13844"/>
+        <location filename="../src/MainWindow.cpp" line="39269"/>
+        <location filename="../src/MainWindow.cpp" line="39422"/>
         <source>Repair tool unavailable</source>
         <translation>Reparationsverktyg otillgängligt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8827"/>
+        <location filename="../src/MainWindow.cpp" line="8817"/>
         <source>Device: %1 · File system: %2 · Mount: %3 · Check tool: %4</source>
         <translation>Enhet: %1 · Filsystem: %2 · Mount: %3 · Kontrollverktyg: %4</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9815"/>
-        <location filename="../src/MainWindow.cpp" line="15667"/>
+        <location filename="../src/MainWindow.cpp" line="9794"/>
+        <location filename="../src/MainWindow.cpp" line="15640"/>
         <source>Host Maintenance — run guarded repair stages against the running system.</source>
         <translation>Värd Underhåll - kör bevakade reparationssteg mot körsystemet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9842"/>
+        <location filename="../src/MainWindow.cpp" line="9821"/>
         <source>Click a column header to sort by it; click again to reverse the order.</source>
         <translation>Klicka på en kolumnrubrik för att sortera efter det; klicka igen för att vända ordern.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9933"/>
+        <location filename="../src/MainWindow.cpp" line="9912"/>
         <source>Establish the privileged helper session for the current scope now.</source>
         <translation>Etablera den privilegierade hjälparsessionen för nuvarande omfattning nu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10235"/>
-        <location filename="../src/MainWindow.cpp" line="27693"/>
+        <location filename="../src/MainWindow.cpp" line="10214"/>
+        <location filename="../src/MainWindow.cpp" line="27470"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
         <translation>Kör den valda lättläst diagnostik för det aktuella omfattningen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11276"/>
+        <location filename="../src/MainWindow.cpp" line="11255"/>
         <source>This entry is the current GRUB legacy default.</source>
         <translation>Denna post är den nuvarande GRUB-arvsstandarden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12532"/>
+        <location filename="../src/MainWindow.cpp" line="12511"/>
         <source>No boot menu configuration was found on this drive. The system may have no GRUB, extlinux/syslinux or GRUB legacy boot menu, or its configuration lives elsewhere.</source>
         <translation>Ingen meny konfiguration hittades på denna enhet. Systemet kan inte ha någon GRUB, extlinux / syslinux eller GRUB äldreboot meny, eller dess konfiguration bor någon annanstans.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15494"/>
+        <location filename="../src/MainWindow.cpp" line="15467"/>
         <source>Inspect this partition/volume. %1</source>
         <translation>Inspektera denna partition/volym. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15499"/>
+        <location filename="../src/MainWindow.cpp" line="15472"/>
         <source>Select this physical drive as the repair target. %1</source>
         <translation>Välj denna fysiska enhet som reparationsmålet. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15812"/>
+        <location filename="../src/MainWindow.cpp" line="15785"/>
         <source>Exit Host Maintenance — return to ordinary repair-target mode.</source>
         <translation>Exit Host Maintenance - återgå till vanliga reparationsmålläge.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16155"/>
+        <location filename="../src/MainWindow.cpp" line="16128"/>
         <source>Unlock %1 via cryptsetup through the privileged helper; the passphrase is never logged.</source>
         <translation>Lås upp %1 via cryptsetup genom den privilegierade hjälparen; passfrasen är aldrig inloggad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16158"/>
+        <location filename="../src/MainWindow.cpp" line="16131"/>
         <source>An unlocked Linux filesystem is already visible; Boot Bitch reuses the existing mapper.</source>
         <translation>Ett låst Linux-filsystem är redan synligt; Boot Bitch återanvänder den befintliga mappen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19899"/>
+        <location filename="../src/MainWindow.cpp" line="19872"/>
         <source>Running host selected for guarded maintenance: %1 · Root component: %2</source>
         <translation>Running värd vald för bevakat underhåll: %1 · Root komponent: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19906"/>
+        <location filename="../src/MainWindow.cpp" line="19879"/>
         <source> · Automatically detected system component: %1</source>
         <translation>Automatiskt upptäckt systemkomponent: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19928"/>
+        <location filename="../src/MainWindow.cpp" line="19901"/>
         <source>Running host selected for the Host Shell: %1 · Root component: %2</source>
         <translation>Running värd vald för värd Shell: %1 · Root komponent: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19956"/>
+        <location filename="../src/MainWindow.cpp" line="19929"/>
         <source>Row selection is inspection only; press Select Target to commit a repair drive.</source>
         <translation>Row val är inspektion endast; tryck på Välj mål för att begå en reparationsenhet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19957"/>
+        <location filename="../src/MainWindow.cpp" line="19930"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
         <translation>Kommitterat reparationsmål: Repair, Diagnostics, Snapshots och File Copy riktar sig till Select Target väljer en annan. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27814"/>
+        <location filename="../src/MainWindow.cpp" line="27591"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
         <translation>Cached %1 resultat; Använd Re-run för färsk data.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31695"/>
+        <location filename="../src/MainWindow.cpp" line="31409"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Diagnostik inställd av användaren; det partiella resultatet kasserades och cachade bevis för denna omfattning ogiltigförklarades. Kör diagnostiken igen innan någon reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31699"/>
+        <location filename="../src/MainWindow.cpp" line="31413"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and this diagnostic&apos;s cached section was invalidated. Run it again before any repair.</source>
         <translation>Diagnostik inställd av användaren; det partiella resultatet kasserades och denna diagnostik cachade sektion ogiltigförklarades. Kör det igen innan någon reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37688"/>
+        <location filename="../src/MainWindow.cpp" line="37405"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>Simulera pakettransaktionen först, inspektera föreslagna borttagningar, sedan tillämpa en säker uppgradering.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37691"/>
+        <location filename="../src/MainWindow.cpp" line="37408"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Debian/Ubuntu väljer ett apt-läge (uppgradering eller full uppgradering) utifrån simuleringsåterkopplingen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37694"/>
+        <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>Den upptäckta apk backend kör sin egen bevakad uppgradering transaktion också.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37698"/>
+        <location filename="../src/MainWindow.cpp" line="37415"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Arch kör en fullständig pacman-transaktion efter den sandboxade nedladdnings­förkontrollen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37701"/>
+        <location filename="../src/MainWindow.cpp" line="37418"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Alpine driver en bevakad apk uppgradera transaktion efter simuleringen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37704"/>
+        <location filename="../src/MainWindow.cpp" line="37421"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora driver en bevakad dnf uppgraderingstransaktion efter en borttagning-och nedgraderingsfri, signaturkontrollerad simulering.</translation>
     </message>
@@ -16492,13 +16421,13 @@ Den löpande värden är självständigt kontrolleras och vägras av den privile
         <translation type="vanished">Den upptäckta backend är GDM3; dess konfiguration bor i /etc/gdm3/daemon.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37734"/>
-        <location filename="../src/MainWindow.cpp" line="37814"/>
+        <location filename="../src/MainWindow.cpp" line="37451"/>
+        <location filename="../src/MainWindow.cpp" line="37531"/>
         <source>The detected backend is %1.</source>
         <translation>Den upptäckta backend är %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37788"/>
+        <location filename="../src/MainWindow.cpp" line="37505"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>Den upptäckta dracut backend par varje installerade kernel med sin / start vmlinuz och initramfs bild, verifierar en försök bygga med lsinitrd, och backar upp varje bild så en misslyckad verifiering återställer den.</translation>
     </message>
@@ -16527,236 +16456,236 @@ Den löpande värden är självständigt kontrolleras och vägras av den privile
         <translation type="vanished">På ett Fedora BIOS-mål validerar detta mapper/crypttab, bygger om dracut-initramfs-avbildningarna och regenererar GRUB2-konfigurationen (endast konfiguration; den skyddade ominstallationen av starthanteraren stannar i GRUB-steget).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38705"/>
+        <location filename="../src/MainWindow.cpp" line="38422"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>Inga cachade kapacitetsbevis ännu; ditt sparade urval hålls och återkontrolleras efter diagnostik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39557"/>
+        <location filename="../src/MainWindow.cpp" line="39274"/>
         <source>Validate running host</source>
         <translation>Validate running värd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39562"/>
+        <location filename="../src/MainWindow.cpp" line="39279"/>
         <source>Validate repair target</source>
         <translation>Validera reparationsmål</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39576"/>
-        <location filename="../src/MainWindow.cpp" line="39921"/>
-        <location filename="../src/MainWindow.cpp" line="40335"/>
+        <location filename="../src/MainWindow.cpp" line="39293"/>
+        <location filename="../src/MainWindow.cpp" line="39638"/>
+        <location filename="../src/MainWindow.cpp" line="40052"/>
         <source>running host</source>
         <translation>running host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39577"/>
-        <location filename="../src/MainWindow.cpp" line="39922"/>
-        <location filename="../src/MainWindow.cpp" line="40336"/>
+        <location filename="../src/MainWindow.cpp" line="39294"/>
+        <location filename="../src/MainWindow.cpp" line="39639"/>
+        <location filename="../src/MainWindow.cpp" line="40053"/>
         <source>selected repair system</source>
         <translation>valt reparationssystem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39581"/>
+        <location filename="../src/MainWindow.cpp" line="39298"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>Fullständig avbruten paketkonfiguration i %1 med dpkg -konfigurera -a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39585"/>
+        <location filename="../src/MainWindow.cpp" line="39302"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>Reparera brutna APT-paketberoende i %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39589"/>
+        <location filename="../src/MainWindow.cpp" line="39306"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>Uppdatera APT-paketmetadata i %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39593"/>
+        <location filename="../src/MainWindow.cpp" line="39310"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>Kör distributionsspecifika transaktionspreflight, välj sedan en säker uppgradering för %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39615"/>
+        <location filename="../src/MainWindow.cpp" line="39332"/>
         <source>Rebuild initramfs</source>
         <translation>Bygg initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39617"/>
+        <location filename="../src/MainWindow.cpp" line="39334"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Trial-build och bygg sedan om alla initramfs-bilder för %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39619"/>
+        <location filename="../src/MainWindow.cpp" line="39336"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>Repair EFI / UKI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39623"/>
-        <location filename="../src/MainWindow.cpp" line="39647"/>
+        <location filename="../src/MainWindow.cpp" line="39340"/>
+        <location filename="../src/MainWindow.cpp" line="39364"/>
         <source>detected bootloader</source>
         <translation>upptäckt bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39625"/>
+        <location filename="../src/MainWindow.cpp" line="39342"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>Reparera %1 %2 startväg genom sin bevakade installatör eller leverantörsbyggare, bevara alla andra start inmatning</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39626"/>
+        <location filename="../src/MainWindow.cpp" line="39343"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Återställ en verifierad standardladdareinmatning när den skyddade installatören bara skrev filer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4663"/>
-        <location filename="../src/MainWindow.cpp" line="39628"/>
+        <location filename="../src/MainWindow.cpp" line="4653"/>
+        <location filename="../src/MainWindow.cpp" line="39345"/>
         <source>Regenerate GRUB configuration</source>
         <translation>Regenerera GRUB konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31632"/>
-        <location filename="../src/MainWindow.cpp" line="31640"/>
+        <location filename="../src/MainWindow.cpp" line="31346"/>
+        <location filename="../src/MainWindow.cpp" line="31354"/>
         <source>Running %1 diagnostic: %2</source>
         <translation>Kör %1 diagnostik: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32148"/>
+        <location filename="../src/MainWindow.cpp" line="31864"/>
         <source>Regenerating Host diagnostics automatically</source>
         <translation>Regenerera värddiagnostik automatiskt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32149"/>
+        <location filename="../src/MainWindow.cpp" line="31865"/>
         <source>Regenerating Target diagnostics automatically</source>
         <translation>Regenerera Target diagnostics automatiskt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32151"/>
+        <location filename="../src/MainWindow.cpp" line="31867"/>
         <source>Running all Host diagnostics</source>
         <translation>Kör alla värddiagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32152"/>
+        <location filename="../src/MainWindow.cpp" line="31868"/>
         <source>Running all Target diagnostics</source>
         <translation>Kör alla Target diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31299"/>
-        <location filename="../src/MainWindow.cpp" line="32696"/>
+        <location filename="../src/MainWindow.cpp" line="31019"/>
+        <location filename="../src/MainWindow.cpp" line="32413"/>
         <source>Regenerating Host diagnostics</source>
         <translation>Regenerera värddiagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26637"/>
+        <location filename="../src/MainWindow.cpp" line="26414"/>
         <source>No</source>
         <translation>Nej</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31298"/>
-        <location filename="../src/MainWindow.cpp" line="32697"/>
+        <location filename="../src/MainWindow.cpp" line="31018"/>
+        <location filename="../src/MainWindow.cpp" line="32414"/>
         <source>Regenerating Target diagnostics</source>
         <translation>Regenerera Target diagnostik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31927"/>
+        <location filename="../src/MainWindow.cpp" line="31643"/>
         <source>Write</source>
         <translation>Skriv</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32447"/>
+        <location filename="../src/MainWindow.cpp" line="32164"/>
         <source>automatic diagnostics regeneration enabled</source>
         <translation>Automatisk diagnostik regenerering aktiverad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32450"/>
+        <location filename="../src/MainWindow.cpp" line="32167"/>
         <source>running-host maintenance deselected</source>
         <translation>running-host underhåll avmarkerat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32453"/>
+        <location filename="../src/MainWindow.cpp" line="32170"/>
         <source>running-host maintenance selected</source>
         <translation>running-host underhåll valt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32456"/>
+        <location filename="../src/MainWindow.cpp" line="32173"/>
         <source>running-host default boot entry changed</source>
         <translation>running-host default boot ingång ändras</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32459"/>
+        <location filename="../src/MainWindow.cpp" line="32176"/>
         <source>repair target selection changed</source>
         <translation>Reparationsmålsval ändrat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32462"/>
+        <location filename="../src/MainWindow.cpp" line="32179"/>
         <source>diagnostic cancelled by the user</source>
         <translation>diagnostiskt inställt av användaren</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32465"/>
+        <location filename="../src/MainWindow.cpp" line="32182"/>
         <source>snapshot rollback completed</source>
         <translation>Snapshot Rollback slutförd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32468"/>
+        <location filename="../src/MainWindow.cpp" line="32185"/>
         <source>snapshot rollback failed</source>
         <translation>Snapshot rollback misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32471"/>
+        <location filename="../src/MainWindow.cpp" line="32188"/>
         <source>target diagnostic identity changed</source>
         <translation>måldiagnostisk identitet förändrad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32474"/>
+        <location filename="../src/MainWindow.cpp" line="32191"/>
         <source>target configuration edited</source>
         <translation>målkonfiguration redigerad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32477"/>
+        <location filename="../src/MainWindow.cpp" line="32194"/>
         <source>administrator authorization became active</source>
         <translation>administratörstillstånd blev aktivt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32480"/>
+        <location filename="../src/MainWindow.cpp" line="32197"/>
         <source>Full Repair plan completed</source>
         <translation>Full Repair plan färdigställd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32483"/>
+        <location filename="../src/MainWindow.cpp" line="32200"/>
         <source>a package install that made no package changes (capability evidence re-probe)</source>
         <translation>En paketinstallation som inte gjorde några paketändringar (kapacitetsbevis re-probe)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33943"/>
+        <location filename="../src/MainWindow.cpp" line="33660"/>
         <source>ERROR: cannot read the session log %1</source>
         <translation>ERROR: kan inte läsa sessionsloggen %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34043"/>
+        <location filename="../src/MainWindow.cpp" line="33760"/>
         <source>The selected log entry is not a valid session log; the note was not written.</source>
         <translation>Den valda loginmatningen är inte en giltig sessionslogg; noten skrevs inte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34068"/>
+        <location filename="../src/MainWindow.cpp" line="33785"/>
         <source>This note will be appended to the selected session log %1.</source>
         <translation>Denna anmärkning kommer att läggas till den valda sessionsloggen %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34077"/>
+        <location filename="../src/MainWindow.cpp" line="33794"/>
         <source>Enter the note text</source>
         <translation>Ange nottexten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34118"/>
+        <location filename="../src/MainWindow.cpp" line="33835"/>
         <source>The selected session log %1 is not writable; the note was not added.</source>
         <translation>Den valda sessionsloggen %1 är inte skrivbar; noten lades inte till.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34128"/>
+        <location filename="../src/MainWindow.cpp" line="33845"/>
         <source>NOTE appended to prior session log %1: %2</source>
         <translation>Observera att föregående session log %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34221"/>
+        <location filename="../src/MainWindow.cpp" line="33938"/>
         <source>Unable to delete %1.
 
 %2</source>
@@ -16765,22 +16694,22 @@ Den löpande värden är självständigt kontrolleras och vägras av den privile
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34311"/>
+        <location filename="../src/MainWindow.cpp" line="34028"/>
         <source>Session log retention</source>
         <translation>Kvarhållning av sessionsloggar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37043"/>
+        <location filename="../src/MainWindow.cpp" line="36760"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
         <translation>Inga fullständiga reparationssteg valda - använd Konfigurationsplan eller Inställningar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37093"/>
+        <location filename="../src/MainWindow.cpp" line="36810"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
         <translation>Inga reparationssteg väljs. Använd konfigurationsplan för att välja stegen Full Repair kommer att köras.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37376"/>
+        <location filename="../src/MainWindow.cpp" line="37093"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
         <translation>Repository senaste kärna: %1 (nyare än den installerade nyaste; %2).</translation>
     </message>
@@ -16789,12 +16718,12 @@ Den löpande värden är självständigt kontrolleras och vägras av den privile
         <translation type="vanished">På openrc återställs runlevel-länken.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37768"/>
+        <location filename="../src/MainWindow.cpp" line="37485"/>
         <source>Repair input devices</source>
         <translation>Repair input enheter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37780"/>
+        <location filename="../src/MainWindow.cpp" line="37497"/>
         <source>Repair network</source>
         <translation>Reparationsnätverk</translation>
     </message>
@@ -16803,53 +16732,53 @@ Den löpande värden är självständigt kontrolleras och vägras av den privile
         <translation type="vanished">En misslyckad installation återställer ESP-backupen; avkodade poster håller sin distribution / leverantörsmärkning och enhetsmodell, och orelaterade poster på andra diskar tas aldrig bort.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37824"/>
+        <location filename="../src/MainWindow.cpp" line="37541"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Regenerera den löpande värden eller valda reparationssystemets GRUB2-konfiguration (grub2-mkconfig-no-grubenv-update, /boot/grub2/grub.cfg med BLS-posterna bevarade) efter den obligatoriska säkerhetsförskottet, med hjälp av en post-bevarande vakt och en återgång så ingen meny eller BLS-post går förlorad. När den lätta boot-code probe hittar MBR eller BIOS boot partition bruten, samma scen utför en bevakad grub2-install -target=i386-pc boot-code ominstallera med backup och rollback; det skriver aldrig firmware NVRAM eller ominstallerar EFI loader filer - använd EFI / UKI bootloader när firmware loader själv behöver reparera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37895"/>
+        <location filename="../src/MainWindow.cpp" line="37612"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>Granska den installerade kärninventeringen och välj en konkret kärnreparationsåtgärd: ta bort den äldsta / övervakade eller nyaste kärnan, ta bort föräldralösa rubriker / komponenter / byggstöd, installera saknade rubriker, installera om en ofullständig kärna eller installera repository-senaste kärnan. Ingenting tas bort eller ändras tills du väljer en handling och bekräftar den. Den löpande kärnan är alltid skyddad, och de återstående kärnornas initramfs bilder och bootloader konfigurationen regenereras efter en borttagning.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38011"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>Välj en GPU-förare reparation åtgärd från bevisen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38013"/>
+        <location filename="../src/MainWindow.cpp" line="37730"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>Välj en input enhet reparation åtgärd från bevisen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38015"/>
+        <location filename="../src/MainWindow.cpp" line="37732"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>Välj en nätverksreparationsåtgärd från bevisen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39066"/>
+        <location filename="../src/MainWindow.cpp" line="38783"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>Börja privilegierad åtgärd: %1 på %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39096"/>
+        <location filename="../src/MainWindow.cpp" line="38813"/>
         <source>Running Host repair: %1…</source>
         <translation>Running värd reparation: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39097"/>
+        <location filename="../src/MainWindow.cpp" line="38814"/>
         <source>Running Target repair: %1…</source>
         <translation>Running Target Reparation: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17984"/>
+        <location filename="../src/MainWindow.cpp" line="17957"/>
         <source>a stage reported a change before the stop; its changes may already be applied</source>
         <translation>ett stadium rapporterade en förändring före stoppet; dess förändringar kan redan tillämpas</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17985"/>
-        <location filename="../src/MainWindow.cpp" line="17992"/>
+        <location filename="../src/MainWindow.cpp" line="17958"/>
+        <location filename="../src/MainWindow.cpp" line="17965"/>
         <source>no changes were made</source>
         <translation>Inga ändringar gjordes</translation>
     </message>
@@ -16862,94 +16791,94 @@ The previous root was retained as a timestamped rollback undo point and the boot
 Den tidigare roten behölls som en tidsstämplad rollback undo-punkt och startstacken passerade försoning. Den främjade roten träder i kraft när reparationsmålet nästa stövlar - startar om målet normalt när det är klart (återställningsvärden startar aldrig om det).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23545"/>
-        <location filename="../src/MainWindow.cpp" line="23550"/>
-        <location filename="../src/MainWindow.cpp" line="23596"/>
+        <location filename="../src/MainWindow.cpp" line="23400"/>
+        <location filename="../src/MainWindow.cpp" line="23405"/>
+        <location filename="../src/MainWindow.cpp" line="23451"/>
         <source>Snapshot deletion unavailable</source>
         <translation>Snapshot borttagning otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23597"/>
+        <location filename="../src/MainWindow.cpp" line="23452"/>
         <source>Select one or more snapshots first; rollback undo points cannot be deleted.</source>
         <translation>Välj en eller flera ögonblicksbilder först; återgångspunkter kan inte raderas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23624"/>
+        <location filename="../src/MainWindow.cpp" line="23479"/>
         <source>Deleting running-host snapshots</source>
         <translation>Radera running-host snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23627"/>
+        <location filename="../src/MainWindow.cpp" line="23482"/>
         <source>Deleting snapshots</source>
         <translation>Ta bort snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23641"/>
+        <location filename="../src/MainWindow.cpp" line="23496"/>
         <source>Deleting %1 running-host Btrfs snapshot(s): %2.</source>
         <translation>Radera %1 spring-host btrfs snapshot(s): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23646"/>
+        <location filename="../src/MainWindow.cpp" line="23501"/>
         <source>Deleting %1 Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>Ta bort %1 btrfs snapshot(s) för reparationsmålet: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23652"/>
+        <location filename="../src/MainWindow.cpp" line="23507"/>
         <source>Delete running-host Btrfs snapshots</source>
         <translation>Radera running-host btrfs snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23655"/>
+        <location filename="../src/MainWindow.cpp" line="23510"/>
         <source>Delete Btrfs snapshots</source>
         <translation>Ta bort btrfs snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23706"/>
+        <location filename="../src/MainWindow.cpp" line="23561"/>
         <source>%1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23710"/>
+        <location filename="../src/MainWindow.cpp" line="23565"/>
         <source>Deleted: %1 · Already gone: %2 · Failed: %3</source>
         <translation>Raderad: %1 · Redan borta: %2 · Misslyckad: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23732"/>
+        <location filename="../src/MainWindow.cpp" line="23587"/>
         <source>The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>Den snapshot deletion färdig (%1); snapshot inventeringen laddas om i bakgrunden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23760"/>
+        <location filename="../src/MainWindow.cpp" line="23615"/>
         <source>The snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Den snapshot raderingen avböjdes vid bekräftelsen snabb; ingenting ändrades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23770"/>
+        <location filename="../src/MainWindow.cpp" line="23625"/>
         <source>Failed: %1</source>
         <translation>Misslyckades: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23788"/>
+        <location filename="../src/MainWindow.cpp" line="23643"/>
         <source>The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>Snapshot radering delvis klar: %1. Granska per-id resultat i Snapshots detaljer pane och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23790"/>
+        <location filename="../src/MainWindow.cpp" line="23645"/>
         <source>Snapshot deletion partially completed: %1</source>
         <translation>Snapshot radering delvis slutförd: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23852"/>
+        <location filename="../src/MainWindow.cpp" line="23707"/>
         <source>The snapshot deletion failed.</source>
         <translation>Den snapshot raderingen misslyckades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23854"/>
+        <location filename="../src/MainWindow.cpp" line="23709"/>
         <source>Snapshot deletion failed</source>
         <translation>Snapshot borttagning misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24431"/>
+        <location filename="../src/MainWindow.cpp" line="24241"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Förberedd rollback redan omvänd - den löpande roten är btrfs standard roten igen, så ingenting väntar. Avbryt klargör denna stale påminnelse.</translation>
     </message>
@@ -16958,28 +16887,28 @@ Den tidigare roten behölls som en tidsstämplad rollback undo-punkt och startst
         <translation type="vanished">Home snapshot rollback förberedd - den rullade ryggen /home snapshot träder i kraft vid nästa omstart (den tidigare /home subvolume hålls som en undo punkt).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24654"/>
+        <location filename="../src/MainWindow.cpp" line="24456"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
         <translation>Home snapshot rollback förberedd - reparationsmålet kommer att starta hem snapshot %1 som /home vid sin nästa start (den tidigare /home subvolume hålls som en undo punkt).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24941"/>
+        <location filename="../src/MainWindow.cpp" line="24736"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>Den förberedda running-host rollbacken var redan avförberedd: den löpande roten är btrfs-standardroten igen. Ingenting ändrades och den stale omstart påminnelsen rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24943"/>
+        <location filename="../src/MainWindow.cpp" line="24738"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
         <translation>Förberedd running-host rollback var redan avförberedd; den stale omstart påminnelsen rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24944"/>
-        <location filename="../src/MainWindow.cpp" line="25131"/>
+        <location filename="../src/MainWindow.cpp" line="24739"/>
+        <location filename="../src/MainWindow.cpp" line="24926"/>
         <source>Staged rollback already un-staged</source>
         <translation>Förberedd rollback redan avförberedd</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24945"/>
+        <location filename="../src/MainWindow.cpp" line="24740"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
@@ -16988,12 +16917,12 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
 Ingenting var pågående och ingenting ändrades. Stale reboot påminnelse och dess banner rensades.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24971"/>
+        <location filename="../src/MainWindow.cpp" line="24766"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
         <translation>Hjälparen fann ingen resolvable förberedd running-host rollback; stale reboot påminnelse och dess banner rensades. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24974"/>
+        <location filename="../src/MainWindow.cpp" line="24769"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
@@ -17002,12 +16931,12 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 Ingenting ändrades, och den förföljda omstartade påminnelsen och dess banner rensades. Granska Snapshots utgång och Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37371"/>
+        <location filename="../src/MainWindow.cpp" line="37088"/>
         <source>Kernel build compiler: %1.</source>
         <translation>Kernel bygga kompilator: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37413"/>
+        <location filename="../src/MainWindow.cpp" line="37130"/>
         <source>%1 (headers not installable: %2)</source>
         <translation>%1 (huvuden installeras inte: %2)</translation>
     </message>
@@ -17020,12 +16949,12 @@ Ingenting ändrades, och den förföljda omstartade påminnelsen och dess banner
         <translation type="vanished">Med openrc återställer genomgången chefens standardsymlink utan att starta den.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37871"/>
+        <location filename="../src/MainWindow.cpp" line="37588"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>Lägg till boot-bitch Num Lock-modulen till den upptäckta initramfs och bygg om initrd-bilden (er), så Num Lock är på från den tidigaste startpunkten: drive-decryption prompt (där man finns), sedan den grafiska inloggningen och konsolinloggningen ärver staten. Förändringen träder i kraft vid nästa start; skrivbordets egen Num Lock-inställning ändras aldrig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37874"/>
+        <location filename="../src/MainWindow.cpp" line="37591"/>
         <source>Enable Num Lock</source>
         <translation>Aktivera Num Lock</translation>
     </message>
@@ -17034,310 +16963,310 @@ Ingenting ändrades, och den förföljda omstartade påminnelsen och dess banner
         <translation type="vanished">Gå igenom reparationen av saknade hemkataloger med de kriminaltekniska bevisen på skärmen: varje konto vars hemkatalog saknas återskapas från skelettmallen med korrekt ägarskap, eller återställs från en beprövad säkerhetskopieringskälla (en /home-ögonblicksbild eller ångra-punkten) när en sådan finns. Ingenting skapas eller kopieras förrän du bekräftar den exakta ändringen; en Boot Bitch-återställning som bevisats vara orsaken leder till /home-återställningen i stället för en blind återskapning.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39166"/>
+        <location filename="../src/MainWindow.cpp" line="38883"/>
         <source>Repair output</source>
         <translation>Reparationsutdata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39423"/>
+        <location filename="../src/MainWindow.cpp" line="39140"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>File Copy gjorde ingen diagnostisk-relevant filsystemändring; cachade diagnostik förbli användbar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39528"/>
+        <location filename="../src/MainWindow.cpp" line="39245"/>
         <source>%1 refused: %2</source>
         <translation>%1 vägrade: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39597"/>
+        <location filename="../src/MainWindow.cpp" line="39314"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>Rebuild out-of-tree kernel moduler i %1 med detekterade %2 byggsystem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39630"/>
+        <location filename="../src/MainWindow.cpp" line="39347"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>Trial-generera och sedan regenerera %1 GRUB-konfigurationen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39634"/>
+        <location filename="../src/MainWindow.cpp" line="39351"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>Regenerera %1 extlinux bootloader konfiguration med en post-bevarande vakt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39636"/>
+        <location filename="../src/MainWindow.cpp" line="39353"/>
         <source>Reconcile boot stack</source>
         <translation>Reconcile Boot Stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39649"/>
+        <location filename="../src/MainWindow.cpp" line="39366"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>Validate mapper/crypttab mot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39650"/>
+        <location filename="../src/MainWindow.cpp" line="39367"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>Trial-build och rebuild initramfs för installerade kärnor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39651"/>
+        <location filename="../src/MainWindow.cpp" line="39368"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>Reparera den upptäckta %1 startvägen, ta bort endast dubbla standarddestinationer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39652"/>
+        <location filename="../src/MainWindow.cpp" line="39369"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Regenerera den upptäckta bootloader konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39654"/>
+        <location filename="../src/MainWindow.cpp" line="39371"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Återanvänd bootloader reparation redan klar för denna %1: hoppa över dubbla bootloader rebuild och GRUB regenerering</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39701"/>
+        <location filename="../src/MainWindow.cpp" line="39418"/>
         <source>Enable Num Lock early boot</source>
         <translation>Aktivera Num Lock tidigt boot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39705"/>
+        <location filename="../src/MainWindow.cpp" line="39422"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>Inget reparationsarbete registreras för det valda verktyget.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39712"/>
+        <location filename="../src/MainWindow.cpp" line="39429"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>Använda cached lätt diagnostiska bevis för %1 (%2 byte).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39716"/>
-        <location filename="../src/MainWindow.cpp" line="39943"/>
+        <location filename="../src/MainWindow.cpp" line="39433"/>
+        <location filename="../src/MainWindow.cpp" line="39660"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>Läs-bara diagnostik färdig; granska hela bevisen i Loggar innan du bekräftar reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39766"/>
+        <location filename="../src/MainWindow.cpp" line="39483"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>GPU-förarens reparation vägrade: kör %1-diagnostiken först (ingen cachad GPU-bevis).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39768"/>
+        <location filename="../src/MainWindow.cpp" line="39485"/>
         <source>GPU driver repair unavailable</source>
         <translation>GPU-förare reparation otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39768"/>
+        <location filename="../src/MainWindow.cpp" line="39485"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>Kör %1-diagnostiken innan du startar GPU-förare reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39797"/>
+        <location filename="../src/MainWindow.cpp" line="39514"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>Input-enhetsreparation vägrade: kör %1-diagnostiken först (ingen cachad input-bevis).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39799"/>
+        <location filename="../src/MainWindow.cpp" line="39516"/>
         <source>Input device repair unavailable</source>
         <translation>Inmatningsenhet reparation otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39799"/>
+        <location filename="../src/MainWindow.cpp" line="39516"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>Kör %1-diagnostiken innan du startar ingångsenheten reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39820"/>
+        <location filename="../src/MainWindow.cpp" line="39537"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>Nätverksreparation vägrade: kör %1 diagnostik först (ingen cachad nätverksbevis).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39822"/>
+        <location filename="../src/MainWindow.cpp" line="39539"/>
         <source>Network repair unavailable</source>
         <translation>Nätverksreparation otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39822"/>
+        <location filename="../src/MainWindow.cpp" line="39539"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>Kör %1-diagnostiken innan du startar nätverksreparationen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39847"/>
+        <location filename="../src/MainWindow.cpp" line="39564"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>Grafisk inloggningsreparation vägrade: kör %1 diagnostik först (ingen cachad display bevis).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39849"/>
+        <location filename="../src/MainWindow.cpp" line="39566"/>
         <source>Graphical login repair unavailable</source>
         <translation>Grafisk inloggning reparation otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39849"/>
+        <location filename="../src/MainWindow.cpp" line="39566"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>Kör %1-diagnostiken innan du börjar den grafiska inloggningsreparationen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39924"/>
+        <location filename="../src/MainWindow.cpp" line="39641"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>Kör det lätta filsystemet kontroll, sedan reparera de valda enheterna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39926"/>
+        <location filename="../src/MainWindow.cpp" line="39643"/>
         <source>Repair broken APT dependencies</source>
         <translation>Reparera brutna APT-beroende</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39927"/>
+        <location filename="../src/MainWindow.cpp" line="39644"/>
         <source>Refresh APT package metadata</source>
         <translation>Refresh APT-paketmetadata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39928"/>
+        <location filename="../src/MainWindow.cpp" line="39645"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>Simulera APT först, välj sedan en säker uppgradering/full-upgrade/dist-upgrade transaktion</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39930"/>
+        <location filename="../src/MainWindow.cpp" line="39647"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>Återställ den upptäckta displayhanteraren och grafisk. mål utan att starta GUI inuti krom</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39931"/>
+        <location filename="../src/MainWindow.cpp" line="39648"/>
         <source>Rebuild all initramfs images</source>
         <translation>Bygg alla initramfs-bilder</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39932"/>
+        <location filename="../src/MainWindow.cpp" line="39649"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>Reparera %1 EFI / UKI startväg med dess validerade ESP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39933"/>
+        <location filename="../src/MainWindow.cpp" line="39650"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>Regenerera %1 GRUB konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39934"/>
+        <location filename="../src/MainWindow.cpp" line="39651"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>Regenerera %1 extlinux konfiguration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39940"/>
+        <location filename="../src/MainWindow.cpp" line="39657"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Använda cached lätt diagnostiska bevis för Full Repair (%1 byte).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40029"/>
+        <location filename="../src/MainWindow.cpp" line="39746"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>Full Repair-planen körs. Det lätta filsystemet kontrollerar försteg går först, sedan de valda reparationsstegen; varje stegs utgångsströmmar här när den slutförs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40261"/>
+        <location filename="../src/MainWindow.cpp" line="39978"/>
         <source>File system check unavailable</source>
         <translation>Filsystem kontrollera otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40276"/>
+        <location filename="../src/MainWindow.cpp" line="39993"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>Starta lätt filsystem check (Full Repair pre-scen) på %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40278"/>
+        <location filename="../src/MainWindow.cpp" line="39995"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>Starta manuell läs-bara filsystemkontroll (standalone, inte en del av en fullständig reparationsplan) på %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40287"/>
+        <location filename="../src/MainWindow.cpp" line="40004"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>Kontrollera filsystem (Full Repair pre-scen)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40288"/>
+        <location filename="../src/MainWindow.cpp" line="40005"/>
         <source>Check File Systems (manual)</source>
         <translation>Kontrollera filsystem (manuell)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40295"/>
+        <location filename="../src/MainWindow.cpp" line="40012"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>Den privilegierade hjälparen återvände inget filsystem check output.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40297"/>
+        <location filename="../src/MainWindow.cpp" line="40014"/>
         <source>File system check output
 %1</source>
         <translation>Filsystem check output
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40302"/>
+        <location filename="../src/MainWindow.cpp" line="40019"/>
         <source>File system check failed</source>
         <translation>Filsystemkontroll misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40302"/>
+        <location filename="../src/MainWindow.cpp" line="40019"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>Den lätta filsystemet check misslyckades. Granska den fångade hjälparutgången i Logs av anledningen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40318"/>
+        <location filename="../src/MainWindow.cpp" line="40035"/>
         <source>File system repair unavailable</source>
         <translation>Filsystem reparation otillgänglig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40331"/>
+        <location filename="../src/MainWindow.cpp" line="40048"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>Kontrollera och reparera filsystem (Full Repair)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40332"/>
+        <location filename="../src/MainWindow.cpp" line="40049"/>
         <source>Checking and repairing file systems</source>
         <translation>Kontroll och reparation av filsystem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40382"/>
+        <location filename="../src/MainWindow.cpp" line="40099"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>%1 monterade filsystem (er) hoppades eftersom deras kontrollverktyg är offline-bara</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40386"/>
+        <location filename="../src/MainWindow.cpp" line="40103"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>%1-filsystem (er) stöds inte eller har inget installerat kontrollverktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40390"/>
+        <location filename="../src/MainWindow.cpp" line="40107"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>Inga filsystemfel upptäcktes på %1-rot, /boot, ESP eller /home-filsystem. Ingen reparation kördes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40392"/>
+        <location filename="../src/MainWindow.cpp" line="40109"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>Inga reparerbara filsystemfel upptäcktes på %1-rot, /boot, ESP eller /home-filsystem, men %2. Ingen reparation kördes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40424"/>
+        <location filename="../src/MainWindow.cpp" line="40141"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>Den lätta kontrollen hittade problem på %1 monterade filsystem (er) som inte har något säkert reparationsläge från denna miljö. Ta bort filsystemet och kontrollera igen, eller reparera det från ett live-system som inte använder det.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40445"/>
+        <location filename="../src/MainWindow.cpp" line="40162"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>Filsystem reparation inställd innan någon reparation kördes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40457"/>
+        <location filename="../src/MainWindow.cpp" line="40174"/>
         <source>Run %1 repair on %2</source>
         <translation>Kör %1 reparation på %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40478"/>
+        <location filename="../src/MainWindow.cpp" line="40195"/>
         <source>Dangerous Btrfs repair</source>
         <translation>Farliga Btrfs reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40479"/>
+        <location filename="../src/MainWindow.cpp" line="40196"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs check - reparation är ett sista utväg verktyg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40480"/>
+        <location filename="../src/MainWindow.cpp" line="40197"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -17348,51 +17277,136 @@ Kör btrfs check - reparation på:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40484"/>
+        <location filename="../src/MainWindow.cpp" line="40201"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>Kör farliga Btrfs reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40486"/>
+        <location filename="../src/MainWindow.cpp" line="40203"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>btrfs check - reparation avbryts vid den extra faran bekräftelse.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40521"/>
+        <location filename="../src/MainWindow.cpp" line="40238"/>
         <source>File system repair (%1)</source>
         <translation>Reparation av filsystem (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40522"/>
+        <location filename="../src/MainWindow.cpp" line="40239"/>
         <source>File system repair (%1, manual)</source>
         <translation>Reparation av filsystem (%1, manual)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40526"/>
+        <location filename="../src/MainWindow.cpp" line="40243"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>Den privilegierade hjälparen återvände ingen reparation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40528"/>
+        <location filename="../src/MainWindow.cpp" line="40245"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>Filsystem reparation utgång för %1 (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40563"/>
+        <location filename="../src/MainWindow.cpp" line="40280"/>
         <source>File system repair failed</source>
         <translation>Filsystem reparation misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40563"/>
+        <location filename="../src/MainWindow.cpp" line="40280"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>En eller flera reparationer av filsystemet misslyckades. Granska den fångade hjälparutgången i Logs för den felande enheten och dess anledning.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40790"/>
+        <location filename="../src/MainWindow.cpp" line="40507"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>Enhet kolumner auto storlek. Dra rubriker till finjustera bredder.</translation>
     </message>
-</context>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="4446"/>
+        <source>Staged state: re-preserving the running %1 home as %2 and moving the earlier staged home aside (it stays on disk, no longer the recorded undo point).</source>
+        <translation>Förberett tillstånd: bevarar det körande %1-hemmet på nytt som %2 och flyttar det tidigare förberedda hemmet åt sidan (det ligger kvar på disken, inte längre den registrerade ångringspunkten).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="4447"/>
+        <source>Promoting the writable home rollback candidate %1 to the home subvolume %2.</source>
+        <translation>Befordrar den skrivbara home-återställningskandidaten %1 till home-subvolymen %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="4448"/>
+        <source>PASS: the promoted home subvolume %1 is verified (subvolume ID %2); the fstab /home entry resolves by name.</source>
+        <translation>PASS: den befordrade home-subvolymen %1 är verifierad (subvolym-ID %2); fstab-posten /home löses med namn.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="4538"/>
+        <source>The persisted %1 staged-source record (snapshot %2) was stale — the live staged state is gone, so the record was cleared and the snapshot is no longer protected from deletion.</source>
+        <translation>Den bevarade %1-förberedelsekällposten (ögonblicksbild %2) var föråldrad — det live-förberedda tillståndet är borta, så posten rensades och ögonblicksbilden är inte längre skyddad mot radering.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="21207"/>
+        <source>Resolve the staged running-host rollback state</source>
+        <translation>Fastställ den förberedda återställningsstatusen för den körande värden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="21260"/>
+        <source>Re-resolved the staged running-host /home rollback: the live /home mount still runs the preserved undo subvolume, so the staging is pending the next reboot. The staged banner and Cancel are restored.</source>
+        <translation>Den förberedda /home-återställningen för den körande värden löstes igen: live-monteringen av /home kör fortfarande på den bevarade ångringspunkts-subvolymen, så förberedelsen väntar på nästa omstart. Förberedelsebannern och Avbryt återställdes.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="21263"/>
+        <source>The live running-host evidence proves the staged /home rollback is already resolved; the reminder stays visible with the stale wording until Cancel clears it.</source>
+        <translation>Live-bevisen från den körande värden bevisar att den förberedda /home-återställningen redan är löst; påminnelsen förblir synlig med den föråldrade ordalydelsen tills Avbryt rensar den.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22346"/>
+        <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.</source>
+        <translation>/home-ögonblicksbilden %1 är förberedd som den körande värdens /home vid nästa omstart.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22347"/>
+        <source>Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.
+Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
+        <translation>Omstart krävs — den körande värden startar home-ögonblicksbilden %1 som /home efter nästa omstart. Den tidigare /home-subvolymen behålls som home-återställningens ångringspunkt, och den körande sessionen fortsätter att betjäna det aktuella /home tills du startar om.
+Använd Starta om nu för att starta om omedelbart, eller Senare för att fortsätta arbeta och starta om manuellt. Home-återställningen kan avförberedas när som helst från fliken Ögonblicksbilder (Avbryt).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24340"/>
+        <source>The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.</source>
+        <translation>Den körande värdens /home-återställning trädde i kraft vid start %1; påminnelsen förblir synlig som löst tills Avbryt rensar den.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="24601"/>
+        <source>The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it.</source>
+        <translation>De uppdaterade ögonblicksbildbevisen från den körande värden bevisar att den förberedda /home-återställningen redan har ångrats; påminnelsen förblir synlig som löst tills Avbryt rensar den.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="25291"/>
+        <source>The staged running-host /home rollback was un-staged; leftover staging artifacts (an earlier undo point or the retained tombstone) remain on disk and are surfaced as a stale reminder — cancel again to clear it.</source>
+        <translation>Den förberedda /home-återställningen för den körande värden avförbereddes; kvarvarande förberedelseartefakter (en tidigare ångringspunkt eller den behållna gravstenen) ligger kvar på disken och visas som en föråldrad påminnelse — avbryt igen för att rensa den.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="25296"/>
+        <source>The staged running-host /home rollback was un-staged; a further staged home state remains and stays pending the next reboot.</source>
+        <translation>Den förberedda /home-återställningen för den körande värden avförbereddes; ytterligare ett förberett home-tillstånd återstår och väntar på nästa omstart.</translation>
+    </message>    <message>
+        <source>Reboot required — the running host will start the original home after the next reboot. The running session keeps serving the current /home until then.</source>
+        <translation>Omstart krävs — den körande värden startar det ursprungliga /home efter nästa omstart. Den körande sessionen fortsätter att betjäna det aktuella /home tills dess.</translation>
+    </message>
+    <message>
+        <source>Reboot required — the running host will start the rolled-back /home snapshot after the next reboot. The previous /home subvolume is kept as an undo point.</source>
+        <translation>Omstart krävs — den körande värden startar den återställda /home-ögonblicksbilden efter nästa omstart. Den tidigare /home-subvolymen behålls som en ångringspunkt.</translation>
+    </message>
+    <message>
+        <source>Reboot required — the running host will start home snapshot %1 after the next reboot. The previous /home subvolume is kept as an undo point.</source>
+        <translation>Omstart krävs — den körande värden startar home-ögonblicksbilden %1 efter nästa omstart. Den tidigare /home-subvolymen behålls som en ångringspunkt.</translation>
+    </message>
+    <message>
+        <source>The staged running-host /home rollback was un-staged; the running host keeps serving the current /home until the next reboot, which returns to the original home.</source>
+        <translation>Den förberedda /home-återställningen för den körande värden avförbereddes; den körande värden fortsätter att betjäna det aktuella /home till nästa omstart, som återvänder till det ursprungliga /home.</translation>
+    </message>
+    <message>
+        <source>The running-host /home rollback cancel took effect at boot %1; the running host returned to the original home and the reminder was cleared.</source>
+        <translation>Avbokningen av den körande värdens /home-återställning trädde i kraft vid start %1; den körande värden återvände till det ursprungliga /home och påminnelsen rensades.</translation>
+    </message></context>
 </TS>

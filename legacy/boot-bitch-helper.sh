@@ -3763,9 +3763,9 @@ esp_auto_mount_if_configured()
 }
 
 # Probe the effective ESP mount and log the stable evidence line.  Sets:
-#   ESP_STACK_COUNT ESP_TOP_SOURCE ESP_TOP_OPTIONS ESP_TOP_ID ESP_VERDICT
+#   ESP_STACK_COUNT ESP_TOP_SOURCE ESP_TOP_OPTIONS ESP_TOP_ID ESP_MODE
 #   ESP_LEAKED_RO
-# ESP_VERDICT is rw (topmost is the writable ESP), ro-leaked (topmost is the
+# ESP_MODE is rw (topmost is the writable ESP), ro-leaked (topmost is the
 # ESP but read-only) or foreign (topmost is not the selected ESP device).
 esp_mount_probe()
 {
@@ -3775,7 +3775,7 @@ esp_mount_probe()
     ESP_TOP_SOURCE=""
     ESP_TOP_OPTIONS=""
     ESP_TOP_ID=""
-    ESP_VERDICT="foreign"
+    ESP_MODE="foreign"
     ESP_LEAKED_RO=0
 
     stack="$(target_mount_stack "$esp_dir" 2>/dev/null || true)"
@@ -3790,9 +3790,9 @@ esp_mount_probe()
         ESP_TOP_ID="$(awk '{print $4}' <<<"$row")"
         if mount_row_source_is_esp "$row"; then
             if mount_row_is_rw "$row"; then
-                ESP_VERDICT="rw"
+                ESP_MODE="rw"
             else
-                ESP_VERDICT="ro-leaked"
+                ESP_MODE="ro-leaked"
             fi
         fi
         # Count the contiguous read-only same-device layers at the top; these
@@ -3806,7 +3806,7 @@ esp_mount_probe()
             break
         done
     fi
-    msg_log esp-mount-preflight "$esp_dir" "$ESP_STACK_COUNT" "${ESP_TOP_SOURCE:-none}" "${ESP_TOP_OPTIONS:-none}" "${ESP_TOP_ID:-none}" "$ESP_VERDICT" "$ESP_LEAKED_RO"
+    msg_log esp-mount-preflight "$esp_dir" "$ESP_STACK_COUNT" "${ESP_TOP_SOURCE:-none}" "${ESP_TOP_OPTIONS:-none}" "${ESP_TOP_ID:-none}" "$ESP_MODE" "$ESP_LEAKED_RO"
     return 0
 }
 
@@ -3833,7 +3833,7 @@ esp_writable_preflight()
         fail "EFI System Partition is not mounted at $esp_dir; auto-mount did not succeed. Run '${ESP_MOUNT_HINT:-mount $esp_dir}' (or start the systemd mount unit), then re-run the repair."
     fi
     esp_mount_probe "$esp_dir"
-    case "$ESP_VERDICT" in
+    case "$ESP_MODE" in
         rw) return 0 ;;
         ro-leaked)
             if [[ "$mode" != "clear" ]]; then
@@ -3888,8 +3888,8 @@ esp_writable_preflight()
     done
     [[ "$converged" == true ]] \
         || fail "ESP mount cleanup at $esp_dir did not converge to a writable mount; clean up manually with: $(esp_mount_cleanup_command "$esp_dir")"
-    [[ "$ESP_VERDICT" == "rw" ]] \
-        || fail "ESP mount cleanup at $esp_dir did not reach a writable ESP (verdict=$ESP_VERDICT); clean up manually with: $(esp_mount_cleanup_command "$esp_dir")"
+    [[ "$ESP_MODE" == "rw" ]] \
+        || fail "ESP mount cleanup at $esp_dir did not reach a writable ESP (mode=$ESP_MODE); clean up manually with: $(esp_mount_cleanup_command "$esp_dir")"
 }
 
 mapper_aliases_for_device()
@@ -53771,7 +53771,7 @@ snapshot_staged_source_resolve_live()
         0) printf '%s\n' "$id"; return 0 ;;
         1)
             snapshot_staged_source_clear "$canonical" "$suffix"
-            msg_log snapshot-staged-source-reconciled "${suffix:-root}" "$id"
+            msg_log snapshot-staged-source-reconciled "${suffix:-root}" "$id" >&2
             return 1
             ;;
         *) return 2 ;;

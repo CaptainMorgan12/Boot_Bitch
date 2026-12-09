@@ -795,6 +795,8 @@ private:
     // invariant); a success clears the staged banner + the rebootRequired
     // record and re-loads the snapshot inventory.
     void confirmAndCancelHostRollback();
+    void confirmAndCancelCurrentHostRollback();
+    bool homeRollbackCancelRebootPending() const;
     QString currentBootId() const;
     void reconcileHostRebootRequired();
     // F1 (plan-reboot-required-evidence): the generalized reboot-required
