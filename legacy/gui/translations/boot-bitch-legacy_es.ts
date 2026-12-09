@@ -1837,7 +1837,7 @@ Introduzca la contraseña para %2 (sudo). Se utiliza sólo para esta autenticaci
     </message>
     <message>
         <source>An unlocked Linux filesystem is already visible on this drive. Boot Bitch will reuse the existing mapper and will not close or reopen a mapping created by this recovery session. Mounting happens during diagnostics (read-only) and repairs (read-write); data filesystems are never auto-mounted on selection.</source>
-        <translation>Un sistema de archivos Linux desbloqueado ya es visible en esta unidad. Boot Bitch reutilizará el mapper existente y no cerrará ni reabrirá una asignación creada por esta sesión de recuperación. El montaje ocurre durante el diagnóstico (sólo lectura) y las reparaciones (read-write); los sistemas de archivos de datos nunca se montan automáticamente en la selección.</translation>
+        <translation>Un sistema de archivos Linux desbloqueado ya es visible en esta unidad. Boot Bitch reutilizará el mapper existente y no cerrará ni reabrirá una asignación creada por esta sesión de recuperación. El montaje ocurre durante el diagnóstico (sólo lectura) y las reparaciones (lectura-escritura); los sistemas de archivos de datos nunca se montan automáticamente en la selección.</translation>
     </message>
     <message>
         <source>Append a NOTE entry to the live session register.</source>

@@ -593,7 +593,7 @@
     </message>
     <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
-        <translation>Read- pouze kontrola kořenových a / boot souborů vybraného systému, pak opravit pouze zařízení, která hlásí chyby</translation>
+        <translation>Pouze pro čtení kontrola kořenových a / boot souborů vybraného systému, pak opravit pouze zařízení, která hlásí chyby</translation>
     </message>
     <message>
         <source>Read-only inspection of systemd-boot and generic UKI layouts</source>
@@ -601,7 +601,7 @@
     </message>
     <message>
         <source>Read-only preflight of mounts, filesystem metadata, boot files and mapper consistency before any repair</source>
-        <translation>Read- pouze předlet montážních zařízení, metadat souborového systému, zaváděcích souborů a konzistence mapu před jakoukoli opravou</translation>
+        <translation>Pouze pro čtení předlet montážních zařízení, metadat souborového systému, zaváděcích souborů a konzistence mapu před jakoukoli opravou</translation>
     </message>
     <message>
         <source>Read-only verification for dracut images</source>
@@ -981,7 +981,7 @@
     </message>
     <message>
         <source>Summarizes filesystem capacity and free space for the running host or read-only repair target.</source>
-        <translation>Shrnuje kapacitu souborového systému a volný prostor pro běh hostitele nebo read- pouze opravit cíl.</translation>
+        <translation>Shrnuje kapacitu souborového systému a volný prostor pro běh hostitele nebo pouze pro čtení opravit cíl.</translation>
     </message>
     <message>
         <source>Summarizes pending configuration, broken dependencies and missing package files for every detected package manager without changing the selected system.</source>
@@ -1837,7 +1837,7 @@ Zadejte heslo pro %2 (sudo). Používá se pouze pro toto sudo ověření, je od
     </message>
     <message>
         <source>An unlocked Linux filesystem is already visible on this drive. Boot Bitch will reuse the existing mapper and will not close or reopen a mapping created by this recovery session. Mounting happens during diagnostics (read-only) and repairs (read-write); data filesystems are never auto-mounted on selection.</source>
-        <translation>Na tomto disku je již vidět odemčený Linux souborový systém. Boot Bitch opětovně využije stávající map a nezavře ani znovu neotevře mapování vytvořené touto rekonvalescencí. Montáž probíhá v průběhu diagnostiky (pouze pro čtení) a oprav (read- write); datové soubory nejsou při výběru nikdy automaticky instalovány.</translation>
+        <translation>Na tomto disku je již vidět odemčený Linux souborový systém. Boot Bitch opětovně využije stávající map a nezavře ani znovu neotevře mapování vytvořené touto rekonvalescencí. Montáž probíhá v průběhu diagnostiky (pouze pro čtení) a oprav (pro čtení a zápis); datové soubory nejsou při výběru nikdy automaticky instalovány.</translation>
     </message>
     <message>
         <source>Append a NOTE entry to the live session register.</source>
@@ -1893,7 +1893,7 @@ Zadejte heslo pro %2 (sudo). Používá se pouze pro toto sudo ověření, je od
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
-        <translation>Automatická read- pouze diagnostická regenerace naplánována po %1.</translation>
+        <translation>Automatická pouze pro čtení diagnostická regenerace naplánována po %1.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration skipped: %1</source>
@@ -1901,7 +1901,7 @@ Zadejte heslo pro %2 (sudo). Používá se pouze pro toto sudo ověření, je od
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration skipped: the running host target could not be resolved.</source>
-        <translation>Automatická read- pouze diagnostická regenerace přeskočena: spuštěný hostitelský cíl nelze vyřešit.</translation>
+        <translation>Automatická pouze pro čtení diagnostická regenerace přeskočena: spuštěný hostitelský cíl nelze vyřešit.</translation>
     </message>
     <message>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
@@ -2641,7 +2641,7 @@ Pomocník nezávisle re- kontroluje, zda vybraný disk zálohuje /, / boot a / b
         <source>Inspection is read-only.
 
 </source>
-        <translation>Inspekce je read- pouze.
+        <translation>Inspekce je pouze pro čtení.
 
 </translation>
     </message>
@@ -3095,7 +3095,7 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Probed read-only by the helper; a saved edit invalidates the cached diagnostics.</source>
-        <translation>Probed read- pouze pomocník; uložená editace znehodnocuje cached diagnostiku.</translation>
+        <translation>Probed pouze pro čtení pomocník; uložená editace znehodnocuje cached diagnostiku.</translation>
     </message>
     <message>
         <source>Protected running host - details</source>
@@ -3139,11 +3139,11 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Read-only inventory only; run diagnostics to confirm.</source>
-        <translation>Pouze read- pouze inventura; spustit diagnostiku potvrdit.</translation>
+        <translation>Pouze pro čtení inventura; spustit diagnostiku potvrdit.</translation>
     </message>
     <message>
         <source>Read-only inventory plus helper-confirmed facts; mirrors the modern Qt6 Selected drive details panel.</source>
-        <translation>Read- pouze inventář plus helper- potvrdil fakta; odráží moderní Qt6 Vybrané drive detail panel.</translation>
+        <translation>Pouze pro čtení inventář plus helper- potvrdil fakta; odráží moderní Qt6 Vybrané drive detail panel.</translation>
     </message>
     <message>
         <source>Read-only protected-running-system facts: the helper OS fact plus the inventory model, device path, size, transport and critical mounts. Nothing here is probed destructively.</source>
@@ -3151,7 +3151,7 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Read-only target view; no files are modified.</source>
-        <translation>Read- pouze cílový pohled; žádné soubory nejsou upraveny.</translation>
+        <translation>Pouze pro čtení cílový pohled; žádné soubory nejsou upraveny.</translation>
     </message>
     <message>
         <source>Ready</source>
@@ -3207,7 +3207,7 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
-        <translation>Obnovit tuto opravenou systémovou složku pomocí nového read- pouze montáž.</translation>
+        <translation>Obnovit tuto opravenou systémovou složku pomocí nového pouze pro čtení montáž.</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -3299,7 +3299,7 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Run All for the current scope and refresh the read-only backend profile.</source>
-        <translation>Spusťte vše pro aktuální rozsah a obnovte profil read- pouze backend.</translation>
+        <translation>Spusťte vše pro aktuální rozsah a obnovte profil pouze pro čtení backend.</translation>
     </message>
     <message>
         <source>Run All runs every available read-only diagnostic for the current scope; selecting a check runs it alone. Diagnostics are read-only and are the only evidence source for the gated repair actions.</source>
@@ -3419,7 +3419,7 @@ Pomocník udržuje své runtime předlety; příkaz je předán jako jeden argum
     </message>
     <message>
         <source>Run this guarded repair action using the cached read-only diagnostic evidence. A confirmation is shown first.</source>
-        <translation>Spustit tuto střeženou opravu akci pomocí cached read- pouze diagnostické důkazy. Nejprve se zobrazí potvrzení.</translation>
+        <translation>Spustit tuto střeženou opravu akci pomocí cached pouze pro čtení diagnostické důkazy. Nejprve se zobrazí potvrzení.</translation>
     </message>
     <message>
         <source>Running %1 diagnostic: %2</source>
@@ -3671,7 +3671,7 @@ Pomocník udržuje své runtime předlety; příkaz je předán jako jeden argum
     </message>
     <message>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
-        <translation>Po vypnutí, skrývá read- pouze squashfs objem kontejneru (snap-style), který nemůže být Linux instalovat cíle.</translation>
+        <translation>Po vypnutí, skrývá pouze pro čtení squashfs objem kontejneru (snap-style), který nemůže být Linux instalovat cíle.</translation>
     </message>
     <message>
         <source>Show squashfs loop devices</source>
@@ -4397,7 +4397,7 @@ Příkaz nebyl zahájen.</translation>
     </message>
     <message>
         <source>No cached running-host diagnostics; run read-only host diagnostics in Host Maintenance to populate this row.</source>
-        <translation>Žádná cached running- host diagnostika; spustit read- pouze hostitelské diagnostiky v Host Údržba zalidnit tento řádek.</translation>
+        <translation>Žádná cached running- host diagnostika; spustit pouze pro čtení hostitelské diagnostiky v Host Údržba zalidnit tento řádek.</translation>
     </message>
     <message>
         <source>[-] %1 - aborted - stopped at your request</source>
@@ -4661,7 +4661,7 @@ Příkaz nebyl zahájen.</translation>
     </message>
     <message>
         <source>The read-only boot menu (the bootloader&apos;s kernel/OS entries in file order).</source>
-        <translation>Menu pouze pro read- boot (zápisy do jádra / OS v pořadí souboru).</translation>
+        <translation>Menu pouze pro čtení boot (zápisy do jádra / OS v pořadí souboru).</translation>
     </message>
     <message>
         <source>%1 boot menu entries loaded read-only.</source>
@@ -4753,7 +4753,7 @@ Příkaz nebyl zahájen.</translation>
     </message>
     <message>
         <source>No GRUB legacy menu.lst on this scope; trying the GRUB grub.cfg boot menu read-only.</source>
-        <translation>Žádný odkaz GRUB menu.lst na tomto rozsahu; vyzkoušet GRUB grub.cfg boot menu read- pouze.</translation>
+        <translation>Žádný odkaz GRUB menu.lst na tomto rozsahu; vyzkoušet GRUB grub.cfg boot menu pouze pro čtení.</translation>
     </message>
     <message>
         <source>No boot menu configuration was found on this drive. The system may have no GRUB, extlinux/syslinux or GRUB legacy boot menu, or its configuration lives elsewhere.</source>

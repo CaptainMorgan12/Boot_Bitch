@@ -593,7 +593,7 @@
     </message>
     <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
-        <translation>Read- tylko sprawdzić system plików root i / boot wybranego systemu, a następnie naprawić tylko urządzenia, które zgłaszają błędy</translation>
+        <translation>Tylko do odczytu sprawdzić system plików root i / boot wybranego systemu, a następnie naprawić tylko urządzenia, które zgłaszają błędy</translation>
     </message>
     <message>
         <source>Read-only inspection of systemd-boot and generic UKI layouts</source>
@@ -857,7 +857,7 @@
     </message>
     <message>
         <source>Reviews kernel files and verifies matching initramfs images through a read-only inspection.</source>
-        <translation>Przegląda pliki jądra i weryfikuje pasujące obrazy initramfs poprzez kontrolę tylko read-.</translation>
+        <translation>Przegląda pliki jądra i weryfikuje pasujące obrazy initramfs poprzez kontrolę tylko do odczytu.</translation>
     </message>
     <message>
         <source>Reviews the GRUB configuration without changing boot files.</source>
@@ -981,7 +981,7 @@
     </message>
     <message>
         <source>Summarizes filesystem capacity and free space for the running host or read-only repair target.</source>
-        <translation>Summaryzuje pojemność systemu plików i wolną przestrzeń dla działającego hosta lub tylko read- celu naprawy.</translation>
+        <translation>Summaryzuje pojemność systemu plików i wolną przestrzeń dla działającego hosta lub tylko do odczytu celu naprawy.</translation>
     </message>
     <message>
         <source>Summarizes pending configuration, broken dependencies and missing package files for every detected package manager without changing the selected system.</source>
@@ -1345,7 +1345,7 @@
     </message>
     <message>
         <source>read-only Btrfs status inspection</source>
-        <translation>tylko read- kontrola statusu btrfs</translation>
+        <translation>tylko do odczytu kontrola statusu btrfs</translation>
     </message>
     <message>
         <source>read-only EFI/UKI evidence inspection</source>
@@ -1361,7 +1361,7 @@
     </message>
     <message>
         <source>read-only LUKS and crypttab review</source>
-        <translation>read- tylko LUKS i krypttab przeglądu</translation>
+        <translation>tylko do odczytu LUKS i krypttab przeglądu</translation>
     </message>
     <message>
         <source>read-only boot chain and unlock evidence correlation</source>
@@ -1373,7 +1373,7 @@
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
-        <translation>tylko read- boot mounts i / boot content inspection</translation>
+        <translation>tylko do odczytu boot mounts i / boot content inspection</translation>
     </message>
     <message>
         <source>read-only device-mapper state review</source>
@@ -1417,7 +1417,7 @@
     </message>
     <message>
         <source>read-only network adapter and connectivity inspection</source>
-        <translation>tylko read- adapter sieciowy i kontrola połączeń</translation>
+        <translation>tylko do odczytu adapter sieciowy i kontrola połączeń</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
@@ -1485,7 +1485,7 @@
     </message>
     <message>
         <source>the read-only check reported no errors</source>
-        <translation>kontrola tylko read- nie zgłosiła żadnych błędów</translation>
+        <translation>kontrola tylko do odczytu nie zgłosiła żadnych błędów</translation>
     </message>
     <message>
         <source>the simulated fix-broken transaction proposed no package changes</source>
@@ -1505,7 +1505,7 @@
     </message>
     <message>
         <source>validation is read-only</source>
-        <translation>walidacja jest tylko read-</translation>
+        <translation>walidacja jest tylko do odczytu</translation>
     </message>
 </context>
 <context>
@@ -1837,7 +1837,7 @@ Wprowadź hasło dla %2 (sudo). Jest używany tylko do uwierzytelniania sudo, je
     </message>
     <message>
         <source>An unlocked Linux filesystem is already visible on this drive. Boot Bitch will reuse the existing mapper and will not close or reopen a mapping created by this recovery session. Mounting happens during diagnostics (read-only) and repairs (read-write); data filesystems are never auto-mounted on selection.</source>
-        <translation>Odblokowany system plików Linux jest już widoczny na tym dysku. Boot Bitch ponownie użyje istniejącego mappera i nie zamknie ani nie otworzy mapowania stworzonego przez tę sesję odzyskiwania. Montaż odbywa się podczas diagnostyki (tylko do odczytu) i napraw (read- write); systemy plików danych nigdy nie są automatycznie montowane przy wyborze.</translation>
+        <translation>Odblokowany system plików Linux jest już widoczny na tym dysku. Boot Bitch ponownie użyje istniejącego mappera i nie zamknie ani nie otworzy mapowania stworzonego przez tę sesję odzyskiwania. Montaż odbywa się podczas diagnostyki (tylko do odczytu) i napraw (odczyt-zapis); systemy plików danych nigdy nie są automatycznie montowane przy wyborze.</translation>
     </message>
     <message>
         <source>Append a NOTE entry to the live session register.</source>
@@ -3095,7 +3095,7 @@ Naciśnij przycisk Autoryzacja na karcie Systemy lub Napraw, aby utworzyć sesj�
     </message>
     <message>
         <source>Probed read-only by the helper; a saved edit invalidates the cached diagnostics.</source>
-        <translation>Probed read- tylko przez pomocnika; zapisywana edycja unieważnia diagnostykę cached.</translation>
+        <translation>Probed tylko do odczytu przez pomocnika; zapisywana edycja unieważnia diagnostykę cached.</translation>
     </message>
     <message>
         <source>Protected running host - details</source>
@@ -3127,7 +3127,7 @@ Naciśnij przycisk Autoryzacja na karcie Systemy lub Napraw, aby utworzyć sesj�
     </message>
     <message>
         <source>Re-run the read-only host capability probes (a PATH search, nothing is executed) and refresh the distribution summary.</source>
-        <translation>Uruchom ponownie sondy funkcji tylko read- host (wyszukiwanie PATH, nic nie jest wykonywane) i odśwież podsumowanie dystrybucji.</translation>
+        <translation>Uruchom ponownie sondy funkcji tylko do odczytu host (wyszukiwanie PATH, nic nie jest wykonywane) i odśwież podsumowanie dystrybucji.</translation>
     </message>
     <message>
         <source>Read or edit the selected target configuration file through the guarded helper; a saved edit invalidates cached diagnostics.</source>
@@ -3135,7 +3135,7 @@ Naciśnij przycisk Autoryzacja na karcie Systemy lub Napraw, aby utworzyć sesj�
     </message>
     <message>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
-        <translation>Read- tylko diagnostyka zakończona; przejrzeć pełne dowody w logach przed potwierdzeniem naprawy.</translation>
+        <translation>Tylko do odczytu diagnostyka zakończona; przejrzeć pełne dowody w logach przed potwierdzeniem naprawy.</translation>
     </message>
     <message>
         <source>Read-only inventory only; run diagnostics to confirm.</source>
@@ -3303,7 +3303,7 @@ Naciśnij przycisk Autoryzacja na karcie Systemy lub Napraw, aby utworzyć sesj�
     </message>
     <message>
         <source>Run All runs every available read-only diagnostic for the current scope; selecting a check runs it alone. Diagnostics are read-only and are the only evidence source for the gated repair actions.</source>
-        <translation>Uruchom Wszystkie uruchamia każdą dostępną diagnostykę tylko do odczytu dla bieżącego zakresu; wybierając czek uruchamia ją samodzielnie. Diagnostyka jest tylko read- i są jedynym źródłem dowodów dla działań związanych z naprawą.</translation>
+        <translation>Uruchom Wszystkie uruchamia każdą dostępną diagnostykę tylko do odczytu dla bieżącego zakresu; wybierając czek uruchamia ją samodzielnie. Diagnostyka jest tylko do odczytu i są jedynym źródłem dowodów dla działań związanych z naprawą.</translation>
     </message>
     <message>
         <source>Run Command</source>
@@ -3363,7 +3363,7 @@ Naciśnij przycisk Autoryzacja na karcie Systemy lub Napraw, aby utworzyć sesj�
     </message>
     <message>
         <source>Run diagnostics to probe which target configuration files exist; the helper&apos;s read-only probe decides the list.</source>
-        <translation>Uruchom diagnostykę, aby zbadać, które pliki konfiguracyjne docelowe istnieją; sonda pomocnika tylko read- decyduje o liście.</translation>
+        <translation>Uruchom diagnostykę, aby zbadać, które pliki konfiguracyjne docelowe istnieją; sonda pomocnika tylko do odczytu decyduje o liście.</translation>
     </message>
     <message>
         <source>Run on Host</source>
@@ -4001,7 +4001,7 @@ Naciśnij Autoryzacja na karcie Systemy lub Napraw, aby ponownie ustanowić sesj
     </message>
     <message>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
-        <translation>Kontrola tylko read- znaleziono problemy na %1 montowanych systemów plików, które nie mają bezpieczny tryb naprawy z tego środowiska. Odmontować system plików i sprawdzić ponownie, lub naprawić go z systemu live, który go nie używa.</translation>
+        <translation>Kontrola tylko do odczytu znaleziono problemy na %1 montowanych systemów plików, które nie mają bezpieczny tryb naprawy z tego środowiska. Odmontować system plików i sprawdzić ponownie, lub naprawić go z systemu live, który go nie używa.</translation>
     </message>
     <message>
         <source>The read-only file system check failed; review the helper output in Logs.</source>
@@ -4197,7 +4197,7 @@ Pomocnik otwiera tymczasowe mapowanie device- mapper z kryptsetup i utrzymuje je
     </message>
     <message>
         <source>Viewing a prior session log (read-only): %1</source>
-        <translation>Przeglądanie dziennika poprzedniej sesji (tylko read-): %1</translation>
+        <translation>Przeglądanie dziennika poprzedniej sesji (tylko do odczytu): %1</translation>
     </message>
     <message>
         <source>WARNING: the saved GUI settings file %1 cannot be read; its options read as their defaults, not as the saved values.</source>
@@ -4397,7 +4397,7 @@ Polecenie nie zostało uruchomione.</translation>
     </message>
     <message>
         <source>No cached running-host diagnostics; run read-only host diagnostics in Host Maintenance to populate this row.</source>
-        <translation>Brak diagnostyki w trybie running- host; w celu zaludnienia tego wiersza należy przeprowadzić diagnostykę tylko w trybie read- host.</translation>
+        <translation>Brak diagnostyki w trybie running- host; w celu zaludnienia tego wiersza należy przeprowadzić diagnostykę tylko w trybie do odczytu host.</translation>
     </message>
     <message>
         <source>[-] %1 - aborted - stopped at your request</source>
@@ -4437,11 +4437,11 @@ Polecenie nie zostało uruchomione.</translation>
     </message>
     <message>
         <source>%1 firmware boot entries loaded read-only.</source>
-        <translation>%1 wpisy firmware boot załadowane tylko read-.</translation>
+        <translation>%1 wpisy firmware boot załadowane tylko do odczytu.</translation>
     </message>
     <message>
         <source>%1 firmware entry viewing is available. Load Entries to list the UEFI entries read-only.</source>
-        <translation>%1 pozwala na przeglądanie wpisów oprogramowania firmowego. Wczytaj Wpisy do listy wpisów UEFI tylko read-.</translation>
+        <translation>%1 pozwala na przeglądanie wpisów oprogramowania firmowego. Wczytaj Wpisy do listy wpisów UEFI tylko do odczytu.</translation>
     </message>
     <message>
         <source>Boot</source>
@@ -4549,7 +4549,7 @@ Polecenie nie zostało uruchomione.</translation>
     </message>
     <message>
         <source>Loading %1 UEFI firmware boot entries read-only for %2 (%3).</source>
-        <translation>Wczytywanie wpisów %1 UEFI firmware boot read- tylko dla %2 (%3).</translation>
+        <translation>Wczytywanie wpisów %1 UEFI firmware boot tylko do odczytu dla %2 (%3).</translation>
     </message>
     <message>
         <source>Network</source>
@@ -4665,7 +4665,7 @@ Polecenie nie zostało uruchomione.</translation>
     </message>
     <message>
         <source>%1 boot menu entries loaded read-only.</source>
-        <translation>Wpisy w menu startowym %1 wczytano tylko read-.</translation>
+        <translation>Wpisy w menu startowym %1 wczytano tylko do odczytu.</translation>
     </message>
     <message>
         <source>%1 boot menu viewing is available. Choose Boot Menu to list the boot menu read-only.</source>
@@ -4677,7 +4677,7 @@ Polecenie nie zostało uruchomione.</translation>
     </message>
     <message>
         <source>Select Host Maintenance on the running host, or a repair target in Systems, to view firmware boot entries. Choose EFI Entries or Boot Menu above to load the current scope&apos;s entries read-only.</source>
-        <translation>Wybierz Maintenance Hosta na uruchomionym komputerze lub docelowym naprawie w Systemach, aby wyświetlić wpisy startowe oprogramowania firmowego. Wybierz EFI Wpisy lub menu boot powyżej, aby wczytać wpisy bieżącego zakresu tylko read-.</translation>
+        <translation>Wybierz Maintenance Hosta na uruchomionym komputerze lub docelowym naprawie w Systemach, aby wyświetlić wpisy startowe oprogramowania firmowego. Wybierz EFI Wpisy lub menu boot powyżej, aby wczytać wpisy bieżącego zakresu tylko do odczytu.</translation>
     </message>
     <message>
         <source>Loading %1 boot menu read-only for %2 (%3).</source>

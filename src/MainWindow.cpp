@@ -24310,6 +24310,25 @@ bool MainWindow::hostRebootRecordStaleAgainstEvidence() const
     return !running.contains(QStringLiteral("rollback-before-"));
 }
 
+// The stale-reminder self-clear (the user's live TUXEDO banner finding): the
+// banner's stale wording promised "Cancel clears this stale reminder" — a
+// LATER evidence refresh that proves the staged state gone now clears the
+// persisted reminder itself.  The proof is the same cross-check the banner's
+// honest wording uses (hostRebootRecordStaleAgainstEvidence): the helper's
+// own read-only running-root probe in the fresh capability preamble reports a
+// canonical running root while the record claims staged.  The clear is the
+// ROOT reminder only — the home-rollback entry is the sibling's and is never
+// touched here.
+void MainWindow::reconcileStaleHostRollbackReminder()
+{
+    if (m_hostRebootRequired && hostRebootRecordStaleAgainstEvidence()) {
+        appendLog(tr("The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared."),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        clearHostRebootRequired();
+    }
+    updateHostRebootBanner();
+}
+
 // Round 174 (ITEM 1): the target-side staged-rollback informational state.
 // Session-scoped and name-agnostic — no persistence, no reboot affordance
 // (the round-171 ruling), and the undo point is named generically so any
@@ -24943,6 +24962,14 @@ void MainWindow::handleTargetRollbackCancelTerminal(const QString &transcript)
         clearTargetRollbackStaged();
         return;
     }
+    if (transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
+        // The proven-gone outcome at the success marker: the persisted/
+        // session-held target record is stale and clears even when the
+        // terminal is closed/killed before the post-close completion runs
+        // (the round-188/189 timing).
+        clearTargetRollbackStaged();
+        return;
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -25024,7 +25051,13 @@ void MainWindow::confirmAndCancelHostHomeRollback()
         return;
     }
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
-        appendLog(tr("No staged running-host /home rollback was detected; nothing was changed."),
+        // The proven-gone outcome: the helper found NO staged home state
+        // (the round-189 robust-cancel NOT_STAGED shape) — the persisted
+        // home-rollback reminder is proven stale and clears, exactly like
+        // the root cancel's NOT_STAGED branch.  Only the HOME reminder is
+        // touched (never the sibling root reminder).
+        clearHostHomeRollbackStaged();
+        appendLog(tr("No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         return;
     }
@@ -25105,7 +25138,11 @@ void MainWindow::confirmAndCancelTargetHomeRollback()
         return;
     }
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
-        appendLog(tr("No staged repair-target /home rollback was detected; nothing was changed."),
+        // The proven-gone outcome, target scope: the helper found NO staged
+        // home state — the session-held home reminder is proven stale and
+        // clears (never the sibling root staged state).
+        clearTargetHomeRollbackStaged();
+        appendLog(tr("No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         return;
     }
@@ -25142,6 +25179,19 @@ void MainWindow::handleHomeRollbackCancelTerminal(const QString &transcript)
         return;
     }
     if (transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
+        if (m_hostMaintenanceMode) {
+            clearHostHomeRollbackStaged();
+        } else {
+            clearTargetHomeRollbackStaged();
+        }
+        return;
+    }
+    if (transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
+        // The proven-gone outcome at the success marker: the helper found no
+        // staged home state, so the session/persisted home reminder is stale
+        // and clears even when the terminal is closed/killed before the
+        // post-close completion runs (the round-188/189 timing — the
+        // reminder is never the sibling's: only the home entry clears).
         if (m_hostMaintenanceMode) {
             clearHostHomeRollbackStaged();
         } else {
@@ -28285,8 +28335,10 @@ void MainWindow::cacheHostDiagnosticBundle(const QString &bundle)
     // Round 189 (the robust cancel): fresh running-host evidence re-runs the
     // record-vs-helper cross-check so the reboot banner flips to the honest
     // already-reversed wording (or back to the pending wording) the moment
-    // the capability preamble lands.
-    updateHostRebootBanner();
+    // the capability preamble lands.  The self-clear also consumes that
+    // proof: a fresh preamble reporting a canonical running root clears the
+    // stale persisted reminder (the user's live TUXEDO banner finding).
+    reconcileStaleHostRollbackReminder();
 }
 
 void MainWindow::mergeDiagnosticReportSection(bool hostScope, const QString &key,
@@ -30574,6 +30626,14 @@ void MainWindow::handleHostRollbackCancelTerminal(const QString &transcript)
         clearHostRebootRequired();
         return;
     }
+    if (transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
+        // The proven-gone outcome at the success marker: the persisted
+        // rebootRequired* record is stale and clears even when the terminal
+        // is closed/killed before the post-close completion runs (the
+        // round-188/189 timing).
+        clearHostRebootRequired();
+        return;
+    }
 }
 
 // Round 188: the rollback-success scoped invalidation + regeneration
@@ -30991,7 +31051,7 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
                 // cross-check on the host banner (the same hook as
                 // cacheHostDiagnosticBundle).
                 if (!targetScope) {
-                    updateHostRebootBanner();
+                    reconcileStaleHostRollbackReminder();
                 }
             }
         }
@@ -31420,9 +31480,11 @@ void MainWindow::runSelectedDiagnostic()
     // Round 189 (the robust cancel): a host diagnostic's capability preamble
     // can refresh the record-vs-helper cross-check (the running-root
     // evidence), so the reboot banner re-evaluates its honest wording after
-    // every successful host run.
+    // every successful host run — and the self-clear consumes the proof
+    // when the fresh evidence shows the staging already reversed (the
+    // user's live TUXEDO banner finding).
     if (!targetScope) {
-        updateHostRebootBanner();
+        reconcileStaleHostRollbackReminder();
     }
     // Capability evidence can arrive with any individual diagnostic; refresh
     // the repair gates immediately instead of leaving the Settings/Full Repair
@@ -37319,8 +37381,18 @@ void MainWindow::updateRepairToolDetails()
         } else if (!displayManagerName.isEmpty()) {
             appendDescriptionSentence(tr("The detected backend is %1.").arg(displayManagerName));
         }
-        appendDescriptionSentence(tr(
-            "On OpenRC, the default runlevel symlink is restored without starting the manager."));
+        // The OpenRC clause is the round-193 mirrored display note.  It is
+        // gated on the detected OpenRC service manager and rendered only when
+        // no detected-backend clause above took the line budget — the two
+        // conditional sentences never stack, so the worst-case render stays
+        // within the detail-pane line budget.  The never-start boundary is
+        // already in the base sentence, and the OpenRC context is the
+        // clause's own gate.
+        if (displayManagerName.isEmpty()
+            && detectedServiceManager().contains(QStringLiteral("openrc"), Qt::CaseInsensitive)) {
+            appendDescriptionSentence(tr(
+                "The runlevel link is restored."));
+        }
         buttonText = tr("Restore Graphical Login");
         iconName = QStringLiteral("video-display");
         planText = tr("Full Repair plan: %1").arg(plan);

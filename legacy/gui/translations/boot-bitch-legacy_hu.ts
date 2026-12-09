@@ -253,7 +253,7 @@
     </message>
     <message>
         <source>Displays the running host or selected repair system&apos;s fstab; repair-system inspection is mounted read-only.</source>
-        <translation>Megjeleníti a futtató gazdatest vagy a kiválasztott javítórendszer fstab; javítás-rendszer ellenőrzés telepített read- csak.</translation>
+        <translation>Megjeleníti a futtató gazdatest vagy a kiválasztott javítórendszer fstab; javítás-rendszer ellenőrzés telepített csak olvasható.</translation>
     </message>
     <message>
         <source>Distribution and boot backend profile</source>
@@ -981,7 +981,7 @@
     </message>
     <message>
         <source>Summarizes filesystem capacity and free space for the running host or read-only repair target.</source>
-        <translation>Összefoglalja a fájlrendszer kapacitását és szabad teret a futó gazdatest vagy csak read- javítási cél számára.</translation>
+        <translation>Összefoglalja a fájlrendszer kapacitását és szabad teret a futó gazdatest vagy csak olvasható javítási cél számára.</translation>
     </message>
     <message>
         <source>Summarizes pending configuration, broken dependencies and missing package files for every detected package manager without changing the selected system.</source>
@@ -1373,7 +1373,7 @@
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
-        <translation>read- csak boot mounts és / boot tartalom ellenőrzés</translation>
+        <translation>csak olvasható boot mounts és / boot tartalom ellenőrzés</translation>
     </message>
     <message>
         <source>read-only device-mapper state review</source>
@@ -1837,7 +1837,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>An unlocked Linux filesystem is already visible on this drive. Boot Bitch will reuse the existing mapper and will not close or reopen a mapping created by this recovery session. Mounting happens during diagnostics (read-only) and repairs (read-write); data filesystems are never auto-mounted on selection.</source>
-        <translation>Egy nyitott Linux fájlrendszer már látható ezen a meghajtón. A Boot Bitch újra felhasználja a meglévő térképészt, és nem zárja be vagy nem nyitja meg újra a helyreállítási ülés által létrehozott térképeket. Felszerelés történik a diagnosztika (csak olvasható) és javítások (read- write) során; adatfájlok soha nem auto-telepített kiválasztásra.</translation>
+        <translation>Egy nyitott Linux fájlrendszer már látható ezen a meghajtón. A Boot Bitch újra felhasználja a meglévő térképészt, és nem zárja be vagy nem nyitja meg újra a helyreállítási ülés által létrehozott térképeket. Felszerelés történik a diagnosztika (csak olvasható) és javítások (írható-olvasható) során; adatfájlok soha nem auto-telepített kiválasztásra.</translation>
     </message>
     <message>
         <source>Append a NOTE entry to the live session register.</source>
@@ -1901,7 +1901,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration skipped: the running host target could not be resolved.</source>
-        <translation>Automatikus read- csak diagnosztika regeneráció kimaradt: a futó host cél nem sikerült megoldani.</translation>
+        <translation>Automatikus csak olvasható diagnosztika regeneráció kimaradt: a futó host cél nem sikerült megoldani.</translation>
     </message>
     <message>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
@@ -3095,7 +3095,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Probed read-only by the helper; a saved edit invalidates the cached diagnostics.</source>
-        <translation>Probed read- csak a helper; a mentett szerkesztő érvényteleníti a tárolt diagnosztika.</translation>
+        <translation>Probed csak olvasható a helper; a mentett szerkesztő érvényteleníti a tárolt diagnosztika.</translation>
     </message>
     <message>
         <source>Protected running host - details</source>
@@ -3965,7 +3965,7 @@ Nyomja meg a Systems vagy Javító lap újra létrehozni a munkamenet, majd futt
     </message>
     <message>
         <source>The first entry is the live session; earlier files in the log directory are listed read-only below it.</source>
-        <translation>Az első bejegyzés a live session; korábbi fájlok a naplókönyvtárban vannak felsorolva read- csak alatta.</translation>
+        <translation>Az első bejegyzés a live session; korábbi fájlok a naplókönyvtárban vannak felsorolva csak olvasható alatta.</translation>
     </message>
     <message>
         <source>The helper could not list the repair-system folder:
@@ -4753,7 +4753,7 @@ A parancs még nem kezdődött el.</translation>
     </message>
     <message>
         <source>No GRUB legacy menu.lst on this scope; trying the GRUB grub.cfg boot menu read-only.</source>
-        <translation>Nincs GRUB hagyaték menü ezen a területen; próbálja a GRUB grub.cfg boot menü read- csak.</translation>
+        <translation>Nincs GRUB hagyaték menü ezen a területen; próbálja a GRUB grub.cfg boot menü csak olvasható.</translation>
     </message>
     <message>
         <source>No boot menu configuration was found on this drive. The system may have no GRUB, extlinux/syslinux or GRUB legacy boot menu, or its configuration lives elsewhere.</source>

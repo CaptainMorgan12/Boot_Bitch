@@ -741,6 +741,12 @@ private:
     // evidence reports a canonical running root (no -rollback-before- name) —
     // the staging was already reversed on disk and the record is stale.
     bool hostRebootRecordStaleAgainstEvidence() const;
+    // The stale-reminder self-clear: when FRESH running-host capability
+    // evidence proves the staged rollback already reversed (the helper's own
+    // read-only running-root probe — the round-189 cross-check), the
+    // persisted rebootRequired* record clears itself instead of waiting for
+    // the user's Cancel click.  Re-renders the banner either way.
+    void reconcileStaleHostRollbackReminder();
     // True for either the legacy rollback flag or a generalized rollback entry.
     bool rollbackRebootPending() const;
     void confirmAndRebootHost();

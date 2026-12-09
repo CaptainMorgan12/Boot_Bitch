@@ -1369,7 +1369,7 @@
     </message>
     <message>
         <source>read-only boot error journal read</source>
-        <translation>jurnal de eroare de boot doar-read</translation>
+        <translation>jurnal de eroare de boot doar pentru citire</translation>
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
@@ -3135,7 +3135,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
-        <translation>Diagnostice doar-read completat; revizuiți dovezile complete în jurnale înainte de a confirma repararea.</translation>
+        <translation>Diagnostice doar pentru citire completat; revizuiți dovezile complete în jurnale înainte de a confirma repararea.</translation>
     </message>
     <message>
         <source>Read-only inventory only; run diagnostics to confirm.</source>
@@ -3143,11 +3143,11 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>Read-only inventory plus helper-confirmed facts; mirrors the modern Qt6 Selected drive details panel.</source>
-        <translation>Inventar numai-read plus fapte confirmate de ajutor; oglindește panoul modern Qt6 Detalii de unitate selectate.</translation>
+        <translation>Inventar numai pentru citire plus fapte confirmate de ajutor; oglindește panoul modern Qt6 Detalii de unitate selectate.</translation>
     </message>
     <message>
         <source>Read-only protected-running-system facts: the helper OS fact plus the inventory model, device path, size, transport and critical mounts. Nothing here is probed destructively.</source>
-        <translation>Read-numai protejate-running-sistem de fapte: helper OS fapt plus modelul de inventar, calea dispozitivului, dimensiunea, transport și montari critice. Nimic aici nu este cercetat distructiv.</translation>
+        <translation>Numai pentru citire protejate-running-sistem de fapte: helper OS fapt plus modelul de inventar, calea dispozitivului, dimensiunea, transport și montari critice. Nimic aici nu este cercetat distructiv.</translation>
     </message>
     <message>
         <source>Read-only target view; no files are modified.</source>
@@ -3299,7 +3299,7 @@ Apăsați Autorizați pe fila Systems sau Reparare pentru a stabili sesiunea, sa
     </message>
     <message>
         <source>Run All for the current scope and refresh the read-only backend profile.</source>
-        <translation>Rulați Toate pentru domeniul de aplicare curent și reîmprospătați profilul backend numai-read.</translation>
+        <translation>Rulați Toate pentru domeniul de aplicare curent și reîmprospătați profilul backend numai pentru citire.</translation>
     </message>
     <message>
         <source>Run All runs every available read-only diagnostic for the current scope; selecting a check runs it alone. Diagnostics are read-only and are the only evidence source for the gated repair actions.</source>

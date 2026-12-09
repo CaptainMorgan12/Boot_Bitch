@@ -1837,7 +1837,7 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>An unlocked Linux filesystem is already visible on this drive. Boot Bitch will reuse the existing mapper and will not close or reopen a mapping created by this recovery session. Mounting happens during diagnostics (read-only) and repairs (read-write); data filesystems are never auto-mounted on selection.</source>
-        <translation>Ein entsperrtes Linux-Dateisystem ist bereits auf diesem Laufwerk sichtbar. Boot Bitch wird den vorhandenen Mapper wiederverwenden und ein von dieser Wiederherstellungssitzung erstelltes Mapping nicht schließen oder erneut öffnen. Die Montage erfolgt während der Diagnose (schreibgeschützt) und Reparaturen (read-write); Datendateisysteme werden bei der Auswahl nie automatisch gemountet.</translation>
+        <translation>Ein entsperrtes Linux-Dateisystem ist bereits auf diesem Laufwerk sichtbar. Boot Bitch wird den vorhandenen Mapper wiederverwenden und ein von dieser Wiederherstellungssitzung erstelltes Mapping nicht schließen oder erneut öffnen. Die Montage erfolgt während der Diagnose (schreibgeschützt) und Reparaturen (Lese-/Schreibzugriff); Datendateisysteme werden bei der Auswahl nie automatisch gemountet.</translation>
     </message>
     <message>
         <source>Append a NOTE entry to the live session register.</source>

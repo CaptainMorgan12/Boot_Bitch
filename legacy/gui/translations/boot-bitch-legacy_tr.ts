@@ -1837,7 +1837,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>An unlocked Linux filesystem is already visible on this drive. Boot Bitch will reuse the existing mapper and will not close or reopen a mapping created by this recovery session. Mounting happens during diagnostics (read-only) and repairs (read-write); data filesystems are never auto-mounted on selection.</source>
-        <translation>Açıklanmış bir Linux dosya sistemi zaten bu sürücüde görünür. Boot Bitch mevcut haritayı yeniden kullanacaktır ve bu kurtarma seansı tarafından yaratılan bir haritayı kapatmayacaktır. Mounting tanı sırasında (yalnızca) ve onarımlar sırasında gerçekleşir (read-write); veri dosya sistemleri asla seçimde otomatik değildir.</translation>
+        <translation>Açıklanmış bir Linux dosya sistemi zaten bu sürücüde görünür. Boot Bitch mevcut haritayı yeniden kullanacaktır ve bu kurtarma seansı tarafından yaratılan bir haritayı kapatmayacaktır. Mounting tanı sırasında (yalnızca) ve onarımlar sırasında gerçekleşir (okuma-yazma); veri dosya sistemleri asla seçimde otomatik değildir.</translation>
     </message>
     <message>
         <source>Append a NOTE entry to the live session register.</source>
