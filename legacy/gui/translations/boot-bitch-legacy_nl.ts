@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Gerepareerd mappad toegevoegd aan de Repair \xE2\x86\x92 Host klaarzettingslijst: %1. Er is geen kopie gevonden.</translation>
+        <translation>Gerepareerd mappad toegevoegd aan de reparatie \xE2\x86\x92 Host klaarzettingslijst: %1. Er is geen kopie gevonden.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Niet beschikbaar: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Gerepareerd mappad toegevoegd aan de Repair \xE2\x86\x92 Host klaarzettingslijst: %1. Er is geen kopie gevonden.</translation>
+        <translation>Gerepareerd mappad toegevoegd aan de reparatie \xE2\x86\x92 Host klaarzettingslijst: %1. Er is geen kopie gevonden.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>

@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Fügen Sie den Ordner &quot;Repair&quot; hinzu \xE2\x86\x92 Host Bereitstellungsliste: %1. Eine Kopie ist nicht entstanden.</translation>
+        <translation>Fügen Sie den Ordner &quot;Reparatur&quot; hinzu \xE2\x86\x92 Host Bereitstellungsliste: %1. Eine Kopie ist nicht entstanden.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Nicht verfügbar: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Fügen Sie den Ordner &quot;Repair&quot; hinzu \xE2\x86\x92 Host Bereitstellungsliste: %1. Eine Kopie ist nicht entstanden.</translation>
+        <translation>Fügen Sie den Ordner &quot;Reparatur&quot; hinzu \xE2\x86\x92 Host Bereitstellungsliste: %1. Eine Kopie ist nicht entstanden.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>

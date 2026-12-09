@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Onarım \xE2\x86\x92 için onarım sistemi klasörü yolu eklendi Host hazırlık listesi: %1. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>Onarım \xE2\x86\x92 için onarım sistemi klasörü yolu eklendi Ev sahibi hazırlık listesi: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -313,7 +313,7 @@
     </message>
     <message>
         <source>Full Repair plan: unavailable on this frontend - read-only check only</source>
-        <translation>Full Tamir planı: Bu ön uçta mevcut değil - sadece sadece sadece kontrol</translation>
+        <translation>Full Tamir planı: Bu ön uçta mevcut değil - sadece kontrol</translation>
     </message>
     <message>
         <source>Full diagnostic report</source>
@@ -349,7 +349,7 @@
     </message>
     <message>
         <source>Host+Target</source>
-        <translation>Host+ Hedef Hedef Hedef Hedef Hedef</translation>
+        <translation>Host+ Hedef</translation>
     </message>
     <message>
         <source>Host/Repair</source>
@@ -1205,7 +1205,7 @@
     </message>
     <message>
         <source>Yes</source>
-        <translation>Evet Evet Evet</translation>
+        <translation>Evet</translation>
     </message>
     <message>
         <source>akmods is not installed in the target system.</source>
@@ -1761,7 +1761,7 @@ Un available: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Onarım \xE2\x86\x92 için onarım sistemi klasörü yolu eklendi Host hazırlık listesi: %1. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>Onarım \xE2\x86\x92 için onarım sistemi klasörü yolu eklendi Ev sahibi hazırlık listesi: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -1989,7 +1989,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Check</source>
-        <translation>Check Check Check Check</translation>
+        <translation>Check</translation>
     </message>
     <message>
         <source>Check File Systems (Full Repair pre-stage)</source>
@@ -2501,7 +2501,7 @@ Sadece yardımcı standart girişi üzerinden şifrelenmek için gönderilir ve 
     </message>
     <message>
         <source>Filter the visible log by entry kind. Selecting a diagnostic section shows the lines captured for that section; a workflow filter such as File system repair or Package repair shows its mapped repair lines (File copy has no lines in this frontend). Save As always writes every entry.</source>
-        <translation>Giriş türü ile görünür log filtreleyin. Bir teşhis bölümü bu bölüm için yakalanan hatları gösterir; File sistemi onarım veya Paket onarımı gibi bir iş akışı filtresi haritalı onarım hatları (File kopyası bu ön uçta hiçbir çizgiye sahiptir). Kaydet Kaydet Kaydet Her zaman her giriş yazarken.</translation>
+        <translation>Giriş türü ile görünür log filtreleyin. Bir teşhis bölümü bu bölüm için yakalanan hatları gösterir; File sistemi onarım veya Paket onarımı gibi bir iş akışı filtresi haritalı onarım hatları (File kopyası bu ön uçta hiçbir çizgiye sahiptir). Kaydet Her zaman her giriş yazarken.</translation>
     </message>
     <message>
         <source>Filter:</source>
@@ -3019,7 +3019,7 @@ Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım
     </message>
     <message>
         <source>Open</source>
-        <translation>Open Open Open Open</translation>
+        <translation>Open</translation>
     </message>
     <message>
         <source>Open Selected</source>
@@ -4105,7 +4105,7 @@ Oturumu yeniden kurmak için Sistem veya Onarım sekmesini Yazarlaştırın, son
     </message>
     <message>
         <source>Type any characters to show matching log entries (case-insensitive). Save As always writes every entry.</source>
-        <translation>Eş giriş giriş girişlerini göstermek için herhangi bir karakter yazın (case-in sensitive). Kaydet Kaydet Kaydet Her zaman her giriş yazarken.</translation>
+        <translation>Eş giriş giriş girişlerini göstermek için herhangi bir karakter yazın (case-in sensitive). Kaydet Her zaman her giriş yazarken.</translation>
     </message>
     <message>
         <source>Type the answer (Enter = Send)</source>
@@ -4205,7 +4205,7 @@ Yardımcı, şifrele geçici bir cihaz-mapper haritasını açar ve bu kurtarma 
     </message>
     <message>
         <source>Value</source>
-        <translation>Değer Değer Değer Değer Değer Değer Değer Değer Değer Değer Değer Değer</translation>
+        <translation>Değer</translation>
     </message>
     <message>
         <source>Viewing a prior session log (read-only): %1</source>
@@ -4781,7 +4781,7 @@ Komut başlamadı.</translation>
     </message>
     <message>
         <source>default</source>
-        <translation>varsayılan varsayılan varsayılan varsayılan varsayılan</translation>
+        <translation>varsayılan</translation>
     </message>
     <message>
         <source>Choose a folder from the repaired system</source>

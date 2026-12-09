@@ -3739,7 +3739,7 @@ El ayudante mantiene sus preluz de tiempo de ejecución; el comando se transmite
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Estira al menos una fuente y nombre una ruta de destino primero.</translation>
+        <translation>Preparar al menos una fuente y nombre una ruta de destino primero.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>

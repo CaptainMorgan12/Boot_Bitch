@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tilføjet repaired- system mappe sti til Reparer → Værts klargøringsliste: %1. Der er ingen kopi.</translation>
+        <translation>Tilføjet repareret system mappe sti til Reparer → Værts klargøringsliste: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -165,7 +165,7 @@
     </message>
     <message>
         <source>Combines all read-only diagnostics for the selected scope (same as Run All).</source>
-        <translation>Kombinerer alle read- only diagnostik til det valgte anvendelsesområde (samme som Kør alle).</translation>
+        <translation>Kombinerer alle skrivebeskyttet diagnostik til det valgte anvendelsesområde (samme som Kør alle).</translation>
     </message>
     <message>
         <source>Complete Configuration</source>
@@ -253,7 +253,7 @@
     </message>
     <message>
         <source>Displays the running host or selected repair system&apos;s fstab; repair-system inspection is mounted read-only.</source>
-        <translation>Viser den kørende vært eller det valgte reparationssystems fstab; inspektion af reparationssystemet er kun monteret read- only.</translation>
+        <translation>Viser den kørende vært eller det valgte reparationssystems fstab; inspektion af reparationssystemet er kun monteret skrivebeskyttet.</translation>
     </message>
     <message>
         <source>Distribution and boot backend profile</source>
@@ -617,7 +617,7 @@
     </message>
     <message>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
-        <translation>Klar: krævede cache read- only diagnostik er tilgængelige for de valgte trin. Gennemgå dem i Diagnostik eller Logs før bekræftelse.</translation>
+        <translation>Klar: krævede cache skrivebeskyttet diagnostik er tilgængelige for de valgte trin. Gennemgå dem i Diagnostik eller Logs før bekræftelse.</translation>
     </message>
     <message>
         <source>Rebuild DKMS</source>
@@ -865,7 +865,7 @@
     </message>
     <message>
         <source>Reviews kernel files and verifies matching initramfs images through a read-only inspection.</source>
-        <translation>Anmeldelser kerne filer og verificerer matchende initramfs billeder gennem en read- only inspektion.</translation>
+        <translation>Anmeldelser kerne filer og verificerer matchende initramfs billeder gennem en skrivebeskyttet inspektion.</translation>
     </message>
     <message>
         <source>Reviews the GRUB configuration without changing boot files.</source>
@@ -909,11 +909,11 @@
     </message>
     <message>
         <source>Run the read-only file system check for the selected system&apos;s root and /boot filesystems and report each device&apos;s check tool and result without changing anything. This legacy frontend exposes the read-only check only; device repair is not wired.</source>
-        <translation>Kør den read- only filsystem check for det valgte systems root og / boot filsystemer og rapportere hver enheds check værktøj og resultat uden at ændre noget. Denne arv frontend udsætter read- only check kun; enhed reparation er ikke kappet.</translation>
+        <translation>Kør den skrivebeskyttet filsystem check for det valgte systems root og / boot filsystemer og rapportere hver enheds check værktøj og resultat uden at ændre noget. Denne arv frontend udsætter skrivebeskyttet check kun; enhed reparation er ikke kappet.</translation>
     </message>
     <message>
         <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
-        <translation>Kør read- only filsystem check på det valgte systems root og / boot filsystemer, derefter reparere kun de enheder, der rapporterer fejl. Etch-checkværktøjerne (e2fsck for ext2 / ext3) kører først efter at hjælperen frigiver sine read- only monteringer; en stillmonteret filsystem er aldrig repareret offline og uunderstøttet filsystemer er rapporteret snarere end gættet om.</translation>
+        <translation>Kør skrivebeskyttet filsystem check på det valgte systems root og / boot filsystemer, derefter reparere kun de enheder, der rapporterer fejl. Etch-checkværktøjerne (e2fsck for ext2 / ext3) kører først efter at hjælperen frigiver sine skrivebeskyttet monteringer; en stillmonteret filsystem er aldrig repareret offline og uunderstøttet filsystemer er rapporteret snarere end gættet om.</translation>
     </message>
     <message>
         <source>Run the read-only safety preflight.</source>
@@ -921,7 +921,7 @@
     </message>
     <message>
         <source>Runs the read-only file system check for the selected system&apos;s root, /boot and other filesystems.</source>
-        <translation>Kører den read- only filsystem check for det valgte systems root, / boot og andre filsystemer.</translation>
+        <translation>Kører den skrivebeskyttet filsystem check for det valgte systems root, / boot og andre filsystemer.</translation>
     </message>
     <message>
         <source>Select repair-system source folder</source>
@@ -1057,7 +1057,7 @@
     </message>
     <message>
         <source>The selected scope has no supported file system type for a read-only check.</source>
-        <translation>Det valgte anvendelsesområde har ingen understøttet filsystemtype for en read- only check.</translation>
+        <translation>Det valgte anvendelsesområde har ingen understøttet filsystemtype for en skrivebeskyttet check.</translation>
     </message>
     <message>
         <source>The selected scope&apos;s root, /boot, ESP and /home filesystems could not be resolved.</source>
@@ -1237,7 +1237,7 @@
     </message>
     <message>
         <source>combined read-only diagnostic report</source>
-        <translation>kombineret read-only diagnostisk rapport</translation>
+        <translation>kombineret skrivebeskyttet diagnostisk rapport</translation>
     </message>
     <message>
         <source>default.target and display-manager.service were already correct</source>
@@ -1361,79 +1361,79 @@
     </message>
     <message>
         <source>read-only EFI/UKI evidence inspection</source>
-        <translation>read- only EFI / UKI evidensinspektion</translation>
+        <translation>skrivebeskyttet EFI / UKI evidensinspektion</translation>
     </message>
     <message>
         <source>read-only GPU driver stack review</source>
-        <translation>read- only GPU driver stack review</translation>
+        <translation>skrivebeskyttet GPU driver stack review</translation>
     </message>
     <message>
         <source>read-only GRUB configuration review</source>
-        <translation>read- only GRUB configuration review</translation>
+        <translation>skrivebeskyttet GRUB configuration review</translation>
     </message>
     <message>
         <source>read-only LUKS and crypttab review</source>
-        <translation>read- only LUKS and crypttab review</translation>
+        <translation>skrivebeskyttet LUKS and crypttab review</translation>
     </message>
     <message>
         <source>read-only boot chain and unlock evidence correlation</source>
-        <translation>read- only boot chain and unlock evidence korrelation</translation>
+        <translation>skrivebeskyttet boot chain and unlock evidence korrelation</translation>
     </message>
     <message>
         <source>read-only boot error journal read</source>
-        <translation>read- only boot error journal read</translation>
+        <translation>skrivebeskyttet boot error journal read</translation>
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
-        <translation>read- only boot mounts and / boot indholdsinspektion</translation>
+        <translation>skrivebeskyttet boot mounts and / boot indholdsinspektion</translation>
     </message>
     <message>
         <source>read-only device-mapper state review</source>
-        <translation>read- only device- mapper state review</translation>
+        <translation>skrivebeskyttet device- mapper state review</translation>
     </message>
     <message>
         <source>read-only disk usage summary</source>
-        <translation>read- only disk use summary</translation>
+        <translation>skrivebeskyttet disk use summary</translation>
     </message>
     <message>
         <source>read-only display manager review</source>
-        <translation>read- only display manager review</translation>
+        <translation>skrivebeskyttet display manager review</translation>
     </message>
     <message>
         <source>read-only distribution and boot backend profiling</source>
-        <translation>read- only distribution and boot backend profilering</translation>
+        <translation>skrivebeskyttet distribution and boot backend profilering</translation>
     </message>
     <message>
         <source>read-only environment and protection-state inspection</source>
-        <translation>read- only environment and protection-state inspection</translation>
+        <translation>skrivebeskyttet environment and protection-state inspection</translation>
     </message>
     <message>
         <source>read-only file system check</source>
-        <translation>read- only filsystem check</translation>
+        <translation>skrivebeskyttet filsystem check</translation>
     </message>
     <message>
         <source>read-only fstab display</source>
-        <translation>read- only fstab display</translation>
+        <translation>skrivebeskyttet fstab display</translation>
     </message>
     <message>
         <source>read-only helper diagnostic</source>
-        <translation>read- only helper diagnosis</translation>
+        <translation>skrivebeskyttet helper diagnosis</translation>
     </message>
     <message>
         <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>read- only input-enhed og initramfs tastaturinspektion</translation>
+        <translation>skrivebeskyttet input-enhed og initramfs tastaturinspektion</translation>
     </message>
     <message>
         <source>read-only kernel and initramfs inspection</source>
-        <translation>read- only kernel and initramfs inspection</translation>
+        <translation>skrivebeskyttet kernel and initramfs inspection</translation>
     </message>
     <message>
         <source>read-only network adapter and connectivity inspection</source>
-        <translation>read- only netværksadapter og konnektivitet</translation>
+        <translation>skrivebeskyttet netværksadapter og konnektivitet</translation>
     </message>
     <message>
         <source>read-only package state inspection</source>
-        <translation>read- only pakkestatskontrol</translation>
+        <translation>skrivebeskyttet pakkestatskontrol</translation>
     </message>
     <message>
         <source>rebuilt initramfs images are byte-identical</source>
@@ -1481,7 +1481,7 @@
     </message>
     <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
-        <translation>den nedarvede frontend udsætter den read- only filsystem check kun; per- enhed reparation er ikke koblet på denne frontend (mislykkes lukket)</translation>
+        <translation>den nedarvede frontend udsætter den skrivebeskyttet filsystem check kun; per- enhed reparation er ikke koblet på denne frontend (mislykkes lukket)</translation>
     </message>
     <message>
         <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
@@ -1497,7 +1497,7 @@
     </message>
     <message>
         <source>the read-only check reported no errors</source>
-        <translation>read- only check rapporterede ingen fejl</translation>
+        <translation>skrivebeskyttet check rapporterede ingen fejl</translation>
     </message>
     <message>
         <source>the simulated fix-broken transaction proposed no package changes</source>
@@ -1517,7 +1517,7 @@
     </message>
     <message>
         <source>validation is read-only</source>
-        <translation>valideringen er read- only</translation>
+        <translation>valideringen er skrivebeskyttet</translation>
     </message>
 </context>
 <context>
@@ -1685,7 +1685,7 @@ Utilgængelig: %1</translation>
     </message>
     <message>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;This GUI is the package&apos;s entry point: a Qt 3.3.x frontend with the ported guarded helper for Debian Etch-era systems.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. The guarded Debian/APT package stages (interrupted configuration, broken dependencies, metadata refresh, upgrade), GRUB-legacy configuration regeneration, LUKS target unlock and guarded target-file editing run through the ported helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;&lt;p&gt;The modern-only features - verified File Copy, Btrfs snapshot rollback, EFI/UKI and extlinux repair, boot-stack reconciliation and Make Default - are greyed with the helper&apos;s own probe reasons on this frontend; Arch/Alpine/Fedora package backends stay diagnostics-only here.&lt;/p&gt;&lt;p&gt;The first privileged action authorizes one cached administrator session per scope through a hidden-input modal (the Qt GUI remains unprivileged). It can be ended at any time from File - Lock Administrator Session.&lt;/p&gt;</source>
-        <translation>&lt; h3 &gt; Boot Bitch %1 &lt; / h3 &gt; &lt; p &gt; &lt; b &gt; Udvikler: &lt; / b &gt; CaptainMorgan12 &lt; / p &gt; &lt; p &gt; Denne GUI er pakkens indgang: en Qt 3.3.x-frontend med den porterede bevogtet hjælper til Debian Etch- era-systemer. &lt; / p &gt; &lt; p &gt; &lt; b &gt; Bevogtet reparationstilstand: &lt; / b &gt; read- only diagnostik kan inspicere enten den beskyttede Running Host eller et eksplicit udvalgt reparationdrev. De bevogtede Debian / APT-pakkefaser (afbrudt konfiguration, brudte afhængigheder, metadata genopfriske, opgradering), GRUB- nedarvede konfigurationsregenerering, LUKS-mållåsning og bevogtet target- filredigering kører gennem den porterede hjælper efter bekræftelse; Værtsvedligeholdelse muliggør de samme understøttede faser indbygget på det aktive system efter at have gentaget værtens identitet og boot- mount kontroller. &lt; / p &gt; &lt; p &gt; De moderniserede-kun funktioner - verificeret File Copy, Btrfs snapshot rollback, EFI / UKI og extlinux reparation, boot- stack forsoning og Make Standard - er gråt med hjælperens egne sonde grunde på denne frontend; Arch / Alpine / Fedora pakke backends ophold diagnostics-kun her. &lt; / p &gt; &lt; p &gt; Den første privilegerede aktion giver tilladelse til en cachet administrator session pr. omfang gennem en skjult input-modal (Qt GUI forbliver uprivilegeret). Det kan afsluttes når som helst fra Fil - Lås Administrator Session. &lt; / p &gt;</translation>
+        <translation>&lt; h3 &gt; Boot Bitch %1 &lt; / h3 &gt; &lt; p &gt; &lt; b &gt; Udvikler: &lt; / b &gt; CaptainMorgan12 &lt; / p &gt; &lt; p &gt; Denne GUI er pakkens indgang: en Qt 3.3.x-frontend med den porterede bevogtet hjælper til Debian Etch- era-systemer. &lt; / p &gt; &lt; p &gt; &lt; b &gt; Bevogtet reparationstilstand: &lt; / b &gt; skrivebeskyttet diagnostik kan inspicere enten den beskyttede Running Host eller et eksplicit udvalgt reparationdrev. De bevogtede Debian / APT-pakkefaser (afbrudt konfiguration, brudte afhængigheder, metadata genopfriske, opgradering), GRUB- nedarvede konfigurationsregenerering, LUKS-mållåsning og bevogtet target- filredigering kører gennem den porterede hjælper efter bekræftelse; Værtsvedligeholdelse muliggør de samme understøttede faser indbygget på det aktive system efter at have gentaget værtens identitet og boot- mount kontroller. &lt; / p &gt; &lt; p &gt; De moderniserede-kun funktioner - verificeret File Copy, Btrfs snapshot rollback, EFI / UKI og extlinux reparation, boot- stack forsoning og Make Standard - er gråt med hjælperens egne sonde grunde på denne frontend; Arch / Alpine / Fedora pakke backends ophold diagnostics-kun her. &lt; / p &gt; &lt; p &gt; Den første privilegerede aktion giver tilladelse til en cachet administrator session pr. omfang gennem en skjult input-modal (Qt GUI forbliver uprivilegeret). Det kan afsluttes når som helst fra Fil - Lås Administrator Session. &lt; / p &gt;</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
@@ -1705,11 +1705,11 @@ Utilgængelig: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>En read- only diagnose kører; annullere det at vælge et reparationsmål. Mutering reparationer er aldrig aflyst.</translation>
+        <translation>En skrivebeskyttet diagnose kører; annullere det at vælge et reparationsmål. Mutering reparationer er aldrig aflyst.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
-        <translation>En read- only diagnose kører; annullere det at skifte omfang. Mutering reparationer er aldrig aflyst.</translation>
+        <translation>En skrivebeskyttet diagnose kører; annullere det at skifte omfang. Mutering reparationer er aldrig aflyst.</translation>
     </message>
     <message>
         <source>A repair was not proven unchanged, so the cached diagnostics are invalidated. Run diagnostics again before another gated action.</source>
@@ -1761,7 +1761,7 @@ Utilgængelig: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tilføjet repaired- system mappe sti til Reparer → Værts klargøringsliste: %1. Der er ingen kopi.</translation>
+        <translation>Tilføjet repareret system mappe sti til Reparer → Værts klargøringsliste: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -1849,7 +1849,7 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>An unlocked Linux filesystem is already visible on this drive. Boot Bitch will reuse the existing mapper and will not close or reopen a mapping created by this recovery session. Mounting happens during diagnostics (read-only) and repairs (read-write); data filesystems are never auto-mounted on selection.</source>
-        <translation>Et ulåst Linux-filsystem er allerede synligt på dette drev. Boot Bitch vil genbruge den eksisterende mapper og vil ikke lukke eller genåbne en kortlægning skabt af denne recovery session. Montering sker under diagnostik (read- only) og reparationer (read- write); data filsystemer er aldrig automatisk monteret på valg.</translation>
+        <translation>Et ulåst Linux-filsystem er allerede synligt på dette drev. Boot Bitch vil genbruge den eksisterende mapper og vil ikke lukke eller genåbne en kortlægning skabt af denne recovery session. Montering sker under diagnostik (skrivebeskyttet) og reparationer (read- write); data filsystemer er aldrig automatisk monteret på valg.</translation>
     </message>
     <message>
         <source>Append a NOTE entry to the live session register.</source>
@@ -1897,27 +1897,27 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
-        <translation>Automatisk read- only diagnostik regenerering er under behandling, indtil et omfang er klar (%1).</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering er under behandling, indtil et omfang er klar (%1).</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1); it never opens an authorization prompt by itself.</source>
-        <translation>Automatisk read- only diagnostik regenerering er under behandling, indtil administratoren godkendelse er aktiv (%1); det åbner aldrig en godkendelse prompt af sig selv.</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering er under behandling, indtil administratoren godkendelse er aktiv (%1); det åbner aldrig en godkendelse prompt af sig selv.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
-        <translation>Automatisk read- only diagnostik regenerering planlagt efter %1.</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering planlagt efter %1.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration skipped: %1</source>
-        <translation>Automatisk read- only diagnostik regenerering sprunget: %1</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering sprunget: %1</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration skipped: the running host target could not be resolved.</source>
-        <translation>Automatisk read- only diagnostik regenerering sprunget: det kørende vært mål kunne ikke løses.</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering sprunget: det kørende vært mål kunne ikke løses.</translation>
     </message>
     <message>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
-        <translation>Automatisk regenerere read- only diagnostik efter reparationer eller mål ændringer</translation>
+        <translation>Automatisk regenerere skrivebeskyttet diagnostik efter reparationer eller mål ændringer</translation>
     </message>
     <message>
         <source>Available</source>
@@ -1957,7 +1957,7 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Browse folders from the selected repaired system through temporary read-only mounts. Nothing is written while browsing, and the guarded copy validates the chosen path again before any write.</source>
-        <translation>Gennemse mapper fra det valgte reparerede system gennem midlertidig read- only monts. Intet skrives under browsing, og den bevogtede kopi validerer den valgte sti igen før nogen skriver.</translation>
+        <translation>Gennemse mapper fra det valgte reparerede system gennem midlertidig skrivebeskyttet monts. Intet skrives under browsing, og den bevogtede kopi validerer den valgte sti igen før nogen skriver.</translation>
     </message>
     <message>
         <source>Browse repair folders...</source>
@@ -1969,7 +1969,7 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
-        <translation>Gennemse det valgte reparationssystem gennem hjælperens midlertidige read- only mounts og vælg en absolut destination sti. Ingen målfiler ændres under browsing.</translation>
+        <translation>Gennemse det valgte reparationssystem gennem hjælperens midlertidige skrivebeskyttet mounts og vælg en absolut destination sti. Ingen målfiler ændres under browsing.</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -2325,7 +2325,7 @@ Hjælpen holder sin retning og sti indeslutning kontrol; en følsom repair-syste
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Driver er opført på den read- only inventar. Vælg en række til at inspicere den; Vælg Target vælger den valgte ikke-vært drev med sin autoløst Linux root komponent.</translation>
+        <translation>Driver er opført på den skrivebeskyttet inventar. Vælg en række til at inspicere den; Vælg Target vælger den valgte ikke-vært drev med sin autoløst Linux root komponent.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
@@ -2589,7 +2589,7 @@ Det sendes kun til kryptsetup over hjælperens standard input og er aldrig logge
     </message>
     <message>
         <source>Host capability scan refreshed (read-only PATH probes; nothing was executed). Missing optional tools disable only the related features.</source>
-        <translation>Vært kapacitet scanne genopfrisket (read- only PATH prober; intet blev udført). Manglende valgfrie værktøjer deaktivere kun de tilhørende funktioner.</translation>
+        <translation>Vært kapacitet scanne genopfrisket (skrivebeskyttet PATH prober; intet blev udført). Manglende valgfrie værktøjer deaktivere kun de tilhørende funktioner.</translation>
     </message>
     <message>
         <source>Host command</source>
@@ -2719,7 +2719,7 @@ Hjælpen kontrollerer uafhængigt, at de valgte disk backs /, / boot og / boot /
     </message>
     <message>
         <source>Live / installer media is read-only boot media and cannot be selected as a repair target.</source>
-        <translation>Live / installer medier er read- only boot medier og kan ikke vælges som en reparation mål.</translation>
+        <translation>Live / installer medier er skrivebeskyttet boot medier og kan ikke vælges som en reparation mål.</translation>
     </message>
     <message>
         <source>Lock Administrator Session</source>
@@ -2947,7 +2947,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>No repair target is committed. Choose Select Target on the Systems tab (or Host Maintenance for the protected running host) first.</source>
-        <translation>Der er ingen reparationsmål. Vælg Vælg mål på fanebladet Systemer (eller Vært Vedligeholdelse for den beskyttede kørende vært) først.</translation>
+        <translation>Der er ingen reparationsmål. Vælg mål på fanebladet Systemer (eller Vært Vedligeholdelse for den beskyttede kørende vært) først.</translation>
     </message>
     <message>
         <source>No repair tool is selected.</source>
@@ -3031,7 +3031,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Open a read-only folder view; the target is unmounted after each listing.</source>
-        <translation>Åbn en read- only mappe visning; målet er afmonteret efter hver liste.</translation>
+        <translation>Åbn en skrivebeskyttet mappe visning; målet er afmonteret efter hver liste.</translation>
     </message>
     <message>
         <source>Open the selected repaired-system folder.</source>
@@ -3131,7 +3131,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Re-read the read-only kernel inventory (/proc/partitions, /proc/mounts, /proc/swaps, /sys/block, /dev/mapper, /dev/disk/by-* and the udev metadata database). No block device is opened and nothing is written.</source>
-        <translation>Re- read the read- only kernel inventory (/ proc / partitions, / proc / mounts, / proc / swaps, / sys / block, / dev / mapper, / dev / disk / by- * and the udev metadata database). Ingen blok enhed er åbnet og intet er skrevet.</translation>
+        <translation>Re- read the skrivebeskyttet kernel inventory (/ proc / partitions, / proc / mounts, / proc / swaps, / sys / block, / dev / mapper, / dev / disk / by- * and the udev metadata database). Ingen blok enhed er åbnet og intet er skrevet.</translation>
     </message>
     <message>
         <source>Re-run Diagnostic</source>
@@ -3139,7 +3139,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Re-run the read-only host capability probes (a PATH search, nothing is executed) and refresh the distribution summary.</source>
-        <translation>Kør de read- only vært kapacitet prober (en PATH søgning, intet er udført) og opdatere distributionen resumé.</translation>
+        <translation>Kør de skrivebeskyttet vært kapacitet prober (en PATH søgning, intet er udført) og opdatere distributionen resumé.</translation>
     </message>
     <message>
         <source>Read or edit the selected target configuration file through the guarded helper; a saved edit invalidates cached diagnostics.</source>
@@ -3203,7 +3203,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Regenerates the cached read-only diagnostics for the current scope after an operation that invalidates them (LUKS unlock, target configuration edit). It runs only inside an already authorized administrator session and never opens an authorization prompt by itself.</source>
-        <translation>Regenererer cachen read- only diagnostik for det nuværende omfang efter en operation, der ugyldiggør dem (LUKS låse, mål konfiguration redigering). Det kører kun inden for en allerede autoriseret administrator session og aldrig åbner en tilladelse prompt af sig selv.</translation>
+        <translation>Regenererer cachen skrivebeskyttet diagnostik for det nuværende omfang efter en operation, der ugyldiggør dem (LUKS låse, mål konfiguration redigering). Det kører kun inden for en allerede autoriseret administrator session og aldrig åbner en tilladelse prompt af sig selv.</translation>
     </message>
     <message>
         <source>Regenerating Host diagnostics automatically</source>
@@ -3219,7 +3219,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
-        <translation>Genindlæs denne repaired- system mappe gennem en frisk read- only mount.</translation>
+        <translation>Genindlæs denne repareret system mappe gennem en frisk skrivebeskyttet mount.</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -3303,19 +3303,19 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Run All - run every available read-only diagnostic for the current scope.</source>
-        <translation>Kør All - kør alle tilgængelige read- only diagnostik for det aktuelle anvendelsesområde.</translation>
+        <translation>Kør All - kør alle tilgængelige skrivebeskyttet diagnostik for det aktuelle anvendelsesområde.</translation>
     </message>
     <message>
         <source>Run All - run every available read-only diagnostic for the current scope; this unlocks the gated actions.</source>
-        <translation>Kør All - kør alle tilgængelige read- only diagnostik for det aktuelle anvendelsesområde; dette låser op for de gatede handlinger.</translation>
+        <translation>Kør All - kør alle tilgængelige skrivebeskyttet diagnostik for det aktuelle anvendelsesområde; dette låser op for de gatede handlinger.</translation>
     </message>
     <message>
         <source>Run All for the current scope and refresh the read-only backend profile.</source>
-        <translation>Kør Alt for det aktuelle anvendelsesområde og genopfriske den read- only backend profil.</translation>
+        <translation>Kør Alt for det aktuelle anvendelsesområde og genopfriske den skrivebeskyttet backend profil.</translation>
     </message>
     <message>
         <source>Run All runs every available read-only diagnostic for the current scope; selecting a check runs it alone. Diagnostics are read-only and are the only evidence source for the gated repair actions.</source>
-        <translation>Kør Alle kører alle tilgængelige read- only diagnostik for det aktuelle omfang; at vælge en check kører det alene. Diagnostics er read- kun og er den eneste dokumentation kilde til de gated reparation handlinger.</translation>
+        <translation>Kør Alle kører alle tilgængelige skrivebeskyttet diagnostik for det aktuelle omfang; at vælge en check kører det alene. Diagnostics er read- kun og er den eneste dokumentation kilde til de gated reparation handlinger.</translation>
     </message>
     <message>
         <source>Run Command</source>
@@ -3331,11 +3331,11 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Run Diagnostic - run the selected read-only diagnostic for the current scope.</source>
-        <translation>Kør Diagnostik - kør den valgte read- only diagnostik for det aktuelle anvendelsesområde.</translation>
+        <translation>Kør Diagnostik - kør den valgte skrivebeskyttet diagnostik for det aktuelle anvendelsesområde.</translation>
     </message>
     <message>
         <source>Run Diagnostic - run the selected read-only diagnostic through the helper.</source>
-        <translation>Kør Diagnostic - kør den valgte read- only diagnostik gennem hjælperen.</translation>
+        <translation>Kør Diagnostic - kør den valgte skrivebeskyttet diagnostik gennem hjælperen.</translation>
     </message>
     <message>
         <source>Run Full Repair</source>
@@ -3355,7 +3355,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Run a command on the running host as root (Host shell) or inside the selected repair system as root (Chroot shell); sudo is not needed in either. Host-shell commands are executed directly on the active system; chroot commands are executed one at a time in a fresh chroot and cannot answer interactive prompts, so non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log. The helper&apos;s read-only probes gate the command field; while the shell is unavailable the page shows the exact reason below the field.</source>
-        <translation>Kør en kommando på den kørende vært som root (Host Shell) eller inde i det valgte reparationssystem som root (Chroot Shell); sudo er ikke nødvendigt i enten. Host- Shell kommandoer udføres direkte på det aktive system; chroot kommandoer udføres en ad gangen i en frisk chromot og kan ikke besvare interaktive prompts, så ikke-interaktive flag såsom apt- get - y opgradering fortsat anbefales til uovervågede kørsler. Output holdes i dette vindue og i programloggen. Hjælperens read- only probes gate kommandoen felt; mens Shell er utilgængelig siden viser den nøjagtige årsag under feltet.</translation>
+        <translation>Kør en kommando på den kørende vært som root (Host Shell) eller inde i det valgte reparationssystem som root (Chroot Shell); sudo er ikke nødvendigt i enten. Host- Shell kommandoer udføres direkte på det aktive system; chroot kommandoer udføres en ad gangen i en frisk chromot og kan ikke besvare interaktive prompts, så ikke-interaktive flag såsom apt- get - y opgradering fortsat anbefales til uovervågede kørsler. Output holdes i dette vindue og i programloggen. Hjælperens skrivebeskyttet probes gate kommandoen felt; mens Shell er utilgængelig siden viser den nøjagtige årsag under feltet.</translation>
     </message>
     <message>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system; output is kept in this window and in the application log.</source>
@@ -3375,7 +3375,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Run diagnostics to probe which target configuration files exist; the helper&apos;s read-only probe decides the list.</source>
-        <translation>Kør diagnostik for at sonde hvilke målkonfigurationsfiler der findes; hjælperens read- only sonde bestemmer listen.</translation>
+        <translation>Kør diagnostik for at sonde hvilke målkonfigurationsfiler der findes; hjælperens skrivebeskyttet sonde bestemmer listen.</translation>
     </message>
     <message>
         <source>Run on Host</source>
@@ -3415,7 +3415,7 @@ De valgte stadier kører i rækkefølge gennem hjælperens bevogtede reparation 
     </message>
     <message>
         <source>Run the read-only file system check, then repair the selected devices</source>
-        <translation>Kør den read- only filsystem check, derefter reparere de valgte enheder</translation>
+        <translation>Kør den skrivebeskyttet filsystem check, derefter reparere de valgte enheder</translation>
     </message>
     <message>
         <source>Run this command as root on the protected running host?
@@ -3483,11 +3483,11 @@ Hjælpen holder sine runtime forflyvninger; kommandoen er bestået som et argume
     </message>
     <message>
         <source>Runs one read-only diagnostic for the selected scope through the helper (`diagnose &lt;key&gt;` / `host-diagnose &lt;key&gt;`); Run All is the combined report.</source>
-        <translation>Kører en read- only diagnose for det valgte anvendelsesområde gennem hjælper (&apos;diagnostice &lt; key &gt;&apos; / &apos;host- diagnostice &lt; key &gt;&apos;); Kør Alt er den kombinerede rapport.</translation>
+        <translation>Kører en skrivebeskyttet diagnose for det valgte anvendelsesområde gennem hjælper (&apos;diagnostice &lt; key &gt;&apos; / &apos;host- diagnostice &lt; key &gt;&apos;); Kør Alt er den kombinerede rapport.</translation>
     </message>
     <message>
         <source>Runs the selected stages using the cached read-only diagnostic evidence after privilege confirmation.</source>
-        <translation>Kører de valgte stadier ved hjælp af cached read- only diagnostisk bevis efter bekræftelse af privilegier.</translation>
+        <translation>Kører de valgte stadier ved hjælp af cached skrivebeskyttet diagnostisk bevis efter bekræftelse af privilegier.</translation>
     </message>
     <message>
         <source>Save As...</source>
@@ -3683,7 +3683,7 @@ Hjælpen holder sine runtime forflyvninger; kommandoen er bestået som et argume
     </message>
     <message>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
-        <translation>Når slukket, skjuler read- only squashfs container volumener (snap- stil), der ikke kan være Linux installere mål.</translation>
+        <translation>Når slukket, skjuler skrivebeskyttet squashfs container volumener (snap- stil), der ikke kan være Linux installere mål.</translation>
     </message>
     <message>
         <source>Show squashfs loop devices</source>
@@ -4013,15 +4013,15 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at genetablere sessio
     </message>
     <message>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
-        <translation>Den read- only kontrollere fundet problemer på %1 monteret filsystem (er), der ikke har nogen sikker reparation tilstand fra dette miljø. Afmontere filsystemet og kontrollere igen, eller reparere det fra et levende system, der ikke bruger det.</translation>
+        <translation>Den skrivebeskyttet kontrollere fundet problemer på %1 monteret filsystem (er), der ikke har nogen sikker reparation tilstand fra dette miljø. Afmontere filsystemet og kontrollere igen, eller reparere det fra et levende system, der ikke bruger det.</translation>
     </message>
     <message>
         <source>The read-only file system check failed; review the helper output in Logs.</source>
-        <translation>Den read- only filsystem check mislykkedes; gennemgå den hjælper output i Logs.</translation>
+        <translation>Den skrivebeskyttet filsystem check mislykkedes; gennemgå den hjælper output i Logs.</translation>
     </message>
     <message>
         <source>The read-only probe found no editable target configuration file in this target. %1</source>
-        <translation>Den read- only sonde fundet ingen redigerbare mål konfiguration fil i dette mål. %1</translation>
+        <translation>Den skrivebeskyttet sonde fundet ingen redigerbare mål konfiguration fil i dette mål. %1</translation>
     </message>
     <message>
         <source>The repair plan made no changes; cached diagnostics remain valid.</source>
@@ -4061,7 +4061,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at genetablere sessio
     </message>
     <message>
         <source>The selected drive (%1) is the protected running host. Choose Host Maintenance on the Systems tab to run read-only host diagnostics and guarded host repairs; ordinary target repairs stay disabled.</source>
-        <translation>Det valgte drev (%1) er den beskyttede kørende vært. Vælg Vært Vedligeholdelse på fanebladet Systemer til at køre read- only vært diagnostik og bevogtet vært reparationer; almindelige mål reparationer ophold deaktiveret.</translation>
+        <translation>Det valgte drev (%1) er den beskyttede kørende vært. Vælg Vært Vedligeholdelse på fanebladet Systemer til at køre skrivebeskyttet vært diagnostik og bevogtet vært reparationer; almindelige mål reparationer ophold deaktiveret.</translation>
     </message>
     <message>
         <source>The selected root component (%1) belongs to the running system and cannot be committed as a repair target. Use Host Maintenance for the protected running host.</source>
@@ -4081,7 +4081,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at genetablere sessio
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Udvælgelsen blev ændret, efter at målet var valgt. Vælg Vælg mål igen.</translation>
+        <translation>Udvælgelsen blev ændret, efter at målet var valgt. Vælg mål igen.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>
@@ -4209,7 +4209,7 @@ Hjælpen åbner en midlertidig device- mapper kortlægning med cryptsetup og hol
     </message>
     <message>
         <source>Viewing a prior session log (read-only): %1</source>
-        <translation>Visning af en tidligere session log (read- only): %1</translation>
+        <translation>Visning af en tidligere session log (skrivebeskyttet): %1</translation>
     </message>
     <message>
         <source>WARNING: the saved GUI settings file %1 cannot be read; its options read as their defaults, not as the saved values.</source>
@@ -4409,7 +4409,7 @@ Kommandoen var ikke startet.</translation>
     </message>
     <message>
         <source>No cached running-host diagnostics; run read-only host diagnostics in Host Maintenance to populate this row.</source>
-        <translation>Ingen cachet running- host diagnostik; køre read- only host diagnostik i Host Vedligeholdelse til at befolke denne række.</translation>
+        <translation>Ingen cachet running- host diagnostik; køre skrivebeskyttet host diagnostik i Host Vedligeholdelse til at befolke denne række.</translation>
     </message>
     <message>
         <source>[-] %1 - aborted - stopped at your request</source>
@@ -4449,7 +4449,7 @@ Kommandoen var ikke startet.</translation>
     </message>
     <message>
         <source>%1 firmware boot entries loaded read-only.</source>
-        <translation>%1 firmware boot indgange indlæst read- only.</translation>
+        <translation>%1 firmware boot indgange indlæst skrivebeskyttet.</translation>
     </message>
     <message>
         <source>%1 firmware entry viewing is available. Load Entries to list the UEFI entries read-only.</source>
@@ -4545,11 +4545,11 @@ Kommandoen var ikke startet.</translation>
     </message>
     <message>
         <source>Load the %1 UEFI firmware boot entries read-only.</source>
-        <translation>Indlæs %1 UEFI firmware boot poster read- only.</translation>
+        <translation>Indlæs %1 UEFI firmware boot poster skrivebeskyttet.</translation>
     </message>
     <message>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
-        <translation>Indlæser %1 %2 firmware boot entr%3 read- only.</translation>
+        <translation>Indlæser %1 %2 firmware boot entr%3 skrivebeskyttet.</translation>
     </message>
     <message>
         <source>Loader</source>
@@ -4665,7 +4665,7 @@ Kommandoen var ikke startet.</translation>
     </message>
     <message>
         <source>Switch between the UEFI firmware entries and the read-only boot menu.</source>
-        <translation>Skift mellem UEFI firmware indgange og den read- only boot menu.</translation>
+        <translation>Skift mellem UEFI firmware indgange og den skrivebeskyttet boot menu.</translation>
     </message>
     <message>
         <source>Menu entry</source>
@@ -4673,11 +4673,11 @@ Kommandoen var ikke startet.</translation>
     </message>
     <message>
         <source>The read-only boot menu (the bootloader&apos;s kernel/OS entries in file order).</source>
-        <translation>Den read- only boot menu (bootloader kerne / OS poster i filrækkefølge).</translation>
+        <translation>Den skrivebeskyttet boot menu (bootloader kerne / OS poster i filrækkefølge).</translation>
     </message>
     <message>
         <source>%1 boot menu entries loaded read-only.</source>
-        <translation>%1 boot- menupunkter indlæst kun read- only.</translation>
+        <translation>%1 boot- menupunkter indlæst kun skrivebeskyttet.</translation>
     </message>
     <message>
         <source>%1 boot menu viewing is available. Choose Boot Menu to list the boot menu read-only.</source>
@@ -4689,7 +4689,7 @@ Kommandoen var ikke startet.</translation>
     </message>
     <message>
         <source>Select Host Maintenance on the running host, or a repair target in Systems, to view firmware boot entries. Choose EFI Entries or Boot Menu above to load the current scope&apos;s entries read-only.</source>
-        <translation>Vælg Vært Vedligeholdelse på den kørende vært, eller en reparation mål i Systems, for at se firmware boot poster. Vælg EFI Entries eller Boot Menu ovenfor for at indlæse det aktuelle anvendelsesområde &apos;s poster read- only.</translation>
+        <translation>Vælg Vært Vedligeholdelse på den kørende vært, eller en reparation mål i Systems, for at se firmware boot poster. Vælg EFI Entries eller Boot Menu ovenfor for at indlæse det aktuelle anvendelsesområde &apos;s poster skrivebeskyttet.</translation>
     </message>
     <message>
         <source>Loading %1 boot menu read-only for %2 (%3).</source>

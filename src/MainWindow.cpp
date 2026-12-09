@@ -37303,23 +37303,24 @@ void MainWindow::updateRepairToolDetails()
         planText = tr("Full Repair plan: %1").arg(plan);
     } else if (key == QStringLiteral("display")) {
         title = tr("Graphical login / display manager");
-        // Round 193 (the walk-through, the conciseness contract): the
+        // Round 193 (the walk-through) + the conciseness re-pass: the
         // interactive session, the vendor-derived default, the confirmed
-        // switch, and the console-routing/never-start boundaries.
+        // switch, and the console-routing/never-start boundaries — two
+        // sentences plus short backend clauses.
         description = tr(
-            "Walk an evidence-driven interactive session to repair the graphical login: restore the default graphical login manager (derived from the installed desktop packages' own dependency evidence, never a hardcoded map) or switch to another installed or installable manager behind a confirmation that names the switch, each step re-verified in this window. "
-            "When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.");
+            "Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. "
+            "If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.");
         if (displayManagerName == QStringLiteral("GDM")) {
             appendDescriptionSentence(tr(
-                "The detected backend is GDM (Fedora naming); its configuration lives in /etc/gdm/custom.conf."));
+                "Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf."));
         } else if (displayManagerName == QStringLiteral("GDM3")) {
             appendDescriptionSentence(tr(
-                "The detected backend is GDM3; its configuration lives in /etc/gdm3/daemon.conf."));
+                "Detected backend GDM3: configuration in /etc/gdm3/daemon.conf."));
         } else if (!displayManagerName.isEmpty()) {
             appendDescriptionSentence(tr("The detected backend is %1.").arg(displayManagerName));
         }
         appendDescriptionSentence(tr(
-            "With OpenRC the walk-through restores the manager's default runlevel symlink without starting it."));
+            "On OpenRC, the default runlevel symlink is restored without starting the manager."));
         buttonText = tr("Restore Graphical Login");
         iconName = QStringLiteral("video-display");
         planText = tr("Full Repair plan: %1").arg(plan);
@@ -37369,25 +37370,27 @@ void MainWindow::updateRepairToolDetails()
     } else if (key == QStringLiteral("efi")) {
         const QString loaderName = currentBootLoaderName();
         title = tr("EFI / UKI bootloader");
+        // Conciseness re-pass: one action sentence plus one short clause per
+        // detected loader layout and one safety clause.
         description = tr(
-            "Repair the running host or selected repair system's boot path with the detected backend's guarded installer or vendor builder, restoring one verified default-loader entry and preserving every other ESP's firmware entries and BootOrder.");
+            "Repair the boot path with the detected backend's guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs' firmware entries and BootOrder.");
         if (loaderName == QStringLiteral("UKI")) {
             appendDescriptionSentence(tr(
-                "The detected vendor UKI layout (for example the TUXEDO TUX.EFI builder) is rebuilt or re-registered through its official builder."));
+                "Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder."));
         } else if (loaderName == QStringLiteral("Fedora BLS")) {
             appendDescriptionSentence(tr(
-                "The detected Fedora GRUB2/BLS backend repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact."));
+                "Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact."));
         } else if (loaderName == QStringLiteral("extlinux")) {
             appendDescriptionSentence(tr(
-                "The detected syslinux/extlinux layout is repaired through its configuration and boot code, never through EFI."));
+                "syslinux/extlinux: repaired through its configuration and boot code, never through EFI."));
         } else if (loaderName == QStringLiteral("GRUB EFI")) {
             appendDescriptionSentence(tr(
-                "The detected GRUB EFI layout uses a guarded grub-install on the validated ESP and restores one verified vendor-loader firmware entry if the installer only writes files."));
+                "GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files."));
         } else if (!loaderName.isEmpty()) {
             appendDescriptionSentence(tr("The detected backend is %1.").arg(loaderName));
         }
         appendDescriptionSentence(tr(
-            "A failed install restores the ESP backup; decoded entries keep their distribution/vendor label and drive model, and unrelated entries on other disks are never removed."));
+            "A failed install restores the ESP backup; unrelated entries on other disks are never removed."));
         buttonText = tr("Repair EFI / UKI");
         iconName = QStringLiteral("drive-removable-media");
         planText = tr("Full Repair plan: %1").arg(plan);
@@ -37426,18 +37429,16 @@ void MainWindow::updateRepairToolDetails()
         planText = tr("Full Repair plan: %1").arg(plan);
     } else if (key == QStringLiteral("bootstack")) {
         title = tr("Boot stack reconciliation");
-        // Round 100 (ITEM 3, the conciseness contract): two sentences — the
-        // cached-evidence-driven components, the in-window re-verify, the
-        // focused-recovery purpose, and the never-delete boundary.
+        // Round 100 (ITEM 3, the conciseness contract) + the re-pass: the
+        // action first, the EFI/UKI reuse and the never-delete boundary —
+        // three short sentences plus one backend clause.
         description = tr(
-            "Reconcile the running host or selected repair system's root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. "
-            "This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.");
+            "Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels' initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. "
+            "Kernels and unrelated boot entries are never deleted.");
         if (dracutBackend && grub2Backend) {
             appendDescriptionSentence(tr(
-                "On a Fedora BIOS target this validates mapper/crypttab, rebuilds the dracut initramfs images and regenerates the GRUB2 configuration (config-only; the guarded bootloader reinstall stays in the GRUB stage)."));
+                "Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage."));
         }
-        appendDescriptionSentence(tr(
-            "When the EFI / UKI bootloader repair already ran for this system in this session, it is reused here while mapper/crypttab validation and initramfs reconciliation still run."));
         buttonText = tr("Reconcile Boot Stack");
         iconName = QStringLiteral("system-run");
         planText = tr("Full Repair plan: Manual recovery tool");
@@ -37454,12 +37455,14 @@ void MainWindow::updateRepairToolDetails()
         // walk-through — the Found block renders from the cached environment
         // evidence, the backup recovery is offered first whenever a proven
         // source exists, and every mutation rides the one terminal CONFIRM
-        // naming the forensic verdict.  The description stays within the
-        // conciseness contract.
+        // naming the forensic verdict.  The conciseness re-pass keeps the
+        // description within the contract: the action first, the
+        // confirm-before-create and the rollback-routing boundaries as
+        // short clauses.
         title = tr("Missing home repair");
         description = tr(
-            "Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope's skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. "
-            "Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.");
+            "Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. "
+            "Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.");
         buttonText = tr("Repair Missing Homes");
         iconName = QStringLiteral("folder-open");
         planText = tr("Interactive tool — run individually");

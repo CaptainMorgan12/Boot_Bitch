@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Hozzáadott javított rendszermappa elérési útja a javítási → Host előkészítési lista: %1. Nem történt másolat.</translation>
+        <translation>Hozzáadott javított rendszermappa elérési útja a javítási → Gazdagép előkészítési lista: %1. Nem történt másolat.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Nem elérhető: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Hozzáadott javított rendszermappa elérési útja a javítási → Host előkészítési lista: %1. Nem történt másolat.</translation>
+        <translation>Hozzáadott javított rendszermappa elérési útja a javítási → Gazdagép előkészítési lista: %1. Nem történt másolat.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -3743,7 +3743,7 @@ A segítő megőrzi a futási idejét, a parancsot egy érvként fogadják el, �
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Beállított Host → Javítás helye: %1. Nem történt másolat.</translation>
+        <translation>Beállított Gazdagép → Javítás helye: %1. Nem történt másolat.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>

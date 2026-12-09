@@ -3739,7 +3739,7 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Установите хотя бы один источник и сначала назовите путь назначения.</translation>
+        <translation>Подготовить хотя бы один источник и сначала назовите путь назначения.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>

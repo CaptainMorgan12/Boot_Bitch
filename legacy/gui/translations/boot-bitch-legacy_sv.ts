@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tillagd reparerad systemmappväg till Repair \xE2\x86\x92 Värd förberedelselista: %1. Ingen kopia inträffade.</translation>
+        <translation>Tillagd reparerad systemmappväg till Reparation \xE2\x86\x92 Värd förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Otillgänglig: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tillagd reparerad systemmappväg till Repair \xE2\x86\x92 Värd förberedelselista: %1. Ingen kopia inträffade.</translation>
+        <translation>Tillagd reparerad systemmappväg till Reparation \xE2\x86\x92 Värd förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2947,7 +2947,7 @@ Tryck på Auktorisera på fliken System eller Repair för att upprätta sessione
     </message>
     <message>
         <source>No repair target is committed. Choose Select Target on the Systems tab (or Host Maintenance for the protected running host) first.</source>
-        <translation>Inget reparationsmål är valt. Välj Välj Mål på fliken System (eller Värd Underhåll för den skyddade körvärden) först.</translation>
+        <translation>Inget reparationsmål är valt. Välj Mål på fliken System (eller Värd Underhåll för den skyddade körvärden) först.</translation>
     </message>
     <message>
         <source>No repair tool is selected.</source>
@@ -4081,7 +4081,7 @@ Tryck på Auktorisera på fliken Systems or Repair för att återställa session
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Urvalet ändrades efter att målet valdes. Välj Välj Target igen.</translation>
+        <translation>Urvalet ändrades efter att målet valdes. Välj Mål igen.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>

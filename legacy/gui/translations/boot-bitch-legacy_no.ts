@@ -2947,7 +2947,7 @@ Trykk på autorisasjon på Systemer eller Reparasjon-fanen for å etablere sesjo
     </message>
     <message>
         <source>No repair target is committed. Choose Select Target on the Systems tab (or Host Maintenance for the protected running host) first.</source>
-        <translation>Ingen reparasjonsmål er valgt. Velg Velg mål på systemfanen (eller vertsvedlikehold for den beskyttede verten) først.</translation>
+        <translation>Ingen reparasjonsmål er valgt. Velg mål på systemfanen (eller vertsvedlikehold for den beskyttede verten) først.</translation>
     </message>
     <message>
         <source>No repair tool is selected.</source>
@@ -4081,7 +4081,7 @@ Trykk på Autoriser på Systemer eller Reparer fanen for å gjenopprette sesjone
     </message>
     <message>
         <source>The selection changed after the target was committed. Choose Select Target again.</source>
-        <translation>Valget endret seg etter at målet ble valgt. Velg Velg mål igjen.</translation>
+        <translation>Valget endret seg etter at målet ble valgt. Velg mål igjen.</translation>
     </message>
     <message>
         <source>The sudo authorization expired or was refused; press Authorize (Systems or Repair tab) to re-establish the session.</source>

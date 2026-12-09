@@ -3743,7 +3743,7 @@ Auttaja pitää ajoaikansa ennen lentoa; komentoa käytetään yhtenä argumentt
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Valmisteltu isäntä Korjauskohde: %1. Kopiota ei tehty.</translation>
+        <translation>Valmisteltu isäntä\xE2\x86\x92 Korjauskohde: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
