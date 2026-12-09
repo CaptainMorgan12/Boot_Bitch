@@ -736,6 +736,17 @@ private:
     void setHostRebootRequired(const QString &snapshotId, const QString &undoPoint = QString());
     void clearHostRebootRequired();
     void updateHostRebootBanner();
+    // Round 230 (the no-divergence ruling): the shared staged-rollback
+    // success popup (Reboot Now / Later) — the host root and host home
+    // staging both ride it with their own facts; returns true when the user
+    // chose Reboot Now.
+    bool runStagedRollbackSuccessPopup(const QString &title, const QString &text,
+                                       const QString &informativeText);
+    // Round 230 (the no-divergence ruling): the shared startup/tab-entry
+    // reconstruction folding BOTH families' persisted staged records into
+    // the pending set (idempotent) — the persisted record lights the banner
+    // + the Cancel buttons at launch and on Snapshots-tab entry.
+    void reconstructStagedRollbackRecords();
     // Round 189 (the robust cancel): true when the persisted rebootRequired
     // record claims a staged rollback but the cached running-host capability
     // evidence reports a canonical running root (no -rollback-before- name) —

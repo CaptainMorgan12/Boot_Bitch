@@ -9236,6 +9236,11 @@ MainWindow::MainWindow(QWidget *parent)
             // guards make an already-completed preload a no-op.
             QTimer::singleShot(0, this, [this] { resizeSnapshotRows(); });
             QTimer::singleShot(0, this, &MainWindow::scheduleSnapshotPreload);
+            // Round 230 (the no-divergence ruling): the Snapshots-tab entry
+            // also re-runs the shared staged-record reconstruction (idempotent)
+            // so the persisted staged records light the banner + the Cancel
+            // buttons at TAB ENTRY — never only after a later event.
+            QTimer::singleShot(0, this, &MainWindow::reconstructStagedRollbackRecords);
         }
         // Round 210 (ITEM 3): the device-tree frame hug measures real row
         // geometry, which only exists once the Systems page is visible in the
@@ -15120,6 +15125,12 @@ void MainWindow::loadSettings()
     // rollback banner survives this launch byte-for-byte.
     migrateLegacyRollbackKeys();
     loadPendingReboots();
+    // Round 230 (the no-divergence ruling): the persisted staged records
+    // light the banner at LAUNCH — the shared reconstruction folds both
+    // families' records into the pending set before the boot-id
+    // reconciliation and the banner render (the stale discrimination stays
+    // the gate).
+    reconstructStagedRollbackRecords();
     reconcileHostRebootRequired();
     updateHostRebootBanner();
 
@@ -21819,6 +21830,29 @@ static void finalizeSnapshotRollbackDialog(RepairProgressDialog *dialog,
     }
 }
 
+// Round 230 (the no-divergence ruling): the SHARED staged-rollback success
+// popup — the Reboot Now / Later affordance with the family's facts as
+// parameters (the host root and the host home staging both ride it; the
+// target family keeps its OK-only popup BY DESIGN — the recovery host never
+// reboots an offline target).  Returns true when the user chose Reboot Now
+// (the caller dispatches requestHostReboot — the click IS the confirmation,
+// the round-231 one-prompt rule).
+bool MainWindow::runStagedRollbackSuccessPopup(const QString &title,
+                                               const QString &text,
+                                               const QString &informativeText)
+{
+    QMessageBox success(this);
+    success.setIcon(QMessageBox::Information);
+    success.setWindowTitle(title);
+    success.setText(text);
+    success.setInformativeText(informativeText);
+    QPushButton *rebootNow = success.addButton(tr("Reboot Now"), QMessageBox::AcceptRole);
+    QPushButton *later = success.addButton(tr("Later"), QMessageBox::RejectRole);
+    success.setDefaultButton(later);
+    success.exec();
+    return success.clickedButton() == rebootNow;
+}
+
 void MainWindow::rollbackSelectedSnapshot()
 {
     if (!m_snapshotTable || !m_snapshotDetails) {
@@ -22198,8 +22232,22 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
         finalizeSnapshotRollbackDialog(planDialog, tr(
             "Home snapshot rollback staged. Review the output, then close this window."));
         if (m_hostMaintenanceMode) {
-            runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the running host's /home for the next reboot.\n\nThe previous /home subvolume is kept as the home rollback undo point; the running session keeps serving the current /home until you reboot.\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).").arg(snapshotId), QString(), QMessageBox::Information);
+            // Round 230 (the no-divergence ruling): the HOST home staging
+            // rides the SHARED staged-rollback success popup — the Reboot
+            // Now / Later affordance the root staging carries (the home
+            // rollback takes effect at the next reboot too), with the home
+            // facts as the parameters.  The click on Reboot Now IS the
+            // confirmation (the round-231 one-prompt rule).
+            if (runStagedRollbackSuccessPopup(
+                    tr("Home snapshot rollback staged"),
+                    tr("Home snapshot %1 is staged as the running host's /home for the next reboot.").arg(snapshotId),
+                    tr("Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.\n\n"
+                       "Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).").arg(snapshotId))) {
+                requestHostReboot();
+            }
         } else {
+            // The TARGET family keeps its OK-only popup BY DESIGN (the
+            // recovery host never reboots an offline target).
             runOkDialog(this, tr("Home snapshot rollback staged"), tr("Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).").arg(snapshotId), QString(), QMessageBox::Information);
         }
         return;
@@ -23019,22 +23067,16 @@ void MainWindow::rollbackHostSnapshot(const QString &snapshotId)
         finalizeSnapshotRollbackDialog(planDialog, tr(
             "Running-host rollback staged. Review the output, then close this window."));
 
-        QMessageBox success(this);
-        success.setIcon(QMessageBox::Information);
-        success.setWindowTitle(tr("Running-host rollback staged"));
-        success.setText(tr("Snapshot %1 is staged as the running host's next root.").arg(snapshotId));
-        success.setInformativeText(tr(
-            "Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.\n\n"
-            "Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.").arg(snapshotId));
-        QPushButton *rebootNow = success.addButton(tr("Reboot Now"), QMessageBox::AcceptRole);
-        QPushButton *later = success.addButton(tr("Later"), QMessageBox::RejectRole);
-        success.setDefaultButton(later);
-        success.exec();
-        if (success.clickedButton() == rebootNow) {
-            // Round 231 (plan §1 item 23): the click IS the confirmation —
-            // dispatch the reboot request directly (exactly one prompt for
-            // this flow).  The banner's Reboot Now keeps its separate
-            // confirmation guard in confirmAndRebootHost().
+        // Round 230 (the no-divergence ruling): the shared staged-rollback
+        // success popup carries the Reboot Now / Later affordance (the home
+        // staging rides the same helper with its own facts); the click on
+        // Reboot Now IS the confirmation — dispatch the reboot request
+        // directly (exactly one prompt for this flow).
+        if (runStagedRollbackSuccessPopup(
+                tr("Running-host rollback staged"),
+                tr("Snapshot %1 is staged as the running host's next root.").arg(snapshotId),
+                tr("Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.\n\n"
+                   "Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.").arg(snapshotId))) {
             requestHostReboot();
         }
         return;
@@ -23927,9 +23969,12 @@ void MainWindow::recordRebootRequired(const QString &key, const QString &detail,
         persistPendingReboot(entry);
         // Later dismisses only the CURRENT Repair-tab reminder.  A newly
         // recorded host repair marker is a new reminder and must re-arm the
-        // banner even when the same repair key was already pending.  Rollback
-        // keeps its separate Snapshots-tab dismissal/lifecycle.
-        const bool repairReminder = key != QStringLiteral("rollback");
+        // banner even when the same repair key was already pending.  The
+        // rollback entries (root AND home — the D7 family) render on the
+        // Snapshots tab's own banner with their separate
+        // dismissal/lifecycle, never the Repair-tab dismissal.
+        const bool repairReminder = key != QStringLiteral("rollback")
+            && key != QStringLiteral("home-rollback");
         if (repairReminder) {
             m_repairRebootBannerDismissed = false;
         }
@@ -24211,6 +24256,43 @@ void MainWindow::reconcileHostRebootRequired()
     }
 }
 
+// Round 230 (the no-divergence ruling): the ONE shared reconstruction for
+// BOTH staged-record families.  The banner renders the root and home staged
+// lines from the SHARED pending set; a staged record persisted by an older
+// build (the home family persisted only host/homeRollbackSnapshotId, never
+// the rebootRequired/home-rollback entry) is folded into that set HERE
+// through the SAME recordRebootRequired machinery the staging completions
+// use — so the persisted record itself lights the banner + the Cancel
+// button at launch and on Snapshots-tab entry, and a later event can never
+// be the only trigger.  Idempotent (a missing entry only); the boot-id
+// reconciliation and the hostRebootRecordStaleAgainstEvidence /
+// homeRebootRecordStaleAgainstEvidence cross-checks stay the honest
+// staged-vs-stale gates.  The home Cancel verb's record argument adopts the
+// persisted snapshot id so an older staging resolves through the round-222
+// pattern even when the strict re-detection fails.
+void MainWindow::reconstructStagedRollbackRecords()
+{
+    const auto hasEntry = [this](const QString &key) {
+        for (const PendingRebootEntry &entry : m_pendingReboots) {
+            if (entry.key == key) {
+                return true;
+            }
+        }
+        return false;
+    };
+    if (m_hostRebootRequired && !hasEntry(QStringLiteral("rollback"))) {
+        recordRebootRequired(QStringLiteral("rollback"), QString(), /*hostScope=*/true);
+    }
+    if (!m_hostHomeRollbackSnapshotId.isEmpty()
+        && !hasEntry(QStringLiteral("home-rollback"))) {
+        if (m_homeRollbackStagedSnapshotId.isEmpty()) {
+            m_homeRollbackStagedSnapshotId = m_hostHomeRollbackSnapshotId;
+        }
+        recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
+    }
+    updateHostRebootBanner();
+}
+
 void MainWindow::updateHostRebootBanner()
 {
     if (!m_hostRebootBanner) {
@@ -24484,11 +24566,15 @@ void MainWindow::clearTargetHomeRollbackStaged()
     updateTargetRollbackBanner();
 }
 
-// D7: the running-host home staging records (the pendingReboot home-rollback
-// entry already persists through the round-231 machinery; this keeps the
-// session record + the banner fresh).  The staged snapshot id persists under
-// its own key (the host twin of host/rebootRequiredSnapshot) so the persistent
-// banner names the snapshot number across application restarts.
+// D7: the running-host home staging records.  Round 230 (the no-divergence
+// ruling): the staging rides the ROOT's machinery END TO END — the pending
+// entry records through recordRebootRequired (the shared pending set the
+// banner renders from, persisted under rebootRequired/home-rollback) and
+// updateHostRebootBanner renders the numbered line + the home Cancel at the
+// completion moment, exactly like setHostRebootRequired.  The staged
+// snapshot id additionally persists under its own key (the host twin of
+// host/rebootRequiredSnapshot) so the persistent banner names the snapshot
+// number across application restarts.
 void MainWindow::setHostHomeRollbackStaged(const QString &snapshotId)
 {
     m_homeRollbackStagedSnapshotId = snapshotId;
@@ -24497,6 +24583,9 @@ void MainWindow::setHostHomeRollbackStaged(const QString &snapshotId)
         m_settings->setValue(QStringLiteral("host/homeRollbackSnapshotId"), snapshotId);
         m_settings->sync();
     }
+    // The same line the root's setHostRebootRequired runs — ONE shared
+    // machinery: the pending entry + the persistence + the banner render.
+    recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
     updateHostRebootBanner();
 }
 

@@ -16843,6 +16843,21 @@ home_store_snapshot_count()
     printf '%s\n' "$count"
 }
 
+# Round 230 (the no-divergence ruling): the store-base presence probe — a
+# numeric Snapper snapshot present in the RESOLVED home store base (the
+# sibling <name>-snapshots base holds the <id> dirs directly; the nested
+# base holds them under .snapshots — both carry <id>/snapshot + <id>/
+# info.xml).  The snapshot_store_snapshot_present twin for the UNMOUNTED
+# store: the home delete's remount arm resolves the deletable ids through
+# this BEFORE the store mount so its ONE combined CONFIRM names them
+# (the base comes from snapshot_home_store_base).
+snapshot_home_store_snapshot_present()
+{
+    local base="$1" id="$2"
+    [[ "$id" =~ ^[0-9]+$ ]] || return 1
+    [[ -n "$base" && -d "$base/$id/snapshot" && -f "$base/$id/info.xml" ]] || return 1
+}
+
 # The fstab home-store entry write (the REWRITE shape when snapper's
 # create-config appended the nested-store entry; the APPEND shape when a
 # pre-existing config had no entry).  Backup-first: the caller keeps $3 as
@@ -17252,7 +17267,13 @@ home_enable_wording()
 {
     local store_resolved="$1" verb="$2" what=""
     if [[ "$store_resolved" == true ]]; then
-        what="the first home snapshot (the home snapshot store and the Snapper home configuration already exist)"
+        # The home delete's store-remount arm: the config and the store
+        # EXIST — only the mount is missing (a released store mount).
+        if [[ "$verb" == "delete" ]]; then
+            what="the missing home snapshot store mount (the home snapshot store and the Snapper home configuration already exist)"
+        else
+            what="the first home snapshot (the home snapshot store and the Snapper home configuration already exist)"
+        fi
     elif [[ "$verb" == "enable" ]]; then
         what="the missing home snapshot store and the first snapshot (the Snapper home configuration already exists)"
     else
@@ -53553,7 +53574,23 @@ snapshot_staged_source_resolve()
 snapshot_delete_batch()
 {
     local store_root="${1:-/}" scope="$2" canonical="${3:-}" config="${4:-root}"
+    local staged=0 confirmed=0
     shift 4
+    # Round 230 (the no-divergence ruling): the home delete's ladder passes
+    # two optional flags before the ids.  --staged names the staged-window
+    # batch (the store lives inside the promoted, unmounted home — the
+    # deletion runs NATIVELY through btrfs, never the host's snapper which
+    # cannot reach the unmounted store).  --confirmed names the
+    # store-remount arm's batch (the caller already ran the ONE combined
+    # CONFIRM — the remount and the deletion — so no second prompt fires).
+    if [[ "${1:-}" == "--staged" ]]; then
+        staged=1
+        shift
+    fi
+    if [[ "${1:-}" == "--confirmed" ]]; then
+        confirmed=1
+        shift
+    fi
     local result_marker="SNAPSHOT_DELETE_RESULT"
     case "$config" in
         root) ;;
@@ -53644,9 +53681,16 @@ snapshot_delete_batch()
     # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
     # resolution and BEFORE any mutation (including the rw promotion).  One
     # prompt per batch; the staged-refused ids are named and excluded.
-    # F5 B1 (P4): the home batch confirms through the home wording.
+    # F5 B1 (P4): the home batch confirms through the home wording.  The
+    # --confirmed arm skips the prompt (the caller's ONE combined CONFIRM
+    # already named the remount and the deletion).
+    if (( staged == 1 )); then
+        prepare_host_command_guard
+    fi
     local declined=0
-    if [[ "$config" == "home" ]]; then
+    if (( confirmed == 1 )); then
+        :
+    elif [[ "$config" == "home" ]]; then
         confirm_home_snapshot_delete "$scope" "$resolved" || declined=1
     else
         confirm_snapshot_delete "$scope" "$resolved" "$refused" || declined=1
@@ -53658,7 +53702,14 @@ snapshot_delete_batch()
         return 0
     fi
 
-    if (( RUNNING_HOST_MODE == 1 )); then
+    if (( staged == 1 )); then
+        # The staged window: the top level is rw ONLY for this verb (the
+        # staged create's twin window); the EXIT cleanup still detaches it.
+        TARGET_WRITE_INTENT=1
+        if ! mount -o remount,rw "$SNAPSHOT_TOP" 2>/dev/null; then
+            fail "Could not remount the Btrfs top level writable for the staged home snapshot deletion; no snapshot was deleted."
+        fi
+    elif (( RUNNING_HOST_MODE == 1 )); then
         prepare_host_command_guard
     else
         promote_target_rw
@@ -53677,7 +53728,18 @@ snapshot_delete_batch()
             continue
         fi
         set +e
-        if (( RUNNING_HOST_MODE == 1 )); then
+        if (( staged == 1 )); then
+            # The promoted home's store: the host's snapper cannot reach the
+            # unmounted store — delete the snapshot NATIVELY through the
+            # scope's btrfs (the subvolume) and remove the id's metadata
+            # dir (the staged create's btrfs-native twin, in reverse).
+            if scope_btrfs_subvolume_mutate delete "$store_root/.snapshots/$id/snapshot" 2>&1 | tee -a "$SESSION_LOG"; then
+                rm -rf -- "$store_root/.snapshots/$id" 2>/dev/null || true
+                rc=0
+            else
+                rc=${PIPESTATUS[0]}
+            fi
+        elif (( RUNNING_HOST_MODE == 1 )); then
             run_host_command_isolated /usr/bin/env \
                 HOME=/root \
                 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
@@ -53722,6 +53784,12 @@ snapshot_delete_batch()
         fi
     done
 
+    if (( staged == 1 )); then
+        # Best-effort: return the top to read-only for the remainder of the
+        # session (the EXIT cleanup detaches it regardless — the staged
+        # create's twin).
+        mount -o remount,ro "$SNAPSHOT_TOP" 2>/dev/null || true
+    fi
     if (( failed > 0 && deleted == 0 )); then
         printf '%s=FAILED\n' "$result_marker"
         fail "No snapshot in the deletion batch could be deleted; the per-id outcomes above name each refusal."
@@ -53771,6 +53839,11 @@ delete_snapshot_target()
 # snapper runs `-c home delete` in the repair chroot, the preflights name the
 # home reasons, and the scope-qualified batch marker
 # SNAPSHOT_DELETE_RESULT_HOME rides the shared batch core.
+# Round 230 (the no-divergence ruling): the target create's ladder serves the
+# delete too — a store that exists but is not mounted (the D10 sibling
+# geometry) re-resolves and remounts through the auto-enable machinery;
+# a genuinely missing store keeps the honest refusal (the delete never
+# creates a store just to delete from it).
 delete_snapshot_target_home()
 {
     local fstype id
@@ -53787,21 +53860,30 @@ delete_snapshot_target_home()
         || fail "$(reason missing-btrfs-progs). Home snapshot deletion requires btrfs-progs."
     home_snapshot_snapper_config_ok \
         || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing home snapshot deletion."
-    mount_snapshot_top
-    snapshot_resolve_home_scope \
-        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing home snapshot deletion."
-    [[ -d "$TARGET_ROOT/home"/.snapshots ]] \
-        || fail "$(reason no-home-snapshot-store). The /home snapshot store does not exist; refusing home snapshot deletion."
-    if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
-    fi
-
     for id in "$@"; do
         [[ "$id" =~ ^[0-9]+$ ]] \
             || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
     done
+    if pgrep -x snapper >/dev/null 2>&1; then
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
 
-    snapshot_delete_batch "$TARGET_ROOT/home" "the selected repair target /home store" "$ROOT_CANONICAL" home "$@"
+    mount_snapshot_top
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing home snapshot deletion."
+    if [[ -d "$TARGET_ROOT/home"/.snapshots ]]; then
+        # The live path: the store is mounted/reachable in the target root.
+        snapshot_delete_batch "$TARGET_ROOT/home" "the selected repair target /home store" "$ROOT_CANONICAL" home "$@"
+        return 0
+    fi
+    # The store EXISTS but is NOT mounted (the D10 sibling geometry): the
+    # create's auto-enable ladder twin re-resolves and remounts it, then the
+    # batch runs on the mounted store (the shared arm's ONE combined CONFIRM
+    # covers both).  A genuinely missing store keeps the honest refusal.
+    if home_delete_remount_arm "the selected repair target /home store" "$@"; then
+        snapshot_delete_batch "$TARGET_ROOT/home" "the selected repair target /home store" "$ROOT_CANONICAL" home --confirmed "$@"
+    fi
+    return 0
 }
 
 # Host scope: delete the named snapshots on the running host natively.
@@ -53844,6 +53926,12 @@ delete_snapshot_host()
 # F5 B1 (P4): the guarded HOME snapshot deletion (running-host scope).  The
 # host's own snapper runs `-c home delete` natively; the same home preflight
 # ladder and the scope-qualified marker as the target verb.
+# Round 230 (the no-divergence ruling): the create's store-resolution ladder
+# serves the delete too — the staged tolerance (the promoted home's store,
+# deleted NATIVELY through btrfs — the host's snapper cannot reach the
+# unmounted store), the live path, and the sibling remount through the
+# auto-enable ladder.  A genuinely missing store keeps the honest refusal
+# (the delete never creates a store just to delete from it).
 delete_snapshot_host_home()
 {
     local fstype id home_store=""
@@ -53859,25 +53947,111 @@ delete_snapshot_host_home()
         || fail "$(reason missing-snapper). Snapper is the required snapshot store owner."
     command -v btrfs >/dev/null 2>&1 \
         || fail "$(reason missing-btrfs-progs). Host home snapshot deletion requires btrfs-progs."
-    home_snapshot_snapper_config_ok \
-        || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing host home snapshot deletion."
-    mount_snapshot_top
-    snapshot_resolve_home_scope \
-        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing host home snapshot deletion."
-    home_store="$(host_home_store_path)" \
-        || fail "$(reason no-home-snapshot-store). The /home snapshot store does not exist; refusing host home snapshot deletion."
     if pgrep -x snapper >/dev/null 2>&1; then
         fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
     fi
     ( host_package_manager_gate ) >/dev/null 2>&1 \
         || fail "A package manager or package-manager lock is active; refusing a concurrent host home snapshot deletion."
-
+    home_snapshot_snapper_config_ok \
+        || fail "$(reason no-snapper-home-config). No Snapper home configuration manages /home; refusing host home snapshot deletion."
     for id in "$@"; do
         [[ "$id" =~ ^[0-9]+$ ]] \
             || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
     done
 
-    snapshot_delete_batch "${home_store%/.snapshots}" "the running host /home store" "$ROOT_CANONICAL" home "$@"
+    mount_snapshot_top
+    # The pending staged HOME rollback (the create's F2 twin): the store rode
+    # the promote into the promoted (unmounted) home, so the live home-store
+    # proof is gone BY DESIGN.  When the staged state resolves AND the
+    # promoted home carries the REAL store (subvolume-proof AND numeric
+    # snapshot entries, never `-d` alone), the deletion routes to the
+    # promoted store through the staged batch arm.
+    if host_home_staged_state 2>/dev/null \
+        && snapshot_store_subvolume_ok "$SNAPSHOT_TOP/$HOME_STAGED_HOME_NAME/.snapshots" \
+        && [[ "$(snapshot_store_snapshot_count "$SNAPSHOT_TOP/$HOME_STAGED_HOME_NAME")" -ge 1 ]]; then
+        snapshot_delete_batch "$SNAPSHOT_TOP/$HOME_STAGED_HOME_NAME" "the running host /home store" "$ROOT_CANONICAL" home --staged "$@"
+        return 0
+    fi
+
+    snapshot_resolve_home_scope \
+        || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing host home snapshot deletion."
+    if home_store="$(host_home_store_path)"; then
+        # The live path: the store is proven mounted at the home store
+        # mountpoint.
+        snapshot_delete_batch "${home_store%/.snapshots}" "the running host /home store" "$ROOT_CANONICAL" home "$@"
+        return 0
+    fi
+    # The store EXISTS but is NOT mounted (the D10 sibling geometry whose
+    # store mount was released by an earlier transaction): the create's
+    # auto-enable ladder twin re-resolves and remounts it, then the batch
+    # runs on the mounted store (the shared arm's ONE combined CONFIRM
+    # covers both).  A genuinely missing store keeps the honest refusal.
+    if home_delete_remount_arm "the running host /home store" "$@"; then
+        home_store="$(host_home_store_path)" \
+            || fail "$(reason no-home-snapshot-store). The home snapshot store did not mount; refusing host home snapshot deletion."
+        snapshot_delete_batch "${home_store%/.snapshots}" "the running host /home store" "$ROOT_CANONICAL" home --confirmed "$@"
+    fi
+    return 0
+}
+
+# Round 230 (the no-divergence ruling): the home delete's SHARED
+# store-remount arm core (host + target) — the create's auto-enable ladder
+# twin.  Consumes the home enable preflight globals, resolves the store ONCE
+# (the W5b single-moment rule), refuses honestly when NO store exists (the
+# delete never creates a store just to delete from it), names the deletable
+# ids through the store base (the unmounted store — the batch core
+# re-resolves them from the mounted path), runs the ONE combined CONFIRM
+# (the remount AND the deletion) and remounts the store through the shared
+# enable mutation.  $1 = the batch scope label; the ids follow.  Returns 0
+# when the store was remounted (the caller runs the batch with --confirmed),
+# 1 when the CONFIRM declined (SNAPSHOT_DELETE_RESULT_HOME=DECLINED already
+# printed — the caller returns 0).  A genuinely missing store fails here.
+home_delete_remount_arm()
+{
+    local scope_label="$1" id
+    local enable_what store_resolved=false store_base=""
+    local staged_id="" staged_rc=0 resolved_ids="" refused_ids=""
+    shift
+    home_snapshot_enable_preflight
+    if store_base="$(snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" 2>/dev/null)"; then
+        store_resolved=true
+    fi
+    if [[ "$store_resolved" == false ]]; then
+        fail "$(reason no-home-snapshot-store). The /home snapshot store does not exist; refusing home snapshot deletion."
+    fi
+    enable_what="$(home_enable_wording "$store_resolved" delete)"
+    if [[ -n "${HOME_ENABLE_MISSING:-}" ]]; then
+        enable_what="the missing prerequisite package(s) (${HOME_ENABLE_MISSING}), $enable_what"
+    fi
+    # The round-227 staged-source guard resolves HERE (read-only) so the
+    # combined CONFIRM names the refused id; the batch core re-resolves the
+    # same record for the mutation.
+    if [[ -n "${STATE_ROOT:-}" && -n "${ROOT_CANONICAL:-}" ]]; then
+        staged_id="$(snapshot_staged_source_resolve "$ROOT_CANONICAL" home)" || staged_rc=$?
+    fi
+    if (( staged_rc == 2 )); then
+        msg_log snapshot-delete-staged-ambiguous
+    fi
+    for id in "$@"; do
+        if [[ -n "$staged_id" && "$id" == "$staged_id" ]]; then
+            refused_ids+="${refused_ids:+ }$id"
+        elif snapshot_home_store_snapshot_present "$store_base" "$id"; then
+            resolved_ids+="${resolved_ids:+ }$id"
+        fi
+    done
+    if ! confirm_home_snapshot_delete "$scope_label" "$resolved_ids" "$enable_what" "${HOME_ENABLE_STORE_NAME}" "$refused_ids"; then
+        printf 'SNAPSHOT_DELETE_RESULT_HOME=DECLINED\n'
+        repair_change_status snapshot-delete "skipped|reason:user-declined"
+        msg_log snapshot-delete-declined
+        return 1
+    fi
+    if (( RUNNING_HOST_MODE == 1 )); then
+        prepare_host_command_guard
+    else
+        promote_target_rw
+    fi
+    home_snapshot_enable_mutate
+    return 0
 }
 
 # snapshots dispatch: list|inspect|plan|rollback against the mounted top-level
@@ -57951,10 +58125,15 @@ confirm_home_snapshot_create()
 }
 
 # F5 B1 (P4): the HOME deletion batch CONFIRM (the round-134 channel) — the
-# confirm_snapshot_delete twin naming the home store.
+# confirm_snapshot_delete twin naming the home store.  Round 230 (the
+# no-divergence ruling): the store-remount arm passes the enablement wording
+# ($3) and the store name ($4) so the ONE combined CONFIRM names the remount
+# AND the deletion (the create's combined-flow ruling); $5 names the
+# staged-refused ids (the root confirm's pre-flight pattern).
 confirm_home_snapshot_delete()
 {
-    local scope="$1" ids="$2" id listed="" shown=0 extra="" count=0
+    local scope="$1" ids="$2" enable_what="${3:-}" store_name="${4:-}" refused="${5:-}"
+    local id listed="" shown=0 extra="" count=0
     local prompt_text
     shell_interactive_ready || return 0
     for id in $ids; do
@@ -57971,6 +58150,14 @@ confirm_home_snapshot_delete()
     done
     prompt_text="CONFIRM DELETE HOME SNAPSHOTS"$'\n'
     prompt_text+="Scope: $scope"$'\n'
+    if [[ -n "$enable_what" ]]; then
+        prompt_text+="The home snapshot store is not currently mounted: $enable_what will be mounted at "/home"/.snapshots so the deletion can reach it."$'\n'
+        [[ -n "$store_name" ]] \
+            && prompt_text+="The home snapshot store lives OUTSIDE /home (the ${store_name} subvolume, mounted at "/home"/.snapshots)."$'\n'
+    fi
+    for id in $refused; do
+        prompt_text+="Snapshot $id cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first."$'\n'
+    done
     prompt_text+="$count snapshot(s) are about to be permanently deleted from the home Snapper store: $listed$extra."$'\n'
     prompt_text+="Rollback undo points are recovery artifacts and are never deleted."$'\n'
     prompt_text+="Answer: type y or yes to delete; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
