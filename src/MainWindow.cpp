@@ -10910,7 +10910,7 @@ QWidget *MainWindow::buildSnapshotsPage()
 
     m_snapshotTable = new QTableWidget(0, 5);
     m_snapshotTable->setHorizontalHeaderLabels({
-        tr("Snapshot"), tr("Created"), tr("Type"), tr("Description"), tr("Status")
+        tr("Snapshot ID"), tr("Created"), tr("Type"), tr("Description"), tr("Status")
     });
     m_snapshotTable->setAlternatingRowColors(true);
     m_snapshotTable->setMinimumHeight(220);
@@ -21362,10 +21362,14 @@ void MainWindow::populateSnapshotTable(const QList<SnapshotInventoryRow> &rows)
         m_snapshotTable->setItem(row, 3, new SortableTableItem(snapshot.description));
         m_snapshotTable->setItem(row, 4, new SortableTableItem(snapshot.status));
         // Column-specific hover hints, mirroring the boot-entries table: the
-        // Snapshot (first) column carries a brief verbatim summary of every
-        // field, and each other column carries its own exact data.
+        // Snapshot ID (first) column carries a brief verbatim summary of every
+        // field — the number IS the Snapper-assigned snapshot id (the store's
+        // absolute id, never a table position; snapper never re-indexes after
+        // deletions), named explicitly so a post-delete numbering like
+        // 1, 8, 9 reads as ids, not positions — and each other column carries
+        // its own exact data.
         const QString briefDate = snapshot.created.left(16);
-        QString summary = tr("Snapshot #%1 · %2").arg(snapshot.id, briefDate);
+        QString summary = tr("Snapshot ID %1 · %2").arg(snapshot.id, briefDate);
         if (!snapshot.type.isEmpty()) {
             summary += QStringLiteral(" · ") + snapshot.type;
         }
@@ -31429,17 +31433,23 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
                     [&progressiveSectionKeys](const QString &key) {
                         return progressiveSectionKeys.contains(key);
                     });
-                // Round 118 (performance UX): see runAllDiagnostics — move the
-                // running-row marker as each section's frame opens.  The honest
-                // attribution (the usage-perception fix): NO row is marked
-                // while the shared capability preamble streams — the spawn-time
-                // marker (round 118) made the FIRST requested section's row
-                // (e.g. "Disk usage …") spin through the whole preamble, which
-                // read as "the disk-usage diagnostic is slow".  Each section
-                // row now spins only for its own wall time; the run itself is
-                // announced by the progress detail and the Run All button.
+                // Round 118 (performance UX): move the running-row marker as
+                // each section's frame opens.  The preamble attribution (the
+                // live Fedora finding, the usage-perception follow-up): the
+                // FIRST requested section's row shows the running "…" from
+                // spawn — the shared capability preamble IS part of that
+                // run's wall time, so the first check spins through it (the
+                // check reads as started promptly instead of a silent
+                // preamble); from the first section's own frame onward the
+                // per-section attribution below takes over, so every
+                // FOLLOWING row spins only for its own wall time (the
+                // usage-perception honest-attribution ruling survives).
                 // Display-only; the completion/failure paths restore the
                 // plain titles.
+                if (!toRun.isEmpty()) {
+                    m_progressiveRunningKey = toRun.first();
+                    setDiagnosticRowRunning(m_progressiveRunningKey, true);
+                }
                 progressiveAssembler.setSectionStartCallback([this](const QString &key) {
                     evalTimingLog(QStringLiteral("validation: section '%1' streamed").arg(key));
                     setDiagnosticRowRunning(m_progressiveRunningKey, false);
@@ -31563,17 +31573,18 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
             // Round 123 (ITEM 19): the running-row marker for the
             // single-section regeneration path (the post-repair scoped regen
             // whose map row names ONE section — the Fedora input repair).
-            // The honest attribution (the usage-perception fix): the helper
-            // invocation streams the shared capability preamble FIRST, so the
-            // row must NOT spin through it — it is marked running only when
-            // the section's own frame opens (its "Diagnostic: <key>" marker
-            // arrives, the same moment the multi-section path's progressive
-            // assembler fires its section-START callback).  The File systems
-            // diagnostic (fs-inspect) has no capability preamble and no frame
-            // marker: its first output line IS the section, so it is marked
-            // at spawn.  Display-only; the cache register and the repair
-            // gates never consult the marker, and it is cleared before every
-            // exit path.
+            // The preamble attribution (the live Fedora finding, the
+            // usage-perception follow-up): the row shows the running "…"
+            // from spawn — the shared capability preamble IS part of this
+            // run's wall time, so the check spins through it (prompt
+            // feedback instead of a silent preamble); the frame marker
+            // below keeps the attribution anchored to the section's own
+            // frame when it opens.  The File systems diagnostic (fs-inspect)
+            // has no capability preamble and no frame marker: its first
+            // output line IS the section, so it is marked at spawn too.
+            // Display-only; the cache register and the repair gates never
+            // consult the marker, and it is cleared before every exit path.
+            setDiagnosticRowRunning(key, true);
             bool sectionStreamed = false;
             const QString sectionMarker = QStringLiteral("Diagnostic: %1").arg(key);
             const auto sectionStartSink = [this, key, sectionMarker, &sectionStreamed](const QString &line) {
@@ -32386,13 +32397,21 @@ void MainWindow::runAllDiagnostics()
                 return progressiveSectionKeys.contains(key);
             });
         // Round 118 (performance UX): move the running-row marker as each
-        // section's frame opens.  The honest attribution (the usage-perception
-        // fix): NO row is marked while the shared capability preamble streams
-        // — the round-118 spawn-time marker made the first section's row spin
-        // through the whole preamble; each section row now spins only for its
-        // own wall time (the run itself is announced by the progress detail
-        // and the Run All button).  The row states are display-only and every
-        // exit path below restores them.
+        // section's frame opens.  The preamble attribution (the live Fedora
+        // finding, the usage-perception follow-up): the FIRST section's row
+        // shows the running "…" from spawn — the shared capability preamble
+        // IS part of that run's wall time, so the first check spins through
+        // it (the check reads as started promptly instead of a silent
+        // preamble); from the first section's own frame onward the
+        // per-section attribution below takes over, so every FOLLOWING row
+        // spins only for its own wall time (the usage-perception
+        // honest-attribution ruling survives).  The row states are
+        // display-only and every exit path below restores them.
+        const QStringList firstOrdered = orderedDiagnosticSectionKeys();
+        if (!firstOrdered.isEmpty()) {
+            m_progressiveRunningKey = firstOrdered.first();
+            setDiagnosticRowRunning(m_progressiveRunningKey, true);
+        }
         progressiveAssembler.setSectionStartCallback([this](const QString &key) {
             evalTimingLog(QStringLiteral("validation: section '%1' streamed").arg(key));
             setDiagnosticRowRunning(m_progressiveRunningKey, false);

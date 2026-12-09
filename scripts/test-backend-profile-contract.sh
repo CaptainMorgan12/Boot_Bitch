@@ -3620,10 +3620,10 @@ grep -Fq 'adaptive_arch_pacman_repair "$(msg pacman-upgrade-apply)" "Upgrade ins
         RPM_SIM_RC=1
         RPM_SIM_OUTPUT=$'Skipping packages with broken dependencies:\n broken-pkg\nOperation aborted by the user.'
     }
-    run_chroot_try()
+    run_chroot_capture_streaming()
     {
-        CHROOT_TRY_RC=0
-        CHROOT_TRY_OUTPUT=$'Skipping packages with broken dependencies:\n broken-pkg'
+        STREAM_CAPTURE_RC=0
+        STREAM_CAPTURE_OUTPUT=$'Skipping packages with broken dependencies:\n broken-pkg'
     }
     rpm_feedback_out="$(adaptive_rpm_upgrade)"
     grep -Fqx 'Package skipped: broken-pkg' <<<"$rpm_feedback_out" \
@@ -3654,10 +3654,10 @@ grep -Fq 'adaptive_arch_pacman_repair "$(msg pacman-upgrade-apply)" "Upgrade ins
         RPM_SIM_RC=1
         RPM_SIM_OUTPUT="$rpm_size_sim"
     }
-    run_chroot_try()
+    run_chroot_capture_streaming()
     {
-        CHROOT_TRY_RC=0
-        CHROOT_TRY_OUTPUT=$'Upgrading:\n foo.x86_64 1.0 -> 2.0'
+        STREAM_CAPTURE_RC=0
+        STREAM_CAPTURE_OUTPUT=$'Upgrading:\n foo.x86_64 1.0 -> 2.0'
         printf 'apply:%s\n' "$*" >> "$SESSION_LOG"
     }
     rpm_size_out="$(adaptive_rpm_upgrade)"
@@ -4346,13 +4346,15 @@ rpm_transaction_reported_no_changes $'Transaction Summary:\n Installing: 1 packa
 # exact simulated apply and never pass a policy-relaxing dnf5 flag.
 grep -Fq 'rpm_transaction_try "dnf5 ${rpm_command[*]} simulation" "${rpm_command[@]}" --assumeno' "$HELPER" \
     || { echo 'FAIL: dnf5 write-free simulation is not wired' >&2; exit 1; }
-grep -Fq 'run_chroot_try "$display_label" "${RPM_DNF_TOOL:-dnf5}" "${rpm_command[@]}" -y' "$HELPER" \
+grep -Fq 'run_chroot_capture_streaming /usr/bin/env \' "$HELPER" \
+    || { echo 'FAIL: dnf5 streaming apply is not wired' >&2; exit 1; }
+grep -Fq '"${RPM_DNF_TOOL:-dnf5}" "${rpm_command[@]}" -y' "$HELPER" \
     || { echo 'FAIL: dnf5 apply is not wired' >&2; exit 1; }
 grep -Fq 'adaptive_rpm_apply "$(msg rpm-reinstall-files-apply "${missing_packages[*]}")" "Repair RPM package files (dnf5 reinstall ${missing_packages[*]})" fixbroken reinstall "${missing_packages[@]}"' "$HELPER" \
     || { echo 'FAIL: rpm fix-broken reinstall is not wired' >&2; exit 1; }
 grep -Fq 'adaptive_rpm_stage "$(msg rpm-upgrade-apply)" "Upgrade installed RPM packages (dnf5 upgrade)" upgrade upgrade' "$HELPER" \
     || { echo 'FAIL: rpm upgrade stage is not wired' >&2; exit 1; }
-grep -Fq 'run_chroot_try_display "$(msg refresh-dnf5-metadata)" "${RPM_DNF_TOOL:-dnf5}" makecache' "$HELPER" \
+grep -Fq 'run_chroot_capture_streaming_display "$(msg refresh-dnf5-metadata)" "${RPM_DNF_TOOL:-dnf5}" makecache' "$HELPER" \
     || { echo 'FAIL: dnf5 makecache stage is not wired' >&2; exit 1; }
 
 # dnf5 prints "Metadata cache created." even when the repository metadata cache
@@ -4380,7 +4382,7 @@ fi
     SESSION_LOG="$rpm_cache_root/session.log"
     : > "$SESSION_LOG"
     rpm_preflight() { :; }
-    run_chroot_try() { CHROOT_TRY_RC=0; CHROOT_TRY_OUTPUT='Metadata cache created.'; }
+    run_chroot_capture_streaming() { STREAM_CAPTURE_RC=0; STREAM_CAPTURE_OUTPUT='Metadata cache created.'; }
     adaptive_rpm_metadata_refresh
 ) > "$rpm_cache_root/unchanged.out" 2>&1
 grep -Fqx 'Repair change status aptupdate: unchanged|reason:dnf5-metadata-identical' "$rpm_cache_root/unchanged.out" \
@@ -4389,10 +4391,10 @@ grep -Fqx 'Repair change status aptupdate: unchanged|reason:dnf5-metadata-identi
     TARGET_ROOT="$rpm_cache_root"
     SESSION_LOG="$rpm_cache_root/session.log"
     rpm_preflight() { :; }
-    run_chroot_try()
+    run_chroot_capture_streaming()
     {
-        CHROOT_TRY_RC=0
-        CHROOT_TRY_OUTPUT='Metadata cache created.'
+        STREAM_CAPTURE_RC=0
+        STREAM_CAPTURE_OUTPUT='Metadata cache created.'
         printf 'rewritten\n' > "$TARGET_ROOT/var/cache/libdnf5/fedora-abc/repodata/repomd.xml"
     }
     adaptive_rpm_metadata_refresh
@@ -4405,7 +4407,7 @@ grep -Fq 'msg:dnf5-metadata-changed' "$rpm_cache_root/changed.out" \
     TARGET_ROOT="$rpm_cache_root"
     SESSION_LOG="$rpm_cache_root/session.log"
     rpm_preflight() { :; }
-    run_chroot_try() { CHROOT_TRY_RC=0; CHROOT_TRY_OUTPUT='Metadata cache created.'; }
+    run_chroot_capture_streaming() { STREAM_CAPTURE_RC=0; STREAM_CAPTURE_OUTPUT='Metadata cache created.'; }
     rm -rf -- "$TARGET_ROOT/var/cache"
     adaptive_rpm_metadata_refresh
 ) > "$rpm_cache_root/missing.out" 2>&1

@@ -50,12 +50,15 @@ fail_test() { echo "FAIL: $*" >&2; exit 1; }
 # count moved 24 -> 26; the 2026-12-07 review-close round:
 # rpm_transaction_try's two session-log feeds (the live tee branch and the
 # buffered fallback of the dnf simulation streaming port) run through the
-# filter, so the count moved 26 -> 28).
+# filter, so the count moved 26 -> 28; the live Fedora snapshot-findings
+# round: the ride-the-root target home snapshot's snapper create transcript
+# (create_snapshot_target_home_rides_root) runs through the filter, so the
+# count moved 28 -> 29).
 # ---------------------------------------------------------------------------
 grep -q '^repair_log_filter()' "$HELPER" || fail_test 'missing repair_log_filter helper'
 filtered_pipelines="$(grep -c 'repair_log_filter | tee -a "\$SESSION_LOG"' "$HELPER" || true)"
-[[ "$filtered_pipelines" -eq 28 ]] \
-    || fail_test "expected 28 filtered transcript pipelines, found $filtered_pipelines"
+[[ "$filtered_pipelines" -eq 29 ]] \
+    || fail_test "expected 29 filtered transcript pipelines, found $filtered_pipelines"
 
 # ---------------------------------------------------------------------------
 # Fixture: the exact verbose block shape observed in the TUXEDO repair log,

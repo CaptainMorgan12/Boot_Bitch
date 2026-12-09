@@ -67,6 +67,11 @@ A running-host rollback to %1 is already staged and takes effect on the next reb
 # Modern-only home-rollback surface (the Snapshots-tab home staging + the
 # home cancel) and the shared cancel re-probe wordings — Etch has no Btrfs
 # snapshot rollback UI (the [feature] bucket; see the round-230 entries).
+# The snapshot-table header + the identity tooltip naming the Snapper id
+# (the live Fedora numbering findings) are the same N/A surface — Etch has
+# no Snapshots tab, so the id-vs-position disambiguation never renders.
+Snapshot ID
+Snapshot ID %1 · %2
 Home snapshot %1 is staged as the running host's /home for the next reboot.
 Home snapshot rollback staged — %1 takes effect at the next reboot (the previous /home subvolume is kept as an undo point).
 Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.\n\nUse Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).

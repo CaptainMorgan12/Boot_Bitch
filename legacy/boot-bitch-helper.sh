@@ -10532,6 +10532,27 @@ run_chroot_capture_streaming()
     return 0
 }
 
+# The display-locale twin of run_chroot_capture_streaming (the
+# run_chroot_try_display mirror for the capture-and-parse transport): the
+# caller's locale is re-inherited so the dnf5 apply transcripts show the
+# user's language.  Used only for the display-only rpm/dnf5 APPLIES whose
+# verdicts come from the C-locale simulation plus the database
+# fingerprints, never from this transcript.  Preserves the
+# try-label/try-exit-code transcript lines run_chroot_try_display emitted.
+run_chroot_capture_streaming_display()
+{
+    local label="$1"; shift
+    local display_locale=""
+    msg_log try-label "$label"
+    display_locale="$(display_locale_env)"
+    run_chroot_capture_streaming /usr/bin/env \
+        $display_locale \
+        HOME=/root \
+        PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        "$@"
+    msg_log try-exit-code "$STREAM_CAPTURE_RC" "$label"
+}
+
 # ---------------------------------------------------------------------------
 # Alpine/apk repair backend (simulation-first guarded package transactions)
 # ---------------------------------------------------------------------------
@@ -11672,9 +11693,11 @@ adaptive_rpm_apply()
         no_changes=true
     fi
 
-    # UX heads-up for large transactions: run_chroot_try buffers the apply
-    # transcript until the command finishes, so a multi-GiB upgrade would
-    # otherwise look like a hang.  Name the simulated download size when the
+    # UX heads-up for large transactions: the apply transcript streams live
+    # through the round-234 capture transport (the LF-only dnf5 output
+    # paints line-by-line, the pre-fix run_chroot_try shape buffered it
+    # until the command finished, so a multi-GiB upgrade looked like a
+    # hang).  Name the simulated download size when the
     # transcript carries one; skip the note silently when it does not.
     download_size="$(rpm_simulation_download_size "$RPM_SIM_OUTPUT")"
     if [[ -n "$download_size" ]]; then
@@ -11695,12 +11718,22 @@ adaptive_rpm_apply()
         repair_change_status "$tool_key" "skipped|$(reason user-declined)"
         return 0
     fi
-    run_chroot_try "$display_label" "${RPM_DNF_TOOL:-dnf5}" "${rpm_command[@]:-}" -y
-    (( CHROOT_TRY_RC == 0 )) || fail "$label failed with exit code $CHROOT_TRY_RC."
-    apply_output="$CHROOT_TRY_OUTPUT"
+    # Round 234 (the user's Full-Repair no-streaming finding, the rpm/dnf
+    # apply port): the apply streams live through the capture transport
+    # (the C-locale byte-true capture feeds the post-hoc safety parse, the
+    # line-buffered live view paints the LF-only dnf5 transcript as it
+    # runs); the try-label/try-exit-code lines stay.
+    msg_log try-label "$display_label"
+    run_chroot_capture_streaming /usr/bin/env \
+        HOME=/root \
+        PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        "${RPM_DNF_TOOL:-dnf5}" "${rpm_command[@]:-}" -y
+    msg_log try-exit-code "$STREAM_CAPTURE_RC" "$display_label"
+    (( STREAM_CAPTURE_RC == 0 )) || fail "$label failed with exit code $STREAM_CAPTURE_RC."
+    apply_output="$STREAM_CAPTURE_OUTPUT"
     # Post-hoc drift guard: the applied transaction table must satisfy the same
     # fail-closed policy as the simulation it was derived from.
-    rpm_simulation_is_safe "$apply_output" "$CHROOT_TRY_RC" "${reinstall_names[@]:-}" \
+    rpm_simulation_is_safe "$apply_output" "$STREAM_CAPTURE_RC" "${reinstall_names[@]:-}" \
         || fail "The applied dnf5 ${rpm_command[*]} transaction failed Boot Bitch safety checks after it ran."
     msg_log pass-label "$display_label"
     fingerprint_after="$(rpm_database_fingerprint)"
@@ -11790,8 +11823,11 @@ adaptive_rpm_metadata_refresh()
     local cache_before cache_after
     rpm_preflight
     cache_before="$(rpm_metadata_cache_fingerprint)"
-    run_chroot_try_display "$(msg refresh-dnf5-metadata)" "${RPM_DNF_TOOL:-dnf5}" makecache
-    (( CHROOT_TRY_RC == 0 )) || fail "dnf5 makecache failed with exit code $CHROOT_TRY_RC."
+    # Round 234 (the user's Full-Repair no-streaming finding, the rpm/dnf
+    # port): the makecache apply streams live through the display-locale
+    # capture transport (the LF-only dnf5 transcript paints line-by-line).
+    run_chroot_capture_streaming_display "$(msg refresh-dnf5-metadata)" "${RPM_DNF_TOOL:-dnf5}" makecache
+    (( STREAM_CAPTURE_RC == 0 )) || fail "dnf5 makecache failed with exit code $STREAM_CAPTURE_RC."
     cache_after="$(rpm_metadata_cache_fingerprint)"
     if [[ "$cache_before" != "cache missing" && "$cache_before" != "no-sha256sum" \
           && "$cache_before" == "$cache_after" ]]; then
@@ -15052,8 +15088,8 @@ guarded_rpm_install_packages()
         repair_change_status_force "$PACKAGE_INSTALL_PRE_APPLY_KEY" changed
         PACKAGE_INSTALL_PRE_APPLY_KEY=""
     fi
-    run_chroot_try_display "$(install_package_apply_label "$*")" "${RPM_DNF_TOOL:-dnf5}" install "$@" -y
-    (( CHROOT_TRY_RC == 0 )) || fail "dnf5 install failed with exit code $CHROOT_TRY_RC."
+    run_chroot_capture_streaming_display "$(install_package_apply_label "$*")" "${RPM_DNF_TOOL:-dnf5}" install "$@" -y
+    (( STREAM_CAPTURE_RC == 0 )) || fail "dnf5 install failed with exit code $STREAM_CAPTURE_RC."
     fingerprint_after="$(rpm_database_fingerprint)"
     # Return 1 to signal a proven no-op (already installed) so the caller can
     # report unchanged instead of spuriously invalidating the cached diagnostics.
@@ -43875,8 +43911,8 @@ guarded_rpm_downgrade_packages()
     if rpm_transaction_reported_no_changes "$RPM_SIM_OUTPUT"; then
         no_changes=true
     fi
-    run_chroot_try_display "$display_label" "${RPM_DNF_TOOL:-dnf5}" downgrade "$spec" -y
-    (( CHROOT_TRY_RC == 0 )) || fail "$label failed with exit code $CHROOT_TRY_RC."
+    run_chroot_capture_streaming_display "$display_label" "${RPM_DNF_TOOL:-dnf5}" downgrade "$spec" -y
+    (( STREAM_CAPTURE_RC == 0 )) || fail "$label failed with exit code $STREAM_CAPTURE_RC."
     fingerprint_after="$(rpm_database_fingerprint)"
     if [[ "$no_changes" == true && "$fingerprint_before" == "$fingerprint_after" ]]; then
         return 1
@@ -53278,6 +53314,78 @@ create_snapshot_host()
     printf 'SNAPSHOT_CREATE_RESULT=SUCCESS\n'
 }
 
+# The ride-the-root manual home snapshot (the no-separate-home shape): the
+# scope's /home is part of the ROOT subvolume (no separate home), so the
+# root snapshot already covers it (§M, the /boot-in-root pattern).  The
+# create rides the root create's ladder — the round-230 store auto-enable
+# included — with the home CONFIRM naming the coverage; the result carries
+# the home marker so the GUI's home completion reports it.
+create_snapshot_target_home_rides_root()
+{
+    local rc before=0 after=0 auto_enable=0 missing_pkgs=""
+    CURRENT_STAGE="create target home snapshot (rides the root)"
+
+    # The root create's store preflights: a pre-existing REAL store without
+    # a config refuses (never merged); the proven-missing config/store
+    # auto-enables through the round-142/143 full-enable machinery.
+    if snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots" && ! snapshot_config_file_ok "$TARGET_ROOT"; then
+        fail "$(reason snapshot-store-exists). The existing .snapshots store is left untouched; no automatic merge is attempted."
+    fi
+    if ! snapshot_config_file_ok "$TARGET_ROOT" || ! snapshot_store_subvolume_ok "$TARGET_ROOT/.snapshots"; then
+        auto_enable=1
+    fi
+
+    local enable_what=""
+    if (( auto_enable == 1 )); then
+        snapshot_store_plain_dir_preflight "$TARGET_ROOT"
+        local config_ok=false
+        snapshot_config_file_ok "$TARGET_ROOT" && config_ok=true
+        missing_pkgs="$(snapshot_enable_missing_packages)"
+        enable_what="$(snapshot_enable_wording "${SNAPSHOT_STORE_SHAPE}" "$config_ok" "$missing_pkgs" create)"
+        if ! confirm_home_snapshot_create_rides_root "$enable_what"; then
+            printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
+        promote_target_rw
+        snapshot_config_mutation_core "$TARGET_ROOT"
+    else
+        target_has_executable /usr/sbin/snapper /usr/bin/snapper \
+            || fail "$(reason missing-snapper). Snapper is the required snapshot producer; enable snapshot configuration (Boot capabilities) first."
+        target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+            || fail "$(reason missing-btrfs-progs). Snapshot creation requires btrfs-progs."
+        before="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
+        if ! confirm_home_snapshot_create_rides_root; then
+            printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
+            msg_log snapshot-create-declined
+            return 0
+        fi
+        promote_target_rw
+    fi
+
+    before="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
+    set +e
+    # Round 230 (F2b): the chrooted snapper runs inside the mount-info-
+    # isolated namespace (the recovery host's mount table can never leak
+    # into it).
+    run_chroot_snapper_isolated /usr/bin/env \
+        HOME=/root \
+        PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        LC_ALL=C \
+        snapper --no-dbus -c root create --type single --description 'Boot Bitch manual snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+    rc=${PIPESTATUS[0]}
+    set -e
+    ((rc == 0)) || fail "The target's snapper failed to create the manual snapshot with exit code $rc; no snapshot was created."
+
+    after="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
+    [[ "$after" -gt "$before" ]] \
+        || fail "Snapper reported success but the store's snapshot count did not increase; refusing to report success."
+    repair_change_status snapshots-create changed
+    msg_log snapshot-create-complete "$ROOT_DEVICE"
+    printf 'The target home snapshot rides the root: /home is part of the root subvolume, so the manual snapshot was created in the ROOT snapshot store and covers /home.\n'
+    printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
+}
+
 # F5 B1 (P4): the guarded HOME manual snapshot creation (repair-target
 # scope).  The round-146 create ladder parameterized by the home config:
 # the target's own snapper runs `-c home create --type single --description
@@ -53303,6 +53411,28 @@ create_snapshot_target_home()
         || fail "$(reason missing-btrfs-progs). Home snapshot creation requires btrfs-progs."
     if pgrep -x snapper >/dev/null 2>&1; then
         fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+    fi
+
+    # The ride-the-root arm (the no-separate-home shape): when the scope's
+    # /home is NOT a separate Btrfs subvolume (no btrfs /home fstab entry on
+    # the root device, or the entry names the root's own subvolume), /home
+    # lives INSIDE the root subvolume and the root snapshot ALREADY covers
+    # it (the §M /boot-in-root pattern).  The home create then rides the
+    # root: the snapshot is created through the ROOT store, ONE CONFIRM
+    # names the coverage and the honest completion reports the outcome.
+    # The other config-less shapes (a non-Btrfs /home, an unresolvable
+    # name) keep the enable machinery's own refusals below.
+    if ! home_snapshot_snapper_config_ok; then
+        [[ -n "${SNAPSHOT_ROOT_NAME:-}" ]] || snapshot_detect_target_root_name 2>/dev/null || true
+        local home_shape=""
+        if ! home_shape="$(home_scope_snapshot_feasible)"; then
+            case "$home_shape" in
+                home-fstab-entry-missing|home-not-a-subvolume)
+                    create_snapshot_target_home_rides_root
+                    return 0
+                    ;;
+            esac
+        fi
     fi
 
     # Round 230 (the auto-enable ruling): the config/store presence is
@@ -58652,6 +58782,35 @@ confirm_home_snapshot_create()
         prompt_text+="Then one Snapper snapshot of /home (type single, description 'Boot Bitch manual home snapshot') is about to be created in the home snapshot store."$'\n'
     else
         prompt_text+="One Snapper snapshot of /home (type single, description 'Boot Bitch manual home snapshot') is about to be created through the home Snapper configuration."$'\n'
+    fi
+    prompt_text+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# The ride-the-root HOME create CONFIRM (the round-134 channel, 120 s
+# window): the scope's /home is part of the ROOT subvolume, so the root
+# snapshot covers it — the snapshot is a ROOT-store snapshot and the
+# wording names the coverage (the §M /boot-in-root pattern).  With $1 the
+# ONE CONFIRM also names the combined root-store auto-enable flow.
+confirm_home_snapshot_create_rides_root()
+{
+    local enable_what="${1:-}" prompt_text scope="the selected repair target"
+    shell_interactive_ready || return 0
+    (( RUNNING_HOST_MODE == 1 )) && scope="the running host"
+    prompt_text="CONFIRM CREATE HOME SNAPSHOT (ROOT COVERAGE)"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="The /home of this system is not a separate Btrfs subvolume — it is part of the root subvolume, so the ROOT snapshot already covers /home."$'\n'
+    if [[ -n "$enable_what" ]]; then
+        prompt_text+="The initial Snapper snapshot functionality is about to be enabled: $enable_what will be written on the scope's own Btrfs root."$'\n'
+        prompt_text+="Then one Snapper snapshot (type single, description 'Boot Bitch manual snapshot') is about to be created in the new ROOT snapshot store — it covers /home."$'\n'
+    else
+        prompt_text+="One Snapper snapshot (type single, description 'Boot Bitch manual snapshot') is about to be created in the ROOT snapshot store — it covers /home."$'\n'
     fi
     prompt_text+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
@@ -67677,10 +67836,10 @@ rpm_kernel_cleanup_stage()
 
     # Apply the exact simulated transaction.
     fingerprint_before="$(rpm_database_fingerprint)"
-    run_chroot_try_display "$(msg remove-superseded-kernels)" "${RPM_DNF_TOOL:-dnf5}" remove -y "${remove_packages[@]:-}"
-    if (( CHROOT_TRY_RC != 0 )); then
-        msg_log kernel-removal-failed "$CHROOT_TRY_RC"
-        fail "Kernel removal failed with exit code $CHROOT_TRY_RC."
+    run_chroot_capture_streaming_display "$(msg remove-superseded-kernels)" "${RPM_DNF_TOOL:-dnf5}" remove -y "${remove_packages[@]:-}"
+    if (( STREAM_CAPTURE_RC != 0 )); then
+        msg_log kernel-removal-failed "$STREAM_CAPTURE_RC"
+        fail "Kernel removal failed with exit code $STREAM_CAPTURE_RC."
     fi
     fingerprint_after="$(rpm_database_fingerprint)"
     if [[ "$fingerprint_before" == "$fingerprint_after" ]]; then
@@ -67690,7 +67849,7 @@ rpm_kernel_cleanup_stage()
     # Assert the protected set survived; restore it and fail closed otherwise.
     if ! rpm_kernel_protected_set_present "${protected_packages[@]:-}"; then
         msg_log kernel-protected-removed "${protected_packages[*]}"
-        run_chroot_try_display "$(msg reinstall-protected-kernels)" "${RPM_DNF_TOOL:-dnf5}" install -y "${protected_packages[@]:-}"
+        run_chroot_capture_streaming_display "$(msg reinstall-protected-kernels)" "${RPM_DNF_TOOL:-dnf5}" install -y "${protected_packages[@]:-}"
         fail "protected kernel was removed; restored."
     fi
 
@@ -67739,10 +67898,10 @@ rpm_cleanup_orphaned_kernel_devel()
     fi
 
     fingerprint_before="$(rpm_database_fingerprint)"
-    run_chroot_try_display "$(msg remove-orphaned-kernel-headers)" "${RPM_DNF_TOOL:-dnf5}" remove -y "${remove_nevras[@]:-}"
-    if (( CHROOT_TRY_RC != 0 )); then
-        msg_log orphaned-headers-removal-failed "$CHROOT_TRY_RC"
-        fail "Orphaned kernel-devel removal failed with exit code $CHROOT_TRY_RC."
+    run_chroot_capture_streaming_display "$(msg remove-orphaned-kernel-headers)" "${RPM_DNF_TOOL:-dnf5}" remove -y "${remove_nevras[@]:-}"
+    if (( STREAM_CAPTURE_RC != 0 )); then
+        msg_log orphaned-headers-removal-failed "$STREAM_CAPTURE_RC"
+        fail "Orphaned kernel-devel removal failed with exit code $STREAM_CAPTURE_RC."
     fi
     fingerprint_after="$(rpm_database_fingerprint)"
     if [[ "$fingerprint_before" == "$fingerprint_after" ]]; then

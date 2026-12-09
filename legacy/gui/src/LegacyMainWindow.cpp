@@ -13029,11 +13029,22 @@ bool LegacyMainWindow::startCommand(const QStringList &args,
     m_pendingDiagnosticKey = diagnostic ? logSection : QString::null;
     // Round 118 (modern parity, performance UX): the combined run's running-row
     // marker moves onto each section as its frame streams (the section-start
-    // marker in feedProgressiveDiagnosticLine below).  The honest attribution
-    // (the usage-perception fix, the modern mirror): NO row is marked while
-    // the shared capability preamble streams — the round-118 spawn-time
-    // marker made the first section's row spin through the whole preamble.
+    // marker in feedProgressiveDiagnosticLine below).  The preamble
+    // attribution (the live Fedora finding, the modern mirror): the FIRST
+    // section's row shows the running "…" from spawn — the shared capability
+    // preamble IS part of that run's wall time, so the first check spins
+    // through it (prompt feedback instead of a silent preamble); from the
+    // first section's own frame onward the per-section attribution takes
+    // over, so every FOLLOWING row spins only for its own wall time (the
+    // usage-perception honest-attribution ruling survives).
     // Display-only; the finish/failure paths restore the titles.
+    if (diagnostic && m_pendingDiagnosticKey.isEmpty()) {
+        const std::vector<std::string> firstKeys = legacy::diagnosticKeys();
+        if (!firstKeys.empty()) {
+            m_progressiveRunningKey = fromStd(firstKeys.front());
+            setDiagnosticRowRunning(m_progressiveRunningKey, true);
+        }
+    }
     m_pendingUnlock = unlock;
     m_pendingConfig = config;
     m_pendingShell = shell;
