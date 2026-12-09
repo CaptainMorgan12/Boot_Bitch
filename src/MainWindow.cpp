@@ -4229,7 +4229,7 @@ const MsgSpec kMsgSpecs[] = {
     { "host-rollback-fingerprints", QT_TRANSLATE_NOOP("MainWindow", "Pre-rollback boot artifact fingerprints: fstab=%1 grub=%2 cmdline=%3 uki=%4") },
     { "host-rollback-migrating-snapshots", QT_TRANSLATE_NOOP("MainWindow", "Migrating nested @/.snapshots child subvolume into the promoted root.") },
     { "host-rollback-chained-preserve", QT_TRANSLATE_NOOP("MainWindow", "Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).") },
-    { "host-rollback-cancel-complete", QT_TRANSLATE_NOOP("MainWindow", "RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.") },
+    { "host-rollback-cancel-complete", QT_TRANSLATE_NOOP("MainWindow", "RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the original root is restored immediately — no reboot is required.") },
     { "host-rollback-cancel-already-unstaged", QT_TRANSLATE_NOOP("MainWindow", "RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.") },
     { "host-rollback-cancel-declined", QT_TRANSLATE_NOOP("MainWindow", "RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.") },
     { "host-rollback-cancel-not-staged", QT_TRANSLATE_NOOP("MainWindow", "No staged running-host rollback was detected; nothing was changed.") },
@@ -25003,9 +25003,9 @@ void MainWindow::confirmAndCancelHostRollback()
                                     /*changed=*/true);
         appendLog(tr("The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded."),
                   QStringLiteral("WARNING"), LogEntryKind::Snapshot);
-        statusBar()->showMessage(tr("Staged running-host rollback cancelled; the next reboot starts the original root."), 8000);
+        statusBar()->showMessage(tr("Staged running-host rollback cancelled; the original root is restored immediately — no reboot is required."), 8000);
         runOkDialog(this, tr("Staged rollback cancelled"),
-                    tr("The staged running-host rollback was un-staged.\n\nThe preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name."),
+                    tr("The staged running-host rollback was un-staged.\n\nThe preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the running system is already the original root, so no reboot is required. The staged snapshot root stays on disk under a timestamped name."),
                     QString(), QMessageBox::Information);
         return;
     }
@@ -25360,33 +25360,22 @@ void MainWindow::confirmAndCancelHostHomeRollback()
         /*terminalHookOnProvenNoOp=*/false);
 
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
+        // The full un-stage (the user's ruling): the un-stage restores the
+        // preserved (original) home as the canonical /home subvolume, and
+        // the running session's mount IS that same subvolume — the reboot
+        // changes nothing user-visible, so the cancel is terminal and full.
+        // The shared completion clears the staged record, the pending entry
+        // and the banner, and NOTHING is re-recorded: no reboot-required
+        // record, no post-cancel label, nothing pending.  The helper's
+        // HOME_ROLLBACK_CANCEL_REMAINING probe (staged/artifacts/none/
+        // cannot-verify) names only the on-disk recovery artifacts (the
+        // demoted undo, the tombstone — never deleted); it drives NO record
+        // and NO label.  The ALREADY_UNSTAGED second-cancel therefore never
+        // surfaces — the user cancels ONCE.
         finishRollbackCancelOutcome(/*hostScope=*/true, /*home=*/true,
                                     /*changed=*/true);
-        // R-233 (the cancel cycle) refined by the user's ruling: the
-        // helper's post-un-stage re-probe names the REMAINING staged/undo
-        // state (the multi-undo pile a mangled session leaves — the
-        // demoted undo, the tombstone).  A further STAGED state keeps the
-        // staged banner + the Cancel (the cycle: the next cancel answers
-        // ALREADY_UNSTAGED and clears the reminder).  No staged state
-        // (artifacts/none/cannot-verify) means the un-stage resolved the
-        // ON-DISK staging — but the running session keeps serving the
-        // current /home until the next reboot, which returns to the
-        // original home, so the reboot is the honest pending state: the
-        // record is re-recorded with the cancel marker and the banner
-        // shows the Reboot Required line (never the stale line — the
-        // user's ruling).  The boot-id reconciliation clears the marker
-        // entry when the reboot completes.
-        if (output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_REMAINING=staged"))) {
-            m_hostHomeStagedLiveState = QStringLiteral("staged");
-            recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
-            appendLog(tr("The staged running-host /home rollback was un-staged; a further staged home state remains and stays pending the next reboot."),
-                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
-        } else {
-            recordRebootRequired(QStringLiteral("home-rollback"),
-                                 QStringLiteral("home-rollback-cancel"), /*hostScope=*/true);
-            appendLog(tr("The staged running-host /home rollback was un-staged; the running host keeps serving the current /home until the next reboot, which returns to the original home."),
-                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
-        }
+        appendLog(tr("The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete."),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
         return;
     }
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {

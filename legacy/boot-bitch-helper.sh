@@ -2772,7 +2772,8 @@ Snapshots:
   host-snapshots cancel (host only) un-stages a pending running-host rollback:
   the preserved <root>-rollback-before-* root is restored as the default root,
   the staged root is retained under a <root>-rollback-failed-* name and the
-  boot stack is re-reconciled; the next reboot starts the ORIGINAL root.
+  boot stack is re-reconciled; the running system is already the original
+  root, so no reboot is required.
   The optional argument is the GUI's persisted staged record — a preserved
   undo-point name or a staged snapshot id — so an older staging whose name
   the GUI recorded resolves even when the strict re-detection fails.  When
@@ -56732,7 +56733,7 @@ confirm_home_rollback_cancel()
     prompt_text+="The pending /home rollback will be CANCELLED: the preserved pre-rollback home subvolume (${undo_name}) returns as the ${home_name} /home subvolume, and the staged home is retained on disk under a timestamped ${home_name}-rollback-failed-* name."$'\n'
     prompt_text+="The boot stack is NOT touched (home-only un-stage): no initramfs/GRUB/UKI step runs, and the root subvolume is NOT touched."$'\n'
     if (( RUNNING_HOST_MODE == 1 )); then
-        prompt_text+="After the un-stage the running host keeps serving the CURRENT /home until the next reboot; a reboot then returns to the original home."$'\n'
+        prompt_text+="After the un-stage the original home is restored immediately: the preserved home subvolume returns as the ${home_name} /home subvolume and the running session keeps serving it — no reboot is required."$'\n'
     else
         prompt_text+="After the un-stage the repair target mounts the ORIGINAL /home the next time it boots."$'\n'
     fi
@@ -58448,7 +58449,7 @@ confirm_host_rollback_cancel()
     prompt_text="CONFIRM CANCEL STAGED ROLLBACK"$'\n'
     prompt_text+="Scope: the running host"$'\n'
     prompt_text+="The pending rollback (the staged ${promoted_name} root) will be CANCELLED: the preserved pre-rollback root (${running_name}) is restored as the default ${promoted_name} root, the staged root is retained on disk under a timestamped -failed- staging name, and the boot stack is re-reconciled to the restored root."$'\n'
-    prompt_text+="After the un-stage the next reboot starts the ORIGINAL root — the staged snapshot will NOT take effect."$'\n'
+    prompt_text+="After the un-stage the original root is restored immediately — the running system is already executing the preserved root, so no reboot is required and the staged snapshot will NOT take effect."$'\n'
     prompt_text+="Answer: type y or yes to cancel the staged rollback; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to keep the staged rollback in effect."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
         return 1
