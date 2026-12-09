@@ -3890,7 +3890,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
         <source>ESP mount preflight: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 mode=%6 leaked-ro=%7</source>
-        <translation>Preflight de montaje ESP: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 verdict=%6 escapeed-ro=%7</translation>
+        <translation>Preflight de montaje ESP: target=%1 stack=%2 top-source=%3 top-options=%4 top-id=%5 modo=%6 escapeed-ro=%7</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4126"/>
