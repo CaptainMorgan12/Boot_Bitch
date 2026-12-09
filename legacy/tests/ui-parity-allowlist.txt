@@ -74,6 +74,17 @@ Staged home rollback already reversed — the running /home is the canonical hom
 the rolled-back /home snapshot
 the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.
 the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.
+# Round 232 (the stale-record lifecycle): the home staged-state probe +
+# the honest banner wordings — the live-staging re-resolution and the
+# resolved-staging stale line are the modern Snapshots-tab surface (Etch
+# has no home-rollback banner; the helper record reconciliation runs
+# through the ported helper either way).
+Re-resolved the staged running-host /home rollback: the live /home mount still runs the preserved undo subvolume, so the staging is pending the next reboot. The staged banner and Cancel are restored.
+Resolve the staged running-host rollback state
+The live running-host evidence proves the staged /home rollback is already resolved; the reminder stays visible with the stale wording until Cancel clears it.
+The persisted %1 staged-source record (snapshot %2) was stale — the live staged state is gone, so the record was cleared and the snapshot is no longer protected from deletion.
+The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it.
+The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.
 # Modern-only persistent Repair-tab reboot banner; Qt3 has no equivalent banner.
 The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.\n\nThe following repairs are pending:\n%1\n\nThe host reboots only after this separate confirmation.
 Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.
@@ -3655,3 +3666,10 @@ Walk an evidence-driven session to repair the graphical login: restore the defau
 Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.
 Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.
 The runlevel link is restored.
+# --- The mangled-state home cancel + the cancel cycle (the home un-stage
+# family): the running-host home-rollback cancel UI (the D7 verb, the staged
+# banner and the cycle re-surfacing) is modern-only — the legacy pane has no
+# snapshot-rollback surface (Etch is diagnostic-only there) — [feature]
+# bucket. ---
+The staged running-host /home rollback was un-staged; leftover staging artifacts (an earlier undo point or the retained tombstone) remain on disk and are surfaced as a stale reminder — cancel again to clear it.
+The staged running-host /home rollback was un-staged; a further staged home state remains and stays pending the next reboot.

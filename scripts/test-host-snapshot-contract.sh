@@ -85,7 +85,10 @@ grep -Fq 'the boot stack and the root subvolume are NOT touched' "$HELPER"
 grep -Fq 'the root subvolume is NOT touched' "$HELPER"
 grep -Fq 'Home rollback backup (undo point)' "$HELPER"
 grep -Fq 'snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" home' "$HELPER"
-grep -Fq 'snapshot_staged_source_resolve "$canonical" home' "$HELPER"
+# Round 232 (the stale-record lifecycle): the delete's staged guard resolves
+# through the LIVE-state-aware resolver (the record alone never refuses).
+grep -Fq 'snapshot_staged_source_resolve_live "$canonical" home' "$HELPER"
+grep -Fq 'snapshot_staged_source_resolve_live "$canonical")' "$HELPER"
 
 # Round 230 (the create auto-enable + the store-state single truth): the
 # shared cores, the store-state probes and the diagnostic evidence lines
@@ -2457,14 +2460,34 @@ f6b_src_list="$(run_harness "$f6b_rung1_code")"
 grep -Fq 'user|home-snapshot|home snapshot 2' <<<"$f6b_src_list" \
     || { echo 'FAIL: the containing home-store snapshot was not listed as a backup source' >&2; printf '%s\n' "$f6b_src_list" >&2; exit 1; }
 
-# 2g-7: the staged home source delete guard — after a successful home
-# rollback, the home delete refuses the staged source id (the ROOT batch is
-# unaffected: the same id is a different store).
+# 2g-7: the staged home source delete guard — the LIVE-state gate (round
+# 232, the user's live TUXEDO finding).  After a successful home rollback
+# the record names the source id; a STALE record on the canonical running
+# home never refuses (the delete proceeds and the record clears — the
+# reboot-completed truth), while the genuinely-staged state (the running
+# home on the undo name, the promoted home owning the canonical name) keeps
+# the refusal (the ROOT batch is unaffected: the same id is a different
+# store).
 build_home_host_fixture
 run_harness "$home_rollback_env; run_host_snapshots rollback --scope home 2" >/dev/null
-home_delete_guard="$(run_harness "$home_rollback_env; run_host_command_isolated() { shift 4; snapper \"\$@\"; }; run_host_snapshots delete --scope home 2" 2>&1 || true)"
+home_delete_stale="$(run_harness "$home_rollback_env; run_host_command_isolated() { shift 4; snapper \"\$@\"; }; run_host_snapshots delete --scope home 2")"
+grep -Fq 'SNAPSHOT_DELETE_RESULT_HOME=SUCCESS' <<<"$home_delete_stale" \
+    || { echo 'FAIL: a stale staged-source record on the canonical running home must not refuse the home delete' >&2; printf '%s\n' "$home_delete_stale" >&2; exit 1; }
+if grep -Fq 'reason:snapshot-delete-staged' <<<"$home_delete_stale"; then
+    echo 'FAIL: a stale staged-source record refused the home delete' >&2
+    exit 1
+fi
+[[ ! -e "$sandbox/state/staged-rollback-source._dev_test-root.home" ]] \
+    || { echo 'FAIL: the stale staged-source record was not cleared by the delete' >&2; exit 1; }
+build_home_host_fixture
+run_harness "$home_rollback_env; run_host_snapshots rollback --scope home 2" >/dev/null
+home_undo_name="$(find "$sandbox/top" -mindepth 1 -maxdepth 1 -type d -name '@home-rollback-before-*' -printf '%f\n' | head -n1)"
+[[ -n "$home_undo_name" ]] \
+    || { echo 'FAIL: the home rollback left no preserved undo point for the staged guard' >&2; exit 1; }
+home_delete_guard="$(run_harness "FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=$home_undo_name; export FAKE_SUBVOLUME_LIST='ID 999 gen 1 top level 5 path @home
+ID 998 gen 1 top level 5 path $home_undo_name'; run_host_command_isolated() { shift 4; snapper \"\$@\"; }; run_host_snapshots delete --scope home 2" 2>&1 || true)"
 grep -Fq 'SNAPSHOT_DELETE_OUTCOME=2:failed|reason:snapshot-delete-staged' <<<"$home_delete_guard" \
-    || { echo 'FAIL: the home delete did not refuse the staged home source' >&2; printf '%s\n' "$home_delete_guard" >&2; exit 1; }
+    || { echo 'FAIL: the home delete did not refuse the genuinely-staged home source' >&2; printf '%s\n' "$home_delete_guard" >&2; exit 1; }
 grep -Fq 'SNAPSHOT_DELETE_RESULT_HOME=FAILED' <<<"$home_delete_guard" \
     || { echo 'FAIL: the home delete staged-source refusal lacks the batch verdict' >&2; printf '%s\n' "$home_delete_guard" >&2; exit 1; }
 

@@ -3111,6 +3111,7 @@ void splitDiagnosticCapabilityPreamble(const QString &captured,
                 && !line.startsWith(QString::fromLatin1("Snapshot home store state"))
                 && !line.startsWith(QString::fromLatin1("Storage lvm inspection"))
                 && !line.startsWith(QString::fromLatin1("Storage software raid"))
+                && !line.startsWith(QString::fromLatin1("Scoped capability preamble"))
                 && !line.startsWith(QString::fromLatin1("Legacy feature "))
                 && !line.startsWith(QString::fromLatin1("Legacy config "))
                 && !line.startsWith(QString::fromLatin1("Legacy configuration files")))) {
@@ -13026,18 +13027,13 @@ bool LegacyMainWindow::startCommand(const QStringList &args,
     // the busy indicator's modern scope-aware "Running Host/Target diagnostic:
     // <title>" text.
     m_pendingDiagnosticKey = diagnostic ? logSection : QString::null;
-    // Round 118 (modern parity, performance UX): the combined run (a
-    // diagnostic with no fixed key) marks its first section as running
-    // immediately — before the first helper line arrives; the section-start
-    // marker in feedProgressiveDiagnosticLine moves it as each section
-    // streams.  Display-only; the finish/failure paths restore the titles.
-    if (diagnostic && m_pendingDiagnosticKey.isEmpty()) {
-        const std::vector<std::string> firstKeys = legacy::diagnosticKeys();
-        if (!firstKeys.empty()) {
-            m_progressiveRunningKey = fromStd(firstKeys.front());
-            setDiagnosticRowRunning(m_progressiveRunningKey, true);
-        }
-    }
+    // Round 118 (modern parity, performance UX): the combined run's running-row
+    // marker moves onto each section as its frame streams (the section-start
+    // marker in feedProgressiveDiagnosticLine below).  The honest attribution
+    // (the usage-perception fix, the modern mirror): NO row is marked while
+    // the shared capability preamble streams — the round-118 spawn-time
+    // marker made the first section's row spin through the whole preamble.
+    // Display-only; the finish/failure paths restore the titles.
     m_pendingUnlock = unlock;
     m_pendingConfig = config;
     m_pendingShell = shell;

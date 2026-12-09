@@ -982,12 +982,38 @@ Shell:' \
     # cancel surface AFTER its section ran: the probe-start gate stops the
     # section at the next probe boundary, and this check emits the stable
     # msg:diagnostic-cancelled marker the GUI applies fail-closed (a
-    # cancelled individual diagnostic is never cached).
+    # cancelled individual diagnostic is never cached).  The block now carries
+    # the scoped-capability-preamble branch (the usage-perception fix); the
+    # cancel check runs after the whole if/else so both arms observe it.
     replace_block "$file" \
         '    elif (($# == 1)); then
-        run_one_target_diagnostic "$requested" || true' \
+        if diagnostic_request_is_snapshot_domain "$@"; then
+            # The scoped capability preamble (the usage-perception fix): the
+            # snapshot-row regeneration consumes only the snapshot-domain
+            # capability lines — the full-preamble efibootmgr/grubenv/
+            # host-default probes and cold apt queries are skipped.
+            REPORT_SHARED_PREAMBLE=1
+            diagnostic_snapshot_capability_preamble || true
+            echo
+            run_one_target_diagnostic "$requested" || true
+            REPORT_SHARED_PREAMBLE=0
+        else
+            run_one_target_diagnostic "$requested" || true
+        fi' \
         '    elif (($# == 1)); then
-        run_one_target_diagnostic "$requested" || true
+        if diagnostic_request_is_snapshot_domain "$@"; then
+            # The scoped capability preamble (the usage-perception fix): the
+            # snapshot-row regeneration consumes only the snapshot-domain
+            # capability lines — the full-preamble efibootmgr/grubenv/
+            # host-default probes and cold apt queries are skipped.
+            REPORT_SHARED_PREAMBLE=1
+            diagnostic_snapshot_capability_preamble || true
+            echo
+            run_one_target_diagnostic "$requested" || true
+            REPORT_SHARED_PREAMBLE=0
+        else
+            run_one_target_diagnostic "$requested" || true
+        fi
         if (( SESSION_CANCEL_REQUESTED )) || legacy_cancel_requested; then
             msg_log diagnostic-cancelled
         fi' \
@@ -1040,9 +1066,31 @@ Shell:' \
 
     replace_block "$file" \
         '    elif (($# == 1)); then
-        run_one_diagnostic "$requested" "$DIAGNOSTIC_SCOPE" || true' \
+        if diagnostic_request_is_snapshot_domain "$@"; then
+            # The scoped capability preamble (the usage-perception fix — see
+            # run_target_diagnostic): the snapshot-row regeneration consumes
+            # only the snapshot-domain capability lines.
+            REPORT_SHARED_PREAMBLE=1
+            diagnostic_snapshot_capability_preamble || true
+            echo
+            run_one_diagnostic "$requested" "$DIAGNOSTIC_SCOPE" || true
+            REPORT_SHARED_PREAMBLE=0
+        else
+            run_one_diagnostic "$requested" "$DIAGNOSTIC_SCOPE" || true
+        fi' \
         '    elif (($# == 1)); then
-        run_one_diagnostic "$requested" "$DIAGNOSTIC_SCOPE" || true
+        if diagnostic_request_is_snapshot_domain "$@"; then
+            # The scoped capability preamble (the usage-perception fix — see
+            # run_target_diagnostic): the snapshot-row regeneration consumes
+            # only the snapshot-domain capability lines.
+            REPORT_SHARED_PREAMBLE=1
+            diagnostic_snapshot_capability_preamble || true
+            echo
+            run_one_diagnostic "$requested" "$DIAGNOSTIC_SCOPE" || true
+            REPORT_SHARED_PREAMBLE=0
+        else
+            run_one_diagnostic "$requested" "$DIAGNOSTIC_SCOPE" || true
+        fi
         if (( SESSION_CANCEL_REQUESTED )) || legacy_cancel_requested; then
             msg_log diagnostic-cancelled
         fi' \

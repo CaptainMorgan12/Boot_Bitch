@@ -897,6 +897,33 @@ void CapabilityModel::applyDiagnosticTranscript(const std::string &identity,
                                                 bool processOk)
 {
     m_identity = identity;
+    // The scoped capability preamble (the helper's snapshot-domain preamble
+    // for the snapshot rows' `btrfs usage capabilities` affected set, marked
+    // by its `Scoped capability preamble:` line) carries only the snapshot
+    // capability lines.  It is OVERLAID over the existing model — the
+    // un-emitted capability lines stay valid per the affected-set contract
+    // (the modern merge-or-replace parity).  A full transcript keeps the
+    // historical clear-then-rebuild semantics.
+    const bool scoped = text.find("Scoped capability preamble:") != std::string::npos;
+    if (scoped) {
+        if (!processOk) {
+            return;
+        }
+        const ParsedTranscript parsed = parseTranscript(text);
+        for (std::size_t i = 0; i < parsed.capabilities.size(); ++i) {
+            m_capabilities[parsed.capabilities[i].first] = parsed.capabilities[i].second;
+        }
+        for (std::size_t i = 0; i < parsed.capabilityEvidence.size(); ++i) {
+            m_evidence[parsed.capabilityEvidence[i].first] = parsed.capabilityEvidence[i].second;
+        }
+        for (std::size_t i = 0; i < parsed.legacyFeatures.size(); ++i) {
+            m_legacyFeatures[parsed.legacyFeatures[i].first] = parsed.legacyFeatures[i].second;
+        }
+        for (std::size_t i = 0; i < parsed.configFiles.size(); ++i) {
+            m_configFiles[parsed.configFiles[i].first] = parsed.configFiles[i].second;
+        }
+        return;
+    }
     m_ran = false;
     clearCapabilities();
     if (!processOk) {

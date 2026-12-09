@@ -4532,6 +4532,10 @@ const MsgSpec kMsgSpecs[] = {
     { "snapshot-delete-staged", QT_TRANSLATE_NOOP("MainWindow", "Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.") },
     { "snapshot-delete-staged-ambiguous", QT_TRANSLATE_NOOP("MainWindow", "A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.") },
     { "snapshot-staged-source-record-failed", QT_TRANSLATE_NOOP("MainWindow", "The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.") },
+    // Round 232 (the stale-record lifecycle): the live-state reconciliation —
+    // a persisted staged-source record whose staging the live probe proves
+    // gone is cleared (the delete and the evidence refresh agree).
+    { "snapshot-staged-source-reconciled", QT_TRANSLATE_NOOP("MainWindow", "The persisted %1 staged-source record (snapshot %2) was stale — the live staged state is gone, so the record was cleared and the snapshot is no longer protected from deletion.") },
     { "snapshot-selected", QT_TRANSLATE_NOOP("MainWindow", "Selected snapshot: %1") },
     { "snapshot-source-unchanged", QT_TRANSLATE_NOOP("MainWindow", "Source snapshot retained unchanged.") },
     { "snapshot-config-already-exists", QT_TRANSLATE_NOOP("MainWindow", "The Snapper root configuration already exists in this scope; no changes were made.") },
@@ -9247,6 +9251,12 @@ MainWindow::MainWindow(QWidget *parent)
             // so the persisted staged records light the banner + the Cancel
             // buttons at TAB ENTRY — never only after a later event.
             QTimer::singleShot(0, this, &MainWindow::reconstructStagedRollbackRecords);
+            // Round 232 (the stale-record lifecycle): the live staged-state
+            // probe accompanies the tab entry in Host Maintenance — the
+            // three-way helper verdict keeps the home banner honest (the
+            // numbered line + the Cancel for a live staging, the stale line
+            // + the Cancel for a resolved one).
+            QTimer::singleShot(0, this, &MainWindow::probeHostRollbackStagedState);
         }
         // Round 210 (ITEM 3): the device-tree frame hug measures real row
         // geometry, which only exists once the Systems page is visible in the
@@ -21087,6 +21097,13 @@ void MainWindow::loadSnapshots(bool background)
     // host/rebootRequired* QSettings record persists it across sessions.)
     if (!hostScope) {
         probeTargetRollbackStagedState();
+    } else {
+        // Round 232 (the stale-record lifecycle): the running-host twin —
+        // the live staged-state probe re-resolves the home banner + the
+        // Cancel on every host inventory load (a cleared GUI record with a
+        // surviving on-disk staging re-lights it; a proven resolved state
+        // flips it to the stale line).
+        probeHostRollbackStagedState();
     }
     // Round 14 (item 3): the explicit Load Snapshots press completes with
     // the newest VISIBLE row selected + inspected (the create/delete
@@ -21167,6 +21184,86 @@ void MainWindow::probeTargetRollbackStagedState()
     appendLog(tr("Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.")
                   .arg(requestTargetPath, snapshotId, undoPoint),
               QStringLiteral("INFO"), LogEntryKind::Snapshot);
+}
+
+// Round 232 (the stale-record lifecycle): the running-host staged-state
+// probe — the helper's read-only `host-snapshots staged-state` action
+// reports the LIVE three-way verdict (the running /home on the undo name =
+// staged; the canonical running home = resolved) plus the helper's recorded
+// source id.  A live `staged` verdict re-lights the home banner + the
+// Cancel even when the persisted record was cleared by an earlier outcome
+// (the user's 148 case: the NOT_STAGED cancel cleared the GUI record while
+// the helper's record and the on-disk staging survived); a `none` verdict
+// flips the banner to the honest stale line (the Cancel clears it); a
+// degraded read fails closed to the record's claim.  Idempotent: the
+// completion logs only on a state change.
+void MainWindow::probeHostRollbackStagedState()
+{
+    if (!m_hostMaintenanceMode) {
+        return;
+    }
+    bool succeeded = false;
+    const QString output = runPrivilegedRequest(
+        tr("Resolve the staged running-host rollback state"),
+        {QStringLiteral("host-snapshots"), m_hostPrimaryPath,
+         m_hostPrimaryComponentPath, QStringLiteral("staged-state")},
+        QByteArray(),
+        &succeeded,
+        false,
+        LogEntryKind::Snapshot,
+        QString(),
+        nullptr,
+        /* quiet = */ true);
+    if (!succeeded) {
+        return;
+    }
+    const QString previous = m_hostHomeStagedLiveState;
+    QString verdict;
+    if (output.contains(QStringLiteral("HOST_HOME_STAGED_STATE=staged"))) {
+        verdict = QStringLiteral("staged");
+    } else if (output.contains(QStringLiteral("HOST_HOME_STAGED_STATE=none"))) {
+        verdict = QStringLiteral("none");
+    } else if (output.contains(QStringLiteral("HOST_HOME_STAGED_STATE=cannot-verify"))) {
+        verdict = QStringLiteral("cannot-verify");
+    }
+    m_hostHomeStagedLiveState = verdict;
+    if (verdict == QStringLiteral("staged")) {
+        // The live staging: re-light the durable record + the pending entry
+        // (the fold-back — the reconstruction's live twin) so the numbered
+        // line + the Cancel render from the shared machinery.
+        static const QRegularExpression idRe(
+            QStringLiteral("HOST_HOME_STAGED_SNAPSHOT_ID=([^ \\t\\n\\r]+)"));
+        const QRegularExpressionMatch idMatch = idRe.match(output);
+        const QString probedId = idMatch.hasMatch() ? idMatch.captured(1) : QString();
+        if (!probedId.isEmpty() && m_hostHomeRollbackSnapshotId.isEmpty()) {
+            m_hostHomeRollbackSnapshotId = probedId;
+            m_homeRollbackStagedSnapshotId = probedId;
+            if (m_settings) {
+                m_settings->setValue(QStringLiteral("host/homeRollbackSnapshotId"), probedId);
+                m_settings->sync();
+            }
+        }
+        bool hasEntry = false;
+        for (const PendingRebootEntry &entry : m_pendingReboots) {
+            if (entry.key == QStringLiteral("home-rollback")) {
+                hasEntry = true;
+                break;
+            }
+        }
+        if (!hasEntry) {
+            recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
+        }
+    }
+    updateHostRebootBanner();
+    if (verdict != previous) {
+        if (verdict == QStringLiteral("staged")) {
+            appendLog(tr("Re-resolved the staged running-host /home rollback: the live /home mount still runs the preserved undo subvolume, so the staging is pending the next reboot. The staged banner and Cancel are restored."),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        } else if (verdict == QStringLiteral("none")) {
+            appendLog(tr("The live running-host evidence proves the staged /home rollback is already resolved; the reminder stays visible with the stale wording until Cancel clears it."),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        }
+    }
 }
 
 void MainWindow::populateSnapshotTable(const QList<SnapshotInventoryRow> &rows)
@@ -24235,10 +24332,15 @@ void MainWindow::reconcileHostRebootRequired()
                 appendLog(tr("Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.").arg(current),
                           QStringLiteral("INFO"), LogEntryKind::Snapshot);
             } else if (entry.key == QStringLiteral("home-rollback")) {
-                // D7 (the home banner number): the home-rollback entry's own
-                // teardown clears the staged snapshot id record with it (the
-                // boot-id reconciliation is a full home-reminder clear).
-                clearHostHomeRollbackStaged();
+                // Round 232 (the stale-record lifecycle): the reboot
+                // completed the home staging — the entry is NOT silently
+                // cleared: it stays visible with the honest stale wording +
+                // the Cancel (which clears it deliberately), and it adopts
+                // the current boot id so the reconciliation runs once.
+                appendLog(tr("The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.").arg(current),
+                          QStringLiteral("INFO"), LogEntryKind::Snapshot);
+                entry.bootId = current;
+                persistPendingReboot(entry);
                 bannerDirty = true;
                 continue;
             } else {
@@ -24339,9 +24441,22 @@ void MainWindow::updateHostRebootBanner()
             // never the Repair-tab generalized line.  The staged snapshot id
             // is named (the root banner's numbered pattern), with the same
             // fallback; the stale variant mirrors the root's honest
-            // already-reversed wording.
+            // already-reversed wording.  Round 232 (the stale-record
+            // lifecycle): the LIVE staged-state verdict leads — a live
+            // staging always shows the numbered line + the Cancel (even
+            // when the persisted record was cleared by an earlier outcome),
+            // a proven resolved state always shows the stale line + the
+            // Cancel; an absent/degraded verdict fails closed to the
+            // evidence cross-check (the record's claim).
             homeRollbackPending = true;
-            if (homeRebootRecordStaleAgainstEvidence()) {
+            if (m_hostHomeStagedLiveState == QStringLiteral("staged")) {
+                const QString snapshot = m_hostHomeRollbackSnapshotId.isEmpty()
+                    ? tr("the rolled-back /home snapshot")
+                    : tr("snapshot %1").arg(m_hostHomeRollbackSnapshotId);
+                rollbackLines << tr("Home snapshot rollback staged — %1 takes effect at the next reboot (the previous /home subvolume is kept as an undo point).").arg(snapshot);
+            } else if (m_hostHomeStagedLiveState == QStringLiteral("none")) {
+                rollbackLines << tr("Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.");
+            } else if (homeRebootRecordStaleAgainstEvidence()) {
                 rollbackLines << tr("Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.");
             } else {
                 const QString snapshot = m_hostHomeRollbackSnapshotId.isEmpty()
@@ -24453,26 +24568,16 @@ bool MainWindow::homeRebootRecordStaleAgainstEvidence() const
 
 // The stale-reminder self-clear (the user's live TUXEDO banner finding): the
 // banner's stale wording promised "Cancel clears this stale reminder" — a
-// LATER evidence refresh that proves the staged state gone now clears the
-// persisted reminder itself.  The proof is the same cross-check the banner's
-// honest wording uses (hostRebootRecordStaleAgainstEvidence): the helper's
-// own read-only running-root probe in the fresh capability preamble reports a
-// canonical running root while the record claims staged.  The clear is the
-// ROOT reminder only — the home-rollback entry is the sibling's and is never
-// touched here.
-// F1 close-out (the stale-record self-clear, the home twin): the persisted
-// home-rollback record claims a staged home rollback; the fresh
-// running-home evidence (the helper's host_home_staged_state probe — the
-// `running home` fact homeRebootRecordStaleAgainstEvidence consumes) names a
-// CANONICAL running home (no -rollback-before- marker), so the staging was
-// already reversed on disk and the record is stale.  The self-clear removes
-// the home reminder AND the staged record argument (the snapshot id /
-// undo-point name the Cancel verb re-offers) — a stale record can never
-// re-offer an un-stage after the refresh (the F1 target-twin corner: a
-// leftover undo plus the stale record argument is on-disk indistinguishable
-// from a pending name-requested home rollback, so the GUI must stop
-// re-offering it once the evidence proves the staged state gone).  The
-// helper protocol stays unchanged.
+// LATER evidence refresh that proves the staged state gone now flips the
+// presentation to the honest stale line (never the numbered claim).  The
+// proof is the same cross-check the banner's honest wording uses
+// (hostRebootRecordStaleAgainstEvidence): the helper's own read-only
+// running-root probe in the fresh capability preamble reports a canonical
+// running root while the record claims staged.  The ROOT reminder clears
+// on this proof (the root's established lifecycle); the home-rollback entry
+// stays visible with the stale wording + the Cancel until the user clears
+// it deliberately (the round-232 ruling — the Cancel's helper answer
+// performs no mutation on the already-resolved state).
 void MainWindow::reconcileStaleHostRollbackReminder()
 {
     if (m_hostRebootRequired && hostRebootRecordStaleAgainstEvidence()) {
@@ -24488,9 +24593,14 @@ void MainWindow::reconcileStaleHostRollbackReminder()
         }
     }
     if (homeRollbackRecordPending && homeRebootRecordStaleAgainstEvidence()) {
-        appendLog(tr("The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the stale home-rollback reminder, its banner and its staged record were cleared."),
+        // Round 232 (the stale-record lifecycle): the refreshed evidence
+        // proves the staged home rollback resolved — the reminder is NOT
+        // silently cleared anymore: it flips to the honest stale line and
+        // stays visible with the Cancel, which clears it deliberately (the
+        // helper's ALREADY_UNSTAGED answer performs no mutation).
+        appendLog(tr("The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
-        clearHostHomeRollbackStaged();
+        m_hostHomeStagedLiveState = QStringLiteral("none");
     }
     updateHostRebootBanner();
 }
@@ -25168,6 +25278,24 @@ void MainWindow::confirmAndCancelHostHomeRollback()
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
         finishRollbackCancelOutcome(/*hostScope=*/true, /*home=*/true,
                                     /*changed=*/true);
+        // R-233 (the cancel cycle): the helper's post-un-stage re-probe
+        // named the REMAINING staged/undo state (the multi-undo pile a
+        // mangled session leaves — the demoted undo, the tombstone).
+        // Surface the next layer so the banner + the Cancel stay reachable
+        // until the scope is clean; the next cancel answers ALREADY_UNSTAGED
+        // and clears the reminder (the artifacts stay on disk as the
+        // recovery artifacts by design, never deleted).
+        if (output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_REMAINING=artifacts"))) {
+            m_hostHomeStagedLiveState = QStringLiteral("none");
+            recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
+            appendLog(tr("The staged running-host /home rollback was un-staged; leftover staging artifacts (an earlier undo point or the retained tombstone) remain on disk and are surfaced as a stale reminder — cancel again to clear it."),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        } else if (output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_REMAINING=staged"))) {
+            m_hostHomeStagedLiveState = QStringLiteral("staged");
+            recordRebootRequired(QStringLiteral("home-rollback"), QString(), /*hostScope=*/true);
+            appendLog(tr("The staged running-host /home rollback was un-staged; a further staged home state remains and stays pending the next reboot."),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        }
         return;
     }
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
@@ -28325,7 +28453,8 @@ void MainWindow::splitDiagnosticCapabilityPreamble(const QString &captured,
                 && !line.startsWith(QStringLiteral("Snapshot root store state"))
                 && !line.startsWith(QStringLiteral("Snapshot home store state"))
                 && !line.startsWith(QStringLiteral("Storage lvm inspection"))
-                && !line.startsWith(QStringLiteral("Storage software raid")))) {
+                && !line.startsWith(QStringLiteral("Storage software raid"))
+                && !line.startsWith(QStringLiteral("Scoped capability preamble")))) {
             break;
         }
         ++end;
@@ -28343,6 +28472,62 @@ void MainWindow::splitDiagnosticCapabilityPreamble(const QString &captured,
     if (body) {
         *body = lines.join(QLatin1Char('\n'));
     }
+}
+
+// Caches one fresh capability preamble.  A FULL preamble (no scope marker)
+// replaces the cached capability entry wholesale (the historical behavior —
+// every capability line was re-probed).  A SCOPED preamble (the helper's
+// snapshot-domain preamble for the snapshot rows' `btrfs usage capabilities`
+// affected set, marked by its `Scoped capability preamble:` line) is MERGED
+// over the existing entry: each fresh line replaces the line with the same
+// key (the text up to and including the first ':'), and the un-emitted lines
+// stay — per the affected-set contract they were not consumed and remain
+// valid, so no repair gate loses its evidence when a home-snapshot
+// create/delete regenerates only the snapshot capability lines.  (A
+// conditional line that disappeared between runs — the enableable
+// side-channel — can stay stale in the merged entry; the fresh
+// `snapshot-enable-packages` verdict gates the action fail-closed, and the
+// next full run resets the entry wholesale.)
+void MainWindow::cacheFreshCapabilityPreamble(bool targetScope,
+                                              const QString &preamble,
+                                              const QDateTime &capturedAt)
+{
+    if (preamble.isEmpty()) {
+        return;
+    }
+    auto &cache = targetScope ? m_targetDiagnosticCache : m_hostDiagnosticCache;
+    auto &times = targetScope ? m_targetDiagnosticTimes : m_hostDiagnosticTimes;
+    const bool scoped = preamble.contains(QLatin1String("Scoped capability preamble:"));
+    if (!scoped) {
+        cache.insert(QStringLiteral("capabilities"), preamble);
+        times.insert(QStringLiteral("capabilities"), capturedAt);
+        return;
+    }
+    QSet<QString> freshKeys;
+    const QStringList freshLines = preamble.split(QLatin1Char('\n'));
+    for (const QString &line : freshLines) {
+        const int colon = line.indexOf(QLatin1Char(':'));
+        if (colon > 0) {
+            freshKeys.insert(line.left(colon + 1).trimmed());
+        }
+    }
+    QStringList merged;
+    const QStringList existingLines = cache.value(QStringLiteral("capabilities"))
+        .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    for (const QString &line : existingLines) {
+        const int colon = line.indexOf(QLatin1Char(':'));
+        if (colon > 0 && freshKeys.contains(line.left(colon + 1).trimmed())) {
+            continue;  // the fresh preamble re-emitted this key — replaced below
+        }
+        merged.append(line);
+    }
+    for (const QString &line : freshLines) {
+        if (!line.trimmed().isEmpty()) {
+            merged.append(line.trimmed());
+        }
+    }
+    cache.insert(QStringLiteral("capabilities"), merged.join(QLatin1Char('\n')));
+    times.insert(QStringLiteral("capabilities"), capturedAt);
 }
 
 // Splits a combined helper capture (the Run All report, or a Round-17
@@ -28594,10 +28779,7 @@ void MainWindow::commitWalkthroughScopedRegen(const QString &block, const QStrin
         ++committed;
     }
     if (!capabilityPreamble.isEmpty()) {
-        auto &cache = targetScope ? m_targetDiagnosticCache : m_hostDiagnosticCache;
-        auto &times = targetScope ? m_targetDiagnosticTimes : m_hostDiagnosticTimes;
-        cache.insert(QStringLiteral("capabilities"), capabilityPreamble);
-        times.insert(QStringLiteral("capabilities"), capturedAt);
+        cacheFreshCapabilityPreamble(targetScope, capabilityPreamble, capturedAt);
         // The fresh capability preamble re-runs the record-vs-helper
         // cross-check on the host banner (the same hook as the scoped
         // regeneration paths).
@@ -31092,20 +31274,23 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
                     [&progressiveSectionKeys](const QString &key) {
                         return progressiveSectionKeys.contains(key);
                     });
-                // Round 118 (performance UX): see runAllDiagnostics — mark the
-                // first requested section as running immediately and move the
-                // marker as each section's frame opens.  Display-only; the
-                // completion/failure paths restore the plain titles.
+                // Round 118 (performance UX): see runAllDiagnostics — move the
+                // running-row marker as each section's frame opens.  The honest
+                // attribution (the usage-perception fix): NO row is marked
+                // while the shared capability preamble streams — the spawn-time
+                // marker (round 118) made the FIRST requested section's row
+                // (e.g. "Disk usage …") spin through the whole preamble, which
+                // read as "the disk-usage diagnostic is slow".  Each section
+                // row now spins only for its own wall time; the run itself is
+                // announced by the progress detail and the Run All button.
+                // Display-only; the completion/failure paths restore the
+                // plain titles.
                 progressiveAssembler.setSectionStartCallback([this](const QString &key) {
                     evalTimingLog(QStringLiteral("validation: section '%1' streamed").arg(key));
                     setDiagnosticRowRunning(m_progressiveRunningKey, false);
                     m_progressiveRunningKey = key;
                     setDiagnosticRowRunning(key, true);
                 });
-                if (!toRun.isEmpty()) {
-                    m_progressiveRunningKey = toRun.first();
-                    setDiagnosticRowRunning(m_progressiveRunningKey, true);
-                }
                 const auto progressiveSink = [&progressiveAssembler](const QString &line) {
                     progressiveAssembler.feed(line);
                 };
@@ -31206,10 +31391,7 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
                           QStringLiteral("INFO"), LogEntryKind::Diagnostic);
             }
             if (!capabilityPreamble.isEmpty()) {
-                auto &cache = targetScope ? m_targetDiagnosticCache : m_hostDiagnosticCache;
-                auto &times = targetScope ? m_targetDiagnosticTimes : m_hostDiagnosticTimes;
-                cache.insert(QStringLiteral("capabilities"), capabilityPreamble);
-                times.insert(QStringLiteral("capabilities"), capturedAt);
+                cacheFreshCapabilityPreamble(targetScope, capabilityPreamble, capturedAt);
                 // Round 189 (the robust cancel): the scoped regeneration's
                 // fresh capability preamble re-runs the record-vs-helper
                 // cross-check on the host banner (the same hook as
@@ -31226,16 +31408,31 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
             // Round 123 (ITEM 19): the running-row marker for the
             // single-section regeneration path (the post-repair scoped regen
             // whose map row names ONE section — the Fedora input repair).
-            // The multi-section path above paints the same marker through the
-            // progressive assembler's section-START callback; this path feeds
-            // the identical setDiagnosticRowRunning display around the
-            // per-section helper invocation and clears it before every exit
-            // path (display-only; the cache register and the repair gates
-            // never consult it).
-            setDiagnosticRowRunning(key, true);
+            // The honest attribution (the usage-perception fix): the helper
+            // invocation streams the shared capability preamble FIRST, so the
+            // row must NOT spin through it — it is marked running only when
+            // the section's own frame opens (its "Diagnostic: <key>" marker
+            // arrives, the same moment the multi-section path's progressive
+            // assembler fires its section-START callback).  The File systems
+            // diagnostic (fs-inspect) has no capability preamble and no frame
+            // marker: its first output line IS the section, so it is marked
+            // at spawn.  Display-only; the cache register and the repair
+            // gates never consult the marker, and it is cleared before every
+            // exit path.
+            bool sectionStreamed = false;
+            const QString sectionMarker = QStringLiteral("Diagnostic: %1").arg(key);
+            const auto sectionStartSink = [this, key, sectionMarker, &sectionStreamed](const QString &line) {
+                if (!sectionStreamed && line.trimmed().startsWith(sectionMarker)) {
+                    sectionStreamed = true;
+                    setDiagnosticRowRunning(key, true);
+                }
+            };
+            if (key == QStringLiteral("filesystem")) {
+                setDiagnosticRowRunning(key, true);
+            }
             const QString captured = targetScope
-                ? runTargetDiagnosticHelper(key, &ok)
-                : runHostDiagnosticHelper(key, &ok);
+                ? runTargetDiagnosticHelper(key, &ok, false, sectionStartSink)
+                : runHostDiagnosticHelper(key, &ok, false, sectionStartSink);
             setDiagnosticRowRunning(key, false);
 
             // A scope change while the request was in flight makes this section
@@ -31305,19 +31502,13 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
                 m_targetDiagnosticTimes.insert(key, capturedAt);
                 m_targetDiagnosticsStaleSections.remove(key);
                 mergeDiagnosticReportSection(false, key, reportSection, capturedAt);
-                if (!capabilityPreamble.isEmpty()) {
-                    m_targetDiagnosticCache.insert(QStringLiteral("capabilities"), capabilityPreamble);
-                    m_targetDiagnosticTimes.insert(QStringLiteral("capabilities"), capturedAt);
-                }
+                cacheFreshCapabilityPreamble(true, capabilityPreamble, capturedAt);
             } else {
                 m_hostDiagnosticCache.insert(key, body);
                 m_hostDiagnosticTimes.insert(key, capturedAt);
                 m_hostDiagnosticsStaleSections.remove(key);
                 mergeDiagnosticReportSection(true, key, reportSection, capturedAt);
-                if (!capabilityPreamble.isEmpty()) {
-                    m_hostDiagnosticCache.insert(QStringLiteral("capabilities"), capabilityPreamble);
-                    m_hostDiagnosticTimes.insert(QStringLiteral("capabilities"), capturedAt);
-                }
+                cacheFreshCapabilityPreamble(false, capabilityPreamble, capturedAt);
             }
             appendDiagnosticLog(key, diagnosticSectionTitle(key),
                                 targetScope ? QStringLiteral("Repair Target") : QStringLiteral("Running Host"),
@@ -31581,8 +31772,7 @@ void MainWindow::runSelectedDiagnostic()
                 m_targetDiagnosticsStaleSections.remove(key);
                 mergeDiagnosticReportSection(false, key, reportSection, capturedAt);
                 if (!capabilityPreamble.isEmpty()) {
-                    m_targetDiagnosticCache.insert(QStringLiteral("capabilities"), capabilityPreamble);
-                    m_targetDiagnosticTimes.insert(QStringLiteral("capabilities"), capturedAt);
+                    cacheFreshCapabilityPreamble(true, capabilityPreamble, capturedAt);
                 } else if (!preservedCapabilities.isEmpty()) {
                     m_targetDiagnosticCache.insert(QStringLiteral("capabilities"), preservedCapabilities);
                     m_targetDiagnosticTimes.insert(QStringLiteral("capabilities"), capturedAt);
@@ -31614,8 +31804,7 @@ void MainWindow::runSelectedDiagnostic()
                 m_hostDiagnosticsStaleSections.remove(key);
                 mergeDiagnosticReportSection(true, key, reportSection, capturedAt);
                 if (!capabilityPreamble.isEmpty()) {
-                    m_hostDiagnosticCache.insert(QStringLiteral("capabilities"), capabilityPreamble);
-                    m_hostDiagnosticTimes.insert(QStringLiteral("capabilities"), capturedAt);
+                    cacheFreshCapabilityPreamble(false, capabilityPreamble, capturedAt);
                 } else if (!preservedCapabilities.isEmpty()) {
                     m_hostDiagnosticCache.insert(QStringLiteral("capabilities"), preservedCapabilities);
                     m_hostDiagnosticTimes.insert(QStringLiteral("capabilities"), capturedAt);
@@ -32041,21 +32230,20 @@ void MainWindow::runAllDiagnostics()
             [&progressiveSectionKeys](const QString &key) {
                 return progressiveSectionKeys.contains(key);
             });
-        // Round 118 (performance UX): mark the first section of the run as
-        // running immediately (before the first helper line arrives), and
-        // move the running marker as each section's frame opens.  The row
-        // states are display-only and every exit path below restores them.
+        // Round 118 (performance UX): move the running-row marker as each
+        // section's frame opens.  The honest attribution (the usage-perception
+        // fix): NO row is marked while the shared capability preamble streams
+        // — the round-118 spawn-time marker made the first section's row spin
+        // through the whole preamble; each section row now spins only for its
+        // own wall time (the run itself is announced by the progress detail
+        // and the Run All button).  The row states are display-only and every
+        // exit path below restores them.
         progressiveAssembler.setSectionStartCallback([this](const QString &key) {
             evalTimingLog(QStringLiteral("validation: section '%1' streamed").arg(key));
             setDiagnosticRowRunning(m_progressiveRunningKey, false);
             m_progressiveRunningKey = key;
             setDiagnosticRowRunning(key, true);
         });
-        const QStringList firstOrdered = orderedDiagnosticSectionKeys();
-        if (!firstOrdered.isEmpty()) {
-            m_progressiveRunningKey = firstOrdered.first();
-            setDiagnosticRowRunning(m_progressiveRunningKey, true);
-        }
         const auto progressiveSink = [&progressiveAssembler](const QString &line) {
             progressiveAssembler.feed(line);
         };

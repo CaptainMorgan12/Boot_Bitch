@@ -7124,6 +7124,16 @@ prepare_host_command_guard()
     need unshare
     need mount
     HOST_COMMAND_GUARD_DIR="$SESSION_DIR/host-command-guard"
+    # R-234 (the Fedora re-verification finding): the guard is session-scoped
+    # and prepared ONCE — the home-delete remount ladder reaches the batch's
+    # host arm AFTER the remount arm already prepared it, and the second
+    # plain mkdir died "File exists" under set -e AFTER the remount, so the
+    # EXIT cleanup detached the freshly mounted store and the deletion never
+    # ran (no outcome marker, the store left unmounted).  The repeat call is
+    # the honest no-op: the guard state and the directory already stand.
+    if [[ "${HOST_COMMAND_GUARD:-0}" == 1 && -d "$HOST_COMMAND_GUARD_DIR" ]]; then
+        return 0
+    fi
     mkdir -m 0700 "$HOST_COMMAND_GUARD_DIR"
     real_efi="$(command -v efibootmgr || true)"
     if [[ -n "$real_efi" ]]; then
@@ -30944,6 +30954,166 @@ bootstack_install_suggestion()
     printf '%s\n' "${packages[*]}"
 }
 
+# ---------------------------------------------------------------------------
+# The scoped capability preamble (the usage-perception holistic fix)
+# ---------------------------------------------------------------------------
+# The round-17/118 shared capability preamble runs prepare_running_host + the
+# evidence fingerprint + EVERY capability reason probe on EVERY regeneration —
+# a fixed cost even for the narrow affected sets.  The map rows
+# snapshot-rollback-home / snapshot-delete / snapshots-create declare the
+# affected set `btrfs usage capabilities` (data/repair-diagnostic-map.tsv):
+# their regeneration consumes ONLY the snapshot-domain capability lines (the
+# store/rollback/state lines the snapshot tab and the create/delete gates
+# read) — never the efibootmgr/grubenv/host-default probes, the cold apt
+# queries or the other `Repair tool` reason probes.  The two line-emitters
+# below are the SINGLE source of the snapshot-domain lines: the full
+# capability preamble calls them at the historical positions, and the scoped
+# preamble emits them alone after its scope marker.  The marker line tells
+# both GUIs to MERGE the scoped lines over the cached capability entry
+# instead of replacing it (the un-emitted capability lines stay valid — the
+# affected-set contract), so no repair gate loses its evidence.
+
+# The running-host snapshot-domain capability lines: the rollback verdicts,
+# the evidence and the per-scope store-state single-truth lines (round 230)
+# plus the FULL-ENABLE side-channels (rounds 143/146, D10).  Emitted verbatim
+# by the full capability preamble and the scoped preamble.
+diagnostic_host_snapshot_capability_lines()
+{
+    local host_reason
+    if host_reason="$(host_snapshot_rollback_unavailable_reason)"; then
+        printf 'Host snapshot rollback: available\n'
+    else
+        printf 'Host snapshot rollback: unavailable|%s\n' "$host_reason"
+    fi
+    printf 'Host snapshot rollback evidence: %s\n' "$(host_snapshot_rollback_evidence)"
+    # Round 230: the per-scope store-state single-truth lines — the ROOT
+    # store's config/store facts (the config present / the store
+    # present-or-missing) plus the HOME twin, both consumed by the manual
+    # create gates (the create auto-enables the missing config/store on
+    # the evidence, never on an assumption).
+    printf 'Host snapshot root store state: %s\n' "$(snapshot_root_store_state "")"
+    # F5 B1 (D9): the SECOND snapshot capability row — the /home store's
+    # own scope-qualified line.  The two stores carry independent states,
+    # so the home line is never merged into the root line (one store's
+    # gate must never mask the other's); the home actions consume THIS
+    # line, never the root line.
+    if host_reason="$(host_home_snapshot_rollback_unavailable_reason)"; then
+        printf 'Host home snapshot rollback: available\n'
+    else
+        printf 'Host home snapshot rollback: unavailable|%s\n' "$host_reason"
+    fi
+    printf 'Host home snapshot rollback evidence: %s\n' "$(host_home_snapshot_rollback_evidence)"
+    # Round 230: the HOME store-state line (the ROOT line's twin — the
+    # config/store facts the home create gate consumes).
+    printf 'Host snapshot home store state: %s\n' "$(snapshot_home_store_state "$host_reason")"
+    # D10: the home-style FULL-ENABLE side-channels for the /home row
+    # (the round-146 root-row pattern: emitted in EVERY host state so the
+    # Packages cell always names the complete derived set; the
+    # Enable/Install affordance consumes them only for the enable-able
+    # reasons — the round-141 fail-closed rule).
+    home_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
+    # Round 143 (ITEM T2): the FULL-ENABLE side-channels for the host
+    # snapshot row.  The enable-able reasons (a missing package or the
+    # missing config) all offer ONE guarded full-enable verb — the
+    # missing packages + the configuration + the first snapshot.  The
+    # `snapshot-enable-packages` channel names the complete derived
+    # package set (the Packages column) and proves every missing piece
+    # present in the scope's own repositories (the round-141 fail-closed
+    # pattern); `snapshot-config-enableable` is added only when the
+    # packages are all present.
+    # Round 146 (ITEM 3): the packages channel is emitted in EVERY host
+    # state — available, missing or refused (separate-boot,
+    # pinned-subvolid …) — so the Packages column always names the
+    # COMPLETE derived set (snapper + btrfs-progs), never a partial
+    # list.  The GUI still offers the Enable/Install affordance only for
+    # the enable-able reasons.
+    snapshot_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
+}
+
+# The repair-target snapshot-domain capability lines (the host block's twin).
+# The rollback probe runs in THIS shell (never a command substitution): it
+# mounts the target's top-level Btrfs filesystem, and that helper-owned mount
+# must be recorded in this shell's MOUNTS for the EXIT cleanup and the
+# filesystem release to detach it.
+diagnostic_target_snapshot_capability_lines()
+{
+    if target_snapshot_rollback_unavailable_reason; then
+        printf 'Snapshot rollback: available\n'
+    else
+        printf 'Snapshot rollback: unavailable|%s\n' "${TARGET_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
+    fi
+    printf 'Snapshot rollback evidence: %s\n' "$(target_snapshot_rollback_evidence)"
+    # Round 230: the ROOT store-state single-truth line (the host line's
+    # twin — the config/store facts the create gate consumes; the
+    # mounted-root probe above makes the config/store read possible).
+    printf 'Snapshot root store state: %s\n' "$(snapshot_root_store_state "${TARGET_ROOT:-}")"
+    # F5 B1 (D9): the SECOND snapshot capability row — the /home store's
+    # own scope-qualified line (the host-block pattern above).
+    if target_home_snapshot_rollback_unavailable_reason; then
+        printf 'Home snapshot rollback: available\n'
+    else
+        printf 'Home snapshot rollback: unavailable|%s\n' "${TARGET_HOME_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
+    fi
+    printf 'Home snapshot rollback evidence: %s\n' "$(target_home_snapshot_rollback_evidence)"
+    # Round 230: the HOME store-state line (the ROOT line's twin; the
+    # caller-shell probe above resolved the home scope, so the state
+    # globals carry the facts).  E8-4 (the eighth-pass minor): the line
+    # consumes ONLY the resolved home-store state — never the capability
+    # probe's refusal (a host-blamed reason must not echo into the
+    # target's store-state line; the honest fallback is `unknown`).
+    printf 'Snapshot home store state: %s\n' "$(snapshot_home_store_state)"
+    # D10: the home-style FULL-ENABLE side-channels for the /home row
+    # (the host-row pattern above; emitted in EVERY target state).
+    home_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
+    # Round 143 (ITEM T2): the FULL-ENABLE side-channels for the
+    # repair-target snapshot row (the host-row pattern above).  The
+    # enable-able reasons (a missing btrfs tool or the missing store)
+    # offer ONE guarded full-enable verb; the verdict proves every
+    # missing piece present in the TARGET's own repositories (the
+    # creation runs them in the repair chroot).
+    # Round 146 (ITEM 3): the packages channel is emitted in EVERY
+    # target state so the Packages column always names the COMPLETE
+    # derived set (snapper + btrfs-progs), never a partial list.
+    snapshot_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
+}
+
+# The scoped capability preamble for the snapshot-domain regeneration.  It
+# opens with the same header the full capability report uses (the GUIs split
+# the preamble at that marker) and carries the scoped-preamble marker line:
+# the GUIs merge the emitted lines over the cached capability entry instead
+# of replacing it, so the un-emitted capability lines (the `Repair tool`
+# gates, the host-default/reboot lines, the storage lines) stay valid per
+# the affected-set contract.  Read-only; fails closed like the full report.
+diagnostic_snapshot_capability_preamble()
+{
+    profile_target_backends
+    echo "Repair capability probes (read-only, selected target):"
+    echo "Scoped capability preamble: snapshot-domain"
+    if (( RUNNING_HOST_MODE == 1 )); then
+        diagnostic_host_snapshot_capability_lines
+    else
+        diagnostic_target_snapshot_capability_lines
+    fi
+}
+
+# True when the requested set can only have come from the snapshot rows
+# (snapshot-rollback-home / snapshot-delete / snapshots-create — the map's
+# `btrfs usage capabilities` rows).  Every other requested set (the full
+# runs, the package rows, the boot-evidence rows) keeps the full capability
+# preamble: their `Repair tool` evidence may genuinely have changed.
+diagnostic_request_is_snapshot_domain()
+{
+    local key
+    (($# > 0)) || return 1
+    for key in "$@"; do
+        case "$key" in
+            btrfs|usage) ;;
+            *) return 1 ;;
+        esac
+    done
+    return 0
+}
+
 # Emit the gating contract consumed by MainWindow::repairToolAvailable(): one
 # `Repair tool <key>: available|unavailable|<reason>` line per key followed by
 # one `Repair capability evidence <key>: ...` line.  Read-only; fails closed
@@ -31214,57 +31384,11 @@ diagnostic_repair_capabilities()
     # rollback, reboot and the default-entry evidence).  They are deliberately
     # not `Repair tool` keys: the gating contract and the Settings/Full Repair
     # plan stay untouched, and the Snapshots tab consumes these lines from the
-    # cached host capability preamble.
+    # cached host capability preamble.  The lines themselves are the shared
+    # snapshot-domain block (single-sourced with the scoped preamble).
     if (( RUNNING_HOST_MODE == 1 )); then
+        diagnostic_host_snapshot_capability_lines
         local host_reason
-        if host_reason="$(host_snapshot_rollback_unavailable_reason)"; then
-            printf 'Host snapshot rollback: available\n'
-        else
-            printf 'Host snapshot rollback: unavailable|%s\n' "$host_reason"
-        fi
-        printf 'Host snapshot rollback evidence: %s\n' "$(host_snapshot_rollback_evidence)"
-        # Round 230: the per-scope store-state single-truth lines — the ROOT
-        # store's config/store facts (the config present / the store
-        # present-or-missing) plus the HOME twin, both consumed by the manual
-        # create gates (the create auto-enables the missing config/store on
-        # the evidence, never on an assumption).
-        printf 'Host snapshot root store state: %s\n' "$(snapshot_root_store_state "")"
-        # F5 B1 (D9): the SECOND snapshot capability row — the /home store's
-        # own scope-qualified line.  The two stores carry independent states,
-        # so the home line is never merged into the root line (one store's
-        # gate must never mask the other's); the home actions consume THIS
-        # line, never the root line.
-        if host_reason="$(host_home_snapshot_rollback_unavailable_reason)"; then
-            printf 'Host home snapshot rollback: available\n'
-        else
-            printf 'Host home snapshot rollback: unavailable|%s\n' "$host_reason"
-        fi
-        printf 'Host home snapshot rollback evidence: %s\n' "$(host_home_snapshot_rollback_evidence)"
-        # Round 230: the HOME store-state line (the ROOT line's twin — the
-        # config/store facts the home create gate consumes).
-        printf 'Host snapshot home store state: %s\n' "$(snapshot_home_store_state "$host_reason")"
-        # D10: the home-style FULL-ENABLE side-channels for the /home row
-        # (the round-146 root-row pattern: emitted in EVERY host state so the
-        # Packages cell always names the complete derived set; the
-        # Enable/Install affordance consumes them only for the enable-able
-        # reasons — the round-141 fail-closed rule).
-        home_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
-        # Round 143 (ITEM T2): the FULL-ENABLE side-channels for the host
-        # snapshot row.  The enable-able reasons (a missing package or the
-        # missing config) all offer ONE guarded full-enable verb — the
-        # missing packages + the configuration + the first snapshot.  The
-        # `snapshot-enable-packages` channel names the complete derived
-        # package set (the Packages column) and proves every missing piece
-        # present in the scope's own repositories (the round-141 fail-closed
-        # pattern); `snapshot-config-enableable` is added only when the
-        # packages are all present.
-        # Round 146 (ITEM 3): the packages channel is emitted in EVERY host
-        # state — available, missing or refused (separate-boot,
-        # pinned-subvolid …) — so the Packages column always names the
-        # COMPLETE derived set (snapper + btrfs-progs), never a partial
-        # list.  The GUI still offers the Enable/Install affordance only for
-        # the enable-able reasons.
-        snapshot_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
         if host_reason="$(host_reboot_unavailable_reason)"; then
             printf 'Host reboot: available\n'
         else
@@ -31296,50 +31420,12 @@ diagnostic_repair_capabilities()
     # surfaces the scope-neutral `Snapshot rollback:` line here, decided by the
     # target's own Btrfs snapshot store (Btrfs root + btrfs + a resolvable
     # @.snapshots/.snapshots store + a normal top-level @ root).  A store that
-    # can only be listed/inspected never reports rollback as available.
+    # can only be listed/inspected never reports rollback as available.  The
+    # lines themselves are the shared snapshot-domain block (single-sourced
+    # with the scoped preamble); the block runs in the caller shell so its
+    # top-level probe mount records in this shell's MOUNTS.
     if (( RUNNING_HOST_MODE == 0 )); then
-        # Run the probe in this shell (not a command substitution): it mounts
-        # the target's top-level Btrfs filesystem, and that helper-owned mount
-        # must be recorded in this shell's MOUNTS for the EXIT cleanup and the
-        # filesystem release to detach it.
-        if target_snapshot_rollback_unavailable_reason; then
-            printf 'Snapshot rollback: available\n'
-        else
-            printf 'Snapshot rollback: unavailable|%s\n' "${TARGET_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
-        fi
-        printf 'Snapshot rollback evidence: %s\n' "$(target_snapshot_rollback_evidence)"
-        # Round 230: the ROOT store-state single-truth line (the host line's
-        # twin — the config/store facts the create gate consumes; the
-        # mounted-root probe above makes the config/store read possible).
-        printf 'Snapshot root store state: %s\n' "$(snapshot_root_store_state "${TARGET_ROOT:-}")"
-        # F5 B1 (D9): the SECOND snapshot capability row — the /home store's
-        # own scope-qualified line (the host-block pattern above).
-        if target_home_snapshot_rollback_unavailable_reason; then
-            printf 'Home snapshot rollback: available\n'
-        else
-            printf 'Home snapshot rollback: unavailable|%s\n' "${TARGET_HOME_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
-        fi
-        printf 'Home snapshot rollback evidence: %s\n' "$(target_home_snapshot_rollback_evidence)"
-        # Round 230: the HOME store-state line (the ROOT line's twin; the
-        # caller-shell probe above resolved the home scope, so the state
-        # globals carry the facts).  E8-4 (the eighth-pass minor): the line
-        # consumes ONLY the resolved home-store state — never the capability
-        # probe's refusal (a host-blamed reason must not echo into the
-        # target's store-state line; the honest fallback is `unknown`).
-        printf 'Snapshot home store state: %s\n' "$(snapshot_home_store_state)"
-        # D10: the home-style FULL-ENABLE side-channels for the /home row
-        # (the host-row pattern above; emitted in EVERY target state).
-        home_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
-        # Round 143 (ITEM T2): the FULL-ENABLE side-channels for the
-        # repair-target snapshot row (the host-row pattern above).  The
-        # enable-able reasons (a missing btrfs tool or the missing store)
-        # offer ONE guarded full-enable verb; the verdict proves every
-        # missing piece present in the TARGET's own repositories (the
-        # creation runs them in the repair chroot).
-        # Round 146 (ITEM 3): the packages channel is emitted in EVERY
-        # target state so the Packages column always names the COMPLETE
-        # derived set (snapper + btrfs-progs), never a partial list.
-        snapshot_enable_side_channels "$(snapshot_enable_full_package_set)" "$(snapshot_enable_missing_packages)"
+        diagnostic_target_snapshot_capability_lines
     fi
 
     # Storage-stack inspection markers.  LVM (lvs) and software-RAID (mdadm)
@@ -46493,7 +46579,19 @@ run_target_diagnostic()
         done
         REPORT_SHARED_PREAMBLE=0
     elif (($# == 1)); then
-        run_one_target_diagnostic "$requested" || true
+        if diagnostic_request_is_snapshot_domain "$@"; then
+            # The scoped capability preamble (the usage-perception fix): the
+            # snapshot-row regeneration consumes only the snapshot-domain
+            # capability lines — the full-preamble efibootmgr/grubenv/
+            # host-default probes and cold apt queries are skipped.
+            REPORT_SHARED_PREAMBLE=1
+            diagnostic_snapshot_capability_preamble || true
+            echo
+            run_one_target_diagnostic "$requested" || true
+            REPORT_SHARED_PREAMBLE=0
+        else
+            run_one_target_diagnostic "$requested" || true
+        fi
     else
         # Round 118 (performance): pre-collect the requested heavy sections'
         # evidence in the main shell so the preamble's subshell probes and
@@ -46510,7 +46608,15 @@ run_target_diagnostic()
         # invocation share the preamble and the per-run evidence cache.
         # "$@" names every requested section exactly once.
         REPORT_SHARED_PREAMBLE=1
-        diagnostic_repair_capabilities || true
+        if diagnostic_request_is_snapshot_domain "$@"; then
+            # The scoped capability preamble (see the single-key branch):
+            # only the snapshot-domain capability lines are re-emitted; the
+            # GUIs merge them over the cached entry so the un-emitted lines
+            # stay valid (the affected-set contract).
+            diagnostic_snapshot_capability_preamble || true
+        else
+            diagnostic_repair_capabilities || true
+        fi
         echo
         for key in "$@"; do
             run_one_target_diagnostic "$key" || true
@@ -46563,7 +46669,18 @@ run_host_diagnostic()
         done
         REPORT_SHARED_PREAMBLE=0
     elif (($# == 1)); then
-        run_one_diagnostic "$requested" "$DIAGNOSTIC_SCOPE" || true
+        if diagnostic_request_is_snapshot_domain "$@"; then
+            # The scoped capability preamble (the usage-perception fix — see
+            # run_target_diagnostic): the snapshot-row regeneration consumes
+            # only the snapshot-domain capability lines.
+            REPORT_SHARED_PREAMBLE=1
+            diagnostic_snapshot_capability_preamble || true
+            echo
+            run_one_diagnostic "$requested" "$DIAGNOSTIC_SCOPE" || true
+            REPORT_SHARED_PREAMBLE=0
+        else
+            run_one_diagnostic "$requested" "$DIAGNOSTIC_SCOPE" || true
+        fi
     else
         # Round 118 (performance): pre-collect the requested heavy sections'
         # evidence in the main shell (see run_target_diagnostic's "all" path).
@@ -46582,7 +46699,15 @@ run_host_diagnostic()
         # "$@" names every requested section exactly once (the first section
         # included — it was not run before this loop).
         REPORT_SHARED_PREAMBLE=1
-        diagnostic_repair_capabilities || true
+        if diagnostic_request_is_snapshot_domain "$@"; then
+            # The scoped capability preamble (see the single-key branch):
+            # only the snapshot-domain capability lines are re-emitted; the
+            # GUIs merge them over the cached entry so the un-emitted lines
+            # stay valid (the affected-set contract).
+            diagnostic_snapshot_capability_preamble || true
+        else
+            diagnostic_repair_capabilities || true
+        fi
         echo
         for key in "$@"; do
             run_one_diagnostic "$key" "$DIAGNOSTIC_SCOPE" || true
@@ -51956,6 +52081,51 @@ snapshot_staged_source_resolve()
     return 0
 }
 
+# Round 232 (the stale-record lifecycle, the user's live TUXEDO finding): the
+# LIVE-state-aware staged source resolution for the RUNNING-HOST delete gate.
+# The persisted record alone never refuses a delete: while the running host
+# is the scope, the three-way staged-state probe decides the truth —
+#   rc 0 (live staged)            -> print the recorded id, return 0 (the
+#                                    refusal stands — the source is genuinely
+#                                    staged and protected);
+#   rc 1 (PROVEN not staged)      -> the record is STALE: clear it (the
+#                                    record cannot outlive the staging — the
+#                                    boot-id/live reconciliation the
+#                                    reminders' machinery performs) and
+#                                    return 1 (no refusal — the delete agrees
+#                                    with the cancel's NOT_STAGED answer);
+#   rc 2 (cannot verify)          -> no positive proof either way: return 2
+#                                    with no refusal (a degraded read can
+#                                    never prove staged; the cancel reports
+#                                    NOT_STAGED there too — the delete agrees).
+# A TARGET-scope batch keeps the round-227 record-only resolution (an
+# offline target has no running home/root to probe; the record is the single
+# source of truth there).  F5 B2 (P5): the optional $2 suffix scopes the
+# record (root | home).
+snapshot_staged_source_resolve_live()
+{
+    local canonical="$1" suffix="${2:-}" id probe_rc=0
+    id="$(snapshot_staged_source_resolve "$canonical" "$suffix" 2>/dev/null)" || return 1
+    if (( RUNNING_HOST_MODE != 1 )); then
+        printf '%s\n' "$id"
+        return 0
+    fi
+    if [[ "$suffix" == "home" ]]; then
+        host_home_staged_state 2>/dev/null || probe_rc=$?
+    else
+        host_snapshot_staged_state 2>/dev/null || probe_rc=$?
+    fi
+    case "$probe_rc" in
+        0) printf '%s\n' "$id"; return 0 ;;
+        1)
+            snapshot_staged_source_clear "$canonical" "$suffix"
+            msg_log snapshot-staged-source-reconciled "${suffix:-root}" "$id"
+            return 1
+            ;;
+        *) return 2 ;;
+    esac
+}
+
 # The shared batch core: $1 = the scope's store root prefix ("" = the running
 # host /), $2 = the scope label for the CONFIRM, $3 = the scope's canonical
 # root disk (the persisted staged-state key; the guard is skipped when it is
@@ -51998,7 +52168,7 @@ snapshot_delete_batch()
     (($# >= 1)) || fail "The snapshot deletion batch is empty."
 
     # Round 227 (plan §1 item 21): the staged-source delete guard resolves the
-    # PERSISTED staged state READ-ONLY, before anything else.  A resolvable
+    # persisted staged state READ-ONLY, before anything else.  A resolvable
     # staged source id is REFUSED per id (the rollback's "No source snapshot
     # will be deleted" contract); an EXISTING but unresolvable record is the
     # ambiguity — reported honestly, never used to block unrelated ids (the
@@ -52007,11 +52177,16 @@ snapshot_delete_batch()
     # SCOPE-KEYED — a HOME batch resolves the home rollback's own staged
     # record (the same numeric id is a different snapshot in each store, so
     # the root record never protects a home id and vice versa).
+    # Round 232 (the stale-record lifecycle): on the RUNNING HOST the guard
+    # consults the LIVE staged state — a stale record alone never refuses
+    # (the resolve_live arm clears the record when the staging proves gone
+    # and lifts the refusal, agreeing with the cancel's NOT_STAGED answer);
+    # the TARGET-scope batches keep the record-only resolution.
     if [[ -n "${STATE_ROOT:-}" && -n "$canonical" ]]; then
         if [[ "$config" == "home" ]]; then
-            staged_id="$(snapshot_staged_source_resolve "$canonical" home)" || staged_rc=$?
+            staged_id="$(snapshot_staged_source_resolve_live "$canonical" home)" || staged_rc=$?
         else
-            staged_id="$(snapshot_staged_source_resolve "$canonical")" || staged_rc=$?
+            staged_id="$(snapshot_staged_source_resolve_live "$canonical")" || staged_rc=$?
         fi
     fi
     if (( staged_rc == 2 )); then
@@ -52316,6 +52491,10 @@ delete_snapshot_host()
             || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
     done
 
+    # Round 232 (the stale-record lifecycle): the batch's live staged-state
+    # gate probes the top level — mount it (read-only, EXIT-detached) so the
+    # three-way verdict is real, never the unverifiable fallback.
+    mount_snapshot_top
     snapshot_delete_batch "" "the running host" "$ROOT_CANONICAL" root "$@"
 }
 
@@ -52421,9 +52600,11 @@ home_delete_remount_arm()
     fi
     # The round-227 staged-source guard resolves HERE (read-only) so the
     # combined CONFIRM names the refused id; the batch core re-resolves the
-    # same record for the mutation.
+    # same record for the mutation.  Round 232: the LIVE-state-aware
+    # resolution — the CONFIRM's refused list agrees with the batch's live
+    # gate (a stale record neither refuses here nor there).
     if [[ -n "${STATE_ROOT:-}" && -n "${ROOT_CANONICAL:-}" ]]; then
-        staged_id="$(snapshot_staged_source_resolve "$ROOT_CANONICAL" home)" || staged_rc=$?
+        staged_id="$(snapshot_staged_source_resolve_live "$ROOT_CANONICAL" home)" || staged_rc=$?
     fi
     if (( staged_rc == 2 )); then
         msg_log snapshot-delete-staged-ambiguous
@@ -53228,6 +53409,12 @@ host_snapshot_rollback_unavailable_reason()
 # transaction) never claims staged.  The proof enumerates the LIVE root
 # mount's subvolume list (the home subvolume lives on the root device; the
 # same filesystem's top level — never a helper mount).
+# R-233 (the cancel-cycle honesty): the RUNNING undo name must ALSO still
+# exist at the top level — a btrfs rename does NOT rewrite the live mount's
+# `subvol=` option string, so after an un-stage moved the running home back
+# to the canonical name the option keeps naming the vacated undo; existence
+# is the honest consumed-un-stage proof (the post-un-stage re-probe reads
+# not-staged instead of a phantom staged claim).
 host_home_staged_state()
 {
     local running fstab stem list_out="" list_rc=0
@@ -53252,6 +53439,12 @@ host_home_staged_state()
         return 2
     fi
     awk -v want="$fstab" '
+        NF >= 2 && $(NF - 1) == "path" && $NF == want { found = 1 }
+        END { exit(found ? 0 : 1) }
+    ' <<< "$list_out" || return 1
+    # R-233 (the cancel-cycle honesty): the running undo name must exist at
+    # the top level (see the function comment).
+    awk -v want="$running" '
         NF >= 2 && $(NF - 1) == "path" && $NF == want { found = 1 }
         END { exit(found ? 0 : 1) }
     ' <<< "$list_out" || return 1
@@ -54901,6 +55094,38 @@ confirm_home_rollback_cancel()
     esac
 }
 
+# R-233 (the cancel cycle, the coordinator's steer): the post-un-stage
+# re-probe — after a MUTATING home un-stage the remaining staged/undo state
+# decides whether the banner surfaces the NEXT pending/stale layer (the
+# cycle: the user cancels one, the next surfaces with its Cancel, until the
+# scope is clean).  Read-only: re-runs the three-way live probe (which
+# requires the running name to still exist at the top level — a consumed
+# un-stage reads not-staged even while the mount's `subvol=` option string
+# still names the vacated undo) and the home staging artifact scan (the
+# demoted undo, the tombstone — the recovery artifacts).  Emits
+# HOME_ROLLBACK_CANCEL_REMAINING=staged|artifacts|none|cannot-verify (plus
+# the running name when staged).
+host_home_cancel_remaining_state()
+{
+    local home_name="${SNAPSHOT_HOME_NAME:-}" rc=0
+    host_home_staged_state 2>/dev/null || rc=$?
+    if (( rc == 0 )); then
+        printf 'HOME_ROLLBACK_CANCEL_REMAINING=staged\n'
+        printf 'HOME_ROLLBACK_CANCEL_REMAINING_RUNNING=%s\n' "${HOME_STAGED_RUNNING_NAME:-unknown}"
+        return 0
+    fi
+    if (( rc == 2 )); then
+        printf 'HOME_ROLLBACK_CANCEL_REMAINING=cannot-verify\n'
+        return 0
+    fi
+    if snapshot_home_cancel_recognizable_artifacts "$home_name"; then
+        printf 'HOME_ROLLBACK_CANCEL_REMAINING=artifacts\n'
+    else
+        printf 'HOME_ROLLBACK_CANCEL_REMAINING=none\n'
+    fi
+    return 0
+}
+
 # snapshots cancel --scope home [record]: the TARGET-side deliberate home
 # un-stage.  The full home detection runs (the config gate + the name — the
 # cancel mirrors the home rollback's plan preflights, never the list-scope
@@ -55025,7 +55250,7 @@ home_rollback_cancel_target()
 # body, the running-host CONFIRM wording).
 host_home_rollback_cancel()
 {
-    local record_ref="${1:-}" home_name undo_name failed_name stamp home_rc=0 record_ok=0 staged=0
+    local record_ref="${1:-}" home_name undo_name restore_name failed_name stamp home_rc=0 record_ok=0 staged=0
     CURRENT_STAGE="cancel host home rollback"
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
@@ -55054,7 +55279,21 @@ host_home_rollback_cancel()
     staged=0
     host_home_staged_state 2>/dev/null || staged=$?
 
-    if (( staged == 0 )) && [[ "${HOME_STAGED_RUNNING_NAME}" == "$undo_name" ]] \
+    # R-233 (the mangled multi-undo shape, the lifecycle round's finding):
+    # the LIVE staging name the rc-0 three-way probe proved is the un-stage
+    # source.  When the newest-stamp resolver DISAGREES with the live name
+    # (the old-build non-chained mistake re-recorded a demoted NEWER undo
+    # beside the untouched live running-home undo), the live name wins —
+    # restoring the newest stamp would restore the WRONG subvolume (the
+    # demoted staged content, never the running home).  On agreement the two
+    # names are identical, so the classic shape is byte-unchanged.
+    restore_name="$undo_name"
+    if (( staged == 0 )) && [[ -n "${HOME_STAGED_RUNNING_NAME:-}" ]] \
+        && [[ "${HOME_STAGED_RUNNING_NAME}" != "$undo_name" ]]; then
+        restore_name="${HOME_STAGED_RUNNING_NAME}"
+    fi
+
+    if (( staged == 0 )) && [[ -n "$restore_name" ]] \
         && snapshot_root_name_usable "$home_name" \
         && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
         && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1; then
@@ -55063,8 +55302,8 @@ host_home_rollback_cancel()
         [[ ! -e "$SNAPSHOT_TOP/$failed_name" ]] \
             || fail "Host home rollback cancel staging path already exists: ${failed_name}"
 
-        msg_log home-rollback-cancel-plan "$undo_name" "$home_name"
-        if ! confirm_home_rollback_cancel "$undo_name" "$home_name"; then
+        msg_log home-rollback-cancel-plan "$restore_name" "$home_name"
+        if ! confirm_home_rollback_cancel "$restore_name" "$home_name"; then
             printf 'HOME_ROLLBACK_CANCEL_RESULT=DECLINED\n'
             msg_log home-rollback-cancel-declined
             return 0
@@ -55073,18 +55312,22 @@ host_home_rollback_cancel()
         TARGET_WRITE_INTENT=1
         repair_change_status_force snapshot-rollback-home changed
         prepare_host_command_guard
-        if host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$undo_name" "$failed_name"; then
+        if host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$restore_name" "$failed_name"; then
             msg_log separator
             msg_log home-rollback-cancel-complete "$home_name"
             snapshot_staged_source_clear "${ROOT_CANONICAL:-}" home
             repair_reboot_required_clear home-rollback
             printf 'HOME_ROLLBACK_CANCEL_RESULT=SUCCESS\n'
             repair_change_status snapshots changed
+            # R-233 (the cancel cycle): the post-un-stage re-probe names the
+            # REMAINING staged/undo state so the banner surfaces the NEXT
+            # layer instead of stopping after the first.
+            host_home_cancel_remaining_state
             return 0
         fi
 
         msg_log home-rollback-cancel-restage-attempt-required
-        if snapshot_home_cancel_restage_recovery "$SNAPSHOT_TOP" "$failed_name" "$undo_name" "$home_name"; then
+        if snapshot_home_cancel_restage_recovery "$SNAPSHOT_TOP" "$failed_name" "$restore_name" "$home_name"; then
             printf 'HOME_ROLLBACK_CANCEL_RECOVERY=ok\n'
         else
             printf 'HOME_ROLLBACK_CANCEL_RECOVERY=failed\n'
@@ -55463,6 +55706,70 @@ host_snapshot_cancel_recognizable_artifacts()
     return 1
 }
 
+# Round 232 (the stale-record lifecycle): the RUNNING-HOST staged-state probe
+# — the read-only live re-resolution the banner renders from (the running
+# home on the undo name is the staged signature; the canonical running home
+# proves the staging resolved).  Reports BOTH families' three-way verdicts
+# plus the recorded source ids; a PROVEN not-staged state clears the stale
+# staged-source record (the evidence-refresh self-clear — the same
+# reconciliation the GUI's reminders perform) and names it in the
+# HOST_*_STAGED_RECORD=stale-cleared marker.  Read-only against the scopes:
+# the only mutation is the tool's own stale record.  The caller has run
+# prepare_running_host + mount_snapshot_top.
+host_snapshot_staged_state_probe()
+{
+    local rc_home=0 rc_root=0 id=""
+    host_home_staged_state 2>/dev/null || rc_home=$?
+    case "$rc_home" in
+        0)
+            printf 'HOST_HOME_STAGED_STATE=staged\n'
+            printf 'HOST_HOME_STAGED_RUNNING_NAME=%s\n' "${HOME_STAGED_RUNNING_NAME:-unknown}"
+            printf 'HOST_HOME_STAGED_HOME_NAME=%s\n' "${HOME_STAGED_HOME_NAME:-unknown}"
+            id="$(snapshot_staged_source_resolve "${ROOT_CANONICAL:-}" home 2>/dev/null || true)"
+            if [[ -n "$id" ]]; then
+                printf 'HOST_HOME_STAGED_SNAPSHOT_ID=%s\n' "$id"
+            fi
+            ;;
+        1)
+            printf 'HOST_HOME_STAGED_STATE=none\n'
+            id="$(snapshot_staged_source_resolve "${ROOT_CANONICAL:-}" home 2>/dev/null || true)"
+            if [[ -n "$id" ]]; then
+                snapshot_staged_source_clear "${ROOT_CANONICAL:-}" home
+                msg_log snapshot-staged-source-reconciled home "$id"
+                printf 'HOST_HOME_STAGED_RECORD=stale-cleared\n'
+            fi
+            ;;
+        *)
+            printf 'HOST_HOME_STAGED_STATE=cannot-verify\n'
+            ;;
+    esac
+    host_snapshot_staged_state 2>/dev/null || rc_root=$?
+    case "$rc_root" in
+        0)
+            printf 'HOST_ROOT_STAGED_STATE=staged\n'
+            printf 'HOST_ROOT_STAGED_RUNNING_NAME=%s\n' "${SNAPSHOT_STAGED_RUNNING_NAME:-unknown}"
+            printf 'HOST_ROOT_STAGED_PROMOTED_NAME=%s\n' "${SNAPSHOT_STAGED_PROMOTED_NAME:-unknown}"
+            id="$(snapshot_staged_source_resolve "${ROOT_CANONICAL:-}" 2>/dev/null || true)"
+            if [[ -n "$id" ]]; then
+                printf 'HOST_ROOT_STAGED_SNAPSHOT_ID=%s\n' "$id"
+            fi
+            ;;
+        1)
+            printf 'HOST_ROOT_STAGED_STATE=none\n'
+            id="$(snapshot_staged_source_resolve "${ROOT_CANONICAL:-}" 2>/dev/null || true)"
+            if [[ -n "$id" ]]; then
+                snapshot_staged_source_clear "${ROOT_CANONICAL:-}"
+                msg_log snapshot-staged-source-reconciled root "$id"
+                printf 'HOST_ROOT_STAGED_RECORD=stale-cleared\n'
+            fi
+            ;;
+        *)
+            printf 'HOST_ROOT_STAGED_STATE=cannot-verify\n'
+            ;;
+    esac
+    return 0
+}
+
 # host-snapshots dispatch: list|inspect|plan|rollback|cancel against the
 # running host.  A non-Btrfs host has no Btrfs snapshot inventory: the
 # read-only list reports that as an informational outcome (exit 0), while
@@ -55564,8 +55871,16 @@ run_host_snapshots()
                 [[ $# -le 2 ]] || fail "host-snapshots cancel accepts at most one optional undo-point name or snapshot id argument."
             fi
             ;;
+        staged-state)
+            # Round 232 (the stale-record lifecycle): the read-only live
+            # staged-state re-resolution the banner renders from — the
+            # running host's HOME + ROOT three-way verdicts + the recorded
+            # source ids; a proven not-staged state clears the stale record.
+            [[ $# -eq 1 ]] \
+                || fail "host-snapshots staged-state does not accept extra arguments."
+            ;;
         *)
-            fail "Unknown host-snapshots action: ${action:-missing}. Use list, inspect, plan, rollback, create, delete or cancel."
+            fail "Unknown host-snapshots action: ${action:-missing}. Use list, inspect, plan, rollback, create, delete, cancel or staged-state."
             ;;
     esac
 
@@ -55603,6 +55918,27 @@ run_host_snapshots()
         else
             delete_snapshot_host "$@"
         fi
+        return 0
+    fi
+    # Round 232 (the stale-record lifecycle): the staged-state probe runs its
+    # own preflight — a non-Btrfs host or a missing btrfs tool answers the
+    # honest none/cannot-verify verdicts (never a failure: the banner probe
+    # must be harmless on every host).
+    if [[ "$action" == "staged-state" ]]; then
+        prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
+        fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
+        if [[ "$fstype" != "btrfs" ]]; then
+            printf 'HOST_HOME_STAGED_STATE=none\n'
+            printf 'HOST_ROOT_STAGED_STATE=none\n'
+            return 0
+        fi
+        if ! command -v btrfs >/dev/null 2>&1; then
+            printf 'HOST_HOME_STAGED_STATE=cannot-verify\n'
+            printf 'HOST_ROOT_STAGED_STATE=cannot-verify\n'
+            return 0
+        fi
+        mount_snapshot_top
+        host_snapshot_staged_state_probe
         return 0
     fi
     if [[ "$action" == "rollback" || "$action" == "cancel" ]]; then

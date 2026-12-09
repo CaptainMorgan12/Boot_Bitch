@@ -445,6 +445,13 @@ public:
                                                   QString *body,
                                                   QString *preamble);
 
+    // Caches a fresh capability preamble: a full preamble replaces the cached
+    // capability entry, a scoped preamble (the helper's snapshot-domain
+    // preamble) is merged over it so the un-emitted capability lines stay
+    // valid (the affected-set contract — see the implementation comment).
+    void cacheFreshCapabilityPreamble(bool targetScope, const QString &preamble,
+                                      const QDateTime &capturedAt);
+
 signals:
     void busyStateChanged(bool busy, const QString &label);
 
@@ -747,6 +754,13 @@ private:
     // the pending set (idempotent) — the persisted record lights the banner
     // + the Cancel buttons at launch and on Snapshots-tab entry.
     void reconstructStagedRollbackRecords();
+    // Round 232 (the stale-record lifecycle): the running-host staged-state
+    // probe — the helper's read-only `host-snapshots staged-state` action
+    // reports the LIVE three-way verdict for both families; a live staging
+    // re-lights the banner + the Cancel even when the persisted record was
+    // cleared by an earlier outcome, and a proven resolved state renders the
+    // honest stale line.
+    void probeHostRollbackStagedState();
     // Round 189 (the robust cancel): true when the persisted rebootRequired
     // record claims a staged rollback but the cached running-host capability
     // evidence reports a canonical running root (no -rollback-before- name) —
@@ -2499,6 +2513,14 @@ private:
     // at staging time so the persistent home banner names the snapshot across
     // application restarts (the root banner's numbered pattern).
     QString m_hostHomeRollbackSnapshotId;
+    // Round 232 (the stale-record lifecycle): the helper's live staged-state
+    // verdict for the running-host HOME family (the last probe result):
+    // empty = not probed yet, "staged" = the live /home mount resolves the
+    // undo name, "none" = the staging is proven resolved, "cannot-verify" =
+    // the degraded-read verdict.  The banner renders the honest home line
+    // from this state; a record-only claim fails closed to the pending
+    // wording when the verdict is absent.
+    QString m_hostHomeStagedLiveState;
     // Round 189 (the robust cancel): the preserved undo-point NAME the
     // rollback transcript recorded at staging time (the round-152.3
     // `rollback-preserved-name` line) — persisted so the cancel verb can pass
