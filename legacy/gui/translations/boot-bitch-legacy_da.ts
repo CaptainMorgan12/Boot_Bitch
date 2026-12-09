@@ -593,7 +593,7 @@
     </message>
     <message>
         <source>Read-only check of the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors</source>
-        <translation>Read- only check of the selected system &amp;apos;s root and / boot filsystemer, derefter reparere kun de enheder, der rapporterer fejl</translation>
+        <translation>skrivebeskyttet check of the selected system &amp;apos;s root and / boot filsystemer, derefter reparere kun de enheder, der rapporterer fejl</translation>
     </message>
     <message>
         <source>Read-only inspection of systemd-boot and generic UKI layouts</source>
@@ -601,15 +601,15 @@
     </message>
     <message>
         <source>Read-only preflight of mounts, filesystem metadata, boot files and mapper consistency before any repair</source>
-        <translation>Read- only preflight of mounts, filesystem metadata, boot filer og mapper konsistens før nogen reparation</translation>
+        <translation>skrivebeskyttet preflight of mounts, filesystem metadata, boot filer og mapper konsistens før nogen reparation</translation>
     </message>
     <message>
         <source>Read-only verification for dracut images</source>
-        <translation>Read- only verifikation for dracut-billeder</translation>
+        <translation>skrivebeskyttet verifikation for dracut-billeder</translation>
     </message>
     <message>
         <source>Read-only verification for mkinitcpio images</source>
-        <translation>Read- only verification for mkinitcpio-billeder</translation>
+        <translation>skrivebeskyttet verification for mkinitcpio-billeder</translation>
     </message>
     <message>
         <source>Reads recent error-priority entries from the running host or selected repair system when available.</source>
@@ -3151,19 +3151,19 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Read-only inventory only; run diagnostics to confirm.</source>
-        <translation>Read- only inventar kun; køre diagnostik at bekræfte.</translation>
+        <translation>skrivebeskyttet inventar kun; køre diagnostik at bekræfte.</translation>
     </message>
     <message>
         <source>Read-only inventory plus helper-confirmed facts; mirrors the modern Qt6 Selected drive details panel.</source>
-        <translation>Read- only inventar plus helper- bekræftede fakta; afspejler den moderne Qt6 Udvalgte drev detaljer panel.</translation>
+        <translation>skrivebeskyttet inventar plus helper- bekræftede fakta; afspejler den moderne Qt6 Udvalgte drev detaljer panel.</translation>
     </message>
     <message>
         <source>Read-only protected-running-system facts: the helper OS fact plus the inventory model, device path, size, transport and critical mounts. Nothing here is probed destructively.</source>
-        <translation>Read- only protected-running-system fakta: hjælperen OS faktum plus lagermodel, enhed sti, størrelse, transport og kritiske monteringer. Intet her er fundet destruktivt.</translation>
+        <translation>skrivebeskyttet protected-running-system fakta: hjælperen OS faktum plus lagermodel, enhed sti, størrelse, transport og kritiske monteringer. Intet her er fundet destruktivt.</translation>
     </message>
     <message>
         <source>Read-only target view; no files are modified.</source>
-        <translation>Read- only target view; ingen filer er ændret.</translation>
+        <translation>skrivebeskyttet target view; ingen filer er ændret.</translation>
     </message>
     <message>
         <source>Ready</source>

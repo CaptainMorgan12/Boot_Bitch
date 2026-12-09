@@ -1373,7 +1373,7 @@
     </message>
     <message>
         <source>read-only LUKS and crypttab review</source>
-        <translation>Read- only LUKS și criptattab review</translation>
+        <translation>Revizuire LUKS și criptattab numai pentru citire</translation>
     </message>
     <message>
         <source>read-only boot chain and unlock evidence correlation</source>

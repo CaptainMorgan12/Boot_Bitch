@@ -165,7 +165,7 @@
     </message>
     <message>
         <source>Combines all read-only diagnostics for the selected scope (same as Run All).</source>
-        <translation>Kombinálja az összes read-only diagnosztika a kiválasztott alkalmazási terület (ugyanaz, mint a Run All).</translation>
+        <translation>Kombinálja az összes csak olvasható diagnosztika a kiválasztott alkalmazási terület (ugyanaz, mint a Run All).</translation>
     </message>
     <message>
         <source>Complete Configuration</source>
@@ -313,7 +313,7 @@
     </message>
     <message>
         <source>Full Repair plan: unavailable on this frontend - read-only check only</source>
-        <translation>Teljes javítási terv: ezen a fronton nem érhető el - read- only check</translation>
+        <translation>Teljes javítási terv: ezen a fronton nem érhető el - csak olvasható check</translation>
     </message>
     <message>
         <source>Full diagnostic report</source>
@@ -765,7 +765,7 @@
     </message>
     <message>
         <source>Repair file system errors (read-only check first)</source>
-        <translation>Javítás fájlrendszer hibák (read- only check first)</translation>
+        <translation>Javítás fájlrendszer hibák (csak olvasható check first)</translation>
     </message>
     <message>
         <source>Repair input devices</source>
@@ -1361,27 +1361,27 @@
     </message>
     <message>
         <source>read-only EFI/UKI evidence inspection</source>
-        <translation>Read- only EFI / UKI bizonyíték ellenőrzés</translation>
+        <translation>Csak olvasható EFI / UKI bizonyíték ellenőrzés</translation>
     </message>
     <message>
         <source>read-only GPU driver stack review</source>
-        <translation>read- only GPU driver stack felülvizsgálat</translation>
+        <translation>csak olvasható GPU driver stack felülvizsgálat</translation>
     </message>
     <message>
         <source>read-only GRUB configuration review</source>
-        <translation>read- only GRUB konfiguráció felülvizsgálata</translation>
+        <translation>csak olvasható GRUB konfiguráció felülvizsgálata</translation>
     </message>
     <message>
         <source>read-only LUKS and crypttab review</source>
-        <translation>read- only LUKS and crypttab review</translation>
+        <translation>csak olvasható LUKS and crypttab review</translation>
     </message>
     <message>
         <source>read-only boot chain and unlock evidence correlation</source>
-        <translation>read- only boot chain és feloldja bizonyíték korreláció</translation>
+        <translation>csak olvasható boot chain és feloldja bizonyíték korreláció</translation>
     </message>
     <message>
         <source>read-only boot error journal read</source>
-        <translation>read- only boot error journal read</translation>
+        <translation>csak olvasható boot error journal read</translation>
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
@@ -1389,19 +1389,19 @@
     </message>
     <message>
         <source>read-only device-mapper state review</source>
-        <translation>read- only device- mapper state review</translation>
+        <translation>csak olvasható device- mapper state review</translation>
     </message>
     <message>
         <source>read-only disk usage summary</source>
-        <translation>read- only lemezhasználat összefoglaló</translation>
+        <translation>csak olvasható lemezhasználat összefoglaló</translation>
     </message>
     <message>
         <source>read-only display manager review</source>
-        <translation>read- only display manager review</translation>
+        <translation>csak olvasható display manager review</translation>
     </message>
     <message>
         <source>read-only distribution and boot backend profiling</source>
-        <translation>read- only distribution and boot backend profilaxis</translation>
+        <translation>csak olvasható distribution and boot backend profilaxis</translation>
     </message>
     <message>
         <source>read-only environment and protection-state inspection</source>
@@ -1409,23 +1409,23 @@
     </message>
     <message>
         <source>read-only file system check</source>
-        <translation>read- only file system check</translation>
+        <translation>csak olvasható file system check</translation>
     </message>
     <message>
         <source>read-only fstab display</source>
-        <translation>read- only fstab kijelző</translation>
+        <translation>csak olvasható fstab kijelző</translation>
     </message>
     <message>
         <source>read-only helper diagnostic</source>
-        <translation>read- only helper diagnoster</translation>
+        <translation>csak olvasható helper diagnoster</translation>
     </message>
     <message>
         <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>read- only input eszköz és initramfs billentyűzet ellenőrzés</translation>
+        <translation>csak olvasható input eszköz és initramfs billentyűzet ellenőrzés</translation>
     </message>
     <message>
         <source>read-only kernel and initramfs inspection</source>
-        <translation>Read- only kernel és initramfs ellenőrzés</translation>
+        <translation>Csak olvasható kernel és initramfs ellenőrzés</translation>
     </message>
     <message>
         <source>read-only network adapter and connectivity inspection</source>
@@ -1481,7 +1481,7 @@
     </message>
     <message>
         <source>the legacy frontend exposes the read-only file system check only; per-device repair is not wired on this frontend (fail closed)</source>
-        <translation>a hagyatéki frontend csak a read- only file system check-et tárja fel; a per- device javítás nem vezetékes ezen a frontensen (nem sikerült bezárni)</translation>
+        <translation>a hagyatéki frontend csak a csak olvasható file system check-et tárja fel; a per- device javítás nem vezetékes ezen a frontensen (nem sikerült bezárni)</translation>
     </message>
     <message>
         <source>the missing home routes to the home snapshot rollback; this walk-through made no changes</source>
@@ -1685,7 +1685,7 @@ Nem elérhető: %1</translation>
     </message>
     <message>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;This GUI is the package&apos;s entry point: a Qt 3.3.x frontend with the ported guarded helper for Debian Etch-era systems.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. The guarded Debian/APT package stages (interrupted configuration, broken dependencies, metadata refresh, upgrade), GRUB-legacy configuration regeneration, LUKS target unlock and guarded target-file editing run through the ported helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;&lt;p&gt;The modern-only features - verified File Copy, Btrfs snapshot rollback, EFI/UKI and extlinux repair, boot-stack reconciliation and Make Default - are greyed with the helper&apos;s own probe reasons on this frontend; Arch/Alpine/Fedora package backends stay diagnostics-only here.&lt;/p&gt;&lt;p&gt;The first privileged action authorizes one cached administrator session per scope through a hidden-input modal (the Qt GUI remains unprivileged). It can be ended at any time from File - Lock Administrator Session.&lt;/p&gt;</source>
-        <translation>&lt; h3 &gt; Boot Bitch %1 &lt; / h3 &gt; &lt; p &gt; &lt; b &gt; Fejlesztő: &lt; / b &gt; Captain Morgan12 &lt; / p &gt; &lt; p &gt; Ez a GUI a csomag belépési pontja: egy Qt 3.3.x frontend a Debian Etch- era rendszerekhez rendelt őrzött helperrel. &lt; / p &gt; &lt; p &gt; &lt; b &gt; Őrzött javítási mód: &lt; / b &gt; read- only diagnostics lehet ellenőrizni a védett Running Host vagy egy kifejezetten kiválasztott javítási meghajtót. Az őrzött Debian / APT csomag szakaszai (megszakított konfiguráció, hibás függések, metaadatok frissítése, frissítés), GRUB- örökölt konfigurációs regeneráció, LUKS cél kinyit és őrzött Target- fájl szerkesztés fut keresztül a portált helper után megerősítés; Host Maintenance lehetővé teszi ugyanazokat a támogatott szakaszokat nutly az aktív rendszeren, miután megismételte a host identity és boot- mount check. &lt; / p &gt; &lt; p &gt; A Modern - only funkciók - hitelesített File Copy, Btrfs pillanatfelvétel tekercs, EFI / UKI és extlinux javítás, boot- stack megbékélés és Make Alapértelmezés - a segítő saját szonda indokai ezen a fronton; Arch / Alpine / Fedora csomag backends marad diagnoszták - csak itt. &lt; / p &gt; &lt; p &gt; Az első privilegizált intézkedés hatókörenként egy zárt rendszergazdai munkamenetet engedélyez rejtett input modál segítségével (a Qt GUI továbbra is kiváltságos marad). A program bármikor befejezhető a File - Lock Administrator munkamenetből. &lt; / p &gt;</translation>
+        <translation>&lt; h3 &gt; Boot Bitch %1 &lt; / h3 &gt; &lt; p &gt; &lt; b &gt; Fejlesztő: &lt; / b &gt; Captain Morgan12 &lt; / p &gt; &lt; p &gt; Ez a GUI a csomag belépési pontja: egy Qt 3.3.x frontend a Debian Etch- era rendszerekhez rendelt őrzött helperrel. &lt; / p &gt; &lt; p &gt; &lt; b &gt; Őrzött javítási mód: &lt; / b &gt; csak olvasható diagnosztika lehet ellenőrizni a védett Running Host vagy egy kifejezetten kiválasztott javítási meghajtót. Az őrzött Debian / APT csomag szakaszai (megszakított konfiguráció, hibás függések, metaadatok frissítése, frissítés), GRUB- örökölt konfigurációs regeneráció, LUKS cél kinyit és őrzött Target- fájl szerkesztés fut keresztül a portált helper után megerősítés; Host Maintenance lehetővé teszi ugyanazokat a támogatott szakaszokat nutly az aktív rendszeren, miután megismételte a host identity és boot- mount check. &lt; / p &gt; &lt; p &gt; A Modern - only funkciók - hitelesített File Copy, Btrfs pillanatfelvétel tekercs, EFI / UKI és extlinux javítás, boot- stack megbékélés és Make Alapértelmezés - a segítő saját szonda indokai ezen a fronton; Arch / Alpine / Fedora csomag backends marad diagnoszták - csak itt. &lt; / p &gt; &lt; p &gt; Az első privilegizált intézkedés hatókörenként egy zárt rendszergazdai munkamenetet engedélyez rejtett input modál segítségével (a Qt GUI továbbra is kiváltságos marad). A program bármikor befejezhető a File - Lock Administrator munkamenetből. &lt; / p &gt;</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
@@ -1705,7 +1705,7 @@ Nem elérhető: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Egy read- only diagnosztika fut, törölve a javítási célpont kiválasztásához. A mutálódó javításokat sosem törlik.</translation>
+        <translation>Egy csak olvasható diagnosztika fut, törölve a javítási célpont kiválasztásához. A mutálódó javításokat sosem törlik.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
@@ -1849,7 +1849,7 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>An unlocked Linux filesystem is already visible on this drive. Boot Bitch will reuse the existing mapper and will not close or reopen a mapping created by this recovery session. Mounting happens during diagnostics (read-only) and repairs (read-write); data filesystems are never auto-mounted on selection.</source>
-        <translation>Egy nyitott Linux fájlrendszer már látható ezen a meghajtón. A Boot Bitch újra felhasználja a meglévő térképészt, és nem zárja be vagy nem nyitja meg újra a helyreállítási ülés által létrehozott térképeket. Felszerelés történik a diagnosztika (read- only) és javítások (read- write) során; adatfájlok soha nem auto-telepített kiválasztásra.</translation>
+        <translation>Egy nyitott Linux fájlrendszer már látható ezen a meghajtón. A Boot Bitch újra felhasználja a meglévő térképészt, és nem zárja be vagy nem nyitja meg újra a helyreállítási ülés által létrehozott térképeket. Felszerelés történik a diagnosztika (csak olvasható) és javítások (read- write) során; adatfájlok soha nem auto-telepített kiválasztásra.</translation>
     </message>
     <message>
         <source>Append a NOTE entry to the live session register.</source>
@@ -1897,11 +1897,11 @@ Adja meg a %2 (sudo) jelszót. Csak erre a sudo hitelesítésre használják, á
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
-        <translation>Automatikus read-only diagnosztika regeneráció van függőben, amíg egy szkóp kész (%1).</translation>
+        <translation>Automatikus csak olvasható diagnosztika regeneráció van függőben, amíg egy szkóp kész (%1).</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1); it never opens an authorization prompt by itself.</source>
-        <translation>Automatikus read-only diagnosztika regeneráció van függőben, amíg a rendszergazdai engedélyezés aktív (%1); ez soha nem nyit meg egy engedélyezési azonnali önmagában.</translation>
+        <translation>Automatikus csak olvasható diagnosztika regeneráció van függőben, amíg a rendszergazdai engedélyezés aktív (%1); ez soha nem nyit meg egy engedélyezési azonnali önmagában.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
@@ -2589,7 +2589,7 @@ Ez csak a cryptsetting felett a helper standard bemenet, és soha nem naplózza,
     </message>
     <message>
         <source>Host capability scan refreshed (read-only PATH probes; nothing was executed). Missing optional tools disable only the related features.</source>
-        <translation>Host képesség szkenner frissült (read-only PATH szondák; semmit nem hajtottak végre). A hiányzó opcionális eszközök csak a kapcsolódó funkciókat tiltják le.</translation>
+        <translation>Host képesség szkenner frissült (csak olvasható PATH szondák; semmit nem hajtottak végre). A hiányzó opcionális eszközök csak a kapcsolódó funkciókat tiltják le.</translation>
     </message>
     <message>
         <source>Host command</source>
@@ -3131,7 +3131,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Re-read the read-only kernel inventory (/proc/partitions, /proc/mounts, /proc/swaps, /sys/block, /dev/mapper, /dev/disk/by-* and the udev metadata database). No block device is opened and nothing is written.</source>
-        <translation>Re- read-only kernel leltár (/ proc / partíciók, / proc / mounts, / proc / swap, / sys / block, / dev / mapper, / dev / disk / by- * és az udev metaadatok adatbázisa). Nincs kinyitott blokk eszköz, és semmi sincs megírva.</translation>
+        <translation>Re- csak olvasható kernel leltár (/ proc / partíciók, / proc / mounts, / proc / swap, / sys / block, / dev / mapper, / dev / disk / by- * és az udev metaadatok adatbázisa). Nincs kinyitott blokk eszköz, és semmi sincs megírva.</translation>
     </message>
     <message>
         <source>Re-run Diagnostic</source>
@@ -3147,7 +3147,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
-        <translation>Read-only diagnostics befejeződött; vizsgálja át a teljes bizonyítékot a Logs, mielőtt megerősíti javítás.</translation>
+        <translation>Csak olvasható diagnosztika befejeződött; vizsgálja át a teljes bizonyítékot a Logs, mielőtt megerősíti javítás.</translation>
     </message>
     <message>
         <source>Read-only inventory only; run diagnostics to confirm.</source>
@@ -3159,11 +3159,11 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Read-only protected-running-system facts: the helper OS fact plus the inventory model, device path, size, transport and critical mounts. Nothing here is probed destructively.</source>
-        <translation>Read-only protected-running-system facts: the helper OS fact plus the restaurant model, device path, size, transport and critical mounts. Itt semmi sincs megsemmisítve.</translation>
+        <translation>Csak olvasható protected-running-system facts: the helper OS fact plus the restaurant model, device path, size, transport and critical mounts. Itt semmi sincs megsemmisítve.</translation>
     </message>
     <message>
         <source>Read-only target view; no files are modified.</source>
-        <translation>Read-only target view; semmilyen fájl sem módosítható.</translation>
+        <translation>Csak olvasható target view; semmilyen fájl sem módosítható.</translation>
     </message>
     <message>
         <source>Ready</source>
@@ -3203,7 +3203,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Regenerates the cached read-only diagnostics for the current scope after an operation that invalidates them (LUKS unlock, target configuration edit). It runs only inside an already authorized administrator session and never opens an authorization prompt by itself.</source>
-        <translation>Regenerálja a tárolt read-only diagnosztikát az aktuális hatály után egy művelet, amely érvényteleníti őket (LUKS feloldása, cél beállítás szerkesztése). Csak egy már engedélyezett rendszergazdai munkamenetben fut, és soha nem nyit meg önmagától egy engedélyezési parancsot.</translation>
+        <translation>Regenerálja a tárolt csak olvasható diagnosztikát az aktuális hatály után egy művelet, amely érvényteleníti őket (LUKS feloldása, cél beállítás szerkesztése). Csak egy már engedélyezett rendszergazdai munkamenetben fut, és soha nem nyit meg önmagától egy engedélyezési parancsot.</translation>
     </message>
     <message>
         <source>Regenerating Host diagnostics automatically</source>
@@ -3303,11 +3303,11 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Run All - run every available read-only diagnostic for the current scope.</source>
-        <translation>Run All - futtassa le az összes elérhető read-only diagnosztika a jelenlegi alkalmazási kör.</translation>
+        <translation>Run All - futtassa le az összes elérhető csak olvasható diagnosztika a jelenlegi alkalmazási kör.</translation>
     </message>
     <message>
         <source>Run All - run every available read-only diagnostic for the current scope; this unlocks the gated actions.</source>
-        <translation>Run All - futtassa le az összes rendelkezésre álló read-only diagnosztika a jelenlegi hatókör; ez nyitja meg a zárt műveleteket.</translation>
+        <translation>Run All - futtassa le az összes rendelkezésre álló csak olvasható diagnosztika a jelenlegi hatókör; ez nyitja meg a zárt műveleteket.</translation>
     </message>
     <message>
         <source>Run All for the current scope and refresh the read-only backend profile.</source>
@@ -3315,7 +3315,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Run All runs every available read-only diagnostic for the current scope; selecting a check runs it alone. Diagnostics are read-only and are the only evidence source for the gated repair actions.</source>
-        <translation>Run Minden fut minden elérhető read-only diagnosztika a jelenlegi alkalmazási terület; kiválasztása egy ellenőrzés fut egyedül. Diagnosztika csak olvasható, és az egyetlen bizonyíték forrása a zárt javítási intézkedések.</translation>
+        <translation>Run Minden fut minden elérhető csak olvasható diagnosztika a jelenlegi alkalmazási terület; kiválasztása egy ellenőrzés fut egyedül. Diagnosztika csak olvasható, és az egyetlen bizonyíték forrása a zárt javítási intézkedések.</translation>
     </message>
     <message>
         <source>Run Command</source>
@@ -3335,7 +3335,7 @@ Nyomja meg a Systems vagy javítási lap létrehozása a munkamenet, vagy írja 
     </message>
     <message>
         <source>Run Diagnostic - run the selected read-only diagnostic through the helper.</source>
-        <translation>Futtatás Diagnosztikai - futtassa le a kiválasztott read-only diagnosztika a segítő.</translation>
+        <translation>Futtatás Diagnosztikai - futtassa le a kiválasztott csak olvasható diagnosztika a segítő.</translation>
     </message>
     <message>
         <source>Run Full Repair</source>
@@ -3483,7 +3483,7 @@ A segítő megőrzi a futási idejét, a parancsot egy érvként fogadják el, �
     </message>
     <message>
         <source>Runs one read-only diagnostic for the selected scope through the helper (`diagnose &lt;key&gt;` / `host-diagnose &lt;key&gt;`); Run All is the combined report.</source>
-        <translation>Futtatja a kiválasztott hatókör egy read- only diagnosztikáját (&quot;diagnózis &lt; kulcs &gt;&quot; / &quot;host- diagnózis &lt; kulcs &gt;&quot;); Run All a kombinált jelentés.</translation>
+        <translation>Futtatja a kiválasztott hatókör egy csak olvasható diagnosztikáját (&quot;diagnózis &lt; kulcs &gt;&quot; / &quot;host- diagnózis &lt; kulcs &gt;&quot;); Run All a kombinált jelentés.</translation>
     </message>
     <message>
         <source>Runs the selected stages using the cached read-only diagnostic evidence after privilege confirmation.</source>
@@ -3683,7 +3683,7 @@ A segítő megőrzi a futási idejét, a parancsot egy érvként fogadják el, �
     </message>
     <message>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
-        <translation>Amikor ki, elrejti a Read-only squashfs konténer kötetek (snap- style), hogy nem lehet Linux telepíteni célokat.</translation>
+        <translation>Amikor ki, elrejti a csak olvasható squashfs konténer kötetek (snap- style), hogy nem lehet Linux telepíteni célokat.</translation>
     </message>
     <message>
         <source>Show squashfs loop devices</source>
@@ -4013,7 +4013,7 @@ Nyomja meg a Systems vagy Javító lap újra létrehozni a munkamenet, majd futt
     </message>
     <message>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
-        <translation>A read- only check talált problémákat %1 szerelt fájlrendszer (ok), amelyek nem biztonságos javítási mód ebből a környezetből. Vegye le a fájlrendszert, és ellenőrizze újra, vagy javítsa ki egy élő rendszer, amely nem használja.</translation>
+        <translation>A csak olvasható check talált problémákat %1 szerelt fájlrendszer (ok), amelyek nem biztonságos javítási mód ebből a környezetből. Vegye le a fájlrendszert, és ellenőrizze újra, vagy javítsa ki egy élő rendszer, amely nem használja.</translation>
     </message>
     <message>
         <source>The read-only file system check failed; review the helper output in Logs.</source>
@@ -4021,7 +4021,7 @@ Nyomja meg a Systems vagy Javító lap újra létrehozni a munkamenet, majd futt
     </message>
     <message>
         <source>The read-only probe found no editable target configuration file in this target. %1</source>
-        <translation>A read- only szonda nem talált szerkeszthető célkonfigurációs fájlt. %1</translation>
+        <translation>A csak olvasható szonda nem talált szerkeszthető célkonfigurációs fájlt. %1</translation>
     </message>
     <message>
         <source>The repair plan made no changes; cached diagnostics remain valid.</source>
@@ -4409,7 +4409,7 @@ A parancs még nem kezdődött el.</translation>
     </message>
     <message>
         <source>No cached running-host diagnostics; run read-only host diagnostics in Host Maintenance to populate this row.</source>
-        <translation>Nincs gyorsítótár futtató-host diagnosztika; futtassa read-only host diagnosztika host karbantartás populálni ezt a sort.</translation>
+        <translation>Nincs gyorsítótár futtató-host diagnosztika; futtassa csak olvasható host diagnosztika host karbantartás populálni ezt a sort.</translation>
     </message>
     <message>
         <source>[-] %1 - aborted - stopped at your request</source>
@@ -4545,7 +4545,7 @@ A parancs még nem kezdődött el.</translation>
     </message>
     <message>
         <source>Load the %1 UEFI firmware boot entries read-only.</source>
-        <translation>Töltse be a %1 UEFI firmware boot bejegyzéseket read- only.</translation>
+        <translation>Töltse be a %1 UEFI firmware boot bejegyzéseket csak olvashatóan.</translation>
     </message>
     <message>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
@@ -4673,7 +4673,7 @@ A parancs még nem kezdődött el.</translation>
     </message>
     <message>
         <source>The read-only boot menu (the bootloader&apos;s kernel/OS entries in file order).</source>
-        <translation>A read- only boot menü (a bootloader kernel / OS bejegyzései fájlsorrendben).</translation>
+        <translation>A csak olvasható boot menü (a bootloader kernel / OS bejegyzései fájlsorrendben).</translation>
     </message>
     <message>
         <source>%1 boot menu entries loaded read-only.</source>

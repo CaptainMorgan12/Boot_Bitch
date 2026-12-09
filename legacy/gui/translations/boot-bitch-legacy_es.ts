@@ -3139,7 +3139,7 @@ Presione Autorizar en la pestaña Sistemas o Reparación para establecer la sesi
     </message>
     <message>
         <source>Re-run the read-only host capability probes (a PATH search, nothing is executed) and refresh the distribution summary.</source>
-        <translation>Re-run the read-only host capacity probes (a PATH search, nada se ejecuta) y refrescar el resumen de distribución.</translation>
+        <translation>Re-run the host capacity probes de solo lectura (a PATH search, nada se ejecuta) y refrescar el resumen de distribución.</translation>
     </message>
     <message>
         <source>Read or edit the selected target configuration file through the guarded helper; a saved edit invalidates cached diagnostics.</source>
@@ -4209,7 +4209,7 @@ El ayudante abre un mapeo temporal con criptsetup y lo mantiene abierto para est
     </message>
     <message>
         <source>Viewing a prior session log (read-only): %1</source>
-        <translation>Viewing a prior session log (read-only): %1</translation>
+        <translation>Viewing a prior session log (solo lectura): %1</translation>
     </message>
     <message>
         <source>WARNING: the saved GUI settings file %1 cannot be read; its options read as their defaults, not as the saved values.</source>

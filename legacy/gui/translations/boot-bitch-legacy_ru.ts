@@ -1381,7 +1381,7 @@
     </message>
     <message>
         <source>read-only boot error journal read</source>
-        <translation>Read-only boot error journal (только для чтения)</translation>
+        <translation>Журнал ошибок загрузки только для чтения</translation>
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
@@ -1389,7 +1389,7 @@
     </message>
     <message>
         <source>read-only device-mapper state review</source>
-        <translation>Read-only device-mapper State Review (недоступная ссылка)</translation>
+        <translation>Обзор состояния device-mapper только для чтения (недоступная ссылка)</translation>
     </message>
     <message>
         <source>read-only disk usage summary</source>
@@ -1397,7 +1397,7 @@
     </message>
     <message>
         <source>read-only display manager review</source>
-        <translation>Read-Only Display Manager Обзор</translation>
+        <translation>Обзор диспетчера отображения только для чтения</translation>
     </message>
     <message>
         <source>read-only distribution and boot backend profiling</source>
@@ -4761,7 +4761,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>Loaded %1 boot menu entr%2 read-only.</source>
-        <translation>Загруженное меню загрузки %1 entr%2 read-only.</translation>
+        <translation>Загруженное меню загрузки %1 entr%2 только для чтения.</translation>
     </message>
     <message>
         <source>No GRUB legacy menu.lst on this scope; trying the GRUB grub.cfg boot menu read-only.</source>

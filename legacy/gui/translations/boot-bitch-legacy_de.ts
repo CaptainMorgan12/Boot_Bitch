@@ -597,7 +597,7 @@
     </message>
     <message>
         <source>Read-only inspection of systemd-boot and generic UKI layouts</source>
-        <translation>Read-only Inspektion von systemd-boot und generischen UKI Layouts</translation>
+        <translation>Schreibgeschützte Inspektion von systemd-boot und generischen UKI Layouts</translation>
     </message>
     <message>
         <source>Read-only preflight of mounts, filesystem metadata, boot files and mapper consistency before any repair</source>
@@ -605,11 +605,11 @@
     </message>
     <message>
         <source>Read-only verification for dracut images</source>
-        <translation>Read-Only-Verifizierung für dracut-Bilder</translation>
+        <translation>Schreibgeschützte Verifizierung für dracut-Bilder</translation>
     </message>
     <message>
         <source>Read-only verification for mkinitcpio images</source>
-        <translation>Read-Only-Verifizierung für mkinitcpio-Bilder</translation>
+        <translation>Schreibgeschützte Verifizierung für mkinitcpio-Bilder</translation>
     </message>
     <message>
         <source>Reads recent error-priority entries from the running host or selected repair system when available.</source>
@@ -617,7 +617,7 @@
     </message>
     <message>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
-        <translation>Ready: Die erforderliche zwischengespeicherte Read-Only-Diagnose ist für die ausgewählten Phasen verfügbar. Überprüfen Sie sie in Diagnose oder Protokolle, bevor Sie bestätigen.</translation>
+        <translation>Ready: Die erforderliche zwischengespeicherte schreibgeschützte Diagnose ist für die ausgewählten Phasen verfügbar. Überprüfen Sie sie in Diagnose oder Protokolle, bevor Sie bestätigen.</translation>
     </message>
     <message>
         <source>Rebuild DKMS</source>
@@ -909,15 +909,15 @@
     </message>
     <message>
         <source>Run the read-only file system check for the selected system&apos;s root and /boot filesystems and report each device&apos;s check tool and result without changing anything. This legacy frontend exposes the read-only check only; device repair is not wired.</source>
-        <translation>Führen Sie die schreibgeschützte Dateisystemprüfung für die Root- und /Boot-Dateisysteme des ausgewählten Systems aus und melden Sie das Prüfwerkzeug und Ergebnis jedes Geräts, ohne etwas zu ändern. Dieses Legacy-Frontend zeigt nur die Read-Only-Prüfung; die Gerätereparatur ist nicht verdrahtet.</translation>
+        <translation>Führen Sie die schreibgeschützte Dateisystemprüfung für die Root- und /Boot-Dateisysteme des ausgewählten Systems aus und melden Sie das Prüfwerkzeug und Ergebnis jedes Geräts, ohne etwas zu ändern. Dieses Legacy-Frontend zeigt nur die schreibgeschützte Prüfung; die Gerätereparatur ist nicht verdrahtet.</translation>
     </message>
     <message>
         <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
-        <translation>Führen Sie die schreibgeschützte Dateisystemprüfung auf den Root- und /Boot-Dateisystemen des ausgewählten Systems aus und reparieren Sie dann nur die Geräte, die Fehler melden. Die Etch-Check-Tools (e2fsck für ext2 / ext3) laufen nur, nachdem der Helfer seine Read-Only-Mounts veröffentlicht hat; ein noch eingehängtes Dateisystem wird nie offline repariert und nicht unterstützte Dateisysteme werden gemeldet, anstatt erraten.</translation>
+        <translation>Führen Sie die schreibgeschützte Dateisystemprüfung auf den Root- und /Boot-Dateisystemen des ausgewählten Systems aus und reparieren Sie dann nur die Geräte, die Fehler melden. Die Etch-Check-Tools (e2fsck für ext2 / ext3) laufen nur, nachdem der Helfer seine schreibgeschützten Mounts veröffentlicht hat; ein noch eingehängtes Dateisystem wird nie offline repariert und nicht unterstützte Dateisysteme werden gemeldet, anstatt erraten.</translation>
     </message>
     <message>
         <source>Run the read-only safety preflight.</source>
-        <translation>Führen Sie den Read-Only Safety Preflight aus.</translation>
+        <translation>Führen Sie den schreibgeschützten Safety Preflight aus.</translation>
     </message>
     <message>
         <source>Runs the read-only file system check for the selected system&apos;s root, /boot and other filesystems.</source>
@@ -1417,7 +1417,7 @@
     </message>
     <message>
         <source>read-only helper diagnostic</source>
-        <translation>Read-Only-Helferdiagnose</translation>
+        <translation>Schreibgeschützte Helferdiagnose</translation>
     </message>
     <message>
         <source>read-only input device and initramfs keyboard inspection</source>
@@ -1497,7 +1497,7 @@
     </message>
     <message>
         <source>the read-only check reported no errors</source>
-        <translation>Die Read-Only-Prüfung meldete keine Fehler</translation>
+        <translation>Die schreibgeschützte Prüfung meldete keine Fehler</translation>
     </message>
     <message>
         <source>the simulated fix-broken transaction proposed no package changes</source>
@@ -1517,7 +1517,7 @@
     </message>
     <message>
         <source>validation is read-only</source>
-        <translation>Validierung ist read-only</translation>
+        <translation>Validierung ist schreibgeschützt</translation>
     </message>
 </context>
 <context>
@@ -1685,7 +1685,7 @@ Nicht verfügbar: %1</translation>
     </message>
     <message>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;This GUI is the package&apos;s entry point: a Qt 3.3.x frontend with the ported guarded helper for Debian Etch-era systems.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. The guarded Debian/APT package stages (interrupted configuration, broken dependencies, metadata refresh, upgrade), GRUB-legacy configuration regeneration, LUKS target unlock and guarded target-file editing run through the ported helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;&lt;p&gt;The modern-only features - verified File Copy, Btrfs snapshot rollback, EFI/UKI and extlinux repair, boot-stack reconciliation and Make Default - are greyed with the helper&apos;s own probe reasons on this frontend; Arch/Alpine/Fedora package backends stay diagnostics-only here.&lt;/p&gt;&lt;p&gt;The first privileged action authorizes one cached administrator session per scope through a hidden-input modal (the Qt GUI remains unprivileged). It can be ended at any time from File - Lock Administrator Session.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Entwickler:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt; Diese GUI ist der Einstiegspunkt des Pakets: ein Qt 3.3.x-Frontend mit dem portierten bewachten Helfer für Debian Etch-Systeme.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics kann entweder den geschützten Running Host oder ein explizit ausgewähltes Reparaturlaufwerk inspizieren. Die geschützten Debian/APT-Paketphasen (unterbrochene Konfiguration, defekte Abhängigkeiten, Metadaten-Aktualisierung, Upgrade), GRUB-Legacy-Konfigurationsregeneration, LUKS-Zielentsperrung und geschützte Zieldateibearbeitung laufen nach Bestätigung durch den portierten Helfer; Host Maintenance ermöglicht die gleichen unterstützten Phasen nativ auf dem aktiven System nach Wiederholung der Host-Identität und Boot-Mount-Prüfungen.&lt;/p&gt;&lt;p&gt; Die modernen Funktionen - verifizierte Dateikopie, Btrfs Snapshot Rollback, EFI / UKI und extlinux Reparatur, Boot-Stack-Abgleich und Make Default - sind mit den eigenen Sondengründen des Helfers auf diesem Frontend vergraut; Arch / Alpen / Fedora Paket-Backends bleiben nur hier Diagnose. &lt;/p&gt;&lt;p&gt; Die erste privilegierte Aktion autorisiert eine zwischengespeicherte Administratorsitzung pro Scope über ein verstecktes Eingabemodal (die Qt-GUI bleibt unprivilegiert). Es kann jederzeit von File - Lock Administrator Session beendet werden.&lt;/p&gt;</translation>
+        <translation>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Entwickler:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt; Diese GUI ist der Einstiegspunkt des Pakets: ein Qt 3.3.x-Frontend mit dem portierten bewachten Helfer für Debian Etch-Systeme.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; schreibgeschützte Diagnosen können entweder den geschützten Running Host oder ein explizit ausgewähltes Reparaturlaufwerk inspizieren. Die geschützten Debian/APT-Paketphasen (unterbrochene Konfiguration, defekte Abhängigkeiten, Metadaten-Aktualisierung, Upgrade), GRUB-Legacy-Konfigurationsregeneration, LUKS-Zielentsperrung und geschützte Zieldateibearbeitung laufen nach Bestätigung durch den portierten Helfer; Host Maintenance ermöglicht die gleichen unterstützten Phasen nativ auf dem aktiven System nach Wiederholung der Host-Identität und Boot-Mount-Prüfungen.&lt;/p&gt;&lt;p&gt; Die modernen Funktionen - verifizierte Dateikopie, Btrfs Snapshot Rollback, EFI / UKI und extlinux Reparatur, Boot-Stack-Abgleich und Make Default - sind mit den eigenen Sondengründen des Helfers auf diesem Frontend vergraut; Arch / Alpen / Fedora Paket-Backends bleiben nur hier Diagnose. &lt;/p&gt;&lt;p&gt; Die erste privilegierte Aktion autorisiert eine zwischengespeicherte Administratorsitzung pro Scope über ein verstecktes Eingabemodal (die Qt-GUI bleibt unprivilegiert). Es kann jederzeit von File - Lock Administrator Session beendet werden.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
@@ -1705,11 +1705,11 @@ Nicht verfügbar: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Eine Read-Only-Diagnose läuft; Abbrechen, um das Reparaturziel festzulegen. Mutationsreparaturen werden niemals abgesagt.</translation>
+        <translation>Eine schreibgeschützte Diagnose läuft; Abbrechen, um das Reparaturziel festzulegen. Mutationsreparaturen werden niemals abgesagt.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
-        <translation>Eine Read-Only-Diagnose läuft; es zu löschen, um den Umfang zu wechseln. Mutationsreparaturen werden niemals abgesagt.</translation>
+        <translation>Eine schreibgeschützte Diagnose läuft; es zu löschen, um den Umfang zu wechseln. Mutationsreparaturen werden niemals abgesagt.</translation>
     </message>
     <message>
         <source>A repair was not proven unchanged, so the cached diagnostics are invalidated. Run diagnostics again before another gated action.</source>
@@ -1849,7 +1849,7 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>An unlocked Linux filesystem is already visible on this drive. Boot Bitch will reuse the existing mapper and will not close or reopen a mapping created by this recovery session. Mounting happens during diagnostics (read-only) and repairs (read-write); data filesystems are never auto-mounted on selection.</source>
-        <translation>Ein entsperrtes Linux-Dateisystem ist bereits auf diesem Laufwerk sichtbar. Boot Bitch wird den vorhandenen Mapper wiederverwenden und ein von dieser Wiederherstellungssitzung erstelltes Mapping nicht schließen oder erneut öffnen. Die Montage erfolgt während der Diagnose (read-only) und Reparaturen (read-write); Datendateisysteme werden bei der Auswahl nie automatisch gemountet.</translation>
+        <translation>Ein entsperrtes Linux-Dateisystem ist bereits auf diesem Laufwerk sichtbar. Boot Bitch wird den vorhandenen Mapper wiederverwenden und ein von dieser Wiederherstellungssitzung erstelltes Mapping nicht schließen oder erneut öffnen. Die Montage erfolgt während der Diagnose (schreibgeschützt) und Reparaturen (read-write); Datendateisysteme werden bei der Auswahl nie automatisch gemountet.</translation>
     </message>
     <message>
         <source>Append a NOTE entry to the live session register.</source>
@@ -1897,27 +1897,27 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
-        <translation>Die automatische Read-Only-Diagnose-Regeneration steht aus, bis ein Scope bereit ist (%1).</translation>
+        <translation>Die automatische schreibgeschützte Diagnose-Regeneration steht aus, bis ein Scope bereit ist (%1).</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1); it never opens an authorization prompt by itself.</source>
-        <translation>Die automatische Read-Only-Diagnose-Regeneration steht aus, bis die Administratorautorisierung aktiv ist (%1); sie öffnet niemals eine Autorisierungsaufforderung von selbst.</translation>
+        <translation>Die automatische schreibgeschützte Diagnose-Regeneration steht aus, bis die Administratorautorisierung aktiv ist (%1); sie öffnet niemals eine Autorisierungsaufforderung von selbst.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
-        <translation>Automatische Read-Only-Diagnose-Regeneration nach %1 geplant.</translation>
+        <translation>Automatische schreibgeschützte Diagnose-Regeneration nach %1 geplant.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration skipped: %1</source>
-        <translation>Automatische Read-Only-Diagnose-Regeneration übersprungen: %1</translation>
+        <translation>Automatische schreibgeschützte Diagnose-Regeneration übersprungen: %1</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration skipped: the running host target could not be resolved.</source>
-        <translation>Automatische Read-Only-Diagnose-Regeneration übersprungen: das laufende Host-Ziel konnte nicht aufgelöst werden.</translation>
+        <translation>Automatische schreibgeschützte Diagnose-Regeneration übersprungen: das laufende Host-Ziel konnte nicht aufgelöst werden.</translation>
     </message>
     <message>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
-        <translation>Automatische Regeneration der Read-Only-Diagnose nach Reparaturen oder Zieländerungen</translation>
+        <translation>Automatische Regeneration der schreibgeschützten Diagnose nach Reparaturen oder Zieländerungen</translation>
     </message>
     <message>
         <source>Available</source>
@@ -1957,7 +1957,7 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Browse folders from the selected repaired system through temporary read-only mounts. Nothing is written while browsing, and the guarded copy validates the chosen path again before any write.</source>
-        <translation>Durchsuchen Sie Ordner aus dem ausgewählten reparierten System durch temporäre Read-Only-Halterungen. Beim Browsen wird nichts geschrieben, und die geschützte Kopie validiert den gewählten Pfad vor jedem Schreiben erneut.</translation>
+        <translation>Durchsuchen Sie Ordner aus dem ausgewählten reparierten System durch temporäre schreibgeschützte Halterungen. Beim Browsen wird nichts geschrieben, und die geschützte Kopie validiert den gewählten Pfad vor jedem Schreiben erneut.</translation>
     </message>
     <message>
         <source>Browse repair folders...</source>
@@ -1969,7 +1969,7 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Browse the selected repair system through the helper&apos;s temporary read-only mounts and choose an absolute destination path. No target files are changed while browsing.</source>
-        <translation>Durchsuchen Sie das ausgewählte Reparatursystem durch die temporären Read-Only-Halterungen des Helfers und wählen Sie einen absoluten Zielpfad. Beim Browsen werden keine Zieldateien geändert.</translation>
+        <translation>Durchsuchen Sie das ausgewählte Reparatursystem durch die temporären schreibgeschützten Halterungen des Helfers und wählen Sie einen absoluten Zielpfad. Beim Browsen werden keine Zieldateien geändert.</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -2325,7 +2325,7 @@ Der Helfer behält seine Richtungs- und Pfadeindämmungsüberprüfungen bei; ein
     </message>
     <message>
         <source>Drives are listed by the read-only inventory. Select a row to inspect it; Select Target commits the selected non-host drive with its auto-resolved Linux root component.</source>
-        <translation>Laufwerke werden im Read-Only-Inventar aufgeführt. Wählen Sie eine Zeile aus, um sie zu überprüfen; Select Target legt das ausgewählte Nicht-Host-Laufwerk mit seiner automatisch aufgelösten Linux-Root-Komponente.</translation>
+        <translation>Laufwerke werden im schreibgeschützten Inventar aufgeführt. Wählen Sie eine Zeile aus, um sie zu überprüfen; Select Target legt das ausgewählte Nicht-Host-Laufwerk mit seiner automatisch aufgelösten Linux-Root-Komponente.</translation>
     </message>
     <message>
         <source>ERROR: administrator authorization is required for %1; press Authorize (Systems or Repair tab), enter Host Maintenance or commit a repair target to authorize this session.</source>
@@ -2653,7 +2653,7 @@ Der Helfer prüft unabhängig erneut, dass das ausgewählte Laufwerk /, /boot un
         <source>Inspection is read-only.
 
 </source>
-        <translation>Die Inspektion ist read-only.
+        <translation>Die Inspektion ist schreibgeschützt.
 
 </translation>
     </message>
@@ -3107,7 +3107,7 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>Probed read-only by the helper; a saved edit invalidates the cached diagnostics.</source>
-        <translation>Probed read-only durch den Helfer; eine gespeicherte Bearbeitung ungültig macht die zwischengespeicherte Diagnose.</translation>
+        <translation>Probed schreibgeschützt durch den Helfer; eine gespeicherte Bearbeitung ungültig macht die zwischengespeicherte Diagnose.</translation>
     </message>
     <message>
         <source>Protected running host - details</source>
@@ -3131,7 +3131,7 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>Re-read the read-only kernel inventory (/proc/partitions, /proc/mounts, /proc/swaps, /sys/block, /dev/mapper, /dev/disk/by-* and the udev metadata database). No block device is opened and nothing is written.</source>
-        <translation>Lesen Sie das Read-Only-Kernel-Inventar (/proc/Partitionen, /proc/mounts, /proc/swaps, /sys/block, /dev/mapper, /dev/disk/by-* und die udev-Metadatendatenbank). Es wird kein Blockgerät geöffnet und nichts geschrieben.</translation>
+        <translation>Lesen Sie das schreibgeschützte Kernel-Inventar (/proc/Partitionen, /proc/mounts, /proc/swaps, /sys/block, /dev/mapper, /dev/disk/by-* und die udev-Metadatendatenbank). Es wird kein Blockgerät geöffnet und nichts geschrieben.</translation>
     </message>
     <message>
         <source>Re-run Diagnostic</source>
@@ -3139,7 +3139,7 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>Re-run the read-only host capability probes (a PATH search, nothing is executed) and refresh the distribution summary.</source>
-        <translation>Führen Sie die Read-Only-Host-Fähigkeits-Sonden erneut aus (eine PATH-Suche, nichts wird ausgeführt) und aktualisieren Sie die Verteilungszusammenfassung.</translation>
+        <translation>Führen Sie die schreibgeschützten Host-Fähigkeits-Sonden erneut aus (eine PATH-Suche, nichts wird ausgeführt) und aktualisieren Sie die Verteilungszusammenfassung.</translation>
     </message>
     <message>
         <source>Read or edit the selected target configuration file through the guarded helper; a saved edit invalidates cached diagnostics.</source>
@@ -3147,7 +3147,7 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
-        <translation>Read-only Diagnose abgeschlossen; überprüfen Sie den vollständigen Nachweis in Logs, bevor Sie die Reparatur bestätigen.</translation>
+        <translation>Schreibgeschützte Diagnose abgeschlossen; überprüfen Sie den vollständigen Nachweis in Logs, bevor Sie die Reparatur bestätigen.</translation>
     </message>
     <message>
         <source>Read-only inventory only; run diagnostics to confirm.</source>
@@ -3155,11 +3155,11 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>Read-only inventory plus helper-confirmed facts; mirrors the modern Qt6 Selected drive details panel.</source>
-        <translation>Read-only Inventar plus Helfer bestätigte Fakten; Spiegelt das moderne Qt6 Selected Drive Details Panel.</translation>
+        <translation>Schreibgeschütztes Inventar plus Helfer bestätigte Fakten; Spiegelt das moderne Qt6 Selected Drive Details Panel.</translation>
     </message>
     <message>
         <source>Read-only protected-running-system facts: the helper OS fact plus the inventory model, device path, size, transport and critical mounts. Nothing here is probed destructively.</source>
-        <translation>Read-only protected-running-system facts: die Helfer-OS-Fakt plus das Inventarmodell, den Gerätepfad, die Größe, den Transport und die kritischen Halterungen. Nichts hier wird destruktiv untersucht.</translation>
+        <translation>Schreibgeschützte protected-running-system facts: die Helfer-OS-Fakt plus das Inventarmodell, den Gerätepfad, die Größe, den Transport und die kritischen Halterungen. Nichts hier wird destruktiv untersucht.</translation>
     </message>
     <message>
         <source>Read-only target view; no files are modified.</source>
@@ -3219,7 +3219,7 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
-        <translation>Laden Sie diesen reparierten Systemordner durch ein neues Read-Only-Halter.</translation>
+        <translation>Laden Sie diesen reparierten Systemordner durch ein neues schreibgeschütztes Halter.</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -3371,7 +3371,7 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>Run diagnostics for this scope to unlock the gated actions. Diagnostics are read-only and the only evidence source.</source>
-        <translation>Führen Sie Diagnosen für diesen Bereich aus, um die Gated-Aktionen freizuschalten. Diagnosen sind read-only und die einzige Evidenzquelle.</translation>
+        <translation>Führen Sie Diagnosen für diesen Bereich aus, um die Gated-Aktionen freizuschalten. Diagnosen sind schreibgeschützt und die einzige Evidenzquelle.</translation>
     </message>
     <message>
         <source>Run diagnostics to probe which target configuration files exist; the helper&apos;s read-only probe decides the list.</source>
@@ -3839,7 +3839,7 @@ Method: helper-confirmed mapping from the last read-only diagnostics.</source>
         <translation>Staat: entsperrt
 Komponente: %1
 Mapper: %2
-Methode: Helfer-bestätigtes Mapping aus der letzten Read-Only-Diagnose.</translation>
+Methode: Helfer-bestätigtes Mapping aus der letzten schreibgeschützten Diagnose.</translation>
     </message>
     <message>
         <source>Status</source>
@@ -4017,7 +4017,7 @@ Drücken Sie auf der Registerkarte Systeme oder Reparatur autorisieren, um die S
     </message>
     <message>
         <source>The read-only file system check failed; review the helper output in Logs.</source>
-        <translation>Der Read-Only-Dateisystem-Check ist fehlgeschlagen; Überprüfen Sie die Helferausgabe in Logs.</translation>
+        <translation>Der schreibgeschützte Dateisystem-Check ist fehlgeschlagen; Überprüfen Sie die Helferausgabe in Logs.</translation>
     </message>
     <message>
         <source>The read-only probe found no editable target configuration file in this target. %1</source>
@@ -4665,7 +4665,7 @@ Der Befehl wurde nicht gestartet.</translation>
     </message>
     <message>
         <source>Switch between the UEFI firmware entries and the read-only boot menu.</source>
-        <translation>Wechseln Sie zwischen den UEFI-Firmware-Einträgen und dem Read-Only-Boot-Menü.</translation>
+        <translation>Wechseln Sie zwischen den UEFI-Firmware-Einträgen und dem schreibgeschützten Boot-Menü.</translation>
     </message>
     <message>
         <source>Menu entry</source>
@@ -4677,7 +4677,7 @@ Der Befehl wurde nicht gestartet.</translation>
     </message>
     <message>
         <source>%1 boot menu entries loaded read-only.</source>
-        <translation>%1-Boot-Menüeinträge geladen read-only.</translation>
+        <translation>%1-Boot-Menüeinträge geladen schreibgeschützt.</translation>
     </message>
     <message>
         <source>%1 boot menu viewing is available. Choose Boot Menu to list the boot menu read-only.</source>

@@ -909,7 +909,7 @@
     </message>
     <message>
         <source>Run the read-only file system check for the selected system&apos;s root and /boot filesystems and report each device&apos;s check tool and result without changing anything. This legacy frontend exposes the read-only check only; device repair is not wired.</source>
-        <translation>Voer de read-only bestandssysteem controle op de root en /boot bestandssystemen van het geselecteerde systeem uit en rapporteer de controletool en het resultaat van elk apparaat zonder iets te veranderen. Deze legacy frontend stelt de alleen-lezen controle bloot; apparaat reparatie is niet bedraad.</translation>
+        <translation>Voer de alleen-lezen bestandssysteem controle op de root en /boot bestandssystemen van het geselecteerde systeem uit en rapporteer de controletool en het resultaat van elk apparaat zonder iets te veranderen. Deze legacy frontend stelt de alleen-lezen controle bloot; apparaat reparatie is niet bedraad.</translation>
     </message>
     <message>
         <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
@@ -1377,11 +1377,11 @@
     </message>
     <message>
         <source>read-only boot chain and unlock evidence correlation</source>
-        <translation>read-only boot chain en ontgrendel bewijs correlatie</translation>
+        <translation>Alleen-lezen boot chain en ontgrendel bewijs correlatie</translation>
     </message>
     <message>
         <source>read-only boot error journal read</source>
-        <translation>read-only boot error journal gelezen</translation>
+        <translation>Alleen-lezen boot error journal gelezen</translation>
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
@@ -1393,7 +1393,7 @@
     </message>
     <message>
         <source>read-only disk usage summary</source>
-        <translation>read-only disk use samenvatting</translation>
+        <translation>Alleen-lezen disk use samenvatting</translation>
     </message>
     <message>
         <source>read-only display manager review</source>
@@ -1417,7 +1417,7 @@
     </message>
     <message>
         <source>read-only helper diagnostic</source>
-        <translation>read-only helper diagnose</translation>
+        <translation>Alleen-lezen helper diagnose</translation>
     </message>
     <message>
         <source>read-only input device and initramfs keyboard inspection</source>
@@ -1433,7 +1433,7 @@
     </message>
     <message>
         <source>read-only package state inspection</source>
-        <translation>read-only pakket state inspectie</translation>
+        <translation>Alleen-lezen pakket state inspectie</translation>
     </message>
     <message>
         <source>rebuilt initramfs images are byte-identical</source>
@@ -1709,7 +1709,7 @@ Niet beschikbaar: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
-        <translation>Een read-only diagnostic wordt uitgevoerd; annuleren om scope te schakelen. Gemuteerde reparaties worden nooit geannuleerd.</translation>
+        <translation>Een alleen-lezen diagnostic wordt uitgevoerd; annuleren om scope te schakelen. Gemuteerde reparaties worden nooit geannuleerd.</translation>
     </message>
     <message>
         <source>A repair was not proven unchanged, so the cached diagnostics are invalidated. Run diagnostics again before another gated action.</source>
@@ -1901,7 +1901,7 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1); it never opens an authorization prompt by itself.</source>
-        <translation>De automatische read-only diagnostics regeneratie is in afwachting totdat de beheerder toestemming is actief (%1); het opent nooit een autorisatieprompt door zichzelf.</translation>
+        <translation>De automatische alleen-lezen diagnostics regeneratie is in afwachting totdat de beheerder toestemming is actief (%1); het opent nooit een autorisatieprompt door zichzelf.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
@@ -1917,7 +1917,7 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
-        <translation>Automatisch read-only diagnostiek regenereren na reparaties of doelwijzigingen</translation>
+        <translation>Automatisch alleen-lezen diagnostiek regenereren na reparaties of doelwijzigingen</translation>
     </message>
     <message>
         <source>Available</source>
@@ -3107,7 +3107,7 @@ Druk op Machtigen op het tabblad Systems of Repair om de sessie vast te stellen,
     </message>
     <message>
         <source>Probed read-only by the helper; a saved edit invalidates the cached diagnostics.</source>
-        <translation>Probed read-only door de helper; een opgeslagen bewerking maakt de cache diagnostiek ongeldig.</translation>
+        <translation>Probed alleen-lezen door de helper; een opgeslagen bewerking maakt de cache diagnostiek ongeldig.</translation>
     </message>
     <message>
         <source>Protected running host - details</source>
@@ -3431,7 +3431,7 @@ De helper houdt zijn runtime preflights; het commando wordt doorgegeven als éé
     </message>
     <message>
         <source>Run this guarded repair action using the cached read-only diagnostic evidence. A confirmation is shown first.</source>
-        <translation>Voer deze bewaakte reparatie actie met behulp van de cache read-only kenmerkende bewijs. Een bevestiging wordt eerst getoond.</translation>
+        <translation>Voer deze bewaakte reparatie actie met behulp van de cache alleen-lezen kenmerkende bewijs. Een bevestiging wordt eerst getoond.</translation>
     </message>
     <message>
         <source>Running %1 diagnostic: %2</source>
@@ -3487,7 +3487,7 @@ De helper houdt zijn runtime preflights; het commando wordt doorgegeven als éé
     </message>
     <message>
         <source>Runs the selected stages using the cached read-only diagnostic evidence after privilege confirmation.</source>
-        <translation>Leidt de geselecteerde stadia met behulp van de cache read-only diagnostische bewijs na privilege bevestiging.</translation>
+        <translation>Leidt de geselecteerde stadia met behulp van de cache alleen-lezen diagnostische bewijs na privilege bevestiging.</translation>
     </message>
     <message>
         <source>Save As...</source>
@@ -4017,7 +4017,7 @@ Druk op Authorize op het tabblad Systems of Repair om de sessie te herstellen en
     </message>
     <message>
         <source>The read-only file system check failed; review the helper output in Logs.</source>
-        <translation>De read-only bestandssysteem controle is mislukt; controleer de helper uitvoer in Logs.</translation>
+        <translation>De alleen-lezen bestandssysteem controle is mislukt; controleer de helper uitvoer in Logs.</translation>
     </message>
     <message>
         <source>The read-only probe found no editable target configuration file in this target. %1</source>

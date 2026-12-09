@@ -3107,7 +3107,7 @@ Appuyez sur Autoriser sur l&apos;onglet Systèmes ou Réparation pour établir l
     </message>
     <message>
         <source>Probed read-only by the helper; a saved edit invalidates the cached diagnostics.</source>
-        <translation>Probed read-only par l&apos;aide; une édition enregistrée invalide les diagnostics mis en cache.</translation>
+        <translation>Probed en lecture seule par l&apos;aide; une édition enregistrée invalide les diagnostics mis en cache.</translation>
     </message>
     <message>
         <source>Protected running host - details</source>

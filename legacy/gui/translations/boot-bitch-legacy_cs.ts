@@ -597,7 +597,7 @@
     </message>
     <message>
         <source>Read-only inspection of systemd-boot and generic UKI layouts</source>
-        <translation>Read- only kontrola systemd-boot a generic UKI rozložení</translation>
+        <translation>Jen pro čtení kontrola systemd-boot a generic UKI rozložení</translation>
     </message>
     <message>
         <source>Read-only preflight of mounts, filesystem metadata, boot files and mapper consistency before any repair</source>
@@ -909,7 +909,7 @@
     </message>
     <message>
         <source>Run the read-only file system check for the selected system&apos;s root and /boot filesystems and report each device&apos;s check tool and result without changing anything. This legacy frontend exposes the read-only check only; device repair is not wired.</source>
-        <translation>Spusťte kontrolu systému read- only souborového systému pro kořenové a / boot soubory vybraného systému a nahlaste kontrolní nástroj každého zařízení a výsledek bez změny. Tento odkaz zobrazuje pouze kontrolu read- only; oprava zařízení není připojena.</translation>
+        <translation>Spusťte kontrolu systému jen pro čtení souborového systému pro kořenové a / boot soubory vybraného systému a nahlaste kontrolní nástroj každého zařízení a výsledek bez změny. Tento odkaz zobrazuje pouze kontrolu jen pro čtení; oprava zařízení není připojena.</translation>
     </message>
     <message>
         <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
@@ -1361,59 +1361,59 @@
     </message>
     <message>
         <source>read-only EFI/UKI evidence inspection</source>
-        <translation>read- only EFI / UKI evidence Inspection</translation>
+        <translation>jen pro čtení EFI / UKI evidence Inspection</translation>
     </message>
     <message>
         <source>read-only GPU driver stack review</source>
-        <translation>read- only GPU driver stack review</translation>
+        <translation>jen pro čtení GPU driver stack review</translation>
     </message>
     <message>
         <source>read-only GRUB configuration review</source>
-        <translation>read- only GRUB configuration review</translation>
+        <translation>jen pro čtení GRUB configuration review</translation>
     </message>
     <message>
         <source>read-only LUKS and crypttab review</source>
-        <translation>read- only LUKS and crypttab review</translation>
+        <translation>jen pro čtení LUKS and crypttab review</translation>
     </message>
     <message>
         <source>read-only boot chain and unlock evidence correlation</source>
-        <translation>read- only boot chain a odemknout korelaci důkazů</translation>
+        <translation>jen pro čtení boot chain a odemknout korelaci důkazů</translation>
     </message>
     <message>
         <source>read-only boot error journal read</source>
-        <translation>read- only boot error Journal read</translation>
+        <translation>jen pro čtení boot error Journal read</translation>
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
-        <translation>read- only boot monts and / boot content control</translation>
+        <translation>jen pro čtení boot monts and / boot content control</translation>
     </message>
     <message>
         <source>read-only device-mapper state review</source>
-        <translation>read- only device- mapper state review</translation>
+        <translation>jen pro čtení device- mapper state review</translation>
     </message>
     <message>
         <source>read-only disk usage summary</source>
-        <translation>read- only disk use summary</translation>
+        <translation>jen pro čtení disk use summary</translation>
     </message>
     <message>
         <source>read-only display manager review</source>
-        <translation>read- only displej manager review</translation>
+        <translation>jen pro čtení displej manager review</translation>
     </message>
     <message>
         <source>read-only distribution and boot backend profiling</source>
-        <translation>read- only distribution and boot backend profilling</translation>
+        <translation>jen pro čtení distribution and boot backend profilling</translation>
     </message>
     <message>
         <source>read-only environment and protection-state inspection</source>
-        <translation>read- only environment and protection- state inspekce</translation>
+        <translation>jen pro čtení environment and protection- state inspekce</translation>
     </message>
     <message>
         <source>read-only file system check</source>
-        <translation>read- only souborový systém kontrola</translation>
+        <translation>jen pro čtení souborový systém kontrola</translation>
     </message>
     <message>
         <source>read-only fstab display</source>
-        <translation>read- only fstab displej</translation>
+        <translation>jen pro čtení fstab displej</translation>
     </message>
     <message>
         <source>read-only helper diagnostic</source>
@@ -1425,7 +1425,7 @@
     </message>
     <message>
         <source>read-only kernel and initramfs inspection</source>
-        <translation>read- only kernel and initramfs control</translation>
+        <translation>jen pro čtení kernel and initramfs control</translation>
     </message>
     <message>
         <source>read-only network adapter and connectivity inspection</source>
@@ -1685,7 +1685,7 @@ Nedostupný: %1</translation>
     </message>
     <message>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;This GUI is the package&apos;s entry point: a Qt 3.3.x frontend with the ported guarded helper for Debian Etch-era systems.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. The guarded Debian/APT package stages (interrupted configuration, broken dependencies, metadata refresh, upgrade), GRUB-legacy configuration regeneration, LUKS target unlock and guarded target-file editing run through the ported helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;&lt;p&gt;The modern-only features - verified File Copy, Btrfs snapshot rollback, EFI/UKI and extlinux repair, boot-stack reconciliation and Make Default - are greyed with the helper&apos;s own probe reasons on this frontend; Arch/Alpine/Fedora package backends stay diagnostics-only here.&lt;/p&gt;&lt;p&gt;The first privileged action authorizes one cached administrator session per scope through a hidden-input modal (the Qt GUI remains unprivileged). It can be ended at any time from File - Lock Administrator Session.&lt;/p&gt;</source>
-        <translation>&lt; h3 &gt; Boot Bitch %1 &lt; / h3 &gt; &lt; p &gt; &lt; b &gt; Vývojář: &lt; / b &gt; CaptainMorgan12 &lt; / p &gt; &lt; p &gt; Tento GUI je vstupní bod balíku: Qt 3.3.x frontend s přenosným hlídaným pomocníkem pro systémy Debian Etch-era. &lt; / p &gt; &lt; p &gt; &lt; b &gt; Opravený režim opravy: &lt; / b &gt; read-only diagnostics can control buďto the protected running Host nebo explicitně vybraný opravárenský pohon. Stadia hlídaného balíčku Debian / APT (přerušená konfigurace, porušené závislosti, obnova metadat, upgrade), regenerace konfigurace GRUB- dědictví, terč LUKS odemknout a hlídaná editace cílového souboru běží přes přenášený pomocník po potvrzení; Host Maintenance umožňuje stejné podporované etapy nativně na aktivním systému po opakování hostitelské identity a boot- montážní kontroly. &lt; / p &gt; &lt; p &gt; Moderní-pouze funkce - ověřený soubor Kopírování, Btrfs snímek zpět, EFI / UKI a extlinux opravy, boot- stack sesouhlasení a Make Výchozí - jsou šedivé s pomocníkem vlastní sondy důvody na této frontě; Arch / Alpine / Fedora balíček zálohuje zůstat diagnózy-pouze zde. &lt; / p &gt; &lt; p &gt; První privilegovaná akce opravňuje k jednomu relaci v cached administrátora na rozsah prostřednictvím hidden- input modal (Qt GUI zůstává neprivilegovaný). Může být kdykoliv ukončen z File - Lock Administrator Session. &lt; / p &gt;</translation>
+        <translation>&lt; h3 &gt; Boot Bitch %1 &lt; / h3 &gt; &lt; p &gt; &lt; b &gt; Vývojář: &lt; / b &gt; CaptainMorgan12 &lt; / p &gt; &lt; p &gt; Tento GUI je vstupní bod balíku: Qt 3.3.x frontend s přenosným hlídaným pomocníkem pro systémy Debian Etch-era. &lt; / p &gt; &lt; p &gt; &lt; b &gt; Opravený režim opravy: &lt; / b &gt; jen pro čtení diagnostics can control buďto the protected running Host nebo explicitně vybraný opravárenský pohon. Stadia hlídaného balíčku Debian / APT (přerušená konfigurace, porušené závislosti, obnova metadat, upgrade), regenerace konfigurace GRUB- dědictví, terč LUKS odemknout a hlídaná editace cílového souboru běží přes přenášený pomocník po potvrzení; Host Maintenance umožňuje stejné podporované etapy nativně na aktivním systému po opakování hostitelské identity a boot- montážní kontroly. &lt; / p &gt; &lt; p &gt; Moderní-pouze funkce - ověřený soubor Kopírování, Btrfs snímek zpět, EFI / UKI a extlinux opravy, boot- stack sesouhlasení a Make Výchozí - jsou šedivé s pomocníkem vlastní sondy důvody na této frontě; Arch / Alpine / Fedora balíček zálohuje zůstat diagnózy-pouze zde. &lt; / p &gt; &lt; p &gt; První privilegovaná akce opravňuje k jednomu relaci v cached administrátora na rozsah prostřednictvím hidden- input modal (Qt GUI zůstává neprivilegovaný). Může být kdykoliv ukončen z File - Lock Administrator Session. &lt; / p &gt;</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
@@ -1897,11 +1897,11 @@ Zadejte heslo pro %2 (sudo). Používá se pouze pro toto sudo ověření, je od
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until a scope is ready (%1).</source>
-        <translation>Automatická read- only diagnostics regeneration is enered till a scope is ready (%1).</translation>
+        <translation>Automatická jen pro čtení diagnostics regeneration is enered till a scope is ready (%1).</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1); it never opens an authorization prompt by itself.</source>
-        <translation>Automatická read- only diagnostics regeneration is enered till administrátor authorisation is active (%1); nikdy neotevírá autorizační příkaz sám o sobě.</translation>
+        <translation>Automatická jen pro čtení diagnostics regeneration is enered till administrátor authorisation is active (%1); nikdy neotevírá autorizační příkaz sám o sobě.</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
@@ -1909,7 +1909,7 @@ Zadejte heslo pro %2 (sudo). Používá se pouze pro toto sudo ověření, je od
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration skipped: %1</source>
-        <translation>Automatická read- only diagnostika regenerace přeskočena: %1</translation>
+        <translation>Automatická jen pro čtení diagnostika regenerace přeskočena: %1</translation>
     </message>
     <message>
         <source>Automatic read-only diagnostics regeneration skipped: the running host target could not be resolved.</source>
@@ -2589,7 +2589,7 @@ Je odesílán pouze do kryptsetupu přes standardní vstup pomocníka a nikdy ne
     </message>
     <message>
         <source>Host capability scan refreshed (read-only PATH probes; nothing was executed). Missing optional tools disable only the related features.</source>
-        <translation>Sken schopnosti hostitele obnoven (read- only PATH sondy; nic nebylo provedeno). Chybějící volitelné nástroje vyřazují pouze související funkce.</translation>
+        <translation>Sken schopnosti hostitele obnoven (jen pro čtení PATH sondy; nic nebylo provedeno). Chybějící volitelné nástroje vyřazují pouze související funkce.</translation>
     </message>
     <message>
         <source>Host command</source>
@@ -3139,7 +3139,7 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Re-run the read-only host capability probes (a PATH search, nothing is executed) and refresh the distribution summary.</source>
-        <translation>Re- spusťte sondy schopnosti read- only host (vyhledávání PATH, nic není provedeno) a obnovte distribuční souhrn.</translation>
+        <translation>Re- spusťte sondy schopnosti host jen pro čtení (vyhledávání PATH, nic není provedeno) a obnovte distribuční souhrn.</translation>
     </message>
     <message>
         <source>Read or edit the selected target configuration file through the guarded helper; a saved edit invalidates cached diagnostics.</source>
@@ -3159,7 +3159,7 @@ Stiskněte autorizaci na záložce Systems or Opravy pro nastavení relace, nebo
     </message>
     <message>
         <source>Read-only protected-running-system facts: the helper OS fact plus the inventory model, device path, size, transport and critical mounts. Nothing here is probed destructively.</source>
-        <translation>Read- only protected - running- system facts: helper OS fakt plus inventarizační model, cesta zařízení, velikost, doprava a kritické montáže. Nic tady není destruktivně prozkoumáno.</translation>
+        <translation>Jen pro čtení protected - running- system facts: helper OS fakt plus inventarizační model, cesta zařízení, velikost, doprava a kritické montáže. Nic tady není destruktivně prozkoumáno.</translation>
     </message>
     <message>
         <source>Read-only target view; no files are modified.</source>
@@ -4017,7 +4017,7 @@ Stiskněte Autorizaci na záložce Systémy nebo opravy pro obnovení relace a p
     </message>
     <message>
         <source>The read-only file system check failed; review the helper output in Logs.</source>
-        <translation>Kontrola systému read- only souborového systému selhala; kontrola výstupu pomocníka v logech.</translation>
+        <translation>Kontrola systému jen pro čtení souborového systému selhala; kontrola výstupu pomocníka v logech.</translation>
     </message>
     <message>
         <source>The read-only probe found no editable target configuration file in this target. %1</source>
@@ -4693,7 +4693,7 @@ Příkaz nebyl zahájen.</translation>
     </message>
     <message>
         <source>Loading %1 boot menu read-only for %2 (%3).</source>
-        <translation>Nahrávání programu %1 boot read- only for %2 (%3).</translation>
+        <translation>Nahrávání programu %1 boot jen pro čtení for %2 (%3).</translation>
     </message>
     <message>
         <source>List boot menu</source>

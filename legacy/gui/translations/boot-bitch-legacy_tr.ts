@@ -1365,7 +1365,7 @@
     </message>
     <message>
         <source>read-only GPU driver stack review</source>
-        <translation>read-only GPU sürücüsü</translation>
+        <translation>salt okunur GPU sürücüsü</translation>
     </message>
     <message>
         <source>read-only GRUB configuration review</source>
@@ -1381,7 +1381,7 @@
     </message>
     <message>
         <source>read-only boot error journal read</source>
-        <translation>read-only boot error magazine read-only</translation>
+        <translation>salt okunur boot error magazine okuma</translation>
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
@@ -1397,7 +1397,7 @@
     </message>
     <message>
         <source>read-only display manager review</source>
-        <translation>read- only display manager review</translation>
+        <translation>salt okunur display manager review</translation>
     </message>
     <message>
         <source>read-only distribution and boot backend profiling</source>
@@ -1685,7 +1685,7 @@ Un available: %1</translation>
     </message>
     <message>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;This GUI is the package&apos;s entry point: a Qt 3.3.x frontend with the ported guarded helper for Debian Etch-era systems.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. The guarded Debian/APT package stages (interrupted configuration, broken dependencies, metadata refresh, upgrade), GRUB-legacy configuration regeneration, LUKS target unlock and guarded target-file editing run through the ported helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;&lt;p&gt;The modern-only features - verified File Copy, Btrfs snapshot rollback, EFI/UKI and extlinux repair, boot-stack reconciliation and Make Default - are greyed with the helper&apos;s own probe reasons on this frontend; Arch/Alpine/Fedora package backends stay diagnostics-only here.&lt;/p&gt;&lt;p&gt;The first privileged action authorizes one cached administrator session per scope through a hidden-input modal (the Qt GUI remains unprivileged). It can be ended at any time from File - Lock Administrator Session.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;&lt;p&gt;&lt;b&gt;De Developmenter:&lt;/b&gt; KaptanMorgan12&lt;/p&gt;&lt;p&gt;&lt;p&gt; Bu GUI paketin giriş noktası: bir Qt 3.3.x önend ile ported muhafız sistemi için yardımcı olan yardımcıdır.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Guarded onarım modu:&lt;/b&gt; read-only tanılamalar, korumalı Run Host veya açıkça seçilmiş bir onarım sürüşünü inceleyebilir. Korumalı Leicester/APT paket aşamaları (önemli konfigürasyon, kırık bağımlılıklar, metadata yenilenme, yükseltme), GRUB-legacy konfigürasyonu yenileme, LUKS hedefi, limanlı yardım yoluyla hareket eden hedef ayarlandığında; Host Bakım, ev sahibi kimliğini ve önbellek kontrollerini tekrarlamadan sonra aynı şekilde aktif sisteme olanak sağlar.&lt;/p&gt;&lt;p&gt;&lt;p&gt;&lt;p&gt;&lt;p&gt; Modern-sadece özellikler - doğrulanmış Dosya Kopyası, Btrfs snapshot rollback, EFI /UKI ve extlinux onarımı, boot-stack uzlaşması ve Varsayılan olun - bu cephede yardımcı olan kendi araştırma nedenleri ile grileştirilir; Arch/Alpine/Fedora paketi geri döndü. &lt;/p&gt;&lt;p&gt; İlk ayrıcalıklı eylem, gizli bir dosya aracılığıyla bir önbellek yönetici seansı yazar ( Qt GUI eksik kalır). Dosyadan herhangi bir zamanda sona erebilir - Lock Manager Session.&lt;/p&gt;</translation>
+        <translation>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;&lt;p&gt;&lt;b&gt;De Developmenter:&lt;/b&gt; KaptanMorgan12&lt;/p&gt;&lt;p&gt;&lt;p&gt; Bu GUI paketin giriş noktası: bir Qt 3.3.x önend ile ported muhafız sistemi için yardımcı olan yardımcıdır.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Guarded onarım modu:&lt;/b&gt; salt okunur tanılamalar, korumalı Run Host veya açıkça seçilmiş bir onarım sürüşünü inceleyebilir. Korumalı Leicester/APT paket aşamaları (önemli konfigürasyon, kırık bağımlılıklar, metadata yenilenme, yükseltme), GRUB-legacy konfigürasyonu yenileme, LUKS hedefi, limanlı yardım yoluyla hareket eden hedef ayarlandığında; Host Bakım, ev sahibi kimliğini ve önbellek kontrollerini tekrarlamadan sonra aynı şekilde aktif sisteme olanak sağlar.&lt;/p&gt;&lt;p&gt;&lt;p&gt;&lt;p&gt;&lt;p&gt; Modern-sadece özellikler - doğrulanmış Dosya Kopyası, Btrfs snapshot rollback, EFI /UKI ve extlinux onarımı, boot-stack uzlaşması ve Varsayılan olun - bu cephede yardımcı olan kendi araştırma nedenleri ile grileştirilir; Arch/Alpine/Fedora paketi geri döndü. &lt;/p&gt;&lt;p&gt; İlk ayrıcalıklı eylem, gizli bir dosya aracılığıyla bir önbellek yönetici seansı yazar ( Qt GUI eksik kalır). Dosyadan herhangi bir zamanda sona erebilir - Lock Manager Session.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>A guarded repair is running; wait for it to finish before committing a repair target.</source>
@@ -4765,7 +4765,7 @@ Komut başlamadı.</translation>
     </message>
     <message>
         <source>No GRUB legacy menu.lst on this scope; trying the GRUB grub.cfg boot menu read-only.</source>
-        <translation>No GRUB mirası menüsü.lst on this scope; GRUB.cfg boot menu read-only.</translation>
+        <translation>No GRUB mirası menüsü.lst on this scope; GRUB.cfg boot menu salt okunur.</translation>
     </message>
     <message>
         <source>No boot menu configuration was found on this drive. The system may have no GRUB, extlinux/syslinux or GRUB legacy boot menu, or its configuration lives elsewhere.</source>

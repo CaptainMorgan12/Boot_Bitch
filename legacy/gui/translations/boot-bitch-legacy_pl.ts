@@ -601,7 +601,7 @@
     </message>
     <message>
         <source>Read-only preflight of mounts, filesystem metadata, boot files and mapper consistency before any repair</source>
-        <translation>Read- only preflight of mounts, filesysteme metadane, boot files and mapper confidency before any repair</translation>
+        <translation>Tylko do odczytu preflight of mounts, filesysteme metadane, boot files and mapper confidency before any repair</translation>
     </message>
     <message>
         <source>Read-only verification for dracut images</source>
@@ -1389,7 +1389,7 @@
     </message>
     <message>
         <source>read-only device-mapper state review</source>
-        <translation>read- only device- mapper state review</translation>
+        <translation>tylko do odczytu device- mapper state review</translation>
     </message>
     <message>
         <source>read-only disk usage summary</source>
@@ -1705,11 +1705,11 @@ Niedostępne: %1</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to commit the repair target. Mutating repairs are never cancelled.</source>
-        <translation>Read- only diagnostyka jest uruchomiony; anulowanie w celu wybrania celu naprawy. Mutacja napraw nigdy nie zostaje odwołana.</translation>
+        <translation>Diagnostyka tylko do odczytu jest uruchomiony; anulowanie w celu wybrania celu naprawy. Mutacja napraw nigdy nie zostaje odwołana.</translation>
     </message>
     <message>
         <source>A read-only diagnostic is running; cancelling it to switch scope. Mutating repairs are never cancelled.</source>
-        <translation>Read- only diagnostic is running; cancelling it to switch scope. Mutacja napraw nigdy nie zostaje odwołana.</translation>
+        <translation>Diagnostic tylko do odczytu is running; cancelling it to switch scope. Mutacja napraw nigdy nie zostaje odwołana.</translation>
     </message>
     <message>
         <source>A repair was not proven unchanged, so the cached diagnostics are invalidated. Run diagnostics again before another gated action.</source>
@@ -3155,15 +3155,15 @@ Naciśnij przycisk Autoryzacja na karcie Systemy lub Napraw, aby utworzyć sesj�
     </message>
     <message>
         <source>Read-only inventory plus helper-confirmed facts; mirrors the modern Qt6 Selected drive details panel.</source>
-        <translation>Read- only invent plus helper- potwierdzone fakty; lusterka nowoczesny panel Qt6 Wybrane szczegóły napędu.</translation>
+        <translation>Inwentarz tylko do odczytu plus helper- potwierdzone fakty; lusterka nowoczesny panel Qt6 Wybrane szczegóły napędu.</translation>
     </message>
     <message>
         <source>Read-only protected-running-system facts: the helper OS fact plus the inventory model, device path, size, transport and critical mounts. Nothing here is probed destructively.</source>
-        <translation>Read- only protected-running-system facts: the helper OS fact plus the invent model, device path, size, transport and critical mounts. Nic tu nie jest niszczące.</translation>
+        <translation>Tylko do odczytu protected-running-system facts: the helper OS fact plus the invent model, device path, size, transport and critical mounts. Nic tu nie jest niszczące.</translation>
     </message>
     <message>
         <source>Read-only target view; no files are modified.</source>
-        <translation>Read- only target view; żadne pliki nie są modyfikowane.</translation>
+        <translation>Tylko do odczytu target view; żadne pliki nie są modyfikowane.</translation>
     </message>
     <message>
         <source>Ready</source>
@@ -4549,7 +4549,7 @@ Polecenie nie zostało uruchomione.</translation>
     </message>
     <message>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
-        <translation>Załadowany %1 %2 firmware boot entr%3 read- only.</translation>
+        <translation>Załadowany %1 %2 firmware boot entr%3 tylko do odczytu.</translation>
     </message>
     <message>
         <source>Loader</source>
@@ -4765,7 +4765,7 @@ Polecenie nie zostało uruchomione.</translation>
     </message>
     <message>
         <source>No GRUB legacy menu.lst on this scope; trying the GRUB grub.cfg boot menu read-only.</source>
-        <translation>Nie GRUB dziedzictwo menu.lst w tym zakresie; próba GRUB grub.cfg boot menu read- only.</translation>
+        <translation>Nie GRUB dziedzictwo menu.lst w tym zakresie; próba GRUB grub.cfg boot menu tylko do odczytu.</translation>
     </message>
     <message>
         <source>No boot menu configuration was found on this drive. The system may have no GRUB, extlinux/syslinux or GRUB legacy boot menu, or its configuration lives elsewhere.</source>

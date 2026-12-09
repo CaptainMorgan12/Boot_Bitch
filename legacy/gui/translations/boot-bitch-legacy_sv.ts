@@ -1365,7 +1365,7 @@
     </message>
     <message>
         <source>read-only GPU driver stack review</source>
-        <translation>Read-only GPU driver Stack Review</translation>
+        <translation>Skrivskyddad GPU driver Stack Review</translation>
     </message>
     <message>
         <source>read-only GRUB configuration review</source>
@@ -1381,7 +1381,7 @@
     </message>
     <message>
         <source>read-only boot error journal read</source>
-        <translation>Read-only boot error journal läs</translation>
+        <translation>Skrivskyddad boot error journal läs</translation>
     </message>
     <message>
         <source>read-only boot mounts and /boot contents inspection</source>
@@ -1389,19 +1389,19 @@
     </message>
     <message>
         <source>read-only device-mapper state review</source>
-        <translation>Read-only device-mapper State Review</translation>
+        <translation>Skrivskyddad device-mapper State Review</translation>
     </message>
     <message>
         <source>read-only disk usage summary</source>
-        <translation>Read-only disk användning sammanfattning</translation>
+        <translation>Skrivskyddad disk användning sammanfattning</translation>
     </message>
     <message>
         <source>read-only display manager review</source>
-        <translation>Read-only display manager review</translation>
+        <translation>Skrivskyddad display manager review</translation>
     </message>
     <message>
         <source>read-only distribution and boot backend profiling</source>
-        <translation>Read-only distribution och boot backend profilering</translation>
+        <translation>Skrivskyddad distribution och boot backend profilering</translation>
     </message>
     <message>
         <source>read-only environment and protection-state inspection</source>
@@ -1413,7 +1413,7 @@
     </message>
     <message>
         <source>read-only fstab display</source>
-        <translation>Read-only fstab display</translation>
+        <translation>Skrivskyddad fstab display</translation>
     </message>
     <message>
         <source>read-only helper diagnostic</source>
@@ -1517,7 +1517,7 @@
     </message>
     <message>
         <source>validation is read-only</source>
-        <translation>validering är read-only</translation>
+        <translation>validering är skrivskyddad</translation>
     </message>
 </context>
 <context>
@@ -2397,7 +2397,7 @@ Det skickas bara för att kryptera över hjälparens standardinmatning och är a
     </message>
     <message>
         <source>Etch-era target configuration files; availability is probed read-only by the helper&apos;s diagnostics.</source>
-        <translation>Etch-era målkonfigurationsfiler; tillgänglighet är probed read-only av hjälparens diagnostik.</translation>
+        <translation>Etch-era målkonfigurationsfiler; tillgänglighet är probed skrivskyddat av hjälparens diagnostik.</translation>
     </message>
     <message>
         <source>Execute a command inside the selected repair system as root.</source>
@@ -3107,7 +3107,7 @@ Tryck på Auktorisera på fliken System eller Repair för att upprätta sessione
     </message>
     <message>
         <source>Probed read-only by the helper; a saved edit invalidates the cached diagnostics.</source>
-        <translation>Probed read-only av hjälparen; en sparad redigering ogiltigförklarar den cachade diagnostiken.</translation>
+        <translation>Probed skrivskyddat av hjälparen; en sparad redigering ogiltigförklarar den cachade diagnostiken.</translation>
     </message>
     <message>
         <source>Protected running host - details</source>
@@ -3139,7 +3139,7 @@ Tryck på Auktorisera på fliken System eller Repair för att upprätta sessione
     </message>
     <message>
         <source>Re-run the read-only host capability probes (a PATH search, nothing is executed) and refresh the distribution summary.</source>
-        <translation>Re-run the read-only host capability probes (en PATH-sökning, ingenting utförs) och uppdatera distributionssammanfattningen.</translation>
+        <translation>Re-run the skrivskyddade host capability probes (en PATH-sökning, ingenting utförs) och uppdatera distributionssammanfattningen.</translation>
     </message>
     <message>
         <source>Read or edit the selected target configuration file through the guarded helper; a saved edit invalidates cached diagnostics.</source>
@@ -3155,7 +3155,7 @@ Tryck på Auktorisera på fliken System eller Repair för att upprätta sessione
     </message>
     <message>
         <source>Read-only inventory plus helper-confirmed facts; mirrors the modern Qt6 Selected drive details panel.</source>
-        <translation>Read-only inventering plus hjälpbekräftade fakta; speglar den moderna Qt6 Selected driv detaljer panel.</translation>
+        <translation>Skrivskyddad inventering plus hjälpbekräftade fakta; speglar den moderna Qt6 Selected driv detaljer panel.</translation>
     </message>
     <message>
         <source>Read-only protected-running-system facts: the helper OS fact plus the inventory model, device path, size, transport and critical mounts. Nothing here is probed destructively.</source>
@@ -4549,7 +4549,7 @@ Kommandot startades inte.</translation>
     </message>
     <message>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
-        <translation>Loaded %1 %2 firmware start entr%3 read-only.</translation>
+        <translation>Loaded %1 %2 firmware start entr%3 skrivskyddade.</translation>
     </message>
     <message>
         <source>Loader</source>
@@ -4625,7 +4625,7 @@ Kommandot startades inte.</translation>
     </message>
     <message>
         <source>The UEFI firmware boot entries in BootOrder, listed read-only.</source>
-        <translation>UEFI firmware start poster i BootOrder, noterade read-only.</translation>
+        <translation>UEFI firmware start poster i BootOrder, noterade skrivskyddade.</translation>
     </message>
     <message>
         <source>This entry is currently active (BootCurrent).</source>
@@ -4761,7 +4761,7 @@ Kommandot startades inte.</translation>
     </message>
     <message>
         <source>Loaded %1 boot menu entr%2 read-only.</source>
-        <translation>Loaded %1 boot meny entr%2 read-only.</translation>
+        <translation>Loaded %1 boot meny entr%2 skrivskyddade.</translation>
     </message>
     <message>
         <source>No GRUB legacy menu.lst on this scope; trying the GRUB grub.cfg boot menu read-only.</source>
