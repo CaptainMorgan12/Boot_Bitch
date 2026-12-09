@@ -7928,9 +7928,8 @@ Review the Logs for the outcome.</source>
         <translation>- Der Plan wurde auf Ihren Wunsch hin gestoppt; die Phasen, in denen Änderungen vor dem Stopp gemeldet wurden, bleiben gültig.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Führen Sie eine evidenzbasierte Sitzung zur Reparatur der grafischen Anmeldung: Stellen Sie den Standard-Anmeldungsmanager wieder her (aus der Evidenz der installierten Pakete abgeleitet, nie eine hartkodierte Zuordnung) oder wechseln Sie hinter einer den Wechsel benennenden Bestätigung zu einem anderen Manager, jeder Schritt hier erneut verifiziert. Erwartet der Boot eine Entsperr-Abfrage, wird auch die Konsolen-Führung repariert, damit die Abfrage sichtbar bleibt; der Helfer startet nie selbst eine grafische Sitzung.</translation>
+        <translation type="vanished">Führen Sie eine evidenzbasierte Sitzung zur Reparatur der grafischen Anmeldung: Stellen Sie den Standard-Anmeldungsmanager wieder her (aus der Evidenz der installierten Pakete abgeleitet, nie eine hartkodierte Zuordnung) oder wechseln Sie hinter einer den Wechsel benennenden Bestätigung zu einem anderen Manager, jeder Schritt hier erneut verifiziert. Erwartet der Boot eine Entsperr-Abfrage, wird auch die Konsolen-Führung repariert, damit die Abfrage sichtbar bleibt; der Helfer startet nie selbst eine grafische Sitzung.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -16040,6 +16039,21 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
         <translation>Nicht verfügbar</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Führen Sie eine evidenzbasierte Sitzung zur Reparatur der grafischen Anmeldung: Stellen Sie den Standard-Anmeldungsmanager wieder her (aus installierter Paket-Evidenz, nie hartkodiert) oder wechseln Sie hinter einer benennenden Bestätigung zu einem anderen Manager, Schritt für Schritt verifiziert. Bei erwarteter Entsperr-Abfrage wird die Konsolen-Führung repariert, damit sie sichtbar bleibt; der Helfer startet nie eine grafische Sitzung.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Gleichen Sie das Root nach einem Teil-Update oder einer Snapshot-Wiederherstellung mit seinen Boot-Artefakten ab: Mapper/Crypttab validieren, die Initramfs-Images der installierten Kernel neu bauen, den Bootloader-Pfad reparieren und die Konfiguration neu erzeugen, jeder Schritt hier erneut verifiziert; eine in dieser Sitzung bereits ausgeführte EFI-/UKI-Reparatur wird wiederverwendet. Kernel und fremde Boot-Einträge werden nie gelöscht.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Führen Sie die Reparatur fehlender Home-Verzeichnisse mit den forensischen Belegen: Jedes Konto ohne Home-Verzeichnis wird aus der Skelett-Vorlage mit korrekten Besitzrechten neu angelegt oder aus nachgewiesener Sicherung (Home-Snapshot oder Rollback-Punkt) wiederhergestellt. Nichts wird angelegt oder kopiert, bis Sie die Änderung bestätigen; ein als Ursache belegter Boot-Bitch-Rollback führt zur Home-Wiederherstellung statt einer blinden Neuanlage.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Vollständiger Reparaturplan: nicht verfügbar</translation>
@@ -16353,9 +16367,8 @@ Der laufende Host wird vom privilegierten Helfer unabhängig erneut geprüft und
         <translation>Zwischengespeichertes %1-Ergebnis; Verwenden Sie Re-Run für neue Daten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Gleichen Sie das Root nach einem Teil-Update oder einer Snapshot-Wiederherstellung mit seinen Boot-Artefakten ab: Mapper/Crypttab validieren, die Initramfs-Images der installierten Kernel neu bauen, den Bootloader-Pfad reparieren und die Konfiguration neu erzeugen, jeder Schritt hier erneut verifiziert; eine in dieser Sitzung bereits ausgeführte EFI-/UKI-Reparatur wird wiederverwendet, während Mapper/Crypttab-Validierung und Initramfs-Abgleich weiterlaufen. Kernel und fremde Boot-Einträge werden nie gelöscht.</translation>
+        <translation type="vanished">Gleichen Sie das Root nach einem Teil-Update oder einer Snapshot-Wiederherstellung mit seinen Boot-Artefakten ab: Mapper/Crypttab validieren, die Initramfs-Images der installierten Kernel neu bauen, den Bootloader-Pfad reparieren und die Konfiguration neu erzeugen, jeder Schritt hier erneut verifiziert; eine in dieser Sitzung bereits ausgeführte EFI-/UKI-Reparatur wird wiederverwendet, während Mapper/Crypttab-Validierung und Initramfs-Abgleich weiterlaufen. Kernel und fremde Boot-Einträge werden nie gelöscht.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -16890,9 +16903,8 @@ Nichts wurde geändert und die veraltete Neustart-Erinnerung und ihr Banner wurd
         <translation>Num Lock aktivieren</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Führen Sie die Reparatur fehlender Home-Verzeichnisse mit den forensischen Belegen im Blick: Jedes Konto ohne Home-Verzeichnis wird mit korrekten Besitzrechten aus der Skelett-Vorlage neu angelegt oder, wenn vorhanden, aus einer nachgewiesenen Sicherung (Home-Snapshot oder Rollback-Wiederherstellungspunkt) wiederhergestellt. Es wird nichts angelegt oder kopiert, bis Sie die genaue Änderung bestätigen; ein als Ursache belegter Boot-Bitch-Rollback führt zur Home-Wiederherstellung statt zu einer blinden Neuanlage.</translation>
+        <translation type="vanished">Führen Sie die Reparatur fehlender Home-Verzeichnisse mit den forensischen Belegen im Blick: Jedes Konto ohne Home-Verzeichnis wird mit korrekten Besitzrechten aus der Skelett-Vorlage neu angelegt oder, wenn vorhanden, aus einer nachgewiesenen Sicherung (Home-Snapshot oder Rollback-Wiederherstellungspunkt) wiederhergestellt. Es wird nichts angelegt oder kopiert, bis Sie die genaue Änderung bestätigen; ein als Ursache belegter Boot-Bitch-Rollback führt zur Home-Wiederherstellung statt zu einer blinden Neuanlage.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

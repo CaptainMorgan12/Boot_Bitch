@@ -7928,9 +7928,8 @@ Review the Logs for the outcome.</source>
         <translation>- أوقفت الخطة بناء على طلبكم؛ أما المراحل التي أبلغت عن تغيرات قبل وقف العمل فلا تزال مطبقة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>اعقد جلسة تفاعلية قائمة على الأدلة لإصلاح تسجيل الدخول الرسومي: استعد مدير تسجيل الدخول الافتراضي (مستمدًا من أدلة الحزم المثبتة، وليس خريطة مضمّنة أبدًا) أو انتقل إلى مدير آخر خلف تأكيد يسمّي الانتقال، مع إعادة التحقق من كل خطوة هنا. إذا كان الإقلاع يتوقع مطالبة فتح القرص، يُصلَح توجيه وحدة التحكم لتبقى المطالبة مرئية؛ ولا يبدأ المساعد جلسة رسومية بنفسه أبدًا.</translation>
+        <translation type="vanished">اعقد جلسة تفاعلية قائمة على الأدلة لإصلاح تسجيل الدخول الرسومي: استعد مدير تسجيل الدخول الافتراضي (مستمدًا من أدلة الحزم المثبتة، وليس خريطة مضمّنة أبدًا) أو انتقل إلى مدير آخر خلف تأكيد يسمّي الانتقال، مع إعادة التحقق من كل خطوة هنا. إذا كان الإقلاع يتوقع مطالبة فتح القرص، يُصلَح توجيه وحدة التحكم لتبقى المطالبة مرئية؛ ولا يبدأ المساعد جلسة رسومية بنفسه أبدًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9339,9 +9338,8 @@ Package: %1
         <translation>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. ويرفض المساعد هذا الإجراء عندما لا يتم تركيب نظام البناء المكتشف في النظام المختار.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>طابِق الجذر مع عناصر الإقلاع الخاصة به بعد تحديث جزئي أو استعادة لقطة: تحقَّق من mapper/crypttab، وأعد بناء صور initramfs للأنوية المثبتة، وأصلح مسار مُحمِّل الإقلاع وأعد توليد تكوينه، مع إعادة التحقق من كل خطوة هنا؛ ويُعاد استخدام إصلاح EFI / UKI الذي جرى بالفعل في هذه الجلسة بينما يستمر التحقق من mapper/crypttab ومطابقة initramfs. لا تُحذف الأنوية أو إدخالات الإقلاع غير ذات الصلة أبدًا.</translation>
+        <translation type="vanished">طابِق الجذر مع عناصر الإقلاع الخاصة به بعد تحديث جزئي أو استعادة لقطة: تحقَّق من mapper/crypttab، وأعد بناء صور initramfs للأنوية المثبتة، وأصلح مسار مُحمِّل الإقلاع وأعد توليد تكوينه، مع إعادة التحقق من كل خطوة هنا؛ ويُعاد استخدام إصلاح EFI / UKI الذي جرى بالفعل في هذه الجلسة بينما يستمر التحقق من mapper/crypttab ومطابقة initramfs. لا تُحذف الأنوية أو إدخالات الإقلاع غير ذات الصلة أبدًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15984,6 +15982,21 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>غير متاح</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>اعقد جلسة تفاعلية قائمة على الأدلة لإصلاح تسجيل الدخول الرسومي: استعد مدير تسجيل الدخول الافتراضي (مستمدًا من أدلة الحزم المثبتة، وليس خريطة مضمّنة أبدًا) أو انتقل إلى مدير آخر خلف تأكيد يسمّي الانتقال، مع إعادة التحقق من كل خطوة هنا. مطالبة فتح القرص المتوقعة يُصلَح توجيه وحدة التحكم الخاص بها لتبقى مرئية؛ ولا يبدأ المساعد جلسة رسومية بنفسه أبدًا.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>طابِق الجذر مع عناصر الإقلاع الخاصة به بعد تحديث جزئي أو استعادة لقطة: تحقَّق من mapper/crypttab، وأعد بناء صور initramfs للأنوية المثبتة، وأصلح مسار مُحمِّل الإقلاع وأعد توليد تكوينه، مع إعادة التحقق من كل خطوة هنا؛ ويُعاد استخدام إصلاح EFI / UKI الذي جرى بالفعل في هذه الجلسة. لا تُحذف الأنوية أو إدخالات الإقلاع غير ذات الصلة أبدًا.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>أكمل إصلاح المجلدات الرئيسية المفقودة والأدلة الجنائية على الشاشة: كل حساب مجلدُه الرئيسي مفقود يُعاد إنشاؤه من قالب الهيكل العظمي بالملكية الصحيحة، أو يُستعاد من نسخة احتياطية مُثبتة (لقطة /home أو نقطة التراجع) إن وُجدت. لا يُنشأ أو يُنسخ شيء حتى تؤكد التغيير؛ وتراجع Boot Bitch المُثبت كسبب يوجّه إلى تراجع /home بدلًا من إعادة إنشاء عمياء.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>خطة إصلاح كاملة: غير متاحة</translation>
@@ -16871,9 +16884,8 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation>تفعيل Num Lock</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>أكمل إصلاح المجلدات الرئيسية المفقودة والأدلة الجنائية على الشاشة: كل حساب مجلدُه الرئيسي مفقود يُعاد إنشاؤه من قالب الهيكل العظمي بالملكية الصحيحة، أو يُستعاد من نسخة احتياطية مُثبتة (لقطة /home أو نقطة التراجع) إن وُجدت. لا يُنشأ أو يُنسخ شيء حتى تؤكد التغيير الدقيق؛ وتراجع Boot Bitch المُثبت كسبب يوجّه إلى تراجع /home بدلًا من إعادة إنشاء عمياء.</translation>
+        <translation type="vanished">أكمل إصلاح المجلدات الرئيسية المفقودة والأدلة الجنائية على الشاشة: كل حساب مجلدُه الرئيسي مفقود يُعاد إنشاؤه من قالب الهيكل العظمي بالملكية الصحيحة، أو يُستعاد من نسخة احتياطية مُثبتة (لقطة /home أو نقطة التراجع) إن وُجدت. لا يُنشأ أو يُنسخ شيء حتى تؤكد التغيير الدقيق؛ وتراجع Boot Bitch المُثبت كسبب يوجّه إلى تراجع /home بدلًا من إعادة إنشاء عمياء.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

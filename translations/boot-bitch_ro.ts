@@ -7928,9 +7928,8 @@ Revizuiți jurnalele pentru rezultat.</translation>
         <translation> — planul a fost oprit la cererea dvs.; etapele care au raportat modificări înainte de oprire rămân aplicate.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Parcurgeți o sesiune ghidată de dovezi pentru a repara autentificarea grafică: restaurați managerul de autentificare implicit (derivat din dovezile pachetelor instalate, niciodată o hartă codificată) sau treceți la alt manager în spatele unei confirmări care numește schimbarea, fiecare pas este reverificat aici. Dacă bootul așteaptă un prompt de deblocare a discului, rutarea consolei este reparată pentru ca promptul să rămână vizibil; ajutorul nu pornește niciodată el însuși o sesiune grafică.</translation>
+        <translation type="vanished">Parcurgeți o sesiune ghidată de dovezi pentru a repara autentificarea grafică: restaurați managerul de autentificare implicit (derivat din dovezile pachetelor instalate, niciodată o hartă codificată) sau treceți la alt manager în spatele unei confirmări care numește schimbarea, fiecare pas este reverificat aici. Dacă bootul așteaptă un prompt de deblocare a discului, rutarea consolei este reparată pentru ca promptul să rămână vizibil; ajutorul nu pornește niciodată el însuși o sesiune grafică.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Pachet: %1
         <translation>Reconstruiţi module de nucleu out-of-tree pentru nuclee instalate în gazda de funcţionare sau în sistemul de reparaţii selectat utilizând sistemul de construcţie %1 detectat. Ajutorul refuză această acţiune atunci când sistemul de construcţie detectat nu este instalat în sistemul selectat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Reconciliați rădăcina cu artefactele sale de boot după o actualizare parțială sau o restaurare de instantaneu: validați mapper/crypttab, reconstruiți imaginile initramfs ale nucleelor instalate, reparați calea bootloaderului și regenerați configurația acestuia, fiecare pas este reverificat aici; o reparație EFI / UKI deja executată în această sesiune este reutilizată în timp ce validarea mapper/crypttab și reconcilierea initramfs continuă. Nucleele și intrările de boot fără legătură nu sunt niciodată șterse.</translation>
+        <translation type="vanished">Reconciliați rădăcina cu artefactele sale de boot după o actualizare parțială sau o restaurare de instantaneu: validați mapper/crypttab, reconstruiți imaginile initramfs ale nucleelor instalate, reparați calea bootloaderului și regenerați configurația acestuia, fiecare pas este reverificat aici; o reparație EFI / UKI deja executată în această sesiune este reutilizată în timp ce validarea mapper/crypttab și reconcilierea initramfs continuă. Nucleele și intrările de boot fără legătură nu sunt niciodată șterse.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ Până la schimbări au fost păstrate astfel încât să puteți încerca din n
         <translation>Indisponibil</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Parcurgeți o sesiune ghidată de dovezi pentru a repara autentificarea grafică: restaurați managerul de autentificare implicit (derivat din dovezile pachetelor instalate, niciodată o hartă codificată) sau treceți la alt manager în spatele unei confirmări care numește schimbarea, fiecare pas este reverificat aici. Un prompt de deblocare a discului așteptat primește rutarea consolei reparată pentru a rămâne vizibil; ajutorul nu pornește niciodată el însuși o sesiune grafică.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Reconciliați rădăcina cu artefactele sale de boot după o actualizare parțială sau o restaurare de instantaneu: validați mapper/crypttab, reconstruiți imaginile initramfs ale nucleelor instalate, reparați calea bootloaderului și regenerați configurația acestuia, fiecare pas este reverificat aici; o reparație EFI / UKI deja executată în această sesiune este reutilizată. Nucleele și intrările de boot fără legătură nu sunt niciodată șterse.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Parcurgeți repararea directoarelor home lipsă cu dovezile criminalistice pe ecran: fiecare cont al cărui director home lipsește este recreat din șablonul schelet cu proprietatea corectă sau recuperat dintr-o sursă de backup dovedită (un instantaneu /home sau punctul de anulare al rollbackului) atunci când există una. Nimic nu este creat sau copiat până nu confirmați schimbarea; un rollback Boot Bitch dovedit drept cauză duce la rollback-ul /home în loc de o recreare oarbă.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Plan complet de reparații: indisponibil</translation>
@@ -16890,9 +16903,8 @@ Nimic nu s-a schimbat, iar amintirea şi bannerul vechi au fost eliminate. Revie
         <translation>Activează blocarea numului</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Parcurgeți repararea directoarelor home lipsă cu dovezile criminalistice pe ecran: fiecare cont al cărui director home lipsește este recreat din șablonul schelet cu proprietatea corectă sau recuperat dintr-o sursă de backup dovedită (un instantaneu /home sau punctul de anulare al rollbackului) atunci când există una. Nimic nu este creat sau copiat până nu confirmați schimbarea exactă; un rollback Boot Bitch dovedit drept cauză duce la rollback-ul /home în loc de o recreare oarbă.</translation>
+        <translation type="vanished">Parcurgeți repararea directoarelor home lipsă cu dovezile criminalistice pe ecran: fiecare cont al cărui director home lipsește este recreat din șablonul schelet cu proprietatea corectă sau recuperat dintr-o sursă de backup dovedită (un instantaneu /home sau punctul de anulare al rollbackului) atunci când există una. Nimic nu este creat sau copiat până nu confirmați schimbarea exactă; un rollback Boot Bitch dovedit drept cauză duce la rollback-ul /home în loc de o recreare oarbă.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

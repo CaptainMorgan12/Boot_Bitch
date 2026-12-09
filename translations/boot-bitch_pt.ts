@@ -7928,9 +7928,8 @@ Reveja os logs para o resultado.</translation>
         <translation>— o plano foi suspenso a seu pedido; as fases que comunicaram alterações antes da paragem permanecem aplicadas.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Percorra uma sessão orientada por evidências para reparar o login gráfico: restaure o gerenciador de login padrão (derivado das evidências dos pacotes instalados, nunca um mapa codificado) ou mude para outro gerenciador após uma confirmação que nomeie a mudança, cada etapa é reverificada aqui. Se a inicialização esperar um aviso de desbloqueio do disco, o roteamento do console é reparado para que o aviso permaneça visível; o auxiliar nunca inicia uma sessão gráfica.</translation>
+        <translation type="vanished">Percorra uma sessão orientada por evidências para reparar o login gráfico: restaure o gerenciador de login padrão (derivado das evidências dos pacotes instalados, nunca um mapa codificado) ou mude para outro gerenciador após uma confirmação que nomeie a mudança, cada etapa é reverificada aqui. Se a inicialização esperar um aviso de desbloqueio do disco, o roteamento do console é reparado para que o aviso permaneça visível; o auxiliar nunca inicia uma sessão gráfica.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Pacote: %1
         <translation>Reconstruir módulos de kernel fora da árvore para kernels instalados no host em execução ou sistema de reparo selecionado usando o sistema de compilação %1 detectado. O helper recusa esta ação quando o sistema de compilação detectado não é instalado no sistema selecionado.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Reconcilie a raiz com seus artefatos de inicialização após uma atualização parcial ou restauração de instantâneo: valide mapper/crypttab, reconstrua as imagens initramfs dos kernels instalados, repare o caminho do bootloader e regenere sua configuração, cada etapa é reverificada aqui; uma reparação EFI / UKI já executada nesta sessão é reutilizada enquanto a validação mapper/crypttab e a reconciliação initramfs continuam. Kernels e entradas de inicialização não relacionadas nunca são excluídos.</translation>
+        <translation type="vanished">Reconcilie a raiz com seus artefatos de inicialização após uma atualização parcial ou restauração de instantâneo: valide mapper/crypttab, reconstrua as imagens initramfs dos kernels instalados, repare o caminho do bootloader e regenere sua configuração, cada etapa é reverificada aqui; uma reparação EFI / UKI já executada nesta sessão é reutilizada enquanto a validação mapper/crypttab e a reconciliação initramfs continuam. Kernels e entradas de inicialização não relacionadas nunca são excluídos.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ As mudanças pendentes foram mantidas para que você possa tentar novamente. Sa�
         <translation>Indisponível</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Percorra uma sessão orientada por evidências para reparar o login gráfico: restaure o gerenciador de login padrão (derivado das evidências dos pacotes instalados, nunca um mapa codificado) ou mude para outro gerenciador após uma confirmação que nomeie a mudança, cada etapa é reverificada aqui. Um aviso de desbloqueio de disco esperado tem seu roteamento de console reparado para permanecer visível; o auxiliar nunca inicia uma sessão gráfica.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Reconcilie a raiz com seus artefatos de inicialização após uma atualização parcial ou restauração de instantâneo: valide mapper/crypttab, reconstrua as imagens initramfs dos kernels instalados, repare o caminho do bootloader e regenere sua configuração, cada etapa é reverificada aqui; uma reparação EFI / UKI já executada nesta sessão é reutilizada. Kernels e entradas de inicialização não relacionadas nunca são excluídos.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Percorra a reparação de pastas pessoais ausentes com as provas forenses na tela: cada conta cuja pasta pessoal está ausente é recriada a partir do modelo esqueleto com a propriedade correta, ou recuperada de uma fonte de backup comprovada (um instantâneo de /home ou o ponto de desfazer da reversão) quando existir. Nada é criado ou copiado até você confirmar a alteração; uma reversão do Boot Bitch comprovada como causa leva à reversão da /home em vez de uma recriação cega.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Plano de reparo completo: indisponível</translation>
@@ -16890,9 +16903,8 @@ Nada mudou, e o lembrete de reinicialização e seu banner foram limpos. Reveja 
         <translation>Activar o Bloqueio Num</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Percorra a reparação de pastas pessoais ausentes com as provas forenses na tela: cada conta cuja pasta pessoal está ausente é recriada a partir do modelo esqueleto com a propriedade correta, ou recuperada de uma fonte de backup comprovada (um instantâneo de /home ou o ponto de desfazer da reversão) quando existir. Nada é criado ou copiado até você confirmar a alteração exata; uma reversão do Boot Bitch comprovada como causa leva à reversão da /home em vez de uma recriação cega.</translation>
+        <translation type="vanished">Percorra a reparação de pastas pessoais ausentes com as provas forenses na tela: cada conta cuja pasta pessoal está ausente é recriada a partir do modelo esqueleto com a propriedade correta, ou recuperada de uma fonte de backup comprovada (um instantâneo de /home ou o ponto de desfazer da reversão) quando existir. Nada é criado ou copiado até você confirmar a alteração exata; uma reversão do Boot Bitch comprovada como causa leva à reversão da /home em vez de uma recriação cega.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

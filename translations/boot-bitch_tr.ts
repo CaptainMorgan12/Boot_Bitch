@@ -7928,9 +7928,8 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
         <translation>- plan isteğinizde durduruldu; Durun uygulanmadan önce bildirilen değişiklikler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Grafiksel oturum açmayı onarmak için kanıta dayalı bir oturum yürütün: varsayılan oturum açma yöneticisini geri yükleyin (kurulu paketlerin kanıtlarından türetilir, asla sabit kodlanmış bir eşleme değil) veya geçişi adlandıran bir onayın ardından başka bir yöneticiye geçin, her adım burada yeniden doğrulanır. Önyükleme bir disk kilit açma istemi bekliyorsa, istem görünür kalacak şekilde konsol yönlendirmesi de onarılır; yardımcı kendisi asla bir grafik oturumu başlatmaz.</translation>
+        <translation type="vanished">Grafiksel oturum açmayı onarmak için kanıta dayalı bir oturum yürütün: varsayılan oturum açma yöneticisini geri yükleyin (kurulu paketlerin kanıtlarından türetilir, asla sabit kodlanmış bir eşleme değil) veya geçişi adlandıran bir onayın ardından başka bir yöneticiye geçin, her adım burada yeniden doğrulanır. Önyükleme bir disk kilit açma istemi bekliyorsa, istem görünür kalacak şekilde konsol yönlendirmesi de onarılır; yardımcı kendisi asla bir grafik oturumu başlatmaz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Paket: %1
         <translation>Tespit edilen %1 inşa sistemini kullanarak çalışan host veya seçilmiş onarım sisteminde oluşturulan çekirdek modüllerini yeniden inşa edin. Yardımcı, tespit edilen yapı sistemi seçilen sistemde kurulduğunda bu eylemi reddediyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Kısmi bir güncelleme veya anlık görüntü geri yüklemesinden sonra kökü önyükleme yapıtlarıyla uzlaştırın: mapper/crypttab&apos;ı doğrulayın, kurulu çekirdeklerin initramfs görüntülerini yeniden oluşturun, önyükleyici yolunu onarın ve yapılandırmasını yeniden üretin, her adım burada yeniden doğrulanır; bu oturumda zaten çalışmış bir EFI / UKI onarımı, mapper/crypttab doğrulaması ve initramfs uzlaştırması sürerken yeniden kullanılır. Çekirdekler ve ilgisiz önyükleme girdileri asla silinmez.</translation>
+        <translation type="vanished">Kısmi bir güncelleme veya anlık görüntü geri yüklemesinden sonra kökü önyükleme yapıtlarıyla uzlaştırın: mapper/crypttab&apos;ı doğrulayın, kurulu çekirdeklerin initramfs görüntülerini yeniden oluşturun, önyükleyici yolunu onarın ve yapılandırmasını yeniden üretin, her adım burada yeniden doğrulanır; bu oturumda zaten çalışmış bir EFI / UKI onarımı, mapper/crypttab doğrulaması ve initramfs uzlaştırması sürerken yeniden kullanılır. Çekirdekler ve ilgisiz önyükleme girdileri asla silinmez.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
         <translation>Un available</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Grafiksel oturum açmayı onarmak için kanıta dayalı bir oturum yürütün: varsayılan oturum açma yöneticisini geri yükleyin (kurulu paketlerin kanıtlarından türetilir, asla sabit kodlanmış bir eşleme değil) veya geçişi adlandıran bir onayın ardından başka bir yöneticiye geçin, her adım burada yeniden doğrulanır. Beklenen bir disk kilit açma istemi, görünür kalması için konsol yönlendirmesini onarılmış olarak alır; yardımcı kendisi asla bir grafik oturumu başlatmaz.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Kısmi bir güncelleme veya anlık görüntü geri yüklemesinden sonra kökü önyükleme yapıtlarıyla uzlaştırın: mapper/crypttab&apos;ı doğrulayın, kurulu çekirdeklerin initramfs görüntülerini yeniden oluşturun, önyükleyici yolunu onarın ve yapılandırmasını yeniden üretin, her adım burada yeniden doğrulanır; bu oturumda zaten çalışmış bir EFI / UKI onarımı yeniden kullanılır. Çekirdekler ve ilgisiz önyükleme girdileri asla silinmez.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Eksik ana dizinlerin onarımını ekrandaki adli kanıtlarla yürütün: ana dizini eksik olan her hesap, doğru sahiplikle iskelet şablonundan yeniden oluşturulur veya kanıtlanmış bir yedekleme kaynağından (/home anlık görüntüsü veya geri alma noktası) varsa geri yüklenir. Değişikliği onaylayana kadar hiçbir şey oluşturulmaz veya kopyalanmaz; neden olarak kanıtlanan bir Boot Bitch geri alması, kör bir yeniden oluşturma yerine /home geri almasına yönlendirir.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Full Tamir planı: Yok</translation>
@@ -16890,9 +16903,8 @@ Hiçbir şey değişmedi ve durgun yeniden hatırlatma ve bayrağı temizlendi. 
         <translation>Num Lock&apos;u Etkinleştir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Eksik ana dizinlerin onarımını ekrandaki adli kanıtlarla yürütün: ana dizini eksik olan her hesap, doğru sahiplikle iskelet şablonundan yeniden oluşturulur veya kanıtlanmış bir yedekleme kaynağından (/home anlık görüntüsü veya geri alma noktası) varsa geri yüklenir. Kesin değişikliği onaylayana kadar hiçbir şey oluşturulmaz veya kopyalanmaz; neden olarak kanıtlanan bir Boot Bitch geri alması, kör bir yeniden oluşturma yerine /home geri almasına yönlendirir.</translation>
+        <translation type="vanished">Eksik ana dizinlerin onarımını ekrandaki adli kanıtlarla yürütün: ana dizini eksik olan her hesap, doğru sahiplikle iskelet şablonundan yeniden oluşturulur veya kanıtlanmış bir yedekleme kaynağından (/home anlık görüntüsü veya geri alma noktası) varsa geri yüklenir. Kesin değişikliği onaylayana kadar hiçbir şey oluşturulmaz veya kopyalanmaz; neden olarak kanıtlanan bir Boot Bitch geri alması, kör bir yeniden oluşturma yerine /home geri almasına yönlendirir.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

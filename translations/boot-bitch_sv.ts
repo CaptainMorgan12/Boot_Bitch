@@ -7928,9 +7928,8 @@ Granska Logs för resultatet.</translation>
         <translation>- Planen stoppades på din begäran; de stadier som rapporterade ändringar innan stoppet förblir tillämpad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Gå en evidensdriven session för att reparera den grafiska inloggningen: återställ standardinloggningshanteraren (härledd från de installerade paketens bevis, aldrig en hårdkodad karta) eller byt till en annan hanterare bakom en bekräftelse som namnger bytet, varje steg omverifieras här. Om uppstarten förväntar sig en diskupplåsningsprompt repareras konsolrouten så att prompten förblir synlig; hjälparen startar aldrig själv en grafisk session.</translation>
+        <translation type="vanished">Gå en evidensdriven session för att reparera den grafiska inloggningen: återställ standardinloggningshanteraren (härledd från de installerade paketens bevis, aldrig en hårdkodad karta) eller byt till en annan hanterare bakom en bekräftelse som namnger bytet, varje steg omverifieras här. Om uppstarten förväntar sig en diskupplåsningsprompt repareras konsolrouten så att prompten förblir synlig; hjälparen startar aldrig själv en grafisk session.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9409,9 +9408,8 @@ Paket: %1
         <translation>Rebuild out-of-tree kernel moduler för kärnor installerade i den löpande värden eller valda reparationssystem med detekterade %1 byggsystemet. Hjälparen vägrar denna åtgärd när det upptäckta byggsystemet inte är installerat i det valda systemet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Stäm av roten med dess startartefakter efter en partiell uppdatering eller ögonblicksbild-återställning: validera mapper/crypttab, bygg om de installerade kärnornas initramfs-avbildningar, reparera starthanterarvägen och regenerera konfigurationen, varje steg omverifieras här; en EFI / UKI-reparation som redan körts i denna session återanvänds medan mapper/crypttab-validering och initramfs-avstämning fortfarande körs. Kärnor och orelaterade startposter raderas aldrig.</translation>
+        <translation type="vanished">Stäm av roten med dess startartefakter efter en partiell uppdatering eller ögonblicksbild-återställning: validera mapper/crypttab, bygg om de installerade kärnornas initramfs-avbildningar, reparera starthanterarvägen och regenerera konfigurationen, varje steg omverifieras här; en EFI / UKI-reparation som redan körts i denna session återanvänds medan mapper/crypttab-validering och initramfs-avstämning fortfarande körs. Kärnor och orelaterade startposter raderas aldrig.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ I väntan på förändringar hölls så att du kan retry. Full helper output fin
         <translation>Otillgänglig</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Gå en evidensdriven session för att reparera den grafiska inloggningen: återställ standardinloggningshanteraren (härledd från de installerade paketens bevis, aldrig en hårdkodad karta) eller byt till en annan hanterare bakom en bekräftelse som namnger bytet, varje steg omverifieras här. En förväntad diskupplåsningsprompt får sin konsolrutt reparerad så att den förblir synlig; hjälparen startar aldrig själv en grafisk session.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Stäm av roten med dess startartefakter efter en partiell uppdatering eller ögonblicksbild-återställning: validera mapper/crypttab, bygg om de installerade kärnornas initramfs-avbildningar, reparera starthanterarvägen och regenerera konfigurationen, varje steg omverifieras här; en EFI / UKI-reparation som redan körts i denna session återanvänds. Kärnor och orelaterade startposter raderas aldrig.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Gå igenom reparationen av saknade hemkataloger med de kriminaltekniska bevisen på skärmen: varje konto vars hemkatalog saknas återskapas från skelettmallen med korrekt ägarskap, eller återställs från en beprövad säkerhetskopieringskälla (en /home-ögonblicksbild eller ångra-punkten) när en sådan finns. Ingenting skapas eller kopieras förrän du bekräftar ändringen; en Boot Bitch-återställning som bevisats vara orsaken leder till /home-återställningen i stället för en blind återskapning.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Full reparation plan: otillgänglig</translation>
@@ -16890,9 +16903,8 @@ Ingenting ändrades, och den förföljda omstartade påminnelsen och dess banner
         <translation>Aktivera Num Lock</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Gå igenom reparationen av saknade hemkataloger med de kriminaltekniska bevisen på skärmen: varje konto vars hemkatalog saknas återskapas från skelettmallen med korrekt ägarskap, eller återställs från en beprövad säkerhetskopieringskälla (en /home-ögonblicksbild eller ångra-punkten) när en sådan finns. Ingenting skapas eller kopieras förrän du bekräftar den exakta ändringen; en Boot Bitch-återställning som bevisats vara orsaken leder till /home-återställningen i stället för en blind återskapning.</translation>
+        <translation type="vanished">Gå igenom reparationen av saknade hemkataloger med de kriminaltekniska bevisen på skärmen: varje konto vars hemkatalog saknas återskapas från skelettmallen med korrekt ägarskap, eller återställs från en beprövad säkerhetskopieringskälla (en /home-ögonblicksbild eller ångra-punkten) när en sådan finns. Ingenting skapas eller kopieras förrän du bekräftar den exakta ändringen; en Boot Bitch-återställning som bevisats vara orsaken leder till /home-återställningen i stället för en blind återskapning.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

@@ -7928,9 +7928,8 @@ Tarkista lokit tuloksen.</translation>
         <translation> — suunnitelma pysäytettiin pyynnöstäsi; ennen pysäytystä muutoksia ilmoittaneet vaiheet jäävät voimaan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Käy läpi todisteisiin perustuva istunto graafisen kirjautumisen korjaamiseksi: palauta oletuskirjautumisen hallinta (johdettu asennettujen pakettien todisteista, ei koskaan kovakoodattu kartta) tai vaihda toiseen hallintaan sen vaihdon nimeävän vahvistuksen takana, jokainen vaihe todennetaan täällä. Jos käynnistys odottaa levyn avauskehotea, konsolin reititys korjataan niin, että kehote pysyy näkyvissä; apuri ei koskaan itse käynnistä graafista istuntoa.</translation>
+        <translation type="vanished">Käy läpi todisteisiin perustuva istunto graafisen kirjautumisen korjaamiseksi: palauta oletuskirjautumisen hallinta (johdettu asennettujen pakettien todisteista, ei koskaan kovakoodattu kartta) tai vaihda toiseen hallintaan sen vaihdon nimeävän vahvistuksen takana, jokainen vaihe todennetaan täällä. Jos käynnistys odottaa levyn avauskehotea, konsolin reititys korjataan niin, että kehote pysyy näkyvissä; apuri ei koskaan itse käynnistä graafista istuntoa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9409,9 +9408,8 @@ Paketti: %1
         <translation>Rakenna uudelleen out-of-puun ytimen moduulit ytimiä liitetty käynnissä isäntä tai valittu korjausjärjestelmä käyttäen havaittu %1 rakentaa järjestelmä. Auttaja kieltäytyy tästä toimesta, kun havaittua rakennusjärjestelmää ei ole liitetty valittuun järjestelmään.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Sovita juuri käynnistysartefakteihinsa osittaisen päivityksen tai tilannevedoksen palautuksen jälkeen: validoi mapper/crypttab, rakenna asennettujen ytimien initramfs-vedokset uudelleen, korjaa käynnistyslataimen polku ja luo sen asetukset uudelleen, jokainen vaihe todennetaan täällä; tässä istunnossa jo suoritettu EFI / UKI -korjaus käytetään uudelleen, kun mapper/crypttab-validointi ja initramfs-täsmäytys jatkuvat. Ytimiä ja asiaankuulumattomia käynnistysmerkintöjä ei koskaan poisteta.</translation>
+        <translation type="vanished">Sovita juuri käynnistysartefakteihinsa osittaisen päivityksen tai tilannevedoksen palautuksen jälkeen: validoi mapper/crypttab, rakenna asennettujen ytimien initramfs-vedokset uudelleen, korjaa käynnistyslataimen polku ja luo sen asetukset uudelleen, jokainen vaihe todennetaan täällä; tässä istunnossa jo suoritettu EFI / UKI -korjaus käytetään uudelleen, kun mapper/crypttab-validointi ja initramfs-täsmäytys jatkuvat. Ytimiä ja asiaankuulumattomia käynnistysmerkintöjä ei koskaan poisteta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ Odotettaessa muutoksia pidettiin, jotta voit yrittää uudelleen. Täysi apuri t
         <translation>Ei saatavilla</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Käy läpi todisteisiin perustuva istunto graafisen kirjautumisen korjaamiseksi: palauta oletuskirjautumisen hallinta (johdettu asennettujen pakettien todisteista, ei koskaan kovakoodattu kartta) tai vaihda toiseen hallintaan sen vaihdon nimeävän vahvistuksen takana, jokainen vaihe todennetaan täällä. Odotettu levyn avauskehote saa konsolin reitityksen korjattua niin, että se pysyy näkyvissä; apuri ei koskaan itse käynnistä graafista istuntoa.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Sovita juuri käynnistysartefakteihinsa osittaisen päivityksen tai tilannevedoksen palautuksen jälkeen: validoi mapper/crypttab, rakenna asennettujen ytimien initramfs-vedokset uudelleen, korjaa käynnistyslataimen polku ja luo sen asetukset uudelleen, jokainen vaihe todennetaan täällä; tässä istunnossa jo suoritettu EFI / UKI -korjaus käytetään uudelleen. Ytimiä ja asiaankuulumattomia käynnistysmerkintöjä ei koskaan poisteta.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Käy läpi puuttuvien kotihakemistojen korjaus rikostekniset todisteet näytöllä: jokainen tili, jonka kotihakemisto puuttuu, luodaan uudelleen luurankomallista oikealla omistuksella tai palautetaan todistetusta varmuuskopiolähteestä (/home-tilannevedos tai peruutuspiste), kun sellainen on. Mitään ei luoda eikä kopioida ennen kuin vahvistat muutoksen; syyksi todistettu Boot Bitch -palautus ohjaa /home-palautukseen sokean uudelleenluonnin sijaan.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Täydellinen korjaussuunnitelma: ei saatavilla</translation>
@@ -16890,9 +16903,8 @@ Mikään ei muuttunut, ja vanha uudelleenkäynnistys muistutus ja sen banderolli
         <translation>Ota käyttöön Num Lock</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Käy läpi puuttuvien kotihakemistojen korjaus rikostekniset todisteet näytöllä: jokainen tili, jonka kotihakemisto puuttuu, luodaan uudelleen luurankomallista oikealla omistuksella tai palautetaan todistetusta varmuuskopiolähteestä (/home-tilannevedos tai peruutuspiste), kun sellainen on. Mitään ei luoda eikä kopioida ennen kuin vahvistat tarkan muutoksen; syyksi todistettu Boot Bitch -palautus ohjaa /home-palautukseen sokean uudelleenluonnin sijaan.</translation>
+        <translation type="vanished">Käy läpi puuttuvien kotihakemistojen korjaus rikostekniset todisteet näytöllä: jokainen tili, jonka kotihakemisto puuttuu, luodaan uudelleen luurankomallista oikealla omistuksella tai palautetaan todistetusta varmuuskopiolähteestä (/home-tilannevedos tai peruutuspiste), kun sellainen on. Mitään ei luoda eikä kopioida ennen kuin vahvistat tarkan muutoksen; syyksi todistettu Boot Bitch -palautus ohjaa /home-palautukseen sokean uudelleenluonnin sijaan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

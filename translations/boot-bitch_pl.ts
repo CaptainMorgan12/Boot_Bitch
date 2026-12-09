@@ -7928,9 +7928,8 @@ Sprawdź wyniki.</translation>
         <translation>- plan został zatrzymany na Państwa życzenie; etapy, które zgłosiły zmiany przed zatrzymaniem pozostają stosowane.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Przejdź sesję opartą na dowodach, aby naprawić logowanie graficzne: przywróć domyślnego menedżera logowania (wywiedzionego z dowodów zainstalowanych pakietów, nigdy zakodowanej mapy) lub przełącz się na innego menedżera za potwierdzeniem nazywającym przełączenie, każdy krok jest tu ponownie weryfikowany. Jeśli rozruch oczekuje monitu odblokowania dysku, trasowanie konsoli jest naprawiane, aby monit pozostał widoczny; pomocnik nigdy sam nie uruchamia sesji graficznej.</translation>
+        <translation type="vanished">Przejdź sesję opartą na dowodach, aby naprawić logowanie graficzne: przywróć domyślnego menedżera logowania (wywiedzionego z dowodów zainstalowanych pakietów, nigdy zakodowanej mapy) lub przełącz się na innego menedżera za potwierdzeniem nazywającym przełączenie, każdy krok jest tu ponownie weryfikowany. Jeśli rozruch oczekuje monitu odblokowania dysku, trasowanie konsoli jest naprawiane, aby monit pozostał widoczny; pomocnik nigdy sam nie uruchamia sesji graficznej.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Opakowanie: %1
         <translation>Przebudowa modułów jądra-of-tree dla jąder zainstalowanych w działającym hoście lub wybranym systemie naprawy przy użyciu wykrytego systemu budowy %1. Pomocnik odmawia tej akcji, gdy wykryty system nie jest zainstalowany w wybranym systemie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Uzgodnij root z jego artefaktami startowymi po częściowej aktualizacji lub przywróceniu migawki: zweryfikuj mapper/crypttab, przebuduj obrazy initramfs zainstalowanych jąder, napraw ścieżkę bootloadera i zregeneruj jego konfigurację, każdy krok jest tu ponownie weryfikowany; naprawa EFI / UKI już wykonana w tej sesji jest ponownie używana, podczas gdy walidacja mapper/crypttab i uzgadnianie initramfs nadal trwają. Jądra i niepowiązane wpisy startowe nigdy nie są usuwane.</translation>
+        <translation type="vanished">Uzgodnij root z jego artefaktami startowymi po częściowej aktualizacji lub przywróceniu migawki: zweryfikuj mapper/crypttab, przebuduj obrazy initramfs zainstalowanych jąder, napraw ścieżkę bootloadera i zregeneruj jego konfigurację, każdy krok jest tu ponownie weryfikowany; naprawa EFI / UKI już wykonana w tej sesji jest ponownie używana, podczas gdy walidacja mapper/crypttab i uzgadnianie initramfs nadal trwają. Jądra i niepowiązane wpisy startowe nigdy nie są usuwane.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ Czekając na zmiany, można spróbować ponownie. Pełne wyjście pomocnika jest
         <translation>Niedostępne</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Przejdź sesję opartą na dowodach, aby naprawić logowanie graficzne: przywróć domyślnego menedżera logowania (wywiedzionego z dowodów zainstalowanych pakietów, nigdy zakodowanej mapy) lub przełącz się na innego menedżera za potwierdzeniem nazywającym przełączenie, każdy krok jest tu ponownie weryfikowany. Oczekiwany monit odblokowania dysku dostaje naprawione trasowanie konsoli, aby pozostał widoczny; pomocnik nigdy sam nie uruchamia sesji graficznej.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Uzgodnij root z jego artefaktami startowymi po częściowej aktualizacji lub przywróceniu migawki: zweryfikuj mapper/crypttab, przebuduj obrazy initramfs zainstalowanych jąder, napraw ścieżkę bootloadera i zregeneruj jego konfigurację, każdy krok jest tu ponownie weryfikowany; naprawa EFI / UKI już wykonana w tej sesji jest ponownie używana. Jądra i niepowiązane wpisy startowe nigdy nie są usuwane.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Przejdź naprawę brakujących katalogów domowych z dowodami kryminalistycznymi na ekranie: każde konto bez katalogu domowego jest odtwarzane z szablonu szkieletu z prawidłowym właścicielem lub odzyskiwane ze sprawdzonego źródła kopii zapasowej (migawki /home lub punktu cofnięcia wycofania), gdy takie istnieje. Nic nie jest tworzone ani kopiowane, dopóki nie potwierdzisz zmiany; wycofanie Boot Bitch udowodnione jako przyczyna kieruje do wycofania /home zamiast ślepego ponownego utworzenia.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Pełny plan naprawy: niedostępny</translation>
@@ -16890,9 +16903,8 @@ Nic się nie zmieniło, a nieświeże przypomnienie i jego baner zostały oczysz
         <translation>Włącz blokadę Num</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Przejdź naprawę brakujących katalogów domowych z dowodami kryminalistycznymi na ekranie: każde konto bez katalogu domowego jest odtwarzane z szablonu szkieletu z prawidłowym właścicielem lub odzyskiwane ze sprawdzonego źródła kopii zapasowej (migawki /home lub punktu cofnięcia wycofania), gdy takie istnieje. Nic nie jest tworzone ani kopiowane, dopóki nie potwierdzisz dokładnej zmiany; wycofanie Boot Bitch udowodnione jako przyczyna kieruje do wycofania /home zamiast ślepego ponownego utworzenia.</translation>
+        <translation type="vanished">Przejdź naprawę brakujących katalogów domowych z dowodami kryminalistycznymi na ekranie: każde konto bez katalogu domowego jest odtwarzane z szablonu szkieletu z prawidłowym właścicielem lub odzyskiwane ze sprawdzonego źródła kopii zapasowej (migawki /home lub punktu cofnięcia wycofania), gdy takie istnieje. Nic nie jest tworzone ani kopiowane, dopóki nie potwierdzisz dokładnej zmiany; wycofanie Boot Bitch udowodnione jako przyczyna kieruje do wycofania /home zamiast ślepego ponownego utworzenia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

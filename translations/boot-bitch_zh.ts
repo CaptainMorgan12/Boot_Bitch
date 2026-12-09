@@ -7928,9 +7928,8 @@ Review the Logs for the outcome.</source>
         <translation>——计划应你要求停止执行;停止前报告变化的阶段仍适用.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>运行一个证据驱动的会话来修复图形登录：恢复默认的登录管理器（依据已安装软件包的证据推导，绝非硬编码的映射），或在确认切换的提示后切换到另一个管理器，每一步都在此重新验证。当引导需要磁盘解锁提示时，控制台路由也会一并修复，使提示保持可见；助手本身绝不启动图形会话。</translation>
+        <translation type="vanished">运行一个证据驱动的会话来修复图形登录：恢复默认的登录管理器（依据已安装软件包的证据推导，绝非硬编码的映射），或在确认切换的提示后切换到另一个管理器，每一步都在此重新验证。当引导需要磁盘解锁提示时，控制台路由也会一并修复，使提示保持可见；助手本身绝不启动图形会话。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9409,9 +9408,8 @@ Package: %1
         <translation>利用检测到的%1构建系统,重建运行主机或选修系统中安装的内核的树外内核模块. 当检测到的构建系统未安装在选定的系统中时,帮助者拒绝此动作.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>在部分更新或快照恢复后，将根与其引导工件进行协调：验证mapper/crypttab、重建已安装内核的initramfs镜像、修复引导加载器路径并重新生成其配置，每个步骤都在此重新验证；本会话中已运行过的EFI/UKI修复会被复用，同时仍会运行mapper/crypttab验证和initramfs协调。内核和无关的引导条目绝不会被删除。</translation>
+        <translation type="vanished">在部分更新或快照恢复后，将根与其引导工件进行协调：验证mapper/crypttab、重建已安装内核的initramfs镜像、修复引导加载器路径并重新生成其配置，每个步骤都在此重新验证；本会话中已运行过的EFI/UKI修复会被复用，同时仍会运行mapper/crypttab验证和initramfs协调。内核和无关的引导条目绝不会被删除。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15989,6 +15987,21 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>无法获取</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>运行一个证据驱动的会话来修复图形登录：恢复默认的登录管理器（依据已安装软件包的证据推导，绝非硬编码的映射），或在确认切换的提示后切换到另一个管理器，每一步都在此重新验证。预期的磁盘解锁提示会获得修复后的控制台路由，以保持可见；助手本身绝不启动图形会话。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>在部分更新或快照恢复后，将根与其引导工件进行协调：验证mapper/crypttab、重建已安装内核的initramfs镜像、修复引导加载器路径并重新生成其配置，每个步骤都在此重新验证；本会话中已运行过的EFI/UKI修复会被复用。内核和无关的引导条目绝不会被删除。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>在屏幕上的取证证据陪同下完成缺失主目录修复：每个主目录缺失的账户都会从骨架模板重新创建并赋予正确的所有权，或者在存在经证实的备份（/home 快照或回滚撤销点）时从该备份恢复。在您确认更改之前不会创建或复制任何内容；若取证证实原因是Boot Bitch回滚，则转到/home回滚，而不是盲目重新创建。</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>完整修复计划:没有</translation>
@@ -16890,9 +16903,8 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation>启用数字锁定</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>在屏幕上的取证证据陪同下完成缺失主目录修复：每个主目录缺失的账户都会从骨架模板重新创建并赋予正确的所有权，或者在存在经证实的备份（/home 快照或回滚撤销点）时从该备份恢复。在您确认确切的更改之前不会创建或复制任何内容；若取证证实原因是Boot Bitch回滚，则转到/home回滚，而不是盲目重新创建。</translation>
+        <translation type="vanished">在屏幕上的取证证据陪同下完成缺失主目录修复：每个主目录缺失的账户都会从骨架模板重新创建并赋予正确的所有权，或者在存在经证实的备份（/home 快照或回滚撤销点）时从该备份恢复。在您确认确切的更改之前不会创建或复制任何内容；若取证证实原因是Boot Bitch回滚，则转到/home回滚，而不是盲目重新创建。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

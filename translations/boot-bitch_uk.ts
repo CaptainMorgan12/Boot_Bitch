@@ -7928,9 +7928,8 @@ Review the Logs for the outcome.</source>
         <translation>— План був припинений за запитом; етапи, які повідомляли про зміни до припинення, залишаються застосованими.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Пройдіть керовану доказами сесію для ремонту графічного входу: відновіть стандартний менеджер входу (виведений із доказів встановлених пакунків, ніколи не жорстко закодована карта) або перемкніться на інший менеджер за підтвердженням, що називає перемикання, кожен крок тут повторно перевіряється. Якщо завантаження очікує запит розблокування диска, маршрутизацію консолі ремонтують, щоб запит залишався видимим; помічник ніколи сам не запускає графічний сеанс.</translation>
+        <translation type="vanished">Пройдіть керовану доказами сесію для ремонту графічного входу: відновіть стандартний менеджер входу (виведений із доказів встановлених пакунків, ніколи не жорстко закодована карта) або перемкніться на інший менеджер за підтвердженням, що називає перемикання, кожен крок тут повторно перевіряється. Якщо завантаження очікує запит розблокування диска, маршрутизацію консолі ремонтують, щоб запит залишався видимим; помічник ніколи сам не запускає графічний сеанс.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Package: %1
         <translation>Збудувати модулі ядра ядер для ядер, встановлених в біговій хості або вибраній системі ремонту за допомогою системи виявлення %1. Помічник відмовляється від цієї дії, коли виявлена система побудови не встановлена в обраній системі.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Узгодьте корінь із його завантажувальними артефактами після часткового оновлення чи відновлення знімка: перевірте mapper/crypttab, перебудуйте initramfs-образи встановлених ядер, відремонтуйте шлях завантажувача та перегенеруйте його конфігурацію, кожен крок тут повторно перевіряється; уже виконаний у цій сесії ремонт EFI / UKI використовується повторно, поки тривають перевірка mapper/crypttab і узгодження initramfs. Ядра та сторонні завантажувальні записи ніколи не видаляються.</translation>
+        <translation type="vanished">Узгодьте корінь із його завантажувальними артефактами після часткового оновлення чи відновлення знімка: перевірте mapper/crypttab, перебудуйте initramfs-образи встановлених ядер, відремонтуйте шлях завантажувача та перегенеруйте його конфігурацію, кожен крок тут повторно перевіряється; уже виконаний у цій сесії ремонт EFI / UKI використовується повторно, поки тривають перевірка mapper/crypttab і узгодження initramfs. Ядра та сторонні завантажувальні записи ніколи не видаляються.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>Недоступно</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Пройдіть керовану доказами сесію для ремонту графічного входу: відновіть стандартний менеджер входу (виведений із доказів встановлених пакунків, ніколи не жорстко закодована карта) або перемкніться на інший менеджер за підтвердженням, що називає перемикання, кожен крок тут повторно перевіряється. Очікуваний запит розблокування диска отримує відремонтовану маршрутизацію консолі, щоб залишатися видимим; помічник ніколи сам не запускає графічний сеанс.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Узгодьте корінь із його завантажувальними артефактами після часткового оновлення чи відновлення знімка: перевірте mapper/crypttab, перебудуйте initramfs-образи встановлених ядер, відремонтуйте шлях завантажувача та перегенеруйте його конфігурацію, кожен крок тут повторно перевіряється; уже виконаний у цій сесії ремонт EFI / UKI використовується повторно. Ядра та сторонні завантажувальні записи ніколи не видаляються.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Пройдіть ремонт відсутніх домашніх каталогів із судовими доказами на екрані: кожен обліковий запис без домашнього каталогу відтворюється зі скелетного шаблона з правильним володінням або відновлюється з доведеного джерела резервної копії (знімка /home чи точки скасування відкату), якщо воно існує. Нічого не створюється й не копіюється, доки ви не підтвердите зміну; відкат Boot Bitch, доведений як причина, спрямовує до відкату /home замість сліпого відтворення.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Повний план ремонту: 0</translation>
@@ -16890,9 +16903,8 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation>Увімкнути блокування Num</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Пройдіть ремонт відсутніх домашніх каталогів із судовими доказами на екрані: кожен обліковий запис без домашнього каталогу відтворюється зі скелетного шаблона з правильним володінням або відновлюється з доведеного джерела резервної копії (знімка /home чи точки скасування відкату), якщо воно існує. Нічого не створюється й не копіюється, доки ви не підтвердите точну зміну; відкат Boot Bitch, доведений як причина, спрямовує до відкату /home замість сліпого відтворення.</translation>
+        <translation type="vanished">Пройдіть ремонт відсутніх домашніх каталогів із судовими доказами на екрані: кожен обліковий запис без домашнього каталогу відтворюється зі скелетного шаблона з правильним володінням або відновлюється з доведеного джерела резервної копії (знімка /home чи точки скасування відкату), якщо воно існує. Нічого не створюється й не копіюється, доки ви не підтвердите точну зміну; відкат Boot Bitch, доведений як причина, спрямовує до відкату /home замість сліпого відтворення.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

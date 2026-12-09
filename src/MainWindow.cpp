@@ -37309,7 +37309,7 @@ void MainWindow::updateRepairToolDetails()
         // sentences plus short backend clauses.
         description = tr(
             "Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. "
-            "If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.");
+            "An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.");
         if (displayManagerName == QStringLiteral("GDM")) {
             appendDescriptionSentence(tr(
                 "Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf."));
@@ -37431,9 +37431,9 @@ void MainWindow::updateRepairToolDetails()
         title = tr("Boot stack reconciliation");
         // Round 100 (ITEM 3, the conciseness contract) + the re-pass: the
         // action first, the EFI/UKI reuse and the never-delete boundary —
-        // three short sentences plus one backend clause.
+        // two short sentences plus one backend clause.
         description = tr(
-            "Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels' initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. "
+            "Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels' initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. "
             "Kernels and unrelated boot entries are never deleted.");
         if (dracutBackend && grub2Backend) {
             appendDescriptionSentence(tr(
@@ -37462,7 +37462,7 @@ void MainWindow::updateRepairToolDetails()
         title = tr("Missing home repair");
         description = tr(
             "Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. "
-            "Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.");
+            "Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.");
         buttonText = tr("Repair Missing Homes");
         iconName = QStringLiteral("folder-open");
         planText = tr("Interactive tool — run individually");

@@ -7928,9 +7928,8 @@ Review the Logs for the outcome.</source>
         <translation>— 計画はリクエストで停止しました。停止前の変更を報告したステージが適用されます。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>エビデンスに基づくセッションでグラフィカルログインを修復します: デフォルトのログインマネージャを復元する(インストール済みパッケージのエビデンスから導出、ハードコードされたマップは不使用)か、切り替えを明示する確認の後で別のマネージャに切り替えます。各ステップはここで再検証されます。ブートがディスクロック解除プロンプトを期待する場合、プロンプトが表示され続けるようにコンソールルーティングも修復されます。ヘルパーが自らグラフィカルセッションを開始することはありません。</translation>
+        <translation type="vanished">エビデンスに基づくセッションでグラフィカルログインを修復します: デフォルトのログインマネージャを復元する(インストール済みパッケージのエビデンスから導出、ハードコードされたマップは不使用)か、切り替えを明示する確認の後で別のマネージャに切り替えます。各ステップはここで再検証されます。ブートがディスクロック解除プロンプトを期待する場合、プロンプトが表示され続けるようにコンソールルーティングも修復されます。ヘルパーが自らグラフィカルセッションを開始することはありません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Package: %1
         <translation>実行中のホストにインストールされているカーネルや、検出された %1 ビルド システムを使用して、選択した修復システム用のアウト・オブ・ツリー・カーネル・モジュールを再構築します。 ヘルパーは、検出されたビルドシステムが選択したシステムにインストールされていないときにこのアクションを拒否します。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>部分更新やスナップショット復元の後、ルートをそのブート成果物と照合します: mapper/crypttabを検証し、インストール済みカーネルのinitramfsイメージを再構築し、ブートローダパスを修復して設定を再生成します。各ステップはここで再検証されます。このセッションで既に実行されたEFI / UKI修復は再利用され、mapper/crypttab検証とinitramfs照合は引き続き実行されます。カーネルと無関係なブートエントリは決して削除されません。</translation>
+        <translation type="vanished">部分更新やスナップショット復元の後、ルートをそのブート成果物と照合します: mapper/crypttabを検証し、インストール済みカーネルのinitramfsイメージを再構築し、ブートローダパスを修復して設定を再生成します。各ステップはここで再検証されます。このセッションで既に実行されたEFI / UKI修復は再利用され、mapper/crypttab検証とinitramfs照合は引き続き実行されます。カーネルと無関係なブートエントリは決して削除されません。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15989,6 +15987,21 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>ご利用案内</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>エビデンスに基づくセッションでグラフィカルログインを修復します: デフォルトのログインマネージャを復元する(インストール済みパッケージのエビデンスから導出、ハードコードされたマップは不使用)か、切り替えを明示する確認の後で別のマネージャに切り替えます。各ステップはここで再検証されます。予期されるディスクロック解除プロンプトは、表示され続けるようにコンソールルーティングが修復されます。ヘルパーが自らグラフィカルセッションを開始することはありません。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>部分更新やスナップショット復元の後、ルートをそのブート成果物と照合します: mapper/crypttabを検証し、インストール済みカーネルのinitramfsイメージを再構築し、ブートローダパスを修復して設定を再生成します。各ステップはここで再検証されます。このセッションで既に実行されたEFI / UKI修復は再利用されます。カーネルと無関係なブートエントリは決して削除されません。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>画面上のフォレンジック証拠とともに、欠落したホームの修復を進めます: ホームディレクトリが欠落している各アカウントは、正しい所有権を持つスケルトンテンプレートから再作成されるか、実証済みのバックアップソース(/homeスナップショットまたはロールバックの取り消しポイント)が存在する場合はそこから復元されます。変更を確認するまで何も作成・コピーされません。原因として証明されたBoot Bitchのロールバックは、盲目的な再作成ではなくホームのロールバックへ進みます。</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>完全修理計画:利用不可</translation>
@@ -16890,9 +16903,8 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation>Numロックを有効にする</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>画面上のフォレンジック証拠とともに、欠落したホームの修復を進めます: ホームディレクトリが欠落している各アカウントは、正しい所有権を持つスケルトンテンプレートから再作成されるか、実証済みのバックアップソース(/homeスナップショットまたはロールバックの取り消しポイント)が存在する場合はそこから復元されます。正確な変更を確認するまで何も作成・コピーされません。原因として証明されたBoot Bitchのロールバックは、盲目的な再作成ではなくホームのロールバックへ進みます。</translation>
+        <translation type="vanished">画面上のフォレンジック証拠とともに、欠落したホームの修復を進めます: ホームディレクトリが欠落している各アカウントは、正しい所有権を持つスケルトンテンプレートから再作成されるか、実証済みのバックアップソース(/homeスナップショットまたはロールバックの取り消しポイント)が存在する場合はそこから復元されます。正確な変更を確認するまで何も作成・コピーされません。原因として証明されたBoot Bitchのロールバックは、盲目的な再作成ではなくホームのロールバックへ進みます。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

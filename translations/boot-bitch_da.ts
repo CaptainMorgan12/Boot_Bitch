@@ -7928,9 +7928,8 @@ Gennemgå logs for resultatet.</translation>
         <translation>- planen blev stoppet på din anmodning; de stadier, der rapporterede ændringer før stop fortsat anvendes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Gå en evidensdrevet session for at reparere den grafiske login: gendan standard-loginadministratoren (afledt af beviser fra de installerede pakker, aldrig et hardkodet kort) eller skift til en anden administrator bag en bekræftelse, der navngiver skiftet, hvert trin efterprøves her. Hvis opstarten forventer en disk-oplåsningsprompt, repareres konsolruten, så prompten forbliver synlig; hjælperen starter aldrig selv en grafisk session.</translation>
+        <translation type="vanished">Gå en evidensdrevet session for at reparere den grafiske login: gendan standard-loginadministratoren (afledt af beviser fra de installerede pakker, aldrig et hardkodet kort) eller skift til en anden administrator bag en bekræftelse, der navngiver skiftet, hvert trin efterprøves her. Hvis opstarten forventer en disk-oplåsningsprompt, repareres konsolruten, så prompten forbliver synlig; hjælperen starter aldrig selv en grafisk session.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9409,9 +9408,8 @@ Pakke: %1
         <translation>Genopbygge out-of-tree kernel moduler for kerner installeret i den kørende vært eller valgte reparationssystem ved hjælp af den opdagede %1 build system. Hjælpen afviser denne handling, når det detekterede byggesystem ikke er installeret i det valgte system.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Afstem roden med dens boot-artefakter efter en delvis opdatering eller snapshot-gendannelse: valider mapper/crypttab, genopbyg de installerede kerners initramfs-aftryk, reparer bootloader-stien og regenerer dens konfiguration, hvert trin efterprøves her; en EFI / UKI-reparation, der allerede er kørt i denne session, genbruges, mens mapper/crypttab-validering og initramfs-afstemning stadig kører. Kerner og ikke-relaterede boot-poster slettes aldrig.</translation>
+        <translation type="vanished">Afstem roden med dens boot-artefakter efter en delvis opdatering eller snapshot-gendannelse: valider mapper/crypttab, genopbyg de installerede kerners initramfs-aftryk, reparer bootloader-stien og regenerer dens konfiguration, hvert trin efterprøves her; en EFI / UKI-reparation, der allerede er kørt i denne session, genbruges, mens mapper/crypttab-validering og initramfs-afstemning stadig kører. Kerner og ikke-relaterede boot-poster slettes aldrig.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15992,6 +15990,21 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
         <translation>Utilgængelig</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Gå en evidensdrevet session for at reparere den grafiske login: gendan standard-loginadministratoren (afledt af beviser fra de installerede pakker, aldrig et hardkodet kort) eller skift til en anden administrator bag en bekræftelse, der navngiver skiftet, hvert trin efterprøves her. En forventet disk-oplåsningsprompt får sin konsolrute repareret, så den forbliver synlig; hjælperen starter aldrig selv en grafisk session.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Afstem roden med dens boot-artefakter efter en delvis opdatering eller snapshot-gendannelse: valider mapper/crypttab, genopbyg de installerede kerners initramfs-aftryk, reparer bootloader-stien og regenerer dens konfiguration, hvert trin efterprøves her; en EFI / UKI-reparation, der allerede er kørt i denne session, genbruges. Kerner og ikke-relaterede boot-poster slettes aldrig.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Gå gennem reparationen af manglende hjemmemapper med de retsmedicinske beviser på skærmen: hver konto, hvis hjemmemappe mangler, genskabes fra skelet-skabelonen med korrekt ejerskab eller gendannes fra en dokumenteret sikkerhedskopi (et /home-snapshot eller fortrydelsespunktet), når en sådan findes. Intet oprettes eller kopieres, før du bekræfter ændringen; en Boot Bitch-rollback, der er dokumenteret som årsag, fører til /home-rollback i stedet for en blind genskabelse.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Fuld reparationsplan: ikke tilgængelig</translation>
@@ -16888,9 +16901,8 @@ Intet blev ændret, og den gamle reboot påmindelse og dens banner blev ryddet. 
         <translation>Aktivér Num Lock</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Gå gennem reparationen af manglende hjemmemapper med de retsmedicinske beviser på skærmen: hver konto, hvis hjemmemappe mangler, genskabes fra skelet-skabelonen med korrekt ejerskab eller gendannes fra en dokumenteret sikkerhedskopi (et /home-snapshot eller fortrydelsespunktet), når en sådan findes. Intet oprettes eller kopieres, før du bekræfter den nøjagtige ændring; en Boot Bitch-rollback, der er dokumenteret som årsag, fører til /home-rollback i stedet for en blind genskabelse.</translation>
+        <translation type="vanished">Gå gennem reparationen af manglende hjemmemapper med de retsmedicinske beviser på skærmen: hver konto, hvis hjemmemappe mangler, genskabes fra skelet-skabelonen med korrekt ejerskab eller gendannes fra en dokumenteret sikkerhedskopi (et /home-snapshot eller fortrydelsespunktet), når en sådan findes. Intet oprettes eller kopieres, før du bekræfter den nøjagtige ændring; en Boot Bitch-rollback, der er dokumenteret som årsag, fører til /home-rollback i stedet for en blind genskabelse.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

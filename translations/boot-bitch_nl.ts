@@ -7928,9 +7928,8 @@ Bekijk de Logs voor het resultaat.</translation>
         <translation>Het plan werd op uw verzoek stopgezet; de stadia die wijzigingen meldden voordat de stop werd toegepast.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Doorloop een evidence-gestuurde sessie om de grafische login te repareren: herstel de standaard loginmanager (afgeleid van de bewijzen van de geïnstalleerde pakketten, nooit een hardgecodeerde kaart) of schakel over naar een andere manager achter een bevestiging die de overstap benoemt, elke stap wordt hier opnieuw geverifieerd. Als het opstarten een disk-unlock-prompt verwacht, wordt de consoleroute gerepareerd zodat de prompt zichtbaar blijft; de helper start zelf nooit een grafische sessie.</translation>
+        <translation type="vanished">Doorloop een evidence-gestuurde sessie om de grafische login te repareren: herstel de standaard loginmanager (afgeleid van de bewijzen van de geïnstalleerde pakketten, nooit een hardgecodeerde kaart) of schakel over naar een andere manager achter een bevestiging die de overstap benoemt, elke stap wordt hier opnieuw geverifieerd. Als het opstarten een disk-unlock-prompt verwacht, wordt de consoleroute gerepareerd zodat de prompt zichtbaar blijft; de helper start zelf nooit een grafische sessie.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9409,9 +9408,8 @@ Pakket: %1
         <translation>Herbouw kernelmodules voor kernels die zijn geïnstalleerd in de draaiende host of het geselecteerde reparatiesysteem met behulp van het gedetecteerde %1 build-systeem. De helper weigert deze actie wanneer het gedetecteerde bouwsysteem niet in het geselecteerde systeem is geïnstalleerd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Stem de root af op zijn opstartartefacten na een gedeeltelijke update of een snapshot-herstel: valideer mapper/crypttab, herbouw de initramfs-images van de geïnstalleerde kernels, repareer het bootloader-pad en regenereer de configuratie, elke stap wordt hier opnieuw geverifieerd; een EFI / UKI-reparatie die in deze sessie al is uitgevoerd, wordt hergebruikt terwijl de mapper/crypttab-validatie en initramfs-afstemming doorgaan. Kernels en niet-gerelateerde opstartitems worden nooit verwijderd.</translation>
+        <translation type="vanished">Stem de root af op zijn opstartartefacten na een gedeeltelijke update of een snapshot-herstel: valideer mapper/crypttab, herbouw de initramfs-images van de geïnstalleerde kernels, repareer het bootloader-pad en regenereer de configuratie, elke stap wordt hier opnieuw geverifieerd; een EFI / UKI-reparatie die in deze sessie al is uitgevoerd, wordt hergebruikt terwijl de mapper/crypttab-validatie en initramfs-afstemming doorgaan. Kernels en niet-gerelateerde opstartitems worden nooit verwijderd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ In afwachting van veranderingen werden gehouden zodat u kunt opnieuw proberen. V
         <translation>Niet beschikbaar</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Doorloop een evidence-gestuurde sessie om de grafische login te repareren: herstel de standaard loginmanager (afgeleid van de bewijzen van de geïnstalleerde pakketten, nooit een hardgecodeerde kaart) of schakel over naar een andere manager achter een bevestiging die de overstap benoemt, elke stap wordt hier opnieuw geverifieerd. Een verwachte disk-unlock-prompt krijgt zijn consoleroute gerepareerd zodat hij zichtbaar blijft; de helper start zelf nooit een grafische sessie.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Stem de root af op zijn opstartartefacten na een gedeeltelijke update of een snapshot-herstel: valideer mapper/crypttab, herbouw de initramfs-images van de geïnstalleerde kernels, repareer het bootloader-pad en regenereer de configuratie, elke stap wordt hier opnieuw geverifieerd; een EFI / UKI-reparatie die in deze sessie al is uitgevoerd, wordt hergebruikt. Kernels en niet-gerelateerde opstartitems worden nooit verwijderd.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Doorloop de reparatie van ontbrekende thuismappen met het forensische bewijs op het scherm: elk account waarvan de thuismap ontbreekt, wordt opnieuw aangemaakt vanuit de skeletsjabloon met het juiste eigenaarschap, of hersteld vanuit een bewezen back-upbron (een /home-snapshot of het rollback-ongedaanmaakpunt) wanneer die bestaat. Er wordt niets aangemaakt of gekopieerd totdat u de wijziging bevestigt; een Boot Bitch-rollback die als oorzaak is aangetoond, leidt naar de /home-rollback in plaats van een blinde hercreatie.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Volledig reparatieplan: niet beschikbaar</translation>
@@ -16890,9 +16903,8 @@ Er werd niets veranderd, en de oude reboot herinnering en de banner werden gewis
         <translation>Num Lock inschakelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Doorloop de reparatie van ontbrekende thuismappen met het forensische bewijs op het scherm: elk account waarvan de thuismap ontbreekt, wordt opnieuw aangemaakt vanuit de skeletsjabloon met het juiste eigenaarschap, of hersteld vanuit een bewezen back-upbron (een /home-snapshot of het rollback-ongedaanmaakpunt) wanneer die bestaat. Er wordt niets aangemaakt of gekopieerd totdat u de exacte wijziging bevestigt; een Boot Bitch-rollback die als oorzaak is aangetoond, leidt naar de /home-rollback in plaats van een blinde hercreatie.</translation>
+        <translation type="vanished">Doorloop de reparatie van ontbrekende thuismappen met het forensische bewijs op het scherm: elk account waarvan de thuismap ontbreekt, wordt opnieuw aangemaakt vanuit de skeletsjabloon met het juiste eigenaarschap, of hersteld vanuit een bewezen back-upbron (een /home-snapshot of het rollback-ongedaanmaakpunt) wanneer die bestaat. Er wordt niets aangemaakt of gekopieerd totdat u de exacte wijziging bevestigt; een Boot Bitch-rollback die als oorzaak is aangetoond, leidt naar de /home-rollback in plaats van een blinde hercreatie.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

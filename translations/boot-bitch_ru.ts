@@ -7928,9 +7928,8 @@ Review the Logs for the outcome.</source>
         <translation>— план был остановлен по вашей просьбе; этапы, на которых сообщалось об изменениях до остановки, остаются в силе.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Пройдите сессию на основе фактических данных для восстановления графического входа: восстановите менеджер входа по умолчанию (выведенный из данных установленных пакетов, никогда не жёстко закодированная карта) или переключитесь на другой менеджер за подтверждением, называющим переключение, каждый шаг здесь повторно проверяется. Если загрузка ожидает запрос разблокировки диска, маршрутизация консоли восстанавливается, чтобы запрос оставался видимым; помощник никогда сам не запускает графический сеанс.</translation>
+        <translation type="vanished">Пройдите сессию на основе фактических данных для восстановления графического входа: восстановите менеджер входа по умолчанию (выведенный из данных установленных пакетов, никогда не жёстко закодированная карта) или переключитесь на другой менеджер за подтверждением, называющим переключение, каждый шаг здесь повторно проверяется. Если загрузка ожидает запрос разблокировки диска, маршрутизация консоли восстанавливается, чтобы запрос оставался видимым; помощник никогда сам не запускает графический сеанс.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Package: %1
         <translation>Восстановление модулей ядра из дерева для ядер, установленных в работающем хосте или выбранной системе ремонта с использованием обнаруженной системы сборки %1. Помощник отказывается от этого действия, когда обнаруженная система сборки не установлена в выбранной системе.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Согласуйте корень с его загрузочными артефактами после частичного обновления или восстановления снимка: проверьте mapper/crypttab, пересоберите initramfs-образы установленных ядер, восстановите путь загрузчика и пересоздайте его конфигурацию, каждый шаг здесь повторно проверяется; уже выполненный в этой сессии ремонт EFI / UKI используется повторно, пока проверка mapper/crypttab и сверка initramfs продолжаются. Ядра и посторонние загрузочные записи никогда не удаляются.</translation>
+        <translation type="vanished">Согласуйте корень с его загрузочными артефактами после частичного обновления или восстановления снимка: проверьте mapper/crypttab, пересоберите initramfs-образы установленных ядер, восстановите путь загрузчика и пересоздайте его конфигурацию, каждый шаг здесь повторно проверяется; уже выполненный в этой сессии ремонт EFI / UKI используется повторно, пока проверка mapper/crypttab и сверка initramfs продолжаются. Ядра и посторонние загрузочные записи никогда не удаляются.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>Недоступный</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Пройдите сессию на основе фактических данных для восстановления графического входа: восстановите менеджер входа по умолчанию (выведенный из данных установленных пакетов, никогда не жёстко закодированная карта) или переключитесь на другой менеджер за подтверждением, называющим переключение, каждый шаг здесь повторно проверяется. Ожидаемый запрос разблокировки диска получает исправленную маршрутизацию консоли, чтобы оставаться видимым; помощник никогда сам не запускает графический сеанс.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Согласуйте корень с его загрузочными артефактами после частичного обновления или восстановления снимка: проверьте mapper/crypttab, пересоберите initramfs-образы установленных ядер, восстановите путь загрузчика и пересоздайте его конфигурацию, каждый шаг здесь повторно проверяется; уже выполненный в этой сессии ремонт EFI / UKI используется повторно. Ядра и посторонние загрузочные записи никогда не удаляются.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Пройдите восстановление отсутствующих домашних каталогов с криминалистическими доказательствами на экране: каждый аккаунт без домашнего каталога воссоздаётся из скелетного шаблона с правильным владельцем или восстанавливается из доказанного источника резервной копии (снимка /home или точки отмены отката), если он существует. Ничего не создаётся и не копируется, пока вы не подтвердите изменение; откат Boot Bitch, доказанный как причина, ведёт к откату /home вместо слепого воссоздания.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Полный план ремонта: недоступен</translation>
@@ -16890,9 +16903,8 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation>Скачать Num Lock</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Пройдите восстановление отсутствующих домашних каталогов с криминалистическими доказательствами на экране: каждый аккаунт без домашнего каталога воссоздаётся из скелетного шаблона с правильным владельцем или восстанавливается из доказанного источника резервной копии (снимка /home или точки отмены отката), если он существует. Ничего не создаётся и не копируется, пока вы не подтвердите точное изменение; откат Boot Bitch, доказанный как причина, ведёт к откату /home вместо слепого воссоздания.</translation>
+        <translation type="vanished">Пройдите восстановление отсутствующих домашних каталогов с криминалистическими доказательствами на экране: каждый аккаунт без домашнего каталога воссоздаётся из скелетного шаблона с правильным владельцем или восстанавливается из доказанного источника резервной копии (снимка /home или точки отмены отката), если он существует. Ничего не создаётся и не копируется, пока вы не подтвердите точное изменение; откат Boot Bitch, доказанный как причина, ведёт к откату /home вместо слепого воссоздания.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

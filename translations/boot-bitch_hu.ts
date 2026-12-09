@@ -7928,9 +7928,8 @@ Nézd át a naplót.</translation>
         <translation>- a tervet az Ön kérésére leállították; azok a szakaszok, amelyek a megállás előtti változásokat jelentették, továbbra is érvényben maradnak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Járjon végig egy bizonyítékvezérelt munkamenetet a grafikus bejelentkezés javításához: állítsa vissza az alapértelmezett bejelentkezéskezelőt (a telepített csomagok bizonyítékaiból levezetve, soha nem beégetett térkép), vagy váltson másik kezelőre a váltást megnevező megerősítés mögött, minden lépés itt újra ellenőrzésre kerül. Ha a rendszerindítás lemezfeloldási felszólítást vár, a konzol-útvonal is javításra kerül, hogy a felszólítás látható maradjon; a segéd soha nem indít maga grafikus munkamenetet.</translation>
+        <translation type="vanished">Járjon végig egy bizonyítékvezérelt munkamenetet a grafikus bejelentkezés javításához: állítsa vissza az alapértelmezett bejelentkezéskezelőt (a telepített csomagok bizonyítékaiból levezetve, soha nem beégetett térkép), vagy váltson másik kezelőre a váltást megnevező megerősítés mögött, minden lépés itt újra ellenőrzésre kerül. Ha a rendszerindítás lemezfeloldási felszólítást vár, a konzol-útvonal is javításra kerül, hogy a felszólítás látható maradjon; a segéd soha nem indít maga grafikus munkamenetet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Kiszerelés: %1
         <translation>Újjáépítjük az Out-of-fa kernel modulokat a futtató gazdatestbe vagy a kiválasztott javítórendszerbe telepített magmagmagokhoz az észlelt %1 konstrukciós rendszer segítségével. A segítő akkor utasítja el ezt a műveletet, ha az érzékelt konstrukciós rendszer nincs beépítve a kiválasztott rendszerbe.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Egyeztesse a gyökeret a rendszerindítási elemeivel részleges frissítés vagy pillanatkép-visszaállítás után: ellenőrizze a mapper/crypttab-ot, építse újra a telepített kernelek initramfs-képeit, javítsa a bootloader elérési útját és állítsa elő újra a konfigurációját, minden lépés itt újra ellenőrzésre kerül; a munkamenetben már lefutott EFI / UKI-javítás újra felhasználásra kerül, miközben a mapper/crypttab-ellenőrzés és az initramfs-egyeztetés tovább fut. A kernelek és a nem kapcsolódó rendszerindítási bejegyzések soha nem törlődnek.</translation>
+        <translation type="vanished">Egyeztesse a gyökeret a rendszerindítási elemeivel részleges frissítés vagy pillanatkép-visszaállítás után: ellenőrizze a mapper/crypttab-ot, építse újra a telepített kernelek initramfs-képeit, javítsa a bootloader elérési útját és állítsa elő újra a konfigurációját, minden lépés itt újra ellenőrzésre kerül; a munkamenetben már lefutott EFI / UKI-javítás újra felhasználásra kerül, miközben a mapper/crypttab-ellenőrzés és az initramfs-egyeztetés tovább fut. A kernelek és a nem kapcsolódó rendszerindítási bejegyzések soha nem törlődnek.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15989,6 +15987,21 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
         <translation>Nem elérhető</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Járjon végig egy bizonyítékvezérelt munkamenetet a grafikus bejelentkezés javításához: állítsa vissza az alapértelmezett bejelentkezéskezelőt (a telepített csomagok bizonyítékaiból levezetve, soha nem beégetett térkép), vagy váltson másik kezelőre a váltást megnevező megerősítés mögött, minden lépés itt újra ellenőrzésre kerül. A várt lemezfeloldási felszólítás megkapja a konzol-útvonal javítását, hogy látható maradjon; a segéd soha nem indít maga grafikus munkamenetet.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Egyeztesse a gyökeret a rendszerindítási elemeivel részleges frissítés vagy pillanatkép-visszaállítás után: ellenőrizze a mapper/crypttab-ot, építse újra a telepített kernelek initramfs-képeit, javítsa a bootloader elérési útját és állítsa elő újra a konfigurációját, minden lépés itt újra ellenőrzésre kerül; a munkamenetben már lefutott EFI / UKI-javítás újra felhasználásra kerül. A kernelek és a nem kapcsolódó rendszerindítási bejegyzések soha nem törlődnek.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Járja végig a hiányzó kezdőkönyvtárak javítását a képernyőn látható törvényszéki bizonyítékokkal: minden hiányzó kezdőkönyvtárú fiók újra létrejön a váztár sablonjából a megfelelő tulajdonjoggal, vagy egy bizonyított biztonsági forrásból (/home-pillanatkép vagy a visszavonási pont) áll helyre, ha létezik. Semmi sem jön létre vagy másolódik, amíg meg nem erősíti a változást; az okként bizonyított Boot Bitch-visszaállítás a /home visszaállításához vezet vak újralétrehozás helyett.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Teljes javítási terv: nem elérhető</translation>
@@ -16890,9 +16903,8 @@ Semmi sem változott, és az állott újraindító emlékeztető és a zászló 
         <translation>Num zárolás engedélyezése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Járja végig a hiányzó kezdőkönyvtárak javítását a képernyőn látható törvényszéki bizonyítékokkal: minden hiányzó kezdőkönyvtárú fiók újra létrejön a váztár sablonjából a megfelelő tulajdonjoggal, vagy egy bizonyított biztonsági forrásból (/home-pillanatkép vagy a visszavonási pont) áll helyre, ha létezik. Semmi sem jön létre vagy másolódik, amíg meg nem erősíti a pontos változást; az okként bizonyított Boot Bitch-visszaállítás a /home visszaállításához vezet vak újralétrehozás helyett.</translation>
+        <translation type="vanished">Járja végig a hiányzó kezdőkönyvtárak javítását a képernyőn látható törvényszéki bizonyítékokkal: minden hiányzó kezdőkönyvtárú fiók újra létrejön a váztár sablonjából a megfelelő tulajdonjoggal, vagy egy bizonyított biztonsági forrásból (/home-pillanatkép vagy a visszavonási pont) áll helyre, ha létezik. Semmi sem jön létre vagy másolódik, amíg meg nem erősíti a pontos változást; az okként bizonyított Boot Bitch-visszaállítás a /home visszaállításához vezet vak újralétrehozás helyett.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

@@ -7928,9 +7928,8 @@ Review the Logs for the outcome.</source>
         <translation>— 계획은 귀하의 요청에 중지되었습니다; 정지가 적용되기 전에 변경된 스테이지.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>증거 기반 세션으로 그래픽 로그인을 복구합니다: 기본 로그인 관리자를 복원하거나(설치된 패키지의 증거에서 파생, 하드코딩된 매핑 아님) 전환을 명시하는 확인 뒤에 다른 관리자로 전환하며, 각 단계는 여기에서 재검증됩니다. 부팅이 디스크 잠금 해제 프롬프트를 기대하면 콘솔 라우팅도 복구되어 프롬프트가 화면에 계속 표시되며, 도우미는 스스로 그래픽 세션을 시작하지 않습니다.</translation>
+        <translation type="vanished">증거 기반 세션으로 그래픽 로그인을 복구합니다: 기본 로그인 관리자를 복원하거나(설치된 패키지의 증거에서 파생, 하드코딩된 매핑 아님) 전환을 명시하는 확인 뒤에 다른 관리자로 전환하며, 각 단계는 여기에서 재검증됩니다. 부팅이 디스크 잠금 해제 프롬프트를 기대하면 콘솔 라우팅도 복구되어 프롬프트가 화면에 계속 표시되며, 도우미는 스스로 그래픽 세션을 시작하지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Package: %1
         <translation>검출된 %1 빌드 시스템을 사용하여 실행 호스트 또는 선택된 수리 시스템에 설치된 커널을 위한 out-of-tree 커널 모듈을 재구성합니다. 검색된 빌드 시스템이 선택된 시스템에 설치되지 않을 때 helper는 이 작업을 거부합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>부분 업데이트 또는 스냅샷 복원 후 루트를 해당 부팅 아티팩트와 재조정합니다: mapper/crypttab을 검증하고, 설치된 커널의 initramfs 이미지를 다시 빌드하고, 부트로더 경로를 복구하고 구성을 다시 생성하며, 각 단계는 여기에서 재검증됩니다. 이 세션에서 이미 실행된 EFI / UKI 복구는 재사용되며 mapper/crypttab 검증과 initramfs 조정은 계속 실행됩니다. 커널과 무관한 부팅 항목은 절대 삭제되지 않습니다.</translation>
+        <translation type="vanished">부분 업데이트 또는 스냅샷 복원 후 루트를 해당 부팅 아티팩트와 재조정합니다: mapper/crypttab을 검증하고, 설치된 커널의 initramfs 이미지를 다시 빌드하고, 부트로더 경로를 복구하고 구성을 다시 생성하며, 각 단계는 여기에서 재검증됩니다. 이 세션에서 이미 실행된 EFI / UKI 복구는 재사용되며 mapper/crypttab 검증과 initramfs 조정은 계속 실행됩니다. 커널과 무관한 부팅 항목은 절대 삭제되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15989,6 +15987,21 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>이용안내</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>증거 기반 세션으로 그래픽 로그인을 복구합니다: 기본 로그인 관리자를 복원하거나(설치된 패키지의 증거에서 파생, 하드코딩된 매핑 아님) 전환을 명시하는 확인 뒤에 다른 관리자로 전환하며, 각 단계는 여기에서 재검증됩니다. 예상되는 디스크 잠금 해제 프롬프트는 콘솔 라우팅이 복구되어 화면에 계속 표시되며, 도우미는 스스로 그래픽 세션을 시작하지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>부분 업데이트 또는 스냅샷 복원 후 루트를 해당 부팅 아티팩트와 재조정합니다: mapper/crypttab을 검증하고, 설치된 커널의 initramfs 이미지를 다시 빌드하고, 부트로더 경로를 복구하고 구성을 다시 생성하며, 각 단계는 여기에서 재검증됩니다. 이 세션에서 이미 실행된 EFI / UKI 복구는 재사용됩니다. 커널과 무관한 부팅 항목은 절대 삭제되지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>화면의 포렌식 증거와 함께 누락된 홈 복구를 진행합니다: 홈 디렉터리가 없는 각 계정은 올바른 소유권으로 스켈레톤 템플릿에서 다시 생성되거나, 입증된 백업 소스(홈 스냅샷 또는 롤백 실행 취소 지점)가 있을 때 그곳에서 복구됩니다. 변경을 확인하기 전에는 아무것도 생성되거나 복사되지 않으며, 원인으로 입증된 Boot Bitch 롤백은 무분별한 재생성 대신 홈 롤백으로 이어집니다.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>가득 차있는 수리 계획: unavailable</translation>
@@ -16890,9 +16903,8 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation>Enable Num 자물쇠</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>화면의 포렌식 증거와 함께 누락된 홈 복구를 진행합니다: 홈 디렉터리가 없는 각 계정은 올바른 소유권으로 스켈레톤 템플릿에서 다시 생성되거나, 입증된 백업 소스(홈 스냅샷 또는 롤백 실행 취소 지점)가 있을 때 그곳에서 복구됩니다. 정확한 변경을 확인하기 전에는 아무것도 생성되거나 복사되지 않으며, 원인으로 입증된 Boot Bitch 롤백은 무분별한 재생성 대신 홈 롤백으로 이어집니다.</translation>
+        <translation type="vanished">화면의 포렌식 증거와 함께 누락된 홈 복구를 진행합니다: 홈 디렉터리가 없는 각 계정은 올바른 소유권으로 스켈레톤 템플릿에서 다시 생성되거나, 입증된 백업 소스(홈 스냅샷 또는 롤백 실행 취소 지점)가 있을 때 그곳에서 복구됩니다. 정확한 변경을 확인하기 전에는 아무것도 생성되거나 복사되지 않으며, 원인으로 입증된 Boot Bitch 롤백은 무분별한 재생성 대신 홈 롤백으로 이어집니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

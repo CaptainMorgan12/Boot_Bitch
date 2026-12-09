@@ -7928,9 +7928,8 @@ Projděte záznamy o výsledku.</translation>
         <translation>- plán byl na vaši žádost zastaven; fáze, které ohlásily změny před zastavením zůstávají v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Projděte relaci řízenou důkazy pro opravu grafického přihlášení: obnovte výchozího správce přihlášení (odvozeného z důkazů nainstalovaných balíčků, nikdy pevně zakódovanou mapu) nebo přepněte na jiného správce za potvrzením, které přepnutí pojmenuje, každý krok je zde znovu ověřen. Pokud zavádění očekává výzvu k odemknutí disku, opraví se směrování konzoly, aby výzva zůstala viditelná; pomocník nikdy sám nespouští grafickou relaci.</translation>
+        <translation type="vanished">Projděte relaci řízenou důkazy pro opravu grafického přihlášení: obnovte výchozího správce přihlášení (odvozeného z důkazů nainstalovaných balíčků, nikdy pevně zakódovanou mapu) nebo přepněte na jiného správce za potvrzením, které přepnutí pojmenuje, každý krok je zde znovu ověřen. Pokud zavádění očekává výzvu k odemknutí disku, opraví se směrování konzoly, aby výzva zůstala viditelná; pomocník nikdy sám nespouští grafickou relaci.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Balení: %1
         <translation>Obnovit out-of-tree kernelové moduly pro jádra instalovaná v provozovaném hostitelském nebo zvoleném opravárenském systému pomocí detekovaného systému %1. Pomocník tuto akci odmítá, pokud není do vybraného systému nainstalován detekovaný building systém.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Sladte root s jeho zaváděcími artefakty po částečné aktualizaci nebo obnově snímku: ověřte mapper/crypttab, znovu sestavte initramfs obrazy nainstalovaných jader, opravte cestu zavaděče a znovu vygenerujte jeho konfiguraci, každý krok je zde znovu ověřen; oprava EFI / UKI již provedená v této relaci se znovu použije, zatímco ověřování mapper/crypttab a sladění initramfs stále běží. Jádra a nesouvisející zaváděcí položky se nikdy nemažou.</translation>
+        <translation type="vanished">Sladte root s jeho zaváděcími artefakty po částečné aktualizaci nebo obnově snímku: ověřte mapper/crypttab, znovu sestavte initramfs obrazy nainstalovaných jader, opravte cestu zavaděče a znovu vygenerujte jeho konfiguraci, každý krok je zde znovu ověřen; oprava EFI / UKI již provedená v této relaci se znovu použije, zatímco ověřování mapper/crypttab a sladění initramfs stále běží. Jádra a nesouvisející zaváděcí položky se nikdy nemažou.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15992,6 +15990,21 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>Nedostupné</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Projděte relaci řízenou důkazy pro opravu grafického přihlášení: obnovte výchozího správce přihlášení (odvozeného z důkazů nainstalovaných balíčků, nikdy pevně zakódovanou mapu) nebo přepněte na jiného správce za potvrzením, které přepnutí pojmenuje, každý krok je zde znovu ověřen. Očekávaná výzva k odemknutí disku dostane opravené směrování konzoly, aby zůstala viditelná; pomocník nikdy sám nespouští grafickou relaci.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Sladte root s jeho zaváděcími artefakty po částečné aktualizaci nebo obnově snímku: ověřte mapper/crypttab, znovu sestavte initramfs obrazy nainstalovaných jader, opravte cestu zavaděče a znovu vygenerujte jeho konfiguraci, každý krok je zde znovu ověřen; oprava EFI / UKI již provedená v této relaci se znovu použije. Jádra a nesouvisející zaváděcí položky se nikdy nemažou.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Projděte opravu chybějících domovských adresářů s forenzními důkazy na obrazovce: každý účet bez domovského adresáře se znovu vytvoří ze šablony kostry se správným vlastnictvím, nebo se obnoví z prokázané zálohy (snímku /home nebo bodu vrácení), pokud existuje. Nic se nevytvoří ani nezkopíruje, dokud nepotvrdíte změnu; rollback Boot Bitch prokázaný jako příčina směřuje k vrácení /home místo slepého znovuvytvoření.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Kompletní plán oprav: není k dispozici</translation>
@@ -16888,9 +16901,8 @@ Nic se nezměnilo a zatuchlá připomínka a její prapor byly vyčištěny. Zko
         <translation>Povolit num zámek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Projděte opravu chybějících domovských adresářů s forenzními důkazy na obrazovce: každý účet bez domovského adresáře se znovu vytvoří ze šablony kostry se správným vlastnictvím, nebo se obnoví z prokázané zálohy (snímku /home nebo bodu vrácení), pokud existuje. Nic se nevytvoří ani nezkopíruje, dokud nepotvrdíte přesnou změnu; rollback Boot Bitch prokázaný jako příčina směřuje k vrácení /home místo slepého znovuvytvoření.</translation>
+        <translation type="vanished">Projděte opravu chybějících domovských adresářů s forenzními důkazy na obrazovce: každý účet bez domovského adresáře se znovu vytvoří ze šablony kostry se správným vlastnictvím, nebo se obnoví z prokázané zálohy (snímku /home nebo bodu vrácení), pokud existuje. Nic se nevytvoří ani nezkopíruje, dokud nepotvrdíte přesnou změnu; rollback Boot Bitch prokázaný jako příčina směřuje k vrácení /home místo slepého znovuvytvoření.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>

@@ -7928,9 +7928,8 @@ Review the Logs for the outcome.</source>
         <translation>— το σχέδιο σταμάτησε κατόπιν αιτήσεως σας· τα στάδια που ανέφεραν αλλαγές πριν από τη διακοπή εξακολουθούν να εφαρμόζονται.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37310"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. If the boot expects a disk-unlock prompt, its console routing is repaired so the prompt stays visible; the helper never starts a graphical session.</source>
-        <translation>Περπατήστε μια συνεδρία καθοδηγούμενη από στοιχεία για την επισκευή της γραφικής σύνδεσης: επαναφέρετε τον προεπιλεγμένο διαχειριστή σύνδεσης (προερχόμενο από τα στοιχεία των εγκατεστημένων πακέτων, ποτέ έναν σκληρά κωδικοποιημένο χάρτη) ή μεταβείτε σε άλλον διαχειριστή πίσω από επιβεβαίωση που ονομάζει την αλλαγή, κάθε βήμα επανελέγχεται εδώ. Αν η εκκίνηση περιμένει προτροπή ξεκλειδώματος δίσκου, η δρομολόγηση κονσόλας επισκευάζεται ώστε η προτροπή να παραμένει ορατή· ο βοηθός δεν ξεκινά ποτέ ο ίδιος γραφική συνεδρία.</translation>
+        <translation type="vanished">Περπατήστε μια συνεδρία καθοδηγούμενη από στοιχεία για την επισκευή της γραφικής σύνδεσης: επαναφέρετε τον προεπιλεγμένο διαχειριστή σύνδεσης (προερχόμενο από τα στοιχεία των εγκατεστημένων πακέτων, ποτέ έναν σκληρά κωδικοποιημένο χάρτη) ή μεταβείτε σε άλλον διαχειριστή πίσω από επιβεβαίωση που ονομάζει την αλλαγή, κάθε βήμα επανελέγχεται εδώ. Αν η εκκίνηση περιμένει προτροπή ξεκλειδώματος δίσκου, η δρομολόγηση κονσόλας επισκευάζεται ώστε η προτροπή να παραμένει ορατή· ο βοηθός δεν ξεκινά ποτέ ο ίδιος γραφική συνεδρία.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37314"/>
@@ -9356,9 +9355,8 @@ Package: %1
         <translation>Επανακατασκευή εκτός δέντρου συστοιχιών πυρήνα για πυρήνες εγκατεπροετοιμασμένους στον τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής χρησιμοποιώντας το ανιχνευμένο σύστημα κατασκευής %1. Ο βοηθός αρνείται αυτή την ενέργεια όταν το ανιχνευμένο σύστημα κατασκευής δεν είναι εγκατεπροετοιμασμένο στο επιλεγμένο σύστημα.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37435"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused while mapper/crypttab validation and initramfs reconciliation still run. Kernels and unrelated boot entries are never deleted.</source>
-        <translation>Συμφιλιώστε τη ρίζα με τα τεχνουργήματα εκκίνησής της μετά από μερική ενημέρωση ή αποκατάσταση στιγμιότυπου: επικυρώστε το mapper/crypttab, ξαναχτίστε τις εικόνες initramfs των εγκατεστημένων πυρήνων, επιδιορθώστε τη διαδρομή του φορτωτή εκκίνησης και αναγεννήστε τη ρύθμισή του, κάθε βήμα επανελέγχεται εδώ· μια επισκευή EFI / UKI που έχει ήδη εκτελεστεί σε αυτήν τη συνεδρία επαναχρησιμοποιείται ενώ η επικύρωση mapper/crypttab και η συμφιλίωση initramfs συνεχίζονται. Οι πυρήνες και οι άσχετες καταχωρήσεις εκκίνησης δεν διαγράφονται ποτέ.</translation>
+        <translation type="vanished">Συμφιλιώστε τη ρίζα με τα τεχνουργήματα εκκίνησής της μετά από μερική ενημέρωση ή αποκατάσταση στιγμιότυπου: επικυρώστε το mapper/crypttab, ξαναχτίστε τις εικόνες initramfs των εγκατεστημένων πυρήνων, επιδιορθώστε τη διαδρομή του φορτωτή εκκίνησης και αναγεννήστε τη ρύθμισή του, κάθε βήμα επανελέγχεται εδώ· μια επισκευή EFI / UKI που έχει ήδη εκτελεστεί σε αυτήν τη συνεδρία επαναχρησιμοποιείται ενώ η επικύρωση mapper/crypttab και η συμφιλίωση initramfs συνεχίζονται. Οι πυρήνες και οι άσχετες καταχωρήσεις εκκίνησης δεν διαγράφονται ποτέ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -15994,6 +15992,21 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>Μη διαθέσιμο</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="37310"/>
+        <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
+        <translation>Περπατήστε μια συνεδρία καθοδηγούμενη από στοιχεία για την επισκευή της γραφικής σύνδεσης: επαναφέρετε τον προεπιλεγμένο διαχειριστή σύνδεσης (προερχόμενο από τα στοιχεία των εγκατεστημένων πακέτων, ποτέ έναν σκληρά κωδικοποιημένο χάρτη) ή μεταβείτε σε άλλον διαχειριστή πίσω από επιβεβαίωση που ονομάζει την αλλαγή, κάθε βήμα επανελέγχεται εδώ. Μια αναμενόμενη προτροπή ξεκλειδώματος δίσκου παίρνει τη δρομολόγηση κονσόλας επισκευασμένη ώστε να παραμένει ορατή· ο βοηθός δεν ξεκινά ποτέ ο ίδιος γραφική συνεδρία.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37435"/>
+        <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Συμφιλιώστε τη ρίζα με τα τεχνουργήματα εκκίνησής της μετά από μερική ενημέρωση ή αποκατάσταση στιγμιότυπου: επικυρώστε το mapper/crypttab, ξαναχτίστε τις εικόνες initramfs των εγκατεστημένων πυρήνων, επιδιορθώστε τη διαδρομή του φορτωτή εκκίνησης και αναγεννήστε τη ρύθμισή του, κάθε βήμα επανελέγχεται εδώ· μια επισκευή EFI / UKI που έχει ήδη εκτελεστεί σε αυτήν τη συνεδρία επαναχρησιμοποιείται. Οι πυρήνες και οι άσχετες καταχωρήσεις εκκίνησης δεν διαγράφονται ποτέ.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="37463"/>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Περπατήστε την επισκευή αγνοουμένων αρχικών καταλόγων με τα ιατροδικαστικά στοιχεία στην οθόνη: κάθε λογαριασμός του οποίου ο αρχικός κατάλογος λείπει αναδημιουργείται από το σκελετικό πρότυπο με σωστή ιδιοκτησία ή ανακτάται από αποδεδειγμένη πηγή αντιγράφου ασφαλείας (στιγμιότυπο /home ή το σημείο αναίρεσης) όταν υπάρχει. Τίποτα δεν δημιουργείται ούτε αντιγράφεται μέχρι να επιβεβαιώσετε την αλλαγή· μια επαναφορά Boot Bitch που αποδεικνύεται ως αιτία οδηγεί στην επαναφορά /home αντί για τυφλή αναδημιουργία.</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Πλήρες σχέδιο επισκευής: μη διαθέσιμο</translation>
@@ -16890,9 +16903,8 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation>Ενεργοποίηση κλειδώματος Num</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37463"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Περπατήστε την επισκευή αγνοουμένων αρχικών καταλόγων με τα ιατροδικαστικά στοιχεία στην οθόνη: κάθε λογαριασμός του οποίου ο αρχικός κατάλογος λείπει αναδημιουργείται από το σκελετικό πρότυπο με σωστή ιδιοκτησία ή ανακτάται από αποδεδειγμένη πηγή αντιγράφου ασφαλείας (στιγμιότυπο /home ή το σημείο αναίρεσης) όταν υπάρχει. Τίποτα δεν δημιουργείται ούτε αντιγράφεται μέχρι να επιβεβαιώσετε την ακριβή αλλαγή· μια επαναφορά Boot Bitch που αποδεικνύεται ως αιτία οδηγεί στην επαναφορά /home αντί για τυφλή αναδημιουργία.</translation>
+        <translation type="vanished">Περπατήστε την επισκευή αγνοουμένων αρχικών καταλόγων με τα ιατροδικαστικά στοιχεία στην οθόνη: κάθε λογαριασμός του οποίου ο αρχικός κατάλογος λείπει αναδημιουργείται από το σκελετικό πρότυπο με σωστή ιδιοκτησία ή ανακτάται από αποδεδειγμένη πηγή αντιγράφου ασφαλείας (στιγμιότυπο /home ή το σημείο αναίρεσης) όταν υπάρχει. Τίποτα δεν δημιουργείται ούτε αντιγράφεται μέχρι να επιβεβαιώσετε την ακριβή αλλαγή· μια επαναφορά Boot Bitch που αποδεικνύεται ως αιτία οδηγεί στην επαναφορά /home αντί για τυφλή αναδημιουργία.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38742"/>
