@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Dodano ścieżkę folderu systemowego do naprawy\ xE2\ x86\ x92 Lista przygotowania hosta: %1. Nie było kopii.</translation>
+        <translation>Dodano ścieżkę folderu systemowego do naprawy → Lista przygotowania hosta: %1. Nie było kopii.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Niedostępne: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Dodano ścieżkę folderu systemowego do naprawy\ xE2\ x86\ x92 Lista przygotowania hosta: %1. Nie było kopii.</translation>
+        <translation>Dodano ścieżkę folderu systemowego do naprawy → Lista przygotowania hosta: %1. Nie było kopii.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -3735,19 +3735,19 @@ Pomocnik utrzymuje swoje loty przedterminowe; komenda jest przekazywana jako jed
     </message>
     <message>
         <source>Stage</source>
-        <translation>Etap</translation>
+        <translation>Przygotuj</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Staw co najmniej jedno źródło i najpierw podaj ścieżkę docelową.</translation>
+        <translation>Przygotuj co najmniej jedno źródło i najpierw podaj ścieżkę docelową.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Ustawić hosta\ xE2\ x86\ x92 Miejsce naprawy: %1. Nie było kopii.</translation>
+        <translation>Ustawić hosta → Miejsce naprawy: %1. Nie było kopii.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Naprawa pozycji\ xE2\ x86\ x92 Miejsce przeznaczenia: %1. Nie było kopii.</translation>
+        <translation>Naprawa pozycji → Miejsce przeznaczenia: %1. Nie było kopii.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

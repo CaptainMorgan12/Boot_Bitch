@@ -3735,19 +3735,19 @@ helper runtime preflights tutuyor; komut bir argüman olarak geçti ve hiçbir z
     </message>
     <message>
         <source>Stage</source>
-        <translation>Aşama Aşama Aşama</translation>
+        <translation>Hazırla</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Aşama en az bir kaynak ve ilk önce bir varış yolu adı.</translation>
+        <translation>Hazırla en az bir kaynak ve ilk önce bir varış yolu adı.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Hazırlanmış Host \xE2\x86\x92 Onarım hedefi: %1. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>Hazırlanmış Ev sahibi \xE2\x86\x92 Onarım hedefi: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Hazırlanmış Onarım \xE2\x86\x92 Host destinasyon: %1. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>Hazırlanmış Onarım \xE2\x86\x92 Ev sahibi destinasyon: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

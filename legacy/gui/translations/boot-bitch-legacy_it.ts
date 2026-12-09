@@ -3735,11 +3735,11 @@ L&apos;aiutante mantiene i suoi preflight runtime; il comando viene passato come
     </message>
     <message>
         <source>Stage</source>
-        <translation>Fase</translation>
+        <translation>Predisponi</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Fase almeno una fonte e nominare un percorso di destinazione prima.</translation>
+        <translation>Predisponi almeno una fonte e nominare un percorso di destinazione prima.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>

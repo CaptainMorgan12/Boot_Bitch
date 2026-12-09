@@ -3735,15 +3735,15 @@ Hjelperen holder sin kjøringstid preflights; kommandoen blir passert som ett ar
     </message>
     <message>
         <source>Stage</source>
-        <translation>Stage</translation>
+        <translation>Klargjør</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Trinn minst én kilde og navngi en målvei først.</translation>
+        <translation>Klargjør minst én kilde og navngi en målvei først.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Klargjort Host \xE2\x86\x92 Reparasjonsmål: %1. Ingen kopi skjedde.</translation>
+        <translation>Klargjort Vært \xE2\x86\x92 Reparasjonsmål: %1. Ingen kopi skjedde.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>

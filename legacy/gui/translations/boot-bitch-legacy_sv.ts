@@ -3735,19 +3735,19 @@ Hjälparen håller sina runtime preflights; kommandot överförs som ett argumen
     </message>
     <message>
         <source>Stage</source>
-        <translation>Stage</translation>
+        <translation>Förbered</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Steg minst en källa och namnge en destinationsväg först.</translation>
+        <translation>Förbered minst en källa och namnge en destinationsväg först.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Förberedd Host \xE2\x86\x92 Reparationsdestination: %1. Ingen kopia inträffade.</translation>
+        <translation>Förberedd Värd \xE2\x86\x92 Reparationsdestination: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Förberedd Repair \xE2\x86\x92 Värd destination: %1. Ingen kopia inträffade.</translation>
+        <translation>Förberedd Reparation \xE2\x86\x92 Värd destination: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

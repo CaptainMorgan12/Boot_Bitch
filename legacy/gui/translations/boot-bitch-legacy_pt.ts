@@ -3735,11 +3735,11 @@ O ajudante mantém seus pré-voos em tempo de execução; o comando é passado c
     </message>
     <message>
         <source>Stage</source>
-        <translation>Etapa</translation>
+        <translation>Preparar</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Stage pelo menos uma fonte e nomeie um caminho de destino primeiro.</translation>
+        <translation>Preparar pelo menos uma fonte e nomeie um caminho de destino primeiro.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>

@@ -3735,7 +3735,7 @@ El ayudante mantiene sus preluz de tiempo de ejecución; el comando se transmite
     </message>
     <message>
         <source>Stage</source>
-        <translation>Etapa</translation>
+        <translation>Preparar</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>

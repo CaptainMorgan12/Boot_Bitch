@@ -3735,7 +3735,7 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Stage</source>
-        <translation>этап</translation>
+        <translation>Подготовить</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>

@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Přidána oprava-systémová cesta ke složce opravy\ xE2\ x86\ x92 Seznam přípravy: %1. Žádná kopie.</translation>
+        <translation>Přidána oprava-systémová cesta ke složce opravy → Seznam přípravy: %1. Žádná kopie.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Nedostupný: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Přidána oprava-systémová cesta ke složce opravy\ xE2\ x86\ x92 Seznam přípravy: %1. Žádná kopie.</translation>
+        <translation>Přidána oprava-systémová cesta ke složce opravy → Seznam přípravy: %1. Žádná kopie.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -3735,19 +3735,19 @@ Pomocník udržuje své runtime předlety; příkaz je předán jako jeden argum
     </message>
     <message>
         <source>Stage</source>
-        <translation>Fáze</translation>
+        <translation>Připravit</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Fáze nejméně jeden zdroj a pojmenovat cílovou cestu jako první.</translation>
+        <translation>Připravit nejméně jeden zdroj a pojmenovat cílovou cestu jako první.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Připravený hostitel\ xE2\ x86\ x92 Místo určení opravy: %1. Žádná kopie.</translation>
+        <translation>Připravený hostitel → Místo určení opravy: %1. Žádná kopie.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Připravená oprava\ xE2\ x86\ x92 Místo určení hostitele: %1. Žádná kopie.</translation>
+        <translation>Připravená oprava → Místo určení hostitele: %1. Žádná kopie.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

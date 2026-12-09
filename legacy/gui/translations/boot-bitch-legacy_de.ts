@@ -3735,7 +3735,7 @@ Der Helfer behÃ¤lt seine Laufzeit-Preflights; der Befehl wird als ein Argument Ã
     </message>
     <message>
         <source>Stage</source>
-        <translation>Phase</translation>
+        <translation>Bereitstellen</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>

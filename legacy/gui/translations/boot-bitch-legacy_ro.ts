@@ -3735,15 +3735,15 @@ Ajutorul își păstrează pre-zborurile; comanda este transmisă ca un argument
     </message>
     <message>
         <source>Stage</source>
-        <translation>Etapa</translation>
+        <translation>Pregătește</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Etapa cel puțin o sursă și numele o cale de destinație mai întâi.</translation>
+        <translation>Pregătește cel puțin o sursă și numele o cale de destinație mai întâi.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Host pregătit \xE2\x86\x92 Destinație de reparații: %1. Nu a avut loc nici o copie.</translation>
+        <translation>Gazdă pregătită \xE2\x86\x92 Destinație de reparații: %1. Nu a avut loc nici o copie.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>

@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Додано шлях відремонтованої системи до ремонту \xE2 \x86 \x92 Список підготовки: %1. Не знайдено копіювання.</translation>
+        <translation>Додано шлях відремонтованої системи до ремонту → Список підготовки: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Додано шлях відремонтованої системи до ремонту \xE2 \x86 \x92 Список підготовки: %1. Не знайдено копіювання.</translation>
+        <translation>Додано шлях відремонтованої системи до ремонту → Список підготовки: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -3735,11 +3735,11 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Stage</source>
-        <translation>Етапи</translation>
+        <translation>Підготувати</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Етап принаймні один джерело і ім&apos;я пункту призначення першим.</translation>
+        <translation>Підготувати принаймні один джерело і ім&apos;я пункту призначення першим.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>

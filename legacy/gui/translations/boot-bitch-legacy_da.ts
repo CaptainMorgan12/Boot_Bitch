@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tilføjet repaired- system mappe sti til Reparer\ xE2\ x86\ x92 Værts klargøringsliste: %1. Der er ingen kopi.</translation>
+        <translation>Tilføjet repaired- system mappe sti til Reparer → Værts klargøringsliste: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Utilgængelig: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tilføjet repaired- system mappe sti til Reparer\ xE2\ x86\ x92 Værts klargøringsliste: %1. Der er ingen kopi.</translation>
+        <translation>Tilføjet repaired- system mappe sti til Reparer → Værts klargøringsliste: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -3735,19 +3735,19 @@ Hjælpen holder sine runtime forflyvninger; kommandoen er bestået som et argume
     </message>
     <message>
         <source>Stage</source>
-        <translation>Fase</translation>
+        <translation>Klargør</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Trin mindst én kilde og navngive en destination sti først.</translation>
+        <translation>Klargør mindst én kilde og navngive en destination sti først.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Klargjort vært\ xE2\ x86\ x92 Reparation destination: %1. Der er ingen kopi.</translation>
+        <translation>Klargjort vært → Reparation destination: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Klargjort reparation\ xE2\ x86\ x92 Værtsdestination: %1. Der er ingen kopi.</translation>
+        <translation>Klargjort reparation → Værtsdestination: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

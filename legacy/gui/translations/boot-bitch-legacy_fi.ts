@@ -3735,11 +3735,11 @@ Auttaja pitää ajoaikansa ennen lentoa; komentoa käytetään yhtenä argumentt
     </message>
     <message>
         <source>Stage</source>
-        <translation>Vaihe</translation>
+        <translation>Valmistele</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Vaihe vähintään yksi lähde ja nimetä kohde polku ensin.</translation>
+        <translation>Valmistele vähintään yksi lähde ja nimetä kohde polku ensin.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>

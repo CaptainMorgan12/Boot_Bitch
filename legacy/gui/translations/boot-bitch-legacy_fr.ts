@@ -3735,11 +3735,11 @@ L&apos;aide garde ses prévols d&apos;exécution; la commande est passée comme 
     </message>
     <message>
         <source>Stage</source>
-        <translation>Étape</translation>
+        <translation>Préparer</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Étape au moins une source et nommer un chemin de destination d&apos;abord.</translation>
+        <translation>Préparer au moins une source et nommer un chemin de destination d&apos;abord.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>

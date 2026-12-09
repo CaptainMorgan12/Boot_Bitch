@@ -3735,11 +3735,11 @@ De helper houdt zijn runtime preflights; het commando wordt doorgegeven als éé
     </message>
     <message>
         <source>Stage</source>
-        <translation>Fase</translation>
+        <translation>Klaarzetten</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Stage ten minste één bron en noem eerst een bestemmingspad.</translation>
+        <translation>Klaarzetten ten minste één bron en noem eerst een bestemmingspad.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
