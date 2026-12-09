@@ -7949,12 +7949,12 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="37376"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
-        <translation>Erkanntes Backend GDM (Fedora-Benennung): Konfiguration in /etc/gdm/custom.conf.</translation>
+        <translation>Konfiguration: /etc/gdm/custom.conf.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37379"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
-        <translation>Erkanntes Backend GDM3: Konfiguration in /etc/gdm3/daemon.conf.</translation>
+        <translation>Konfig.: /etc/gdm3/daemon.conf.</translation>
     </message>
     <message>
         <source>On OpenRC, the default runlevel symlink is restored without starting the manager.</source>
