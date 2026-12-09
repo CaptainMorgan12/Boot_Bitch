@@ -4425,7 +4425,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Bereitstellungsstatus: Die laufende %1-Root wird erneut als %2 erhalten und die frühere Staging-Root wird beiseite geschoben (sie bleibt auf der Platte, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt).</translation>
+        <translation>Bereitstellungsstatus: Die laufende %1-Root wird erneut als %2 erhalten und die frühere Staging-Root wird beiseite geschoben (sie bleibt auf dem Laufwerk, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt).</translation>
     </message>
     <message>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
@@ -4518,7 +4518,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARNUNG: Der /home-Tausch konnte während des Zurücksetzens nicht wiederhergestellt werden; der erhaltene /home-Rücksetzpunkt %1 bleibt auf der Platte und /home bleibt getauscht. Der erhaltene Rücksetzpunkt hält das ursprüngliche /home wiederherstellbar.</translation>
+        <translation>WARNUNG: Der /home-Tausch konnte während des Zurücksetzens nicht wiederhergestellt werden; der erhaltene /home-Rücksetzpunkt %1 bleibt auf dem Laufwerk und /home bleibt getauscht. Der erhaltene Rücksetzpunkt hält das ursprüngliche /home wiederherstellbar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -12046,7 +12046,7 @@ Keine Snapshot-oder Zieldatei wurde geändert.</translation>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation type="vanished">Erneutes Zurückrollen erhält die aktuell laufende Root als neues @rollback-before-*-Backup und ersetzt den bereitgestellten Snapshot. Die frühere Staging-Root bleibt auf der Platte, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt.
+        <translation type="vanished">Erneutes Zurückrollen erhält die aktuell laufende Root als neues @rollback-before-*-Backup und ersetzt den bereitgestellten Snapshot. Die frühere Staging-Root bleibt auf dem Laufwerk, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt.
 
 Fahren Sie nur fort, wenn Sie das bereitgestellte Rollback ersetzen möchten.</translation>
     </message>
@@ -13846,7 +13846,7 @@ Der Host startet erst nach dieser separaten Bestätigung neu.</translation>
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
         <translation type="vanished">Das bereitgestellte Running-Host-Rollback wurde zurückgesetzt.
 
-Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt und ihr Boot-Stack hat den Abgleich bestanden; der nächste Neustart startet die ORIGINAL-Root. Die bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Namen auf der Platte.</translation>
+Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt und ihr Boot-Stack hat den Abgleich bestanden; der nächste Neustart startet die ORIGINAL-Root. Die bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Namen auf dem Laufwerk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
@@ -13931,7 +13931,7 @@ Die Helfer-Ausgabe enthält HOST_ROLLBACK_CANCEL_RECOVERY und alle KRITISCH-Zeil
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
         <translation>Das bereitgestellte Reparaturziel-Rollback wurde zurückgesetzt.
 
-Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt und ihr Boot-Stack hat den Abgleich bestanden; das Reparaturziel startet beim nächsten Boot die ORIGINAL-Root. Die bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Namen auf der Platte.</translation>
+Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt und ihr Boot-Stack hat den Abgleich bestanden; das Reparaturziel startet beim nächsten Boot die ORIGINAL-Root. Die bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Namen auf dem Laufwerk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25272"/>
@@ -15700,7 +15700,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
         <source>Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Erneutes Zurückrollen erhält das aktuell laufende %1-System als neues %2-Backup und ersetzt den bereitgestellten Snapshot. Das frühere bereitgestellte %1-System bleibt auf der Platte, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt.
+        <translation>Erneutes Zurückrollen erhält das aktuell laufende %1-System als neues %2-Backup und ersetzt den bereitgestellten Snapshot. Das frühere bereitgestellte %1-System bleibt auf dem Laufwerk, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt.
 
 Fahren Sie nur fort, wenn Sie das bereitgestellte Rollback ersetzen möchten.</translation>
     </message>
@@ -15728,7 +15728,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the running system is already the original root, so no reboot is required. The staged snapshot root stays on disk under a timestamped name.</source>
         <translation>Das bereitgestellte Running-Host-Rollback wurde zurückgesetzt: Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt, und ihr Boot-Stack hat die Abstimmung bestanden; das laufende System ist bereits die ursprüngliche Root, daher ist kein Neustart erforderlich.
 
-Der bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Namen auf der Platte.</translation>
+Der bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Namen auf dem Laufwerk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25437"/>
@@ -15743,7 +15743,7 @@ Der bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Namen auf 
 The preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name.</source>
         <translation>Das bereitgestellte /home-Rollback wurde zurückgesetzt.
 
-Das erhaltene Pre-Rollback-Home-Subvolume wurde als /home wiederhergestellt — das ursprüngliche /home ist sofort wiederhergestellt und kein Neustart ist erforderlich. Der bereitgestellte Home-Inhalt bleibt unter einem zeitgestempelten Namen auf der Platte.</translation>
+Das erhaltene Pre-Rollback-Home-Subvolume wurde als /home wiederhergestellt — das ursprüngliche /home ist sofort wiederhergestellt und kein Neustart ist erforderlich. Der bereitgestellte Home-Inhalt bleibt unter einem zeitgestempelten Namen auf dem Laufwerk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="30458"/>
@@ -17380,7 +17380,7 @@ Führen Sie btrfs check --repair auf:
     <message>
         <location filename="../src/MainWindow.cpp" line="4446"/>
         <source>Staged state: re-preserving the running %1 home as %2 and moving the earlier staged home aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Bereitgestellter Zustand: Das laufende %1-Home wird erneut als %2 erhalten und das frühere bereitgestellte Home beiseite verschoben (es bleibt auf der Platte, nicht mehr der aufgezeichnete Rücksetzpunkt).</translation>
+        <translation>Bereitgestellter Zustand: Das laufende %1-Home wird erneut als %2 erhalten und das frühere bereitgestellte Home beiseite verschoben (es bleibt auf dem Laufwerk, nicht mehr der aufgezeichnete Rücksetzpunkt).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4447"/>
@@ -17435,7 +17435,7 @@ Nutzen Sie Jetzt neu starten für den sofortigen Neustart oder Später, um weite
     </message>
     <message>
         <source>The staged running-host /home rollback was un-staged; leftover staging artifacts (an earlier undo point or the retained tombstone) remain on disk and are surfaced as a stale reminder — cancel again to clear it.</source>
-        <translation type="vanished">Das bereitgestellte Running-Host-/home-Rollback wurde zurückgesetzt; übrig gebliebene Bereitstellungsartefakte (ein früherer Rücksetzpunkt oder der behaltene Grabstein) bleiben auf der Platte und werden als veraltete Erinnerung angezeigt — brechen Sie erneut ab, um sie zu löschen.</translation>
+        <translation type="vanished">Das bereitgestellte Running-Host-/home-Rollback wurde zurückgesetzt; übrig gebliebene Bereitstellungsartefakte (ein früherer Rücksetzpunkt oder der behaltene Grabstein) bleiben auf dem Laufwerk und werden als veraltete Erinnerung angezeigt — brechen Sie erneut ab, um sie zu löschen.</translation>
     </message>
     <message>
         <source>The staged running-host /home rollback was un-staged; a further staged home state remains and stays pending the next reboot.</source>
