@@ -15712,7 +15712,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="25377"/>
         <source>The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das bereitgestellte Running-Host-/home-Rollback wurde zurückgesetzt: Das erhaltene Pre-Rollback-Home-Subvolume ist wieder das /home-Subvolume, und die laufende Sitzung bedient es weiterhin. Kein Neustart erforderlich; der Abbruch ist abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="30383"/>

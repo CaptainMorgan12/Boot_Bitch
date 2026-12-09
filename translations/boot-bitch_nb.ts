@@ -13077,7 +13077,7 @@ Hjelpeutgangen bærer HOST ROLLBACK CANCEL RECOVERY og alle KRITISKE linjer ordr
     <message>
         <location filename="../src/MainWindow.cpp" line="25377"/>
         <source>The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Den klargjorte host-/home-tilbakerullingen ble av-staget: det bevarte pre-rollback-/home-undervolumet er igjen /home-undervolumet, og den kjørende økten fortsetter å betjene det. Ingen omstart kreves; avbrytelsen er fullført.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27611"/>
