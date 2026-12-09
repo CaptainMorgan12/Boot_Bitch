@@ -741,6 +741,13 @@ private:
     // evidence reports a canonical running root (no -rollback-before- name) —
     // the staging was already reversed on disk and the record is stale.
     bool hostRebootRecordStaleAgainstEvidence() const;
+    // D7 (the home twin): true when the persisted home-rollback pending entry
+    // claims a staged home rollback but the cached running-host capability
+    // evidence reports a canonical running home (no -rollback-before- name in
+    // the helper's `running home` fact) — the home staging was already
+    // reversed on disk and the reminder is stale.  Missing or unresolvable
+    // evidence fails closed to the record's claim (never a false stale).
+    bool homeRebootRecordStaleAgainstEvidence() const;
     // The stale-reminder self-clear: when FRESH running-host capability
     // evidence proves the staged rollback already reversed (the helper's own
     // read-only running-root probe — the round-189 cross-check), the
@@ -1790,16 +1797,26 @@ private:
     void invalidateBootEntrySaveDiagnostics(bool isHost);
     // Round 188 (the success-marker timing fix): the host-rollback-cancel
     // completion — shared by the round-119/120 success terminal (fired at the
-    // DONE record while the terminal window stays open, gated on the
-    // transcript's HOST_ROLLBACK_CANCEL_RESULT=SUCCESS marker — a DECLINED /
-    // NOT_STAGED exit-0 outcome invalidates nothing) and the post-close
+    // DONE record while the terminal window stays open) and the post-close
     // completion (which skips when the terminal already handled it).  Applies
     // the round-187/187.1/187.2 scoped set (btrfs usage boot-evidence + the
-    // capability preamble) and schedules the coalesced regeneration at the
-    // success marker instead of waiting for the terminal close / the
-    // informational popup.
+    // capability preamble) and schedules the coalesced regeneration.  Every
+    // terminal outcome shape (SUCCESS / ALREADY_UNSTAGED / NOT_STAGED) runs
+    // the same completion (the user's alignment ruling); a proven-gone shape
+    // (changed=false) re-probes the same sections with the truthful wording
+    // instead of the modified-by-repair claim.
     void handleHostRollbackCancelTerminal(const QString &transcript);
-    void invalidateHostRollbackCancelDiagnostics();
+    void invalidateHostRollbackCancelDiagnostics(bool changed = true);
+    // The ONE shared staged-rollback-cancel completion — every outcome shape
+    // of every cancel family (running-host root, target root, running-host
+    // home, target home) runs the same work so the families cannot diverge:
+    // the terminal-latch consumption (the marker-time terminal already
+    // applied the invalidation when it fired), the family's own scoped
+    // invalidation (the proven-gone shapes re-probe the live evidence), ONLY
+    // that family's staged-reminder teardown, and the snapshot-controls
+    // recompute + the inventory reload.  changed=false carries the truthful
+    // re-probed wording for the ALREADY_UNSTAGED / NOT_STAGED shapes.
+    void finishRollbackCancelOutcome(bool hostScope, bool home, bool changed);
     // Round 222 (plan §1 item 16): the target-scoped staged-rollback Cancel
     // flow — the round-189 host cancel machinery extended to the target
     // scope.  The helper's in-window CONFIRM is the single confirmation (the
@@ -1816,12 +1833,13 @@ private:
     // completion for the HOME_ROLLBACK_CANCEL_RESULT markers.
     void setTargetHomeRollbackStaged(const QString &snapshotId);
     void clearTargetHomeRollbackStaged();
-    void setHostHomeRollbackStaged();
+    void setHostHomeRollbackStaged(const QString &snapshotId);
     void clearHostHomeRollbackStaged();
     void confirmAndCancelHostHomeRollback();
     void confirmAndCancelTargetHomeRollback();
     void handleHomeRollbackCancelTerminal(const QString &transcript);
-    void invalidateHomeRollbackCancelDiagnostics(bool hostScope);
+    void invalidateHomeRollbackCancelDiagnostics(bool hostScope,
+                                                 bool changed = true);
     // Round 188: the rollback-success scoped invalidation + regeneration
     // scheduling — the shared {btrfs, usage, boot-evidence} + capability
     // preamble set (the round-187.2 cancel rationale applies identically to
@@ -1829,12 +1847,17 @@ private:
     // migrates and the boot-stack reconcile re-generates the GRUB
     // configuration, while the running system keeps executing the same root).
     // hostScope selects the host/target stale-sections set; the regeneration
-    // reason is the existing "snapshot rollback completed".
-    void invalidateRollbackSuccessDiagnostics(bool hostScope);
+    // reason is the existing "snapshot rollback completed".  changed=false
+    // (the proven-gone cancel shapes) re-probes the same sections with the
+    // truthful wording.
+    void invalidateRollbackSuccessDiagnostics(bool hostScope, bool changed = true);
     // F5 B2 (P5): the home rollback's scoped invalidation (btrfs usage
     // capabilities); scheduleRegeneration carries the round-134 host
-    // no-auto-regen semantics.
-    void invalidateHomeRollbackSuccessDiagnostics(bool hostScope, bool scheduleRegeneration);
+    // no-auto-regen semantics.  changed=false re-probes with the truthful
+    // wording (the proven-gone home-cancel shapes).
+    void invalidateHomeRollbackSuccessDiagnostics(bool hostScope,
+                                                  bool scheduleRegeneration,
+                                                  bool changed = true);
     // Round 120 (ITEM 3): the capability-table Install completion — shared by
     // the success terminal (fired on BOTH verdicts via
     // terminalHookOnProvenNoOp) and the post-close completion (which skips
@@ -2460,6 +2483,11 @@ private:
     QString m_hostRebootSnapshotId;
     QString m_hostRebootRequiredAt;
     QString m_hostRebootBootId;
+    // D7 (the home banner number): the staged running-host /home rollback's
+    // source snapshot id — the host twin of m_hostRebootSnapshotId, persisted
+    // at staging time so the persistent home banner names the snapshot across
+    // application restarts (the root banner's numbered pattern).
+    QString m_hostHomeRollbackSnapshotId;
     // Round 189 (the robust cancel): the preserved undo-point NAME the
     // rollback transcript recorded at staging time (the round-152.3
     // `rollback-preserved-name` line) — persisted so the cancel verb can pass

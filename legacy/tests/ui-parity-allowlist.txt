@@ -64,6 +64,14 @@ The detected dracut backend pairs each installed kernel with its /boot vmlinuz a
 <p>LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.</p>
 A blank boot entry label is not allowed. The previous label was kept.
 A running-host rollback to %1 is already staged and takes effect on the next reboot.
+# Modern-only home-rollback surface (the Snapshots-tab home staging + the
+# home cancel) and the shared cancel re-probe wordings — Etch has no Btrfs
+# snapshot rollback UI (the [feature] bucket; see the round-230 entries).
+Home snapshot rollback staged — %1 takes effect at the next reboot (the previous /home subvolume is kept as an undo point).
+Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.
+the rolled-back /home snapshot
+the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.
+the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.
 # Modern-only persistent Repair-tab reboot banner; Qt3 has no equivalent banner.
 The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.\n\nThe following repairs are pending:\n%1\n\nThe host reboots only after this separate confirmation.
 Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.

@@ -15104,6 +15104,11 @@ void MainWindow::loadSettings()
     m_hostRebootSnapshotId = m_settings->value(QStringLiteral("host/rebootRequiredSnapshot")).toString();
     m_hostRebootRequiredAt = m_settings->value(QStringLiteral("host/rebootRequiredAt")).toString();
     m_hostRebootBootId = m_settings->value(QStringLiteral("host/rebootRequiredBootId")).toString();
+    // D7 (the home banner number): the staged running-host /home rollback's
+    // snapshot id — the home twin of the root record above, persisted at
+    // staging time so the persistent home banner names the snapshot across
+    // restarts.
+    m_hostHomeRollbackSnapshotId = m_settings->value(QStringLiteral("host/homeRollbackSnapshotId")).toString();
     // Round 189 (the robust cancel): the preserved undo-point NAME from the
     // rollback transcript, persisted at staging time so the cancel verb can
     // pass the GUI's staged record to the helper.
@@ -15165,6 +15170,9 @@ void MainWindow::saveSettings()
     m_settings->setValue(QStringLiteral("host/rebootRequiredAt"), m_hostRebootRequiredAt);
     m_settings->setValue(QStringLiteral("host/rebootRequiredBootId"), m_hostRebootBootId);
     m_settings->setValue(QStringLiteral("host/rebootRequiredUndoPoint"), m_hostRebootUndoPoint);
+    // D7 (the home banner number): the staged home snapshot id rides the
+    // same save pass (the home twin of the root record).
+    m_settings->setValue(QStringLiteral("host/homeRollbackSnapshotId"), m_hostHomeRollbackSnapshotId);
 
     m_settings->sync();
 }
@@ -22183,7 +22191,7 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
         // verb passes to the helper.
         m_homeRollbackStagedSnapshotId = snapshotId;
         if (m_hostMaintenanceMode) {
-            setHostHomeRollbackStaged();
+            setHostHomeRollbackStaged(snapshotId);
         } else {
             setTargetHomeRollbackStaged(snapshotId);
         }
@@ -24175,6 +24183,13 @@ void MainWindow::reconcileHostRebootRequired()
             if (entry.key == QStringLiteral("rollback")) {
                 appendLog(tr("Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.").arg(current),
                           QStringLiteral("INFO"), LogEntryKind::Snapshot);
+            } else if (entry.key == QStringLiteral("home-rollback")) {
+                // D7 (the home banner number): the home-rollback entry's own
+                // teardown clears the staged snapshot id record with it (the
+                // boot-id reconciliation is a full home-reminder clear).
+                clearHostHomeRollbackStaged();
+                bannerDirty = true;
+                continue;
             } else {
                 appendLog(tr("The %1 repair took effect at boot %2; the reboot reminder was cleared.")
                               .arg(rebootRepairLabel(entry.key), current),
@@ -24233,9 +24248,19 @@ void MainWindow::updateHostRebootBanner()
         } else if (entry.key == QStringLiteral("home-rollback")) {
             // D7: the home staged rollback renders on the Snapshots-tab
             // banner (its own meaning, beside the home Cancel un-stage) —
-            // never the Repair-tab generalized line.
+            // never the Repair-tab generalized line.  The staged snapshot id
+            // is named (the root banner's numbered pattern), with the same
+            // fallback; the stale variant mirrors the root's honest
+            // already-reversed wording.
             homeRollbackPending = true;
-            rollbackLines << tr("Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).");
+            if (homeRebootRecordStaleAgainstEvidence()) {
+                rollbackLines << tr("Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.");
+            } else {
+                const QString snapshot = m_hostHomeRollbackSnapshotId.isEmpty()
+                    ? tr("the rolled-back /home snapshot")
+                    : tr("snapshot %1").arg(m_hostHomeRollbackSnapshotId);
+                rollbackLines << tr("Home snapshot rollback staged — %1 takes effect at the next reboot (the previous /home subvolume is kept as an undo point).").arg(snapshot);
+            }
         } else {
             repairLines << tr("Reboot required for %1: %2")
                               .arg(rebootRepairLabel(entry.key), entry.detail);
@@ -24307,6 +24332,34 @@ bool MainWindow::hostRebootRecordStaleAgainstEvidence() const
     // Match BOTH staging name shapes: the @-era `@rollback-before-` (no dash
     // between @ and rollback — the round-176 anchored gate) and the
     // round-143 name-agnostic `<name>-rollback-before-`.
+    return !running.contains(QStringLiteral("rollback-before-"));
+}
+
+// D7 (the home twin of the root's round-189 cross-check): the persisted
+// home-rollback pending entry claims a staged home rollback; the cached
+// running-host capability preamble carries the helper's own read-only
+// `running home` fact (the `Host home snapshot rollback evidence:` line).
+// When the evidence names a canonical running home (no -rollback-before-
+// marker), the home staging was already reversed on disk and the reminder is
+// stale.  Missing or unresolvable evidence fails closed to the record's
+// claim (the pending wording) — never a false stale.
+bool MainWindow::homeRebootRecordStaleAgainstEvidence() const
+{
+    const QString evidence = m_hostDiagnosticCache.value(QStringLiteral("capabilities"));
+    if (evidence.isEmpty()) {
+        return false;
+    }
+    static const QRegularExpression runningHomeRe(
+        QStringLiteral("Host home snapshot rollback evidence:[^\\n]*running home ([^ ;\\n]+)"));
+    const QRegularExpressionMatch match = runningHomeRe.match(evidence);
+    if (!match.hasMatch()) {
+        return false;
+    }
+    const QString running = match.captured(1);
+    if (running.isEmpty() || running == QStringLiteral("unknown")
+        || running == QStringLiteral("not")) {
+        return false;
+    }
     return !running.contains(QStringLiteral("rollback-before-"));
 }
 
@@ -24408,15 +24461,28 @@ void MainWindow::clearTargetHomeRollbackStaged()
 
 // D7: the running-host home staging records (the pendingReboot home-rollback
 // entry already persists through the round-231 machinery; this keeps the
-// session record + the banner fresh).
-void MainWindow::setHostHomeRollbackStaged()
+// session record + the banner fresh).  The staged snapshot id persists under
+// its own key (the host twin of host/rebootRequiredSnapshot) so the persistent
+// banner names the snapshot number across application restarts.
+void MainWindow::setHostHomeRollbackStaged(const QString &snapshotId)
 {
+    m_homeRollbackStagedSnapshotId = snapshotId;
+    m_hostHomeRollbackSnapshotId = snapshotId;
+    if (m_settings) {
+        m_settings->setValue(QStringLiteral("host/homeRollbackSnapshotId"), snapshotId);
+        m_settings->sync();
+    }
     updateHostRebootBanner();
 }
 
 void MainWindow::clearHostHomeRollbackStaged()
 {
     m_homeRollbackStagedSnapshotId.clear();
+    m_hostHomeRollbackSnapshotId.clear();
+    if (m_settings) {
+        m_settings->setValue(QStringLiteral("host/homeRollbackSnapshotId"), QString());
+        m_settings->sync();
+    }
     for (int i = m_pendingReboots.size() - 1; i >= 0; --i) {
         if (m_pendingReboots.at(i).key == QStringLiteral("home-rollback")) {
             m_pendingReboots.removeAt(i);
@@ -24619,25 +24685,8 @@ void MainWindow::confirmAndCancelHostRollback()
         // transcript — not by this post-close completion.  The round-146
         // Create Snapshot capability gate re-opens when the refreshed
         // evidence lands, without leaving and re-entering Host Maintenance.
-        if (m_repairSuccessTerminalHandled) {
-            // The success terminal already applied the scoped invalidation
-            // and scheduled the regeneration while the terminal window was
-            // still open; consume the latch so the next flow starts clean.
-            m_repairSuccessTerminalHandled = false;
-        } else {
-            // Fallback: the terminal did not fire (an unexpected transport
-            // path) — keep the round-187 post-close invalidation.
-            invalidateHostRollbackCancelDiagnostics();
-        }
-        // The staged banner and the persisted record are torn down, and the
-        // snapshot inventory is re-loaded in the background (the round-135
-        // X3 pattern).
-        clearHostRebootRequired();
-        m_snapshotResultIdentity = snapshotScopeIdentity();
-        ++m_snapshotScopeGeneration;
-        scheduleSnapshotPreload();
-        updateSnapshotControls();
-        updateTabVisibility();
+        finishRollbackCancelOutcome(/*hostScope=*/true, /*home=*/false,
+                                    /*changed=*/true);
         appendLog(tr("The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded."),
                   QStringLiteral("WARNING"), LogEntryKind::Snapshot);
         statusBar()->showMessage(tr("Staged running-host rollback cancelled; the next reboot starts the original root."), 8000);
@@ -24653,12 +24702,12 @@ void MainWindow::confirmAndCancelHostRollback()
         // the restored preserved root (the default and the running root
         // agree) — the staging was already reversed and NOTHING is pending.
         // The cancel reports success with the honest already-un-staged
-        // wording and performed NO btrfs mutation, so NOTHING is invalidated
-        // and the snapshot inventory needs no reload (the on-disk state did
-        // not change).  The stale banner + the persisted record clear (the
-        // round-189 terminal hook already cleared them at the success
-        // marker; this post-close clear is idempotent).
-        clearHostRebootRequired();
+        // wording and performed NO btrfs mutation.  The stale banner + the
+        // persisted record clear, and the shared completion re-probes the
+        // snapshot evidence + recomputes the controls on this shape too (the
+        // user's alignment ruling — every outcome shape completes the same).
+        finishRollbackCancelOutcome(/*hostScope=*/true, /*home=*/false,
+                                    /*changed=*/false);
         appendLog(tr("The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared."),
                   QStringLiteral("WARNING"), LogEntryKind::Snapshot);
         statusBar()->showMessage(tr("Staged running-host rollback was already un-staged; the stale reboot reminder was cleared."), 8000);
@@ -24685,8 +24734,10 @@ void MainWindow::confirmAndCancelHostRollback()
         // record clear so the phantom row the helper refuses does not stay
         // up (the pre-round-189 O1 fail-closed reading is superseded by the
         // robust-cancel design; the undo points themselves stay on disk and
-        // visible in the Snapshots tab).
-        clearHostRebootRequired();
+        // visible in the Snapshots tab).  The shared completion re-probes the
+        // snapshot evidence + recomputes the controls on this shape too.
+        finishRollbackCancelOutcome(/*hostScope=*/true, /*home=*/false,
+                                    /*changed=*/false);
         appendLog(tr("The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs."),
                   QStringLiteral("ERROR"), LogEntryKind::Snapshot);
         runOkDialog(this, tr("No staged rollback detected"),
@@ -24814,26 +24865,12 @@ void MainWindow::confirmAndCancelTargetRollback()
         // Round 188: the scoped invalidation and the immediate regeneration
         // are dispatched by the success terminal AT THE DONE RECORD while
         // the terminal window can stay open showing the done transcript —
-        // not by this post-close completion.
-        if (m_repairSuccessTerminalHandled) {
-            // The success terminal already applied the scoped invalidation
-            // and scheduled the regeneration while the terminal window was
-            // still open; consume the latch so the next flow starts clean.
-            m_repairSuccessTerminalHandled = false;
-        } else {
-            // Fallback: the terminal did not fire (an unexpected transport
-            // path) — keep the round-187 post-close invalidation.
-            invalidateRollbackSuccessDiagnostics(/*hostScope=*/false);
-        }
-        // The staged banner and the session record are torn down, and the
-        // snapshot inventory is re-loaded in the background (the round-135
-        // X3 pattern).
-        clearTargetRollbackStaged();
-        m_snapshotResultIdentity = snapshotScopeIdentity();
-        ++m_snapshotScopeGeneration;
-        scheduleSnapshotPreload();
-        updateSnapshotControls();
-        updateTabVisibility();
+        // not by this post-close completion.  The shared completion (the
+        // user's alignment ruling) consumes the terminal latch, applies the
+        // invalidation when the terminal did not fire, tears down the
+        // session record and re-runs the controls + the inventory reload.
+        finishRollbackCancelOutcome(/*hostScope=*/false, /*home=*/false,
+                                    /*changed=*/true);
         appendLog(tr("The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded."),
                   QStringLiteral("WARNING"), LogEntryKind::Snapshot);
         statusBar()->showMessage(tr("Staged target rollback cancelled; the target starts the original root the next time it boots."), 8000);
@@ -24853,8 +24890,11 @@ void MainWindow::confirmAndCancelTargetRollback()
         // inventory needs no reload (the on-disk state did not change).  The
         // stale banner + the session record clear (the terminal hook already
         // cleared them at the success marker; this post-close clear is
-        // idempotent).
-        clearTargetRollbackStaged();
+        // idempotent).  The shared completion re-probes the snapshot evidence
+        // + recomputes the controls on this shape too (the user's alignment
+        // ruling — every outcome shape completes the same).
+        finishRollbackCancelOutcome(/*hostScope=*/false, /*home=*/false,
+                                    /*changed=*/false);
         appendLog(tr("The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared."),
                   QStringLiteral("WARNING"), LogEntryKind::Snapshot);
         statusBar()->showMessage(tr("Staged target rollback was already un-staged; the stale banner was cleared."), 8000);
@@ -24878,8 +24918,11 @@ void MainWindow::confirmAndCancelTargetRollback()
         // the staging is GENUINELY unresolvable (no preserved name, no
         // resolvable record, no recognizable shape) — the session record is
         // proven stale.  The banner clears so the phantom claim the helper
-        // refuses does not stay up (the round-189 target twin).
-        clearTargetRollbackStaged();
+        // refuses does not stay up (the round-189 target twin).  The shared
+        // completion re-probes the snapshot evidence + recomputes the
+        // controls on this shape too.
+        finishRollbackCancelOutcome(/*hostScope=*/false, /*home=*/false,
+                                    /*changed=*/false);
         appendLog(tr("The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs."),
                   QStringLiteral("ERROR"), LogEntryKind::Snapshot);
         runOkDialog(this, tr("No staged rollback detected"),
@@ -24937,39 +24980,22 @@ void MainWindow::confirmAndCancelTargetRollback()
 // hook at the DONE record (the gate is already released, the terminal window
 // stays open) — the scoped invalidation and the regeneration schedule
 // therefore dispatch at the operation's SUCCESS marker, never waiting for
-// the terminal close or the informational popup.  The hook fires for every
-// exit-0 outcome (the fail-safe invalidating-key rule), so it gates itself on
-// the transcript's SUCCESS marker: a DECLINED / NOT_STAGED outcome (helper
-// exit 0, no change) must invalidate nothing (the round-97/187 declined
-// semantics).  The record-clear + banner teardown also move to the success
-// marker (the round-188/189 timing), so a close/kill between the DONE record
-// and the terminal close leaves no stale staged banner.  The ALREADY_UNSTAGED
-// outcome clears the stale record the same way but invalidates NOTHING (the
-// helper performed no btrfs mutation).  The post-close branches repeat the
-// clear idempotently.
+// the terminal close or the informational popup.  Every terminal outcome
+// shape runs the SAME completion (the user's alignment ruling): SUCCESS,
+// ALREADY_UNSTAGED and NOT_STAGED all apply the scoped invalidation (the
+// changed un-stage proof, or the proven-gone re-probe), set the latch and
+// tear down the session record; a DECLINED outcome stays untouched.
 void MainWindow::handleTargetRollbackCancelTerminal(const QString &transcript)
 {
-    if (transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
-        m_repairSuccessTerminalHandled = true;
-        invalidateRollbackSuccessDiagnostics(/*hostScope=*/false);
-        clearTargetRollbackStaged();
+    const bool changed = transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=SUCCESS"));
+    const bool provenGone = transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))
+        || transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=NOT_STAGED"));
+    if (!changed && !provenGone) {
         return;
     }
-    if (transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
-        // No mutation happened: no invalidation, no regeneration schedule.
-        // The stale record still clears at the success marker so a close/kill
-        // between the DONE record and the terminal close cannot re-stale it.
-        clearTargetRollbackStaged();
-        return;
-    }
-    if (transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
-        // The proven-gone outcome at the success marker: the persisted/
-        // session-held target record is stale and clears even when the
-        // terminal is closed/killed before the post-close completion runs
-        // (the round-188/189 timing).
-        clearTargetRollbackStaged();
-        return;
-    }
+    m_repairSuccessTerminalHandled = true;
+    invalidateRollbackSuccessDiagnostics(/*hostScope=*/false, changed);
+    clearTargetRollbackStaged();
 }
 
 // ---------------------------------------------------------------------------
@@ -25020,27 +25046,13 @@ void MainWindow::confirmAndCancelHostHomeRollback()
         /*terminalHookOnProvenNoOp=*/false);
 
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
-        if (m_repairSuccessTerminalHandled) {
-            m_repairSuccessTerminalHandled = false;
-        } else {
-            invalidateHomeRollbackCancelDiagnostics(/*hostScope=*/true);
-        }
-        clearHostHomeRollbackStaged();
-        updateSnapshotControls();
-        updateTabVisibility();
-        ++m_snapshotScopeGeneration;
-        scheduleSnapshotPreload();
+        finishRollbackCancelOutcome(/*hostScope=*/true, /*home=*/true,
+                                    /*changed=*/true);
         return;
     }
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
-        if (m_repairSuccessTerminalHandled) {
-            m_repairSuccessTerminalHandled = false;
-        }
-        clearHostHomeRollbackStaged();
-        updateSnapshotControls();
-        updateTabVisibility();
-        ++m_snapshotScopeGeneration;
-        scheduleSnapshotPreload();
+        finishRollbackCancelOutcome(/*hostScope=*/true, /*home=*/true,
+                                    /*changed=*/false);
         appendLog(tr("The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         return;
@@ -25055,8 +25067,11 @@ void MainWindow::confirmAndCancelHostHomeRollback()
         // (the round-189 robust-cancel NOT_STAGED shape) — the persisted
         // home-rollback reminder is proven stale and clears, exactly like
         // the root cancel's NOT_STAGED branch.  Only the HOME reminder is
-        // touched (never the sibling root reminder).
-        clearHostHomeRollbackStaged();
+        // touched (never the sibling root reminder), and the shared
+        // completion re-probes the snapshot evidence + recomputes the
+        // controls on this shape too (the user's alignment ruling).
+        finishRollbackCancelOutcome(/*hostScope=*/true, /*home=*/true,
+                                    /*changed=*/false);
         appendLog(tr("No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         return;
@@ -25107,27 +25122,13 @@ void MainWindow::confirmAndCancelTargetHomeRollback()
         /*terminalHookOnProvenNoOp=*/false);
 
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
-        if (m_repairSuccessTerminalHandled) {
-            m_repairSuccessTerminalHandled = false;
-        } else {
-            invalidateHomeRollbackCancelDiagnostics(/*hostScope=*/false);
-        }
-        clearTargetHomeRollbackStaged();
-        updateSnapshotControls();
-        updateTabVisibility();
-        ++m_snapshotScopeGeneration;
-        scheduleSnapshotPreload();
+        finishRollbackCancelOutcome(/*hostScope=*/false, /*home=*/true,
+                                    /*changed=*/true);
         return;
     }
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
-        if (m_repairSuccessTerminalHandled) {
-            m_repairSuccessTerminalHandled = false;
-        }
-        clearTargetHomeRollbackStaged();
-        updateSnapshotControls();
-        updateTabVisibility();
-        ++m_snapshotScopeGeneration;
-        scheduleSnapshotPreload();
+        finishRollbackCancelOutcome(/*hostScope=*/false, /*home=*/true,
+                                    /*changed=*/false);
         appendLog(tr("The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         return;
@@ -25140,8 +25141,11 @@ void MainWindow::confirmAndCancelTargetHomeRollback()
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
         // The proven-gone outcome, target scope: the helper found NO staged
         // home state — the session-held home reminder is proven stale and
-        // clears (never the sibling root staged state).
-        clearTargetHomeRollbackStaged();
+        // clears (never the sibling root staged state), and the shared
+        // completion re-probes the snapshot evidence + recomputes the
+        // controls on this shape too (the user's alignment ruling).
+        finishRollbackCancelOutcome(/*hostScope=*/false, /*home=*/true,
+                                    /*changed=*/false);
         appendLog(tr("No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         return;
@@ -25161,43 +25165,28 @@ void MainWindow::confirmAndCancelTargetHomeRollback()
 }
 
 // D7: the home-cancel success terminal — the root-cancel hook pattern, home
-// scope.  Fires at the DONE record for every exit-0 outcome, gating itself
-// on the transcript's SUCCESS marker (a DECLINED / NOT_STAGED outcome must
-// invalidate nothing); the staged-state teardown moves to the success marker
-// (the round-188/189 timing).  The ALREADY_UNSTAGED outcome clears the stale
-// staged state the same way but invalidates NOTHING (no mutation).
+// scope.  Fires at the DONE record for every exit-0 outcome; every terminal
+// outcome shape runs the SAME completion (the user's alignment ruling —
+// home and root must not diverge): SUCCESS, ALREADY_UNSTAGED and NOT_STAGED
+// all apply the home scoped invalidation (the changed un-stage proof, or the
+// proven-gone re-probe), set the latch and tear down the staged state; a
+// DECLINED outcome stays untouched.  Each shape clears ONLY the home
+// reminder (never the sibling root reminder).
 void MainWindow::handleHomeRollbackCancelTerminal(const QString &transcript)
 {
-    if (transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
-        m_repairSuccessTerminalHandled = true;
-        invalidateHomeRollbackCancelDiagnostics(/*hostScope=*/m_hostMaintenanceMode);
-        if (m_hostMaintenanceMode) {
-            clearHostHomeRollbackStaged();
-        } else {
-            clearTargetHomeRollbackStaged();
-        }
+    const bool changed = transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"));
+    const bool provenGone = transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))
+        || transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED"));
+    if (!changed && !provenGone) {
         return;
     }
-    if (transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
-        if (m_hostMaintenanceMode) {
-            clearHostHomeRollbackStaged();
-        } else {
-            clearTargetHomeRollbackStaged();
-        }
-        return;
-    }
-    if (transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
-        // The proven-gone outcome at the success marker: the helper found no
-        // staged home state, so the session/persisted home reminder is stale
-        // and clears even when the terminal is closed/killed before the
-        // post-close completion runs (the round-188/189 timing — the
-        // reminder is never the sibling's: only the home entry clears).
-        if (m_hostMaintenanceMode) {
-            clearHostHomeRollbackStaged();
-        } else {
-            clearTargetHomeRollbackStaged();
-        }
-        return;
+    m_repairSuccessTerminalHandled = true;
+    invalidateHomeRollbackCancelDiagnostics(/*hostScope=*/m_hostMaintenanceMode,
+                                            /*changed=*/changed);
+    if (m_hostMaintenanceMode) {
+        clearHostHomeRollbackStaged();
+    } else {
+        clearTargetHomeRollbackStaged();
     }
 }
 
@@ -25206,10 +25195,11 @@ void MainWindow::handleHomeRollbackCancelTerminal(const QString &transcript)
 // dependent capability evidence changed; no boot/package/kernel state), so
 // the set is the home rollback's {btrfs, usage, capabilities} — never the
 // root cancel's boot-evidence-inclusive set.
-void MainWindow::invalidateHomeRollbackCancelDiagnostics(bool hostScope)
+void MainWindow::invalidateHomeRollbackCancelDiagnostics(bool hostScope, bool changed)
 {
     invalidateHomeRollbackSuccessDiagnostics(hostScope,
-                                             /*scheduleRegeneration=*/!hostScope);
+                                             /*scheduleRegeneration=*/!hostScope,
+                                             changed);
 }
 
 // ---- MainWindow: File Copy --------------------------------------------------
@@ -30561,9 +30551,11 @@ void MainWindow::invalidateBootEntrySaveDiagnostics(bool isHost)
 // 187.2 set ({btrfs, usage, boot-evidence} + the capability preamble).  Shared
 // by the success terminal (fired at the DONE record while the terminal window
 // stays open showing the done transcript) and the post-close completion (the
-// fallback for when the terminal did not fire).  The reason string is the
-// existing generic repair-completion reason (no new string).
-void MainWindow::invalidateHostRollbackCancelDiagnostics()
+// fallback for when the terminal did not fire).  Every terminal outcome shape
+// runs the same completion (the user's alignment ruling); changed=false (the
+// ALREADY_UNSTAGED / NOT_STAGED shapes) re-probes the same sections with the
+// truthful wording instead of the modified-by-repair claim.
+void MainWindow::invalidateHostRollbackCancelDiagnostics(bool changed)
 {
     // Round 187 (the post-cancel state), refined round 187.1 and round
     // 187.2: the un-stage DID change the ON-DISK snapshot/btrfs/boot-
@@ -30584,14 +30576,23 @@ void MainWindow::invalidateHostRollbackCancelDiagnostics()
                                 {QStringLiteral("btrfs"), QStringLiteral("usage"),
                                  QStringLiteral("boot-evidence"),
                                  QStringLiteral("capabilities")});
-    appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
-                    QStringLiteral("STALE DIAGNOSTICS: ")
-                        + tr("selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.")
-                              .arg(QStringLiteral("boot-evidence, usage, btrfs")),
-                    QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    if (changed) {
+        appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
+                        QStringLiteral("STALE DIAGNOSTICS: ")
+                            + tr("selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.")
+                                  .arg(QStringLiteral("boot-evidence, usage, btrfs")),
+                        QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        scheduleEvidenceRefresh(QStringLiteral("modifying repair completed"));
+    } else {
+        appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
+                        QStringLiteral("STALE DIAGNOSTICS: ")
+                            + tr("the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.")
+                                  .arg(QStringLiteral("boot-evidence, usage, btrfs")),
+                        QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        scheduleEvidenceRefresh(QStringLiteral("staged rollback already un-staged; re-probing snapshot evidence"));
+    }
     updateFullRepairSummary();
     updateDiagnosticDetails();
-    scheduleEvidenceRefresh(QStringLiteral("modifying repair completed"));
 }
 
 // Round 188 (the success-marker timing fix): the round-119/120 success
@@ -30599,41 +30600,64 @@ void MainWindow::invalidateHostRollbackCancelDiagnostics()
 // fires the hook at the DONE record (the gate is already released, the
 // terminal window stays open) — the invalidation and the regeneration
 // schedule therefore dispatch at the operation's SUCCESS marker, never
-// waiting for the terminal close or the informational popup.  The hook fires
-// for every exit-0 outcome (the fail-safe invalidating-key rule), so it gates
-// itself on the transcript's SUCCESS marker: a DECLINED / NOT_STAGED outcome
-// (helper exit 0, no change) must invalidate nothing (the round-97/187
-// declined semantics).  Round 189 (the robust cancel): the record-clear +
-// banner teardown also move to the success marker — the round-188 refactor
-// left them ONLY in the post-close branch, so a close/kill between the DONE
-// record and the terminal close left the un-staged host with a stale
-// rebootRequired* record (the live TUXEDO state).  The ALREADY_UNSTAGED
-// outcome clears the stale record the same way but invalidates NOTHING (the
-// helper performed no btrfs mutation — the on-disk state was already
-// un-staged).  The post-close branches repeat the clear idempotently.
+// waiting for the terminal close or the informational popup.  Every
+// terminal outcome shape runs the SAME completion (the user's alignment
+// ruling — home and root must not diverge): SUCCESS, ALREADY_UNSTAGED and
+// NOT_STAGED all apply the scoped invalidation (the changed un-stage proof,
+// or the proven-gone re-probe with the truthful wording), set the latch and
+// tear down the reminder; a DECLINED outcome stays untouched (the user's
+// decline invalidates nothing — the round-97 rule).
 void MainWindow::handleHostRollbackCancelTerminal(const QString &transcript)
 {
-    if (transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
-        m_repairSuccessTerminalHandled = true;
-        invalidateHostRollbackCancelDiagnostics();
-        clearHostRebootRequired();
+    const bool changed = transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=SUCCESS"));
+    const bool provenGone = transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))
+        || transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=NOT_STAGED"));
+    if (!changed && !provenGone) {
         return;
     }
-    if (transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
-        // No mutation happened: no invalidation, no regeneration schedule.
-        // The stale record still clears at the success marker so a close/kill
-        // between the DONE record and the terminal close cannot re-stale it.
-        clearHostRebootRequired();
-        return;
+    m_repairSuccessTerminalHandled = true;
+    invalidateHostRollbackCancelDiagnostics(/*changed=*/changed);
+    clearHostRebootRequired();
+}
+
+// The ONE shared staged-rollback-cancel completion — every outcome shape
+// (SUCCESS / ALREADY_UNSTAGED / NOT_STAGED) of every cancel family
+// (running-host root, target root, running-host home, target home) runs the
+// same work, so the families cannot diverge (the user's alignment ruling):
+// the success-terminal latch is consumed (the marker-time terminal already
+// applied the invalidation when it fired), the family's own scoped
+// invalidation applies on every shape (the proven-gone shapes re-probe the
+// live evidence — exactly what re-enables the snapshot actions after a stale
+// cancel), ONLY the family's own staged reminder clears (never the
+// sibling's), and the snapshot controls recompute + the inventory reload run
+// for every shape.
+void MainWindow::finishRollbackCancelOutcome(bool hostScope, bool home, bool changed)
+{
+    if (m_repairSuccessTerminalHandled) {
+        m_repairSuccessTerminalHandled = false;
+    } else if (home) {
+        invalidateHomeRollbackCancelDiagnostics(hostScope, changed);
+    } else if (hostScope) {
+        invalidateHostRollbackCancelDiagnostics(changed);
+    } else {
+        invalidateRollbackSuccessDiagnostics(/*hostScope=*/false, changed);
     }
-    if (transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=NOT_STAGED"))) {
-        // The proven-gone outcome at the success marker: the persisted
-        // rebootRequired* record is stale and clears even when the terminal
-        // is closed/killed before the post-close completion runs (the
-        // round-188/189 timing).
+    if (home) {
+        if (hostScope) {
+            clearHostHomeRollbackStaged();
+        } else {
+            clearTargetHomeRollbackStaged();
+        }
+    } else if (hostScope) {
         clearHostRebootRequired();
-        return;
+    } else {
+        clearTargetRollbackStaged();
     }
+    m_snapshotResultIdentity = snapshotScopeIdentity();
+    ++m_snapshotScopeGeneration;
+    scheduleSnapshotPreload();
+    updateSnapshotControls();
+    updateTabVisibility();
 }
 
 // Round 188: the rollback-success scoped invalidation + regeneration
@@ -30648,7 +30672,7 @@ void MainWindow::handleHostRollbackCancelTerminal(const QString &transcript)
 // regeneration is scheduled at the success marker (the shared plan dialog's
 // DONE-record return) so the scoped re-run starts while the popup stays open
 // instead of leaving the cache empty.
-void MainWindow::invalidateRollbackSuccessDiagnostics(bool hostScope)
+void MainWindow::invalidateRollbackSuccessDiagnostics(bool hostScope, bool changed)
 {
     markDiagnosticSectionsStale(hostScope,
                                 {QStringLiteral("btrfs"), QStringLiteral("usage"),
@@ -30656,12 +30680,21 @@ void MainWindow::invalidateRollbackSuccessDiagnostics(bool hostScope)
                                  QStringLiteral("capabilities")});
     updateFullRepairSummary();
     updateDiagnosticDetails();
-    appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
-                    QStringLiteral("STALE DIAGNOSTICS: ")
-                        + tr("selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.")
-                              .arg(QStringLiteral("boot-evidence, usage, btrfs")),
-                    QStringLiteral("INFO"), LogEntryKind::Snapshot);
-    scheduleEvidenceRefresh(QStringLiteral("snapshot rollback completed"));
+    if (changed) {
+        appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
+                        QStringLiteral("STALE DIAGNOSTICS: ")
+                            + tr("selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.")
+                                  .arg(QStringLiteral("boot-evidence, usage, btrfs")),
+                        QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        scheduleEvidenceRefresh(QStringLiteral("snapshot rollback completed"));
+    } else {
+        appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
+                        QStringLiteral("STALE DIAGNOSTICS: ")
+                            + tr("the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.")
+                                  .arg(QStringLiteral("boot-evidence, usage, btrfs")),
+                        QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        scheduleEvidenceRefresh(QStringLiteral("staged rollback already un-staged; re-probing snapshot evidence"));
+    }
 }
 
 // F5 B2 (P5): the HOME rollback's scoped invalidation — the home transaction
@@ -30675,20 +30708,31 @@ void MainWindow::invalidateRollbackSuccessDiagnostics(bool hostScope)
 // /home until reboot), while the target success and every
 // cancel/failure-with-change path schedule it.
 void MainWindow::invalidateHomeRollbackSuccessDiagnostics(bool hostScope,
-                                                          bool scheduleRegeneration)
+                                                          bool scheduleRegeneration,
+                                                          bool changed)
 {
     markDiagnosticSectionsStale(hostScope,
                                 {QStringLiteral("btrfs"), QStringLiteral("usage"),
                                  QStringLiteral("capabilities")});
     updateFullRepairSummary();
     updateDiagnosticDetails();
-    appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
-                    QStringLiteral("STALE DIAGNOSTICS: ")
-                        + tr("selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.")
-                              .arg(QStringLiteral("usage, btrfs")),
-                    QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    if (changed) {
+        appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
+                        QStringLiteral("STALE DIAGNOSTICS: ")
+                            + tr("selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.")
+                                  .arg(QStringLiteral("usage, btrfs")),
+                        QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    } else {
+        appendStatusLog(statusEntryIdentity(QStringLiteral("stale-repair-modified")),
+                        QStringLiteral("STALE DIAGNOSTICS: ")
+                            + tr("the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.")
+                                  .arg(QStringLiteral("usage, btrfs")),
+                        QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    }
     if (scheduleRegeneration) {
-        scheduleEvidenceRefresh(QStringLiteral("home snapshot rollback completed"));
+        scheduleEvidenceRefresh(changed
+            ? QStringLiteral("home snapshot rollback completed")
+            : QStringLiteral("staged home rollback already un-staged; re-probing snapshot evidence"));
     }
 }
 

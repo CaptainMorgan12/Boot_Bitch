@@ -14584,6 +14584,17 @@ snapshot_home_store_state()
             printf 'reason:no-snapper-home-config\n'
             return 0
         fi
+        # The pending staged HOME rollback: the store rode the promote into
+        # the promoted (unmounted) home, so the live home-store proof
+        # cannot see it — the staged state is the tool's own deliberate
+        # state, and the rollback transaction itself proves the store
+        # migrated.  Report ok (the store exists in the promoted home); the
+        # create verb routes through its staged arm
+        # (create_snapshot_host_home_staged), never the live path.
+        if host_home_staged_state; then
+            printf 'ok\n'
+            return 0
+        fi
         if host_home_store_path >/dev/null 2>&1; then
             printf 'ok\n'
         elif [[ -e "$(host_home_store_mount_path)" ]]; then
@@ -47012,6 +47023,16 @@ home_scope_snapshot_feasible()
     snapshot_root_name_usable "$name" \
         || { printf 'home-config-name-unknown'; return 1; }
     if [[ -n "$fstab_name" && -n "$mount_name" && "$fstab_name" != "$mount_name" ]]; then
+        # The pending staged HOME rollback: the running /home sits on the
+        # preserved <home>-rollback-before-<stamp> while fstab names the
+        # canonical home (the tool's own deliberate staged state — the host
+        # root's round-152.3 twin).  Resolve the CANONICAL (fstab) name so
+        # the capability and the verbs keep serving the staged scope; any
+        # other disagreement stays the fail-closed contradiction.
+        if host_home_staged_state; then
+            printf '%s\n' "${HOME_STAGED_HOME_NAME}"
+            return 0
+        fi
         printf 'home-config-name-unknown'
         return 1
     fi
@@ -51449,6 +51470,84 @@ create_snapshot_target_home()
 # The host's own snapper runs `-c home create` natively against the live
 # /home; the same home preflight ladder, CONFIRM, count post-proof and
 # scope-qualified marker as the target verb.
+
+# The staged HOME manual snapshot creation (the host-root round-152.4 twin):
+# while a home rollback is staged the store rode the promote into the
+# promoted (unmounted) home, so the live home-store mountpoint proof cannot
+# see it.  Write a read-only btrfs snapshot of the RUNNING home (the preserved
+# <home>-rollback-before-<stamp> subvolume) into the promoted home's store
+# with the Snapper info.xml — the snapshot survives the reboot with the
+# promoted home (the same contract the root staged create keeps).
+create_snapshot_host_home_staged()
+{
+    local home_name="${HOME_STAGED_HOME_NAME}" running="${HOME_STAGED_RUNNING_NAME}"
+    local store="$SNAPSHOT_TOP/$home_name/.snapshots" before after new_num=1 created src dest max_id
+    [[ -n "$home_name" && -n "$running" ]] \
+        || fail "$(reason no-home-snapshot-store). The staged home snapshot state could not be resolved; refusing host home snapshot creation."
+    [[ -d "$store" ]] \
+        || fail "$(reason no-home-snapshot-store). The promoted home's .snapshots store does not exist; refusing host home snapshot creation."
+    [[ -d "$SNAPSHOT_TOP/$running" ]] \
+        || fail "The running home subvolume is not reachable at the Btrfs top level; refusing staged host home snapshot creation."
+    before="$(snapshot_store_snapshot_count "$SNAPSHOT_TOP/$home_name")"
+
+    prepare_host_command_guard
+
+    # Round 134 (ITEM R1): the CONFIRM prompt arrives after the read-only
+    # preflights and BEFORE any mutation (identical to the non-staged path).
+    if ! confirm_home_snapshot_create; then
+        printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
+        msg_log snapshot-create-declined
+        return 0
+    fi
+
+    # The mutation window: the top level is rw ONLY for this verb.
+    TARGET_WRITE_INTENT=1
+    if ! mount -o remount,rw "$SNAPSHOT_TOP" 2>/dev/null; then
+        fail "Could not remount the Btrfs top level writable for the staged home snapshot creation; no snapshot was created."
+    fi
+
+    max_id="$(find "$store" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null \
+        | grep -E '^[0-9]+$' | sort -n | tail -n1)"
+    [[ -z "$max_id" || "$max_id" =~ ^[0-9]+$ ]] \
+        || fail "The home snapshot store's numbering is not parseable; refusing staged host home snapshot creation."
+    if [[ -n "$max_id" ]]; then
+        new_num=$((max_id + 1))
+    fi
+    dest="$store/$new_num"
+    [[ ! -e "$dest" ]] \
+        || fail "The next home snapshot directory $new_num already exists in the store; refusing staged host home snapshot creation."
+    mkdir -p -- "$dest" \
+        || fail "Could not create the home snapshot directory in the store; no snapshot was created."
+
+    src="$SNAPSHOT_TOP/$running"
+    if ! btrfs subvolume snapshot -r "$src" "$dest/snapshot" 2>&1 | tee -a "$SESSION_LOG"; then
+        rmdir -- "$dest" 2>/dev/null || true
+        fail "The read-only btrfs snapshot of the running home failed; no snapshot was created."
+    fi
+    created="$(date '+%Y-%m-%d %H:%M:%S')"
+    {
+        printf '%s\n' '<?xml version="1.0"?>'
+        printf '%s\n' '<snapshot>'
+        printf '  <type>single</type>\n'
+        printf '  <num>%s</num>\n' "$new_num"
+        printf '  <date>%s</date>\n' "$created"
+        printf '  <description>Boot Bitch manual home snapshot</description>\n'
+        printf '%s\n' '</snapshot>'
+    } > "$dest/info.xml" \
+        || fail "Could not write the Snapper metadata for home snapshot $new_num; the snapshot directory was left without metadata (no existing snapshot is affected)."
+    sync
+    # Best-effort: return the top to read-only for the remainder of the
+    # session (the EXIT cleanup detaches it regardless).
+    mount -o remount,ro "$SNAPSHOT_TOP" 2>/dev/null || true
+
+    after="$(snapshot_store_snapshot_count "$SNAPSHOT_TOP/$home_name")"
+    [[ "$after" -gt "$before" ]] \
+        || fail "The staged home snapshot creation reported success but the store's snapshot count did not increase; refusing to report success."
+    repair_change_status snapshots-create changed
+    msg_log snapshot-create-complete "$ROOT_DEVICE"
+    printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
+}
+
 create_snapshot_host_home()
 {
     local fstype rc before=0 after=0 auto_enable=0 home_store=""
@@ -51478,6 +51577,18 @@ create_snapshot_host_home()
         auto_enable=1
     else
         mount_snapshot_top
+        # The pending staged HOME rollback (the host-root round-152.4 twin):
+        # the store rode the promote into the promoted (unmounted) home, so
+        # the live home-store proof is gone BY DESIGN.  When the staged
+        # state resolves AND the promoted home carries the migrated store,
+        # the creation routes through the staged arm (a read-only btrfs
+        # snapshot of the RUNNING home written into the active store).  Any
+        # other missing-store state keeps the auto-enable below.
+        if host_home_staged_state 2>/dev/null \
+            && [[ -d "$SNAPSHOT_TOP/$HOME_STAGED_HOME_NAME/.snapshots" ]]; then
+            create_snapshot_host_home_staged
+            return 0
+        fi
         snapshot_resolve_home_scope \
             || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing host home snapshot creation."
         home_store="$(host_home_store_path)" || auto_enable=1
@@ -52768,6 +52879,33 @@ host_snapshot_rollback_unavailable_reason()
     return 0
 }
 
+# The staged HOME rollback tolerance (the host-root round-152.3 twin): while a
+# home rollback is staged, the running /home keeps executing the PRESERVED
+# subvolume — renamed to <home>-rollback-before-<stamp> — while the promoted
+# home already owns the canonical name and the migrated store.  The staged
+# signature is exactly that: the live /home mount resolves a recognizable
+# undo-point name whose stem equals the fstab /home subvolume name.  Returns 0
+# (staged; HOME_STAGED_RUNNING_NAME = the running preserved name,
+# HOME_STAGED_HOME_NAME = the fstab canonical name), 1 otherwise (not staged
+# or unverifiable — both fail closed to the pre-existing refusal, never a
+# false staged claim).  Read-only: no mount, no mutation.
+host_home_staged_state()
+{
+    local running fstab stem
+    HOME_STAGED_RUNNING_NAME=""
+    HOME_STAGED_HOME_NAME=""
+    running="$(snapshot_home_name_from_live_mount 2>/dev/null || true)"
+    fstab="$(snapshot_home_name_from_fstab 2>/dev/null || true)"
+    [[ -n "$running" && -n "$fstab" ]] || return 1
+    snapshot_undo_point_name_usable "$running" || return 1
+    stem="${running%-rollback-before-*}"
+    [[ -n "$stem" && "$stem" == "$fstab" ]] || return 1
+    snapshot_root_name_usable "$stem" || return 1
+    HOME_STAGED_RUNNING_NAME="$running"
+    HOME_STAGED_HOME_NAME="$fstab"
+    return 0
+}
+
 # F5 B1 (D9): probe-based reason for the `Host home snapshot rollback:`
 # capability line (running-host scope) — the second snapshot capability row.
 # The host reads everything live: Btrfs root, the snapper/btrfs tools, the
@@ -52806,18 +52944,25 @@ host_home_snapshot_rollback_unavailable_reason()
     fi
     SNAPSHOT_HOME_NAME="$feasible"
     home_snapshot_snapper_config_ok || { reason no-snapper-home-config; return 1; }
-    # E8-4: the cannot-verify state names itself — never the no-store lie.
-    if ! snapshot_resolve_home_scope; then
-        case "${SNAPSHOT_HOME_STATE:-}" in
-            no-snapper-home-config) reason no-snapper-home-config ;;
-            home-config-name-unknown) reason home-config-name-unknown ;;
-            home-store-cannot-verify) reason home-store-cannot-verify ;;
-            *) reason no-home-snapshot-store ;;
-        esac
-        return 1
+    # The pending staged HOME rollback (the host-root round-152.3 twin): the
+    # store rode the promote into the promoted (unmounted) home, so the live
+    # home-store proof is gone BY DESIGN — the staged state is the
+    # tool's own deliberate state and the rollback transaction itself proved
+    # the store migration, so the store gate below must not refuse it.
+    if ! host_home_staged_state; then
+        # E8-4: the cannot-verify state names itself — never the no-store lie.
+        if ! snapshot_resolve_home_scope; then
+            case "${SNAPSHOT_HOME_STATE:-}" in
+                no-snapper-home-config) reason no-snapper-home-config ;;
+                home-config-name-unknown) reason home-config-name-unknown ;;
+                home-store-cannot-verify) reason home-store-cannot-verify ;;
+                *) reason no-home-snapshot-store ;;
+            esac
+            return 1
+        fi
+        host_home_store_path >/dev/null 2>&1 \
+            || { reason no-home-snapshot-store; return 1; }
     fi
-    host_home_store_path >/dev/null 2>&1 \
-        || { reason no-home-snapshot-store; return 1; }
     # F5 B2 (P5): the home-subvolid pin check + the §8 missing-entry gate
     # (the live host fstab).
     if home_snapshot_subvolid_pinned; then
@@ -52839,7 +52984,7 @@ host_home_snapshot_rollback_unavailable_reason()
 # never fails.
 host_home_snapshot_rollback_evidence()
 {
-    local version feasible home_name
+    local version feasible home_name running
     version="$(LC_ALL=C snapper --version 2>/dev/null | head -n1 || true)"
     # The evidence line runs inside a command substitution, so the home
     # probe's here-set SNAPSHOT_HOME_NAME global never survives into it (a
@@ -52856,8 +53001,14 @@ host_home_snapshot_rollback_evidence()
             home_name="$feasible"
         fi
     fi
-    printf 'snapper %s; home subvolume %s' \
-        "${version:-not detected}" "${home_name:-not detected}"
+    # The RUNNING home fact (the host root's "running root <name>" twin):
+    # while a home rollback is staged the running /home is the preserved
+    # <home>-rollback-before-<stamp> name, so the line carries the live
+    # mount's own resolution — the GUI's stale-reminder cross-check reads it
+    # the same way the root's does.
+    running="$(snapshot_home_name_from_live_mount 2>/dev/null || true)"
+    printf 'snapper %s; home subvolume %s; running home %s' \
+        "${version:-not detected}" "${home_name:-not detected}" "${running:-not detected}"
 }
 
 # Probe-based reason for the `Host reboot:` capability line.
