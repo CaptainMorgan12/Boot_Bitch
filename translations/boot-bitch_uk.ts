@@ -107,8 +107,8 @@
         <translation>Призначення ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22940"/>
-        <location filename="../src/MainWindow.cpp" line="26969"/>
+        <location filename="../src/MainWindow.cpp" line="22970"/>
+        <location filename="../src/MainWindow.cpp" line="27044"/>
         <source>Host</source>
         <translation>Хост</translation>
     </message>
@@ -398,7 +398,7 @@
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <location filename="../src/MainWindow.cpp" line="4957"/>
         <location filename="../src/MainWindow.cpp" line="10611"/>
-        <location filename="../src/MainWindow.cpp" line="37909"/>
+        <location filename="../src/MainWindow.cpp" line="37984"/>
         <source>GRUB configuration</source>
         <translation>Налаштування GRUB</translation>
     </message>
@@ -442,7 +442,7 @@
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <location filename="../src/MainWindow.cpp" line="4959"/>
         <location filename="../src/MainWindow.cpp" line="10605"/>
-        <location filename="../src/MainWindow.cpp" line="37799"/>
+        <location filename="../src/MainWindow.cpp" line="37874"/>
         <source>Graphical login / display manager</source>
         <translation>Графічний логін / диспетчер відображення</translation>
     </message>
@@ -632,7 +632,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <location filename="../src/MainWindow.cpp" line="4968"/>
-        <location filename="../src/MainWindow.cpp" line="32480"/>
+        <location filename="../src/MainWindow.cpp" line="32555"/>
         <source>Full diagnostic report</source>
         <translation>Повний діагностичний звіт</translation>
     </message>
@@ -836,7 +836,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <location filename="../src/MainWindow.cpp" line="10608"/>
-        <location filename="../src/MainWindow.cpp" line="37950"/>
+        <location filename="../src/MainWindow.cpp" line="38025"/>
         <source>Num Lock at early boot stages</source>
         <translation>Блок Num на ранніх стадіях завантаження</translation>
     </message>
@@ -6219,7 +6219,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4648"/>
-        <location filename="../src/MainWindow.cpp" line="33420"/>
+        <location filename="../src/MainWindow.cpp" line="33495"/>
         <source>Rebuild AKMS modules</source>
         <translation>Rebuild AKMS модулі</translation>
     </message>
@@ -6330,7 +6330,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4672"/>
-        <location filename="../src/MainWindow.cpp" line="37616"/>
+        <location filename="../src/MainWindow.cpp" line="37691"/>
         <source>Remove orphaned kernel build support</source>
         <translation>Видаліть підтримку збирання притулку для дітей-сиріт</translation>
     </message>
@@ -7063,19 +7063,19 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5221"/>
-        <location filename="../src/MainWindow.cpp" line="29149"/>
+        <location filename="../src/MainWindow.cpp" line="29224"/>
         <source>Repair tool %1 is unavailable.</source>
         <translation>Інструмент для ремонту %1 є недоступним.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5227"/>
-        <location filename="../src/MainWindow.cpp" line="29154"/>
+        <location filename="../src/MainWindow.cpp" line="29229"/>
         <source>Repair tool %1 has unknown or unavailable diagnostic evidence.</source>
         <translation>Інструмент для ремонту %1 має невідомі або недоступні діагностичні докази.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5234"/>
-        <location filename="../src/MainWindow.cpp" line="29157"/>
+        <location filename="../src/MainWindow.cpp" line="29232"/>
         <source>No capability evidence for repair tool %1 in the selected scope. Run diagnostics first.</source>
         <translation>Немає можливості доказів для ремонту інструменту %1 в обраному обсязі. Перша діагностика забігу.</translation>
     </message>
@@ -7094,7 +7094,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="6831"/>
-        <location filename="../src/MainWindow.cpp" line="25771"/>
+        <location filename="../src/MainWindow.cpp" line="25846"/>
         <source>OK</source>
         <translation>ОК</translation>
     </message>
@@ -7180,7 +7180,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10841"/>
         <location filename="../src/MainWindow.cpp" line="20188"/>
-        <location filename="../src/MainWindow.cpp" line="24532"/>
+        <location filename="../src/MainWindow.cpp" line="24563"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Не пропустіть зворотний відключення: збережений корінь попереднього пропуску відновлюється як корінь за замовчуванням, тому наступний перезавантаження починає оригінальну систему.</translation>
     </message>
@@ -7237,11 +7237,13 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11068"/>
+        <location filename="../src/MainWindow.cpp" line="23104"/>
         <source>Root</source>
         <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11069"/>
+        <location filename="../src/MainWindow.cpp" line="22292"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
@@ -7570,7 +7572,7 @@ Review the Logs for the outcome.</source>
 Огляд журналів для результату.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23119"/>
+        <location filename="../src/MainWindow.cpp" line="23150"/>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7579,12 +7581,12 @@ Review the Logs for the outcome.</source>
 Огляд журналів для результату.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23456"/>
+        <location filename="../src/MainWindow.cpp" line="23487"/>
         <source>The new snapshot could not be identified in the reloaded inventory; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Новий знімок не може бути виявлений в перевантаженому інвентарі; вибрати його в списку знімків і вибрати пункт Вибрано.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23457"/>
+        <location filename="../src/MainWindow.cpp" line="23488"/>
         <source>The automatic inspection of the new snapshot did not complete; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Автоматична перевірка нового знімку не завершено; виберіть його в списку знімків і виберіть пункт Вибране.</translation>
     </message>
@@ -7659,150 +7661,150 @@ Review the Logs for the outcome.</source>
         <translation>Знімок знімок не вдалося успішно завершити. Перегляньте вихід, потім закрийте вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22631"/>
-        <location filename="../src/MainWindow.cpp" line="22674"/>
+        <location filename="../src/MainWindow.cpp" line="22661"/>
+        <location filename="../src/MainWindow.cpp" line="22704"/>
         <source>A manual snapshot can be created on the running host after the confirmation.</source>
         <translation>ручний знімок може бути створений на біговому хості після підтвердження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22632"/>
-        <location filename="../src/MainWindow.cpp" line="22675"/>
+        <location filename="../src/MainWindow.cpp" line="22662"/>
+        <location filename="../src/MainWindow.cpp" line="22705"/>
         <source>A manual snapshot can be created on the repair target after the confirmation.</source>
         <translation>ручний знімок може бути створений на етапі ремонту після підтвердження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22691"/>
+        <location filename="../src/MainWindow.cpp" line="22721"/>
         <source>Running-host snapshot creation is unavailable.</source>
         <translation>Створення ходових знімків є недоступним.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22692"/>
+        <location filename="../src/MainWindow.cpp" line="22722"/>
         <source>Snapshot creation is unavailable for the selected target.</source>
         <translation>Створення Snapshot є недоступним для обраної мети.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23088"/>
+        <location filename="../src/MainWindow.cpp" line="23119"/>
         <source>Running-host snapshot rollback</source>
         <translation>Запуск-host знімок</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23092"/>
+        <location filename="../src/MainWindow.cpp" line="23123"/>
         <source>The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>Підготовлений план зворотного віджиму. План з&apos;являється нижче; запит підтвердження відповідав в цьому вікні, перш ніж все змінилося.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23117"/>
+        <location filename="../src/MainWindow.cpp" line="23148"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
         <translation>Не вдалося відхилити хідний відкат; не змінено дані хосту. Перегляньте вихід, потім закрийте вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23191"/>
+        <location filename="../src/MainWindow.cpp" line="23222"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
         <translation>Запуск-привид згортання. Перегляньте вихід, потім закрийте вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23215"/>
+        <location filename="../src/MainWindow.cpp" line="23246"/>
         <source>Running-host snapshot %1 rollback was declined at the confirmation prompt; no host data was changed.</source>
         <translation>Відкат знімка %1 на поточному хості відхилено під час запиту підтвердження; дані хоста не змінювалися.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23217"/>
+        <location filename="../src/MainWindow.cpp" line="23248"/>
         <source>Running-host rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Виконавці, які не були внесені. Закрийте вікно, щоб продовжити.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23255"/>
+        <location filename="../src/MainWindow.cpp" line="23286"/>
         <source>Running-host snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached host diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Відкат знімка %1 на поточному хості зупинено на ваш запит після встановлення наміру зміни; відповідні кешовані діагностичні дані хоста було скасовано, а перелік знімків очищено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23258"/>
+        <location filename="../src/MainWindow.cpp" line="23289"/>
         <source>Running-host snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Перед будь-якою зміною було скасовано пусковий привід %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23262"/>
+        <location filename="../src/MainWindow.cpp" line="23293"/>
         <source>Running-host rollback cancelled. Review the output, then close this window.</source>
         <translation>Відмінено зворотний дзвінок. Перегляньте вихід, потім закрийте вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23264"/>
+        <location filename="../src/MainWindow.cpp" line="23295"/>
         <source>Running-host rollback stopped at your request.</source>
         <translation>Виконавці припинили зворотний дзвінок на Ваш запит.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23265"/>
+        <location filename="../src/MainWindow.cpp" line="23296"/>
         <source>Running-host rollback cancelled</source>
         <translation>Скасований хід</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23267"/>
+        <location filename="../src/MainWindow.cpp" line="23298"/>
         <source>The running-host rollback was stopped at your request after the mutation began; the affected cached host diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Після початку мутації було припинено хідний зворотний відкат, що постраждала діагностика хосту, і буде автоматично регенерований. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23268"/>
+        <location filename="../src/MainWindow.cpp" line="23299"/>
         <source>The running-host rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached host diagnostics remain valid.</source>
         <translation>За запитом до будь-яких змін було припинено пусковий режим. Ніщо було модифіковано, не вдалося зануритися в інвентаризацію та діагностику ходового хосту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23299"/>
+        <location filename="../src/MainWindow.cpp" line="23330"/>
         <source>The running-host rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Не вдалося успішно розпочати роботу. Перегляньте вихід, потім закрийте вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23325"/>
-        <location filename="../src/MainWindow.cpp" line="23330"/>
+        <location filename="../src/MainWindow.cpp" line="23356"/>
+        <location filename="../src/MainWindow.cpp" line="23361"/>
         <source>Snapshot creation unavailable</source>
         <translation>Створення зображень 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23340"/>
+        <location filename="../src/MainWindow.cpp" line="23371"/>
         <source>Creating a manual snapshot on the running host</source>
         <translation>Створення ручного знімку на біговому господарі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23343"/>
+        <location filename="../src/MainWindow.cpp" line="23374"/>
         <source>Creating a manual snapshot on the repair target</source>
         <translation>Створення ручного знімку на робочій цілі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23350"/>
+        <location filename="../src/MainWindow.cpp" line="23381"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the running host %1 (%2).</source>
         <translation>Створення одного типу &quot;Boot Bitch ручного знімку&quot; на біговому хості %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23355"/>
+        <location filename="../src/MainWindow.cpp" line="23386"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target %1 (%2).</source>
         <translation>Створення одного типу &quot;Boot Bitch ручного знімка&quot; на робочій цілі %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23367"/>
+        <location filename="../src/MainWindow.cpp" line="23398"/>
         <source>Create a manual snapshot on the running host</source>
         <translation>Створення ручного знімку на біговому господарі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23370"/>
+        <location filename="../src/MainWindow.cpp" line="23401"/>
         <source>Create a manual snapshot on the repair target</source>
         <translation>Створення ручного знімку на робочій цілі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23475"/>
+        <location filename="../src/MainWindow.cpp" line="23506"/>
         <source>The manual snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>ручне створення знімків було зменшено на запит підтвердження; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23534"/>
+        <location filename="../src/MainWindow.cpp" line="23565"/>
         <source>The manual snapshot creation failed.</source>
         <translation>ручне створення знімків не вдалося.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23536"/>
+        <location filename="../src/MainWindow.cpp" line="23567"/>
         <source>Snapshot creation failed</source>
         <translation>Створення знімків не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24496"/>
+        <location filename="../src/MainWindow.cpp" line="24527"/>
         <source>Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Підготовлений відкат /home вже скасовано — активний /home знову є канонічним підтомом /home, нічого не очікується. Скасувати видаляє це застаріле нагадування.</translation>
     </message>
@@ -7815,7 +7817,7 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">Відкат знімка /home підготовлено — %1 набуде чинності при наступному перезавантаженні (попередній підтом /home зберігається як точка скасування).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24629"/>
+        <location filename="../src/MainWindow.cpp" line="24660"/>
         <source>The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared.</source>
         <translation>Оновлений знімок запущеного хоста доводить, що підготовлений відкат уже було скасовано; застаріле нагадування про перезавантаження та його банер було очищено.</translation>
     </message>
@@ -7824,143 +7826,143 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">Оновлений знімок запущеного хоста доводить, що підготовлений відкат home уже було скасовано; застаріле нагадування про відкат home, його банер і його підготовлений запис було очищено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25403"/>
+        <location filename="../src/MainWindow.cpp" line="25471"/>
         <source>No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared.</source>
         <translation>Підготовленого відкату /home запущеного хоста не виявлено; нічого не змінилося, а застаріле нагадування про відкат /home та його банер було очищено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25477"/>
+        <location filename="../src/MainWindow.cpp" line="25552"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared.</source>
         <translation>Підготовленого відкату /home цілі ремонту не виявлено; нічого не змінилося, а застарілий банер відкату /home було очищено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26931"/>
+        <location filename="../src/MainWindow.cpp" line="27006"/>
         <source>Installed</source>
         <translation>Встановити</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27313"/>
-        <location filename="../src/MainWindow.cpp" line="27355"/>
+        <location filename="../src/MainWindow.cpp" line="27388"/>
+        <location filename="../src/MainWindow.cpp" line="27430"/>
         <source>Enable snapshot configuration</source>
         <translation>Увімкнути налаштування знімків</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27317"/>
+        <location filename="../src/MainWindow.cpp" line="27392"/>
         <source>Enable snapshot configuration on the running host</source>
         <translation>Увімкнути налаштування знімків на біговому господарі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27328"/>
-        <location filename="../src/MainWindow.cpp" line="27339"/>
-        <location filename="../src/MainWindow.cpp" line="27370"/>
-        <location filename="../src/MainWindow.cpp" line="27381"/>
+        <location filename="../src/MainWindow.cpp" line="27403"/>
+        <location filename="../src/MainWindow.cpp" line="27414"/>
+        <location filename="../src/MainWindow.cpp" line="27445"/>
+        <location filename="../src/MainWindow.cpp" line="27456"/>
         <source>Enable snapshot configuration output
 %1</source>
         <translation>Увімкнути вихід конфігурації знімків
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27330"/>
-        <location filename="../src/MainWindow.cpp" line="27372"/>
+        <location filename="../src/MainWindow.cpp" line="27405"/>
+        <location filename="../src/MainWindow.cpp" line="27447"/>
         <source>Enable snapshot configuration failed</source>
         <translation>Увімкнути налаштування знімків</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27331"/>
-        <location filename="../src/MainWindow.cpp" line="27373"/>
+        <location filename="../src/MainWindow.cpp" line="27406"/>
+        <location filename="../src/MainWindow.cpp" line="27448"/>
         <source>The guarded snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Не вдалося створити резервну копію. Рекомендувати вихідного помічника в журналах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27359"/>
+        <location filename="../src/MainWindow.cpp" line="27434"/>
         <source>Enable snapshot configuration for the repair target</source>
         <translation>Увімкнути налаштування знімків для цілей ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27417"/>
+        <location filename="../src/MainWindow.cpp" line="27492"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>Відхилено конфігурацію знімків; нічого не змінено на біговому господарстві.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27418"/>
+        <location filename="../src/MainWindow.cpp" line="27493"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>Відхилено конфігурацію знімків, нічого не змінилося в облаштуванні ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27424"/>
+        <location filename="../src/MainWindow.cpp" line="27499"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Пристосування кореневих конфігурацій Snapper вже існує на біговому хості; не внесені зміни. Свідчення здібностей повторне, тому ряд можливостей завантаження відображає поточний стан.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27425"/>
+        <location filename="../src/MainWindow.cpp" line="27500"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Конфігурація кореневої системи Snapper вже існує в процесі ремонту. Свідчення здібностей повторне, тому ряд можливостей завантаження відображає поточний стан.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27608"/>
-        <location filename="../src/MainWindow.cpp" line="27617"/>
+        <location filename="../src/MainWindow.cpp" line="27683"/>
+        <location filename="../src/MainWindow.cpp" line="27692"/>
         <source>Enable</source>
         <translation>Увімкнути</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29462"/>
+        <location filename="../src/MainWindow.cpp" line="29537"/>
         <source>GRUB EFI tooling</source>
         <translation>GRUB EFI інструмент</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29464"/>
+        <location filename="../src/MainWindow.cpp" line="29539"/>
         <source>TUXEDO UKI builder</source>
         <translation>TUXEDO UKI будівельник</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29466"/>
-        <location filename="../src/MainWindow.cpp" line="29484"/>
+        <location filename="../src/MainWindow.cpp" line="29541"/>
+        <location filename="../src/MainWindow.cpp" line="29559"/>
         <source>GRUB installation tooling</source>
         <translation>GRUB монтаж інструменту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29468"/>
-        <location filename="../src/MainWindow.cpp" line="29488"/>
+        <location filename="../src/MainWindow.cpp" line="29543"/>
+        <location filename="../src/MainWindow.cpp" line="29563"/>
         <source>GRUB configuration tooling</source>
         <translation>Налаштування GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29476"/>
+        <location filename="../src/MainWindow.cpp" line="29551"/>
         <source>mkinitfs</source>
         <translation>mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29478"/>
+        <location filename="../src/MainWindow.cpp" line="29553"/>
         <source>mkinitcpio</source>
         <translation>mkinitcpio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29480"/>
+        <location filename="../src/MainWindow.cpp" line="29555"/>
         <source>dracut</source>
         <translation>dracut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29482"/>
+        <location filename="../src/MainWindow.cpp" line="29557"/>
         <source>initramfs-tools</source>
         <translation>initramfs-tools</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29486"/>
+        <location filename="../src/MainWindow.cpp" line="29561"/>
         <source>boot-stack prerequisite</source>
         <translation>завантажувального пристрою</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29519"/>
+        <location filename="../src/MainWindow.cpp" line="29594"/>
         <source>Missing %1: install the matching package(s) %2 from the Boot capabilities table.</source>
         <translation>Маючи %1: встановити пакет відповідності (s) %2 з таблиці можливостей завантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29526"/>
+        <location filename="../src/MainWindow.cpp" line="29601"/>
         <source>Missing %1: install the matching package from the Boot capabilities table.</source>
         <translation>Маючи %1: встановити пакет відповідності з таблиці можливостей завантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30390"/>
+        <location filename="../src/MainWindow.cpp" line="30465"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
         <translation>— План був припинений за запитом; етапи, які повідомляли про зміни до припинення, залишаються застосованими.</translation>
     </message>
@@ -7969,12 +7971,12 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">Пройдіть керовану доказами сесію для ремонту графічного входу: відновіть стандартний менеджер входу (виведений із доказів встановлених пакунків, ніколи не жорстко закодована карта) або перемкніться на інший менеджер за підтвердженням, що називає перемикання, кожен крок тут повторно перевіряється. Якщо завантаження очікує запит розблокування диска, маршрутизацію консолі ремонтують, щоб запит залишався видимим; помічник ніколи сам не запускає графічний сеанс.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37808"/>
+        <location filename="../src/MainWindow.cpp" line="37883"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>Виявлений бекенд GDM (назва Fedora): конфігурація в /etc/gdm/custom.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37811"/>
+        <location filename="../src/MainWindow.cpp" line="37886"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>Виявлений бекенд GDM3: конфігурація в /etc/gdm3/daemon.conf.</translation>
     </message>
@@ -7983,52 +7985,52 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">З OpenRC стандартний симлінк рівня виконання відновлюється без запуску менеджера.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37836"/>
+        <location filename="../src/MainWindow.cpp" line="37911"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Пройдемос-драйв інтерактивної сесії для ремонту драйвера GPU; меню адаптується до діагностичних доказів, кожен охоронець крок переоцінений в цьому вікні перед наступним варіантом, а одним завантаженням номодезного падіння зберігає консоль, що досягається на зламаному воді.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37846"/>
+        <location filename="../src/MainWindow.cpp" line="37921"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>Пройдемос-драйв інтерактивного сеансу для ремонту клавіатури, миші та введення сенсорної панелі; меню адаптується до діагностичних доказів, кожна дія перетворена в цьому вікні перед наступним варіантом, а захисні сходинки охоплюють драйвери, модулі, прошивку, шорти, HID випадання і клавіатурні модулі initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37857"/>
+        <location filename="../src/MainWindow.cpp" line="37932"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>Пройдемос-драйв інтерактивний сеанс для ремонту мережевого стека; меню адаптується до діагностичних доказів, кожна дія переоцінюється в цьому вікні перед наступним варіантом, а захисні кроки охоплюють драйвери, модулі, прошивку, шорти, initramfs NIC модулі, адресування, маршрути та DNS. Зміни мережевого підключення ніколи не доторкнуться до інтерфейсу, що містить маршрут за замовчуванням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37879"/>
+        <location filename="../src/MainWindow.cpp" line="37954"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>Відремонтуйте шлях завантаження за допомогою захищеного інсталятора або конструктора постачальника виявленого бекенда, відновивши один перевірений запис завантажувача за замовчуванням і зберігши прошивкові записи та BootOrder решти ESP.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37882"/>
+        <location filename="../src/MainWindow.cpp" line="37957"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>UKI постачальника (напр., конструктор TUXEDO TUX.EFI): перебудовується або повторно реєструється через офіційний конструктор.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37885"/>
+        <location filename="../src/MainWindow.cpp" line="37960"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS: ремонтує завантажувальний код у BIOS-розкладці, залишаючи /boot/grub2/grub.cfg і записи BLS недоторканими.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37888"/>
+        <location filename="../src/MainWindow.cpp" line="37963"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux: ремонт через конфігурацію та завантажувальний код, ніколи через EFI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37891"/>
+        <location filename="../src/MainWindow.cpp" line="37966"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI: захищений grub-install на перевіреній ESP; відновлює один перевірений запис завантажувача постачальника, якщо інсталятор лише записує файли.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37896"/>
+        <location filename="../src/MainWindow.cpp" line="37971"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>Невдала інсталяція відновлює резервну копію ESP; сторонні записи на інших дисках ніколи не видаляються.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37928"/>
+        <location filename="../src/MainWindow.cpp" line="38003"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>Перевірити ходовий хост або обраний кореневий ремонт системи, / завантаження, ESP і /home файлові системи читати в першу чергу, після чого відремонтувати тільки пристрої, які повідомляють помилки з їх виявленими носіями, кожен результат повідомляється в цьому вікні. Ремонт офлайну відмовив у встановлених файлових системах, корінь ходового хосту ніколи не відремонтовано, а непідтримувані файлові системи повідомляються, що не вгадуються.</translation>
     </message>
@@ -8045,27 +8047,27 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">Прогулянка по відсутності домашнього ремонту з судовими свідченнями на екрані: кожен обліковий запис, довідник якого відсутній відтворений з шаблону скелета з правильним володінням, або відновлений від перевіреного джерела резервного копіювання (середнього знімку або точки зворотного відключення) коли існує. Ніщо створюється або скопійована до тих пір, поки ви підтверджуєте точну зміну, а Boot Bitch зворотний зв&apos;язок свідчить про те, що маршрути для домашнього змикання замість сліпих відтворень.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37970"/>
+        <location filename="../src/MainWindow.cpp" line="38045"/>
         <source>Repair Missing Homes</source>
         <translation>Ремонт Місячні будинки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38109"/>
+        <location filename="../src/MainWindow.cpp" line="38184"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>Прогулянка по відновленню або відновленню відсутньих будинків користувачів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39577"/>
+        <location filename="../src/MainWindow.cpp" line="39652"/>
         <source>Reboot required</source>
         <translation>Перезавантаження</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39578"/>
+        <location filename="../src/MainWindow.cpp" line="39653"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>Перезавантаження необхідної для повного зміни ефекту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39579"/>
+        <location filename="../src/MainWindow.cpp" line="39654"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8078,27 +8080,27 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Використовуйте перезавантаження зараз, щоб перезавантажити відразу, або пізніше, щоб зберегти робочі та перезавантажити вручну.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39959"/>
+        <location filename="../src/MainWindow.cpp" line="40034"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>Ремонт облікових записів користувачів відмовлено: запустити діагностику %1 першого (без доказів середовища).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39961"/>
+        <location filename="../src/MainWindow.cpp" line="40036"/>
         <source>User accounts repair unavailable</source>
         <translation>Ремонт облікових записів користувачів 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39961"/>
+        <location filename="../src/MainWindow.cpp" line="40036"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>Запустіть діагностику %1 перед початком ремонту облікових записів користувачів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40127"/>
+        <location filename="../src/MainWindow.cpp" line="40202"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Повний план ремонту завершено з ладу. Перегляньте результати за кадром (%1) в журналах, після чого закрийте вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40129"/>
+        <location filename="../src/MainWindow.cpp" line="40204"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Повний план ремонту завершено. Перегляньте результати за кадром (%1) в журналах, після чого закрийте вікно.</translation>
     </message>
@@ -8123,8 +8125,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
-        <location filename="../src/MainWindow.cpp" line="37024"/>
-        <location filename="../src/MainWindow.cpp" line="40539"/>
+        <location filename="../src/MainWindow.cpp" line="37099"/>
+        <location filename="../src/MainWindow.cpp" line="40614"/>
         <source>Repair file system errors</source>
         <translation>Відновлення помилок файлової системи</translation>
     </message>
@@ -8173,7 +8175,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9226"/>
-        <location filename="../src/MainWindow.cpp" line="23048"/>
+        <location filename="../src/MainWindow.cpp" line="23078"/>
         <source>Manage UEFI firmware boot entries and view the boot menu.</source>
         <translation>Управління записами завантаження прошивки UEFI і перегляд меню завантаження.</translation>
     </message>
@@ -8184,7 +8186,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9228"/>
-        <location filename="../src/MainWindow.cpp" line="23051"/>
+        <location filename="../src/MainWindow.cpp" line="23081"/>
         <source>Inspect and roll back Btrfs root snapshots.</source>
         <translation>Інспекція і розкочування спини Btrfs кореневих знімків.</translation>
     </message>
@@ -8247,8 +8249,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10606"/>
-        <location filename="../src/MainWindow.cpp" line="37832"/>
-        <location filename="../src/MainWindow.cpp" line="39864"/>
+        <location filename="../src/MainWindow.cpp" line="37907"/>
+        <location filename="../src/MainWindow.cpp" line="39939"/>
         <source>GPU driver repair</source>
         <translation>Ремонт драйверів GPU</translation>
     </message>
@@ -8267,8 +8269,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="12331"/>
         <location filename="../src/MainWindow.cpp" line="12370"/>
         <location filename="../src/MainWindow.cpp" line="12552"/>
-        <location filename="../src/MainWindow.cpp" line="28234"/>
-        <location filename="../src/MainWindow.cpp" line="28246"/>
+        <location filename="../src/MainWindow.cpp" line="28309"/>
+        <location filename="../src/MainWindow.cpp" line="28321"/>
         <source>running-host</source>
         <translation>Пробіг</translation>
     </message>
@@ -8346,7 +8348,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>Почати привілейовані зміни завантаження прошивки на %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30924"/>
+        <location filename="../src/MainWindow.cpp" line="30999"/>
         <source>firmware boot entries were changed by the Save action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>записи завантаження прошивок були змінені дією Зберегти. Діагностичні розділи: %1. Регенерується автоматично до наступного ремонту.</translation>
     </message>
@@ -8357,8 +8359,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10614"/>
-        <location filename="../src/MainWindow.cpp" line="37966"/>
-        <location filename="../src/MainWindow.cpp" line="39972"/>
+        <location filename="../src/MainWindow.cpp" line="38041"/>
+        <location filename="../src/MainWindow.cpp" line="40047"/>
         <source>Missing home repair</source>
         <translation>Ремонт будинку</translation>
     </message>
@@ -8371,7 +8373,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="10847"/>
         <location filename="../src/MainWindow.cpp" line="20190"/>
-        <location filename="../src/MainWindow.cpp" line="24531"/>
+        <location filename="../src/MainWindow.cpp" line="24562"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
         <translation>Не пропустіть зворотний зв&apos;язок /home: збережений перед пропуск додому subvolume повертається як /home, так що наступний перезавантаження починається оригінального будинку.</translation>
     </message>
@@ -8414,8 +8416,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13916"/>
-        <location filename="../src/MainWindow.cpp" line="26406"/>
-        <location filename="../src/MainWindow.cpp" line="26433"/>
+        <location filename="../src/MainWindow.cpp" line="26481"/>
+        <location filename="../src/MainWindow.cpp" line="26508"/>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Запуск команди всередині вибраної системи ремонту як корінь (sudo не потрібно). Команди виконуються одночасно в свіжому вигляді. Коли команда запитує питання, вона з&apos;являється в режимі в вихідному вікні, і ви відповіли її в рядок відповіді нижче виходу; скасування (або залишити відповідь порожній) зупиняє команду. Неактивні прапори, такі як dnf оновлення -y або apt-get -y оновлення залишаються рекомендованими для ненав&apos;язених трас. Вихід зберігається в цьому вікні і в журналі додатків.</translation>
     </message>
@@ -8426,8 +8428,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14133"/>
-        <location filename="../src/MainWindow.cpp" line="25565"/>
-        <location filename="../src/MainWindow.cpp" line="25643"/>
+        <location filename="../src/MainWindow.cpp" line="25640"/>
+        <location filename="../src/MainWindow.cpp" line="25718"/>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
         <translation>Перегляньте папки відновленої системи лише для читання та виберіть потрібну папку.</translation>
     </message>
@@ -8515,7 +8517,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15937"/>
-        <location filename="../src/MainWindow.cpp" line="39241"/>
+        <location filename="../src/MainWindow.cpp" line="39316"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>Привілейований помічник не повернувся до діагностики.</translation>
     </message>
@@ -8526,12 +8528,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15983"/>
-        <location filename="../src/MainWindow.cpp" line="30645"/>
-        <location filename="../src/MainWindow.cpp" line="30656"/>
-        <location filename="../src/MainWindow.cpp" line="30826"/>
-        <location filename="../src/MainWindow.cpp" line="40176"/>
-        <location filename="../src/MainWindow.cpp" line="40489"/>
-        <location filename="../src/MainWindow.cpp" line="40685"/>
+        <location filename="../src/MainWindow.cpp" line="30720"/>
+        <location filename="../src/MainWindow.cpp" line="30731"/>
+        <location filename="../src/MainWindow.cpp" line="30901"/>
+        <location filename="../src/MainWindow.cpp" line="40251"/>
+        <location filename="../src/MainWindow.cpp" line="40564"/>
+        <location filename="../src/MainWindow.cpp" line="40760"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>Не виявлено зміни системи; діагностика кешування залишаються дійсними.</translation>
     </message>
@@ -8634,7 +8636,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19494"/>
-        <location filename="../src/MainWindow.cpp" line="30872"/>
+        <location filename="../src/MainWindow.cpp" line="30947"/>
         <source>a cancelled repair reported a change before the abort. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>скасований ремонт повідомила про зміну до аборту. Діагностичні розділи: %1. Регенерується автоматично до наступного ремонту.</translation>
     </message>
@@ -8879,290 +8881,291 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 Скасуйте відкат /home будь-коли на вкладці Snapshots (Скасувати).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22530"/>
-        <location filename="../src/MainWindow.cpp" line="22539"/>
+        <location filename="../src/MainWindow.cpp" line="22560"/>
+        <location filename="../src/MainWindow.cpp" line="22569"/>
         <source>Snapshot rollback is unavailable for the selected target.</source>
         <translation>Знімок відключення є недоступним для обраної мети.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22533"/>
-        <location filename="../src/MainWindow.cpp" line="22686"/>
+        <location filename="../src/MainWindow.cpp" line="22563"/>
+        <location filename="../src/MainWindow.cpp" line="22716"/>
         <source>Snapshot rollback has unknown capability evidence.</source>
         <translation>Невідомо пропускання знімків.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22540"/>
-        <location filename="../src/MainWindow.cpp" line="22695"/>
-        <location filename="../src/MainWindow.cpp" line="22784"/>
-        <location filename="../src/MainWindow.cpp" line="22901"/>
+        <location filename="../src/MainWindow.cpp" line="22570"/>
+        <location filename="../src/MainWindow.cpp" line="22725"/>
+        <location filename="../src/MainWindow.cpp" line="22814"/>
+        <location filename="../src/MainWindow.cpp" line="22931"/>
         <source>Run read-only diagnostics for the selected target first.</source>
         <translation>Запустіть діагностику для обраної мети.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22543"/>
+        <location filename="../src/MainWindow.cpp" line="22573"/>
         <source>Snapshot rollback is available for the selected target.</source>
         <translation>Знімок екрана доступний для обраної мети.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23075"/>
+        <location filename="../src/MainWindow.cpp" line="22294"/>
+        <location filename="../src/MainWindow.cpp" line="23106"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
         <translation>Запускний зворотний відключений при заміні попередження, що раніше засвідчений зворотний зв&apos;язок залишається в дії.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23101"/>
+        <location filename="../src/MainWindow.cpp" line="23132"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
         <translation>Підготовка плану зворотного віджиму для знімання %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23115"/>
+        <location filename="../src/MainWindow.cpp" line="23146"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
         <translation>Попередня перевірка відкату знімка %1 працюючого хоста не вдалася; дані хоста не змінювалися.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23124"/>
+        <location filename="../src/MainWindow.cpp" line="23155"/>
         <source>Starting running-host Btrfs rollback to snapshot %1 on %2.</source>
         <translation>Стартовий біговий btrfs відключення до знімку %1 на %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23297"/>
+        <location filename="../src/MainWindow.cpp" line="23328"/>
         <source>running-host snapshot %1 rollback did not complete; cached host diagnostics and snapshots were invalidated. Review the operation output before the next repair or reboot.</source>
         <translation>Відкат знімка %1 працюючого хоста не завершився; кешовану діагностику хоста та знімки визнано недійсними. Перегляньте вивід операції перед наступним ремонтом або перезавантаженням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24326"/>
-        <location filename="../src/MainWindow.cpp" line="24353"/>
+        <location filename="../src/MainWindow.cpp" line="24357"/>
+        <location filename="../src/MainWindow.cpp" line="24384"/>
         <source>Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.</source>
         <translation>Попередній відкат працюючого хоста набув чинності під час завантаження %1; нагадування про перезавантаження знято.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24700"/>
+        <location filename="../src/MainWindow.cpp" line="24731"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).</source>
         <translation>Відкат Snapshot підготовлено — ціль ремонту запустить Snapshot %1 при наступному завантаженні (попередній корінь зберігається як точка скасування).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24826"/>
+        <location filename="../src/MainWindow.cpp" line="24857"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
         <translation>Запуск перезавантаження, анулюється на другому підтвердженні; поетапний зворотний дзвінок залишається в дії.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24858"/>
+        <location filename="../src/MainWindow.cpp" line="24889"/>
         <source>Running-host reboot scheduled by the privileged helper.</source>
         <translation>Перезавантаження за допомогою привілейованого помічника.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24863"/>
+        <location filename="../src/MainWindow.cpp" line="24894"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
         <translation>Не заплановано перезавантаження ходових привидів, що засвідчили зворотний зв’язок та його нагадування.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25564"/>
-        <location filename="../src/MainWindow.cpp" line="25642"/>
-        <location filename="../src/MainWindow.cpp" line="26090"/>
+        <location filename="../src/MainWindow.cpp" line="25639"/>
+        <location filename="../src/MainWindow.cpp" line="25717"/>
+        <location filename="../src/MainWindow.cpp" line="26165"/>
         <source>Select the repair drive in Systems before choosing a source folder inside it.</source>
         <translation>Виберіть привід ремонту в системах, перш ніж вибрати вихідну папку всередині неї.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25606"/>
-        <location filename="../src/MainWindow.cpp" line="26234"/>
+        <location filename="../src/MainWindow.cpp" line="25681"/>
+        <location filename="../src/MainWindow.cpp" line="26309"/>
         <source>A diagnostic run is still in progress for this scope; file copy unlocks automatically when the run completes.</source>
         <translation>Діагностичне виконання все ще триває для цієї сфери; файлова копія розблокує автоматично при завершенні запуску.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25696"/>
+        <location filename="../src/MainWindow.cpp" line="25771"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
         <translation>Ремонт → Місцеположення: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25796"/>
+        <location filename="../src/MainWindow.cpp" line="25871"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
         <translation>Staged Хост → Призначення: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26135"/>
+        <location filename="../src/MainWindow.cpp" line="26210"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Додано шлях до ремонту → Host: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26151"/>
+        <location filename="../src/MainWindow.cpp" line="26226"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
         <translation>Додано файл %1 хост (s) до списку запитів HH →. Не знайдено копіювання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26102"/>
-        <location filename="../src/MainWindow.cpp" line="26185"/>
+        <location filename="../src/MainWindow.cpp" line="26177"/>
+        <location filename="../src/MainWindow.cpp" line="26260"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Додано шлях до відновлення → Host: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26198"/>
+        <location filename="../src/MainWindow.cpp" line="26273"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
         <translation>Додано папку хосту → для відновлення списку: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26619"/>
+        <location filename="../src/MainWindow.cpp" line="26694"/>
         <source>[running…]</source>
         <translation>[виконується…]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26635"/>
+        <location filename="../src/MainWindow.cpp" line="26710"/>
         <source>[exit 0]</source>
         <translation>[вихід 0]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26657"/>
+        <location filename="../src/MainWindow.cpp" line="26732"/>
         <source>[command failed]</source>
         <translation>[команд не вдалося]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26661"/>
+        <location filename="../src/MainWindow.cpp" line="26736"/>
         <source>(no command output)</source>
         <translation>(без командного виходу)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26666"/>
+        <location filename="../src/MainWindow.cpp" line="26741"/>
         <source>%1 output</source>
         <translation>%1 вихід</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26676"/>
+        <location filename="../src/MainWindow.cpp" line="26751"/>
         <source>%1 command completed: %2</source>
         <translation>Команда %1 завершила: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26680"/>
+        <location filename="../src/MainWindow.cpp" line="26755"/>
         <source>%1 command failed: %2</source>
         <translation>Команда %1 не вдалося: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26718"/>
+        <location filename="../src/MainWindow.cpp" line="26793"/>
         <source>%1 repository metadata change accepted for %2; retrying once with Acquire::AllowReleaseInfoChange=true: %3</source>
         <translation>Зміни репозиторійних метаданих %1 приймаються для %2; повторення одного разу з Acquire: AllowReleaseInfoChange=true: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26723"/>
+        <location filename="../src/MainWindow.cpp" line="26798"/>
         <source>%1 repository metadata change for %2 was not accepted; the original failure stands.</source>
         <translation>Не прийнята зміна метаданих %1 для %2;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26754"/>
+        <location filename="../src/MainWindow.cpp" line="26829"/>
         <source>Host shell command made no diagnostic-relevant filesystem change; cached host diagnostics remain usable.</source>
         <translation>Хост Shell команда не діагностично-релевантна зміна файлової системи; діагностика ходового хосту залишаються у використанні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26755"/>
+        <location filename="../src/MainWindow.cpp" line="26830"/>
         <source>Chroot shell command made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Команда Chroot Shell не діагностично-релевантна зміна файлової системи; діагностика кешу залишаються у використанні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26771"/>
+        <location filename="../src/MainWindow.cpp" line="26846"/>
         <source>Host shell command was cancelled after it reported a filesystem change; the affected cached host diagnostic sections were invalidated by the cancel path.</source>
         <translation>Хост Shell було скасовано після того, як він повідомляв про зміну файлової системи; уражені розділи діагностичних профілів недійсні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26772"/>
+        <location filename="../src/MainWindow.cpp" line="26847"/>
         <source>Chroot shell command was cancelled after it reported a filesystem change; the affected cached diagnostic sections were invalidated by the cancel path.</source>
         <translation>Команда Chroot Shell була скасована після того, як вона повідомила про зміну файлової системи; уражені діагностичні розділи недійсні шляхом скасування.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26774"/>
+        <location filename="../src/MainWindow.cpp" line="26849"/>
         <source>Host shell command was cancelled before it reported a filesystem change; cached host diagnostics remain valid.</source>
         <translation>Команда Хост Shell була скасована до того, як вона повідомила про зміну файлової системи; діагностика хосту залишаються дійсними.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26775"/>
+        <location filename="../src/MainWindow.cpp" line="26850"/>
         <source>Chroot shell command was cancelled before it reported a filesystem change; cached diagnostics remain valid.</source>
         <translation>Команда Chroot Shell була скасована до повідомлення про зміну файлової системи; виправлена діагностика залишаються дійсними.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26828"/>
+        <location filename="../src/MainWindow.cpp" line="26903"/>
         <source>Starting File Copy preview (%1).</source>
         <translation>початок попереднього перегляду файлів (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26902"/>
+        <location filename="../src/MainWindow.cpp" line="26977"/>
         <source>Starting verified File Copy (%1) to %2.</source>
         <translation>початок перевіреного копіювання файлів (%1) до %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26973"/>
+        <location filename="../src/MainWindow.cpp" line="27048"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
         <translation>Виконайте діагностику в Хостовому технічному обслуговуванні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26977"/>
+        <location filename="../src/MainWindow.cpp" line="27052"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
         <translation>Немає кешованої діагностики, що відноситься до обраної мети. Перша діагностика цілі.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26984"/>
+        <location filename="../src/MainWindow.cpp" line="27059"/>
         <source>Run read-only target diagnostics to populate this table.</source>
         <translation>Запустіть читану-тільки цільову діагностику, щоб заселити цей стіл.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27005"/>
+        <location filename="../src/MainWindow.cpp" line="27080"/>
         <source>No capability evidence cached</source>
         <translation>Немає можливості доказів</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27125"/>
+        <location filename="../src/MainWindow.cpp" line="27200"/>
         <source>Host capability evidence refreshed from the cached running-host diagnostics.</source>
         <translation>Можливості, які освіжають з діагностики ходового ходу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31138"/>
+        <location filename="../src/MainWindow.cpp" line="31213"/>
         <source>Package &apos;%1&apos; was already installed on the running host; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Пакет «%1» вже встановлений на біговій хості, не було змін пакету. Свідчення здібностей повторне, тому ряд можливостей завантаження відображає поточний стан.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31139"/>
+        <location filename="../src/MainWindow.cpp" line="31214"/>
         <source>Package &apos;%1&apos; was already installed in the repair target; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Пакет «%1» вже встановлений в ремонтному режимі, не було виконано зміни пакету. Свідчення здібностей повторне, тому ряд можливостей завантаження відображає поточний стан.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27158"/>
         <location filename="../src/MainWindow.cpp" line="27233"/>
-        <location filename="../src/MainWindow.cpp" line="27608"/>
+        <location filename="../src/MainWindow.cpp" line="27308"/>
+        <location filename="../src/MainWindow.cpp" line="27683"/>
         <source>Install</source>
         <translation>Встановити</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27645"/>
+        <location filename="../src/MainWindow.cpp" line="27720"/>
         <source>Install %1 into the selected repair target.</source>
         <translation>Встановити %1 в обране завдання ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27152"/>
-        <location filename="../src/MainWindow.cpp" line="27352"/>
-        <location filename="../src/MainWindow.cpp" line="27503"/>
+        <location filename="../src/MainWindow.cpp" line="27227"/>
+        <location filename="../src/MainWindow.cpp" line="27427"/>
+        <location filename="../src/MainWindow.cpp" line="27578"/>
         <source>Repair target required</source>
         <translation>Вимоги до ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27156"/>
+        <location filename="../src/MainWindow.cpp" line="27231"/>
         <source>Install into repair target</source>
         <translation>Встановити в ремонт</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27157"/>
+        <location filename="../src/MainWindow.cpp" line="27232"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Встановіть пакет «%1» в обрану конфігурацію ремонту через резервний пакет? Дана модіфікує діагностику ремонтних цілей та недійсних коштів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27162"/>
         <location filename="../src/MainWindow.cpp" line="27237"/>
+        <location filename="../src/MainWindow.cpp" line="27312"/>
         <source>Install %1</source>
         <translation>Встановити %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27173"/>
+        <location filename="../src/MainWindow.cpp" line="27248"/>
         <source>Install %1 into the repair target</source>
         <translation>Встановіть %1 в кінцеву задачу ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27190"/>
-        <location filename="../src/MainWindow.cpp" line="27203"/>
         <location filename="../src/MainWindow.cpp" line="27265"/>
         <location filename="../src/MainWindow.cpp" line="27278"/>
+        <location filename="../src/MainWindow.cpp" line="27340"/>
+        <location filename="../src/MainWindow.cpp" line="27353"/>
         <source>Install output
 Package: %1
 %2</source>
@@ -9171,223 +9174,223 @@ Package: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27192"/>
         <location filename="../src/MainWindow.cpp" line="27267"/>
+        <location filename="../src/MainWindow.cpp" line="27342"/>
         <source>Install failed</source>
         <translation>Встановити не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27192"/>
         <location filename="../src/MainWindow.cpp" line="27267"/>
+        <location filename="../src/MainWindow.cpp" line="27342"/>
         <source>The guarded package install failed. Review the captured helper output in Logs.</source>
         <translation>Не вдалося встановити охоронний пакет. Рекомендувати вихідного помічника в журналах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28176"/>
+        <location filename="../src/MainWindow.cpp" line="28251"/>
         <source>Running Host diagnostics</source>
         <translation>Діагностика ходового хоста</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28177"/>
+        <location filename="../src/MainWindow.cpp" line="28252"/>
         <source>Running Host diagnostic</source>
         <translation>Хост діагностичний</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28180"/>
+        <location filename="../src/MainWindow.cpp" line="28255"/>
         <source>Running Target diagnostics</source>
         <translation>Діагностика цілей</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28181"/>
+        <location filename="../src/MainWindow.cpp" line="28256"/>
         <source>Running Target diagnostic</source>
         <translation>Запуск цільової діагностики</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29287"/>
-        <location filename="../src/MainWindow.cpp" line="29310"/>
-        <location filename="../src/MainWindow.cpp" line="29311"/>
-        <location filename="../src/MainWindow.cpp" line="37651"/>
-        <location filename="../src/MainWindow.cpp" line="37653"/>
-        <location filename="../src/MainWindow.cpp" line="38039"/>
-        <location filename="../src/MainWindow.cpp" line="38052"/>
-        <location filename="../src/MainWindow.cpp" line="39846"/>
-        <location filename="../src/MainWindow.cpp" line="39848"/>
-        <location filename="../src/MainWindow.cpp" line="39877"/>
-        <location filename="../src/MainWindow.cpp" line="39879"/>
-        <location filename="../src/MainWindow.cpp" line="39900"/>
-        <location filename="../src/MainWindow.cpp" line="39902"/>
-        <location filename="../src/MainWindow.cpp" line="39927"/>
-        <location filename="../src/MainWindow.cpp" line="39929"/>
-        <location filename="../src/MainWindow.cpp" line="39959"/>
-        <location filename="../src/MainWindow.cpp" line="39961"/>
+        <location filename="../src/MainWindow.cpp" line="29362"/>
+        <location filename="../src/MainWindow.cpp" line="29385"/>
+        <location filename="../src/MainWindow.cpp" line="29386"/>
+        <location filename="../src/MainWindow.cpp" line="37726"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
+        <location filename="../src/MainWindow.cpp" line="38114"/>
+        <location filename="../src/MainWindow.cpp" line="38127"/>
+        <location filename="../src/MainWindow.cpp" line="39921"/>
+        <location filename="../src/MainWindow.cpp" line="39923"/>
+        <location filename="../src/MainWindow.cpp" line="39952"/>
+        <location filename="../src/MainWindow.cpp" line="39954"/>
+        <location filename="../src/MainWindow.cpp" line="39975"/>
+        <location filename="../src/MainWindow.cpp" line="39977"/>
+        <location filename="../src/MainWindow.cpp" line="40002"/>
+        <location filename="../src/MainWindow.cpp" line="40004"/>
+        <location filename="../src/MainWindow.cpp" line="40034"/>
+        <location filename="../src/MainWindow.cpp" line="40036"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29392"/>
+        <location filename="../src/MainWindow.cpp" line="29467"/>
         <source>Missing module-build system (%1): install the %2 package from the Boot capabilities table.</source>
         <translation>Модуль-будівельна система (%1): встановити пакет %2 від таблиці можливостей завантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29423"/>
+        <location filename="../src/MainWindow.cpp" line="29498"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
         <translation>Вимірювальне дерево побудови: встановити відповідність пакету %1 для цього ядра.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29433"/>
+        <location filename="../src/MainWindow.cpp" line="29508"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
         <translation>Маючи %1: встановити пакет %2 від таблиці можливостей завантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33030"/>
+        <location filename="../src/MainWindow.cpp" line="33105"/>
         <source>Clear the action register and cached diagnostics?</source>
         <translation>Очистити реєстр дій та діагностику зубів?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33031"/>
+        <location filename="../src/MainWindow.cpp" line="33106"/>
         <source>Cached diagnostics will also be cleared, and repair tools will be disabled until diagnostics are regenerated.</source>
         <translation>Для відновлення діагностичних засобів відключена діагностика та ремонтні інструменти.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33056"/>
+        <location filename="../src/MainWindow.cpp" line="33131"/>
         <source>Cached diagnostics cleared; repair tools are disabled until diagnostics are regenerated.</source>
         <translation>Очищені діагностику; регенераційні інструменти відключені до регенерації діагнозу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33417"/>
+        <location filename="../src/MainWindow.cpp" line="33492"/>
         <source>Rebuild akmods modules</source>
         <translation>Rebuild akmods модулі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33429"/>
+        <location filename="../src/MainWindow.cpp" line="33504"/>
         <source>Rebuild akmods</source>
         <translation>Rebuild akmods</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33432"/>
+        <location filename="../src/MainWindow.cpp" line="33507"/>
         <source>Rebuild AKMS</source>
         <translation>Збудувати AKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37254"/>
-        <location filename="../src/MainWindow.cpp" line="37256"/>
-        <location filename="../src/MainWindow.cpp" line="37261"/>
-        <location filename="../src/MainWindow.cpp" line="37263"/>
-        <location filename="../src/MainWindow.cpp" line="37840"/>
-        <location filename="../src/MainWindow.cpp" line="37850"/>
-        <location filename="../src/MainWindow.cpp" line="37862"/>
-        <location filename="../src/MainWindow.cpp" line="37972"/>
-        <location filename="../src/MainWindow.cpp" line="37981"/>
+        <location filename="../src/MainWindow.cpp" line="37329"/>
+        <location filename="../src/MainWindow.cpp" line="37331"/>
+        <location filename="../src/MainWindow.cpp" line="37336"/>
+        <location filename="../src/MainWindow.cpp" line="37338"/>
+        <location filename="../src/MainWindow.cpp" line="37915"/>
+        <location filename="../src/MainWindow.cpp" line="37925"/>
+        <location filename="../src/MainWindow.cpp" line="37937"/>
+        <location filename="../src/MainWindow.cpp" line="38047"/>
+        <location filename="../src/MainWindow.cpp" line="38056"/>
         <source>Interactive tool — run individually</source>
         <translation>Інтерактивний інструмент — запустити індивідуально</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37441"/>
+        <location filename="../src/MainWindow.cpp" line="37516"/>
         <source>Running kernel: %1.</source>
         <translation>Ядра бігу: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37444"/>
+        <location filename="../src/MainWindow.cpp" line="37519"/>
         <source>Newest installed kernel: %1.</source>
         <translation>Найновіші встановлені ядра: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37460"/>
+        <location filename="../src/MainWindow.cpp" line="37535"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
         <translation>Репозиторій останнього ядра: %1 (новіше, ніж встановлена нова версія).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37464"/>
+        <location filename="../src/MainWindow.cpp" line="37539"/>
         <source>No superseded (older) kernels are installed.</source>
         <translation>Не встановлено суперседів (старший) ядер.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37466"/>
+        <location filename="../src/MainWindow.cpp" line="37541"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
         <translation>Надіщене ядро (s) для видалення: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37479"/>
+        <location filename="../src/MainWindow.cpp" line="37554"/>
         <source>Approximately %1 MB would be restored.</source>
         <translation>Приблизно %1 MB буде відновлено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37499"/>
+        <location filename="../src/MainWindow.cpp" line="37574"/>
         <source>Missing headers (latest kernel has no matching headers): %1.</source>
         <translation>Місячні головки (найкращее ядро не має відповідних головок): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37507"/>
+        <location filename="../src/MainWindow.cpp" line="37582"/>
         <source>Orphaned kernel components (no owning package): %1.</source>
         <translation>Орфейовані компоненти ядра (без власного пакету): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37511"/>
+        <location filename="../src/MainWindow.cpp" line="37586"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
         <translation>Орфальована підтримка побудови ядер (керель пішов): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37515"/>
+        <location filename="../src/MainWindow.cpp" line="37590"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
         <translation>Неповторні ядер (встановлений пакет без його на диску файлів): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37600"/>
+        <location filename="../src/MainWindow.cpp" line="37675"/>
         <source>Remove oldest/superseded kernel(s)</source>
         <translation>Зняти найстаріші / supersed ядро(s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37604"/>
+        <location filename="../src/MainWindow.cpp" line="37679"/>
         <source>Remove newest kernel</source>
         <translation>Видалити нові ядра</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37608"/>
+        <location filename="../src/MainWindow.cpp" line="37683"/>
         <source>Remove orphaned headers</source>
         <translation>Зняти дитячі голівки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37612"/>
+        <location filename="../src/MainWindow.cpp" line="37687"/>
         <source>Remove orphaned kernel components</source>
         <translation>Видалення компонентів ядра сироти</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37620"/>
+        <location filename="../src/MainWindow.cpp" line="37695"/>
         <source>Install missing headers</source>
         <translation>Встановити відсутні заголовки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37624"/>
+        <location filename="../src/MainWindow.cpp" line="37699"/>
         <source>Reinstall/complete a kernel</source>
         <translation>Перевстановити / завершити ядро</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37628"/>
+        <location filename="../src/MainWindow.cpp" line="37703"/>
         <source>Install repository-latest kernel</source>
         <translation>Встановити репозиторійне ядро</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37651"/>
+        <location filename="../src/MainWindow.cpp" line="37726"/>
         <source>Kernel repair refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Ремонт Кернел відмовився: запустити діагностику %1 спочатку (без пояснення ядер).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37653"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
         <source>Kernel repair unavailable</source>
         <translation>Кернел ремонт 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37653"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
         <source>Run the %1 diagnostic before starting kernel repair.</source>
         <translation>Виконайте діагностику %1 перед початком ремонту ядер.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37787"/>
+        <location filename="../src/MainWindow.cpp" line="37862"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>Настройки → Оновлення встановлених пакетів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37793"/>
+        <location filename="../src/MainWindow.cpp" line="37868"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Збудувати модулі ядра ядер для ядер, встановлених в біговій хості або вибраній системі ремонту за допомогою системи виявлення %1. Помічник відмовляється від цієї дії, коли виявлена система побудови не встановлена в обраній системі.</translation>
     </message>
@@ -9396,33 +9399,33 @@ Package: %1
         <translation type="vanished">Узгодьте корінь із його завантажувальними артефактами після часткового оновлення чи відновлення знімка: перевірте mapper/crypttab, перебудуйте initramfs-образи встановлених ядер, відремонтуйте шлях завантажувача та перегенеруйте його конфігурацію, кожен крок тут повторно перевіряється; уже виконаний у цій сесії ремонт EFI / UKI використовується повторно, поки тривають перевірка mapper/crypttab і узгодження initramfs. Ядра та сторонні завантажувальні записи ніколи не видаляються.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37943"/>
+        <location filename="../src/MainWindow.cpp" line="38018"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>Цілі Fedora BIOS перегенерують лише образи dracut і конфігурацію GRUB2; захищена переінсталяція завантажувального коду залишається на етапі GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38022"/>
-        <location filename="../src/MainWindow.cpp" line="38031"/>
-        <location filename="../src/MainWindow.cpp" line="38060"/>
+        <location filename="../src/MainWindow.cpp" line="38097"/>
+        <location filename="../src/MainWindow.cpp" line="38106"/>
+        <location filename="../src/MainWindow.cpp" line="38135"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 Статус: недоступний — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38054"/>
+        <location filename="../src/MainWindow.cpp" line="38129"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 Статус: недоступний — відсутній діагностичний: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38087"/>
+        <location filename="../src/MainWindow.cpp" line="38162"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>Збудувати модулі ядра %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38107"/>
+        <location filename="../src/MainWindow.cpp" line="38182"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Виберіть ефект ремонту ядер від доказів.</translation>
     </message>
@@ -9467,102 +9470,102 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>Ведуться роботи з технічного обслуговування, копіювання файлів і розвантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25669"/>
+        <location filename="../src/MainWindow.cpp" line="25744"/>
         <source>Run a guarded rsync dry-run.</source>
         <translation>Виконайте загартоване висихання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33981"/>
+        <location filename="../src/MainWindow.cpp" line="34056"/>
         <source>Entries from this window.</source>
         <translation>Входить з цього вікна.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37196"/>
+        <location filename="../src/MainWindow.cpp" line="37271"/>
         <source>Run the selected stages using the cached diagnostics.</source>
         <translation>Виконайте обрані етапи за допомогою діагностики.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37825"/>
+        <location filename="../src/MainWindow.cpp" line="37900"/>
         <source>The runlevel link is restored.</source>
         <translation>Відреставровано посилання на рівень пробігу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37838"/>
+        <location filename="../src/MainWindow.cpp" line="37913"/>
         <source>Repair GPU driver</source>
         <translation>Ремонт драйвера GPU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38075"/>
+        <location filename="../src/MainWindow.cpp" line="38150"/>
         <source>Run the read-only safety preflight.</source>
         <translation>Виконайте чителювальну безпеку.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38077"/>
+        <location filename="../src/MainWindow.cpp" line="38152"/>
         <source>Check and repair the detected file systems.</source>
         <translation>Перевірити і відновити виявлені файлові системи.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38079"/>
+        <location filename="../src/MainWindow.cpp" line="38154"/>
         <source>Complete interrupted package configuration.</source>
         <translation>конфігурація пакета повного переривання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38081"/>
+        <location filename="../src/MainWindow.cpp" line="38156"/>
         <source>Repair broken package dependencies.</source>
         <translation>Ремонт пошкоджених пакетних залежностей.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38083"/>
+        <location filename="../src/MainWindow.cpp" line="38158"/>
         <source>Refresh package metadata.</source>
         <translation>метаданих пакетів Refresh.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38085"/>
+        <location filename="../src/MainWindow.cpp" line="38160"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>Налаштуйте та застосуйте оновлення безпечного пакету.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38089"/>
+        <location filename="../src/MainWindow.cpp" line="38164"/>
         <source>Restore the graphical login manager.</source>
         <translation>Відновити графічний менеджер входу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38097"/>
+        <location filename="../src/MainWindow.cpp" line="38172"/>
         <source>Rebuild initramfs images.</source>
         <translation>Rebuild initramfs зображень.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38099"/>
+        <location filename="../src/MainWindow.cpp" line="38174"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>Ремонт EFI / UKI шлях завантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38101"/>
+        <location filename="../src/MainWindow.cpp" line="38176"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>Відновлення конфігурації GRUB2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38101"/>
+        <location filename="../src/MainWindow.cpp" line="38176"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>Відновлення конфігурації GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38103"/>
+        <location filename="../src/MainWindow.cpp" line="38178"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>Відновлення конфігурації extlinux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38105"/>
+        <location filename="../src/MainWindow.cpp" line="38180"/>
         <source>Reconcile the boot stack.</source>
         <translation>Відстеження завантажувального стека.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38111"/>
+        <location filename="../src/MainWindow.cpp" line="38186"/>
         <source>No repair workflow is registered.</source>
         <translation>Не зареєстровано ремонт робочого процесу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38119"/>
+        <location filename="../src/MainWindow.cpp" line="38194"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>Запобігає ремонту завантажувача цього сеансу; картпер/crypttab і initramfs.</translation>
     </message>
@@ -9675,7 +9678,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11702"/>
         <location filename="../src/MainWindow.cpp" line="11704"/>
         <location filename="../src/MainWindow.cpp" line="12097"/>
-        <location filename="../src/MainWindow.cpp" line="23047"/>
+        <location filename="../src/MainWindow.cpp" line="23077"/>
         <source>EFI boot entries</source>
         <translation>EFI записів завантаження</translation>
     </message>
@@ -9688,15 +9691,15 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9216"/>
         <location filename="../src/MainWindow.cpp" line="10769"/>
-        <location filename="../src/MainWindow.cpp" line="23050"/>
+        <location filename="../src/MainWindow.cpp" line="23080"/>
         <source>Snapshots</source>
         <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9217"/>
         <location filename="../src/MainWindow.cpp" line="13915"/>
-        <location filename="../src/MainWindow.cpp" line="26408"/>
-        <location filename="../src/MainWindow.cpp" line="26452"/>
+        <location filename="../src/MainWindow.cpp" line="26483"/>
+        <location filename="../src/MainWindow.cpp" line="26527"/>
         <source>Chroot Shell</source>
         <translation>Хроот Shell</translation>
     </message>
@@ -9772,13 +9775,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9694"/>
-        <location filename="../src/MainWindow.cpp" line="35573"/>
+        <location filename="../src/MainWindow.cpp" line="35648"/>
         <source>Using Boot Bitch</source>
         <translation>Використання Boot Bitch</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9697"/>
-        <location filename="../src/MainWindow.cpp" line="35596"/>
+        <location filename="../src/MainWindow.cpp" line="35671"/>
         <source>About Boot Bitch</source>
         <translation>Про Boot Bitch</translation>
     </message>
@@ -10030,11 +10033,11 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10117"/>
-        <location filename="../src/MainWindow.cpp" line="31407"/>
-        <location filename="../src/MainWindow.cpp" line="31532"/>
-        <location filename="../src/MainWindow.cpp" line="31613"/>
-        <location filename="../src/MainWindow.cpp" line="32441"/>
-        <location filename="../src/MainWindow.cpp" line="32503"/>
+        <location filename="../src/MainWindow.cpp" line="31482"/>
+        <location filename="../src/MainWindow.cpp" line="31607"/>
+        <location filename="../src/MainWindow.cpp" line="31688"/>
+        <location filename="../src/MainWindow.cpp" line="32516"/>
+        <location filename="../src/MainWindow.cpp" line="32578"/>
         <source>Run All</source>
         <translation>Всі</translation>
     </message>
@@ -10060,20 +10063,20 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10202"/>
-        <location filename="../src/MainWindow.cpp" line="27787"/>
+        <location filename="../src/MainWindow.cpp" line="27862"/>
         <source>Select a diagnostic</source>
         <translation>Виберіть діагноз</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10214"/>
-        <location filename="../src/MainWindow.cpp" line="27788"/>
+        <location filename="../src/MainWindow.cpp" line="27863"/>
         <source>Choose a diagnostic from the list.</source>
         <translation>Виберіть діагностику зі списку.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10218"/>
-        <location filename="../src/MainWindow.cpp" line="26271"/>
-        <location filename="../src/MainWindow.cpp" line="38989"/>
+        <location filename="../src/MainWindow.cpp" line="26346"/>
+        <location filename="../src/MainWindow.cpp" line="39064"/>
         <source>Ready</source>
         <translation>Про нас</translation>
     </message>
@@ -10084,10 +10087,10 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10234"/>
-        <location filename="../src/MainWindow.cpp" line="27790"/>
-        <location filename="../src/MainWindow.cpp" line="27864"/>
-        <location filename="../src/MainWindow.cpp" line="27873"/>
-        <location filename="../src/MainWindow.cpp" line="27912"/>
+        <location filename="../src/MainWindow.cpp" line="27865"/>
+        <location filename="../src/MainWindow.cpp" line="27939"/>
+        <location filename="../src/MainWindow.cpp" line="27948"/>
+        <location filename="../src/MainWindow.cpp" line="27987"/>
         <source>Run Diagnostic</source>
         <translation>Діагностика</translation>
     </message>
@@ -10119,7 +10122,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10452"/>
-        <location filename="../src/MainWindow.cpp" line="37121"/>
+        <location filename="../src/MainWindow.cpp" line="37196"/>
         <source>No stages selected</source>
         <translation>Вибрані етапи</translation>
     </message>
@@ -10135,7 +10138,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10483"/>
-        <location filename="../src/MainWindow.cpp" line="40025"/>
+        <location filename="../src/MainWindow.cpp" line="40100"/>
         <source>Run Full Repair</source>
         <translation>Повний ремонт</translation>
     </message>
@@ -10151,79 +10154,79 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10551"/>
-        <location filename="../src/MainWindow.cpp" line="39987"/>
-        <location filename="../src/MainWindow.cpp" line="40087"/>
-        <location filename="../src/MainWindow.cpp" line="40101"/>
+        <location filename="../src/MainWindow.cpp" line="40062"/>
+        <location filename="../src/MainWindow.cpp" line="40162"/>
+        <location filename="../src/MainWindow.cpp" line="40176"/>
         <source>Full Repair</source>
         <translation>Повний ремонт</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
-        <location filename="../src/MainWindow.cpp" line="37727"/>
+        <location filename="../src/MainWindow.cpp" line="37802"/>
         <source>Validate environment</source>
         <translation>Діє середовище</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10597"/>
-        <location filename="../src/MainWindow.cpp" line="37924"/>
-        <location filename="../src/MainWindow.cpp" line="40480"/>
-        <location filename="../src/MainWindow.cpp" line="40511"/>
+        <location filename="../src/MainWindow.cpp" line="37999"/>
+        <location filename="../src/MainWindow.cpp" line="40555"/>
+        <location filename="../src/MainWindow.cpp" line="40586"/>
         <source>File system repair</source>
         <translation>Ремонт файлової системи</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
-        <location filename="../src/MainWindow.cpp" line="37735"/>
-        <location filename="../src/MainWindow.cpp" line="39659"/>
+        <location filename="../src/MainWindow.cpp" line="37810"/>
+        <location filename="../src/MainWindow.cpp" line="39734"/>
         <source>Complete package configuration</source>
         <translation>Комплектація пакету</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10599"/>
-        <location filename="../src/MainWindow.cpp" line="37742"/>
-        <location filename="../src/MainWindow.cpp" line="39663"/>
+        <location filename="../src/MainWindow.cpp" line="37817"/>
+        <location filename="../src/MainWindow.cpp" line="39738"/>
         <source>Repair broken dependencies</source>
         <translation>Ремонт розбитих залежностей</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10600"/>
         <location filename="../src/MainWindow.cpp" line="14681"/>
-        <location filename="../src/MainWindow.cpp" line="37027"/>
-        <location filename="../src/MainWindow.cpp" line="37753"/>
-        <location filename="../src/MainWindow.cpp" line="38832"/>
-        <location filename="../src/MainWindow.cpp" line="39667"/>
+        <location filename="../src/MainWindow.cpp" line="37102"/>
+        <location filename="../src/MainWindow.cpp" line="37828"/>
+        <location filename="../src/MainWindow.cpp" line="38907"/>
+        <location filename="../src/MainWindow.cpp" line="39742"/>
         <source>Refresh package metadata</source>
         <translation>метаданих пакетів Refresh</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10601"/>
-        <location filename="../src/MainWindow.cpp" line="37028"/>
-        <location filename="../src/MainWindow.cpp" line="37764"/>
-        <location filename="../src/MainWindow.cpp" line="39671"/>
+        <location filename="../src/MainWindow.cpp" line="37103"/>
+        <location filename="../src/MainWindow.cpp" line="37839"/>
+        <location filename="../src/MainWindow.cpp" line="39746"/>
         <source>Upgrade installed packages</source>
         <translation>Оновлення встановлених пакетів</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10604"/>
-        <location filename="../src/MainWindow.cpp" line="37864"/>
+        <location filename="../src/MainWindow.cpp" line="37939"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10610"/>
-        <location filename="../src/MainWindow.cpp" line="37876"/>
+        <location filename="../src/MainWindow.cpp" line="37951"/>
         <source>EFI / UKI bootloader</source>
         <translation>EFI / UKI завантажувач</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10612"/>
-        <location filename="../src/MainWindow.cpp" line="37917"/>
+        <location filename="../src/MainWindow.cpp" line="37992"/>
         <source>extlinux configuration</source>
         <translation>Налаштування extlinux</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10613"/>
-        <location filename="../src/MainWindow.cpp" line="37935"/>
+        <location filename="../src/MainWindow.cpp" line="38010"/>
         <source>Boot stack reconciliation</source>
         <translation>Завантажувальний стенд</translation>
     </message>
@@ -10234,13 +10237,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10662"/>
-        <location filename="../src/MainWindow.cpp" line="37679"/>
+        <location filename="../src/MainWindow.cpp" line="37754"/>
         <source>Select a repair tool</source>
         <translation>Оберіть інструмент для ремонту</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10665"/>
-        <location filename="../src/MainWindow.cpp" line="37682"/>
+        <location filename="../src/MainWindow.cpp" line="37757"/>
         <source>Run Tool</source>
         <translation>Запустити</translation>
     </message>
@@ -10263,9 +10266,9 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10423"/>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <location filename="../src/MainWindow.cpp" line="21973"/>
-        <location filename="../src/MainWindow.cpp" line="24813"/>
-        <location filename="../src/MainWindow.cpp" line="24825"/>
-        <location filename="../src/MainWindow.cpp" line="39583"/>
+        <location filename="../src/MainWindow.cpp" line="24844"/>
+        <location filename="../src/MainWindow.cpp" line="24856"/>
+        <location filename="../src/MainWindow.cpp" line="39658"/>
         <source>Reboot Now</source>
         <translation>Перезавантажити</translation>
     </message>
@@ -10273,7 +10276,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10425"/>
         <location filename="../src/MainWindow.cpp" line="10835"/>
         <location filename="../src/MainWindow.cpp" line="21974"/>
-        <location filename="../src/MainWindow.cpp" line="39584"/>
+        <location filename="../src/MainWindow.cpp" line="39659"/>
         <source>Later</source>
         <translation>Пізніше</translation>
     </message>
@@ -10661,20 +10664,20 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13909"/>
-        <location filename="../src/MainWindow.cpp" line="26397"/>
-        <location filename="../src/MainWindow.cpp" line="26611"/>
+        <location filename="../src/MainWindow.cpp" line="26472"/>
+        <location filename="../src/MainWindow.cpp" line="26686"/>
         <source>Chroot shell</source>
         <translation>Хроот оболонка</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13948"/>
-        <location filename="../src/MainWindow.cpp" line="26426"/>
+        <location filename="../src/MainWindow.cpp" line="26501"/>
         <source>Run Command</source>
         <translation>Команди</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13950"/>
-        <location filename="../src/MainWindow.cpp" line="26350"/>
+        <location filename="../src/MainWindow.cpp" line="26425"/>
         <source>Execute the command inside the selected repair system as root.</source>
         <translation>Виконувати команду в обраній системі ремонту як корінь.</translation>
     </message>
@@ -10685,7 +10688,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13918"/>
-        <location filename="../src/MainWindow.cpp" line="26437"/>
+        <location filename="../src/MainWindow.cpp" line="26512"/>
         <source>Commands can modify the target system. Review each command before running it.</source>
         <translation>Команди можуть змінювати цільову систему. Перегляньте кожну команду перед запуском.</translation>
     </message>
@@ -10711,7 +10714,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14079"/>
-        <location filename="../src/MainWindow.cpp" line="26885"/>
+        <location filename="../src/MainWindow.cpp" line="26960"/>
         <source>Copy and Verify</source>
         <translation>Копіювати</translation>
     </message>
@@ -10727,15 +10730,15 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14099"/>
-        <location filename="../src/MainWindow.cpp" line="26829"/>
-        <location filename="../src/MainWindow.cpp" line="26844"/>
+        <location filename="../src/MainWindow.cpp" line="26904"/>
+        <location filename="../src/MainWindow.cpp" line="26919"/>
         <source>Host → Repair</source>
         <translation>Хост → Ремонт</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14100"/>
-        <location filename="../src/MainWindow.cpp" line="26829"/>
-        <location filename="../src/MainWindow.cpp" line="26844"/>
+        <location filename="../src/MainWindow.cpp" line="26904"/>
+        <location filename="../src/MainWindow.cpp" line="26919"/>
         <source>Repair → Host</source>
         <translation>Ремонт → Хост</translation>
     </message>
@@ -10746,13 +10749,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14126"/>
-        <location filename="../src/MainWindow.cpp" line="25573"/>
+        <location filename="../src/MainWindow.cpp" line="25648"/>
         <source>Add Files…</source>
         <translation>Додати файли…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14127"/>
-        <location filename="../src/MainWindow.cpp" line="25574"/>
+        <location filename="../src/MainWindow.cpp" line="25649"/>
         <source>Add Folder…</source>
         <translation>Додати папку…</translation>
     </message>
@@ -10768,7 +10771,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14142"/>
-        <location filename="../src/MainWindow.cpp" line="33034"/>
+        <location filename="../src/MainWindow.cpp" line="33109"/>
         <source>Clear</source>
         <translation>Очистити</translation>
     </message>
@@ -10819,7 +10822,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14385"/>
-        <location filename="../src/MainWindow.cpp" line="33029"/>
+        <location filename="../src/MainWindow.cpp" line="33104"/>
         <source>Clear Register</source>
         <translation>Очистити реєстр</translation>
     </message>
@@ -10835,7 +10838,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14419"/>
-        <location filename="../src/MainWindow.cpp" line="34239"/>
+        <location filename="../src/MainWindow.cpp" line="34314"/>
         <source>Delete</source>
         <translation>Видалити</translation>
     </message>
@@ -10901,16 +10904,16 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14421"/>
-        <location filename="../src/MainWindow.cpp" line="25877"/>
+        <location filename="../src/MainWindow.cpp" line="25952"/>
         <source>Refresh</source>
         <translation>Оновити</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14425"/>
-        <location filename="../src/MainWindow.cpp" line="34122"/>
-        <location filename="../src/MainWindow.cpp" line="34133"/>
-        <location filename="../src/MainWindow.cpp" line="34163"/>
         <location filename="../src/MainWindow.cpp" line="34197"/>
+        <location filename="../src/MainWindow.cpp" line="34208"/>
+        <location filename="../src/MainWindow.cpp" line="34238"/>
+        <location filename="../src/MainWindow.cpp" line="34272"/>
         <source>Add Note</source>
         <translation>Додати примітку</translation>
     </message>
@@ -10967,61 +10970,61 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4632"/>
         <location filename="../src/MainWindow.cpp" line="14679"/>
-        <location filename="../src/MainWindow.cpp" line="37025"/>
-        <location filename="../src/MainWindow.cpp" line="40005"/>
+        <location filename="../src/MainWindow.cpp" line="37100"/>
+        <location filename="../src/MainWindow.cpp" line="40080"/>
         <source>Complete interrupted package configuration</source>
         <translation>конфігурація пакета повного переривання</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
         <location filename="../src/MainWindow.cpp" line="14680"/>
-        <location filename="../src/MainWindow.cpp" line="37026"/>
-        <location filename="../src/MainWindow.cpp" line="38829"/>
+        <location filename="../src/MainWindow.cpp" line="37101"/>
+        <location filename="../src/MainWindow.cpp" line="38904"/>
         <source>Repair broken package dependencies</source>
         <translation>Ремонт пошкоджених пакетних залежностей</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14682"/>
-        <location filename="../src/MainWindow.cpp" line="38835"/>
+        <location filename="../src/MainWindow.cpp" line="38910"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>Оновлення встановлених пакетів (адептивне моделювання APT)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4651"/>
-        <location filename="../src/MainWindow.cpp" line="33422"/>
+        <location filename="../src/MainWindow.cpp" line="33497"/>
         <source>Rebuild DKMS modules</source>
         <translation>Rebuild DKMS модулі</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14685"/>
-        <location filename="../src/MainWindow.cpp" line="38843"/>
+        <location filename="../src/MainWindow.cpp" line="38918"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Відновлення виявлених графічних менеджерів та графіків. Мета</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14684"/>
-        <location filename="../src/MainWindow.cpp" line="37034"/>
-        <location filename="../src/MainWindow.cpp" line="38846"/>
+        <location filename="../src/MainWindow.cpp" line="37109"/>
+        <location filename="../src/MainWindow.cpp" line="38921"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>Rebuild initramfs після перевірки картпера/crypttab</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14686"/>
-        <location filename="../src/MainWindow.cpp" line="38823"/>
+        <location filename="../src/MainWindow.cpp" line="38898"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>Ремонт EFI / UKI завантажувальний шлях (експлуатаційна ціль ESP ремонт)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14687"/>
-        <location filename="../src/MainWindow.cpp" line="37037"/>
-        <location filename="../src/MainWindow.cpp" line="38826"/>
+        <location filename="../src/MainWindow.cpp" line="37112"/>
+        <location filename="../src/MainWindow.cpp" line="38901"/>
         <source>Update GRUB configuration</source>
         <translation>Оновлення конфігурації GRUB</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14688"/>
-        <location filename="../src/MainWindow.cpp" line="37038"/>
-        <location filename="../src/MainWindow.cpp" line="38849"/>
+        <location filename="../src/MainWindow.cpp" line="37113"/>
+        <location filename="../src/MainWindow.cpp" line="38924"/>
         <source>Update extlinux configuration</source>
         <translation>Оновлення конфігурації extlinux</translation>
     </message>
@@ -11181,13 +11184,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15883"/>
-        <location filename="../src/MainWindow.cpp" line="29227"/>
+        <location filename="../src/MainWindow.cpp" line="29302"/>
         <source>default boot entry</source>
         <translation>запис за замовчуванням</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15884"/>
-        <location filename="../src/MainWindow.cpp" line="29228"/>
+        <location filename="../src/MainWindow.cpp" line="29303"/>
         <source>%1 default boot entry</source>
         <translation>%1 запис за замовчуванням</translation>
     </message>
@@ -11531,8 +11534,8 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="16806"/>
         <location filename="../src/MainWindow.cpp" line="19674"/>
-        <location filename="../src/MainWindow.cpp" line="38978"/>
-        <location filename="../src/MainWindow.cpp" line="39015"/>
+        <location filename="../src/MainWindow.cpp" line="39053"/>
+        <location filename="../src/MainWindow.cpp" line="39090"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>Не знайдено привілейований помічник Boot Bitch. Перебудувати або встановити це джерело дерева.</translation>
     </message>
@@ -11676,13 +11679,13 @@ Full helper output is available in Logs.</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13940"/>
-        <location filename="../src/MainWindow.cpp" line="26419"/>
+        <location filename="../src/MainWindow.cpp" line="26494"/>
         <source>Command to run, for example: refresh package metadata</source>
         <translation>Командування для запуску, наприклад: оновлення метаданих пакетів</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13941"/>
-        <location filename="../src/MainWindow.cpp" line="26420"/>
+        <location filename="../src/MainWindow.cpp" line="26495"/>
         <source>Command to run, for example: %1</source>
         <translation>Команда для запуску, наприклад: %1</translation>
     </message>
@@ -11904,97 +11907,101 @@ No snapshot or target file was modified.</source>
         <translation>Не вдалося досягнути успіху. Не перезавантажуйте, поки ви переглядаєте вихід Snapshots та журнали. Помічник намагається відновити збережені @ автоматично при введенні післясвербіж не виходить.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22460"/>
+        <location filename="../src/MainWindow.cpp" line="22490"/>
         <source>Running-host snapshot rollback is only available in Host Maintenance.</source>
         <translation>Запуск-host знімний валок доступний тільки в Хост-сервісі.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22477"/>
-        <location filename="../src/MainWindow.cpp" line="22486"/>
+        <location filename="../src/MainWindow.cpp" line="22507"/>
+        <location filename="../src/MainWindow.cpp" line="22516"/>
         <source>Running-host snapshot rollback is unavailable.</source>
         <translation>Запуск-привид знімний зворотний дзвінок є недоступним.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22480"/>
+        <location filename="../src/MainWindow.cpp" line="22510"/>
         <source>Running-host snapshot rollback has unknown capability evidence.</source>
         <translation>Невідомо про те, що пусковий привид не знімився.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22487"/>
-        <location filename="../src/MainWindow.cpp" line="22694"/>
-        <location filename="../src/MainWindow.cpp" line="22783"/>
-        <location filename="../src/MainWindow.cpp" line="22900"/>
+        <location filename="../src/MainWindow.cpp" line="22517"/>
+        <location filename="../src/MainWindow.cpp" line="22724"/>
+        <location filename="../src/MainWindow.cpp" line="22813"/>
+        <location filename="../src/MainWindow.cpp" line="22930"/>
         <source>Run running-host diagnostics in Host Maintenance first.</source>
         <translation>Перша діагностика бігових привидів на службі Хост.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22490"/>
+        <location filename="../src/MainWindow.cpp" line="22520"/>
         <source>Running-host snapshot rollback is available.</source>
         <translation>Запускний привид знімний валок доступний.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22022"/>
-        <location filename="../src/MainWindow.cpp" line="23066"/>
+        <location filename="../src/MainWindow.cpp" line="22284"/>
+        <location filename="../src/MainWindow.cpp" line="23096"/>
         <source>Rollback already staged</source>
         <translation>Rollback вже поетапно</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23067"/>
+        <location filename="../src/MainWindow.cpp" line="22285"/>
+        <location filename="../src/MainWindow.cpp" line="23097"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
         <translation>Запускний зворотний зв&apos;язок з %1 вже спрацьовує і бере дію на наступний перезавантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23069"/>
+        <location filename="../src/MainWindow.cpp" line="22287"/>
+        <location filename="../src/MainWindow.cpp" line="23099"/>
         <source>an earlier snapshot</source>
         <translation>раніший Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23070"/>
-        <location filename="../src/MainWindow.cpp" line="24470"/>
+        <location filename="../src/MainWindow.cpp" line="22288"/>
+        <location filename="../src/MainWindow.cpp" line="23100"/>
+        <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>snapshot %1</source>
         <translation>Snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23071"/>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Повернувшись назад знову зберігає поточний хідний корінь як новий @rollback-before-* резервне копіювання та замінює стадний знімок. На диску, але більше не записується точка безвідмовності.
+        <translation type="vanished">Повернувшись назад знову зберігає поточний хідний корінь як новий @rollback-before-* резервне копіювання та замінює стадний знімок. На диску, але більше не записується точка безвідмовності.
 
 Продовжуйте тільки якщо ви плануєте замінити поетапний зворотний дзвінок.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23074"/>
+        <location filename="../src/MainWindow.cpp" line="22293"/>
+        <location filename="../src/MainWindow.cpp" line="23105"/>
         <source>Replace Staged Rollback</source>
         <translation>Замінити підготовлений відкат</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23081"/>
+        <location filename="../src/MainWindow.cpp" line="23112"/>
         <source>Rolling back running-host snapshot %1</source>
         <translation>Відкат знімка %1 працюючого хоста</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23104"/>
+        <location filename="../src/MainWindow.cpp" line="23135"/>
         <source>Preflight running-host rollback %1</source>
         <translation>Підсвічування ходової труби %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23119"/>
+        <location filename="../src/MainWindow.cpp" line="23150"/>
         <source>Host rollback preflight failed</source>
         <translation>Хост зворотний дзвінок не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23136"/>
+        <location filename="../src/MainWindow.cpp" line="23167"/>
         <source>Roll back the running host to snapshot %1</source>
         <translation>Розгортання заднього проходу до знімку %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23200"/>
+        <location filename="../src/MainWindow.cpp" line="23231"/>
         <source>Running-host rollback staged</source>
         <translation>Запуск-привидний зворотний зв&apos;язок</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23201"/>
+        <location filename="../src/MainWindow.cpp" line="23232"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
         <translation>Snapshot %1 запускається в якості наступного кореня хода.</translation>
     </message>
@@ -12007,13 +12014,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Використовуйте перезавантаження зараз, щоб перезавантажити відразу, або пізніше, щоб зберегти робочі та перезавантажити вручну.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23302"/>
-        <location filename="../src/MainWindow.cpp" line="23304"/>
+        <location filename="../src/MainWindow.cpp" line="23333"/>
+        <location filename="../src/MainWindow.cpp" line="23335"/>
         <source>Host rollback failed</source>
         <translation>Хостовий зворотний зв&apos;язок</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23302"/>
+        <location filename="../src/MainWindow.cpp" line="23333"/>
         <source>The running-host rollback did not complete and automatic recovery could not be proven. DO NOT REBOOT. Review the Snapshots output and Logs, and repair the boot stack from another system before rebooting.
 
 The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12022,20 +12029,20 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
 Доповідна робота несе HOST ROLLBACK RECOVERY і будь-які словесні лінії CRITICAL.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23304"/>
+        <location filename="../src/MainWindow.cpp" line="23335"/>
         <source>The running-host rollback did not complete. The helper reports the preserved @ was restored automatically; do not reboot until you review the Snapshots output and Logs.</source>
         <translation>Пробіг-привид не завершено. Помічник повідомляє, що збережений @ був відновлений автоматично; не перезавантажуйте, поки ви не переглядаєте вихід Snapshots і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24806"/>
-        <location filename="../src/MainWindow.cpp" line="24807"/>
-        <location filename="../src/MainWindow.cpp" line="24820"/>
-        <location filename="../src/MainWindow.cpp" line="24821"/>
+        <location filename="../src/MainWindow.cpp" line="24837"/>
+        <location filename="../src/MainWindow.cpp" line="24838"/>
+        <location filename="../src/MainWindow.cpp" line="24851"/>
+        <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>Reboot the running host now?</source>
         <translation>Перезавантажити запущений хостел зараз?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24822"/>
+        <location filename="../src/MainWindow.cpp" line="24853"/>
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
@@ -12044,387 +12051,387 @@ The host reboots only after this separate confirmation.</source>
 Після цього окремого підтвердження ведучий перезавантажує тільки .</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24844"/>
+        <location filename="../src/MainWindow.cpp" line="24875"/>
         <source>Rebooting running host</source>
         <translation>Перезавантажувальний зал</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24849"/>
+        <location filename="../src/MainWindow.cpp" line="24880"/>
         <source>Reboot the running host</source>
         <translation>Перезавантаження ходового вузла</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24857"/>
+        <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
         <translation>Перезавантажити, перезавантажити.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24865"/>
-        <location filename="../src/MainWindow.cpp" line="24874"/>
+        <location filename="../src/MainWindow.cpp" line="24896"/>
+        <location filename="../src/MainWindow.cpp" line="24905"/>
         <source>Host reboot not scheduled</source>
         <translation>Перезавантаження не заплановане</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24866"/>
+        <location filename="../src/MainWindow.cpp" line="24897"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
         <translation>Пробіг не розкладав перезавантаження. Нагадка і її нагадування залишаються в дії.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25546"/>
+        <location filename="../src/MainWindow.cpp" line="25621"/>
         <source>Repair → Host file copy</source>
         <translation>Ремонт → Переглянути файл</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25547"/>
+        <location filename="../src/MainWindow.cpp" line="25622"/>
         <source>Host → Repair file copy</source>
         <translation>Хост → Ремонт файлової копії</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25551"/>
+        <location filename="../src/MainWindow.cpp" line="25626"/>
         <source>1. Select source paths from repaired system</source>
         <translation>1. Виберіть початкові шляхи з ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25552"/>
+        <location filename="../src/MainWindow.cpp" line="25627"/>
         <source>2. Choose destination on this host</source>
         <translation>2. Виберіть пункт призначення на такому господарстві</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25553"/>
+        <location filename="../src/MainWindow.cpp" line="25628"/>
         <source>Add File Path…</source>
         <translation>Додати шлях до файлу…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25554"/>
+        <location filename="../src/MainWindow.cpp" line="25629"/>
         <source>Add Folder Path…</source>
         <translation>Додати шлях до папки…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25556"/>
-        <location filename="../src/MainWindow.cpp" line="25635"/>
+        <location filename="../src/MainWindow.cpp" line="25631"/>
+        <location filename="../src/MainWindow.cpp" line="25710"/>
         <source>Enter an absolute folder path as it appears inside the repaired system.</source>
         <translation>Введіть абсолютний шлях папки, що з&apos;являється всередині системи ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25567"/>
+        <location filename="../src/MainWindow.cpp" line="25642"/>
         <source>Choose a host destination folder</source>
         <translation>Виберіть папку призначення хосту</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14132"/>
-        <location filename="../src/MainWindow.cpp" line="25568"/>
+        <location filename="../src/MainWindow.cpp" line="25643"/>
         <source>Browse…</source>
         <translation>Перегляд…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25571"/>
+        <location filename="../src/MainWindow.cpp" line="25646"/>
         <source>1. Select source files or folders from this host</source>
         <translation>1. Виберіть вихідні файли або папки з цього хосту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25572"/>
+        <location filename="../src/MainWindow.cpp" line="25647"/>
         <source>2. Choose destination in repaired system</source>
         <translation>2. Виберіть пункт призначення в ремонтній системі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25575"/>
-        <location filename="../src/MainWindow.cpp" line="25632"/>
+        <location filename="../src/MainWindow.cpp" line="25650"/>
+        <location filename="../src/MainWindow.cpp" line="25707"/>
         <source>Choose one or more source files from the running host.</source>
         <translation>Виберіть один або кілька вихідних файлів з запущеного вузла.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25576"/>
-        <location filename="../src/MainWindow.cpp" line="25636"/>
+        <location filename="../src/MainWindow.cpp" line="25651"/>
+        <location filename="../src/MainWindow.cpp" line="25711"/>
         <source>Choose a source folder from the running host.</source>
         <translation>Виберіть папку джерела з ходового хосту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25581"/>
+        <location filename="../src/MainWindow.cpp" line="25656"/>
         <source>Select a repair target first</source>
         <translation>Виберіть кінцеву задачу ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25582"/>
+        <location filename="../src/MainWindow.cpp" line="25657"/>
         <source>Choose an absolute destination path inside the repaired system</source>
         <translation>Виберіть абсолютний шлях призначення всередині системи ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25583"/>
+        <location filename="../src/MainWindow.cpp" line="25658"/>
         <source>Browse Target Folders…</source>
         <translation>Перегляд цільових складок…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25690"/>
+        <location filename="../src/MainWindow.cpp" line="25765"/>
         <source>Choose host destination folder</source>
         <translation>Виберіть папку призначення ведучих</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25704"/>
-        <location filename="../src/MainWindow.cpp" line="26090"/>
+        <location filename="../src/MainWindow.cpp" line="25779"/>
+        <location filename="../src/MainWindow.cpp" line="26165"/>
         <source>Select a repair target</source>
         <translation>Оберіть кінцевий варіант</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25704"/>
+        <location filename="../src/MainWindow.cpp" line="25779"/>
         <source>Select the repair drive in Systems before choosing a destination inside it.</source>
         <translation>Виберіть привід ремонту в системах, перш ніж вибрати пункт призначення всередині нього.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25714"/>
+        <location filename="../src/MainWindow.cpp" line="25789"/>
         <source>Select repair-system destination</source>
         <translation>Виберіть пункт призначення системи ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25728"/>
+        <location filename="../src/MainWindow.cpp" line="25803"/>
         <source>Choose a destination folder inside the repaired system</source>
         <translation>Виберіть папку призначення всередині системи ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25751"/>
+        <location filename="../src/MainWindow.cpp" line="25826"/>
         <source>Absolute path inside repaired system (for example /home/user/Recovered)</source>
         <translation>Абсолютний шлях всередині системи ремонту (наприклад /home/user/Recovered)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25753"/>
+        <location filename="../src/MainWindow.cpp" line="25828"/>
         <source>Browse repair folders…</source>
         <translation>Перегляд тек для ремонту…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25825"/>
-        <location filename="../src/MainWindow.cpp" line="26015"/>
+        <location filename="../src/MainWindow.cpp" line="25900"/>
+        <location filename="../src/MainWindow.cpp" line="26090"/>
         <source>Browse repaired-system folders</source>
         <translation>Перегляд папок відремонтованої системи</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25840"/>
+        <location filename="../src/MainWindow.cpp" line="25915"/>
         <source>Choose a folder from the repaired system</source>
         <translation>Виберіть папку з системи ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25875"/>
+        <location filename="../src/MainWindow.cpp" line="25950"/>
         <source>Up</source>
         <translation>Вгору</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25876"/>
+        <location filename="../src/MainWindow.cpp" line="25951"/>
         <source>Open Selected</source>
         <translation>Відкрити вибрано</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25878"/>
+        <location filename="../src/MainWindow.cpp" line="25953"/>
         <source>Show the parent folder in the repaired system.</source>
         <translation>Покажіть папку батьків у відновленій системі.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25879"/>
+        <location filename="../src/MainWindow.cpp" line="25954"/>
         <source>Open the selected repaired-system folder.</source>
         <translation>Відкрийте вибрану папку керування.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25880"/>
+        <location filename="../src/MainWindow.cpp" line="25955"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
         <translation>Перезавантажити цю папку з ремонтом через свіжу чителю.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25887"/>
+        <location filename="../src/MainWindow.cpp" line="25962"/>
         <source>Read-only target view; no files are modified.</source>
         <translation>Читання цільового вигляду; немає файлів змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25894"/>
+        <location filename="../src/MainWindow.cpp" line="25969"/>
         <source>Choose This Folder</source>
         <translation>Виберіть цей склад</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25947"/>
-        <location filename="../src/MainWindow.cpp" line="26057"/>
+        <location filename="../src/MainWindow.cpp" line="26022"/>
+        <location filename="../src/MainWindow.cpp" line="26132"/>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
         <translation>Неможливо прочитати цю папку відремонтованої системи. Огляд журналів для помилки помічника.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25933"/>
-        <location filename="../src/MainWindow.cpp" line="25956"/>
+        <location filename="../src/MainWindow.cpp" line="26008"/>
+        <location filename="../src/MainWindow.cpp" line="26031"/>
         <source>Current repaired-system folder: %1</source>
         <translation>Поточна відремонтована система: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25948"/>
+        <location filename="../src/MainWindow.cpp" line="26023"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
         <translation>Перегляд цілі лише для читання; знайдено %1 підпапку(ок). Нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25788"/>
-        <location filename="../src/MainWindow.cpp" line="26128"/>
-        <location filename="../src/MainWindow.cpp" line="26178"/>
+        <location filename="../src/MainWindow.cpp" line="25863"/>
+        <location filename="../src/MainWindow.cpp" line="26203"/>
+        <location filename="../src/MainWindow.cpp" line="26253"/>
         <source>Invalid repair path</source>
         <translation>Інвалідний шлях ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25788"/>
-        <location filename="../src/MainWindow.cpp" line="26128"/>
-        <location filename="../src/MainWindow.cpp" line="26178"/>
+        <location filename="../src/MainWindow.cpp" line="25863"/>
+        <location filename="../src/MainWindow.cpp" line="26203"/>
+        <location filename="../src/MainWindow.cpp" line="26253"/>
         <source>Use an absolute path inside the repaired system. Parent-directory escape paths are not accepted.</source>
         <translation>Використовуйте абсолютний шлях всередині системи ремонту. Не приймаються батьківські шляхи.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26118"/>
+        <location filename="../src/MainWindow.cpp" line="26193"/>
         <source>Repair-system source file</source>
         <translation>Ремонт-система вихідного файлу</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26119"/>
+        <location filename="../src/MainWindow.cpp" line="26194"/>
         <source>Enter an absolute file path inside the repaired system:</source>
         <translation>Введіть абсолютний шлях файлу всередині системи ремонту:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26142"/>
+        <location filename="../src/MainWindow.cpp" line="26217"/>
         <source>Select host files</source>
         <translation>Виберіть файли</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26168"/>
+        <location filename="../src/MainWindow.cpp" line="26243"/>
         <source>Repair-system source folder</source>
         <translation>Відновлення-система вихідної папки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26169"/>
+        <location filename="../src/MainWindow.cpp" line="26244"/>
         <source>Enter an absolute folder path inside the repaired system:</source>
         <translation>Введіть абсолютний шлях папки всередині системи ремонту:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26192"/>
+        <location filename="../src/MainWindow.cpp" line="26267"/>
         <source>Select host folder</source>
         <translation>Виберіть папку Ведучого</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26244"/>
+        <location filename="../src/MainWindow.cpp" line="26319"/>
         <source>Add at least one source file or folder.</source>
         <translation>Додати принаймні один файл або папку.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26248"/>
+        <location filename="../src/MainWindow.cpp" line="26323"/>
         <source>Choose a destination folder.</source>
         <translation>Виберіть папку призначення.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26252"/>
+        <location filename="../src/MainWindow.cpp" line="26327"/>
         <source>rsync is required for verified File Copy.</source>
         <translation>rsync необхідний для перевіреного копіювання файлів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26261"/>
+        <location filename="../src/MainWindow.cpp" line="26336"/>
         <source>Repair → Host requires an existing, non-symlink host destination folder.</source>
         <translation>Ремонт → Хост вимагає існуючої папки призначення несимлінка.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26266"/>
+        <location filename="../src/MainWindow.cpp" line="26341"/>
         <source>Host → Repair requires a specific absolute path inside the repaired system.</source>
         <translation>Хост → Ремонт вимагає конкретного абсолютного шляху всередині системи ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26349"/>
-        <location filename="../src/MainWindow.cpp" line="26455"/>
+        <location filename="../src/MainWindow.cpp" line="26424"/>
+        <location filename="../src/MainWindow.cpp" line="26530"/>
         <source>Execute a command on the running host as root.</source>
         <translation>Виконувати команду на біговому хості як корінь.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26397"/>
-        <location filename="../src/MainWindow.cpp" line="26611"/>
+        <location filename="../src/MainWindow.cpp" line="26472"/>
+        <location filename="../src/MainWindow.cpp" line="26686"/>
         <source>Host shell</source>
         <translation>Штукатурка</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26426"/>
+        <location filename="../src/MainWindow.cpp" line="26501"/>
         <source>Run on Host</source>
         <translation>Запуск на Хост</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26436"/>
+        <location filename="../src/MainWindow.cpp" line="26511"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
         <translation>Команди можуть змінювати ходовий хост. Перегляньте кожну команду перед запуском.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26451"/>
+        <location filename="../src/MainWindow.cpp" line="26526"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26452"/>
+        <location filename="../src/MainWindow.cpp" line="26527"/>
         <source>Host Shell</source>
         <translation>Хост Shell</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9229"/>
-        <location filename="../src/MainWindow.cpp" line="26456"/>
+        <location filename="../src/MainWindow.cpp" line="26531"/>
         <source>Execute a command inside the selected repair system as root.</source>
         <translation>Виконувати команду в обраній системі ремонту як корінь.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10602"/>
-        <location filename="../src/MainWindow.cpp" line="37667"/>
-        <location filename="../src/MainWindow.cpp" line="37974"/>
+        <location filename="../src/MainWindow.cpp" line="37742"/>
+        <location filename="../src/MainWindow.cpp" line="38049"/>
         <source>Kernel repair</source>
         <translation>Кернел ремонт</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26496"/>
+        <location filename="../src/MainWindow.cpp" line="26571"/>
         <source>• %1: %2 changed from &apos;%3&apos; to &apos;%4&apos;</source>
         <translation>• %1: %2 змінився з &apos;%3&apos; до &apos;%4&apos;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26561"/>
+        <location filename="../src/MainWindow.cpp" line="26636"/>
         <source>A diagnostic or repair is still running; wait a moment and retry the command.</source>
         <translation>Проводиться діагностичний або ремонт, чекаючи моменту і повторення команди.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26567"/>
+        <location filename="../src/MainWindow.cpp" line="26642"/>
         <source>Host shell unavailable</source>
         <translation>Хостове оболонка 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26568"/>
+        <location filename="../src/MainWindow.cpp" line="26643"/>
         <source>Chroot shell unavailable</source>
         <translation>Шротова оболонка 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26583"/>
+        <location filename="../src/MainWindow.cpp" line="26658"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
         <translation>Нерозчинений ходовий стиль; не було відправлено командний ряд.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26584"/>
+        <location filename="../src/MainWindow.cpp" line="26659"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
         <translation>Неповторний спосіб ремонту цільової ідентичності, не було відправлено команду оболонок.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26607"/>
+        <location filename="../src/MainWindow.cpp" line="26682"/>
         <source>Running host shell command</source>
         <translation>Команда оболонки запущеного хоста</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26608"/>
+        <location filename="../src/MainWindow.cpp" line="26683"/>
         <source>Running chroot shell command</source>
         <translation>Запуск команди оболонки chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26701"/>
+        <location filename="../src/MainWindow.cpp" line="26776"/>
         <source>the affected repository</source>
         <translation>уражені репозитори</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26714"/>
+        <location filename="../src/MainWindow.cpp" line="26789"/>
         <source>Repository metadata changed</source>
         <translation>Змінено репозиторію метаданих</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26715"/>
+        <location filename="../src/MainWindow.cpp" line="26790"/>
         <source>The repository changed its release metadata:
 %1</source>
         <translation>Репозиторій змінив свої метадані релізу:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26709"/>
+        <location filename="../src/MainWindow.cpp" line="26784"/>
         <source>The package manager refused the change. Allowing it re-runs the command once with Acquire::AllowReleaseInfoChange=true; the change is accepted for this retry only. Signature, key and package verification remain enforced.
 
 Retry command:
@@ -12435,63 +12442,63 @@ Retry command:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26717"/>
+        <location filename="../src/MainWindow.cpp" line="26792"/>
         <source>Allow and Retry</source>
         <translation>Дозволити та повторити</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26733"/>
+        <location filename="../src/MainWindow.cpp" line="26808"/>
         <source>Host shell response incomplete</source>
         <translation>Відповідність ходової оболонки неповний</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26733"/>
+        <location filename="../src/MainWindow.cpp" line="26808"/>
         <source>Chroot shell response incomplete</source>
         <translation>Відповідність по оболонці Chroot неповний</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26733"/>
+        <location filename="../src/MainWindow.cpp" line="26808"/>
         <source>The privileged helper did not return a complete response for this command. The request was treated as failed; review the output and Logs before retrying.</source>
         <translation>Привілейований помічник не повернув повну відповідь на цю команду. Заявка була оброблена як не вдалося; огляд виходу і журнали перед переробкою.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26811"/>
-        <location filename="../src/MainWindow.cpp" line="26838"/>
+        <location filename="../src/MainWindow.cpp" line="26886"/>
+        <location filename="../src/MainWindow.cpp" line="26913"/>
         <source>File Copy unavailable</source>
         <translation>Файл Копіювання 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26820"/>
+        <location filename="../src/MainWindow.cpp" line="26895"/>
         <source>Previewing file copy</source>
         <translation>Перегляд копіювання файлів</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26831"/>
+        <location filename="../src/MainWindow.cpp" line="26906"/>
         <source>Preview File Copy</source>
         <translation>Preview Файл Копіювати</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26845"/>
+        <location filename="../src/MainWindow.cpp" line="26920"/>
         <source>Smart destination ownership</source>
         <translation>Розумна власність призначення</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26868"/>
+        <location filename="../src/MainWindow.cpp" line="26943"/>
         <source>… %1 more item(s)</source>
         <translation>… %1 докладніше (s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26882"/>
+        <location filename="../src/MainWindow.cpp" line="26957"/>
         <source>Confirm File Copy</source>
         <translation>Підтвердити копіювання файлів</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26883"/>
+        <location filename="../src/MainWindow.cpp" line="26958"/>
         <source>%1 — copy and verify %2 source item(s)?</source>
         <translation>%1 — копія та перевірка пункту джерело %2 (s)?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26871"/>
+        <location filename="../src/MainWindow.cpp" line="26946"/>
         <source>Destination: %1
 Ownership: %2
 
@@ -12508,7 +12515,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26874"/>
+        <location filename="../src/MainWindow.cpp" line="26949"/>
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
@@ -12517,7 +12524,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26876"/>
+        <location filename="../src/MainWindow.cpp" line="26951"/>
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
@@ -12526,7 +12533,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26878"/>
+        <location filename="../src/MainWindow.cpp" line="26953"/>
         <source>SENSITIVE TARGET PATH: this destination can change boot or operating-system files.
 
 </source>
@@ -12535,247 +12542,247 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26881"/>
+        <location filename="../src/MainWindow.cpp" line="26956"/>
         <source>rsync does not use --delete, so unrelated destination files remain. A second checksum/metadata pass and SHA-256 verification of regular files run after the copy.</source>
         <translation>rsync не використовує --delete, тому не пов&apos;язані файли призначення залишаються. Другий контрольно-вимірювальний прохід і перевірка SHA-256 після копіювання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26889"/>
+        <location filename="../src/MainWindow.cpp" line="26964"/>
         <source>Copying files</source>
         <translation>Копіювання файлів</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26904"/>
+        <location filename="../src/MainWindow.cpp" line="26979"/>
         <source>File Copy — %1</source>
         <translation>Файл Копіювання — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26950"/>
+        <location filename="../src/MainWindow.cpp" line="27025"/>
         <source>Available — KF6 KAuth linked</source>
         <translation>Доступно — KF6 KAuth пов&apos;язаний</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26952"/>
+        <location filename="../src/MainWindow.cpp" line="27027"/>
         <source>Not compiled — optional integration unavailable</source>
         <translation>Не скомпільовано — додаткова інтеграція 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26934"/>
+        <location filename="../src/MainWindow.cpp" line="27009"/>
         <source>Available</source>
         <translation>В наявності</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26939"/>
+        <location filename="../src/MainWindow.cpp" line="27014"/>
         <source>Missing</source>
         <translation>Мапа</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27745"/>
+        <location filename="../src/MainWindow.cpp" line="27820"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Діагностика ходового хосту вимагає технічного обслуговування. Виберіть запас на захищеній ходової карти в системах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27842"/>
+        <location filename="../src/MainWindow.cpp" line="27917"/>
         <source>Individual diagnostics have changed. Please re-run all diagnostics.</source>
         <translation>Зміна індивідуальної діагностики. Будь ласка, перейміть всі діагнози.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27863"/>
+        <location filename="../src/MainWindow.cpp" line="27938"/>
         <source>Select a repair target in Systems.</source>
         <translation>Оберіть цільову для ремонту в системах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27891"/>
+        <location filename="../src/MainWindow.cpp" line="27966"/>
         <source>Cached: %1 result</source>
         <translation>Кешовано: результат %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27895"/>
+        <location filename="../src/MainWindow.cpp" line="27970"/>
         <source>Cached: %1 — protected running-host result.</source>
         <translation>Заплановано: %1 — захищений ходовий результат.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27911"/>
+        <location filename="../src/MainWindow.cpp" line="27986"/>
         <source>Re-run Diagnostic</source>
         <translation>Повторно запустити діагностику</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27885"/>
+        <location filename="../src/MainWindow.cpp" line="27960"/>
         <source>Please re-run this diagnostic after the last repair or target configuration change.</source>
         <translation>Будь ласка, перейміть цей діагноз після останнього ремонту або зміни конфігурації цілі.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27899"/>
+        <location filename="../src/MainWindow.cpp" line="27974"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
         <translation>Доступно — ознайомтесь з перевіркою системи ремонту; авторизація адміністратора вже працює для цього вікна Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27900"/>
+        <location filename="../src/MainWindow.cpp" line="27975"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
         <translation>Доступно — ознайомтесь з перевіркою системи ремонту; перша дія кореневої дії вимагатиме адміністратора.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27886"/>
+        <location filename="../src/MainWindow.cpp" line="27961"/>
         <source>Please re-run this diagnostic after the last repair action.</source>
         <translation>Будь ласка, переконайте діагностику після останнього ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27902"/>
+        <location filename="../src/MainWindow.cpp" line="27977"/>
         <source>Available — protected running host</source>
         <translation>Доступно — захищений холост</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28237"/>
+        <location filename="../src/MainWindow.cpp" line="28312"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
         <translation>Старт читання-only %1 діагностичний &quot;%2&quot; на %3 (%4).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28248"/>
+        <location filename="../src/MainWindow.cpp" line="28323"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
         <translation>Читання діагностика %1 &apos;%2&apos; %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5130"/>
-        <location filename="../src/MainWindow.cpp" line="28250"/>
+        <location filename="../src/MainWindow.cpp" line="28325"/>
         <source>completed</source>
         <translation>завершено</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5132"/>
-        <location filename="../src/MainWindow.cpp" line="28250"/>
+        <location filename="../src/MainWindow.cpp" line="28325"/>
         <source>failed</source>
         <translation>не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28288"/>
-        <location filename="../src/MainWindow.cpp" line="28374"/>
+        <location filename="../src/MainWindow.cpp" line="28363"/>
+        <location filename="../src/MainWindow.cpp" line="28449"/>
         <source>%1 finished with exit code 0 (success).</source>
         <translation>%1 закінчив вихідний код 0 (success).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28303"/>
-        <location filename="../src/MainWindow.cpp" line="28426"/>
+        <location filename="../src/MainWindow.cpp" line="28378"/>
+        <location filename="../src/MainWindow.cpp" line="28501"/>
         <source>Target diagnostic unavailable</source>
         <translation>Цільова діагностика 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28328"/>
+        <location filename="../src/MainWindow.cpp" line="28403"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
         <translation>Відхилено діагностичну діагностику «%1», оскільки активна мета ремонту змінилася під час виконання запиту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28390"/>
-        <location filename="../src/MainWindow.cpp" line="28425"/>
+        <location filename="../src/MainWindow.cpp" line="28465"/>
+        <location filename="../src/MainWindow.cpp" line="28500"/>
         <source>Host diagnostic unavailable</source>
         <translation>Хост діагностичний 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28927"/>
+        <location filename="../src/MainWindow.cpp" line="29002"/>
         <source>No repair target is ready for diagnostics.</source>
         <translation>Для діагностики немає поставлених завдань.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28930"/>
+        <location filename="../src/MainWindow.cpp" line="29005"/>
         <source>The selected repair target is ready for diagnostics.</source>
         <translation>Підібране завдання ремонту готове до діагностики.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28935"/>
+        <location filename="../src/MainWindow.cpp" line="29010"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Діагностика ходового хосту вимагає технічного обслуговування. Оберіть обслуговування хостів на захищеній ходової картки в системах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28941"/>
+        <location filename="../src/MainWindow.cpp" line="29016"/>
         <source>The running host is not resolved for diagnostics.</source>
         <translation>Пробіг не вирішується для діагностики.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28944"/>
+        <location filename="../src/MainWindow.cpp" line="29019"/>
         <source>The running host is ready for diagnostics.</source>
         <translation>Пробіг готовий до діагностики.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28959"/>
+        <location filename="../src/MainWindow.cpp" line="29034"/>
         <source>Target diagnostics were invalidated by a repair or target change.</source>
         <translation>Цільова діагностика недійсна ремонтом або зміною цілі.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28963"/>
+        <location filename="../src/MainWindow.cpp" line="29038"/>
         <source>Target diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Цільові діагностичні розділи були недійсними відремонтованими діями та чекають регенерації.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28967"/>
+        <location filename="../src/MainWindow.cpp" line="29042"/>
         <source>No cached diagnostics belong to the selected target.</source>
         <translation>Немає кешованої діагностики, що відноситься до обраної мети.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28971"/>
+        <location filename="../src/MainWindow.cpp" line="29046"/>
         <source>No cached diagnostics exist for the selected target.</source>
         <translation>Для обраної мети існує окрема діагностика.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28978"/>
+        <location filename="../src/MainWindow.cpp" line="29053"/>
         <source>Running-host diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Ведуться діагностичні зрізи, які були недійсними шляхом ремонту і чекають регенерації.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28982"/>
+        <location filename="../src/MainWindow.cpp" line="29057"/>
         <source>No cached running-host diagnostics exist.</source>
         <translation>Не існує діагностики кешування.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29039"/>
+        <location filename="../src/MainWindow.cpp" line="29114"/>
         <source>Automatic diagnostics regeneration is disabled in Settings.</source>
         <translation>Автоматична регенерація діагнозу вимкнена в налаштуваннях.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29042"/>
+        <location filename="../src/MainWindow.cpp" line="29117"/>
         <source>A diagnostic or repair operation is already in progress.</source>
         <translation>Ведуться роботи з діагностики або ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29059"/>
-        <location filename="../src/MainWindow.cpp" line="32613"/>
-        <location filename="../src/MainWindow.cpp" line="32615"/>
-        <location filename="../src/MainWindow.cpp" line="32767"/>
+        <location filename="../src/MainWindow.cpp" line="29134"/>
+        <location filename="../src/MainWindow.cpp" line="32688"/>
+        <location filename="../src/MainWindow.cpp" line="32690"/>
+        <location filename="../src/MainWindow.cpp" line="32842"/>
         <source>Current-scope diagnostic evidence is fresh.</source>
         <translation>Сучасніоскопічні докази є свіжими.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29085"/>
+        <location filename="../src/MainWindow.cpp" line="29160"/>
         <source>Unknown repair tool: %1.</source>
         <translation>Невідомий інструмент ремонту: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29089"/>
-        <location filename="../src/MainWindow.cpp" line="29295"/>
-        <location filename="../src/MainWindow.cpp" line="38958"/>
+        <location filename="../src/MainWindow.cpp" line="29164"/>
+        <location filename="../src/MainWindow.cpp" line="29370"/>
+        <location filename="../src/MainWindow.cpp" line="39033"/>
         <source>Select a repair target in Systems first.</source>
         <translation>Виберіть запасну ціль в системах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22513"/>
-        <location filename="../src/MainWindow.cpp" line="22603"/>
-        <location filename="../src/MainWindow.cpp" line="22752"/>
-        <location filename="../src/MainWindow.cpp" line="22818"/>
-        <location filename="../src/MainWindow.cpp" line="29092"/>
-        <location filename="../src/MainWindow.cpp" line="29124"/>
+        <location filename="../src/MainWindow.cpp" line="22543"/>
+        <location filename="../src/MainWindow.cpp" line="22633"/>
+        <location filename="../src/MainWindow.cpp" line="22782"/>
+        <location filename="../src/MainWindow.cpp" line="22848"/>
+        <location filename="../src/MainWindow.cpp" line="29167"/>
+        <location filename="../src/MainWindow.cpp" line="29199"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
         <translation>Діагностичні докази відносяться до різних цілей. Діагностика запуску для обраної мети.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26405"/>
+        <location filename="../src/MainWindow.cpp" line="26480"/>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Запустіть команду на біговому хості як корінь (sudo не потрібно). Команди виконуються безпосередньо на активній системі. Коли команда запитує питання, вона з&apos;являється в режимі в вихідному вікні, і ви відповіли її в рядок відповіді нижче виходу; скасування (або залишити відповідь порожній) зупиняє команду. Неактивні прапори, такі як apt-get -y Update залишаються рекомендованими для ненавчених трас. Вихід зберігається в цьому вікні і в журналі додатків.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27646"/>
+        <location filename="../src/MainWindow.cpp" line="27721"/>
         <source>Install %1 on the running host.</source>
         <translation>Встановіть %1 на біговій хості.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27231"/>
+        <location filename="../src/MainWindow.cpp" line="27306"/>
         <source>Install on the running host</source>
         <translation>Встановити на біговому господарі</translation>
     </message>
@@ -12821,15 +12828,15 @@ Sources:
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10607"/>
-        <location filename="../src/MainWindow.cpp" line="37842"/>
-        <location filename="../src/MainWindow.cpp" line="39890"/>
+        <location filename="../src/MainWindow.cpp" line="37917"/>
+        <location filename="../src/MainWindow.cpp" line="39965"/>
         <source>Input device repair</source>
         <translation>Ремонт вхідних пристроїв</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10609"/>
-        <location filename="../src/MainWindow.cpp" line="37852"/>
-        <location filename="../src/MainWindow.cpp" line="39913"/>
+        <location filename="../src/MainWindow.cpp" line="37927"/>
+        <location filename="../src/MainWindow.cpp" line="39988"/>
         <source>Network / connectivity repair</source>
         <translation>Мережеві / ремонт з&apos;єднання</translation>
     </message>
@@ -12956,43 +12963,43 @@ Sources:
         <translation>Цей запис генерується всередині умовного блоку і не можна перезамовити.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23433"/>
-        <location filename="../src/MainWindow.cpp" line="23453"/>
+        <location filename="../src/MainWindow.cpp" line="23464"/>
+        <location filename="../src/MainWindow.cpp" line="23484"/>
         <source>Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Ручний знімок, створений: %1 — знімний інвентар перевантажується в фоновому режимі.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23437"/>
+        <location filename="../src/MainWindow.cpp" line="23468"/>
         <source>The manual snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>Створено ручну знімку, вивантажувальну інвентаризацію на фоні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23471"/>
+        <location filename="../src/MainWindow.cpp" line="23502"/>
         <source>Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Створення Snapshot пропущено: %1 — підтвердження було відхилено або вилучено; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23509"/>
+        <location filename="../src/MainWindow.cpp" line="23540"/>
         <source>Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Створення знімків скасовано: %1 — створення було припинено за вашим запитом після початку мутації; недійсною пошкоджену діагностику та перезавантажено знімний інвентар.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23518"/>
+        <location filename="../src/MainWindow.cpp" line="23549"/>
         <source>Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Створення знімків скасовано: %1 — створення було скасовано до будь-яких змін; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23531"/>
+        <location filename="../src/MainWindow.cpp" line="23562"/>
         <source>Manual snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Ручне створення знімків не вдалося: %1 — створення не завершено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23539"/>
+        <location filename="../src/MainWindow.cpp" line="23570"/>
         <source>The manual snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>ручне створення знімків не завершено. Огляд журналів для результату.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23748"/>
+        <location filename="../src/MainWindow.cpp" line="23779"/>
         <source>Snapshot deletion complete: %1
 
 %2</source>
@@ -13001,30 +13008,30 @@ Sources:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23761"/>
-        <location filename="../src/MainWindow.cpp" line="23818"/>
+        <location filename="../src/MainWindow.cpp" line="23792"/>
+        <location filename="../src/MainWindow.cpp" line="23849"/>
         <source>The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Решта знімка не може бути ідентифікована в перевантаженому інвентарі; виберіть один в списку знімків і виберіть Inspect Selected.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23762"/>
-        <location filename="../src/MainWindow.cpp" line="23819"/>
+        <location filename="../src/MainWindow.cpp" line="23793"/>
+        <location filename="../src/MainWindow.cpp" line="23850"/>
         <source>The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Автоматична перевірка решти знімків не завершено; виберіть один у списку знімків і виберіть пункт Вибране.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23763"/>
-        <location filename="../src/MainWindow.cpp" line="23820"/>
+        <location filename="../src/MainWindow.cpp" line="23794"/>
+        <location filename="../src/MainWindow.cpp" line="23851"/>
         <source>No snapshots remain in the store; there is no snapshot to inspect.</source>
         <translation>Немає знімків, що залишаються в магазині; немає знімків, щоб перевірити.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23778"/>
+        <location filename="../src/MainWindow.cpp" line="23809"/>
         <source>Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Зняття знімків, що пропущено: %1 — це підтвердження було відхилено або вилучено; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23802"/>
+        <location filename="../src/MainWindow.cpp" line="23833"/>
         <source>Snapshot deletion partially completed: %1
 
 %2</source>
@@ -13033,69 +13040,69 @@ Sources:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23840"/>
+        <location filename="../src/MainWindow.cpp" line="23871"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was stopped at your request after the first deletion; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Зняття знімків скасовано: %1 — видалення було припинено за вашим запитом після першого видалення; недійсною діагностику пошкодженого кешу та перезавантажено знімний інвентар.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23846"/>
+        <location filename="../src/MainWindow.cpp" line="23877"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was cancelled before any change; nothing was modified.</source>
         <translation>Зняття знімків скасовано: %1 — видалення скасовано до будь-яких змін; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23861"/>
+        <location filename="../src/MainWindow.cpp" line="23892"/>
         <source>Snapshot deletion failed: %1 — the deletion did not complete.</source>
         <translation>Зняття знімків не вдалося: %1 — видалення не завершено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23876"/>
+        <location filename="../src/MainWindow.cpp" line="23907"/>
         <source>The snapshot deletion did not complete. Review the Logs for the outcome.</source>
         <translation>Знімання знімків не завершено. Огляд журналів для результату.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23888"/>
+        <location filename="../src/MainWindow.cpp" line="23919"/>
         <source>the Num Lock early-boot repair</source>
         <translation>Ремонт Lock Lock</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23891"/>
+        <location filename="../src/MainWindow.cpp" line="23922"/>
         <source>the display manager switch</source>
         <translation>перемикач диспетчера дисплея</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23894"/>
+        <location filename="../src/MainWindow.cpp" line="23925"/>
         <source>the input-device repair</source>
         <translation>ремонт вхідних приладів</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23897"/>
+        <location filename="../src/MainWindow.cpp" line="23928"/>
         <source>the network repair</source>
         <translation>Ремонт мережі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23900"/>
+        <location filename="../src/MainWindow.cpp" line="23931"/>
         <source>the kernel repair</source>
         <translation>Ремонт ядер</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23903"/>
+        <location filename="../src/MainWindow.cpp" line="23934"/>
         <source>the firmware boot-entry change</source>
         <translation>зміна мікропрограми</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23906"/>
+        <location filename="../src/MainWindow.cpp" line="23937"/>
         <source>the running-host rollback</source>
         <translation>ходовий вал</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24382"/>
+        <location filename="../src/MainWindow.cpp" line="24413"/>
         <source>The %1 repair took effect at boot %2; the reboot reminder was cleared.</source>
         <translation>Ремонт %1 приймав дію на завантаження %2; нагадування перезавантаження було очищено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24226"/>
-        <location filename="../src/MainWindow.cpp" line="24504"/>
-        <location filename="../src/MainWindow.cpp" line="24803"/>
+        <location filename="../src/MainWindow.cpp" line="24257"/>
+        <location filename="../src/MainWindow.cpp" line="24535"/>
+        <location filename="../src/MainWindow.cpp" line="24834"/>
         <source>Reboot required for %1: %2</source>
         <translation>Перезавантаження для %1: %2</translation>
     </message>
@@ -13286,47 +13293,47 @@ The previous root is kept as the rollback undo point and the boot stack passed r
 Попереднє корінь зберігається в якості точки зворотного відключення і завантажувального стека пропущено конденсацію. Пропагований корінь приймає ефект при перезавантаженні на наступні черевики — перезавантажити ціль, як правило, коли готовий (відновлення господаря ніколи не перезавантажує його).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22270"/>
+        <location filename="../src/MainWindow.cpp" line="22300"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Rolling назад /home до знімок %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22274"/>
+        <location filename="../src/MainWindow.cpp" line="22304"/>
         <source>Home snapshot rollback</source>
         <translation>Головна snapshot rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22278"/>
+        <location filename="../src/MainWindow.cpp" line="22308"/>
         <source>The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>Підготовлений план повернення /home. План з&apos;являється нижче; запит підтвердження відповідав в цьому вікні, перш ніж все змінилося.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22291"/>
+        <location filename="../src/MainWindow.cpp" line="22321"/>
         <source>Preparing read-only /home rollback plan for home snapshot %1.</source>
         <translation>Підготовка плану повернення зчитування /home для домашнього знімку %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22294"/>
+        <location filename="../src/MainWindow.cpp" line="22324"/>
         <source>Preflight /home rollback %1</source>
         <translation>Підсвічування /home зворотний зв&apos;язок %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22305"/>
+        <location filename="../src/MainWindow.cpp" line="22335"/>
         <source>Home snapshot %1 rollback preflight failed; no data was changed.</source>
         <translation>Головна знімок екрана %1 не вдалося; ніяких даних було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22307"/>
+        <location filename="../src/MainWindow.cpp" line="22337"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
         <translation>Попередня перевірка відкату /home не вдалася; жодні дані не змінено. Перегляньте вивід і закрийте це вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22309"/>
+        <location filename="../src/MainWindow.cpp" line="22339"/>
         <source>Home rollback preflight failed</source>
         <translation>Головна зворотній дзвінок не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22309"/>
+        <location filename="../src/MainWindow.cpp" line="22339"/>
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -13335,23 +13342,23 @@ Review the Logs for the outcome.</source>
 Перегляньте журнали, щоб дізнатися результат.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22314"/>
+        <location filename="../src/MainWindow.cpp" line="22344"/>
         <source>Starting Btrfs /home rollback to home snapshot %1.</source>
         <translation>початок btrfs /home відключення до домашнього знімку %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22321"/>
+        <location filename="../src/MainWindow.cpp" line="22351"/>
         <source>Roll back /home to snapshot %1</source>
         <translation>Рол назад /home до знімок %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22356"/>
+        <location filename="../src/MainWindow.cpp" line="22386"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
         <translation>Головна snapshot rollback поетапно. Перегляньте вихід, потім закрийте вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22366"/>
-        <location filename="../src/MainWindow.cpp" line="22375"/>
+        <location filename="../src/MainWindow.cpp" line="22396"/>
+        <location filename="../src/MainWindow.cpp" line="22405"/>
         <source>Home snapshot rollback staged</source>
         <translation>Головна snapshot rollback поетапно</translation>
     </message>
@@ -13368,7 +13375,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 Не пропустіть будинок, розгорніть будь-який час з вкладки Snapshots (Cancel).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22375"/>
+        <location filename="../src/MainWindow.cpp" line="22405"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
@@ -13381,127 +13388,127 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 Не пропустіть будинок, розгорніть будь-який час з вкладки Snapshots (Cancel).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22385"/>
+        <location filename="../src/MainWindow.cpp" line="22415"/>
         <source>Home snapshot %1 rollback was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Головна знімок екрана %1 був відхилений під час підтвердження; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22387"/>
+        <location filename="../src/MainWindow.cpp" line="22417"/>
         <source>Home snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Головна snapshot rollback пропущено — підтвердження було відхилено або вилучено; не було внесено зміни. Закрийте вікно, щоб продовжити.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22405"/>
+        <location filename="../src/MainWindow.cpp" line="22435"/>
         <source>Home snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded.</source>
         <translation>Знімок екрана %1 було припинено на Ваш запит після того, як була встановлена інтенсивна інтенсивна діагностика, яка була недійсною, і було перезавантажено інвентар для дому.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22408"/>
+        <location filename="../src/MainWindow.cpp" line="22438"/>
         <source>Home snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Знімок екрана %1 було скасовано до будь-яких змін; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22412"/>
+        <location filename="../src/MainWindow.cpp" line="22442"/>
         <source>Home snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>Відмінено зворотний дзвінок. Перегляньте вихід, потім закрийте вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22414"/>
+        <location filename="../src/MainWindow.cpp" line="22444"/>
         <source>Home snapshot rollback stopped at your request.</source>
         <translation>На Ваш запит припинили зворотний дзвінок.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22415"/>
+        <location filename="../src/MainWindow.cpp" line="22445"/>
         <source>Home snapshot rollback cancelled</source>
         <translation>Головна Зворотній зв&apos;язок скасовано</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22417"/>
+        <location filename="../src/MainWindow.cpp" line="22447"/>
         <source>The /home rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Після того, як розпочато роботу мутації, було припинено зворотний зв’язок /home; автоматично скасовано пошкоджену діагностику, яка була вилучена автоматично. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22418"/>
+        <location filename="../src/MainWindow.cpp" line="22448"/>
         <source>The /home rollback was stopped at your request before any change was made. Nothing was modified; the home snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>Здійснено зворотний дзвінок /home. Ніщо було змінено; в дійсності домашня знімна інвентаризація та діагностика.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22440"/>
+        <location filename="../src/MainWindow.cpp" line="22470"/>
         <source>the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>відкат /home не завершився; уражені кешовані діагностики визнано недійсними, а перелік знімків /home перезавантажено. Повторно згенеруйте діагностики та перегляньте вивід операції перед наступним ремонтом або перезавантаженням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22441"/>
+        <location filename="../src/MainWindow.cpp" line="22471"/>
         <source>Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.</source>
         <translation>Відкат знімка /home %1 не завершився до будь-якої зміни; нічого не було змінено, і кешовані докази залишаються чинними.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22443"/>
+        <location filename="../src/MainWindow.cpp" line="22473"/>
         <source>The home snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Знімання будинку не вдалося успішно завершити. Перегляньте вихід, потім закрийте вікно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22445"/>
+        <location filename="../src/MainWindow.cpp" line="22475"/>
         <source>Home snapshot rollback failed</source>
         <translation>Головна Знімання знімок не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22445"/>
+        <location filename="../src/MainWindow.cpp" line="22475"/>
         <source>The /home rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved /home subvolume automatically when the post-switch validation fails.</source>
         <translation>ТР107X не вдалося успішно завершити. Не перезавантажуйте, поки ви переглядаєте вихід Snapshots та журнали. Помічник намагається відновити збережені /home subvolume автоматично при введенні після висихання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22769"/>
-        <location filename="../src/MainWindow.cpp" line="22780"/>
+        <location filename="../src/MainWindow.cpp" line="22799"/>
+        <location filename="../src/MainWindow.cpp" line="22810"/>
         <source>Running-host /home snapshot rollback is unavailable.</source>
         <translation>Запуск-host /home знімний зворотний дзвінок є недоступним.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22770"/>
-        <location filename="../src/MainWindow.cpp" line="22781"/>
+        <location filename="../src/MainWindow.cpp" line="22800"/>
+        <location filename="../src/MainWindow.cpp" line="22811"/>
         <source>/home snapshot rollback is unavailable for the selected target.</source>
         <translation>/home знімний валок є недоступним для обраної мети.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22773"/>
-        <location filename="../src/MainWindow.cpp" line="22892"/>
+        <location filename="../src/MainWindow.cpp" line="22803"/>
+        <location filename="../src/MainWindow.cpp" line="22922"/>
         <source>Home snapshot rollback has unknown capability evidence.</source>
         <translation>Головна знімок знімок має невідомі дані про можливість.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22788"/>
+        <location filename="../src/MainWindow.cpp" line="22818"/>
         <source>Running-host /home snapshot rollback is available.</source>
         <translation>Запуск-host /home знімний зворотний дзвінок доступний.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22789"/>
+        <location filename="../src/MainWindow.cpp" line="22819"/>
         <source>/home snapshot rollback is available for the selected target.</source>
         <translation>/home знімний валок доступний для обраної мети.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22845"/>
-        <location filename="../src/MainWindow.cpp" line="22880"/>
+        <location filename="../src/MainWindow.cpp" line="22875"/>
+        <location filename="../src/MainWindow.cpp" line="22910"/>
         <source>A manual /home snapshot can be created on the running host after the confirmation.</source>
         <translation>ручний /home знімок може бути створений на ходу після підтвердження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22846"/>
-        <location filename="../src/MainWindow.cpp" line="22881"/>
+        <location filename="../src/MainWindow.cpp" line="22876"/>
+        <location filename="../src/MainWindow.cpp" line="22911"/>
         <source>A manual /home snapshot can be created on the repair target after the confirmation.</source>
         <translation>ручний /home знімок може бути створений на робочій цілі після підтвердження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22897"/>
+        <location filename="../src/MainWindow.cpp" line="22927"/>
         <source>Running-host /home snapshot creation is unavailable.</source>
         <translation>Запуск-host /home snapshot створення 0.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22898"/>
+        <location filename="../src/MainWindow.cpp" line="22928"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home Snapshot створення є недоступним для обраної мети.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23202"/>
+        <location filename="../src/MainWindow.cpp" line="23233"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
@@ -13510,113 +13517,113 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Використовуйте перезавантаження зараз, щоб перезавантажити відразу, або пізніше, щоб зберегти робочі та перезавантажити вручну.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23339"/>
+        <location filename="../src/MainWindow.cpp" line="23370"/>
         <source>Creating a manual /home snapshot on the running host</source>
         <translation>Створення посібника /home знімок на ходовому хості</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23342"/>
+        <location filename="../src/MainWindow.cpp" line="23373"/>
         <source>Creating a manual /home snapshot on the repair target</source>
         <translation>Створення ручного /home знімка на робочому місці</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23348"/>
+        <location filename="../src/MainWindow.cpp" line="23379"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host %1 (%2 /home).</source>
         <translation>Створення одного типу &quot;Boot Bitch ручного домашнього знімку&quot; на біговому хості %1 (%2 /home).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23353"/>
+        <location filename="../src/MainWindow.cpp" line="23384"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target %1 (%2 /home).</source>
         <translation>Створення одного типу &quot;Boot Bitch ручного домашнього знімку&quot; на робочій цілі %1 (%2 /home).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23366"/>
+        <location filename="../src/MainWindow.cpp" line="23397"/>
         <source>Create a manual /home snapshot on the running host</source>
         <translation>Створіть ручний /home знімок на ходовому хості</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23369"/>
+        <location filename="../src/MainWindow.cpp" line="23400"/>
         <source>Create a manual /home snapshot on the repair target</source>
         <translation>Створіть ручний /home знімок на тему ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23431"/>
-        <location filename="../src/MainWindow.cpp" line="23451"/>
+        <location filename="../src/MainWindow.cpp" line="23462"/>
+        <location filename="../src/MainWindow.cpp" line="23482"/>
         <source>Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Посібник /home Snapshot створений: %1 — знімний інвентар перевантажується на фоні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23436"/>
+        <location filename="../src/MainWindow.cpp" line="23467"/>
         <source>The manual /home snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>Створено ручну /home знімку, що обертається на фоні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23469"/>
+        <location filename="../src/MainWindow.cpp" line="23500"/>
         <source>Home snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Головна створення знімків пропущено: %1 — підтвердження було відхилено або вилучено; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23474"/>
+        <location filename="../src/MainWindow.cpp" line="23505"/>
         <source>The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>ручне створення домашнього знімку було відхилено під час підтвердження; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23507"/>
+        <location filename="../src/MainWindow.cpp" line="23538"/>
         <source>Home snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>На Вашому запиті почався створення знімків: %1 — створення було припинено на Ваш запит після початку мутації, недійсною була порушена діагностика кешу та перевантажена знімна інвентаризація.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23516"/>
+        <location filename="../src/MainWindow.cpp" line="23547"/>
         <source>Home snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Створення знімок екрана: %1 — створення було скасовано до будь-яких змін; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23530"/>
+        <location filename="../src/MainWindow.cpp" line="23561"/>
         <source>Manual /home snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Ручний створення /home не вдалося: %1 — створення не завершено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23533"/>
+        <location filename="../src/MainWindow.cpp" line="23564"/>
         <source>The manual /home snapshot creation failed.</source>
         <translation>ручне створення /home не вдалося.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23538"/>
+        <location filename="../src/MainWindow.cpp" line="23569"/>
         <source>The manual /home snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>ручне створення /home не завершено. Огляд журналів для результату.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23644"/>
+        <location filename="../src/MainWindow.cpp" line="23675"/>
         <source>Deleting running-host /home snapshots</source>
         <translation>Видалення ходових /home знімків</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23647"/>
+        <location filename="../src/MainWindow.cpp" line="23678"/>
         <source>Deleting /home snapshots</source>
         <translation>Видалити /home знімки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23660"/>
+        <location filename="../src/MainWindow.cpp" line="23691"/>
         <source>Deleting %1 running-host /home Btrfs snapshot(s): %2.</source>
         <translation>Видаляє %1 бігу /home btrfs знімок (s): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23665"/>
+        <location filename="../src/MainWindow.cpp" line="23696"/>
         <source>Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>Видалення %1 /home btrfs snapshot(s) для проведення ремонтних цілей: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23672"/>
+        <location filename="../src/MainWindow.cpp" line="23703"/>
         <source>Delete running-host /home Btrfs snapshots</source>
         <translation>Видаляє біг-привид /home btrfs знімки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23675"/>
+        <location filename="../src/MainWindow.cpp" line="23706"/>
         <source>Delete /home Btrfs snapshots</source>
         <translation>Видалити /home btrfs знімки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23747"/>
+        <location filename="../src/MainWindow.cpp" line="23778"/>
         <source>Home snapshot deletion complete: %1
 
 %2</source>
@@ -13625,22 +13632,22 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23752"/>
+        <location filename="../src/MainWindow.cpp" line="23783"/>
         <source>The /home snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>Завершено видалення знімків /home (%1); запасний інвентар перевантажується на фоні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23777"/>
+        <location filename="../src/MainWindow.cpp" line="23808"/>
         <source>Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Головна Знімання знімків пропущено: %1 — підтвердження було відхилено або вилучено; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23780"/>
+        <location filename="../src/MainWindow.cpp" line="23811"/>
         <source>The /home snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Відхилено відстрочення /home під час підтвердження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23801"/>
+        <location filename="../src/MainWindow.cpp" line="23832"/>
         <source>Home snapshot deletion partially completed: %1
 
 %2</source>
@@ -13649,22 +13656,22 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23808"/>
+        <location filename="../src/MainWindow.cpp" line="23839"/>
         <source>The /home snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>частково завершена відключення /home: %1. Переглядайте результати задніх результатів у файлах Snapshots та журналах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23909"/>
+        <location filename="../src/MainWindow.cpp" line="23940"/>
         <source>the /home snapshot rollback</source>
         <translation>/home знімний зворотний дзвінок</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24469"/>
+        <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>the rolled-back snapshot</source>
         <translation>відкочений знімок</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24471"/>
+        <location filename="../src/MainWindow.cpp" line="24502"/>
         <source>Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.</source>
         <translation>Потрібне перезавантаження — запущений хост запустить %1 після наступного перезавантаження. Поточний корінь зберігається як точка скасування @rollback-before-*.</translation>
     </message>
@@ -13673,17 +13680,17 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">Відкат Snapshot /home підготовлено — відкачений Snapshot /home набуває чинності при наступному перезавантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24547"/>
+        <location filename="../src/MainWindow.cpp" line="24578"/>
         <source>Reboots the running host after a separate confirmation; all users are signed out.</source>
         <translation>Перезавантажує запущений хост після окремого підтвердження; усіх користувачів буде виведено з системи.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24548"/>
+        <location filename="../src/MainWindow.cpp" line="24579"/>
         <source>Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.</source>
         <translation>Приховує нагадування про перезавантаження, доки ви знову не ввійдете в обслуговування хоста; підготовлені виправлення залишаються чинними.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24549"/>
+        <location filename="../src/MainWindow.cpp" line="24580"/>
         <source>Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.</source>
         <translation>Скасовує підготовку відкладеного відкочування запущеного хоста після підтвердження у вікні; збережений корінь до відкочування відновлюється як корінь за замовчуванням.</translation>
     </message>
@@ -13696,7 +13703,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">Відкат Snapshot /home підготовлено — ремонтна ціль запустить Snapshot /home %1 як /home при наступному завантаженні. Попередній subvolume /home зберігається як точка скасування з позначкою часу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24808"/>
+        <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.
 
 The following repairs are pending:
@@ -13711,32 +13718,32 @@ The host reboots only after this separate confirmation.</source>
 Після цього окремого підтвердження ведучий перезавантажує тільки .</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24869"/>
+        <location filename="../src/MainWindow.cpp" line="24900"/>
         <source>Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.</source>
         <translation>Не заплановано перезавантаження ходових привидів, а також їх нагадування залишаються в дії.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24875"/>
+        <location filename="../src/MainWindow.cpp" line="24906"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
         <translation>Перезавантаження не було заплановане. Очікувані виправлення та нагадування залишаються чинними.%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24929"/>
+        <location filename="../src/MainWindow.cpp" line="24989"/>
         <source>Cancelling the staged running-host rollback</source>
         <translation>Скасування поетапних ходових валків</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24931"/>
+        <location filename="../src/MainWindow.cpp" line="24991"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Заявка на скасування поетапного ходового відкату: збережений корінь попереднього пропуску відновлюється як корінь за замовчуванням, так і завантажувальний стека перезаряджається.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24950"/>
+        <location filename="../src/MainWindow.cpp" line="25010"/>
         <source>Cancel the staged running-host rollback</source>
         <translation>Скасувати поетапний біговий зворотний дзвінок</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25004"/>
+        <location filename="../src/MainWindow.cpp" line="25064"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
         <translation>Нагадка пробігу була незахищена: збережений корінь попереднього прокрутки знову кореня за замовчуванням, нагадка перезавантаження була очищена, а запасний інвентар був перевантажений.</translation>
     </message>
@@ -13745,8 +13752,10 @@ The host reboots only after this separate confirmation.</source>
         <translation type="vanished">Після завершення перезавантаження починається оригінальний корінь.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25007"/>
-        <location filename="../src/MainWindow.cpp" line="25191"/>
+        <location filename="../src/MainWindow.cpp" line="25067"/>
+        <location filename="../src/MainWindow.cpp" line="25251"/>
+        <location filename="../src/MainWindow.cpp" line="25444"/>
+        <location filename="../src/MainWindow.cpp" line="25527"/>
         <source>Staged rollback cancelled</source>
         <translation>Виправлено помилку</translation>
     </message>
@@ -13759,44 +13768,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
 При збереженні кореневої кореневої форми було відновлено як корінь за замовчуванням, так і її завантажувального стека, що проходив примирення; наступний перезавантаження починається кореня ORIGINAL. На жорсткому диску на жорсткому диску під час застигання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25038"/>
+        <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Відхилено скасування зворотного зв&apos;язку, що запускається в підказці про підтвердження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25057"/>
-        <location filename="../src/MainWindow.cpp" line="25242"/>
+        <location filename="../src/MainWindow.cpp" line="25117"/>
+        <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>No staged rollback detected</source>
         <translation>Виявлено не поетапний зворотний дзвінок</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25076"/>
+        <location filename="../src/MainWindow.cpp" line="25136"/>
         <source>The running-host rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Після початку мутації було припинено пусковий скасування, що перевантажується.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25079"/>
+        <location filename="../src/MainWindow.cpp" line="25139"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Припинено скасування ходового зворотного зв’язку за запитом до будь-яких змін; поетапний зворотний дзвінок залишається в дії.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25082"/>
+        <location filename="../src/MainWindow.cpp" line="25142"/>
         <source>Running-host rollback cancel stopped at your request.</source>
         <translation>Припиніть скасування зворотного зв&apos;язку, припинивши запит.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25098"/>
+        <location filename="../src/MainWindow.cpp" line="25158"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
         <translation>Не може бути скасований, а запасний інвентар був перевантажений. Перегляньте вихід операції до наступного ремонту або перезавантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25100"/>
-        <location filename="../src/MainWindow.cpp" line="25285"/>
+        <location filename="../src/MainWindow.cpp" line="25160"/>
+        <location filename="../src/MainWindow.cpp" line="25345"/>
         <source>Rollback cancel failed</source>
         <translation>Скасування зворотного зв&apos;язку</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25102"/>
+        <location filename="../src/MainWindow.cpp" line="25162"/>
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13805,37 +13814,37 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Доповідна робота несе HOST ROLLBACK CANCEL RECOVERY і будь-які словесні лінії CRITICAL.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25103"/>
+        <location filename="../src/MainWindow.cpp" line="25163"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Не може бути скасований. Помічник повідомляє, що поетапний корінь був автоматично перевипущений; поетапний зворотний дзвінок залишається в ефекті. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25123"/>
+        <location filename="../src/MainWindow.cpp" line="25183"/>
         <source>Cancelling the staged target rollback</source>
         <translation>Скасування поетапного цільового зворотного зв&apos;язку</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25125"/>
+        <location filename="../src/MainWindow.cpp" line="25185"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Заявка на скасування поетапного ремонтно-цільового відкату: збережений корінь попереднього прокрутки відновлюється як корінь за замовчуванням, так і завантажувальний стека перезаряджається.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25144"/>
+        <location filename="../src/MainWindow.cpp" line="25204"/>
         <source>Cancel the staged target rollback</source>
         <translation>Скасування поетапного цільового зворотного зв&apos;язку</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25188"/>
+        <location filename="../src/MainWindow.cpp" line="25248"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
         <translation>На сценічений ремонт-розвантажувальний ролик був незахищений: збережений корінь попереднього прокрутки знову є кореневим за замовчуванням і перевантажений інвентар.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25190"/>
+        <location filename="../src/MainWindow.cpp" line="25250"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
         <translation>Закінчено цільове зворотне відключення; ціль починається оригінального кореня наступного разу, коли він завантажує.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25192"/>
+        <location filename="../src/MainWindow.cpp" line="25252"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -13844,17 +13853,17 @@ The preserved pre-rollback root was restored as the default root and its boot st
 При збереженні кореневої кореневої форми було відновлено як корінь за замовчуванням, так і її завантажувального стека пропущено реконциляцією, мета ремонту починається кореня ORIGINAL наступного разу, коли він завантажує. На жорсткому диску на жорсткому диску під час застигання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25212"/>
+        <location filename="../src/MainWindow.cpp" line="25272"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
         <translation>Поетапний ремонтно-цільовий відкат уже був скасований: відновлений оригінальний корінь є корінь btrfs знову. Ніщо було змінено, а закріплений стебло.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25214"/>
+        <location filename="../src/MainWindow.cpp" line="25274"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
         <translation>Виготовлений еталонний поворот вже не простежений; кріпиться застібка банера.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25216"/>
+        <location filename="../src/MainWindow.cpp" line="25276"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
@@ -13863,17 +13872,17 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
 Немає нічого не змінено. Виправлено стебло.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25225"/>
+        <location filename="../src/MainWindow.cpp" line="25285"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Відхилено скасування зворотного зв’язку з ремонтом та відхилено під час підтвердження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25240"/>
+        <location filename="../src/MainWindow.cpp" line="25300"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
         <translation>Помічник не вистачало ремонтно-розвантажувального зворотного зв’язку; кріпильний поетапний банер був очищений. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25243"/>
+        <location filename="../src/MainWindow.cpp" line="25303"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
@@ -13882,27 +13891,27 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 Ніщо було змінено, а застібка була очищена. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25261"/>
+        <location filename="../src/MainWindow.cpp" line="25321"/>
         <source>The repair-target rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Після початку мутації було припинено ремонтно-розвантажувальної ануляції.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25264"/>
+        <location filename="../src/MainWindow.cpp" line="25324"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Припинено ремонтно-розвантажувальну анулювання на Ваш запит до будь-яких змін; поетапний зворотний дзвінок залишається в ефекті.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25267"/>
+        <location filename="../src/MainWindow.cpp" line="25327"/>
         <source>Target rollback cancel stopped at your request.</source>
         <translation>Цільова скасування зворотного зв&apos;язку припинила за запитом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25283"/>
+        <location filename="../src/MainWindow.cpp" line="25343"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
         <translation>Не може бути скасований, а запасний інвентар був перевантажений. Перегляньте вихід операції до наступного ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25287"/>
+        <location filename="../src/MainWindow.cpp" line="25347"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13911,32 +13920,32 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
 У довіднику входить ROLLBACK CANCEL RECOVERY та будь-які словесні лінії CRITICAL.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25288"/>
+        <location filename="../src/MainWindow.cpp" line="25348"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Не може бути скасований. Помічник повідомляє, що поетапний корінь був автоматично перевипущений; поетапний зворотний дзвінок залишається в ефекті. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25334"/>
+        <location filename="../src/MainWindow.cpp" line="25394"/>
         <source>Cancelling the staged running-host /home rollback</source>
         <translation>Скасування поетапного відкату /home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25336"/>
+        <location filename="../src/MainWindow.cpp" line="25396"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>Запит на поетапний біговий біг /home, щоб бути непросталеним: збережений будинок попереднього пропуску subvolume повертається як /home.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25345"/>
+        <location filename="../src/MainWindow.cpp" line="25405"/>
         <source>Cancel the staged running-host /home rollback</source>
         <translation>Скасування поетапного відкату /home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25384"/>
+        <location filename="../src/MainWindow.cpp" line="25452"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>Поетапний відкат /home запущеного хоста був уже скасований; нічого не змінилося, а поетапне нагадування було очищено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25389"/>
+        <location filename="../src/MainWindow.cpp" line="25457"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>Захищений ходовий /home відхилений безступінчастий відхилений під час підтвердження; стежка залишається в ефекті.</translation>
     </message>
@@ -13945,43 +13954,43 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
         <translation type="vanished">Виявлено не поетапний запуск /home; нічого не змінилося.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25407"/>
+        <location filename="../src/MainWindow.cpp" line="25475"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>Підготовлений відкат /home запущеного хоста не вдалося скасувати; перегляньте вивід операції перед наступним ремонтом або перезавантаженням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25413"/>
-        <location filename="../src/MainWindow.cpp" line="25488"/>
+        <location filename="../src/MainWindow.cpp" line="25481"/>
+        <location filename="../src/MainWindow.cpp" line="25563"/>
         <source>Home rollback cancel failed</source>
         <translation>Головна відмова від зворотного зв&apos;язку</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25414"/>
+        <location filename="../src/MainWindow.cpp" line="25482"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
         <translation>Не може бути скасований. Огляд виходу Snapshots і журналів; спроби помічника повторно продемонструвати поетапний стан /home автоматично.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25424"/>
+        <location filename="../src/MainWindow.cpp" line="25492"/>
         <source>Cancelling the staged target /home rollback</source>
         <translation>Скасування кінцевої мети /home зворотний дзвінок</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25426"/>
+        <location filename="../src/MainWindow.cpp" line="25494"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>Запит на поетапний ремонт-таргет /home зворотнього зв&apos;язку, щоб бути непростаженим: збережений будинок попереднього прокрутки subvolume повертається як /home.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25435"/>
+        <location filename="../src/MainWindow.cpp" line="25503"/>
         <source>Cancel the staged repair-target /home rollback</source>
         <translation>Скасування поетапного ремонту /home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25460"/>
+        <location filename="../src/MainWindow.cpp" line="25535"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>Підготовлений відкат /home ремонтної цілі вже було скасовано; нічого не було змінено, і нагадування було прибрано.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25465"/>
+        <location filename="../src/MainWindow.cpp" line="25540"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>Захищений ремонт-таргет /home відхилений безступінчастий відхилений під час підтверджування; стежка залишається в ефекті.</translation>
     </message>
@@ -13990,12 +13999,12 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
         <translation type="vanished">Виявлено не поетапний ремонт /home; нічого не змінилося.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25481"/>
+        <location filename="../src/MainWindow.cpp" line="25556"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>Підготовлений відкат /home ремонтної цілі не вдалося скасувати; перегляньте вивід операції перед наступним ремонтом або перезавантаженням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25490"/>
+        <location filename="../src/MainWindow.cpp" line="25565"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -14004,937 +14013,937 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Вивід помічника дослівно містить HOME_ROLLBACK_CANCEL_RECOVERY та всі рядки CRITICAL.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25491"/>
+        <location filename="../src/MainWindow.cpp" line="25566"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Не може бути скасований. Помічник повідомляє, що засвідчений стан /home був автоматично перезапущений; поетапний зворотний дзвінок залишається в дії. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25738"/>
+        <location filename="../src/MainWindow.cpp" line="25813"/>
         <source>Browse the repaired system&apos;s folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.</source>
         <translation>Перегляньте папки відремонтованої системи через тимчасові монтування лише для читання. Перегляд нічого не записує, і кожна копія повторно перевіряє обраний шлях перед записом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25754"/>
+        <location filename="../src/MainWindow.cpp" line="25829"/>
         <source>Open a read-only folder view; the mount is released when the browser closes.</source>
         <translation>Відкрийте вигляд папки лише для читання; монтування звільняється, коли браузер закривається.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25850"/>
+        <location filename="../src/MainWindow.cpp" line="25925"/>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
         <translation>Вибрана файлова система відремонтованої системи змонтована лише для читання протягом усього сеансу перегляду. Монтування звільняється, коли браузер закривається; файлова система хоста ніколи не використовується як дерево папок.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26651"/>
+        <location filename="../src/MainWindow.cpp" line="26726"/>
         <source>[exit %1 — declined; nothing was changed]</source>
         <translation>[exit %1 — відхилений; нічого не змінено]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26652"/>
+        <location filename="../src/MainWindow.cpp" line="26727"/>
         <source>[exit %1 — failed; nothing was changed]</source>
         <translation>[exit %1 — не вдалося; нічого не змінено]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26654"/>
+        <location filename="../src/MainWindow.cpp" line="26729"/>
         <source>[declined; nothing was changed]</source>
         <translation>[декларування; нічого не змінено]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26655"/>
+        <location filename="../src/MainWindow.cpp" line="26730"/>
         <source>[failed; nothing was changed]</source>
         <translation>[видимий; нічого не змінено]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26678"/>
+        <location filename="../src/MainWindow.cpp" line="26753"/>
         <source>%1 command was declined at an interactive prompt; nothing was changed: %2</source>
         <translation>Команда %1 відхилена в інтерактивному підказці; нічого не змінено: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27126"/>
+        <location filename="../src/MainWindow.cpp" line="27201"/>
         <source>Target capability evidence refreshed from the cached target diagnostics.</source>
         <translation>Докази можливостей цільової системи оновлено з кешованої діагностики цільової системи.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27232"/>
+        <location filename="../src/MainWindow.cpp" line="27307"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
         <translation>Встановіть пакет &quot;%1&quot; на біговому хості через резервний пакет? Цей модіфікує ходовий хост і недійсний діагностику ходового ходу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27248"/>
+        <location filename="../src/MainWindow.cpp" line="27323"/>
         <source>Install %1 on the running host</source>
         <translation>Встановіть %1 на біговій хості</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27464"/>
-        <location filename="../src/MainWindow.cpp" line="27506"/>
+        <location filename="../src/MainWindow.cpp" line="27539"/>
+        <location filename="../src/MainWindow.cpp" line="27581"/>
         <source>Enable /home snapshot configuration</source>
         <translation>Увімкнути налаштування /home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27468"/>
+        <location filename="../src/MainWindow.cpp" line="27543"/>
         <source>Enable /home snapshot configuration on the running host</source>
         <translation>Увімкнути конфігурацію знімків /home на біговому господарстві</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27479"/>
-        <location filename="../src/MainWindow.cpp" line="27490"/>
-        <location filename="../src/MainWindow.cpp" line="27521"/>
-        <location filename="../src/MainWindow.cpp" line="27532"/>
+        <location filename="../src/MainWindow.cpp" line="27554"/>
+        <location filename="../src/MainWindow.cpp" line="27565"/>
+        <location filename="../src/MainWindow.cpp" line="27596"/>
+        <location filename="../src/MainWindow.cpp" line="27607"/>
         <source>Enable /home snapshot configuration output
 %1</source>
         <translation>Увімкнути конфігурацію /home
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27481"/>
-        <location filename="../src/MainWindow.cpp" line="27523"/>
+        <location filename="../src/MainWindow.cpp" line="27556"/>
+        <location filename="../src/MainWindow.cpp" line="27598"/>
         <source>Enable /home snapshot configuration failed</source>
         <translation>Увімкнути налаштування /home не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27482"/>
-        <location filename="../src/MainWindow.cpp" line="27524"/>
+        <location filename="../src/MainWindow.cpp" line="27557"/>
+        <location filename="../src/MainWindow.cpp" line="27599"/>
         <source>The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Не вдалося створити конфігурацію /home. Рекомендувати вихідного помічника в журналах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27510"/>
+        <location filename="../src/MainWindow.cpp" line="27585"/>
         <source>Enable /home snapshot configuration for the repair target</source>
         <translation>Увімкнути конфігурацію для ремонту /home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27558"/>
+        <location filename="../src/MainWindow.cpp" line="27633"/>
         <source>The /home snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>Відхилено конфігурацію знімків /home; нічого не було змінено на біговому господарстві.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27559"/>
+        <location filename="../src/MainWindow.cpp" line="27634"/>
         <source>The /home snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>Відхилено конфігурацію знімків /home; нічого не було змінено в процесі ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27565"/>
+        <location filename="../src/MainWindow.cpp" line="27640"/>
         <source>The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Налаштування snapper /home вже існує на біговому хості; не були внесені зміни. Свідчення здібностей повторне, тому ряд можливостей завантаження відображає поточний стан.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27566"/>
+        <location filename="../src/MainWindow.cpp" line="27641"/>
         <source>The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>конфігурація snapper /home вже існує в робочому положенні; не було зроблено змін. Свідчення здібностей повторне, тому ряд можливостей завантаження відображає поточний стан.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27611"/>
+        <location filename="../src/MainWindow.cpp" line="27686"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.</source>
         <translation>Створіть початкову конфігурацію знімків Snapper і перший знімок для обраної мети ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27612"/>
+        <location filename="../src/MainWindow.cpp" line="27687"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot on the running host.</source>
         <translation>Створіть початкову конфігурацію Snapper знімок і перший знімок на запущеному хості.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27619"/>
+        <location filename="../src/MainWindow.cpp" line="27694"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.</source>
         <translation>Створення початкової конфігурації snapper /home, магазин (зовнішній /home) та першого знімку для обраної мети ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27620"/>
+        <location filename="../src/MainWindow.cpp" line="27695"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host.</source>
         <translation>Створення початкової конфігурації snapper /home, магазин (зовнішня /home) та першого знімку на біговому господарстві.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27626"/>
+        <location filename="../src/MainWindow.cpp" line="27701"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Встановіть відсутні передумови Snapper в налаштування ремонту, потім створіть початкову конфігурацію знімків і перший знімок.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27627"/>
+        <location filename="../src/MainWindow.cpp" line="27702"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Встановіть відсутні передумови Snapper на запущеному господарстві, потім створіть початкову конфігурацію знімків і першу знімку.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27633"/>
+        <location filename="../src/MainWindow.cpp" line="27708"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Встановіть відсутній snapper передумови для ремонту, після чого створіть початкову конфігурацію /home, магазин (зовнішній /home) і перший знімок.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27634"/>
+        <location filename="../src/MainWindow.cpp" line="27709"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Встановіть відсутні передумови snapper на проточному господарстві, потім створіть початкову конфігурацію /home, магазин (зовнішній /home) і перший знімок.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27639"/>
+        <location filename="../src/MainWindow.cpp" line="27714"/>
         <source>Install %1 on the running host (the recovery environment that runs the filesystem check tools).</source>
         <translation>Встановіть %1 на запущеному хості (середовище відновлення, яке працює на інструментах перевірки файлової системи).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27918"/>
+        <location filename="../src/MainWindow.cpp" line="27993"/>
         <source>Run diagnostic — %1</source>
         <translation>Діагностична робота — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28234"/>
-        <location filename="../src/MainWindow.cpp" line="28246"/>
+        <location filename="../src/MainWindow.cpp" line="28309"/>
+        <location filename="../src/MainWindow.cpp" line="28321"/>
         <source>target</source>
         <translation>Мета</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28875"/>
-        <location filename="../src/MainWindow.cpp" line="30564"/>
-        <location filename="../src/MainWindow.cpp" line="30852"/>
+        <location filename="../src/MainWindow.cpp" line="28950"/>
+        <location filename="../src/MainWindow.cpp" line="30639"/>
+        <location filename="../src/MainWindow.cpp" line="30927"/>
         <source>Display walk-through: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Випробувальний прохід: регенеровані уражені діагностичні розділи (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28879"/>
-        <location filename="../src/MainWindow.cpp" line="30566"/>
-        <location filename="../src/MainWindow.cpp" line="30854"/>
+        <location filename="../src/MainWindow.cpp" line="28954"/>
+        <location filename="../src/MainWindow.cpp" line="30641"/>
+        <location filename="../src/MainWindow.cpp" line="30929"/>
         <source>Interactive repair session: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Інтерактивна секція ремонту: регенеровані уражені діагностичні розділи (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29100"/>
+        <location filename="../src/MainWindow.cpp" line="29175"/>
         <source>Target state changed after the last diagnostic or repair action. Please regenerate diagnostics before starting another repair.</source>
         <translation>Цільовий стан змінився після останнього діагностичного або ремонтного дії. Будь ласка, перегенеруйте діагностику до запуску іншого ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29104"/>
-        <location filename="../src/MainWindow.cpp" line="29143"/>
+        <location filename="../src/MainWindow.cpp" line="29179"/>
+        <location filename="../src/MainWindow.cpp" line="29218"/>
         <source>Repair tool %1 is available in the selected scope&apos;s cached diagnostics.</source>
         <translation>Інструмент для ремонту %1 доступний в індивідуальній діагностиці об&apos;єкта.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29195"/>
+        <location filename="../src/MainWindow.cpp" line="29270"/>
         <source>Unrecognised running-host default-entry capability evidence: %1. Run running-host diagnostics again, and update Boot Bitch if the helper format changed.</source>
         <translation>Нерозпізнавані дані про роботу за замовчуванням: %1. Запустіть курсову діагностику знову і оновити Boot Bitch, якщо змінено формат помічника.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29201"/>
+        <location filename="../src/MainWindow.cpp" line="29276"/>
         <source>The running host&apos;s verified default boot entry can be restored or promoted.</source>
         <translation>Завантажувальний вхід за замовчуванням може бути відновлений або просувається.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29207"/>
+        <location filename="../src/MainWindow.cpp" line="29282"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
         <translation>Не вирішується, чи може бути відновлений вхід за замовчуванням. Відновити діагностику в роботі Хост, а також оновити Boot Bitch, якщо змінено формат помічника.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29208"/>
+        <location filename="../src/MainWindow.cpp" line="29283"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
         <translation>Немає даних, що працюють за замовчуванням. Запуск ознайомлювальної діагностики в Хостовому технічному обслуговуванні перед використанням Зробіть за замовчуванням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29253"/>
+        <location filename="../src/MainWindow.cpp" line="29328"/>
         <source>A background refresh that follows the completed diagnostics is still finishing; this repair unlocks automatically in a moment.</source>
         <translation>Цей ремонт автоматично розблокується в момент.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29267"/>
-        <location filename="../src/MainWindow.cpp" line="38032"/>
+        <location filename="../src/MainWindow.cpp" line="29342"/>
+        <location filename="../src/MainWindow.cpp" line="38107"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>Діагностичний хід все ще триває для цієї сфери; цей ремонт розблокує автоматично, коли завершується пуск.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29287"/>
+        <location filename="../src/MainWindow.cpp" line="29362"/>
         <source>Run the %1 diagnostic for the protected running host before starting this maintenance action.</source>
         <translation>Запустіть діагностичну діагностику %1 для захищеного ходового хосту перед початком цієї дії технічного обслуговування.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29290"/>
+        <location filename="../src/MainWindow.cpp" line="29365"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
         <translation>Обов&apos;язкова діагностика чителю-тільки для цієї дії.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29299"/>
+        <location filename="../src/MainWindow.cpp" line="29374"/>
         <source>Run the selected target diagnostic before starting this repair.</source>
         <translation>Виконайте обрану діагностику цілі до початку цього ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29310"/>
+        <location filename="../src/MainWindow.cpp" line="29385"/>
         <source>Target state changed after the last diagnostic or repair action. Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Цільовий стан змінився після останнього діагностичного або ремонтного дії. Виконайте діагностику %1 для цієї мети перед початком цього ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29311"/>
+        <location filename="../src/MainWindow.cpp" line="29386"/>
         <source>Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Виконайте діагностику %1 для цієї мети перед початком цього ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29314"/>
+        <location filename="../src/MainWindow.cpp" line="29389"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
         <translation>Обов&apos;язкові дані для даного ремонту обов&apos;язкові.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30045"/>
+        <location filename="../src/MainWindow.cpp" line="30120"/>
         <source>package metadata refreshed — changes were applied</source>
         <translation>оновлення метаданих пакетів — зміни були застосовані</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30046"/>
+        <location filename="../src/MainWindow.cpp" line="30121"/>
         <source>package metadata already current — no changes</source>
         <translation>метаданих пакета вже струм — без змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30047"/>
+        <location filename="../src/MainWindow.cpp" line="30122"/>
         <source>package metadata refresh failed</source>
         <translation>оновлення метаданих пакету не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30048"/>
+        <location filename="../src/MainWindow.cpp" line="30123"/>
         <source>package metadata refresh not checked</source>
         <translation>оновлення метаданих пакету не перевіряється</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30049"/>
+        <location filename="../src/MainWindow.cpp" line="30124"/>
         <source>package metadata refresh did not run</source>
         <translation>оновлення метаданих пакету не запущено</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30051"/>
+        <location filename="../src/MainWindow.cpp" line="30126"/>
         <source>package configuration completed — changes were applied</source>
         <translation>комплектація пакета завершено — внесені зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30052"/>
+        <location filename="../src/MainWindow.cpp" line="30127"/>
         <source>nothing to configure</source>
         <translation>нічого налаштувати</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30053"/>
+        <location filename="../src/MainWindow.cpp" line="30128"/>
         <source>package configuration failed</source>
         <translation>Налаштування пакету не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30054"/>
+        <location filename="../src/MainWindow.cpp" line="30129"/>
         <source>package configuration not checked</source>
         <translation>Налаштування пакету не перевірили</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30055"/>
+        <location filename="../src/MainWindow.cpp" line="30130"/>
         <source>package configuration did not run</source>
         <translation>налаштування пакета не запускається</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30057"/>
+        <location filename="../src/MainWindow.cpp" line="30132"/>
         <source>broken dependencies repaired — changes were applied</source>
         <translation>відновлені залежності — внесені зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30058"/>
+        <location filename="../src/MainWindow.cpp" line="30133"/>
         <source>no broken dependencies</source>
         <translation>не зламаних залежностей</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30059"/>
+        <location filename="../src/MainWindow.cpp" line="30134"/>
         <source>broken dependency repair failed</source>
         <translation>не вдалося відірвати ремонт залежності</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30060"/>
+        <location filename="../src/MainWindow.cpp" line="30135"/>
         <source>broken dependency repair not checked</source>
         <translation>не перевіряється ремонт залежності</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30061"/>
+        <location filename="../src/MainWindow.cpp" line="30136"/>
         <source>broken dependency repair did not run</source>
         <translation>не збігла ремонту залежності</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30063"/>
+        <location filename="../src/MainWindow.cpp" line="30138"/>
         <source>packages upgraded — changes were applied</source>
         <translation>Пакети оновлені — внесені зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30064"/>
+        <location filename="../src/MainWindow.cpp" line="30139"/>
         <source>no packages to upgrade</source>
         <translation>немає пакетів для оновлення</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30065"/>
+        <location filename="../src/MainWindow.cpp" line="30140"/>
         <source>package upgrade failed</source>
         <translation>оновлення пакету не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30066"/>
+        <location filename="../src/MainWindow.cpp" line="30141"/>
         <source>package upgrade not checked</source>
         <translation>оновлення пакету не перевіряється</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30067"/>
+        <location filename="../src/MainWindow.cpp" line="30142"/>
         <source>package upgrade did not run</source>
         <translation>оновлення пакета не запускається</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30069"/>
+        <location filename="../src/MainWindow.cpp" line="30144"/>
         <source>DKMS modules rebuilt — changes were applied</source>
         <translation>Перебудовані модулі DKMS — зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30070"/>
+        <location filename="../src/MainWindow.cpp" line="30145"/>
         <source>DKMS modules already current — no changes</source>
         <translation>Модуль DKMS вже існуючий — немає змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30071"/>
+        <location filename="../src/MainWindow.cpp" line="30146"/>
         <source>DKMS rebuild failed</source>
         <translation>DKMS перебудувати не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30072"/>
+        <location filename="../src/MainWindow.cpp" line="30147"/>
         <source>DKMS rebuild not checked</source>
         <translation>DKMS не перевірили</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30073"/>
+        <location filename="../src/MainWindow.cpp" line="30148"/>
         <source>DKMS rebuild did not run</source>
         <translation>DKMS перебудувати не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30075"/>
+        <location filename="../src/MainWindow.cpp" line="30150"/>
         <source>display manager repaired — changes were applied</source>
         <translation>ремонт диспетчера — зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30076"/>
+        <location filename="../src/MainWindow.cpp" line="30151"/>
         <source>display manager already correct — no changes</source>
         <translation>Менеджер з відображення вже виправлено — немає змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30077"/>
+        <location filename="../src/MainWindow.cpp" line="30152"/>
         <source>display manager repair failed</source>
         <translation>ремонт диспетчера</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30078"/>
+        <location filename="../src/MainWindow.cpp" line="30153"/>
         <source>display manager repair not checked</source>
         <translation>ремонт диспетчера не перевіряється</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30079"/>
+        <location filename="../src/MainWindow.cpp" line="30154"/>
         <source>display manager repair did not run</source>
         <translation>ремонт диспетчера не працює</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30081"/>
+        <location filename="../src/MainWindow.cpp" line="30156"/>
         <source>initramfs rebuilt — images regenerated</source>
         <translation>initramfs перебудований — регенерація зображень</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30082"/>
+        <location filename="../src/MainWindow.cpp" line="30157"/>
         <source>initramfs already current — no changes</source>
         <translation>initramfs вже струм — без змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30083"/>
+        <location filename="../src/MainWindow.cpp" line="30158"/>
         <source>initramfs rebuild failed</source>
         <translation>initramfs перебудувати не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30084"/>
+        <location filename="../src/MainWindow.cpp" line="30159"/>
         <source>initramfs rebuild not checked</source>
         <translation>initramfs не перевірили</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30085"/>
+        <location filename="../src/MainWindow.cpp" line="30160"/>
         <source>initramfs rebuild did not run</source>
         <translation>initramfs перебудувати не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30087"/>
+        <location filename="../src/MainWindow.cpp" line="30162"/>
         <source>EFI boot path repaired — changes were applied</source>
         <translation>EFI завантажувальний шлях ремонтований — зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30088"/>
+        <location filename="../src/MainWindow.cpp" line="30163"/>
         <source>EFI boot path already correct — no changes</source>
         <translation>EFI шлях завантаження вже правильним — без змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30089"/>
+        <location filename="../src/MainWindow.cpp" line="30164"/>
         <source>EFI boot path repair failed</source>
         <translation>Ремонт доріг EFI не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30090"/>
+        <location filename="../src/MainWindow.cpp" line="30165"/>
         <source>EFI boot path repair not checked</source>
         <translation>EFI ремонт завантажувального шляху не перевіряється</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30091"/>
+        <location filename="../src/MainWindow.cpp" line="30166"/>
         <source>EFI boot path repair did not run</source>
         <translation>Ремонт доріг EFI не працює</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30093"/>
+        <location filename="../src/MainWindow.cpp" line="30168"/>
         <source>GRUB configuration regenerated — changes were applied</source>
         <translation>Регенерація конфігурації GRUB — зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30094"/>
+        <location filename="../src/MainWindow.cpp" line="30169"/>
         <source>GRUB configuration already current — no changes</source>
         <translation>конфігурація GRUB вже існуюча — без змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30095"/>
+        <location filename="../src/MainWindow.cpp" line="30170"/>
         <source>GRUB regeneration failed</source>
         <translation>Регенерація GRUB не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30096"/>
+        <location filename="../src/MainWindow.cpp" line="30171"/>
         <source>GRUB regeneration not checked</source>
         <translation>Регенерація GRUB не перевіряється</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30097"/>
+        <location filename="../src/MainWindow.cpp" line="30172"/>
         <source>GRUB regeneration did not run</source>
         <translation>Регенерація GRUB не працює</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30099"/>
+        <location filename="../src/MainWindow.cpp" line="30174"/>
         <source>extlinux configuration regenerated — changes were applied</source>
         <translation>Регенерація конфігурації extlinux — зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30100"/>
+        <location filename="../src/MainWindow.cpp" line="30175"/>
         <source>extlinux configuration already current — no changes</source>
         <translation>конфігурація extlinux вже існуюча — без змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30101"/>
+        <location filename="../src/MainWindow.cpp" line="30176"/>
         <source>extlinux regeneration failed</source>
         <translation>Регенерація extlinux не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30102"/>
+        <location filename="../src/MainWindow.cpp" line="30177"/>
         <source>extlinux regeneration not checked</source>
         <translation>Регенерація extlinux не перевіряється</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30103"/>
+        <location filename="../src/MainWindow.cpp" line="30178"/>
         <source>extlinux regeneration did not run</source>
         <translation>Регенерація extlinux не працює</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30105"/>
+        <location filename="../src/MainWindow.cpp" line="30180"/>
         <source>file system repaired — changes were applied</source>
         <translation>відновлення файлової системи — внесені зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30106"/>
+        <location filename="../src/MainWindow.cpp" line="30181"/>
         <source>no file system errors found — no changes</source>
         <translation>не знайдено помилок файлової системи — ніяких змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30107"/>
+        <location filename="../src/MainWindow.cpp" line="30182"/>
         <source>file system repair failed</source>
         <translation>відновлення файлової системи</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30108"/>
+        <location filename="../src/MainWindow.cpp" line="30183"/>
         <source>not all filesystems were checked</source>
         <translation>не всі файлові системи були перевірені</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30109"/>
+        <location filename="../src/MainWindow.cpp" line="30184"/>
         <source>file system repair did not run</source>
         <translation>відновлення файлової системи не запускається</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30111"/>
+        <location filename="../src/MainWindow.cpp" line="30186"/>
         <source>boot stack reconciled — changes were applied</source>
         <translation>завантажувального стека - внесені зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30112"/>
+        <location filename="../src/MainWindow.cpp" line="30187"/>
         <source>boot stack already current — no changes</source>
         <translation>стопка вже струм — без змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30113"/>
+        <location filename="../src/MainWindow.cpp" line="30188"/>
         <source>boot stack repair failed</source>
         <translation>ремонт стопи не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30114"/>
+        <location filename="../src/MainWindow.cpp" line="30189"/>
         <source>boot stack not checked</source>
         <translation>завантаження стека не перевіряється</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30115"/>
+        <location filename="../src/MainWindow.cpp" line="30190"/>
         <source>boot stack repair did not run</source>
         <translation>ремонт стопи не запустив</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30117"/>
+        <location filename="../src/MainWindow.cpp" line="30192"/>
         <source>validation completed — changes were applied</source>
         <translation>завершено перевірку — внесені зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30118"/>
+        <location filename="../src/MainWindow.cpp" line="30193"/>
         <source>validation is read-only — no changes</source>
         <translation>Перевірка — відсутність змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30119"/>
+        <location filename="../src/MainWindow.cpp" line="30194"/>
         <source>validation failed</source>
         <translation>не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30120"/>
+        <location filename="../src/MainWindow.cpp" line="30195"/>
         <source>validation not checked</source>
         <translation>підтвердження не перевіряється</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30121"/>
+        <location filename="../src/MainWindow.cpp" line="30196"/>
         <source>validation did not run</source>
         <translation>валідація</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30123"/>
+        <location filename="../src/MainWindow.cpp" line="30198"/>
         <source>host boot default updated — changes were applied</source>
         <translation>href=&quot;http://realtor.if.ua/&quot; title=&quot;Агентство нерухомості Ріелтор&quot; target=&quot; blank&quot;&gt;&lt;img src=&quot;http://realtor.if.ua/images/realtor 88 31.gif&quot; width=&quot;88&quot; height=&quot;31&quot; alt=&quot;Агентство нерухомості Ріелтор&quot; /&gt;&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30124"/>
+        <location filename="../src/MainWindow.cpp" line="30199"/>
         <source>host boot default already correct — no changes</source>
         <translation>хост завантаження за замовчуванням вже виправлено - ніяких змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30125"/>
+        <location filename="../src/MainWindow.cpp" line="30200"/>
         <source>host boot default update failed</source>
         <translation>оновлення за замовчуванням не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30126"/>
+        <location filename="../src/MainWindow.cpp" line="30201"/>
         <source>host boot default not checked</source>
         <translation>не перевірте</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30127"/>
+        <location filename="../src/MainWindow.cpp" line="30202"/>
         <source>host boot default update did not run</source>
         <translation>оновлення за замовчуванням не запустіть</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30129"/>
+        <location filename="../src/MainWindow.cpp" line="30204"/>
         <source>firmware boot order updated — changes were applied</source>
         <translation>порядок завантаження прошивки оновлений - внесені зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30130"/>
+        <location filename="../src/MainWindow.cpp" line="30205"/>
         <source>firmware boot order already current — no changes</source>
         <translation>порядок завантаження прошивки вже струм — немає змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30131"/>
+        <location filename="../src/MainWindow.cpp" line="30206"/>
         <source>firmware boot order update failed</source>
         <translation>оновлення програмного забезпечення завантаження не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30132"/>
+        <location filename="../src/MainWindow.cpp" line="30207"/>
         <source>firmware boot order not checked</source>
         <translation>порядок завантаження прошивки не перевірили</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30133"/>
+        <location filename="../src/MainWindow.cpp" line="30208"/>
         <source>firmware boot order update did not run</source>
         <translation>оновлення програмного забезпечення для завантаження не запустіть</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30135"/>
+        <location filename="../src/MainWindow.cpp" line="30210"/>
         <source>firmware boot entry deleted — changes were applied</source>
         <translation>видалено запис завантаження прошивки — зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30136"/>
+        <location filename="../src/MainWindow.cpp" line="30211"/>
         <source>firmware boot entry was already absent — no changes</source>
         <translation>запис завантаження прошивки вже відсутній — ніяких змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30137"/>
+        <location filename="../src/MainWindow.cpp" line="30212"/>
         <source>firmware boot entry delete failed</source>
         <translation>видалення мікропрограми</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30138"/>
-        <location filename="../src/MainWindow.cpp" line="30144"/>
+        <location filename="../src/MainWindow.cpp" line="30213"/>
+        <location filename="../src/MainWindow.cpp" line="30219"/>
         <source>firmware boot entry not checked</source>
         <translation>запис завантаження прошивки не перевірили</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30139"/>
+        <location filename="../src/MainWindow.cpp" line="30214"/>
         <source>firmware boot entry delete did not run</source>
         <translation>видалення мікропрограми не запустіть</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30141"/>
+        <location filename="../src/MainWindow.cpp" line="30216"/>
         <source>firmware boot entry renamed — changes were applied</source>
         <translation>ім&apos;я завантаження прошивки - зміни були застосовані</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30142"/>
+        <location filename="../src/MainWindow.cpp" line="30217"/>
         <source>firmware boot entry label already correct — no changes</source>
         <translation>етикетка для завантаження мікропрограми вже виправлено - ніяких змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30143"/>
+        <location filename="../src/MainWindow.cpp" line="30218"/>
         <source>firmware boot entry rename failed</source>
         <translation>перейменування мікропрограми</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30145"/>
+        <location filename="../src/MainWindow.cpp" line="30220"/>
         <source>firmware boot entry rename did not run</source>
         <translation>перейменування мікропрограми не запускається</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30147"/>
+        <location filename="../src/MainWindow.cpp" line="30222"/>
         <source>repair successful — changes were applied</source>
         <translation>ремонт успішних — внесені зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30148"/>
+        <location filename="../src/MainWindow.cpp" line="30223"/>
         <source>no repair needed — no changes were detected</source>
         <translation>немає необхідності ремонту — не виявлено ніяких змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30149"/>
+        <location filename="../src/MainWindow.cpp" line="30224"/>
         <source>repair failed</source>
         <translation>ремонт не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30150"/>
+        <location filename="../src/MainWindow.cpp" line="30225"/>
         <source>not checked — no repair was attempted</source>
         <translation>не перевірили — ніякого ремонту не було</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30151"/>
+        <location filename="../src/MainWindow.cpp" line="30226"/>
         <source>repair did not run</source>
         <translation>ремонт не був</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30163"/>
+        <location filename="../src/MainWindow.cpp" line="30238"/>
         <source>%1 modules rebuilt — changes were applied</source>
         <translation>Перебудовані модулі %1 — зміни</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30164"/>
+        <location filename="../src/MainWindow.cpp" line="30239"/>
         <source>%1 modules already current — no changes</source>
         <translation>Модуль %1 вже струм — без змін</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30165"/>
+        <location filename="../src/MainWindow.cpp" line="30240"/>
         <source>%1 rebuild failed</source>
         <translation>%1 перебудувати не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30166"/>
+        <location filename="../src/MainWindow.cpp" line="30241"/>
         <source>%1 rebuild not checked</source>
         <translation>%1 не перевірили</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30167"/>
+        <location filename="../src/MainWindow.cpp" line="30242"/>
         <source>%1 rebuild did not run</source>
         <translation>%1 перебудувати не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30223"/>
-        <location filename="../src/MainWindow.cpp" line="30277"/>
+        <location filename="../src/MainWindow.cpp" line="30298"/>
+        <location filename="../src/MainWindow.cpp" line="30352"/>
         <source>aborted — stopped at your request</source>
         <translation>aborted — припинили запит</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30239"/>
+        <location filename="../src/MainWindow.cpp" line="30314"/>
         <source>the privileged helper reported a failure</source>
         <translation>Про це повідомляється про відмову</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30262"/>
-        <location filename="../src/MainWindow.cpp" line="30347"/>
-        <location filename="../src/MainWindow.cpp" line="30362"/>
-        <location filename="../src/MainWindow.cpp" line="30376"/>
+        <location filename="../src/MainWindow.cpp" line="30337"/>
+        <location filename="../src/MainWindow.cpp" line="30422"/>
+        <location filename="../src/MainWindow.cpp" line="30437"/>
+        <location filename="../src/MainWindow.cpp" line="30451"/>
         <source>unknown</source>
         <translation>Нема</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30335"/>
+        <location filename="../src/MainWindow.cpp" line="30410"/>
         <source>✓ %1 successful · ✗ %2 failed · ▪ %3 no repair needed</source>
         <translation>✓ %1 успішно · ✗ %2 не вдалося · ▪ %3 не потрібно ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30351"/>
-        <location filename="../src/MainWindow.cpp" line="30366"/>
-        <location filename="../src/MainWindow.cpp" line="30380"/>
+        <location filename="../src/MainWindow.cpp" line="30426"/>
+        <location filename="../src/MainWindow.cpp" line="30441"/>
+        <location filename="../src/MainWindow.cpp" line="30455"/>
         <source>see the %1 stage line</source>
         <translation>див. лінійку %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30352"/>
-        <location filename="../src/MainWindow.cpp" line="30367"/>
-        <location filename="../src/MainWindow.cpp" line="30381"/>
+        <location filename="../src/MainWindow.cpp" line="30427"/>
+        <location filename="../src/MainWindow.cpp" line="30442"/>
+        <location filename="../src/MainWindow.cpp" line="30456"/>
         <source>see the stage lines for %1</source>
         <translation>див. лінії етапу %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30353"/>
+        <location filename="../src/MainWindow.cpp" line="30428"/>
         <source> · ▪ %1 not checked — %2</source>
         <translation>· ▪ %1 не перевірили — %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30368"/>
+        <location filename="../src/MainWindow.cpp" line="30443"/>
         <source> · ▪ %1 not run — %2</source>
         <translation>· ▪ %1 не працює — %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30386"/>
+        <location filename="../src/MainWindow.cpp" line="30461"/>
         <source> — review the failed stages in Logs.</source>
         <translation>— перегляд невдалих етапів у Логах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30392"/>
+        <location filename="../src/MainWindow.cpp" line="30467"/>
         <source> — the plan was stopped at your request.</source>
         <translation>— план було припинено за запитом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30394"/>
+        <location filename="../src/MainWindow.cpp" line="30469"/>
         <source> — the plan stopped before any stage completed.</source>
         <translation>— план припинив до завершення будь-якого етапу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30396"/>
+        <location filename="../src/MainWindow.cpp" line="30471"/>
         <source> — no changes were applied; some checks were skipped.</source>
         <translation>— не були застосовані зміни;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30398"/>
+        <location filename="../src/MainWindow.cpp" line="30473"/>
         <source> — no repair was needed; cached diagnostics remain valid.</source>
         <translation>— не потрібно ремонтувати; діагностика залишається дійсним.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30400"/>
+        <location filename="../src/MainWindow.cpp" line="30475"/>
         <source> — changes were applied.</source>
         <translation>— внесені зміни.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30592"/>
+        <location filename="../src/MainWindow.cpp" line="30667"/>
         <source>repair failed after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>ремонт не вдалося після зміни дії. Регенераційна діагностика перед наступним ремонтом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30594"/>
-        <location filename="../src/MainWindow.cpp" line="40208"/>
+        <location filename="../src/MainWindow.cpp" line="30669"/>
+        <location filename="../src/MainWindow.cpp" line="40283"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>обрана система була модифікована шляхом ремонту. Регенераційна діагностика перед наступним ремонтом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30596"/>
-        <location filename="../src/MainWindow.cpp" line="30964"/>
-        <location filename="../src/MainWindow.cpp" line="31068"/>
-        <location filename="../src/MainWindow.cpp" line="31104"/>
-        <location filename="../src/MainWindow.cpp" line="40209"/>
+        <location filename="../src/MainWindow.cpp" line="30671"/>
+        <location filename="../src/MainWindow.cpp" line="31039"/>
+        <location filename="../src/MainWindow.cpp" line="31143"/>
+        <location filename="../src/MainWindow.cpp" line="31179"/>
+        <location filename="../src/MainWindow.cpp" line="40284"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>обрана система була модифікована шляхом ремонту. Діагностичні розділи: %1. Регенерується автоматично до наступного ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30598"/>
+        <location filename="../src/MainWindow.cpp" line="30673"/>
         <source>capability evidence re-probed after a package install that made no package changes. Stale cached diagnostic sections: %1. They will be regenerated automatically.</source>
         <translation>можливість свідчити про перезапуск після встановлення пакета, що не змінить пакет. Діагностичні розділи: %1. автоматично регенеруються.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30971"/>
-        <location filename="../src/MainWindow.cpp" line="31075"/>
+        <location filename="../src/MainWindow.cpp" line="31046"/>
+        <location filename="../src/MainWindow.cpp" line="31150"/>
         <source>the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>підготовлений відкат було вже скасовано; діагностичні розділи знімків (%1) повторно перевіряються за фактичним станом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31110"/>
+        <location filename="../src/MainWindow.cpp" line="31185"/>
         <source>the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>підготовлений відкат /home було вже скасовано; діагностичні розділи знімків (%1) повторно перевіряються за фактичним станом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31180"/>
+        <location filename="../src/MainWindow.cpp" line="31255"/>
         <source>selected system was modified by a shell command. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>вибрана система була модифікована командою Shell. Діагностичні розділи: %1. Регенерується автоматично до наступного ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31263"/>
+        <location filename="../src/MainWindow.cpp" line="31338"/>
         <source>Automatic running-host diagnostics regeneration skipped: Host Maintenance is not active.</source>
         <translation>Автоматична регенерація ходових привидів: Обслуговування хостів не активне.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31292"/>
+        <location filename="../src/MainWindow.cpp" line="31367"/>
         <source>Regenerating target diagnostics</source>
         <translation>Відновлення цільової діагностики</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31293"/>
+        <location filename="../src/MainWindow.cpp" line="31368"/>
         <source>Regenerating running-host diagnostics</source>
         <translation>Відновлення ходової діагностики</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31307"/>
-        <location filename="../src/MainWindow.cpp" line="32253"/>
+        <location filename="../src/MainWindow.cpp" line="31382"/>
+        <location filename="../src/MainWindow.cpp" line="32328"/>
         <source>Running…</source>
         <translation>Пробити1X</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18751"/>
-        <location filename="../src/MainWindow.cpp" line="31309"/>
-        <location filename="../src/MainWindow.cpp" line="32334"/>
+        <location filename="../src/MainWindow.cpp" line="31384"/>
+        <location filename="../src/MainWindow.cpp" line="32409"/>
         <source>Running Target diagnostics…</source>
         <translation>Кабельна цільова діагностика…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18750"/>
-        <location filename="../src/MainWindow.cpp" line="31309"/>
-        <location filename="../src/MainWindow.cpp" line="32334"/>
+        <location filename="../src/MainWindow.cpp" line="31384"/>
+        <location filename="../src/MainWindow.cpp" line="32409"/>
         <source>Running Host diagnostics…</source>
         <translation>Діагностика ходового хосту…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31395"/>
-        <location filename="../src/MainWindow.cpp" line="31524"/>
-        <location filename="../src/MainWindow.cpp" line="31752"/>
-        <location filename="../src/MainWindow.cpp" line="32428"/>
+        <location filename="../src/MainWindow.cpp" line="31470"/>
+        <location filename="../src/MainWindow.cpp" line="31599"/>
+        <location filename="../src/MainWindow.cpp" line="31827"/>
+        <location filename="../src/MainWindow.cpp" line="32503"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
         <translation>Відхилено діагностику %1, оскільки активна сфера змінилась під час виконання запиту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31404"/>
-        <location filename="../src/MainWindow.cpp" line="31529"/>
-        <location filename="../src/MainWindow.cpp" line="31757"/>
-        <location filename="../src/MainWindow.cpp" line="32438"/>
+        <location filename="../src/MainWindow.cpp" line="31479"/>
+        <location filename="../src/MainWindow.cpp" line="31604"/>
+        <location filename="../src/MainWindow.cpp" line="31832"/>
+        <location filename="../src/MainWindow.cpp" line="32513"/>
         <source>scope changed during diagnostics</source>
         <translation>зміни обсягу при діагностиці</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31425"/>
-        <location filename="../src/MainWindow.cpp" line="31551"/>
+        <location filename="../src/MainWindow.cpp" line="31500"/>
+        <location filename="../src/MainWindow.cpp" line="31626"/>
         <source>Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Діагностика, що запускається користувачем; недійсними були визначені докази для цієї сфери. Запуск діагностики знову перед будь-яким ремонтом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31436"/>
+        <location filename="../src/MainWindow.cpp" line="31511"/>
         <source>The multi-section diagnostics regeneration failed; the requested sections stay stale.</source>
         <translation>Відновлення багатосекційної діагностики не вдалося; задані ділянки залишаються стелями.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31468"/>
-        <location filename="../src/MainWindow.cpp" line="31605"/>
-        <location filename="../src/MainWindow.cpp" line="31943"/>
+        <location filename="../src/MainWindow.cpp" line="31543"/>
+        <location filename="../src/MainWindow.cpp" line="31680"/>
+        <location filename="../src/MainWindow.cpp" line="32018"/>
         <source>%1 diagnostic run: %2</source>
         <translation>%1 Діагностичне виконання: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13320"/>
         <location filename="../src/MainWindow.cpp" line="13623"/>
-        <location filename="../src/MainWindow.cpp" line="31396"/>
-        <location filename="../src/MainWindow.cpp" line="31469"/>
-        <location filename="../src/MainWindow.cpp" line="31525"/>
-        <location filename="../src/MainWindow.cpp" line="31606"/>
-        <location filename="../src/MainWindow.cpp" line="31711"/>
-        <location filename="../src/MainWindow.cpp" line="31753"/>
-        <location filename="../src/MainWindow.cpp" line="31943"/>
-        <location filename="../src/MainWindow.cpp" line="32429"/>
-        <location filename="../src/MainWindow.cpp" line="32476"/>
-        <location filename="../src/MainWindow.cpp" line="32688"/>
+        <location filename="../src/MainWindow.cpp" line="31471"/>
+        <location filename="../src/MainWindow.cpp" line="31544"/>
+        <location filename="../src/MainWindow.cpp" line="31600"/>
+        <location filename="../src/MainWindow.cpp" line="31681"/>
+        <location filename="../src/MainWindow.cpp" line="31786"/>
+        <location filename="../src/MainWindow.cpp" line="31828"/>
+        <location filename="../src/MainWindow.cpp" line="32018"/>
+        <location filename="../src/MainWindow.cpp" line="32504"/>
+        <location filename="../src/MainWindow.cpp" line="32551"/>
+        <location filename="../src/MainWindow.cpp" line="32763"/>
         <source>Target</source>
         <translation>Мета</translation>
     </message>
@@ -15166,16 +15175,16 @@ Each change runs through the verified helper, which re-checks the entry, writes 
         <location filename="../src/MainWindow.cpp" line="13320"/>
         <location filename="../src/MainWindow.cpp" line="13623"/>
         <location filename="../src/MainWindow.cpp" line="14752"/>
-        <location filename="../src/MainWindow.cpp" line="31396"/>
-        <location filename="../src/MainWindow.cpp" line="31469"/>
-        <location filename="../src/MainWindow.cpp" line="31525"/>
-        <location filename="../src/MainWindow.cpp" line="31606"/>
-        <location filename="../src/MainWindow.cpp" line="31711"/>
-        <location filename="../src/MainWindow.cpp" line="31753"/>
-        <location filename="../src/MainWindow.cpp" line="31943"/>
-        <location filename="../src/MainWindow.cpp" line="32429"/>
-        <location filename="../src/MainWindow.cpp" line="32476"/>
-        <location filename="../src/MainWindow.cpp" line="32688"/>
+        <location filename="../src/MainWindow.cpp" line="31471"/>
+        <location filename="../src/MainWindow.cpp" line="31544"/>
+        <location filename="../src/MainWindow.cpp" line="31600"/>
+        <location filename="../src/MainWindow.cpp" line="31681"/>
+        <location filename="../src/MainWindow.cpp" line="31786"/>
+        <location filename="../src/MainWindow.cpp" line="31828"/>
+        <location filename="../src/MainWindow.cpp" line="32018"/>
+        <location filename="../src/MainWindow.cpp" line="32504"/>
+        <location filename="../src/MainWindow.cpp" line="32551"/>
+        <location filename="../src/MainWindow.cpp" line="32763"/>
         <source>Host</source>
         <translation>Хост</translation>
     </message>
@@ -15247,7 +15256,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14083"/>
-        <location filename="../src/MainWindow.cpp" line="25670"/>
+        <location filename="../src/MainWindow.cpp" line="25745"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
         <translation>Скопіювати застарілі елементи та перевірити їх;</translation>
     </message>
@@ -15342,729 +15351,751 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>Знімок екрана #%1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25555"/>
-        <location filename="../src/MainWindow.cpp" line="25631"/>
+        <location filename="../src/MainWindow.cpp" line="25630"/>
+        <location filename="../src/MainWindow.cpp" line="25706"/>
         <source>Absolute path inside the repaired system, e.g. /home/user/document.txt.</source>
         <translation>Абсолютний шлях всередині системи ремонту, наприклад, /home/user/document.txt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25584"/>
-        <location filename="../src/MainWindow.cpp" line="25650"/>
+        <location filename="../src/MainWindow.cpp" line="25659"/>
+        <location filename="../src/MainWindow.cpp" line="25725"/>
         <source>Browse read-only and choose an absolute destination path.</source>
         <translation>Переглядайте читання і оберіть абсолютний шлях призначення.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26345"/>
+        <location filename="../src/MainWindow.cpp" line="26420"/>
         <source>Commands stay disabled until diagnostics generation completes.</source>
         <translation>Команди, що залишаються відключені до завершення виробництва діагностики.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29230"/>
+        <location filename="../src/MainWindow.cpp" line="29305"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
         <translation>Відновити хост %1 і розмістити його спочатку в BootOrder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29231"/>
+        <location filename="../src/MainWindow.cpp" line="29306"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
         <translation>Відновити хост %1 і зробити його за замовчуванням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31660"/>
+        <location filename="../src/MainWindow.cpp" line="31735"/>
         <source>A privileged operation is already running; the diagnostic was not started. Try again when it finishes.</source>
         <translation>Триває інша привілейована операція; діагностику не було запущено. Спробуйте ще раз, коли вона завершиться.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31676"/>
-        <location filename="../src/MainWindow.cpp" line="32203"/>
+        <location filename="../src/MainWindow.cpp" line="31751"/>
+        <location filename="../src/MainWindow.cpp" line="32278"/>
         <source>Host diagnostic refused: %1</source>
         <translation>Хост діагностичний відмовлено: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27227"/>
-        <location filename="../src/MainWindow.cpp" line="27310"/>
-        <location filename="../src/MainWindow.cpp" line="27461"/>
-        <location filename="../src/MainWindow.cpp" line="31680"/>
-        <location filename="../src/MainWindow.cpp" line="32207"/>
+        <location filename="../src/MainWindow.cpp" line="27302"/>
+        <location filename="../src/MainWindow.cpp" line="27385"/>
+        <location filename="../src/MainWindow.cpp" line="27536"/>
+        <location filename="../src/MainWindow.cpp" line="31755"/>
+        <location filename="../src/MainWindow.cpp" line="32282"/>
         <source>Host Maintenance required</source>
         <translation>Обов&apos;язкове обслуговування</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31960"/>
-        <location filename="../src/MainWindow.cpp" line="32217"/>
+        <location filename="../src/MainWindow.cpp" line="32035"/>
+        <location filename="../src/MainWindow.cpp" line="32292"/>
         <source>No repair target selected</source>
         <translation>Немає обраних цілей ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31967"/>
+        <location filename="../src/MainWindow.cpp" line="32042"/>
         <source>Read target configuration</source>
         <translation>Читання конфігурації цілі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31971"/>
+        <location filename="../src/MainWindow.cpp" line="32046"/>
         <source>Configuration unavailable</source>
         <translation>Налаштування 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31982"/>
+        <location filename="../src/MainWindow.cpp" line="32057"/>
         <source>Edit target %1</source>
         <translation>Редагування цільової %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31985"/>
+        <location filename="../src/MainWindow.cpp" line="32060"/>
         <source>Edit this target file through the guarded administrator helper. A successful save invalidates cached diagnostics; rerun diagnostics before repair. Generated files such as /boot/grub/grub.cfg may be replaced by the next bootloader update.</source>
         <translation>Редагувати цей цільовий файл через захищений адміністратор. Вдале економить недійсну діагностику, перебіг діагностики перед ремонтом. Генеровані файли, такі як /boot/grub/grub.cfg можуть бути замінені на наступний оновлення завантажувача.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32001"/>
+        <location filename="../src/MainWindow.cpp" line="32076"/>
         <source>Save Target File</source>
         <translation>Зберегти цільовий файл</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32005"/>
-        <location filename="../src/MainWindow.cpp" line="32044"/>
+        <location filename="../src/MainWindow.cpp" line="32080"/>
+        <location filename="../src/MainWindow.cpp" line="32119"/>
         <source>Write target configuration</source>
         <translation>Настроювання цілі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32006"/>
+        <location filename="../src/MainWindow.cpp" line="32081"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Написати редагований вміст до %1? Дана модіфікує діагностику ремонтних цілей та недійсних коштів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32017"/>
+        <location filename="../src/MainWindow.cpp" line="32092"/>
         <source>Configuration write refused</source>
         <translation>Написати відповідь</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32017"/>
+        <location filename="../src/MainWindow.cpp" line="32092"/>
         <source>The edited content contains NUL bytes; the guarded write refuses it.</source>
         <translation>Відредагований вміст містить NUL байти; захищений запис від нього.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32022"/>
+        <location filename="../src/MainWindow.cpp" line="32097"/>
         <source>File too large</source>
         <translation>Файл занадто великий</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32022"/>
+        <location filename="../src/MainWindow.cpp" line="32097"/>
         <source>The edited file is larger than 1 MiB; the guarded write refuses it. Edit the file from a console instead.</source>
         <translation>Редагований файл більше 1 MiB; захищений запис від нього. Редагувати файл з консолі замість.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32027"/>
+        <location filename="../src/MainWindow.cpp" line="32102"/>
         <source>Configuration write unavailable</source>
         <translation>Настроювання запису 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32027"/>
+        <location filename="../src/MainWindow.cpp" line="32102"/>
         <source>The edited content could not be written to a private temporary file in the application log directory; the write was not started.</source>
         <translation>Відредагований вміст не може бути написаний на приватний тимчасовий файл у каталозі журналу додатків; запис не було розпочато.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32055"/>
+        <location filename="../src/MainWindow.cpp" line="32130"/>
         <source>Configuration write failed</source>
         <translation>Написання конфігурації не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32063"/>
+        <location filename="../src/MainWindow.cpp" line="32138"/>
         <source>target configuration edited: %1. Regenerate diagnostics before the next repair.</source>
         <translation>редагування цільової конфігурації: %1. Регенераційна діагностика перед наступним ремонтом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32076"/>
+        <location filename="../src/MainWindow.cpp" line="32151"/>
         <source>Configuration saved</source>
         <translation>Конфігурація збережена</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32184"/>
+        <location filename="../src/MainWindow.cpp" line="32259"/>
         <source>The full diagnostic report is already running; results appear when it completes.</source>
         <translation>Повний діагностичний звіт вже працює; результати з&apos;являються при його завершенні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32188"/>
+        <location filename="../src/MainWindow.cpp" line="32263"/>
         <source>Full diagnostics will run after the current diagnostic finishes.</source>
         <translation>Повна діагностика буде проходити після поточного діагностичного оздоблення.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32217"/>
+        <location filename="../src/MainWindow.cpp" line="32292"/>
         <source>Select a repair target in Systems, or enter Host Maintenance for running-host diagnostics.</source>
         <translation>Оберіть цільову умову ремонту в системах, або введіть службу Хост для діагностики бігу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32478"/>
+        <location filename="../src/MainWindow.cpp" line="32553"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
         <translation>Почати наявну діагностику (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32499"/>
+        <location filename="../src/MainWindow.cpp" line="32574"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
         <translation>Всі доступні діагностичні підсумки, що генеруються і закуповують діагностичною.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32500"/>
+        <location filename="../src/MainWindow.cpp" line="32575"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
         <translation>Виконувати всі діагнози не вдалося; не вдалося виводити як успішні діагностичні дані.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32649"/>
+        <location filename="../src/MainWindow.cpp" line="32724"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
         <translation>Автоматична регенерація чит-only діагностична відкладена до завершення операційних операцій (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32679"/>
+        <location filename="../src/MainWindow.cpp" line="32754"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
         <translation>Автоматична регенерація чит-only діагностична до моменту активації адміністратора (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32687"/>
+        <location filename="../src/MainWindow.cpp" line="32762"/>
         <source>%1 diagnostics queued — waiting for administrator authorization…</source>
         <translation>%1-діагностика — чек на авторизації адміністратора…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32704"/>
+        <location filename="../src/MainWindow.cpp" line="32779"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
         <translation>Автоматична регенерація ознайомлювальної діагностики після %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32790"/>
+        <location filename="../src/MainWindow.cpp" line="32865"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
         <translation>Автоматично регенеруючу діагностику (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32791"/>
+        <location filename="../src/MainWindow.cpp" line="32866"/>
         <source>stale evidence</source>
         <translation>докази</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32794"/>
+        <location filename="../src/MainWindow.cpp" line="32869"/>
         <source>Regenerating read-only diagnostics…</source>
         <translation>Відновлення читано-тільки діагностики…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32832"/>
+        <location filename="../src/MainWindow.cpp" line="32907"/>
         <source>Read-only diagnostics regenerated automatically.</source>
         <translation>автоматично відновлюється діагностика.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32833"/>
+        <location filename="../src/MainWindow.cpp" line="32908"/>
         <source>Automatic diagnostics regeneration did not complete; repair actions remain disabled until diagnostics are regenerated.</source>
         <translation>Автоматична регенерація діагнозу не завершилась; регенерація регенераційних дій залишається відключена до регенерації діагнозу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32837"/>
+        <location filename="../src/MainWindow.cpp" line="32912"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
         <translation>Завершено автоматичну регенерацію ознайомлювальної діагностики.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32838"/>
+        <location filename="../src/MainWindow.cpp" line="32913"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
         <translation>Автоматична регенерація зубчастих читань не вдалося; кешовані докази залишаються застою.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32959"/>
+        <location filename="../src/MainWindow.cpp" line="33034"/>
         <source>Diagnostic results copied</source>
         <translation>Діагностичні результати</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32960"/>
+        <location filename="../src/MainWindow.cpp" line="33035"/>
         <source>Diagnostic results copied to the clipboard.</source>
         <translation>Діагностичні результати прикопуються до буферу обміну.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32984"/>
+        <location filename="../src/MainWindow.cpp" line="33059"/>
         <source>Unable to save diagnostics</source>
         <translation>Неможливо зберегти діагностику</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32990"/>
+        <location filename="../src/MainWindow.cpp" line="33065"/>
         <source>Diagnostics saved to %1</source>
         <translation>Діагностика, що зберігається в %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32999"/>
+        <location filename="../src/MainWindow.cpp" line="33074"/>
         <source>Save application log</source>
         <translation>Зберегти журнал додатків</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33008"/>
+        <location filename="../src/MainWindow.cpp" line="33083"/>
         <source>Unable to save log</source>
         <translation>Неможливо зберегти журнал</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33016"/>
+        <location filename="../src/MainWindow.cpp" line="33091"/>
         <source>Log saved to %1</source>
         <translation>Увімкнути до %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33055"/>
+        <location filename="../src/MainWindow.cpp" line="33130"/>
         <source>Action register cleared. No persistent target logs were modified.</source>
         <translation>Реєстр дій очищено. Не було змінено існуючі цільові журнали.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33121"/>
-        <location filename="../src/MainWindow.cpp" line="33976"/>
+        <location filename="../src/MainWindow.cpp" line="33196"/>
+        <location filename="../src/MainWindow.cpp" line="34051"/>
         <source> · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33149"/>
+        <location filename="../src/MainWindow.cpp" line="33224"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33902"/>
+        <location filename="../src/MainWindow.cpp" line="33977"/>
         <source>Session log %1 generated %2</source>
         <translation>Журнал сеансів %1 генерував %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33968"/>
+        <location filename="../src/MainWindow.cpp" line="34043"/>
         <source>Current session</source>
         <translation>Поточна сесія</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33972"/>
+        <location filename="../src/MainWindow.cpp" line="34047"/>
         <source>Current session — not started</source>
         <translation>Поточна сесія — не розпочата</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30238"/>
-        <location filename="../src/MainWindow.cpp" line="30247"/>
-        <location filename="../src/MainWindow.cpp" line="30252"/>
-        <location filename="../src/MainWindow.cpp" line="33974"/>
+        <location filename="../src/MainWindow.cpp" line="30313"/>
+        <location filename="../src/MainWindow.cpp" line="30322"/>
+        <location filename="../src/MainWindow.cpp" line="30327"/>
+        <location filename="../src/MainWindow.cpp" line="34049"/>
         <source> — %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22368"/>
+        <location filename="../src/MainWindow.cpp" line="22289"/>
+        <location filename="../src/MainWindow.cpp" line="23101"/>
+        <source>Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.
+
+Continue only if you intend to replace the staged rollback.</source>
+        <translation>Повторний відкат зберігає запущений зараз %1 як нову резервну копію %2 і замінює підготовлений знімок. Раніше підготовлений %1 залишається на диску, але більше не є записаною точкою скасування.
+
+Продовжуйте, лише якщо ви збираєтеся замінити підготовлений відкат.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22398"/>
         <source>Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24846"/>
+        <location filename="../src/MainWindow.cpp" line="24877"/>
         <source>Requesting an explicit running-host reboot.</source>
         <translation>Запит явного перезавантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25006"/>
+        <location filename="../src/MainWindow.cpp" line="25066"/>
         <source>Staged running-host rollback cancelled; the original root is restored immediately — no reboot is required.</source>
         <translation>Підготовлений відкат хоста скасовано; оригінальний корінь відновлено негайно — перезавантаження не потрібне.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25008"/>
+        <location filename="../src/MainWindow.cpp" line="25068"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the running system is already the original root, so no reboot is required. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Підготовлений відкат хоста було скасовано.
+
+Збережений корінь до відкату відновлено як корінь за замовчуванням, і його завантажувальний стек пройшов узгодження; запущена система вже є оригінальним коренем, перезавантаження не потрібне. Підготовлений корінь знімка залишається на диску під іменем з позначкою часу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25377"/>
+        <location filename="../src/MainWindow.cpp" line="25437"/>
         <source>The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete.</source>
         <translation>Підготовлений відкат /home хоста скасовано: збережений підтом /home до відкату знову є підтомом /home, і запущений сеанс продовжує його обслуговувати. Перезавантаження не потрібне; скасування завершено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30383"/>
+        <location filename="../src/MainWindow.cpp" line="25445"/>
+        <location filename="../src/MainWindow.cpp" line="25528"/>
+        <source>The staged /home rollback was un-staged.
+
+The preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name.</source>
+        <translation>Підготовлений відкат /home скасовано.
+
+Збережений підтом /home до відкату відновлено як /home — оригінальний /home відновлено негайно, і перезавантаження не потрібне. Підготовлений вміст /home залишається на диску під назвою з позначкою часу.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="30458"/>
         <source>%1 aborted — %2</source>
         <translation>%1 - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34041"/>
+        <location filename="../src/MainWindow.cpp" line="34116"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
         <translation>Перегляд попереднього журналу сеансів %1 — створення %2 — лише читання</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34066"/>
+        <location filename="../src/MainWindow.cpp" line="34141"/>
         <source>Started a new session log; earlier files remain available in the session list.</source>
         <translation>Стартував новий журнал сеансу; останні файли залишаються доступні в списку сеансів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34142"/>
+        <location filename="../src/MainWindow.cpp" line="34217"/>
         <source>Note:</source>
         <translation>Примітка:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34181"/>
-        <location filename="../src/MainWindow.cpp" line="34194"/>
+        <location filename="../src/MainWindow.cpp" line="34256"/>
+        <location filename="../src/MainWindow.cpp" line="34269"/>
         <source>NOTE: %1</source>
         <translation>НЕ: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34237"/>
-        <location filename="../src/MainWindow.cpp" line="34274"/>
-        <location filename="../src/MainWindow.cpp" line="34298"/>
+        <location filename="../src/MainWindow.cpp" line="34312"/>
+        <location filename="../src/MainWindow.cpp" line="34349"/>
+        <location filename="../src/MainWindow.cpp" line="34373"/>
         <source>Delete session log</source>
         <translation>Видалити запис сеансу</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34238"/>
+        <location filename="../src/MainWindow.cpp" line="34313"/>
         <source>Delete %1 permanently? This cannot be undone.</source>
         <translation>Видалити %1 постійно? Це не може бути неоновим.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34300"/>
+        <location filename="../src/MainWindow.cpp" line="34375"/>
         <source>Unable to delete %1.</source>
         <translation>Неможливо видалити %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34304"/>
+        <location filename="../src/MainWindow.cpp" line="34379"/>
         <source>Deleted prior session log %1.</source>
         <translation>Видалено попередній журнал сеансу %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34357"/>
-        <location filename="../src/MainWindow.cpp" line="34418"/>
+        <location filename="../src/MainWindow.cpp" line="34432"/>
+        <location filename="../src/MainWindow.cpp" line="34493"/>
         <source>Session log retention removed %1 older file(s); at most 20 files / 10 MB are kept.</source>
         <translation>Політика зберігання журналу сеансів видалила %1 старіший(х) файл(ів); зберігається щонайбільше 20 файлів / 10 МБ.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35208"/>
+        <location filename="../src/MainWindow.cpp" line="35283"/>
         <source>(no matching entries for this filter)</source>
         <translation>(без узгодження записів для цього фільтра)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35305"/>
+        <location filename="../src/MainWindow.cpp" line="35380"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
         <translation>Відхилено кореневий компонент: вирішений компонент %1 повертає захищену систему роботи; зберігаючи %2 як результат.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35315"/>
+        <location filename="../src/MainWindow.cpp" line="35390"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
         <translation>Відхилено кореневий компонент: вирішений компонент %1 не пров&apos;язується на тому ж пристрої верхнього рівня, як %2; зберігаючи %2 як скоєний компонент.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35324"/>
+        <location filename="../src/MainWindow.cpp" line="35399"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
         <translation>Цільовий компонент кореневого компонента, підтверджений привілеями доказів: %1 (was %2). Вирішена мета тепер використовує вирішений компонент.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35574"/>
+        <location filename="../src/MainWindow.cpp" line="35649"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
         <translation>Boot Bitch повинен працювати з різних завантажених Linux середовища, ніж система, яка буде відновлена. Використовуйте Linux Live USB або інший Linux інсталяцію на іншому фізичному диску. Запускний хостел захищений від вибору звичайного ремонту таргету, але його можна явно вибрати через службу Хост для захисту рідної діагностики та підтримуваних етапів технічного обслуговування. Діагностика слідувати за сторінкою Системи: вибраний привід ремонту при проведенні технічного обслуговування Хост, або захищений ходовий господар при цьому активний. Перший адміністратор кореневих дій вимагає авторизації один раз для цього вікна Boot Bitch; Файл → Lock Administrator Session закінчується, що помічник негайно.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35589"/>
+        <location filename="../src/MainWindow.cpp" line="35664"/>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35590"/>
+        <location filename="../src/MainWindow.cpp" line="35665"/>
         <source>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; КапітанMorgan12&lt;/p&gt;&lt;p&gt;Нативний Qt 6 Відновлення Linux та завантажувальної утиліти.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35592"/>
+        <location filename="../src/MainWindow.cpp" line="35667"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Упорядкований режим ремонту:&lt;/b&gt; чит-only діагностика може перевірити або захищений пусковий хід або явно вибраний ремонтний накопичувач. Деб&apos;ян/Убунту-сімейний ремонт може виконуватися через привілейований помічник після підтвердження; Цілодобове обслуговування дозволяє тим самим підтримувані етапи, що іноземно на активному системі після повторення ідентичності та завантажувальних перевірок.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35593"/>
+        <location filename="../src/MainWindow.cpp" line="35668"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Arch-family системи випереджають попередню профілювальну та захищену упаковку, initramfs, GRUB і звичайного EFI ремонтують при проходженні транзакцій. Системи Fedora/RPM-family виводять охоронці пакетів dnf, dracut initramfs, конфігурація GRUB2 та ремонт завантажувальних систем, а також системний шлях відображення GDM від тих же доказів; інші системи RPM-family залишаються діагностиками, поки їхня операція не реалізується.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35594"/>
+        <location filename="../src/MainWindow.cpp" line="35669"/>
         <source>&lt;p&gt;The first privileged action authorizes one narrow helper session for the current Boot Bitch window while the Qt GUI remains unprivileged. It can be ended at any time from File → Lock Administrator Session.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Перша привілейована дія авторизації однієї вузької сесії помічника для поточного вікна Boot Bitch, в той час як Qt GUI залишається незаперечним. Ви можете бути завершені в будь-який час від File → Lock Administrator Session.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35595"/>
+        <location filename="../src/MainWindow.cpp" line="35670"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
         <translation>&lt;p&gt;LUKS цільовий розблокування, перевірений двосторонній файл Копіювання, читання-only host/repair діагностика, транзакційний Btrfs знімок зворотного відключення, автономне графічне відновлення логіну, розподільне програмне забезпечення EFI/UKI ремонт і завантаження-stack reconciliation включені через захищений помічник. Знімок зворотного відключення зберігає попередній @ і автоматично відновлює його, якщо критична післяперемикання не зникає.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37035"/>
-        <location filename="../src/MainWindow.cpp" line="39944"/>
+        <location filename="../src/MainWindow.cpp" line="37110"/>
+        <location filename="../src/MainWindow.cpp" line="40019"/>
         <source>Restore detected graphical login manager</source>
         <translation>Відновлення виявлених графічних менеджерів</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37036"/>
+        <location filename="../src/MainWindow.cpp" line="37111"/>
         <source>Reinstall EFI bootloader</source>
         <translation>Reinstall EFI завантажувач</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37050"/>
-        <location filename="../src/MainWindow.cpp" line="38884"/>
+        <location filename="../src/MainWindow.cpp" line="37125"/>
+        <location filename="../src/MainWindow.cpp" line="38959"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>Reinstall Alpine GRUB EFI навантажувач</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37052"/>
-        <location filename="../src/MainWindow.cpp" line="38887"/>
+        <location filename="../src/MainWindow.cpp" line="37127"/>
+        <location filename="../src/MainWindow.cpp" line="38962"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Регенерація Alpine GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37062"/>
-        <location filename="../src/MainWindow.cpp" line="38857"/>
+        <location filename="../src/MainWindow.cpp" line="37137"/>
+        <location filename="../src/MainWindow.cpp" line="38932"/>
         <source>Update GRUB2 configuration</source>
         <translation>Оновлення конфігурації GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37064"/>
-        <location filename="../src/MainWindow.cpp" line="38860"/>
+        <location filename="../src/MainWindow.cpp" line="37139"/>
+        <location filename="../src/MainWindow.cpp" line="38935"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>Видалити GRUB2 завантажувач</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37071"/>
-        <location filename="../src/MainWindow.cpp" line="38931"/>
+        <location filename="../src/MainWindow.cpp" line="37146"/>
+        <location filename="../src/MainWindow.cpp" line="39006"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>Rebuild initramfs (dracut)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37114"/>
+        <location filename="../src/MainWindow.cpp" line="37189"/>
         <source>%1. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37116"/>
+        <location filename="../src/MainWindow.cpp" line="37191"/>
         <source>Execution order %1: %2</source>
         <translation>Порядок виконання %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37129"/>
+        <location filename="../src/MainWindow.cpp" line="37204"/>
         <source>1 stage selected</source>
         <translation>1 етап обраний</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37130"/>
+        <location filename="../src/MainWindow.cpp" line="37205"/>
         <source>%1 stages selected</source>
         <translation>Вибрані етапи %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37174"/>
+        <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>No selected stages are available. %1</source>
         <translation>Вибрані етапи недоступні. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37181"/>
+        <location filename="../src/MainWindow.cpp" line="37256"/>
         <source> Please regenerate diagnostics before starting another repair.</source>
         <translation>Будь ласка, перегенеруйте діагностику до запуску іншого ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37184"/>
+        <location filename="../src/MainWindow.cpp" line="37259"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
         <translation>Готовність: для обраних етапів доступна додаткова діагностика кешування. Перегляньте їх в Діагностика або журнали перед підтвердженням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37190"/>
-        <location filename="../src/MainWindow.cpp" line="39987"/>
+        <location filename="../src/MainWindow.cpp" line="37265"/>
+        <location filename="../src/MainWindow.cpp" line="40062"/>
         <source>No Full Repair stages are selected.</source>
         <translation>Вибрані етапи повного ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37219"/>
+        <location filename="../src/MainWindow.cpp" line="37294"/>
         <source>Disabled in Settings</source>
         <translation>Вимкнено в налаштуваннях</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37226"/>
+        <location filename="../src/MainWindow.cpp" line="37301"/>
         <source>Enabled in Settings</source>
         <translation>Увімкнути налаштування</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37227"/>
+        <location filename="../src/MainWindow.cpp" line="37302"/>
         <source>Disabled in Settings — enable it to include this stage</source>
         <translation>Увімкніть налаштування — ввімкніть його, щоб включити цей етап</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37231"/>
+        <location filename="../src/MainWindow.cpp" line="37306"/>
         <source>Always preflight</source>
         <translation>Завжди префайт</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37273"/>
-        <location filename="../src/MainWindow.cpp" line="37275"/>
-        <location filename="../src/MainWindow.cpp" line="37281"/>
+        <location filename="../src/MainWindow.cpp" line="37348"/>
+        <location filename="../src/MainWindow.cpp" line="37350"/>
+        <location filename="../src/MainWindow.cpp" line="37356"/>
         <source>Manual recovery tool</source>
         <translation>Ручний інструмент відновлення</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37286"/>
+        <location filename="../src/MainWindow.cpp" line="37361"/>
         <source>Unavailable: %1</source>
         <translation>Недоступно: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37503"/>
+        <location filename="../src/MainWindow.cpp" line="37578"/>
         <source>Orphaned headers (no matching kernel): %1.</source>
         <translation>Орфальовані заголовки (не збігаючи ядро): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37680"/>
+        <location filename="../src/MainWindow.cpp" line="37755"/>
         <source>Select a tool to review its workflow.</source>
         <translation>Виберіть інструмент для перегляду його робочого процесу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37728"/>
+        <location filename="../src/MainWindow.cpp" line="37803"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>Перевірити пусковий хост або вибрані монтування системи, метадані файлової системи, файли завантаження, консистенцію карткового рахунку та готовність залежностей до будь-яких заходів з ремонту. Це незалежне забезпечення безпеки, а не додаткове повне відновлення.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37731"/>
+        <location filename="../src/MainWindow.cpp" line="37806"/>
         <source>Validate</source>
         <translation>Подати заявку</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37733"/>
+        <location filename="../src/MainWindow.cpp" line="37808"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>Повний ремонт: автоматична безпека</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37736"/>
+        <location filename="../src/MainWindow.cpp" line="37811"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>Повна конфігурація пакета dpkg в біговому господарстві або обраній системі ремонту. Це той самий етап, керований Settings → Повний план ремонту → Повний перезаряджається налаштування пакета, але він також може працювати самостійно тут.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37738"/>
+        <location filename="../src/MainWindow.cpp" line="37813"/>
         <source>Complete Configuration</source>
         <translation>Повна конфігурація</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37740"/>
-        <location filename="../src/MainWindow.cpp" line="37751"/>
-        <location filename="../src/MainWindow.cpp" line="37762"/>
-        <location filename="../src/MainWindow.cpp" line="37790"/>
-        <location filename="../src/MainWindow.cpp" line="37797"/>
-        <location filename="../src/MainWindow.cpp" line="37830"/>
-        <location filename="../src/MainWindow.cpp" line="37873"/>
-        <location filename="../src/MainWindow.cpp" line="37900"/>
-        <location filename="../src/MainWindow.cpp" line="37915"/>
-        <location filename="../src/MainWindow.cpp" line="37922"/>
-        <location filename="../src/MainWindow.cpp" line="37933"/>
+        <location filename="../src/MainWindow.cpp" line="37815"/>
+        <location filename="../src/MainWindow.cpp" line="37826"/>
+        <location filename="../src/MainWindow.cpp" line="37837"/>
+        <location filename="../src/MainWindow.cpp" line="37865"/>
+        <location filename="../src/MainWindow.cpp" line="37872"/>
+        <location filename="../src/MainWindow.cpp" line="37905"/>
+        <location filename="../src/MainWindow.cpp" line="37948"/>
+        <location filename="../src/MainWindow.cpp" line="37975"/>
+        <location filename="../src/MainWindow.cpp" line="37990"/>
+        <location filename="../src/MainWindow.cpp" line="37997"/>
+        <location filename="../src/MainWindow.cpp" line="38008"/>
         <source>Full Repair plan: %1</source>
         <translation>Повний план ремонту: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37743"/>
+        <location filename="../src/MainWindow.cpp" line="37818"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>Ремонт пакетних залежностей в роботі або обраній системі ремонту після обов&apos;язкової безпеки. Debian/Ubuntu використовує APT; Arch використовує один пісочниця-розкладений повний pacman транзакцій; Alpine використовує apk виправити з імітацією першого. Карти безпосередньо на налаштування → Ремонт розбитих залежностей пакета.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37746"/>
+        <location filename="../src/MainWindow.cpp" line="37821"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora/RPM відновлює відсутні або пошкоджені файли пакетів через одну імітовану операцію перевстановлення dnf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37749"/>
+        <location filename="../src/MainWindow.cpp" line="37824"/>
         <source>Repair Dependencies</source>
         <translation>Ремонт залежностей</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37754"/>
+        <location filename="../src/MainWindow.cpp" line="37829"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Refresh Debian / Ubuntu APT метадані в запущеній хост або вибраній системі ремонту без оновлення встановлених пакетів. Архієпископ і Альпін навмисно відмовляються від часткової транзакції метаданих; їх захистив оновлення індексу пакету. Настроювання метаданих пакетів → Refresh.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37757"/>
+        <location filename="../src/MainWindow.cpp" line="37832"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora використовує dnf, що робить свій стендовий метаданих.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37760"/>
+        <location filename="../src/MainWindow.cpp" line="37835"/>
         <source>Refresh Metadata</source>
         <translation>Refresh Метадані</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37788"/>
+        <location filename="../src/MainWindow.cpp" line="37863"/>
         <source>Simulate and Upgrade</source>
         <translation>Симулятор і оновлення</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33434"/>
+        <location filename="../src/MainWindow.cpp" line="33509"/>
         <source>Rebuild DKMS</source>
         <translation>Збудувати DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37828"/>
+        <location filename="../src/MainWindow.cpp" line="37903"/>
         <source>Restore Graphical Login</source>
         <translation>Відновлення графічного входу</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37865"/>
+        <location filename="../src/MainWindow.cpp" line="37940"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>Rebuild initramfs зображень для ходового хосту або вибраної системи ремонту тільки після проходження перевірок картпера і crypttab. Допоможець використовує update-initramfs на Debian / Ubuntu, транзакційно-специфічні випробування mkinitcpio на архі, і випробування mkinitfs на Alpine.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37871"/>
+        <location filename="../src/MainWindow.cpp" line="37946"/>
         <source>Rebuild Initramfs</source>
         <translation>Збудувати Initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37898"/>
+        <location filename="../src/MainWindow.cpp" line="37973"/>
         <source>Repair EFI / UKI</source>
         <translation>Ремонт EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37903"/>
+        <location filename="../src/MainWindow.cpp" line="37978"/>
         <source>GRUB2 configuration</source>
         <translation>Налаштування GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37907"/>
+        <location filename="../src/MainWindow.cpp" line="37982"/>
         <source>Regenerate GRUB2</source>
         <translation>Регенерат GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37910"/>
+        <location filename="../src/MainWindow.cpp" line="37985"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Відновити робочий хост або обраний ремонт системи GRUB меню/конфігурація після обов&apos;язкового забезпечення безпеки. Debian/Ubuntu використовує update-grub; Arch and Alpine використовувати grub-mkconfig з ізольованою тестовою видачею, в&apos;язаною охороною і зворотним зв&apos;язком, коли попередній запис меню буде втрачено. Це не перевстановлює файли навантажувача EFI; використовувати EFI / UKI завантажувача, коли сам навантажувач прошивки потребує ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37912"/>
+        <location filename="../src/MainWindow.cpp" line="37987"/>
         <source>Regenerate GRUB</source>
         <translation>Регенерація GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37918"/>
+        <location filename="../src/MainWindow.cpp" line="37993"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>Відновити робочий хост або обрану конфігурацію системи ремонту extlinux завантажувача після обов&apos;язкової безпеки. Виявлений syslinux/extlinux Backend використовує оновлення-extlinux з охороною входу та резервним копіюванням завантажувальних пристроїв; існуючі записи завантаження ніколи не падають. Цей регенерує конфігурацію тільки і не перевстановлює файли завантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37920"/>
+        <location filename="../src/MainWindow.cpp" line="37995"/>
         <source>Regenerate extlinux</source>
         <translation>Регенерат extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37931"/>
+        <location filename="../src/MainWindow.cpp" line="38006"/>
         <source>Check File Systems</source>
         <translation>Перевірка файлових систем</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37946"/>
+        <location filename="../src/MainWindow.cpp" line="38021"/>
         <source>Reconcile Boot Stack</source>
         <translation>Узгодити завантажувальний стек</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37948"/>
-        <location filename="../src/MainWindow.cpp" line="37956"/>
+        <location filename="../src/MainWindow.cpp" line="38023"/>
+        <location filename="../src/MainWindow.cpp" line="38031"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>Повний план ремонту: Ручний інструмент відновлення</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37979"/>
+        <location filename="../src/MainWindow.cpp" line="38054"/>
         <source>Repair kernels</source>
         <translation>Ремонт ядер</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37983"/>
+        <location filename="../src/MainWindow.cpp" line="38058"/>
         <source>Unknown repair tool</source>
         <translation>Невідомий інструмент ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37984"/>
+        <location filename="../src/MainWindow.cpp" line="38059"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>Не зареєстровано ремонтний процес.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26937"/>
-        <location filename="../src/MainWindow.cpp" line="37985"/>
+        <location filename="../src/MainWindow.cpp" line="27012"/>
+        <location filename="../src/MainWindow.cpp" line="38060"/>
         <source>Unavailable</source>
         <translation>Недоступно</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37804"/>
+        <location filename="../src/MainWindow.cpp" line="37879"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>Пройдіть керовану доказами сесію для ремонту графічного входу: відновіть стандартний менеджер входу (виведений із доказів встановлених пакунків, ніколи не жорстко закодована карта) або перемкніться на інший менеджер за підтвердженням, що називає перемикання, кожен крок тут повторно перевіряється. Очікуваний запит розблокування диска отримує відремонтовану маршрутизацію консолі, щоб залишатися видимим; помічник ніколи сам не запускає графічний сеанс.</translation>
     </message>
@@ -16073,155 +16104,155 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <translation type="vanished">На openrc відреставрований без запуску менеджера.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37939"/>
+        <location filename="../src/MainWindow.cpp" line="38014"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>Узгодьте корінь із його завантажувальними артефактами після часткового оновлення чи відновлення знімка: перевірте mapper/crypttab, перебудуйте initramfs-образи встановлених ядер, відремонтуйте шлях завантажувача та перегенеруйте його конфігурацію, кожен крок тут повторно перевіряється; уже виконаний у цій сесії ремонт EFI / UKI використовується повторно. Ядра та сторонні завантажувальні записи ніколи не видаляються.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37967"/>
+        <location filename="../src/MainWindow.cpp" line="38042"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>Пройдіть ремонт відсутніх домашніх каталогів із судовими доказами на екрані: кожен обліковий запис без домашнього каталогу відтворюється зі скелетного шаблона з правильним володінням або відновлюється з доведеного джерела резервної копії (знімка /home чи точки скасування відкату), якщо воно існує. Нічого не створюється й не копіюється, доки ви не підтвердите зміну; відкат Boot Bitch, доведений як причина, спрямовує до відкату /home замість сліпого відтворення.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37987"/>
+        <location filename="../src/MainWindow.cpp" line="38062"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Повний план ремонту: 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38011"/>
+        <location filename="../src/MainWindow.cpp" line="38086"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Перевикористання: ремонт завантажувача з цієї сесії буде повторно використаний (реставрація дублікатів та регенерація GRUB).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38790"/>
+        <location filename="../src/MainWindow.cpp" line="38865"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>Цей етап вимкнено за замовчуванням: виберіть його тут, щоб включити його в Повний ремонт.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38867"/>
+        <location filename="../src/MainWindow.cpp" line="38942"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>Ремонт несправних залежностей пакету (всі виявлені менеджери пакетів)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38870"/>
+        <location filename="../src/MainWindow.cpp" line="38945"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>Оновлення встановлених пакетів</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38877"/>
+        <location filename="../src/MainWindow.cpp" line="38952"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>Ремонт Alpine пакети (apk Fix)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38880"/>
+        <location filename="../src/MainWindow.cpp" line="38955"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>Оновлення пакетів Alpine (apk)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38896"/>
+        <location filename="../src/MainWindow.cpp" line="38971"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>Ремонт архівних залежностей (повна операція pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38899"/>
+        <location filename="../src/MainWindow.cpp" line="38974"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>Оновлення архівних пакетів (повна операція pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38907"/>
+        <location filename="../src/MainWindow.cpp" line="38982"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>Ремонт пакетів Fedora (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38910"/>
+        <location filename="../src/MainWindow.cpp" line="38985"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>метаданих пакетів Refresh (dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38913"/>
+        <location filename="../src/MainWindow.cpp" line="38988"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Оновлення пакетів Fedora (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38918"/>
+        <location filename="../src/MainWindow.cpp" line="38993"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Відновлення виявлених графічних менеджерів входу (OpenRC runlevel)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38926"/>
+        <location filename="../src/MainWindow.cpp" line="39001"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>Відновлення виявлених графічних менеджерів входу (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38935"/>
+        <location filename="../src/MainWindow.cpp" line="39010"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>Rebuild initramfs (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38939"/>
+        <location filename="../src/MainWindow.cpp" line="39014"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>Rebuild initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38944"/>
-        <location filename="../src/MainWindow.cpp" line="39712"/>
+        <location filename="../src/MainWindow.cpp" line="39019"/>
+        <location filename="../src/MainWindow.cpp" line="39787"/>
         <source>Regenerate extlinux configuration</source>
         <translation>Регенерація extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38965"/>
+        <location filename="../src/MainWindow.cpp" line="39040"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>Захищаючи і не можна відремонтувати.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38969"/>
+        <location filename="../src/MainWindow.cpp" line="39044"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>Вибраний корінь Linux все ще LUKS-шифрується. Розблокуйте його першими, освіжаючи пристрої, після чого оберіть завантажену файлову систему.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38973"/>
+        <location filename="../src/MainWindow.cpp" line="39048"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>Виявлено не монтовану файлову систему Linux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38984"/>
+        <location filename="../src/MainWindow.cpp" line="39059"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>pkexec/Polkit обов&apos;язковий для авторизації операцій з ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39004"/>
+        <location filename="../src/MainWindow.cpp" line="39079"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>Не можна вирішити хідний диск і кореневий компонент.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39011"/>
+        <location filename="../src/MainWindow.cpp" line="39086"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>Вибраний стиль хосту більше не позначений як захищена система. Пристрої рефреші перед тертуванням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39021"/>
+        <location filename="../src/MainWindow.cpp" line="39096"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec/Polkit обов&apos;язковий для авторизації технічного обслуговування гостей.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39026"/>
+        <location filename="../src/MainWindow.cpp" line="39101"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>Запуск хосту готовий до явного охорону.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39034"/>
+        <location filename="../src/MainWindow.cpp" line="39109"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>Виберіть Обслуговування хостів на захищеній ходової картки першим.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39044"/>
+        <location filename="../src/MainWindow.cpp" line="39119"/>
         <source>Confirm changes to the running host</source>
         <translation>Підтвердити зміни в ходовому залі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39045"/>
+        <location filename="../src/MainWindow.cpp" line="39120"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -16238,12 +16269,12 @@ The helper independently re-checks that the selected disk backs /, /boot and /bo
 Помічник самостійно перечепить, що вибраний диск назад /, / завантаження та / завантаження / efi, і застосовує той самий пакет, картограф, EFI / NVRAM та GRUB збереження безпечних засобів для ремонту цілей.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39053"/>
+        <location filename="../src/MainWindow.cpp" line="39128"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>Підтвердити зміни обраної системи ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39054"/>
+        <location filename="../src/MainWindow.cpp" line="39129"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -16260,46 +16291,46 @@ The running host is independently re-checked and refused by the privileged helpe
 Проточний хост незалежно від того, що відмовлено від привілейованого помічника.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39051"/>
-        <location filename="../src/MainWindow.cpp" line="39060"/>
+        <location filename="../src/MainWindow.cpp" line="39126"/>
+        <location filename="../src/MainWindow.cpp" line="39135"/>
         <source>Run Repair</source>
         <translation>Ремонт</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39078"/>
+        <location filename="../src/MainWindow.cpp" line="39153"/>
         <source>Repair unavailable</source>
         <translation>Ремонт 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39486"/>
+        <location filename="../src/MainWindow.cpp" line="39561"/>
         <source>%1 failed</source>
         <translation>%1 не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39486"/>
+        <location filename="../src/MainWindow.cpp" line="39561"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>Відремонтувати дію не вдалося. Рекомендувати виведений помічник в журналах для виходу з ладу та її причини.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39606"/>
+        <location filename="../src/MainWindow.cpp" line="39681"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>Вже працює перевірка файлової системи. Очікується, що він закінчувався перед початком іншого ремонту, цей запит не був черги.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39610"/>
+        <location filename="../src/MainWindow.cpp" line="39685"/>
         <source>File system repair in progress</source>
         <translation>Ремонт файлової системи в прогресі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39628"/>
-        <location filename="../src/MainWindow.cpp" line="39994"/>
+        <location filename="../src/MainWindow.cpp" line="39703"/>
+        <location filename="../src/MainWindow.cpp" line="40069"/>
         <source>Repair diagnostics required</source>
         <translation>Діагностика ремонту</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13869"/>
-        <location filename="../src/MainWindow.cpp" line="39632"/>
-        <location filename="../src/MainWindow.cpp" line="39785"/>
+        <location filename="../src/MainWindow.cpp" line="39707"/>
+        <location filename="../src/MainWindow.cpp" line="39860"/>
         <source>Repair tool unavailable</source>
         <translation>Інструмент для ремонту 0</translation>
     </message>
@@ -16326,7 +16357,7 @@ The running host is independently re-checked and refused by the privileged helpe
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10235"/>
-        <location filename="../src/MainWindow.cpp" line="27773"/>
+        <location filename="../src/MainWindow.cpp" line="27848"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
         <translation>Запустіть вибрану діагностику для поточного обсягу.</translation>
     </message>
@@ -16391,47 +16422,47 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation>Вибрана ціль ремонту: Ремонт, Діагностика, Знімки та Копіювання файлів спрямовані на цей диск, доки «Вибрати ціль» не вибере інший. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27894"/>
+        <location filename="../src/MainWindow.cpp" line="27969"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
         <translation>Поточний результат %1; використання Re-run для свіжих даних.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31775"/>
+        <location filename="../src/MainWindow.cpp" line="31850"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Діагностична анулюється користувачем; частковий результат був відхилений і недійсним. Запуск діагностики знову перед будь-яким ремонтом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31779"/>
+        <location filename="../src/MainWindow.cpp" line="31854"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and this diagnostic&apos;s cached section was invalidated. Run it again before any repair.</source>
         <translation>Діагностичне відмінено користувачем; частковий результат був відхилений, і цей розділ недійсним. Запустити його знову перед будь-яким ремонтом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37768"/>
+        <location filename="../src/MainWindow.cpp" line="37843"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>Симулювати операцію пакета спочатку, перевіряючи запропоновані видалення, після чого застосувати безпечне оновлення.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37771"/>
+        <location filename="../src/MainWindow.cpp" line="37846"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Debian/Ubuntu вибирає режим apt (оновлення або повноградове) від імітаційного зворотного зв&apos;язку.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37774"/>
+        <location filename="../src/MainWindow.cpp" line="37849"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>Виявлений apk Backend передає власну угоду з оновленням.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37778"/>
+        <location filename="../src/MainWindow.cpp" line="37853"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Архив проводить повну операцію pacman після того, як пісочниця завантажила preflight.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37781"/>
+        <location filename="../src/MainWindow.cpp" line="37856"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Alpine працює одна з охоронних операцій apk після моделювання.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37784"/>
+        <location filename="../src/MainWindow.cpp" line="37859"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora проводить одну захищену угоду з оновленням dnf після видалення та безоплатного, підписного моделювання.</translation>
     </message>
@@ -16444,13 +16475,13 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">Виявлений бекенд GDM3; його конфігурація життя в /etc/gdm3/daemon.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37814"/>
-        <location filename="../src/MainWindow.cpp" line="37894"/>
+        <location filename="../src/MainWindow.cpp" line="37889"/>
+        <location filename="../src/MainWindow.cpp" line="37969"/>
         <source>The detected backend is %1.</source>
         <translation>Виявлений бекенд %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37868"/>
+        <location filename="../src/MainWindow.cpp" line="37943"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>Виявлені пари dracut задніх пар кожного встановленого kernel з його /завантажити vmlinuz і initramfs зображення, виправляє пробну споруду з lsinitrd, і назад до кожного зображення так не вдалося відновити її.</translation>
     </message>
@@ -16479,236 +16510,236 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">На ціль Fedora BIOS це підтверджується картпером/crypttab, відновлює зображення dracut initramfs і відновлює налаштування GRUB2 (налаштовується, захищений завантажувач перевстановлює перебування на етапі GRUB).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38785"/>
+        <location filename="../src/MainWindow.cpp" line="38860"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>Після діагностики дотримується вибір, що зберігається після діагностики.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39637"/>
+        <location filename="../src/MainWindow.cpp" line="39712"/>
         <source>Validate running host</source>
         <translation>Дійсний ходовий господар</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39642"/>
+        <location filename="../src/MainWindow.cpp" line="39717"/>
         <source>Validate repair target</source>
         <translation>Призначення платежу</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39656"/>
-        <location filename="../src/MainWindow.cpp" line="40001"/>
-        <location filename="../src/MainWindow.cpp" line="40415"/>
+        <location filename="../src/MainWindow.cpp" line="39731"/>
+        <location filename="../src/MainWindow.cpp" line="40076"/>
+        <location filename="../src/MainWindow.cpp" line="40490"/>
         <source>running host</source>
         <translation>ходовий хост</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39657"/>
-        <location filename="../src/MainWindow.cpp" line="40002"/>
-        <location filename="../src/MainWindow.cpp" line="40416"/>
+        <location filename="../src/MainWindow.cpp" line="39732"/>
+        <location filename="../src/MainWindow.cpp" line="40077"/>
+        <location filename="../src/MainWindow.cpp" line="40491"/>
         <source>selected repair system</source>
         <translation>обрана система ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39661"/>
+        <location filename="../src/MainWindow.cpp" line="39736"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>Повна перервна конфігурація пакету в %1 з dpkg - налаштування -a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39665"/>
+        <location filename="../src/MainWindow.cpp" line="39740"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>Ремонт розбитих залежностей пакету APT в %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39669"/>
+        <location filename="../src/MainWindow.cpp" line="39744"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>метаданих пакетів Refresh APT у %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39673"/>
+        <location filename="../src/MainWindow.cpp" line="39748"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>Виконайте розподільно-специфічної угоди, потім оберіть безпечне оновлення для %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39695"/>
+        <location filename="../src/MainWindow.cpp" line="39770"/>
         <source>Rebuild initramfs</source>
         <translation>Збудувати initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39697"/>
+        <location filename="../src/MainWindow.cpp" line="39772"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Trial-build, а потім перебудувати всі зображення initramfs для %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39699"/>
+        <location filename="../src/MainWindow.cpp" line="39774"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>Ремонт EFI / UKI завантажувач</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39703"/>
-        <location filename="../src/MainWindow.cpp" line="39727"/>
+        <location filename="../src/MainWindow.cpp" line="39778"/>
+        <location filename="../src/MainWindow.cpp" line="39802"/>
         <source>detected bootloader</source>
         <translation>виявлений завантажувач</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39705"/>
+        <location filename="../src/MainWindow.cpp" line="39780"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>Ремонт %1 %2 завантажувальний шлях через його захищений інсталятор або конструктор постачальників, зберігаючи всі інші записи завантаження</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39706"/>
+        <location filename="../src/MainWindow.cpp" line="39781"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Відновити один перевірений запис за замовчуванням, коли охоронець встановити тільки файли</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4663"/>
-        <location filename="../src/MainWindow.cpp" line="39708"/>
+        <location filename="../src/MainWindow.cpp" line="39783"/>
         <source>Regenerate GRUB configuration</source>
         <translation>Регенерація GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31712"/>
-        <location filename="../src/MainWindow.cpp" line="31720"/>
+        <location filename="../src/MainWindow.cpp" line="31787"/>
+        <location filename="../src/MainWindow.cpp" line="31795"/>
         <source>Running %1 diagnostic: %2</source>
         <translation>Запуск %1 діагностичний: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32228"/>
+        <location filename="../src/MainWindow.cpp" line="32303"/>
         <source>Regenerating Host diagnostics automatically</source>
         <translation>Відновлююча діагностика Хосту автоматично</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32229"/>
+        <location filename="../src/MainWindow.cpp" line="32304"/>
         <source>Regenerating Target diagnostics automatically</source>
         <translation>Відновлення цільової діагностики автоматично</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32231"/>
+        <location filename="../src/MainWindow.cpp" line="32306"/>
         <source>Running all Host diagnostics</source>
         <translation>Ведуться діагностики Хосту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32232"/>
+        <location filename="../src/MainWindow.cpp" line="32307"/>
         <source>Running all Target diagnostics</source>
         <translation>Запуск всієї цільової діагностики</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31379"/>
-        <location filename="../src/MainWindow.cpp" line="32776"/>
+        <location filename="../src/MainWindow.cpp" line="31454"/>
+        <location filename="../src/MainWindow.cpp" line="32851"/>
         <source>Regenerating Host diagnostics</source>
         <translation>Регенерація Хост-діагностика</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26717"/>
+        <location filename="../src/MainWindow.cpp" line="26792"/>
         <source>No</source>
         <translation>Ні</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31378"/>
-        <location filename="../src/MainWindow.cpp" line="32777"/>
+        <location filename="../src/MainWindow.cpp" line="31453"/>
+        <location filename="../src/MainWindow.cpp" line="32852"/>
         <source>Regenerating Target diagnostics</source>
         <translation>Відновлення цільової діагностики</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32007"/>
+        <location filename="../src/MainWindow.cpp" line="32082"/>
         <source>Write</source>
         <translation>Написати</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32527"/>
+        <location filename="../src/MainWindow.cpp" line="32602"/>
         <source>automatic diagnostics regeneration enabled</source>
         <translation>автоматична регенерація діагнозу</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32530"/>
+        <location filename="../src/MainWindow.cpp" line="32605"/>
         <source>running-host maintenance deselected</source>
         <translation>експлуатаційні роботи</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32533"/>
+        <location filename="../src/MainWindow.cpp" line="32608"/>
         <source>running-host maintenance selected</source>
         <translation>вибране обслуговування</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32536"/>
+        <location filename="../src/MainWindow.cpp" line="32611"/>
         <source>running-host default boot entry changed</source>
         <translation>запущений запис завантаження за замовчуванням</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32539"/>
+        <location filename="../src/MainWindow.cpp" line="32614"/>
         <source>repair target selection changed</source>
         <translation>ремонт цільового вибору змінився</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32542"/>
+        <location filename="../src/MainWindow.cpp" line="32617"/>
         <source>diagnostic cancelled by the user</source>
         <translation>діагностична анулюється користувачем</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32545"/>
+        <location filename="../src/MainWindow.cpp" line="32620"/>
         <source>snapshot rollback completed</source>
         <translation>snapshot rollback завершено</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32548"/>
+        <location filename="../src/MainWindow.cpp" line="32623"/>
         <source>snapshot rollback failed</source>
         <translation>snapshot rollback не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32551"/>
+        <location filename="../src/MainWindow.cpp" line="32626"/>
         <source>target diagnostic identity changed</source>
         <translation>змінено діагностичну ідентичність</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32554"/>
+        <location filename="../src/MainWindow.cpp" line="32629"/>
         <source>target configuration edited</source>
         <translation>цільова конфігурація редагування</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32557"/>
+        <location filename="../src/MainWindow.cpp" line="32632"/>
         <source>administrator authorization became active</source>
         <translation>авторизація адміністратора стала активним</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32560"/>
+        <location filename="../src/MainWindow.cpp" line="32635"/>
         <source>Full Repair plan completed</source>
         <translation>Повний план ремонту</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32563"/>
+        <location filename="../src/MainWindow.cpp" line="32638"/>
         <source>a package install that made no package changes (capability evidence re-probe)</source>
         <translation>Встановлення пакету, що не було змін пакету (відповіді про надійність)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34023"/>
+        <location filename="../src/MainWindow.cpp" line="34098"/>
         <source>ERROR: cannot read the session log %1</source>
         <translation>ERROR: не можна читати журнал сеансу %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34123"/>
+        <location filename="../src/MainWindow.cpp" line="34198"/>
         <source>The selected log entry is not a valid session log; the note was not written.</source>
         <translation>Вибраний запис журналу не є дійсним журналом сеансу; замітка не була написана.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34148"/>
+        <location filename="../src/MainWindow.cpp" line="34223"/>
         <source>This note will be appended to the selected session log %1.</source>
         <translation>Ця замітка буде додано до вибраного журналу сеансу %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34157"/>
+        <location filename="../src/MainWindow.cpp" line="34232"/>
         <source>Enter the note text</source>
         <translation>Введіть текст замітки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34198"/>
+        <location filename="../src/MainWindow.cpp" line="34273"/>
         <source>The selected session log %1 is not writable; the note was not added.</source>
         <translation>Вибраний журнал сеансу %1 не є жорстким; замітка не додана.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34208"/>
+        <location filename="../src/MainWindow.cpp" line="34283"/>
         <source>NOTE appended to prior session log %1: %2</source>
         <translation>НЕ додано до попереднього журналу сеансів %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34301"/>
+        <location filename="../src/MainWindow.cpp" line="34376"/>
         <source>Unable to delete %1.
 
 %2</source>
@@ -16717,22 +16748,22 @@ The running host is independently re-checked and refused by the privileged helpe
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34391"/>
+        <location filename="../src/MainWindow.cpp" line="34466"/>
         <source>Session log retention</source>
         <translation>Затримка журналу Сесія</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37123"/>
+        <location filename="../src/MainWindow.cpp" line="37198"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
         <translation>Не вибрані етапи повного ремонту — використовуйте План налаштування або налаштування.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37173"/>
+        <location filename="../src/MainWindow.cpp" line="37248"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
         <translation>Вибрані етапи ремонту. Використовуйте План налаштування для вибору етапів повного ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37456"/>
+        <location filename="../src/MainWindow.cpp" line="37531"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
         <translation>Репозиторій останнього ядра: %1 (новіше, ніж встановлена нова версія; %2).</translation>
     </message>
@@ -16741,12 +16772,12 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">На openrc відреставровано посилання на рівень пуску.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37848"/>
+        <location filename="../src/MainWindow.cpp" line="37923"/>
         <source>Repair input devices</source>
         <translation>Ремонт вхідних пристроїв</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37860"/>
+        <location filename="../src/MainWindow.cpp" line="37935"/>
         <source>Repair network</source>
         <translation>Ремонт мережі</translation>
     </message>
@@ -16755,42 +16786,42 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">Не вдалося встановити відновлення резервної копії ESP; декодовані записи зберігають їх розподільної / мітки та моделі приводу, а також не пов&apos;язані записи на інших дисках ніколи не видаляються.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37904"/>
+        <location filename="../src/MainWindow.cpp" line="37979"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Відновити робочий хост або обрану конфігурацію системи ремонту GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg з записами BLS збережені) після обов&apos;язкового монтування безпеки, використовуючи в&apos;їзну охорону і зворотний дзвінок, щоб не було меню або BLS запис втрачено. Коли чит-only boot-code зображує MBR або BIOS розділ завантаження зламаний, той же етап виконує захищений grub2-install --target=i386-pc завантажувального коду з резервним копіюванням та зворотним відключенням; він ніколи не пише прошивку NVRAM або перевстановлює файли навантажувача EFI - використовуйте EFI / UKI завантажувача, коли сам необхідний ремонт мікропрограми.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37975"/>
+        <location filename="../src/MainWindow.cpp" line="38050"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>Ознайомтеся з встановленими запасами ядер та оберіть одну конкретну операцію з ремонту ядер: видаліть найстарішу/суперовану або найновішу ядру, видаліть сировинні заголовки/компоненти/будівельну підтримку, встановити відсутні заголовки, перевстановити неповне ядро або встановити репозиторійне ядро. Ніщо не знімається або змінюється, поки ви не забираєте дію і підтверджуєте її. Ядра бігу завжди захищена, а решта ядер initramfs зображень і конфігурації завантажувача регенеруються після видалення.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <location filename="../src/MainWindow.cpp" line="38166"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>Виберіть дію драйвера GPU від доказів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38093"/>
+        <location filename="../src/MainWindow.cpp" line="38168"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>Виберіть вхідний пристрій, що відновлює дію з доказів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38095"/>
+        <location filename="../src/MainWindow.cpp" line="38170"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>Оберіть послугу з ремонту мережі з доказів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39146"/>
+        <location filename="../src/MainWindow.cpp" line="39221"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>Почати привілейовану дію: %1 на %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39176"/>
+        <location filename="../src/MainWindow.cpp" line="39251"/>
         <source>Running Host repair: %1…</source>
         <translation>Ремонт ходових хостів: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39177"/>
+        <location filename="../src/MainWindow.cpp" line="39252"/>
         <source>Running Target repair: %1…</source>
         <translation>Ведуться капітальний ремонт: %1…</translation>
     </message>
@@ -16814,94 +16845,94 @@ The previous root was retained as a timestamped rollback undo point and the boot
 Попереднє кореневість зберігалася як часовий зворотній точка зворотного відключення і завантажувального стека пропущено з&apos;єднання. Пропагований корінь приймає ефект при перезавантаженні на наступні черевики — перезавантажити ціль, як правило, коли готовий (відновлення господаря ніколи не перезавантажує його).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23566"/>
-        <location filename="../src/MainWindow.cpp" line="23571"/>
-        <location filename="../src/MainWindow.cpp" line="23617"/>
+        <location filename="../src/MainWindow.cpp" line="23597"/>
+        <location filename="../src/MainWindow.cpp" line="23602"/>
+        <location filename="../src/MainWindow.cpp" line="23648"/>
         <source>Snapshot deletion unavailable</source>
         <translation>Знімок екрана 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23618"/>
+        <location filename="../src/MainWindow.cpp" line="23649"/>
         <source>Select one or more snapshots first; rollback undo points cannot be deleted.</source>
         <translation>Виберіть один або більше знімків, перш за все, не може бути видалений.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23645"/>
+        <location filename="../src/MainWindow.cpp" line="23676"/>
         <source>Deleting running-host snapshots</source>
         <translation>Видалення ходових знімків</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23648"/>
+        <location filename="../src/MainWindow.cpp" line="23679"/>
         <source>Deleting snapshots</source>
         <translation>Видалення знімків</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23662"/>
+        <location filename="../src/MainWindow.cpp" line="23693"/>
         <source>Deleting %1 running-host Btrfs snapshot(s): %2.</source>
         <translation>Видаляє %1 біг-привид btrfs знімок (s): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23667"/>
+        <location filename="../src/MainWindow.cpp" line="23698"/>
         <source>Deleting %1 Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>Видалення %1 btrfs знімок екрана (s) для проведення ремонтних цілей: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23673"/>
+        <location filename="../src/MainWindow.cpp" line="23704"/>
         <source>Delete running-host Btrfs snapshots</source>
         <translation>Видалити біг-привид btrfs знімки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23676"/>
+        <location filename="../src/MainWindow.cpp" line="23707"/>
         <source>Delete Btrfs snapshots</source>
         <translation>Видалити btrfs знімки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23727"/>
+        <location filename="../src/MainWindow.cpp" line="23758"/>
         <source>%1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23731"/>
+        <location filename="../src/MainWindow.cpp" line="23762"/>
         <source>Deleted: %1 · Already gone: %2 · Failed: %3</source>
         <translation>Видалено: %1 · Вже пішли: %2 · Вставлено: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23753"/>
+        <location filename="../src/MainWindow.cpp" line="23784"/>
         <source>The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>Завершено видалення знімків (%1); запасний інвентар перевантажується на фоні.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23781"/>
+        <location filename="../src/MainWindow.cpp" line="23812"/>
         <source>The snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Зняття знімків було зменшено на запит підтвердження; нічого не було змінено.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23791"/>
+        <location filename="../src/MainWindow.cpp" line="23822"/>
         <source>Failed: %1</source>
         <translation>В’язниця: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23809"/>
+        <location filename="../src/MainWindow.cpp" line="23840"/>
         <source>The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>Знімання знімків частково завершено: %1. Переглядайте результати задніх результатів у файлах Snapshots та журналах.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23811"/>
+        <location filename="../src/MainWindow.cpp" line="23842"/>
         <source>Snapshot deletion partially completed: %1</source>
         <translation>Зняття знімків частково завершено: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23873"/>
+        <location filename="../src/MainWindow.cpp" line="23904"/>
         <source>The snapshot deletion failed.</source>
         <translation>Знімок екрана не вдалося.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23875"/>
+        <location filename="../src/MainWindow.cpp" line="23906"/>
         <source>Snapshot deletion failed</source>
         <translation>Знімок екрана не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24466"/>
+        <location filename="../src/MainWindow.cpp" line="24497"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Поетапний зворотний дзвінок вже зворотний — корінь за замовчуванням btrfs знову, так що нічого не закінчиться. Скасувати очищення цього стебла нагадування.</translation>
     </message>
@@ -16910,28 +16941,28 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <translation type="vanished">Головна знімний зворотним зв&apos;язком етаповано — зворотний дзвінок /home snapshot приймає дію на наступний перезавантаження (передня /home subvolume зберігається як точка відмови).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24704"/>
+        <location filename="../src/MainWindow.cpp" line="24735"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
         <translation>Головна snapshot rollback поетапно — завдання ремонту стартує додому знімок %1 як /home на своєму наступному завантаженні (передня /home subvolume зберігається як точка відмови).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25025"/>
+        <location filename="../src/MainWindow.cpp" line="25085"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>Поетапний відкат запущеного хоста був уже скасований: корінь хода btrfs знову за замовчуванням. Ніщо було змінено, і нагадування про перезавантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25027"/>
+        <location filename="../src/MainWindow.cpp" line="25087"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
         <translation>Нагадка на перезавантаження стебла була очищена.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25028"/>
-        <location filename="../src/MainWindow.cpp" line="25215"/>
+        <location filename="../src/MainWindow.cpp" line="25088"/>
+        <location filename="../src/MainWindow.cpp" line="25275"/>
         <source>Staged rollback already un-staged</source>
         <translation>Стендовий зворотний зв&apos;язок вже незареєстрований</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25029"/>
+        <location filename="../src/MainWindow.cpp" line="25089"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
@@ -16940,12 +16971,12 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
 Немає нічого не змінено. Нагадка на перезавантаження і його банер були очищені.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25055"/>
+        <location filename="../src/MainWindow.cpp" line="25115"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
         <translation>Помічник не вирішував, що запускається в режимі реального часу. Нагадувач стелевого перезавантаження і його банер було очищено. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25058"/>
+        <location filename="../src/MainWindow.cpp" line="25118"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
@@ -16954,12 +16985,12 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 Ніщо було змінено, а нагадка на перезавантаження стебла та її банер. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37451"/>
+        <location filename="../src/MainWindow.cpp" line="37526"/>
         <source>Kernel build compiler: %1.</source>
         <translation>Компілятор збірки ядра: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37493"/>
+        <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>%1 (headers not installable: %2)</source>
         <translation>%1 (головки не встановлюються: %2)</translation>
     </message>
@@ -16972,12 +17003,12 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation type="vanished">З openrc хід-провайдер відновлює симфонічний рядок менеджера без його запуску.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37951"/>
+        <location filename="../src/MainWindow.cpp" line="38026"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>Додайте модуль блокування завантаження Num для виявлення initramfs і перебудуйте зображення initrd (s), тому Num Lock знаходиться на з ранніх точок завантаження: підказка для шифрування диска (де одна існує), потім графічний логін і консольний логін спадкоє стан. Зміна діє на наступному завантаженні; установка замка для робочого столу ніколи не змінюється.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37954"/>
+        <location filename="../src/MainWindow.cpp" line="38029"/>
         <source>Enable Num Lock</source>
         <translation>Увімкнути блокування Num</translation>
     </message>
@@ -16986,310 +17017,310 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation type="vanished">Пройдіть ремонт відсутніх домашніх каталогів із судовими доказами на екрані: кожен обліковий запис без домашнього каталогу відтворюється зі скелетного шаблона з правильним володінням або відновлюється з доведеного джерела резервної копії (знімка /home чи точки скасування відкату), якщо воно існує. Нічого не створюється й не копіюється, доки ви не підтвердите точну зміну; відкат Boot Bitch, доведений як причина, спрямовує до відкату /home замість сліпого відтворення.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39246"/>
+        <location filename="../src/MainWindow.cpp" line="39321"/>
         <source>Repair output</source>
         <translation>Ремонт</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39503"/>
+        <location filename="../src/MainWindow.cpp" line="39578"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Файл Копіювання не містить діагностично-релевантних змін файлової системи; діагностика лишається можливим.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39608"/>
+        <location filename="../src/MainWindow.cpp" line="39683"/>
         <source>%1 refused: %2</source>
         <translation>%1 відмовлено: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39677"/>
+        <location filename="../src/MainWindow.cpp" line="39752"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>Збудувати модулі ядра ядер у %1 за допомогою системи виявлення %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39710"/>
+        <location filename="../src/MainWindow.cpp" line="39785"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>Trial-generate, а потім перегенерувати конфігурацію %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39714"/>
+        <location filename="../src/MainWindow.cpp" line="39789"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>Перегенеруйте конфігурацію завантажувача %1 extlinux з охороною в&apos;їзду</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39716"/>
+        <location filename="../src/MainWindow.cpp" line="39791"/>
         <source>Reconcile boot stack</source>
         <translation>Стекти для завантаження</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39729"/>
+        <location filename="../src/MainWindow.cpp" line="39804"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>Дійсні мапер/crypttab проти %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39730"/>
+        <location filename="../src/MainWindow.cpp" line="39805"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>Trial-build and rebuild initramfs для встановлених ядер</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39731"/>
+        <location filename="../src/MainWindow.cpp" line="39806"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>Ремонт виявлених заходів завантаження %1, видалення тільки дублікатів за замовчуванням</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39732"/>
+        <location filename="../src/MainWindow.cpp" line="39807"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Відновити виявлені конфігурації завантажувача</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39734"/>
+        <location filename="../src/MainWindow.cpp" line="39809"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Використовувати ремонт завантажувача вже завершено для цього %1: пропустіть дублікати перебудування завантажувача та регенерацію GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39781"/>
+        <location filename="../src/MainWindow.cpp" line="39856"/>
         <source>Enable Num Lock early boot</source>
         <translation>Увімкнути Num Lock раннього завантаження</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39785"/>
+        <location filename="../src/MainWindow.cpp" line="39860"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>Не зареєстровано ремонт робочого процесу для обраного інструменту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39792"/>
+        <location filename="../src/MainWindow.cpp" line="39867"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>Використання кешованого зчитування діагностичних доказів для %1 (%2 байтів).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39796"/>
-        <location filename="../src/MainWindow.cpp" line="40023"/>
+        <location filename="../src/MainWindow.cpp" line="39871"/>
+        <location filename="../src/MainWindow.cpp" line="40098"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>Перед підтвердженням ремонту завершено діагностику.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39846"/>
+        <location filename="../src/MainWindow.cpp" line="39921"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>Ремонт драйвера GPU відхилено: спочатку запустіть діагностику %1 (немає кешованих доказів GPU).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39848"/>
+        <location filename="../src/MainWindow.cpp" line="39923"/>
         <source>GPU driver repair unavailable</source>
         <translation>Ремонт драйверів GPU 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39848"/>
+        <location filename="../src/MainWindow.cpp" line="39923"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>Запуск діагностичної діагностики %1 перед початком ремонту драйверів GPU.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39877"/>
+        <location filename="../src/MainWindow.cpp" line="39952"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>Ремонт вхідних пристроїв відмовлено: запустити діагностику %1 першого (без кешування вхідних доказів).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39879"/>
+        <location filename="../src/MainWindow.cpp" line="39954"/>
         <source>Input device repair unavailable</source>
         <translation>Ремонт вхідного пристрою 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39879"/>
+        <location filename="../src/MainWindow.cpp" line="39954"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>Запустіть діагностичну діагностику %1 перед початком ремонту вхідного пристрою.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39900"/>
+        <location filename="../src/MainWindow.cpp" line="39975"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>Ремонт мережі відхилено: спочатку запустіть діагностику %1 (немає кешованих доказів мережі).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39902"/>
+        <location filename="../src/MainWindow.cpp" line="39977"/>
         <source>Network repair unavailable</source>
         <translation>Ремонт мережі 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39902"/>
+        <location filename="../src/MainWindow.cpp" line="39977"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>Запуск діагностичної системи %1 перед початком ремонту мережі.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39927"/>
+        <location filename="../src/MainWindow.cpp" line="40002"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>Ремонт графічного входу відхилено: спочатку запустіть діагностику %1 (немає кешованих даних дисплея).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39929"/>
+        <location filename="../src/MainWindow.cpp" line="40004"/>
         <source>Graphical login repair unavailable</source>
         <translation>Ремонт графічних логінів 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39929"/>
+        <location filename="../src/MainWindow.cpp" line="40004"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>Запустіть діагностичну діагностику %1 перед початком ремонту графічних логінів.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40004"/>
+        <location filename="../src/MainWindow.cpp" line="40079"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>Запустіть перевірку файлової системи, після чого відремонтуйте вибрані пристрої</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40006"/>
+        <location filename="../src/MainWindow.cpp" line="40081"/>
         <source>Repair broken APT dependencies</source>
         <translation>Ремонт зламаних APT залежності</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40007"/>
+        <location filename="../src/MainWindow.cpp" line="40082"/>
         <source>Refresh APT package metadata</source>
         <translation>метаданих пакетів Refresh APT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40008"/>
+        <location filename="../src/MainWindow.cpp" line="40083"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>Симулятор APT першим, після чого виберіть безпечне оновлення / повний спектр угод</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40010"/>
+        <location filename="../src/MainWindow.cpp" line="40085"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>Відновлення виявленого диспетчера відображення та графіки. мета без запуску GUI всередині chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40011"/>
+        <location filename="../src/MainWindow.cpp" line="40086"/>
         <source>Rebuild all initramfs images</source>
         <translation>Rebuild all initramfs зображень</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40012"/>
+        <location filename="../src/MainWindow.cpp" line="40087"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>Ремонт %1 EFI / UKI шлях завантаження за допомогою його перевіреної ESP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40013"/>
+        <location filename="../src/MainWindow.cpp" line="40088"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>Відновлення конфігурації %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40014"/>
+        <location filename="../src/MainWindow.cpp" line="40089"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>Відновлення конфігурації %1 extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40020"/>
+        <location filename="../src/MainWindow.cpp" line="40095"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Використання кешованого зчитування діагностичних доказів для повного ремонту (%1 байтів).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40109"/>
+        <location filename="../src/MainWindow.cpp" line="40184"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>План повного ремонту працює. Перевірити файлову систему зчитування попередньо запускається спочатку, потім вибрані етапи ремонту; кожен етап вихідного потоку тут, як він завершується.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40341"/>
+        <location filename="../src/MainWindow.cpp" line="40416"/>
         <source>File system check unavailable</source>
         <translation>Перевірка файлової системи 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40356"/>
+        <location filename="../src/MainWindow.cpp" line="40431"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>Почати перевірку файлової системи зчитування (Повний ремонт перед випуском) на %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40358"/>
+        <location filename="../src/MainWindow.cpp" line="40433"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>Запуск ручного зчитування файлової системи (standalone, не частина плану повного ремонту) на %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40367"/>
+        <location filename="../src/MainWindow.cpp" line="40442"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>Перевірити файлові системи (Повний ремонт передпокою)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40368"/>
+        <location filename="../src/MainWindow.cpp" line="40443"/>
         <source>Check File Systems (manual)</source>
         <translation>Перевірити файлові системи (ручний)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40375"/>
+        <location filename="../src/MainWindow.cpp" line="40450"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>Привілейований помічник не повернув вихід файлової системи.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40377"/>
+        <location filename="../src/MainWindow.cpp" line="40452"/>
         <source>File system check output
 %1</source>
         <translation>Перевірка файлової системи
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40382"/>
+        <location filename="../src/MainWindow.cpp" line="40457"/>
         <source>File system check failed</source>
         <translation>Перевірка файлової системи не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40382"/>
+        <location filename="../src/MainWindow.cpp" line="40457"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>Перевірка файлової системи не вдалося. Рекомендувати виведений помічник в журналах з причини.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40398"/>
+        <location filename="../src/MainWindow.cpp" line="40473"/>
         <source>File system repair unavailable</source>
         <translation>Ремонт файлової системи 0</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40411"/>
+        <location filename="../src/MainWindow.cpp" line="40486"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>Перевірка та ремонт файлових систем (Повний ремонт)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40412"/>
+        <location filename="../src/MainWindow.cpp" line="40487"/>
         <source>Checking and repairing file systems</source>
         <translation>Перевірка та ремонт файлових систем</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40462"/>
+        <location filename="../src/MainWindow.cpp" line="40537"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>%1 встановлена файлова система (s) була пропущена, тому що їх інструменти перевіряються в автономному режимі</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40466"/>
+        <location filename="../src/MainWindow.cpp" line="40541"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>Файлова система %1 (s) не підтримується або не має встановленого інструменту перевірки</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40470"/>
+        <location filename="../src/MainWindow.cpp" line="40545"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>Не виявлено помилки файлової системи на корені %1, / завантаження, ESP або /home файлові системи. Немає ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40472"/>
+        <location filename="../src/MainWindow.cpp" line="40547"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>На корені %1 виявлено помилки відновленої файлової системи, / завантаження, ESP або /home файлові системи, але %2. Немає ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40504"/>
+        <location filename="../src/MainWindow.cpp" line="40579"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>З огляду на те, що система кріплень %1 не має режиму безпечного ремонту з цього середовища. Не встановлюйте файлову систему і перевірте ще раз, або відремонтуйте її з живої системи, яка не використовує її.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40525"/>
+        <location filename="../src/MainWindow.cpp" line="40600"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>Ремонт файлової системи скасовано перед будь-яким ремонтом.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40537"/>
+        <location filename="../src/MainWindow.cpp" line="40612"/>
         <source>Run %1 repair on %2</source>
         <translation>Ремонт %1 на %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40558"/>
+        <location filename="../src/MainWindow.cpp" line="40633"/>
         <source>Dangerous Btrfs repair</source>
         <translation>Небезпечний ремонт Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40559"/>
+        <location filename="../src/MainWindow.cpp" line="40634"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs check --repair є інструментом останнього класу</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40560"/>
+        <location filename="../src/MainWindow.cpp" line="40635"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -17300,49 +17331,49 @@ Run btrfs check --repair on:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40564"/>
+        <location filename="../src/MainWindow.cpp" line="40639"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>Небезпечний ремонт Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40566"/>
+        <location filename="../src/MainWindow.cpp" line="40641"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>Перевірка btrfs - відмінено на додатковому підтвердженні небезпеки.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40601"/>
+        <location filename="../src/MainWindow.cpp" line="40676"/>
         <source>File system repair (%1)</source>
         <translation>Ремонт файлової системи (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40602"/>
+        <location filename="../src/MainWindow.cpp" line="40677"/>
         <source>File system repair (%1, manual)</source>
         <translation>Ремонт файлової системи (%1, керівництво)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40606"/>
+        <location filename="../src/MainWindow.cpp" line="40681"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>Привілейований помічник не повернувся від ремонту.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40608"/>
+        <location filename="../src/MainWindow.cpp" line="40683"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>Відновлення файлової системи для %1 (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40643"/>
+        <location filename="../src/MainWindow.cpp" line="40718"/>
         <source>File system repair failed</source>
         <translation>Відновлення файлової системи не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40643"/>
+        <location filename="../src/MainWindow.cpp" line="40718"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>Не вдалося ремонтувати файлову систему. Рекомендую про те, що вихідного помічника в журналах для невиконання пристрою та його причини.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40870"/>
+        <location filename="../src/MainWindow.cpp" line="40945"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>Пристрої стовпчики автоматично розмірні. Перетягніть головки до дрібно-ніжних широт.</translation>
     </message>
@@ -17382,7 +17413,7 @@ Run btrfs check --repair on:
         <translation>Живі докази запущеного хоста доводять, що підготовлений відкат /home уже вирішено; нагадування залишається видимим із застарілим формулюванням, доки його не очистить кнопка «Скасувати».</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22367"/>
+        <location filename="../src/MainWindow.cpp" line="22397"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.</source>
         <translation>Знімок /home %1 підготовлено як /home запущеного хоста для наступного перезавантаження.</translation>
     </message>
@@ -17393,12 +17424,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Натисніть «Перезавантажити зараз», щоб перезавантажити негайно, або «Пізніше», щоб продовжити роботу та перезавантажити вручну. Відкат home можна будь-коли скасувати на вкладці «Знімки» (Скасувати).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24375"/>
+        <location filename="../src/MainWindow.cpp" line="24406"/>
         <source>The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>Відкат /home запущеного хоста набув чинності при завантаженні %1; нагадування залишається видимим як вирішене, доки його не очистить кнопка «Скасувати».</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24651"/>
+        <location filename="../src/MainWindow.cpp" line="24682"/>
         <source>The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>Оновлені докази знімків запущеного хоста доводять, що підготовлений відкат /home уже скасовано; нагадування залишається видимим як вирішене, доки його не очистить кнопка «Скасувати».</translation>
     </message>
@@ -17411,17 +17442,17 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">Підготовлений відкат /home запущеного хоста скасовано; залишається ще один підготовлений стан home, який очікує наступного перезавантаження.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24492"/>
+        <location filename="../src/MainWindow.cpp" line="24523"/>
         <source>Reboot required — the running host will start the original home after the next reboot. The running session keeps serving the current /home until then.</source>
         <translation>Потрібне перезавантаження — запущений хост запустить оригінальний /home після наступного перезавантаження. Запущена сесія продовжує обслуговувати поточний /home до того часу.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24498"/>
+        <location filename="../src/MainWindow.cpp" line="24529"/>
         <source>Reboot required — the running host will start the rolled-back /home snapshot after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>Потрібне перезавантаження — запущений хост запустить відкочений знімок /home після наступного перезавантаження. Попередній підтом /home зберігається як точка скасування.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24500"/>
+        <location filename="../src/MainWindow.cpp" line="24531"/>
         <source>Reboot required — the running host will start home snapshot %1 after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>Потрібне перезавантаження — запущений хост запустить home-знімок %1 після наступного перезавантаження. Попередній підтом /home зберігається як точка скасування.</translation>
     </message>
@@ -17430,7 +17461,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">Підготовлений відкат /home запущеного хоста скасовано; запущений хост продовжує обслуговувати поточний /home до наступного перезавантаження, яке повертається до оригінального /home.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24363"/>
+        <location filename="../src/MainWindow.cpp" line="24394"/>
         <source>The running-host /home rollback cancel took effect at boot %1; the running host returned to the original home and the reminder was cleared.</source>
         <translation>Скасування відкату /home запущеного хоста набуло чинності при завантаженні %1; запущений хост повернувся до оригінального /home, і нагадування було очищено.</translation>
     </message>

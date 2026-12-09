@@ -22267,6 +22267,36 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
         return;
     }
 
+    // The round-152.3 home twin (the chained-replacement warning): a second
+    // running-host /home rollback while one is staged replaces the staging,
+    // so the chained arm carries the root's explicit pre-CONFIRM warning —
+    // the SAME translated strings, the home facts as the parameters (the
+    // new transaction re-preserves the running home as the fresh undo
+    // point, and the earlier staged home stays on disk but is no longer the
+    // recorded undo point).  The gate mirrors the banner's honest
+    // staged-vs-stale discrimination (hostHomeRollbackStagedPending): a
+    // proven resolved state is the FRESH staging (the helper probes no
+    // staged state and runs the non-chained arm), so the warning never fires
+    // there, and a missing/degraded verdict fails closed to the record's
+    // claim.  The target scope keeps the root target family's own ruling —
+    // no replacement warning there.
+    if (m_hostMaintenanceMode && hostHomeRollbackStagedPending()) {
+        if (!runConfirmDialog(this, tr("Rollback already staged"),
+                              tr("A running-host rollback to %1 is already staged and takes effect on the next reboot.")
+                                  .arg(m_hostHomeRollbackSnapshotId.isEmpty()
+                                           ? tr("an earlier snapshot")
+                                           : tr("snapshot %1").arg(m_hostHomeRollbackSnapshotId)),
+                              tr(
+            "Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\n"
+            "Continue only if you intend to replace the staged rollback.")
+                                  .arg(tr("Home"), QStringLiteral("@home-rollback-before-*")),
+                              tr("Replace Staged Rollback"))) {
+            appendLog(tr("Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect."),
+                      QStringLiteral("INFO"), LogEntryKind::Snapshot);
+            return;
+        }
+    }
+
     BusyOperationScope busy(this, tr("Rolling back /home to snapshot %1").arg(snapshotId));
 
     // Round 134 (ITEM R1/R2): ONE plan-owned dialog carries the whole flow —
@@ -23069,8 +23099,9 @@ void MainWindow::rollbackHostSnapshot(const QString &snapshotId)
                                            ? tr("an earlier snapshot")
                                            : tr("snapshot %1").arg(m_hostRebootSnapshotId)),
                               tr(
-            "Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.\n\n"
-            "Continue only if you intend to replace the staged rollback."),
+            "Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\n"
+            "Continue only if you intend to replace the staged rollback.")
+                                  .arg(tr("Root"), QStringLiteral("@rollback-before-*")),
                               tr("Replace Staged Rollback"))) {
             appendLog(tr("Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect."),
                       QStringLiteral("INFO"), LogEntryKind::Snapshot);
@@ -24920,6 +24951,35 @@ bool MainWindow::homeRollbackCancelRebootPending() const
     return false;
 }
 
+// D7b (the chained home replacement warning): the home twin of the root's
+// m_hostRebootRequired gate.  True while a running-host /home rollback is
+// genuinely staged — the pending entry (the persisted record folds into it
+// through the reconstruction) or the persisted record itself, EXCLUDING the
+// proven resolved state (the live verdict "none" or the record-stale cross-
+// check — the banner's stale-line state, where a new rollback is the FRESH
+// staging and the helper probes no staged state).  A missing or degraded
+// verdict fails closed to the record's claim (never a false fresh).
+bool MainWindow::hostHomeRollbackStagedPending() const
+{
+    bool claimed = false;
+    for (const PendingRebootEntry &entry : m_pendingReboots) {
+        if (entry.key == QStringLiteral("home-rollback")
+            && entry.detail != QStringLiteral("home-rollback-cancel")) {
+            claimed = true;
+            break;
+        }
+    }
+    if (!claimed && !m_hostHomeRollbackSnapshotId.isEmpty()) {
+        claimed = true;  // the persisted record (the reconstruction folds it)
+    }
+    if (!claimed) {
+        return false;
+    }
+    return !(m_hostHomeStagedLiveState == QStringLiteral("none")
+             || (m_hostHomeStagedLiveState != QStringLiteral("staged")
+                 && homeRebootRecordStaleAgainstEvidence()));
+}
+
 void MainWindow::confirmAndCancelHostRollback()
 {
     if (!m_hostMaintenanceMode || !m_hostRebootRequired) {
@@ -25376,6 +25436,14 @@ void MainWindow::confirmAndCancelHostHomeRollback()
                                     /*changed=*/true);
         appendLog(tr("The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        // The root family's post-cancel completion popup (the user's ruling):
+        // the SAME translated title, the home facts as one shared body — the
+        // full un-stage restores the original /home on disk, the running
+        // session's mount IS that same subvolume, nothing is pending and no
+        // reboot is required.  Both home scopes show the SAME popup.
+        runOkDialog(this, tr("Staged rollback cancelled"),
+                    tr("The staged /home rollback was un-staged.\n\nThe preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name."),
+                    QString(), QMessageBox::Information);
         return;
     }
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {
@@ -25452,6 +25520,13 @@ void MainWindow::confirmAndCancelTargetHomeRollback()
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"))) {
         finishRollbackCancelOutcome(/*hostScope=*/false, /*home=*/true,
                                     /*changed=*/true);
+        // The host twin's post-cancel completion popup, target scope (the
+        // user's ruling): the SAME translated title and the SAME shared home
+        // body — the full un-stage restores the original /home on the
+        // target's disk, nothing is pending and no reboot is required.
+        runOkDialog(this, tr("Staged rollback cancelled"),
+                    tr("The staged /home rollback was un-staged.\n\nThe preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name."),
+                    QString(), QMessageBox::Information);
         return;
     }
     if (succeeded && output.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))) {

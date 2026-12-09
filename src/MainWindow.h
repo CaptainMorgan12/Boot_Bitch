@@ -797,6 +797,12 @@ private:
     void confirmAndCancelHostRollback();
     void confirmAndCancelCurrentHostRollback();
     bool homeRollbackCancelRebootPending() const;
+    // D7b (the chained home replacement warning): true while a running-host
+    // /home rollback is genuinely staged (the banner's numbered-line state);
+    // false on a proven resolved state (the stale-line state — a new rollback
+    // there is the FRESH staging, never a chained replacement).  A missing or
+    // degraded probe verdict fails closed to the record's claim.
+    bool hostHomeRollbackStagedPending() const;
     QString currentBootId() const;
     void reconcileHostRebootRequired();
     // F1 (plan-reboot-required-evidence): the generalized reboot-required

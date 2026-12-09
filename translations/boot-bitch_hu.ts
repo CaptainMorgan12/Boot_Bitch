@@ -107,8 +107,8 @@
         <translation>Javítási cél</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22940"/>
-        <location filename="../src/MainWindow.cpp" line="26969"/>
+        <location filename="../src/MainWindow.cpp" line="22970"/>
+        <location filename="../src/MainWindow.cpp" line="27044"/>
         <source>Host</source>
         <translation>Gazdagép</translation>
     </message>
@@ -398,7 +398,7 @@
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <location filename="../src/MainWindow.cpp" line="4957"/>
         <location filename="../src/MainWindow.cpp" line="10611"/>
-        <location filename="../src/MainWindow.cpp" line="37909"/>
+        <location filename="../src/MainWindow.cpp" line="37984"/>
         <source>GRUB configuration</source>
         <translation>GRUB konfiguráció</translation>
     </message>
@@ -442,7 +442,7 @@
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <location filename="../src/MainWindow.cpp" line="4959"/>
         <location filename="../src/MainWindow.cpp" line="10605"/>
-        <location filename="../src/MainWindow.cpp" line="37799"/>
+        <location filename="../src/MainWindow.cpp" line="37874"/>
         <source>Graphical login / display manager</source>
         <translation>Grafikus bejelentkezés / kijelző</translation>
     </message>
@@ -632,7 +632,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <location filename="../src/MainWindow.cpp" line="4968"/>
-        <location filename="../src/MainWindow.cpp" line="32480"/>
+        <location filename="../src/MainWindow.cpp" line="32555"/>
         <source>Full diagnostic report</source>
         <translation>Teljes diagnosztikai jelentés</translation>
     </message>
@@ -836,7 +836,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <location filename="../src/MainWindow.cpp" line="10608"/>
-        <location filename="../src/MainWindow.cpp" line="37950"/>
+        <location filename="../src/MainWindow.cpp" line="38025"/>
         <source>Num Lock at early boot stages</source>
         <translation>Num Lock a korai boot szakaszában</translation>
     </message>
@@ -6219,7 +6219,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4648"/>
-        <location filename="../src/MainWindow.cpp" line="33420"/>
+        <location filename="../src/MainWindow.cpp" line="33495"/>
         <source>Rebuild AKMS modules</source>
         <translation>AKMS modulok újjáépítése</translation>
     </message>
@@ -6330,7 +6330,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4672"/>
-        <location filename="../src/MainWindow.cpp" line="37616"/>
+        <location filename="../src/MainWindow.cpp" line="37691"/>
         <source>Remove orphaned kernel build support</source>
         <translation>Eltávolítja az elárvult kernel építési támogatást</translation>
     </message>
@@ -7063,19 +7063,19 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5221"/>
-        <location filename="../src/MainWindow.cpp" line="29149"/>
+        <location filename="../src/MainWindow.cpp" line="29224"/>
         <source>Repair tool %1 is unavailable.</source>
         <translation>A %1 javítási eszköz nem elérhető.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5227"/>
-        <location filename="../src/MainWindow.cpp" line="29154"/>
+        <location filename="../src/MainWindow.cpp" line="29229"/>
         <source>Repair tool %1 has unknown or unavailable diagnostic evidence.</source>
         <translation>Javító eszköz %1 ismeretlen vagy nem elérhető diagnosztikai bizonyíték.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5234"/>
-        <location filename="../src/MainWindow.cpp" line="29157"/>
+        <location filename="../src/MainWindow.cpp" line="29232"/>
         <source>No capability evidence for repair tool %1 in the selected scope. Run diagnostics first.</source>
         <translation>A %1 javítóeszközre vonatkozóan nincs bizonyíték a kiválasztott hatókörben. Először futtasd le a diagnosztikát.</translation>
     </message>
@@ -7094,7 +7094,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="6831"/>
-        <location filename="../src/MainWindow.cpp" line="25771"/>
+        <location filename="../src/MainWindow.cpp" line="25846"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -7180,7 +7180,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="10841"/>
         <location filename="../src/MainWindow.cpp" line="20188"/>
-        <location filename="../src/MainWindow.cpp" line="24532"/>
+        <location filename="../src/MainWindow.cpp" line="24563"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>A függőben lévő tekercselés leállítása: a tartósított pre- rollback root az alapértelmezett root, így a következő újraindítás elindítja az eredeti rendszert.</translation>
     </message>
@@ -7237,11 +7237,13 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11068"/>
+        <location filename="../src/MainWindow.cpp" line="23104"/>
         <source>Root</source>
         <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11069"/>
+        <location filename="../src/MainWindow.cpp" line="22292"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
@@ -7570,7 +7572,7 @@ Review the Logs for the outcome.</source>
 Nézd át a naplót.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23119"/>
+        <location filename="../src/MainWindow.cpp" line="23150"/>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7579,12 +7581,12 @@ Review the Logs for the outcome.</source>
 Nézd át a naplót.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23456"/>
+        <location filename="../src/MainWindow.cpp" line="23487"/>
         <source>The new snapshot could not be identified in the reloaded inventory; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Az új pillanatfelvétel nem volt beazonosítható az újratöltött leltárban; válassza ki a pillanatfelvétel listájában, és válassza ki a kiválasztottat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23457"/>
+        <location filename="../src/MainWindow.cpp" line="23488"/>
         <source>The automatic inspection of the new snapshot did not complete; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Az új pillanatfelvétel automatikus ellenőrzése nem fejeződött be; válassza ki a pillanatfelvétel listájában, és válassza a Megválasztott Inspect-et.</translation>
     </message>
@@ -7659,150 +7661,150 @@ Nézd át a naplót.</translation>
         <translation>A pillanatfelvétel nem sikerült. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22631"/>
-        <location filename="../src/MainWindow.cpp" line="22674"/>
+        <location filename="../src/MainWindow.cpp" line="22661"/>
+        <location filename="../src/MainWindow.cpp" line="22704"/>
         <source>A manual snapshot can be created on the running host after the confirmation.</source>
         <translation>A visszaigazolás után manuális pillanatfelvétel készíthető a futtató hordozón.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22632"/>
-        <location filename="../src/MainWindow.cpp" line="22675"/>
+        <location filename="../src/MainWindow.cpp" line="22662"/>
+        <location filename="../src/MainWindow.cpp" line="22705"/>
         <source>A manual snapshot can be created on the repair target after the confirmation.</source>
         <translation>Kézi pillanatfelvétel készíthető a javítási célon a megerősítés után.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22691"/>
+        <location filename="../src/MainWindow.cpp" line="22721"/>
         <source>Running-host snapshot creation is unavailable.</source>
         <translation>Running-host pillanatfelvétel létrehozása nem elérhető.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22692"/>
+        <location filename="../src/MainWindow.cpp" line="22722"/>
         <source>Snapshot creation is unavailable for the selected target.</source>
         <translation>A beállított cél nem érhető el.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23088"/>
+        <location filename="../src/MainWindow.cpp" line="23119"/>
         <source>Running-host snapshot rollback</source>
         <translation>Running-host pillanatfelvétel visszaállítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23092"/>
+        <location filename="../src/MainWindow.cpp" line="23123"/>
         <source>The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>A futtató-host visszavonulási terv készül. A terv az alábbiakban jelenik meg: a visszaigazoló pont ebben az ablakban választ kap, mielőtt bármi megváltozna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23117"/>
+        <location filename="../src/MainWindow.cpp" line="23148"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
         <translation>A futtatás-host visszaállítás nem sikerült a Preflight; a gazdatest adatai nem változtak. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23191"/>
+        <location filename="../src/MainWindow.cpp" line="23222"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
         <translation>Megrendezték a futást. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23215"/>
+        <location filename="../src/MainWindow.cpp" line="23246"/>
         <source>Running-host snapshot %1 rollback was declined at the confirmation prompt; no host data was changed.</source>
         <translation>A Running-host pillanatfelvétel %1 visszafordítását a visszaigazoló pontnál elutasították; a gazdatest adatai nem változtak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23217"/>
+        <location filename="../src/MainWindow.cpp" line="23248"/>
         <source>Running-host rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Running-host roll back kimaradt - a visszaigazolást elutasították vagy lejárt; nem történt változás. Csukd be az ablakot, hogy folytathassuk.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23255"/>
+        <location filename="../src/MainWindow.cpp" line="23286"/>
         <source>Running-host snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached host diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Running-host pillanatfelvétel %1 visszaállítás leállították az Ön kérésére, miután a mutációs szándék beállítva; az érintett cache host diagnosztika érvénytelenítették, és a pillanatfelvétel leltár törölték.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23258"/>
+        <location filename="../src/MainWindow.cpp" line="23289"/>
         <source>Running-host snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Running-host pillanatfelvétel %1 visszaállítás törölték, mielőtt bármilyen változás; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23262"/>
+        <location filename="../src/MainWindow.cpp" line="23293"/>
         <source>Running-host rollback cancelled. Review the output, then close this window.</source>
         <translation>A futár-műsorvezető visszavonult. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23264"/>
+        <location filename="../src/MainWindow.cpp" line="23295"/>
         <source>Running-host rollback stopped at your request.</source>
         <translation>Running-host visszaállítás megállt a kérésére.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23265"/>
+        <location filename="../src/MainWindow.cpp" line="23296"/>
         <source>Running-host rollback cancelled</source>
         <translation>Running-host visszaállítás törölve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23267"/>
+        <location filename="../src/MainWindow.cpp" line="23298"/>
         <source>The running-host rollback was stopped at your request after the mutation began; the affected cached host diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>A rounning-host visszaállítás leállították az Ön kérésére, miután a mutáció kezdődött; az érintett cache host diagnosztics érvénytelenítették, és automatikusan regenerálódnak. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23268"/>
+        <location filename="../src/MainWindow.cpp" line="23299"/>
         <source>The running-host rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached host diagnostics remain valid.</source>
         <translation>A rounning-host visszavágót az Ön kérésére leállították, mielőtt bármilyen változás történt volna. Semmi sem változott; a pillanatfelvétel és a tárhelydiagnosztika továbbra is érvényes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23299"/>
+        <location filename="../src/MainWindow.cpp" line="23330"/>
         <source>The running-host rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>A futó-host visszaállítás nem sikerült. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23325"/>
-        <location filename="../src/MainWindow.cpp" line="23330"/>
+        <location filename="../src/MainWindow.cpp" line="23356"/>
+        <location filename="../src/MainWindow.cpp" line="23361"/>
         <source>Snapshot creation unavailable</source>
         <translation>Nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23340"/>
+        <location filename="../src/MainWindow.cpp" line="23371"/>
         <source>Creating a manual snapshot on the running host</source>
         <translation>Kézi pillanatfelvétel készítése a futó gazdatestről</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23343"/>
+        <location filename="../src/MainWindow.cpp" line="23374"/>
         <source>Creating a manual snapshot on the repair target</source>
         <translation>Kézi felvétel készítése a javítási célról</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23350"/>
+        <location filename="../src/MainWindow.cpp" line="23381"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the running host %1 (%2).</source>
         <translation>Egy egyedi típusú &apos;Boot Bitch manuális pillanatfelvétel&apos; létrehozása a %1-en (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23355"/>
+        <location filename="../src/MainWindow.cpp" line="23386"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target %1 (%2).</source>
         <translation>Létrehozása egy single-type &quot;Boot Bitch kézi pillanatfelvétel&quot; a javítási cél %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23367"/>
+        <location filename="../src/MainWindow.cpp" line="23398"/>
         <source>Create a manual snapshot on the running host</source>
         <translation>Hozzon létre egy manuális pillanatfelvételt a futó gazdatestről</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23370"/>
+        <location filename="../src/MainWindow.cpp" line="23401"/>
         <source>Create a manual snapshot on the repair target</source>
         <translation>Készíts egy manuális pillanatfelvételt a javítási célról</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23475"/>
+        <location filename="../src/MainWindow.cpp" line="23506"/>
         <source>The manual snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>A manuális pillanatfelvétel létrehozását a visszaigazoló pillanatban elutasították; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23534"/>
+        <location filename="../src/MainWindow.cpp" line="23565"/>
         <source>The manual snapshot creation failed.</source>
         <translation>A manuális pillanatfelvétel nem sikerült.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23536"/>
+        <location filename="../src/MainWindow.cpp" line="23567"/>
         <source>Snapshot creation failed</source>
         <translation>Nem sikerült a Premier</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24496"/>
+        <location filename="../src/MainWindow.cpp" line="24527"/>
         <source>Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Az előkészített /home visszagördítés már visszavonva — a futó /home ismét a kanonikus /home altérfogat, semmi sem függőben. A Mégse törli ezt az elavult emlékeztetőt.</translation>
     </message>
@@ -7815,7 +7817,7 @@ Nézd át a naplót.</translation>
         <translation type="vanished">Előkészített /home pillanatkép-visszagördítés — a(z) %1 a következő újraindításkor lép életbe (a korábbi /home résztérfogat visszavonási pontként marad meg).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24629"/>
+        <location filename="../src/MainWindow.cpp" line="24660"/>
         <source>The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared.</source>
         <translation>A felfrissült futó-host pillanatfelvétel bizonyíték arra, hogy az előkészített visszafordulást már megfordították; az állott újraindítás emlékeztetőt és a zászlót törölték.</translation>
     </message>
@@ -7824,143 +7826,143 @@ Nézd át a naplót.</translation>
         <translation type="vanished">A felfrissült futó-host pillanatfelvétel bizonyíték arra, hogy az előkészített home visszafordulást már megfordították; az állott home-rollback emlékeztetőt, a bannert és az előkészített rekordját törölték.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25403"/>
+        <location filename="../src/MainWindow.cpp" line="25471"/>
         <source>No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared.</source>
         <translation>A /home-es futó-host rollback nem került elő, semmi sem változott, és az állott otthon-rollback emlékeztetőt és a zászlót törölték.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25477"/>
+        <location filename="../src/MainWindow.cpp" line="25552"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared.</source>
         <translation>Nem észleltünk előkészített javítási cél /home rollbacket; semmi sem változott, és az állott home-rollback banner kitisztult.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26931"/>
+        <location filename="../src/MainWindow.cpp" line="27006"/>
         <source>Installed</source>
         <translation>Telepítve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27313"/>
-        <location filename="../src/MainWindow.cpp" line="27355"/>
+        <location filename="../src/MainWindow.cpp" line="27388"/>
+        <location filename="../src/MainWindow.cpp" line="27430"/>
         <source>Enable snapshot configuration</source>
         <translation>A pillanatfelvétel beállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27317"/>
+        <location filename="../src/MainWindow.cpp" line="27392"/>
         <source>Enable snapshot configuration on the running host</source>
         <translation>A pillanatfelvétel beállításainak engedélyezése a futtató gazdatesten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27328"/>
-        <location filename="../src/MainWindow.cpp" line="27339"/>
-        <location filename="../src/MainWindow.cpp" line="27370"/>
-        <location filename="../src/MainWindow.cpp" line="27381"/>
+        <location filename="../src/MainWindow.cpp" line="27403"/>
+        <location filename="../src/MainWindow.cpp" line="27414"/>
+        <location filename="../src/MainWindow.cpp" line="27445"/>
+        <location filename="../src/MainWindow.cpp" line="27456"/>
         <source>Enable snapshot configuration output
 %1</source>
         <translation>A pillanatfelvétel beállításának engedélyezése
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27330"/>
-        <location filename="../src/MainWindow.cpp" line="27372"/>
+        <location filename="../src/MainWindow.cpp" line="27405"/>
+        <location filename="../src/MainWindow.cpp" line="27447"/>
         <source>Enable snapshot configuration failed</source>
         <translation>A pillanatfelvétel beállítása nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27331"/>
-        <location filename="../src/MainWindow.cpp" line="27373"/>
+        <location filename="../src/MainWindow.cpp" line="27406"/>
+        <location filename="../src/MainWindow.cpp" line="27448"/>
         <source>The guarded snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Az őrzött pillanatképalkotás nem sikerült. Nézd át az elfogott segítő kimenetet a Logs-ban.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27359"/>
+        <location filename="../src/MainWindow.cpp" line="27434"/>
         <source>Enable snapshot configuration for the repair target</source>
         <translation>A javítási cél pillanatfelvételének engedélyezése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27417"/>
+        <location filename="../src/MainWindow.cpp" line="27492"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>A pillanatfelvétel konfigurációját elutasították, semmi sem változott a futógépen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27418"/>
+        <location filename="../src/MainWindow.cpp" line="27493"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>A pillanatfelvétel konfigurációját elutasították, a javítási cél nem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27424"/>
+        <location filename="../src/MainWindow.cpp" line="27499"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>A Snapper root konfiguráció már létezik a futó gazdatesten; nem történt változás. A képességbizonyítékot átvizsgálják, így a Boot képességsor a jelenlegi állapotot tükrözi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27425"/>
+        <location filename="../src/MainWindow.cpp" line="27500"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>A Snapper root konfiguráció már létezik a javítási cél; nem történt változás. A képességbizonyítékot átvizsgálják, így a Boot képességsor a jelenlegi állapotot tükrözi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27608"/>
-        <location filename="../src/MainWindow.cpp" line="27617"/>
+        <location filename="../src/MainWindow.cpp" line="27683"/>
+        <location filename="../src/MainWindow.cpp" line="27692"/>
         <source>Enable</source>
         <translation>Engedélyezés</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29462"/>
+        <location filename="../src/MainWindow.cpp" line="29537"/>
         <source>GRUB EFI tooling</source>
         <translation>GRUB EFI szerszámok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29464"/>
+        <location filename="../src/MainWindow.cpp" line="29539"/>
         <source>TUXEDO UKI builder</source>
         <translation>TUXEDO UKI építész</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29466"/>
-        <location filename="../src/MainWindow.cpp" line="29484"/>
+        <location filename="../src/MainWindow.cpp" line="29541"/>
+        <location filename="../src/MainWindow.cpp" line="29559"/>
         <source>GRUB installation tooling</source>
         <translation>GRUB telepítési eszközök</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29468"/>
-        <location filename="../src/MainWindow.cpp" line="29488"/>
+        <location filename="../src/MainWindow.cpp" line="29543"/>
+        <location filename="../src/MainWindow.cpp" line="29563"/>
         <source>GRUB configuration tooling</source>
         <translation>GRUB beállítóeszköz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29476"/>
+        <location filename="../src/MainWindow.cpp" line="29551"/>
         <source>mkinitfs</source>
         <translation>mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29478"/>
+        <location filename="../src/MainWindow.cpp" line="29553"/>
         <source>mkinitcpio</source>
         <translation>mkinitcpio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29480"/>
+        <location filename="../src/MainWindow.cpp" line="29555"/>
         <source>dracut</source>
         <translation>dracut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29482"/>
+        <location filename="../src/MainWindow.cpp" line="29557"/>
         <source>initramfs-tools</source>
         <translation>initramf-szerszámok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29486"/>
+        <location filename="../src/MainWindow.cpp" line="29561"/>
         <source>boot-stack prerequisite</source>
         <translation>boot-stack előfeltétel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29519"/>
+        <location filename="../src/MainWindow.cpp" line="29594"/>
         <source>Missing %1: install the matching package(s) %2 from the Boot capabilities table.</source>
         <translation>Hiányzó %1: telepítse a megfelelő csomag (ek) %2 a Boot képességek táblázat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29526"/>
+        <location filename="../src/MainWindow.cpp" line="29601"/>
         <source>Missing %1: install the matching package from the Boot capabilities table.</source>
         <translation>Hiányzik a %1: telepítse a megfelelő csomagot a Boot képességek táblából.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30390"/>
+        <location filename="../src/MainWindow.cpp" line="30465"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
         <translation>- a tervet az Ön kérésére leállították; azok a szakaszok, amelyek a megállás előtti változásokat jelentették, továbbra is érvényben maradnak.</translation>
     </message>
@@ -7969,12 +7971,12 @@ Nézd át a naplót.</translation>
         <translation type="vanished">Járjon végig egy bizonyítékvezérelt munkamenetet a grafikus bejelentkezés javításához: állítsa vissza az alapértelmezett bejelentkezéskezelőt (a telepített csomagok bizonyítékaiból levezetve, soha nem beégetett térkép), vagy váltson másik kezelőre a váltást megnevező megerősítés mögött, minden lépés itt újra ellenőrzésre kerül. Ha a rendszerindítás lemezfeloldási felszólítást vár, a konzol-útvonal is javításra kerül, hogy a felszólítás látható maradjon; a segéd soha nem indít maga grafikus munkamenetet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37808"/>
+        <location filename="../src/MainWindow.cpp" line="37883"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>Észlelt backend GDM (Fedora-elnevezés): konfiguráció az /etc/gdm/custom.conf fájlban.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37811"/>
+        <location filename="../src/MainWindow.cpp" line="37886"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>Észlelt backend GDM3: konfiguráció az /etc/gdm3/daemon.conf fájlban.</translation>
     </message>
@@ -7983,52 +7985,52 @@ Nézd át a naplót.</translation>
         <translation type="vanished">OpenRC alatt az alapértelmezett futási szint symlinkje a kezelő elindítása nélkül áll vissza.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37836"/>
+        <location filename="../src/MainWindow.cpp" line="37911"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>A GPU meghajtó javítása érdekében sétáljon egy, a bizonyítékokkal alátámasztott interaktív munkamenetet; a menü alkalmazkodik a diagnosztikai bizonyítékhoz, minden őrzött lépést újra ellenőriznek ebben az ablakban a következő opció előtt, és az egy-boot nomodeset háttámla egy törött meghajtón egy konzolt tart elérhetőnek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37846"/>
+        <location filename="../src/MainWindow.cpp" line="37921"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>Járj egy bizonyítás-vezérelt interaktív munkamenetet a billentyűzet, egér és touchpad bemenet javítása érdekében; a menü alkalmazkodik a diagnosztikai bizonyítékhoz, minden műveletet újra ellenőriznek ebben az ablakban a következő opció előtt, és az őrzött lépések lefedik a meghajtókat, modulokat, firmware-eket, feketelistákat, a HID visszaesés és a initramfs billentyűzet modulokat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37857"/>
+        <location filename="../src/MainWindow.cpp" line="37932"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>Járj egy tényeken alapuló interaktív munkamenetet a hálózati stack javítása érdekében; a menü alkalmazkodik a diagnosztikai bizonyítékhoz, minden műveletet újra ellenőriznek ebben az ablakban a következő opció előtt, és az őrzött lépések a meghajtókra, modulokra, firmware-re, feketelistákra, initramfs NIC modulokra, címekre, útvonalakra és DNS-re terjednek ki. Élő kapcsolat változások soha nem érinti a kapcsolat tartó alapértelmezett útvonal.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37879"/>
+        <location filename="../src/MainWindow.cpp" line="37954"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>Javítsa a rendszerindítási útvonalat az észlelt backend őrzött telepítőjével vagy szállítói építőjével: egy ellenőrzött alapértelmezett betöltőbejegyzés visszaáll, a többi ESP firmware-bejegyzései és BootOrder megmaradnak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37882"/>
+        <location filename="../src/MainWindow.cpp" line="37957"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>Szállítói UKI (pl. a TUXEDO TUX.EFI-építő): újraépítés vagy újraregisztrálás a hivatalos építőjén keresztül.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37885"/>
+        <location filename="../src/MainWindow.cpp" line="37960"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS: kijavítja a rendszerindítási kódot BIOS-elrendezésben, a /boot/grub2/grub.cfg és a BLS-bejegyzések érintetlenül maradnak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37888"/>
+        <location filename="../src/MainWindow.cpp" line="37963"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux: a konfigurációján és a rendszerindítási kódján keresztül javítva, soha nem EFI-n keresztül.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37891"/>
+        <location filename="../src/MainWindow.cpp" line="37966"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI: őrzött grub-install az érvényesített ESP-n, amely egy ellenőrzött szállítói betöltőbejegyzést állít vissza, ha a telepítő csak fájlokat ír.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37896"/>
+        <location filename="../src/MainWindow.cpp" line="37971"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>A sikertelen telepítés visszaállítja az ESP biztonsági másolatát; más lemezek nem kapcsolódó bejegyzései soha nem törlődnek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37928"/>
+        <location filename="../src/MainWindow.cpp" line="38003"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>Először ellenőrizze a futtató host vagy a kiválasztott javítórendszer root, /boot, ESP és /home file rendszerek csak olvasható először, majd javítsa csak azokat az eszközöket, amelyek az észlelt anyanyelvi ellenőrzési eszközök, minden eredmény jelentett vissza az ablakban. Offline javítás elutasítja a halvaszerelt fájlrendszereket, a futó gazdatest root soha nem javított offline, és nem támogatott fájlrendszereket jelentenek ahelyett, hogy kitalálnák.</translation>
     </message>
@@ -8045,27 +8047,27 @@ Nézd át a naplót.</translation>
         <translation type="vanished">Sétáljon át a hibajavító-otthon javítás a törvényszéki bizonyíték a képernyőn: minden számla, amelynek otthoni könyvtár hiányzik újra létre a scope sablon a megfelelő tulajdonosi, vagy visszaszerzett egy bizonyított biztonsági forrás (egy otthon pillanatfelvétel vagy a visszafordító pont), amikor egy létezik. Semmi sem jön létre vagy másolódik, amíg meg nem erősíted a pontos változást, és egy Boot Bitch visszacsatolást bizonyítanak, mint ok-útvonalakat az otthoni visszaforduláshoz, nem pedig egy vakok újraalkotását.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37970"/>
+        <location filename="../src/MainWindow.cpp" line="38045"/>
         <source>Repair Missing Homes</source>
         <translation>Hiányzó otthonok javítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38109"/>
+        <location filename="../src/MainWindow.cpp" line="38184"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>Sétáljon végig az eltűnt lakások újjáépítésén vagy visszaszerzésén.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39577"/>
+        <location filename="../src/MainWindow.cpp" line="39652"/>
         <source>Reboot required</source>
         <translation>Újraindítás szükséges</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39578"/>
+        <location filename="../src/MainWindow.cpp" line="39653"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>A befejezett változtatáshoz szükséges újraindítás.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39579"/>
+        <location filename="../src/MainWindow.cpp" line="39654"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8078,27 +8080,27 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuális újraindításhoz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39959"/>
+        <location filename="../src/MainWindow.cpp" line="40034"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>Felhasználói számlák javítása elutasítva: futtassa le a %1 diagnosztika első (nincs tárolt környezeti bizonyíték).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39961"/>
+        <location filename="../src/MainWindow.cpp" line="40036"/>
         <source>User accounts repair unavailable</source>
         <translation>Felhasználói számlák javítása nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39961"/>
+        <location filename="../src/MainWindow.cpp" line="40036"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>Futtasd le a %1 diagnosztikát a felhasználói fiókok javítása előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40127"/>
+        <location filename="../src/MainWindow.cpp" line="40202"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>A teljes javítási terv kudarcokkal zárult. Tekintse át a per-stage eredményeket (%1) a Logs, majd zárja be ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40129"/>
+        <location filename="../src/MainWindow.cpp" line="40204"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>A teljes javítási terv kész. Tekintse át a per-stage eredményeket (%1) a Logs, majd zárja be ezt az ablakot.</translation>
     </message>
@@ -8123,8 +8125,8 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
-        <location filename="../src/MainWindow.cpp" line="37024"/>
-        <location filename="../src/MainWindow.cpp" line="40539"/>
+        <location filename="../src/MainWindow.cpp" line="37099"/>
+        <location filename="../src/MainWindow.cpp" line="40614"/>
         <source>Repair file system errors</source>
         <translation>A fájlrendszer hibái</translation>
     </message>
@@ -8173,7 +8175,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9226"/>
-        <location filename="../src/MainWindow.cpp" line="23048"/>
+        <location filename="../src/MainWindow.cpp" line="23078"/>
         <source>Manage UEFI firmware boot entries and view the boot menu.</source>
         <translation>Kezelje a UEFI firmware boot bejegyzéseket, és nézze meg a boot menüt.</translation>
     </message>
@@ -8184,7 +8186,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9228"/>
-        <location filename="../src/MainWindow.cpp" line="23051"/>
+        <location filename="../src/MainWindow.cpp" line="23081"/>
         <source>Inspect and roll back Btrfs root snapshots.</source>
         <translation>Vizsgálja meg, és tekerje vissza Btrfs gyökér pillanatképek.</translation>
     </message>
@@ -8247,8 +8249,8 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10606"/>
-        <location filename="../src/MainWindow.cpp" line="37832"/>
-        <location filename="../src/MainWindow.cpp" line="39864"/>
+        <location filename="../src/MainWindow.cpp" line="37907"/>
+        <location filename="../src/MainWindow.cpp" line="39939"/>
         <source>GPU driver repair</source>
         <translation>GPU meghajtó javítása</translation>
     </message>
@@ -8267,8 +8269,8 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
         <location filename="../src/MainWindow.cpp" line="12331"/>
         <location filename="../src/MainWindow.cpp" line="12370"/>
         <location filename="../src/MainWindow.cpp" line="12552"/>
-        <location filename="../src/MainWindow.cpp" line="28234"/>
-        <location filename="../src/MainWindow.cpp" line="28246"/>
+        <location filename="../src/MainWindow.cpp" line="28309"/>
+        <location filename="../src/MainWindow.cpp" line="28321"/>
         <source>running-host</source>
         <translation>Running-host</translation>
     </message>
@@ -8346,7 +8348,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
         <translation>Indítás kiváltságos firmware boot bejegyzés %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30924"/>
+        <location filename="../src/MainWindow.cpp" line="30999"/>
         <source>firmware boot entries were changed by the Save action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>A firmware boot bejegyzéseket a mentési művelet változtatta meg. Állott tárolt diagnosztikai szakaszok: %1. A következő javítás előtt automatikusan regenerálódnak.</translation>
     </message>
@@ -8357,8 +8359,8 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10614"/>
-        <location filename="../src/MainWindow.cpp" line="37966"/>
-        <location filename="../src/MainWindow.cpp" line="39972"/>
+        <location filename="../src/MainWindow.cpp" line="38041"/>
+        <location filename="../src/MainWindow.cpp" line="40047"/>
         <source>Missing home repair</source>
         <translation>Hiányzó otthoni javítás</translation>
     </message>
@@ -8371,7 +8373,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="10847"/>
         <location filename="../src/MainWindow.cpp" line="20190"/>
-        <location filename="../src/MainWindow.cpp" line="24531"/>
+        <location filename="../src/MainWindow.cpp" line="24562"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
         <translation>A függőben lévő /home visszagörgetés visszavonása: the contained pre- rollback home subvolume return as /home, so the next reboot start the original home.</translation>
     </message>
@@ -8414,8 +8416,8 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13916"/>
-        <location filename="../src/MainWindow.cpp" line="26406"/>
-        <location filename="../src/MainWindow.cpp" line="26433"/>
+        <location filename="../src/MainWindow.cpp" line="26481"/>
+        <location filename="../src/MainWindow.cpp" line="26508"/>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Futtass egy parancsot a kiválasztott javítórendszeren belül root-ként (sudo nem szükséges). A parancsokat egyesével végzik ki friss csokron. Ha egy parancs feltesz egy kérdést, megjelenik a kimenet ablakban, és azt a kimenet alatti válaszsorban válaszolod meg; a parancs törlése (vagy üresen hagyása) leállítja. Nem interaktív zászlók, mint a dnf frissítés -y vagy apt-get -y frissítés továbbra is ajánlott felügyelet nélküli futások. A kimenetet ebben az ablakban és az alkalmazás naplójában tartjuk.</translation>
     </message>
@@ -8426,8 +8428,8 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14133"/>
-        <location filename="../src/MainWindow.cpp" line="25565"/>
-        <location filename="../src/MainWindow.cpp" line="25643"/>
+        <location filename="../src/MainWindow.cpp" line="25640"/>
+        <location filename="../src/MainWindow.cpp" line="25718"/>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
         <translation>Böngéssze a javított rendszer mappáit csak olvasható módban, és válassza ki a kívánt mappát.</translation>
     </message>
@@ -8515,7 +8517,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15937"/>
-        <location filename="../src/MainWindow.cpp" line="39241"/>
+        <location filename="../src/MainWindow.cpp" line="39316"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>A kiváltságos segítő nem adott vissza diagnosztikai eredményt.</translation>
     </message>
@@ -8526,12 +8528,12 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15983"/>
-        <location filename="../src/MainWindow.cpp" line="30645"/>
-        <location filename="../src/MainWindow.cpp" line="30656"/>
-        <location filename="../src/MainWindow.cpp" line="30826"/>
-        <location filename="../src/MainWindow.cpp" line="40176"/>
-        <location filename="../src/MainWindow.cpp" line="40489"/>
-        <location filename="../src/MainWindow.cpp" line="40685"/>
+        <location filename="../src/MainWindow.cpp" line="30720"/>
+        <location filename="../src/MainWindow.cpp" line="30731"/>
+        <location filename="../src/MainWindow.cpp" line="30901"/>
+        <location filename="../src/MainWindow.cpp" line="40251"/>
+        <location filename="../src/MainWindow.cpp" line="40564"/>
+        <location filename="../src/MainWindow.cpp" line="40760"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>A rendszer nem változott, a tárolt diagnosztika továbbra is érvényes.</translation>
     </message>
@@ -8634,7 +8636,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19494"/>
-        <location filename="../src/MainWindow.cpp" line="30872"/>
+        <location filename="../src/MainWindow.cpp" line="30947"/>
         <source>a cancelled repair reported a change before the abort. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>Egy törölt javítás a megszakítás előtt jelentett változást. Állott tárolt diagnosztikai szakaszok: %1. A következő javítás előtt automatikusan regenerálódnak.</translation>
     </message>
@@ -8879,290 +8881,291 @@ Az előző /home subvolume időbélyegzett visszavonási pontként maradt meg. A
 A /home visszaállítást bármikor visszavonhatja a Snapshots lapon (Mégse).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22530"/>
-        <location filename="../src/MainWindow.cpp" line="22539"/>
+        <location filename="../src/MainWindow.cpp" line="22560"/>
+        <location filename="../src/MainWindow.cpp" line="22569"/>
         <source>Snapshot rollback is unavailable for the selected target.</source>
         <translation>A kijelölt cél nem érhető el.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22533"/>
-        <location filename="../src/MainWindow.cpp" line="22686"/>
+        <location filename="../src/MainWindow.cpp" line="22563"/>
+        <location filename="../src/MainWindow.cpp" line="22716"/>
         <source>Snapshot rollback has unknown capability evidence.</source>
         <translation>A Premier visszavágónak ismeretlen képességei vannak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22540"/>
-        <location filename="../src/MainWindow.cpp" line="22695"/>
-        <location filename="../src/MainWindow.cpp" line="22784"/>
-        <location filename="../src/MainWindow.cpp" line="22901"/>
+        <location filename="../src/MainWindow.cpp" line="22570"/>
+        <location filename="../src/MainWindow.cpp" line="22725"/>
+        <location filename="../src/MainWindow.cpp" line="22814"/>
+        <location filename="../src/MainWindow.cpp" line="22931"/>
         <source>Run read-only diagnostics for the selected target first.</source>
         <translation>Először futtasd le a beállított célpont diagnosztikáját.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22543"/>
+        <location filename="../src/MainWindow.cpp" line="22573"/>
         <source>Snapshot rollback is available for the selected target.</source>
         <translation>A kijelölt célhoz Eseményhátlap áll rendelkezésre.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23075"/>
+        <location filename="../src/MainWindow.cpp" line="22294"/>
+        <location filename="../src/MainWindow.cpp" line="23106"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
         <translation>Running-host visszaállítás törölve a csere figyelmeztetés; a korábban beállított visszaállítás érvényben marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23101"/>
+        <location filename="../src/MainWindow.cpp" line="23132"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
         <translation>A %1 pillanatképhez készített, csak futtató-host visszaállítási terv előkészítése.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23115"/>
+        <location filename="../src/MainWindow.cpp" line="23146"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
         <translation>Running-host pillanatfelvétel %1 visszaállítás Preflight nem sikerült; a gazdatest adatai nem változtak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23124"/>
+        <location filename="../src/MainWindow.cpp" line="23155"/>
         <source>Starting running-host Btrfs rollback to snapshot %1 on %2.</source>
         <translation>Kezdődik a Running-host btrfs visszaállítás a %1 képre a %2-en.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23297"/>
+        <location filename="../src/MainWindow.cpp" line="23328"/>
         <source>running-host snapshot %1 rollback did not complete; cached host diagnostics and snapshots were invalidated. Review the operation output before the next repair or reboot.</source>
         <translation>Running-host pillanatfelvétel %1 visszaállítás nem fejeződött be; tárolt host diagnosztika és pillanatképek érvénytelenítették. A művelet kimenetének felülvizsgálata a következő javítás vagy újraindítás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24326"/>
-        <location filename="../src/MainWindow.cpp" line="24353"/>
+        <location filename="../src/MainWindow.cpp" line="24357"/>
+        <location filename="../src/MainWindow.cpp" line="24384"/>
         <source>Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.</source>
         <translation>Az előző Running-host visszaállítás érvénybe lépett a boot %1-nél; az újraindítási emlékeztető megszűnt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24700"/>
+        <location filename="../src/MainWindow.cpp" line="24731"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).</source>
         <translation>Snapshot-visszaállítás előkészítve — a javítási cél a Snapshotot %1 indítja el a következő indításkor (a korábbi root visszavonási pontként marad meg).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24826"/>
+        <location filename="../src/MainWindow.cpp" line="24857"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
         <translation>Running-host újraindítás törölve a második visszaigazoláskor; a beállított visszaállítás érvényben marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24858"/>
+        <location filename="../src/MainWindow.cpp" line="24889"/>
         <source>Running-host reboot scheduled by the privileged helper.</source>
         <translation>Running-host újraindítása a kiváltságos segítő által.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24863"/>
+        <location filename="../src/MainWindow.cpp" line="24894"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
         <translation>A Running-host újraindítása nem volt ütemezve; a beállított visszaállítás és emlékeztetője érvényben marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25564"/>
-        <location filename="../src/MainWindow.cpp" line="25642"/>
-        <location filename="../src/MainWindow.cpp" line="26090"/>
+        <location filename="../src/MainWindow.cpp" line="25639"/>
+        <location filename="../src/MainWindow.cpp" line="25717"/>
+        <location filename="../src/MainWindow.cpp" line="26165"/>
         <source>Select the repair drive in Systems before choosing a source folder inside it.</source>
         <translation>Válassza ki a Systems javítási meghajtóját, mielőtt kiválasztja a benne lévő forrásmappát.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25606"/>
-        <location filename="../src/MainWindow.cpp" line="26234"/>
+        <location filename="../src/MainWindow.cpp" line="25681"/>
+        <location filename="../src/MainWindow.cpp" line="26309"/>
         <source>A diagnostic run is still in progress for this scope; file copy unlocks automatically when the run completes.</source>
         <translation>A diagnosztikai futtatás még folyamatban van ebben a körben; a fájlmásolat automatikusan felszabadul, ha a futtatás befejeződik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25696"/>
+        <location filename="../src/MainWindow.cpp" line="25771"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
         <translation>Staged javítási → Rendeltetési hely: %1. Nem történt másolat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25796"/>
+        <location filename="../src/MainWindow.cpp" line="25871"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
         <translation>Staged Host → Javítási cél: %1. Nem történt másolat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26135"/>
+        <location filename="../src/MainWindow.cpp" line="26210"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Hozzáadott javított rendszerű fájlpálya a javítási → Host beállítási lista: %1. Nem történt másolat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26151"/>
+        <location filename="../src/MainWindow.cpp" line="26226"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
         <translation>Hozzáadott %1 host fájl (ek) a Host → javítási beállítási listához. Nem történt másolat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26102"/>
-        <location filename="../src/MainWindow.cpp" line="26185"/>
+        <location filename="../src/MainWindow.cpp" line="26177"/>
+        <location filename="../src/MainWindow.cpp" line="26260"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Hozzáadott javított rendszerű mappa út a javítási → Host beállítási lista: %1. Nem történt másolat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26198"/>
+        <location filename="../src/MainWindow.cpp" line="26273"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
         <translation>Hozzáadva a host → javítási beállítási listához: %1. Nem történt másolat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26619"/>
+        <location filename="../src/MainWindow.cpp" line="26694"/>
         <source>[running…]</source>
         <translation>[Running…]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26635"/>
+        <location filename="../src/MainWindow.cpp" line="26710"/>
         <source>[exit 0]</source>
         <translation>[0-ás kijárat]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26657"/>
+        <location filename="../src/MainWindow.cpp" line="26732"/>
         <source>[command failed]</source>
         <translation>[A parancs nem sikerült]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26661"/>
+        <location filename="../src/MainWindow.cpp" line="26736"/>
         <source>(no command output)</source>
         <translation>(nincs parancskimenet)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26666"/>
+        <location filename="../src/MainWindow.cpp" line="26741"/>
         <source>%1 output</source>
         <translation>%1 kimenet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26676"/>
+        <location filename="../src/MainWindow.cpp" line="26751"/>
         <source>%1 command completed: %2</source>
         <translation>%1 parancs befejezve: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26680"/>
+        <location filename="../src/MainWindow.cpp" line="26755"/>
         <source>%1 command failed: %2</source>
         <translation>%1 parancs sikertelen: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26718"/>
+        <location filename="../src/MainWindow.cpp" line="26793"/>
         <source>%1 repository metadata change accepted for %2; retrying once with Acquire::AllowReleaseInfoChange=true: %3</source>
         <translation>%1 adattár metaadatainak módosítása elfogadott %2; újra próbálja egyszer a szerző:: AllowReleaseInfoChange = true: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26723"/>
+        <location filename="../src/MainWindow.cpp" line="26798"/>
         <source>%1 repository metadata change for %2 was not accepted; the original failure stands.</source>
         <translation>A %1 adattár %2 metaadatainak módosítását nem fogadták el; az eredeti hiba áll.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26754"/>
+        <location filename="../src/MainWindow.cpp" line="26829"/>
         <source>Host shell command made no diagnostic-relevant filesystem change; cached host diagnostics remain usable.</source>
         <translation>A Host Shell parancs nem tett diagnosztikus-releváns fájlrendszer változást; a tárcsa diagnosztikája továbbra is használható.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26755"/>
+        <location filename="../src/MainWindow.cpp" line="26830"/>
         <source>Chroot shell command made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>A Chroot Shell parancs nem tett diagnosztikus-releváns fájlrendszer változást; a tárolt diagnosztika továbbra is használható.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26771"/>
+        <location filename="../src/MainWindow.cpp" line="26846"/>
         <source>Host shell command was cancelled after it reported a filesystem change; the affected cached host diagnostic sections were invalidated by the cancel path.</source>
         <translation>A Host Shell parancsot azután törölték, hogy a fájlrendszer változásáról számolt be; az érintett cache host diagnosztikai szakaszokat érvénytelenítette a törlési útvonal.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26772"/>
+        <location filename="../src/MainWindow.cpp" line="26847"/>
         <source>Chroot shell command was cancelled after it reported a filesystem change; the affected cached diagnostic sections were invalidated by the cancel path.</source>
         <translation>Chroot Shell parancs törölték, miután jelentett fájlrendszer változás; az érintett caced diagnosztikai szakaszok érvénytelenítették a törlési útvonal.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26774"/>
+        <location filename="../src/MainWindow.cpp" line="26849"/>
         <source>Host shell command was cancelled before it reported a filesystem change; cached host diagnostics remain valid.</source>
         <translation>A Host Shell parancsot törölték, mielőtt filesystem változásról számoltak be; a caced host diagnosztics érvényes maradt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26775"/>
+        <location filename="../src/MainWindow.cpp" line="26850"/>
         <source>Chroot shell command was cancelled before it reported a filesystem change; cached diagnostics remain valid.</source>
         <translation>Chroot Shell parancs törölték, mielőtt jelentett fájlrendszer változás; costed diagnostics továbbra is érvényes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26828"/>
+        <location filename="../src/MainWindow.cpp" line="26903"/>
         <source>Starting File Copy preview (%1).</source>
         <translation>Fájl másolási előnézet (%1) indítása.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26902"/>
+        <location filename="../src/MainWindow.cpp" line="26977"/>
         <source>Starting verified File Copy (%1) to %2.</source>
         <translation>Hitelesített fájlmásolat (%1) indítása a %2-re.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26973"/>
+        <location filename="../src/MainWindow.cpp" line="27048"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
         <translation>Futtatni futtatás-host diagnosztika host karbantartás, hogy feltöltse ezt a táblát.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26977"/>
+        <location filename="../src/MainWindow.cpp" line="27052"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
         <translation>A kiválasztott célponthoz nem tartozik tárolt diagnosztika. Először futtasd le a célpontot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26984"/>
+        <location filename="../src/MainWindow.cpp" line="27059"/>
         <source>Run read-only target diagnostics to populate this table.</source>
         <translation>Futtasd le az egyetlen célpont diagnosztikát, hogy feltöltsd ezt az asztalt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27005"/>
+        <location filename="../src/MainWindow.cpp" line="27080"/>
         <source>No capability evidence cached</source>
         <translation>Nem tárolt képességbizonyíték</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27125"/>
+        <location filename="../src/MainWindow.cpp" line="27200"/>
         <source>Host capability evidence refreshed from the cached running-host diagnostics.</source>
         <translation>A host képesség bizonyítékai a tárcsa futtatása-host diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31138"/>
+        <location filename="../src/MainWindow.cpp" line="31213"/>
         <source>Package &apos;%1&apos; was already installed on the running host; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>A &apos;%1&apos; csomag már be volt telepítve a futtató gazdatestre; a csomag nem változott. A képességbizonyítékot átvizsgálják, így a Boot képességsor a jelenlegi állapotot tükrözi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31139"/>
+        <location filename="../src/MainWindow.cpp" line="31214"/>
         <source>Package &apos;%1&apos; was already installed in the repair target; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>A &quot;%1&quot; csomag már be volt szerelve a javítási célba; a csomag nem változott. A képességbizonyítékot átvizsgálják, így a Boot képességsor a jelenlegi állapotot tükrözi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27158"/>
         <location filename="../src/MainWindow.cpp" line="27233"/>
-        <location filename="../src/MainWindow.cpp" line="27608"/>
+        <location filename="../src/MainWindow.cpp" line="27308"/>
+        <location filename="../src/MainWindow.cpp" line="27683"/>
         <source>Install</source>
         <translation>Telepítés</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27645"/>
+        <location filename="../src/MainWindow.cpp" line="27720"/>
         <source>Install %1 into the selected repair target.</source>
         <translation>Telepítse a %1-et a kiválasztott javítási célpontra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27152"/>
-        <location filename="../src/MainWindow.cpp" line="27352"/>
-        <location filename="../src/MainWindow.cpp" line="27503"/>
+        <location filename="../src/MainWindow.cpp" line="27227"/>
+        <location filename="../src/MainWindow.cpp" line="27427"/>
+        <location filename="../src/MainWindow.cpp" line="27578"/>
         <source>Repair target required</source>
         <translation>Javítási cél szükséges</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27156"/>
+        <location filename="../src/MainWindow.cpp" line="27231"/>
         <source>Install into repair target</source>
         <translation>A javítási cél telepítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27157"/>
+        <location filename="../src/MainWindow.cpp" line="27232"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Telepítse a csomag &quot;%1&quot; a kiválasztott javítási cél segítségével őrzött csomag backend? Ez módosítja a javítási cél és érvényteleníti a tárolt diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27162"/>
         <location filename="../src/MainWindow.cpp" line="27237"/>
+        <location filename="../src/MainWindow.cpp" line="27312"/>
         <source>Install %1</source>
         <translation>%1 telepítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27173"/>
+        <location filename="../src/MainWindow.cpp" line="27248"/>
         <source>Install %1 into the repair target</source>
         <translation>%1 telepítése a javítási célra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27190"/>
-        <location filename="../src/MainWindow.cpp" line="27203"/>
         <location filename="../src/MainWindow.cpp" line="27265"/>
         <location filename="../src/MainWindow.cpp" line="27278"/>
+        <location filename="../src/MainWindow.cpp" line="27340"/>
+        <location filename="../src/MainWindow.cpp" line="27353"/>
         <source>Install output
 Package: %1
 %2</source>
@@ -9171,223 +9174,223 @@ Kiszerelés: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27192"/>
         <location filename="../src/MainWindow.cpp" line="27267"/>
+        <location filename="../src/MainWindow.cpp" line="27342"/>
         <source>Install failed</source>
         <translation>Nem sikerült telepíteni</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27192"/>
         <location filename="../src/MainWindow.cpp" line="27267"/>
+        <location filename="../src/MainWindow.cpp" line="27342"/>
         <source>The guarded package install failed. Review the captured helper output in Logs.</source>
         <translation>Az őrzött csomag telepítése nem sikerült. Nézd át az elfogott segítő kimenetet a Logs-ban.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28176"/>
+        <location filename="../src/MainWindow.cpp" line="28251"/>
         <source>Running Host diagnostics</source>
         <translation>A host diagnosztika futtatása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28177"/>
+        <location filename="../src/MainWindow.cpp" line="28252"/>
         <source>Running Host diagnostic</source>
         <translation>A host diagnosztika futtatása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28180"/>
+        <location filename="../src/MainWindow.cpp" line="28255"/>
         <source>Running Target diagnostics</source>
         <translation>Céldiagnosztika futtatása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28181"/>
+        <location filename="../src/MainWindow.cpp" line="28256"/>
         <source>Running Target diagnostic</source>
         <translation>Céldiagnosztika futtatása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29287"/>
-        <location filename="../src/MainWindow.cpp" line="29310"/>
-        <location filename="../src/MainWindow.cpp" line="29311"/>
-        <location filename="../src/MainWindow.cpp" line="37651"/>
-        <location filename="../src/MainWindow.cpp" line="37653"/>
-        <location filename="../src/MainWindow.cpp" line="38039"/>
-        <location filename="../src/MainWindow.cpp" line="38052"/>
-        <location filename="../src/MainWindow.cpp" line="39846"/>
-        <location filename="../src/MainWindow.cpp" line="39848"/>
-        <location filename="../src/MainWindow.cpp" line="39877"/>
-        <location filename="../src/MainWindow.cpp" line="39879"/>
-        <location filename="../src/MainWindow.cpp" line="39900"/>
-        <location filename="../src/MainWindow.cpp" line="39902"/>
-        <location filename="../src/MainWindow.cpp" line="39927"/>
-        <location filename="../src/MainWindow.cpp" line="39929"/>
-        <location filename="../src/MainWindow.cpp" line="39959"/>
-        <location filename="../src/MainWindow.cpp" line="39961"/>
+        <location filename="../src/MainWindow.cpp" line="29362"/>
+        <location filename="../src/MainWindow.cpp" line="29385"/>
+        <location filename="../src/MainWindow.cpp" line="29386"/>
+        <location filename="../src/MainWindow.cpp" line="37726"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
+        <location filename="../src/MainWindow.cpp" line="38114"/>
+        <location filename="../src/MainWindow.cpp" line="38127"/>
+        <location filename="../src/MainWindow.cpp" line="39921"/>
+        <location filename="../src/MainWindow.cpp" line="39923"/>
+        <location filename="../src/MainWindow.cpp" line="39952"/>
+        <location filename="../src/MainWindow.cpp" line="39954"/>
+        <location filename="../src/MainWindow.cpp" line="39975"/>
+        <location filename="../src/MainWindow.cpp" line="39977"/>
+        <location filename="../src/MainWindow.cpp" line="40002"/>
+        <location filename="../src/MainWindow.cpp" line="40004"/>
+        <location filename="../src/MainWindow.cpp" line="40034"/>
+        <location filename="../src/MainWindow.cpp" line="40036"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29392"/>
+        <location filename="../src/MainWindow.cpp" line="29467"/>
         <source>Missing module-build system (%1): install the %2 package from the Boot capabilities table.</source>
         <translation>Hiányzó module-build rendszer (%1): telepítse a %2 csomagot a Boot képességtáblából.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29423"/>
+        <location filename="../src/MainWindow.cpp" line="29498"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
         <translation>Hiányzó kernel fa: telepítse a megfelelő %1 csomagot ehhez a kernel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29433"/>
+        <location filename="../src/MainWindow.cpp" line="29508"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
         <translation>Hiányzik %1: telepítse a %2 csomagot a Boot képességtáblából.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33030"/>
+        <location filename="../src/MainWindow.cpp" line="33105"/>
         <source>Clear the action register and cached diagnostics?</source>
         <translation>Kiüríteni az akciónyilvántartást és a tárolt diagnosztikát?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33031"/>
+        <location filename="../src/MainWindow.cpp" line="33106"/>
         <source>Cached diagnostics will also be cleared, and repair tools will be disabled until diagnostics are regenerated.</source>
         <translation>A cated diagnostics is törlődik, és a javítási eszközök le lesznek tiltva, amíg a diagnózis regenerálódik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33056"/>
+        <location filename="../src/MainWindow.cpp" line="33131"/>
         <source>Cached diagnostics cleared; repair tools are disabled until diagnostics are regenerated.</source>
         <translation>Eltávolított diagnosztikai eszközök; a javítási eszközök mindaddig le vannak tiltva, amíg a diagnosztika regenerálódik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33417"/>
+        <location filename="../src/MainWindow.cpp" line="33492"/>
         <source>Rebuild akmods modules</source>
         <translation>akmods modulok újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33429"/>
+        <location filename="../src/MainWindow.cpp" line="33504"/>
         <source>Rebuild akmods</source>
         <translation>akmods újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33432"/>
+        <location filename="../src/MainWindow.cpp" line="33507"/>
         <source>Rebuild AKMS</source>
         <translation>A AKMS újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37254"/>
-        <location filename="../src/MainWindow.cpp" line="37256"/>
-        <location filename="../src/MainWindow.cpp" line="37261"/>
-        <location filename="../src/MainWindow.cpp" line="37263"/>
-        <location filename="../src/MainWindow.cpp" line="37840"/>
-        <location filename="../src/MainWindow.cpp" line="37850"/>
-        <location filename="../src/MainWindow.cpp" line="37862"/>
-        <location filename="../src/MainWindow.cpp" line="37972"/>
-        <location filename="../src/MainWindow.cpp" line="37981"/>
+        <location filename="../src/MainWindow.cpp" line="37329"/>
+        <location filename="../src/MainWindow.cpp" line="37331"/>
+        <location filename="../src/MainWindow.cpp" line="37336"/>
+        <location filename="../src/MainWindow.cpp" line="37338"/>
+        <location filename="../src/MainWindow.cpp" line="37915"/>
+        <location filename="../src/MainWindow.cpp" line="37925"/>
+        <location filename="../src/MainWindow.cpp" line="37937"/>
+        <location filename="../src/MainWindow.cpp" line="38047"/>
+        <location filename="../src/MainWindow.cpp" line="38056"/>
         <source>Interactive tool — run individually</source>
         <translation>Interaktív eszköz - egyénileg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37441"/>
+        <location filename="../src/MainWindow.cpp" line="37516"/>
         <source>Running kernel: %1.</source>
         <translation>Futó kernel: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37444"/>
+        <location filename="../src/MainWindow.cpp" line="37519"/>
         <source>Newest installed kernel: %1.</source>
         <translation>A legújabb telepített kernel: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37460"/>
+        <location filename="../src/MainWindow.cpp" line="37535"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
         <translation>Adattár legújabb kernel: %1 (újabb, mint a telepített legújabb).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37464"/>
+        <location filename="../src/MainWindow.cpp" line="37539"/>
         <source>No superseded (older) kernels are installed.</source>
         <translation>Nem szereltek fel felülkerekedett (régebbi) magokat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37466"/>
+        <location filename="../src/MainWindow.cpp" line="37541"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
         <translation>Eltávolításra alkalmas felülezett kernel (ek): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37479"/>
+        <location filename="../src/MainWindow.cpp" line="37554"/>
         <source>Approximately %1 MB would be restored.</source>
         <translation>Körülbelül %1 MB lenne visszaállítani.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37499"/>
+        <location filename="../src/MainWindow.cpp" line="37574"/>
         <source>Missing headers (latest kernel has no matching headers): %1.</source>
         <translation>Hiányzó fejlécek (a legutóbbi rendszermagnak nincs megfelelő fejléce): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37507"/>
+        <location filename="../src/MainWindow.cpp" line="37582"/>
         <source>Orphaned kernel components (no owning package): %1.</source>
         <translation>Árvozott kernel alkatrészek (nincs birtoklási csomag): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37511"/>
+        <location filename="../src/MainWindow.cpp" line="37586"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
         <translation>Árvozott kernel építési támogatás (kernel elment): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37515"/>
+        <location filename="../src/MainWindow.cpp" line="37590"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
         <translation>Nem teljes kernelek (telepített csomag az on-disk fájlok nélkül): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37600"/>
+        <location filename="../src/MainWindow.cpp" line="37675"/>
         <source>Remove oldest/superseded kernel(s)</source>
         <translation>Távolítsa el a legrégebbi / felülnézeti kernel (s) t</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37604"/>
+        <location filename="../src/MainWindow.cpp" line="37679"/>
         <source>Remove newest kernel</source>
         <translation>A legújabb kernel eltávolítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37608"/>
+        <location filename="../src/MainWindow.cpp" line="37683"/>
         <source>Remove orphaned headers</source>
         <translation>Az árva fejlécek eltávolítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37612"/>
+        <location filename="../src/MainWindow.cpp" line="37687"/>
         <source>Remove orphaned kernel components</source>
         <translation>Az elárvult magelemek eltávolítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37620"/>
+        <location filename="../src/MainWindow.cpp" line="37695"/>
         <source>Install missing headers</source>
         <translation>Hiányzó fejlécek telepítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37624"/>
+        <location filename="../src/MainWindow.cpp" line="37699"/>
         <source>Reinstall/complete a kernel</source>
         <translation>A kernel újratelepítése / kiegészítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37628"/>
+        <location filename="../src/MainWindow.cpp" line="37703"/>
         <source>Install repository-latest kernel</source>
         <translation>Adattár telepítése - legfrissebb rendszermag</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37651"/>
+        <location filename="../src/MainWindow.cpp" line="37726"/>
         <source>Kernel repair refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Kernel javítás elutasítva: futtassa le a %1 diagnosztika először (nincs tárolt kernel bizonyíték).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37653"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
         <source>Kernel repair unavailable</source>
         <translation>Kernel javítás nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37653"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
         <source>Run the %1 diagnostic before starting kernel repair.</source>
         <translation>Futtasd le a %1 diagnosztikát a rendszermag javítás megkezdése előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37787"/>
+        <location filename="../src/MainWindow.cpp" line="37862"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>Ez a térkép közvetlenül a Beállítások → Frissítés telepített csomagok.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37793"/>
+        <location filename="../src/MainWindow.cpp" line="37868"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Újjáépítjük az Out-of-fa kernel modulokat a futtató gazdatestbe vagy a kiválasztott javítórendszerbe telepített magmagmagokhoz az észlelt %1 konstrukciós rendszer segítségével. A segítő akkor utasítja el ezt a műveletet, ha az érzékelt konstrukciós rendszer nincs beépítve a kiválasztott rendszerbe.</translation>
     </message>
@@ -9396,33 +9399,33 @@ Kiszerelés: %1
         <translation type="vanished">Egyeztesse a gyökeret a rendszerindítási elemeivel részleges frissítés vagy pillanatkép-visszaállítás után: ellenőrizze a mapper/crypttab-ot, építse újra a telepített kernelek initramfs-képeit, javítsa a bootloader elérési útját és állítsa elő újra a konfigurációját, minden lépés itt újra ellenőrzésre kerül; a munkamenetben már lefutott EFI / UKI-javítás újra felhasználásra kerül, miközben a mapper/crypttab-ellenőrzés és az initramfs-egyeztetés tovább fut. A kernelek és a nem kapcsolódó rendszerindítási bejegyzések soha nem törlődnek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37943"/>
+        <location filename="../src/MainWindow.cpp" line="38018"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>A Fedora BIOS-célok csak a dracut-képeket és a GRUB2-konfigurációt állítják elő újra; az őrzött rendszerindítási kód újratelepítése a GRUB-szakaszban marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38022"/>
-        <location filename="../src/MainWindow.cpp" line="38031"/>
-        <location filename="../src/MainWindow.cpp" line="38060"/>
+        <location filename="../src/MainWindow.cpp" line="38097"/>
+        <location filename="../src/MainWindow.cpp" line="38106"/>
+        <location filename="../src/MainWindow.cpp" line="38135"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 Állapot: nem elérhető - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38054"/>
+        <location filename="../src/MainWindow.cpp" line="38129"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 Állapot: nem elérhető - hiányzó diagnosztika: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38087"/>
+        <location filename="../src/MainWindow.cpp" line="38162"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>A %1 kernel modulokat újra kell építeni.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38107"/>
+        <location filename="../src/MainWindow.cpp" line="38182"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Válassza ki a kernel javítási művelet a bizonyítékok.</translation>
     </message>
@@ -9467,102 +9470,102 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>A host karbantartás aktív; a fájl másolata és a chroot csak a célon marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25669"/>
+        <location filename="../src/MainWindow.cpp" line="25744"/>
         <source>Run a guarded rsync dry-run.</source>
         <translation>Futtass egy őrzött rsync-futást.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33981"/>
+        <location filename="../src/MainWindow.cpp" line="34056"/>
         <source>Entries from this window.</source>
         <translation>Bejegyzés ebből az ablakból.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37196"/>
+        <location filename="../src/MainWindow.cpp" line="37271"/>
         <source>Run the selected stages using the cached diagnostics.</source>
         <translation>Futtassa a kiválasztott szakaszokat a tárolt diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37825"/>
+        <location filename="../src/MainWindow.cpp" line="37900"/>
         <source>The runlevel link is restored.</source>
         <translation>A Runlevel kapcsolat helyreállt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37838"/>
+        <location filename="../src/MainWindow.cpp" line="37913"/>
         <source>Repair GPU driver</source>
         <translation>GPU vezető javítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38075"/>
+        <location filename="../src/MainWindow.cpp" line="38150"/>
         <source>Run the read-only safety preflight.</source>
         <translation>Futtasd le a biztonsági rendszert Preflight.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38077"/>
+        <location filename="../src/MainWindow.cpp" line="38152"/>
         <source>Check and repair the detected file systems.</source>
         <translation>Ellenőrizzék és javítsák a felderített fájlrendszereket.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38079"/>
+        <location filename="../src/MainWindow.cpp" line="38154"/>
         <source>Complete interrupted package configuration.</source>
         <translation>Teljes megszakított csomagolási konfiguráció.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38081"/>
+        <location filename="../src/MainWindow.cpp" line="38156"/>
         <source>Repair broken package dependencies.</source>
         <translation>Javítás törött csomag függések.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38083"/>
+        <location filename="../src/MainWindow.cpp" line="38158"/>
         <source>Refresh package metadata.</source>
         <translation>Csomagmetaadatok frissítése.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38085"/>
+        <location filename="../src/MainWindow.cpp" line="38160"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>Szimuláljuk és alkalmazzunk biztonságos csomag frissítést.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38089"/>
+        <location filename="../src/MainWindow.cpp" line="38164"/>
         <source>Restore the graphical login manager.</source>
         <translation>A grafikus bejelentkezési menedzser visszaállítása.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38097"/>
+        <location filename="../src/MainWindow.cpp" line="38172"/>
         <source>Rebuild initramfs images.</source>
         <translation>Újjáépíteni a initramfs képeket.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38099"/>
+        <location filename="../src/MainWindow.cpp" line="38174"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>A EFI / UKI indítási útvonal javítása.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38101"/>
+        <location filename="../src/MainWindow.cpp" line="38176"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>Regenerálja a GRUB2 konfigurációt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38101"/>
+        <location filename="../src/MainWindow.cpp" line="38176"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>Helyreállítani a GRUB konfigurációt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38103"/>
+        <location filename="../src/MainWindow.cpp" line="38178"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>Regenerálja a extlinux konfigurációt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38105"/>
+        <location filename="../src/MainWindow.cpp" line="38180"/>
         <source>Reconcile the boot stack.</source>
         <translation>Visszaszerezni a bakancsot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38111"/>
+        <location filename="../src/MainWindow.cpp" line="38186"/>
         <source>No repair workflow is registered.</source>
         <translation>A javítási munkafolyamat nincs regisztrálva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38119"/>
+        <location filename="../src/MainWindow.cpp" line="38194"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>Reuses this session &apos;s bootloader repair; mapper / crypttab and initramfs still run.</translation>
     </message>
@@ -9675,7 +9678,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11702"/>
         <location filename="../src/MainWindow.cpp" line="11704"/>
         <location filename="../src/MainWindow.cpp" line="12097"/>
-        <location filename="../src/MainWindow.cpp" line="23047"/>
+        <location filename="../src/MainWindow.cpp" line="23077"/>
         <source>EFI boot entries</source>
         <translation>EFI indítási bejegyzések</translation>
     </message>
@@ -9688,15 +9691,15 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9216"/>
         <location filename="../src/MainWindow.cpp" line="10769"/>
-        <location filename="../src/MainWindow.cpp" line="23050"/>
+        <location filename="../src/MainWindow.cpp" line="23080"/>
         <source>Snapshots</source>
         <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9217"/>
         <location filename="../src/MainWindow.cpp" line="13915"/>
-        <location filename="../src/MainWindow.cpp" line="26408"/>
-        <location filename="../src/MainWindow.cpp" line="26452"/>
+        <location filename="../src/MainWindow.cpp" line="26483"/>
+        <location filename="../src/MainWindow.cpp" line="26527"/>
         <source>Chroot Shell</source>
         <translation>Chroot Shell</translation>
     </message>
@@ -9772,13 +9775,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9694"/>
-        <location filename="../src/MainWindow.cpp" line="35573"/>
+        <location filename="../src/MainWindow.cpp" line="35648"/>
         <source>Using Boot Bitch</source>
         <translation>Boot Bitch használata</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9697"/>
-        <location filename="../src/MainWindow.cpp" line="35596"/>
+        <location filename="../src/MainWindow.cpp" line="35671"/>
         <source>About Boot Bitch</source>
         <translation>A Boot Bitch-ről</translation>
     </message>
@@ -10030,11 +10033,11 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10117"/>
-        <location filename="../src/MainWindow.cpp" line="31407"/>
-        <location filename="../src/MainWindow.cpp" line="31532"/>
-        <location filename="../src/MainWindow.cpp" line="31613"/>
-        <location filename="../src/MainWindow.cpp" line="32441"/>
-        <location filename="../src/MainWindow.cpp" line="32503"/>
+        <location filename="../src/MainWindow.cpp" line="31482"/>
+        <location filename="../src/MainWindow.cpp" line="31607"/>
+        <location filename="../src/MainWindow.cpp" line="31688"/>
+        <location filename="../src/MainWindow.cpp" line="32516"/>
+        <location filename="../src/MainWindow.cpp" line="32578"/>
         <source>Run All</source>
         <translation>Összes futtatása</translation>
     </message>
@@ -10060,20 +10063,20 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10202"/>
-        <location filename="../src/MainWindow.cpp" line="27787"/>
+        <location filename="../src/MainWindow.cpp" line="27862"/>
         <source>Select a diagnostic</source>
         <translation>Válasszon ki egy diagnosztikát</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10214"/>
-        <location filename="../src/MainWindow.cpp" line="27788"/>
+        <location filename="../src/MainWindow.cpp" line="27863"/>
         <source>Choose a diagnostic from the list.</source>
         <translation>Válasszon egy diagnosztikát a listáról.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10218"/>
-        <location filename="../src/MainWindow.cpp" line="26271"/>
-        <location filename="../src/MainWindow.cpp" line="38989"/>
+        <location filename="../src/MainWindow.cpp" line="26346"/>
+        <location filename="../src/MainWindow.cpp" line="39064"/>
         <source>Ready</source>
         <translation>Kész</translation>
     </message>
@@ -10084,10 +10087,10 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10234"/>
-        <location filename="../src/MainWindow.cpp" line="27790"/>
-        <location filename="../src/MainWindow.cpp" line="27864"/>
-        <location filename="../src/MainWindow.cpp" line="27873"/>
-        <location filename="../src/MainWindow.cpp" line="27912"/>
+        <location filename="../src/MainWindow.cpp" line="27865"/>
+        <location filename="../src/MainWindow.cpp" line="27939"/>
+        <location filename="../src/MainWindow.cpp" line="27948"/>
+        <location filename="../src/MainWindow.cpp" line="27987"/>
         <source>Run Diagnostic</source>
         <translation>Diagnosztika</translation>
     </message>
@@ -10119,7 +10122,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10452"/>
-        <location filename="../src/MainWindow.cpp" line="37121"/>
+        <location filename="../src/MainWindow.cpp" line="37196"/>
         <source>No stages selected</source>
         <translation>Nincs kijelölve szakasz</translation>
     </message>
@@ -10135,7 +10138,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10483"/>
-        <location filename="../src/MainWindow.cpp" line="40025"/>
+        <location filename="../src/MainWindow.cpp" line="40100"/>
         <source>Run Full Repair</source>
         <translation>Teljes javítás</translation>
     </message>
@@ -10151,79 +10154,79 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10551"/>
-        <location filename="../src/MainWindow.cpp" line="39987"/>
-        <location filename="../src/MainWindow.cpp" line="40087"/>
-        <location filename="../src/MainWindow.cpp" line="40101"/>
+        <location filename="../src/MainWindow.cpp" line="40062"/>
+        <location filename="../src/MainWindow.cpp" line="40162"/>
+        <location filename="../src/MainWindow.cpp" line="40176"/>
         <source>Full Repair</source>
         <translation>Teljes javítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10596"/>
-        <location filename="../src/MainWindow.cpp" line="37727"/>
+        <location filename="../src/MainWindow.cpp" line="37802"/>
         <source>Validate environment</source>
         <translation>A környezet jóváhagyása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10597"/>
-        <location filename="../src/MainWindow.cpp" line="37924"/>
-        <location filename="../src/MainWindow.cpp" line="40480"/>
-        <location filename="../src/MainWindow.cpp" line="40511"/>
+        <location filename="../src/MainWindow.cpp" line="37999"/>
+        <location filename="../src/MainWindow.cpp" line="40555"/>
+        <location filename="../src/MainWindow.cpp" line="40586"/>
         <source>File system repair</source>
         <translation>Fájlrendszer javítása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10598"/>
-        <location filename="../src/MainWindow.cpp" line="37735"/>
-        <location filename="../src/MainWindow.cpp" line="39659"/>
+        <location filename="../src/MainWindow.cpp" line="37810"/>
+        <location filename="../src/MainWindow.cpp" line="39734"/>
         <source>Complete package configuration</source>
         <translation>A csomag teljes konfigurációja</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10599"/>
-        <location filename="../src/MainWindow.cpp" line="37742"/>
-        <location filename="../src/MainWindow.cpp" line="39663"/>
+        <location filename="../src/MainWindow.cpp" line="37817"/>
+        <location filename="../src/MainWindow.cpp" line="39738"/>
         <source>Repair broken dependencies</source>
         <translation>Törött függések javítása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10600"/>
         <location filename="../src/MainWindow.cpp" line="14681"/>
-        <location filename="../src/MainWindow.cpp" line="37027"/>
-        <location filename="../src/MainWindow.cpp" line="37753"/>
-        <location filename="../src/MainWindow.cpp" line="38832"/>
-        <location filename="../src/MainWindow.cpp" line="39667"/>
+        <location filename="../src/MainWindow.cpp" line="37102"/>
+        <location filename="../src/MainWindow.cpp" line="37828"/>
+        <location filename="../src/MainWindow.cpp" line="38907"/>
+        <location filename="../src/MainWindow.cpp" line="39742"/>
         <source>Refresh package metadata</source>
         <translation>Csomagmetaadatok frissítése</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10601"/>
-        <location filename="../src/MainWindow.cpp" line="37028"/>
-        <location filename="../src/MainWindow.cpp" line="37764"/>
-        <location filename="../src/MainWindow.cpp" line="39671"/>
+        <location filename="../src/MainWindow.cpp" line="37103"/>
+        <location filename="../src/MainWindow.cpp" line="37839"/>
+        <location filename="../src/MainWindow.cpp" line="39746"/>
         <source>Upgrade installed packages</source>
         <translation>Telepített csomagok frissítése</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10604"/>
-        <location filename="../src/MainWindow.cpp" line="37864"/>
+        <location filename="../src/MainWindow.cpp" line="37939"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10610"/>
-        <location filename="../src/MainWindow.cpp" line="37876"/>
+        <location filename="../src/MainWindow.cpp" line="37951"/>
         <source>EFI / UKI bootloader</source>
         <translation>EFI / UKI bootloader</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10612"/>
-        <location filename="../src/MainWindow.cpp" line="37917"/>
+        <location filename="../src/MainWindow.cpp" line="37992"/>
         <source>extlinux configuration</source>
         <translation>extlinux konfiguráció</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10613"/>
-        <location filename="../src/MainWindow.cpp" line="37935"/>
+        <location filename="../src/MainWindow.cpp" line="38010"/>
         <source>Boot stack reconciliation</source>
         <translation>Boot stack megbékélés</translation>
     </message>
@@ -10234,13 +10237,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10662"/>
-        <location filename="../src/MainWindow.cpp" line="37679"/>
+        <location filename="../src/MainWindow.cpp" line="37754"/>
         <source>Select a repair tool</source>
         <translation>Válasszon ki egy javítóeszközt</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10665"/>
-        <location filename="../src/MainWindow.cpp" line="37682"/>
+        <location filename="../src/MainWindow.cpp" line="37757"/>
         <source>Run Tool</source>
         <translation>Futtatás</translation>
     </message>
@@ -10263,9 +10266,9 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10423"/>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <location filename="../src/MainWindow.cpp" line="21973"/>
-        <location filename="../src/MainWindow.cpp" line="24813"/>
-        <location filename="../src/MainWindow.cpp" line="24825"/>
-        <location filename="../src/MainWindow.cpp" line="39583"/>
+        <location filename="../src/MainWindow.cpp" line="24844"/>
+        <location filename="../src/MainWindow.cpp" line="24856"/>
+        <location filename="../src/MainWindow.cpp" line="39658"/>
         <source>Reboot Now</source>
         <translation>Újraindítás</translation>
     </message>
@@ -10273,7 +10276,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10425"/>
         <location filename="../src/MainWindow.cpp" line="10835"/>
         <location filename="../src/MainWindow.cpp" line="21974"/>
-        <location filename="../src/MainWindow.cpp" line="39584"/>
+        <location filename="../src/MainWindow.cpp" line="39659"/>
         <source>Later</source>
         <translation>Később</translation>
     </message>
@@ -10661,20 +10664,20 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13909"/>
-        <location filename="../src/MainWindow.cpp" line="26397"/>
-        <location filename="../src/MainWindow.cpp" line="26611"/>
+        <location filename="../src/MainWindow.cpp" line="26472"/>
+        <location filename="../src/MainWindow.cpp" line="26686"/>
         <source>Chroot shell</source>
         <translation>Póréhagyma</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13948"/>
-        <location filename="../src/MainWindow.cpp" line="26426"/>
+        <location filename="../src/MainWindow.cpp" line="26501"/>
         <source>Run Command</source>
         <translation>A parancs futtatása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13950"/>
-        <location filename="../src/MainWindow.cpp" line="26350"/>
+        <location filename="../src/MainWindow.cpp" line="26425"/>
         <source>Execute the command inside the selected repair system as root.</source>
         <translation>Hajtsa végre a parancsot a kiválasztott javítórendszerben root-ként.</translation>
     </message>
@@ -10685,7 +10688,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13918"/>
-        <location filename="../src/MainWindow.cpp" line="26437"/>
+        <location filename="../src/MainWindow.cpp" line="26512"/>
         <source>Commands can modify the target system. Review each command before running it.</source>
         <translation>A parancsok módosíthatják a célrendszert. Minden parancsot felülvizsgálni, mielőtt lefuttatnánk.</translation>
     </message>
@@ -10711,7 +10714,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14079"/>
-        <location filename="../src/MainWindow.cpp" line="26885"/>
+        <location filename="../src/MainWindow.cpp" line="26960"/>
         <source>Copy and Verify</source>
         <translation>Másolás</translation>
     </message>
@@ -10727,15 +10730,15 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14099"/>
-        <location filename="../src/MainWindow.cpp" line="26829"/>
-        <location filename="../src/MainWindow.cpp" line="26844"/>
+        <location filename="../src/MainWindow.cpp" line="26904"/>
+        <location filename="../src/MainWindow.cpp" line="26919"/>
         <source>Host → Repair</source>
         <translation>Host → javítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14100"/>
-        <location filename="../src/MainWindow.cpp" line="26829"/>
-        <location filename="../src/MainWindow.cpp" line="26844"/>
+        <location filename="../src/MainWindow.cpp" line="26904"/>
+        <location filename="../src/MainWindow.cpp" line="26919"/>
         <source>Repair → Host</source>
         <translation>Javítás → host</translation>
     </message>
@@ -10746,13 +10749,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14126"/>
-        <location filename="../src/MainWindow.cpp" line="25573"/>
+        <location filename="../src/MainWindow.cpp" line="25648"/>
         <source>Add Files…</source>
         <translation>Fájlok hozzáadása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14127"/>
-        <location filename="../src/MainWindow.cpp" line="25574"/>
+        <location filename="../src/MainWindow.cpp" line="25649"/>
         <source>Add Folder…</source>
         <translation>Mappa hozzáadása…</translation>
     </message>
@@ -10768,7 +10771,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14142"/>
-        <location filename="../src/MainWindow.cpp" line="33034"/>
+        <location filename="../src/MainWindow.cpp" line="33109"/>
         <source>Clear</source>
         <translation>Tiszta</translation>
     </message>
@@ -10819,7 +10822,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14385"/>
-        <location filename="../src/MainWindow.cpp" line="33029"/>
+        <location filename="../src/MainWindow.cpp" line="33104"/>
         <source>Clear Register</source>
         <translation>A nyilvántartás törlése</translation>
     </message>
@@ -10835,7 +10838,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14419"/>
-        <location filename="../src/MainWindow.cpp" line="34239"/>
+        <location filename="../src/MainWindow.cpp" line="34314"/>
         <source>Delete</source>
         <translation>Törlés</translation>
     </message>
@@ -10901,16 +10904,16 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14421"/>
-        <location filename="../src/MainWindow.cpp" line="25877"/>
+        <location filename="../src/MainWindow.cpp" line="25952"/>
         <source>Refresh</source>
         <translation>Frissítés</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14425"/>
-        <location filename="../src/MainWindow.cpp" line="34122"/>
-        <location filename="../src/MainWindow.cpp" line="34133"/>
-        <location filename="../src/MainWindow.cpp" line="34163"/>
         <location filename="../src/MainWindow.cpp" line="34197"/>
+        <location filename="../src/MainWindow.cpp" line="34208"/>
+        <location filename="../src/MainWindow.cpp" line="34238"/>
+        <location filename="../src/MainWindow.cpp" line="34272"/>
         <source>Add Note</source>
         <translation>Megjegyzés hozzáadása</translation>
     </message>
@@ -10967,61 +10970,61 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4632"/>
         <location filename="../src/MainWindow.cpp" line="14679"/>
-        <location filename="../src/MainWindow.cpp" line="37025"/>
-        <location filename="../src/MainWindow.cpp" line="40005"/>
+        <location filename="../src/MainWindow.cpp" line="37100"/>
+        <location filename="../src/MainWindow.cpp" line="40080"/>
         <source>Complete interrupted package configuration</source>
         <translation>Teljes megszakított csomagkonfiguráció</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
         <location filename="../src/MainWindow.cpp" line="14680"/>
-        <location filename="../src/MainWindow.cpp" line="37026"/>
-        <location filename="../src/MainWindow.cpp" line="38829"/>
+        <location filename="../src/MainWindow.cpp" line="37101"/>
+        <location filename="../src/MainWindow.cpp" line="38904"/>
         <source>Repair broken package dependencies</source>
         <translation>Törött csomagolási függések javítása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14682"/>
-        <location filename="../src/MainWindow.cpp" line="38835"/>
+        <location filename="../src/MainWindow.cpp" line="38910"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>Telepített csomagok frissítése (adaptív APT szimuláció)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4651"/>
-        <location filename="../src/MainWindow.cpp" line="33422"/>
+        <location filename="../src/MainWindow.cpp" line="33497"/>
         <source>Rebuild DKMS modules</source>
         <translation>DKMS modulok újjáépítése</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14685"/>
-        <location filename="../src/MainWindow.cpp" line="38843"/>
+        <location filename="../src/MainWindow.cpp" line="38918"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Grafikus bejelentkezési kezelőt és grafikus vezérlőt visszaállítani. cél</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14684"/>
-        <location filename="../src/MainWindow.cpp" line="37034"/>
-        <location filename="../src/MainWindow.cpp" line="38846"/>
+        <location filename="../src/MainWindow.cpp" line="37109"/>
+        <location filename="../src/MainWindow.cpp" line="38921"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>A initramfs újraépítése a mappa / crypttab validálása után</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14686"/>
-        <location filename="../src/MainWindow.cpp" line="38823"/>
+        <location filename="../src/MainWindow.cpp" line="38898"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>Javítás EFI / UKI boot path (explicit cél ESP javítás)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14687"/>
-        <location filename="../src/MainWindow.cpp" line="37037"/>
-        <location filename="../src/MainWindow.cpp" line="38826"/>
+        <location filename="../src/MainWindow.cpp" line="37112"/>
+        <location filename="../src/MainWindow.cpp" line="38901"/>
         <source>Update GRUB configuration</source>
         <translation>GRUB konfiguráció frissítése</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14688"/>
-        <location filename="../src/MainWindow.cpp" line="37038"/>
-        <location filename="../src/MainWindow.cpp" line="38849"/>
+        <location filename="../src/MainWindow.cpp" line="37113"/>
+        <location filename="../src/MainWindow.cpp" line="38924"/>
         <source>Update extlinux configuration</source>
         <translation>extlinux konfiguráció frissítése</translation>
     </message>
@@ -11181,13 +11184,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15883"/>
-        <location filename="../src/MainWindow.cpp" line="29227"/>
+        <location filename="../src/MainWindow.cpp" line="29302"/>
         <source>default boot entry</source>
         <translation>Alapértelmezett boot bejegyzés</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15884"/>
-        <location filename="../src/MainWindow.cpp" line="29228"/>
+        <location filename="../src/MainWindow.cpp" line="29303"/>
         <source>%1 default boot entry</source>
         <translation>%1 alapértelmezett boot bejegyzés</translation>
     </message>
@@ -11531,8 +11534,8 @@ Teljes kimenet elérhető a Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="16806"/>
         <location filename="../src/MainWindow.cpp" line="19674"/>
-        <location filename="../src/MainWindow.cpp" line="38978"/>
-        <location filename="../src/MainWindow.cpp" line="39015"/>
+        <location filename="../src/MainWindow.cpp" line="39053"/>
+        <location filename="../src/MainWindow.cpp" line="39090"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>A kiváltságos Boot Bitch segítőt nem találták meg. Újjáépíteni vagy telepíteni ezt a forrásfát.</translation>
     </message>
@@ -11676,13 +11679,13 @@ Teljes kimenet elérhető a Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13940"/>
-        <location filename="../src/MainWindow.cpp" line="26419"/>
+        <location filename="../src/MainWindow.cpp" line="26494"/>
         <source>Command to run, for example: refresh package metadata</source>
         <translation>Futtatandó parancs, például: frissítse a csomag metaadatait</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13941"/>
-        <location filename="../src/MainWindow.cpp" line="26420"/>
+        <location filename="../src/MainWindow.cpp" line="26495"/>
         <source>Command to run, for example: %1</source>
         <translation>Futtatandó parancs, például: %1</translation>
     </message>
@@ -11904,97 +11907,101 @@ Nem módosítottak pillanatképet vagy célfájlt.</translation>
         <translation>A visszaállítás nem sikerült. Ne indítsa újra, amíg nem vizsgálja felül a Snapshots kimenetét és naplóit. A segítő megpróbálja a tartósított @ @ automatikus visszaállítását, ha a postswitch érvényesítés nem sikerül.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22460"/>
+        <location filename="../src/MainWindow.cpp" line="22490"/>
         <source>Running-host snapshot rollback is only available in Host Maintenance.</source>
         <translation>A Running-host pillanatfelvétel csak a Host Karbantartásban érhető el.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22477"/>
-        <location filename="../src/MainWindow.cpp" line="22486"/>
+        <location filename="../src/MainWindow.cpp" line="22507"/>
+        <location filename="../src/MainWindow.cpp" line="22516"/>
         <source>Running-host snapshot rollback is unavailable.</source>
         <translation>A Running-host pillanatfelvétel nem elérhető.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22480"/>
+        <location filename="../src/MainWindow.cpp" line="22510"/>
         <source>Running-host snapshot rollback has unknown capability evidence.</source>
         <translation>Running-host pillanatfelvétel tekercs ismeretlen képesség bizonyíték.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22487"/>
-        <location filename="../src/MainWindow.cpp" line="22694"/>
-        <location filename="../src/MainWindow.cpp" line="22783"/>
-        <location filename="../src/MainWindow.cpp" line="22900"/>
+        <location filename="../src/MainWindow.cpp" line="22517"/>
+        <location filename="../src/MainWindow.cpp" line="22724"/>
+        <location filename="../src/MainWindow.cpp" line="22813"/>
+        <location filename="../src/MainWindow.cpp" line="22930"/>
         <source>Run running-host diagnostics in Host Maintenance first.</source>
         <translation>Először futtasd le a host host diagnosztikát.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22490"/>
+        <location filename="../src/MainWindow.cpp" line="22520"/>
         <source>Running-host snapshot rollback is available.</source>
         <translation>Running-host pillanatfelvétel visszaállítás áll rendelkezésre.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22022"/>
-        <location filename="../src/MainWindow.cpp" line="23066"/>
+        <location filename="../src/MainWindow.cpp" line="22284"/>
+        <location filename="../src/MainWindow.cpp" line="23096"/>
         <source>Rollback already staged</source>
         <translation>A Rollback már beállított.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23067"/>
+        <location filename="../src/MainWindow.cpp" line="22285"/>
+        <location filename="../src/MainWindow.cpp" line="23097"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
         <translation>A %1-re való visszatérést már megrendezték, és a következő újraindításra hat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23069"/>
+        <location filename="../src/MainWindow.cpp" line="22287"/>
+        <location filename="../src/MainWindow.cpp" line="23099"/>
         <source>an earlier snapshot</source>
         <translation>egy korábbi Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23070"/>
-        <location filename="../src/MainWindow.cpp" line="24470"/>
+        <location filename="../src/MainWindow.cpp" line="22288"/>
+        <location filename="../src/MainWindow.cpp" line="23100"/>
+        <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>snapshot %1</source>
         <translation>Snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23071"/>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>A visszatekerés ismét megőrzi a jelenleg futó gyökeret, mint egy új @ rollback - mielőtt - * backup és helyettesíti a beállított pillanatfelvételt. A korábbi beállított gyökér marad a lemezen, de már nem a rögzített visszaszámlálási pont.
+        <translation type="vanished">A visszatekerés ismét megőrzi a jelenleg futó gyökeret, mint egy új @ rollback - mielőtt - * backup és helyettesíti a beállított pillanatfelvételt. A korábbi beállított gyökér marad a lemezen, de már nem a rögzített visszaszámlálási pont.
 
 Csak akkor folytassa, ha ki akarja cserélni a beállított hátteret.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23074"/>
+        <location filename="../src/MainWindow.cpp" line="22293"/>
+        <location filename="../src/MainWindow.cpp" line="23105"/>
         <source>Replace Staged Rollback</source>
         <translation>Előkészített rollback cseréje</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23081"/>
+        <location filename="../src/MainWindow.cpp" line="23112"/>
         <source>Rolling back running-host snapshot %1</source>
         <translation>A visszafutó-host pillanatfelvétel %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23104"/>
+        <location filename="../src/MainWindow.cpp" line="23135"/>
         <source>Preflight running-host rollback %1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23119"/>
+        <location filename="../src/MainWindow.cpp" line="23150"/>
         <source>Host rollback preflight failed</source>
         <translation>A visszaváltás nem sikerült a Preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23136"/>
+        <location filename="../src/MainWindow.cpp" line="23167"/>
         <source>Roll back the running host to snapshot %1</source>
         <translation>Roll vissza a futó host pillanatfelvétel %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23200"/>
+        <location filename="../src/MainWindow.cpp" line="23231"/>
         <source>Running-host rollback staged</source>
         <translation>Running-host roll back beállított</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23201"/>
+        <location filename="../src/MainWindow.cpp" line="23232"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
         <translation>A Promóciós %1 a következő root.</translation>
     </message>
@@ -12007,13 +12014,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuális újraindításhoz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23302"/>
-        <location filename="../src/MainWindow.cpp" line="23304"/>
+        <location filename="../src/MainWindow.cpp" line="23333"/>
+        <location filename="../src/MainWindow.cpp" line="23335"/>
         <source>Host rollback failed</source>
         <translation>A visszaállítás sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23302"/>
+        <location filename="../src/MainWindow.cpp" line="23333"/>
         <source>The running-host rollback did not complete and automatic recovery could not be proven. DO NOT REBOOT. Review the Snapshots output and Logs, and repair the boot stack from another system before rebooting.
 
 The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12022,20 +12029,20 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
 A helper output szállít HOST _ ROLLBACK _ REISON és minden kritikus vonalak szó szerint.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23304"/>
+        <location filename="../src/MainWindow.cpp" line="23335"/>
         <source>The running-host rollback did not complete. The helper reports the preserved @ was restored automatically; do not reboot until you review the Snapshots output and Logs.</source>
         <translation>A futó-host visszaállítás nem fejeződött be. A segéd jelenti, hogy a tartósított @ @ automatikusan helyreállt; ne indítsa újra, amíg nem vizsgálja felül a Snapshots kimenetet és naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24806"/>
-        <location filename="../src/MainWindow.cpp" line="24807"/>
-        <location filename="../src/MainWindow.cpp" line="24820"/>
-        <location filename="../src/MainWindow.cpp" line="24821"/>
+        <location filename="../src/MainWindow.cpp" line="24837"/>
+        <location filename="../src/MainWindow.cpp" line="24838"/>
+        <location filename="../src/MainWindow.cpp" line="24851"/>
+        <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>Reboot the running host now?</source>
         <translation>Újraindítod a futót?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24822"/>
+        <location filename="../src/MainWindow.cpp" line="24853"/>
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
@@ -12044,387 +12051,387 @@ The host reboots only after this separate confirmation.</source>
 A házigazda csak ezután a külön megerősítés után indul újra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24844"/>
+        <location filename="../src/MainWindow.cpp" line="24875"/>
         <source>Rebooting running host</source>
         <translation>Újraindítás futtató host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24849"/>
+        <location filename="../src/MainWindow.cpp" line="24880"/>
         <source>Reboot the running host</source>
         <translation>Újraindítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24857"/>
+        <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
         <translation>Running-host újraindítása ütemezett; a host újraindul.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24865"/>
-        <location filename="../src/MainWindow.cpp" line="24874"/>
+        <location filename="../src/MainWindow.cpp" line="24896"/>
+        <location filename="../src/MainWindow.cpp" line="24905"/>
         <source>Host reboot not scheduled</source>
         <translation>Nem tervezett újraindítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24866"/>
+        <location filename="../src/MainWindow.cpp" line="24897"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
         <translation>A futó host nem ütemezte újra. A beállított hátraszaltó és emlékeztetője érvényben marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25546"/>
+        <location filename="../src/MainWindow.cpp" line="25621"/>
         <source>Repair → Host file copy</source>
         <translation>A → javítása A fájl másolata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25547"/>
+        <location filename="../src/MainWindow.cpp" line="25622"/>
         <source>Host → Repair file copy</source>
         <translation>A → javítási fájl másolata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25551"/>
+        <location filename="../src/MainWindow.cpp" line="25626"/>
         <source>1. Select source paths from repaired system</source>
         <translation>1. Válassza ki a javított rendszer forrásútjait</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25552"/>
+        <location filename="../src/MainWindow.cpp" line="25627"/>
         <source>2. Choose destination on this host</source>
         <translation>2. Válassza ki a célállomást</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25553"/>
+        <location filename="../src/MainWindow.cpp" line="25628"/>
         <source>Add File Path…</source>
         <translation>Fájl elérési út hozzáadása…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25554"/>
+        <location filename="../src/MainWindow.cpp" line="25629"/>
         <source>Add Folder Path…</source>
         <translation>Mappa elérési út hozzáadása…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25556"/>
-        <location filename="../src/MainWindow.cpp" line="25635"/>
+        <location filename="../src/MainWindow.cpp" line="25631"/>
+        <location filename="../src/MainWindow.cpp" line="25710"/>
         <source>Enter an absolute folder path as it appears inside the repaired system.</source>
         <translation>Adja meg az abszolút mappa útvonalát, ahogy a javított rendszerben megjelenik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25567"/>
+        <location filename="../src/MainWindow.cpp" line="25642"/>
         <source>Choose a host destination folder</source>
         <translation>Válassza ki a célmappát</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14132"/>
-        <location filename="../src/MainWindow.cpp" line="25568"/>
+        <location filename="../src/MainWindow.cpp" line="25643"/>
         <source>Browse…</source>
         <translation>Browse…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25571"/>
+        <location filename="../src/MainWindow.cpp" line="25646"/>
         <source>1. Select source files or folders from this host</source>
         <translation>1. Válassza ki a forrásfájlokat vagy mappákat ebből a gazdatestből</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25572"/>
+        <location filename="../src/MainWindow.cpp" line="25647"/>
         <source>2. Choose destination in repaired system</source>
         <translation>2. Válassza ki a célállomást a javított rendszerben</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25575"/>
-        <location filename="../src/MainWindow.cpp" line="25632"/>
+        <location filename="../src/MainWindow.cpp" line="25650"/>
+        <location filename="../src/MainWindow.cpp" line="25707"/>
         <source>Choose one or more source files from the running host.</source>
         <translation>Válasszon ki egy vagy több forrásfájlt a futtató gazdatestből.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25576"/>
-        <location filename="../src/MainWindow.cpp" line="25636"/>
+        <location filename="../src/MainWindow.cpp" line="25651"/>
+        <location filename="../src/MainWindow.cpp" line="25711"/>
         <source>Choose a source folder from the running host.</source>
         <translation>Válassza ki a forrás mappát a futó gazdatestből.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25581"/>
+        <location filename="../src/MainWindow.cpp" line="25656"/>
         <source>Select a repair target first</source>
         <translation>Válassza ki először a javítási célt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25582"/>
+        <location filename="../src/MainWindow.cpp" line="25657"/>
         <source>Choose an absolute destination path inside the repaired system</source>
         <translation>Válasszon egy abszolút célútvonalat a javított rendszeren belül</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25583"/>
+        <location filename="../src/MainWindow.cpp" line="25658"/>
         <source>Browse Target Folders…</source>
         <translation>Objection Folders…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25690"/>
+        <location filename="../src/MainWindow.cpp" line="25765"/>
         <source>Choose host destination folder</source>
         <translation>Válassza ki a célmappát</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25704"/>
-        <location filename="../src/MainWindow.cpp" line="26090"/>
+        <location filename="../src/MainWindow.cpp" line="25779"/>
+        <location filename="../src/MainWindow.cpp" line="26165"/>
         <source>Select a repair target</source>
         <translation>Javítási cél kiválasztása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25704"/>
+        <location filename="../src/MainWindow.cpp" line="25779"/>
         <source>Select the repair drive in Systems before choosing a destination inside it.</source>
         <translation>Válassza ki a javítási meghajtót Systems, mielőtt kiválasztja a cél benne.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25714"/>
+        <location filename="../src/MainWindow.cpp" line="25789"/>
         <source>Select repair-system destination</source>
         <translation>Válassza ki a javítórendszer rendeltetését</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25728"/>
+        <location filename="../src/MainWindow.cpp" line="25803"/>
         <source>Choose a destination folder inside the repaired system</source>
         <translation>Válassza ki a javított rendszerben található célmappát</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25751"/>
+        <location filename="../src/MainWindow.cpp" line="25826"/>
         <source>Absolute path inside repaired system (for example /home/user/Recovered)</source>
         <translation>Teljes útvonal a javított rendszeren belül (például / otthon / felhasználó / visszavert)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25753"/>
+        <location filename="../src/MainWindow.cpp" line="25828"/>
         <source>Browse repair folders…</source>
         <translation>Javítási mappák böngészése…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25825"/>
-        <location filename="../src/MainWindow.cpp" line="26015"/>
+        <location filename="../src/MainWindow.cpp" line="25900"/>
+        <location filename="../src/MainWindow.cpp" line="26090"/>
         <source>Browse repaired-system folders</source>
         <translation>A javított rendszermappák böngészése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25840"/>
+        <location filename="../src/MainWindow.cpp" line="25915"/>
         <source>Choose a folder from the repaired system</source>
         <translation>Válasszon egy mappát a javított rendszerből</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25875"/>
+        <location filename="../src/MainWindow.cpp" line="25950"/>
         <source>Up</source>
         <translation>Fel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25876"/>
+        <location filename="../src/MainWindow.cpp" line="25951"/>
         <source>Open Selected</source>
         <translation>Kiválasztott megnyitása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25878"/>
+        <location filename="../src/MainWindow.cpp" line="25953"/>
         <source>Show the parent folder in the repaired system.</source>
         <translation>A javított rendszer szülőmappájának megjelenítése.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25879"/>
+        <location filename="../src/MainWindow.cpp" line="25954"/>
         <source>Open the selected repaired-system folder.</source>
         <translation>Nyissa meg a javított rendszermappát.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25880"/>
+        <location filename="../src/MainWindow.cpp" line="25955"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
         <translation>Töltse át ezt a javított rendszermappát egy friss, csak olvasható mount-on.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25887"/>
+        <location filename="../src/MainWindow.cpp" line="25962"/>
         <source>Read-only target view; no files are modified.</source>
         <translation>Csak olvasható target view; semmilyen fájl sem módosítható.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25894"/>
+        <location filename="../src/MainWindow.cpp" line="25969"/>
         <source>Choose This Folder</source>
         <translation>Válassza ki ezt a mappát</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25947"/>
-        <location filename="../src/MainWindow.cpp" line="26057"/>
+        <location filename="../src/MainWindow.cpp" line="26022"/>
+        <location filename="../src/MainWindow.cpp" line="26132"/>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
         <translation>Nem sikerült beolvasni ezt a javított rendszermappát. Ellenőrizze a naplókat a segédprogram hibájához.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25933"/>
-        <location filename="../src/MainWindow.cpp" line="25956"/>
+        <location filename="../src/MainWindow.cpp" line="26008"/>
+        <location filename="../src/MainWindow.cpp" line="26031"/>
         <source>Current repaired-system folder: %1</source>
         <translation>Aktuális javított rendszermappa: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25948"/>
+        <location filename="../src/MainWindow.cpp" line="26023"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
         <translation>Csak olvasható target view; %1 almappák találhatók. Semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25788"/>
-        <location filename="../src/MainWindow.cpp" line="26128"/>
-        <location filename="../src/MainWindow.cpp" line="26178"/>
+        <location filename="../src/MainWindow.cpp" line="25863"/>
+        <location filename="../src/MainWindow.cpp" line="26203"/>
+        <location filename="../src/MainWindow.cpp" line="26253"/>
         <source>Invalid repair path</source>
         <translation>Érvénytelen javítási útvonal</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25788"/>
-        <location filename="../src/MainWindow.cpp" line="26128"/>
-        <location filename="../src/MainWindow.cpp" line="26178"/>
+        <location filename="../src/MainWindow.cpp" line="25863"/>
+        <location filename="../src/MainWindow.cpp" line="26203"/>
+        <location filename="../src/MainWindow.cpp" line="26253"/>
         <source>Use an absolute path inside the repaired system. Parent-directory escape paths are not accepted.</source>
         <translation>Használjon abszolút utat a javított rendszeren belül. A Parent-könyvtár menekülési útvonalai nem fogadhatók el.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26118"/>
+        <location filename="../src/MainWindow.cpp" line="26193"/>
         <source>Repair-system source file</source>
         <translation>Helyreállító rendszerforrásfájl</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26119"/>
+        <location filename="../src/MainWindow.cpp" line="26194"/>
         <source>Enter an absolute file path inside the repaired system:</source>
         <translation>Adjon meg egy abszolút fájlútvonalat a javított rendszeren belül:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26142"/>
+        <location filename="../src/MainWindow.cpp" line="26217"/>
         <source>Select host files</source>
         <translation>A gazdatestfájlok kiválasztása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26168"/>
+        <location filename="../src/MainWindow.cpp" line="26243"/>
         <source>Repair-system source folder</source>
         <translation>Javítórendszer forrásmappája</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26169"/>
+        <location filename="../src/MainWindow.cpp" line="26244"/>
         <source>Enter an absolute folder path inside the repaired system:</source>
         <translation>Adja meg az abszolút mappautat a javított rendszeren belül:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26192"/>
+        <location filename="../src/MainWindow.cpp" line="26267"/>
         <source>Select host folder</source>
         <translation>A mappa kiválasztása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26244"/>
+        <location filename="../src/MainWindow.cpp" line="26319"/>
         <source>Add at least one source file or folder.</source>
         <translation>Legalább egy forrásfájl vagy mappa hozzáadása.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26248"/>
+        <location filename="../src/MainWindow.cpp" line="26323"/>
         <source>Choose a destination folder.</source>
         <translation>Válassza ki a célmappát.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26252"/>
+        <location filename="../src/MainWindow.cpp" line="26327"/>
         <source>rsync is required for verified File Copy.</source>
         <translation>rsync szükséges a hitelesített fájlmásoláshoz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26261"/>
+        <location filename="../src/MainWindow.cpp" line="26336"/>
         <source>Repair → Host requires an existing, non-symlink host destination folder.</source>
         <translation>A → javítása A hostnak szüksége van egy meglévő, nem-szimlink célmappára.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26266"/>
+        <location filename="../src/MainWindow.cpp" line="26341"/>
         <source>Host → Repair requires a specific absolute path inside the repaired system.</source>
         <translation>A Host → Javításhoz a javított rendszeren belül egy meghatározott abszolút útvonalra van szükség.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26349"/>
-        <location filename="../src/MainWindow.cpp" line="26455"/>
+        <location filename="../src/MainWindow.cpp" line="26424"/>
+        <location filename="../src/MainWindow.cpp" line="26530"/>
         <source>Execute a command on the running host as root.</source>
         <translation>Hajtson végre egy parancsot a futtató gazdatestre root-ként.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26397"/>
-        <location filename="../src/MainWindow.cpp" line="26611"/>
+        <location filename="../src/MainWindow.cpp" line="26472"/>
+        <location filename="../src/MainWindow.cpp" line="26686"/>
         <source>Host shell</source>
         <translation>Hordozóhéj</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26426"/>
+        <location filename="../src/MainWindow.cpp" line="26501"/>
         <source>Run on Host</source>
         <translation>Run on Host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26436"/>
+        <location filename="../src/MainWindow.cpp" line="26511"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
         <translation>A parancsok módosíthatják a futó gazdatestet. Minden parancsot felülvizsgálni, mielőtt lefuttatnánk.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26451"/>
+        <location filename="../src/MainWindow.cpp" line="26526"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26452"/>
+        <location filename="../src/MainWindow.cpp" line="26527"/>
         <source>Host Shell</source>
         <translation>Gazdagép shell</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9229"/>
-        <location filename="../src/MainWindow.cpp" line="26456"/>
+        <location filename="../src/MainWindow.cpp" line="26531"/>
         <source>Execute a command inside the selected repair system as root.</source>
         <translation>A kijelölt javítórendszerben root parancs végrehajtása.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10602"/>
-        <location filename="../src/MainWindow.cpp" line="37667"/>
-        <location filename="../src/MainWindow.cpp" line="37974"/>
+        <location filename="../src/MainWindow.cpp" line="37742"/>
+        <location filename="../src/MainWindow.cpp" line="38049"/>
         <source>Kernel repair</source>
         <translation>Kernel javítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26496"/>
+        <location filename="../src/MainWindow.cpp" line="26571"/>
         <source>• %1: %2 changed from &apos;%3&apos; to &apos;%4&apos;</source>
         <translation>• %1: %2 &apos;%3&apos; -ról &apos;%4&apos; -ra változott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26561"/>
+        <location filename="../src/MainWindow.cpp" line="26636"/>
         <source>A diagnostic or repair is still running; wait a moment and retry the command.</source>
         <translation>A diagnosztikai vagy javítási még mindig fut; várj egy percet, és próbálja újra a parancsot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26567"/>
+        <location filename="../src/MainWindow.cpp" line="26642"/>
         <source>Host shell unavailable</source>
         <translation>A gazdahéj nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26568"/>
+        <location filename="../src/MainWindow.cpp" line="26643"/>
         <source>Chroot shell unavailable</source>
         <translation>Chroot héj nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26583"/>
+        <location filename="../src/MainWindow.cpp" line="26658"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
         <translation>A rounning-host identitás megoldatlan; nem küldtek gazdatest shell parancsot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26584"/>
+        <location filename="../src/MainWindow.cpp" line="26659"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
         <translation>A javítás célpontja nem teljes, nem küldtek chroot shell parancsot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26607"/>
+        <location filename="../src/MainWindow.cpp" line="26682"/>
         <source>Running host shell command</source>
         <translation>A host shell parancs futtatása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26608"/>
+        <location filename="../src/MainWindow.cpp" line="26683"/>
         <source>Running chroot shell command</source>
         <translation>A chroot shell parancs futtatása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26701"/>
+        <location filename="../src/MainWindow.cpp" line="26776"/>
         <source>the affected repository</source>
         <translation>az érintett adattár</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26714"/>
+        <location filename="../src/MainWindow.cpp" line="26789"/>
         <source>Repository metadata changed</source>
         <translation>A metaadatok megváltozása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26715"/>
+        <location filename="../src/MainWindow.cpp" line="26790"/>
         <source>The repository changed its release metadata:
 %1</source>
         <translation>Az adattár megváltoztatta a kiadás metaadatait:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26709"/>
+        <location filename="../src/MainWindow.cpp" line="26784"/>
         <source>The package manager refused the change. Allowing it re-runs the command once with Acquire::AllowReleaseInfoChange=true; the change is accepted for this retry only. Signature, key and package verification remain enforced.
 
 Retry command:
@@ -12435,63 +12442,63 @@ Visszavonási parancs:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26717"/>
+        <location filename="../src/MainWindow.cpp" line="26792"/>
         <source>Allow and Retry</source>
         <translation>Engedélyezés és újrapróbálkozás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26733"/>
+        <location filename="../src/MainWindow.cpp" line="26808"/>
         <source>Host shell response incomplete</source>
         <translation>A gazdanövény-válasz nem teljes</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26733"/>
+        <location filename="../src/MainWindow.cpp" line="26808"/>
         <source>Chroot shell response incomplete</source>
         <translation>A chroot shell válasz nem teljes</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26733"/>
+        <location filename="../src/MainWindow.cpp" line="26808"/>
         <source>The privileged helper did not return a complete response for this command. The request was treated as failed; review the output and Logs before retrying.</source>
         <translation>A kiváltságos segítő nem válaszolt teljes választ erre a parancsra. A kérést sikertelennek tekintették; a kimenet és a naplók felülvizsgálata az újrafeldolgozás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26811"/>
-        <location filename="../src/MainWindow.cpp" line="26838"/>
+        <location filename="../src/MainWindow.cpp" line="26886"/>
+        <location filename="../src/MainWindow.cpp" line="26913"/>
         <source>File Copy unavailable</source>
         <translation>A fájl másolása nem érhető el</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26820"/>
+        <location filename="../src/MainWindow.cpp" line="26895"/>
         <source>Previewing file copy</source>
         <translation>Fájlmásolat előzése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26831"/>
+        <location filename="../src/MainWindow.cpp" line="26906"/>
         <source>Preview File Copy</source>
         <translation>A fájl előnézete Másolás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26845"/>
+        <location filename="../src/MainWindow.cpp" line="26920"/>
         <source>Smart destination ownership</source>
         <translation>Intelligens rendeltetési hely tulajdonjoga</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26868"/>
+        <location filename="../src/MainWindow.cpp" line="26943"/>
         <source>… %1 more item(s)</source>
         <translation>… %1 további elem (ok)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26882"/>
+        <location filename="../src/MainWindow.cpp" line="26957"/>
         <source>Confirm File Copy</source>
         <translation>Fájl másolásának megerősítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26883"/>
+        <location filename="../src/MainWindow.cpp" line="26958"/>
         <source>%1 — copy and verify %2 source item(s)?</source>
         <translation>%1 - a %2 forráselem (ok) másolása és ellenőrzése?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26871"/>
+        <location filename="../src/MainWindow.cpp" line="26946"/>
         <source>Destination: %1
 Ownership: %2
 
@@ -12508,7 +12515,7 @@ Forrás:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26874"/>
+        <location filename="../src/MainWindow.cpp" line="26949"/>
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
@@ -12517,7 +12524,7 @@ Forrás:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26876"/>
+        <location filename="../src/MainWindow.cpp" line="26951"/>
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
@@ -12526,7 +12533,7 @@ Forrás:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26878"/>
+        <location filename="../src/MainWindow.cpp" line="26953"/>
         <source>SENSITIVE TARGET PATH: this destination can change boot or operating-system files.
 
 </source>
@@ -12535,247 +12542,247 @@ Forrás:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26881"/>
+        <location filename="../src/MainWindow.cpp" line="26956"/>
         <source>rsync does not use --delete, so unrelated destination files remain. A second checksum/metadata pass and SHA-256 verification of regular files run after the copy.</source>
         <translation>rsync nem használ --delete, így nem kapcsolódó célfájlok maradnak. Egy második ellenőrzőösszeg / metaadat-leadó és SHA- 256 ellenőrzés rendszeres fájlok fut után a másolat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26889"/>
+        <location filename="../src/MainWindow.cpp" line="26964"/>
         <source>Copying files</source>
         <translation>Fájlok másolása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26904"/>
+        <location filename="../src/MainWindow.cpp" line="26979"/>
         <source>File Copy — %1</source>
         <translation>Fájl másolat - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26950"/>
+        <location filename="../src/MainWindow.cpp" line="27025"/>
         <source>Available — KF6 KAuth linked</source>
         <translation>Kapható - KF6 KAuth kapcsolt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26952"/>
+        <location filename="../src/MainWindow.cpp" line="27027"/>
         <source>Not compiled — optional integration unavailable</source>
         <translation>Nincs összeállítva - nem választható integráció</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26934"/>
+        <location filename="../src/MainWindow.cpp" line="27009"/>
         <source>Available</source>
         <translation>Rendelkezésre álló</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26939"/>
+        <location filename="../src/MainWindow.cpp" line="27014"/>
         <source>Missing</source>
         <translation>Hiányzik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27745"/>
+        <location filename="../src/MainWindow.cpp" line="27820"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>A host diagnosztikához a host karbantartás szükséges. Válassza ki a Enter Host Karbantartás a védett Running-host kártyát Systems először.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27842"/>
+        <location filename="../src/MainWindow.cpp" line="27917"/>
         <source>Individual diagnostics have changed. Please re-run all diagnostics.</source>
         <translation>Az egyéni diagnosztika megváltozott. Kérem, futtasson újra minden diagnosztikát.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27863"/>
+        <location filename="../src/MainWindow.cpp" line="27938"/>
         <source>Select a repair target in Systems.</source>
         <translation>Válassza ki a javítási cél Systems.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27891"/>
+        <location filename="../src/MainWindow.cpp" line="27966"/>
         <source>Cached: %1 result</source>
         <translation>Tárolt: %1 eredmény</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27895"/>
+        <location filename="../src/MainWindow.cpp" line="27970"/>
         <source>Cached: %1 — protected running-host result.</source>
         <translation>Cated: %1 - védett futás-host eredmény.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27911"/>
+        <location filename="../src/MainWindow.cpp" line="27986"/>
         <source>Re-run Diagnostic</source>
         <translation>Újrafuttatás diagnosztika</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27885"/>
+        <location filename="../src/MainWindow.cpp" line="27960"/>
         <source>Please re-run this diagnostic after the last repair or target configuration change.</source>
         <translation>Kérjük, futtassa újra ezt a diagnosztikát, miután az utolsó javítás vagy cél konfiguráció változás.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27899"/>
+        <location filename="../src/MainWindow.cpp" line="27974"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
         <translation>Elérhető - csak olvasható selected repair-system monitor; a rendszergazdai engedély már aktív erre a Boot Bitch ablakra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27900"/>
+        <location filename="../src/MainWindow.cpp" line="27975"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
         <translation>Rendelkezésre álló - csak olvasható selected repair-system inspection; the first root action will request adminisztrator authority.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27886"/>
+        <location filename="../src/MainWindow.cpp" line="27961"/>
         <source>Please re-run this diagnostic after the last repair action.</source>
         <translation>Kérem, futtassa újra ezt a diagnosztikát az utolsó javítás után.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27902"/>
+        <location filename="../src/MainWindow.cpp" line="27977"/>
         <source>Available — protected running host</source>
         <translation>Rendelkezésre álló - védett futtató</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28237"/>
+        <location filename="../src/MainWindow.cpp" line="28312"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
         <translation>%1 jellegű, csak olvasható &apos;%2&apos; diagnosztika indítása itt: %3 (%4).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28248"/>
+        <location filename="../src/MainWindow.cpp" line="28323"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
         <translation>Csak %1 diagnosztikus %2 %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5130"/>
-        <location filename="../src/MainWindow.cpp" line="28250"/>
+        <location filename="../src/MainWindow.cpp" line="28325"/>
         <source>completed</source>
         <translation>befejezve</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5132"/>
-        <location filename="../src/MainWindow.cpp" line="28250"/>
+        <location filename="../src/MainWindow.cpp" line="28325"/>
         <source>failed</source>
         <translation>nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28288"/>
-        <location filename="../src/MainWindow.cpp" line="28374"/>
+        <location filename="../src/MainWindow.cpp" line="28363"/>
+        <location filename="../src/MainWindow.cpp" line="28449"/>
         <source>%1 finished with exit code 0 (success).</source>
         <translation>%1 befejezte kilépési kód 0 (siker).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28303"/>
-        <location filename="../src/MainWindow.cpp" line="28426"/>
+        <location filename="../src/MainWindow.cpp" line="28378"/>
+        <location filename="../src/MainWindow.cpp" line="28501"/>
         <source>Target diagnostic unavailable</source>
         <translation>A céldiagnosztika nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28328"/>
+        <location filename="../src/MainWindow.cpp" line="28403"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
         <translation>A &quot;%1&quot; csak olvasható céldiagnosztika kikapcsolása, mert az aktív javítási cél a kérés lefutása közben megváltozott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28390"/>
-        <location filename="../src/MainWindow.cpp" line="28425"/>
+        <location filename="../src/MainWindow.cpp" line="28465"/>
+        <location filename="../src/MainWindow.cpp" line="28500"/>
         <source>Host diagnostic unavailable</source>
         <translation>A hostdiagnózis nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28927"/>
+        <location filename="../src/MainWindow.cpp" line="29002"/>
         <source>No repair target is ready for diagnostics.</source>
         <translation>Nincs javításra alkalmas célpont.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28930"/>
+        <location filename="../src/MainWindow.cpp" line="29005"/>
         <source>The selected repair target is ready for diagnostics.</source>
         <translation>A kiválasztott javítási cél készen áll a diagnosztikára.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28935"/>
+        <location filename="../src/MainWindow.cpp" line="29010"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>A host diagnosztikához a host karbantartás szükséges. Válassza ki a Host Maintenance-t a védett Running-host kártyán.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28941"/>
+        <location filename="../src/MainWindow.cpp" line="29016"/>
         <source>The running host is not resolved for diagnostics.</source>
         <translation>A futó gazdatest nincs megoldva diagnosztikára.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28944"/>
+        <location filename="../src/MainWindow.cpp" line="29019"/>
         <source>The running host is ready for diagnostics.</source>
         <translation>A műsorvezető készen áll a diagnosztikára.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28959"/>
+        <location filename="../src/MainWindow.cpp" line="29034"/>
         <source>Target diagnostics were invalidated by a repair or target change.</source>
         <translation>A céldiagnosztikát javítással vagy célváltoztatással érvénytelenítették.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28963"/>
+        <location filename="../src/MainWindow.cpp" line="29038"/>
         <source>Target diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>A cél diagnosztikai szakaszokat egy javítási művelet érvénytelenítette, és várja a regenerációt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28967"/>
+        <location filename="../src/MainWindow.cpp" line="29042"/>
         <source>No cached diagnostics belong to the selected target.</source>
         <translation>A kiválasztott célponthoz nem tartozik tárolt diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28971"/>
+        <location filename="../src/MainWindow.cpp" line="29046"/>
         <source>No cached diagnostics exist for the selected target.</source>
         <translation>A kiválasztott cél esetében nincs tárolt diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28978"/>
+        <location filename="../src/MainWindow.cpp" line="29053"/>
         <source>Running-host diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Running-host diagnosztikai szakaszok érvénytelenítették a javítási művelet, és várja a regeneráció.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28982"/>
+        <location filename="../src/MainWindow.cpp" line="29057"/>
         <source>No cached running-host diagnostics exist.</source>
         <translation>Nem létezik tárolt futtató-host diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29039"/>
+        <location filename="../src/MainWindow.cpp" line="29114"/>
         <source>Automatic diagnostics regeneration is disabled in Settings.</source>
         <translation>Automatikus diagnosztika regeneráció kikapcsolva a Beállítások.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29042"/>
+        <location filename="../src/MainWindow.cpp" line="29117"/>
         <source>A diagnostic or repair operation is already in progress.</source>
         <translation>Egy diagnosztikai vagy javítási művelet már folyamatban van.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29059"/>
-        <location filename="../src/MainWindow.cpp" line="32613"/>
-        <location filename="../src/MainWindow.cpp" line="32615"/>
-        <location filename="../src/MainWindow.cpp" line="32767"/>
+        <location filename="../src/MainWindow.cpp" line="29134"/>
+        <location filename="../src/MainWindow.cpp" line="32688"/>
+        <location filename="../src/MainWindow.cpp" line="32690"/>
+        <location filename="../src/MainWindow.cpp" line="32842"/>
         <source>Current-scope diagnostic evidence is fresh.</source>
         <translation>A currentscope diagnosztikai bizonyíték friss.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29085"/>
+        <location filename="../src/MainWindow.cpp" line="29160"/>
         <source>Unknown repair tool: %1.</source>
         <translation>Ismeretlen javítási eszköz: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29089"/>
-        <location filename="../src/MainWindow.cpp" line="29295"/>
-        <location filename="../src/MainWindow.cpp" line="38958"/>
+        <location filename="../src/MainWindow.cpp" line="29164"/>
+        <location filename="../src/MainWindow.cpp" line="29370"/>
+        <location filename="../src/MainWindow.cpp" line="39033"/>
         <source>Select a repair target in Systems first.</source>
         <translation>Válassza ki a javítási cél Systems először.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22513"/>
-        <location filename="../src/MainWindow.cpp" line="22603"/>
-        <location filename="../src/MainWindow.cpp" line="22752"/>
-        <location filename="../src/MainWindow.cpp" line="22818"/>
-        <location filename="../src/MainWindow.cpp" line="29092"/>
-        <location filename="../src/MainWindow.cpp" line="29124"/>
+        <location filename="../src/MainWindow.cpp" line="22543"/>
+        <location filename="../src/MainWindow.cpp" line="22633"/>
+        <location filename="../src/MainWindow.cpp" line="22782"/>
+        <location filename="../src/MainWindow.cpp" line="22848"/>
+        <location filename="../src/MainWindow.cpp" line="29167"/>
+        <location filename="../src/MainWindow.cpp" line="29199"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
         <translation>A diagnosztikai bizonyítékok egy másik célponthoz tartoznak. Futtasd le a kijelölt célpont diagnosztikáját.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26405"/>
+        <location filename="../src/MainWindow.cpp" line="26480"/>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Futtass parancsot a futtató gazdatestre root-ként (sudo nem szükséges). A parancsokat közvetlenül az aktív rendszeren hajtják végre. Ha egy parancs feltesz egy kérdést, megjelenik a kimenet ablakban, és azt a kimenet alatti válaszsorban válaszolod meg; a parancs törlése (vagy üresen hagyása) leállítja. Nem interaktív zászlók, mint az apt-get -y frissítés továbbra is ajánlott felügyelet nélküli futások. A kimenetet ebben az ablakban és az alkalmazás naplójában tartjuk.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27646"/>
+        <location filename="../src/MainWindow.cpp" line="27721"/>
         <source>Install %1 on the running host.</source>
         <translation>Telepítsd a %1-et a futógépre.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27231"/>
+        <location filename="../src/MainWindow.cpp" line="27306"/>
         <source>Install on the running host</source>
         <translation>Telepítse a futó host</translation>
     </message>
@@ -12821,15 +12828,15 @@ Forrás:
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10607"/>
-        <location filename="../src/MainWindow.cpp" line="37842"/>
-        <location filename="../src/MainWindow.cpp" line="39890"/>
+        <location filename="../src/MainWindow.cpp" line="37917"/>
+        <location filename="../src/MainWindow.cpp" line="39965"/>
         <source>Input device repair</source>
         <translation>Bemeneti eszköz javítása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10609"/>
-        <location filename="../src/MainWindow.cpp" line="37852"/>
-        <location filename="../src/MainWindow.cpp" line="39913"/>
+        <location filename="../src/MainWindow.cpp" line="37927"/>
+        <location filename="../src/MainWindow.cpp" line="39988"/>
         <source>Network / connectivity repair</source>
         <translation>Hálózati / összekapcsolási javítás</translation>
     </message>
@@ -12956,43 +12963,43 @@ Forrás:
         <translation>Ez a bejegyzés egy feltételes blokkon belül keletkezik, és nem lehet újra rendelni.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23433"/>
-        <location filename="../src/MainWindow.cpp" line="23453"/>
+        <location filename="../src/MainWindow.cpp" line="23464"/>
+        <location filename="../src/MainWindow.cpp" line="23484"/>
         <source>Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Kézi pillanatfelvétel létrehozása: %1 - a pillanatfelvétel leltár újratöltése a háttérben.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23437"/>
+        <location filename="../src/MainWindow.cpp" line="23468"/>
         <source>The manual snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>A manuális pillanatfelvétel készült; a pillanatfelvétel leltár újratölthető a háttérben.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23471"/>
+        <location filename="../src/MainWindow.cpp" line="23502"/>
         <source>Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Premier készítés kimaradt: %1 - a visszaigazolást elutasították vagy lejárták; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23509"/>
+        <location filename="../src/MainWindow.cpp" line="23540"/>
         <source>Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Premier létrehozása törölve: %1 - a létrehozást a mutáció kezdete után leállították, az érintett gyorsítótárakat érvénytelenítették, és a pillanatfelvétel leltárt újratöltötték.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23518"/>
+        <location filename="../src/MainWindow.cpp" line="23549"/>
         <source>Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Premier készítés törölve: %1 - a teremtés minden változtatás előtt törölve lett; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23531"/>
+        <location filename="../src/MainWindow.cpp" line="23562"/>
         <source>Manual snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Kézi pillanatfelvétel létrehozása sikertelen: %1 - a teremtés nem fejeződött be.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23539"/>
+        <location filename="../src/MainWindow.cpp" line="23570"/>
         <source>The manual snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>A manuális pillanatfelvétel nem készült el. Nézd át a naplót.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23748"/>
+        <location filename="../src/MainWindow.cpp" line="23779"/>
         <source>Snapshot deletion complete: %1
 
 %2</source>
@@ -13001,30 +13008,30 @@ Forrás:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23761"/>
-        <location filename="../src/MainWindow.cpp" line="23818"/>
+        <location filename="../src/MainWindow.cpp" line="23792"/>
+        <location filename="../src/MainWindow.cpp" line="23849"/>
         <source>The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>A fennmaradó pillanatfelvétel nem volt azonosítható az újratöltött leltárban; válasszon egyet a pillanatfelvétel listájába, és válassza a Megválasztott szemlét.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23762"/>
-        <location filename="../src/MainWindow.cpp" line="23819"/>
+        <location filename="../src/MainWindow.cpp" line="23793"/>
+        <location filename="../src/MainWindow.cpp" line="23850"/>
         <source>The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>A fennmaradó pillanatfelvétel automatikus ellenőrzése nem fejeződött be; válasszon egyet a pillanatfelvétel listájába, és válassza a Megválasztott szemlét.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23763"/>
-        <location filename="../src/MainWindow.cpp" line="23820"/>
+        <location filename="../src/MainWindow.cpp" line="23794"/>
+        <location filename="../src/MainWindow.cpp" line="23851"/>
         <source>No snapshots remain in the store; there is no snapshot to inspect.</source>
         <translation>Nincs pillanatfelvétel a boltban, nincs pillanatfelvétel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23778"/>
+        <location filename="../src/MainWindow.cpp" line="23809"/>
         <source>Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Premier törlés: %1 - a visszaigazolást elutasították vagy lejárták; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23802"/>
+        <location filename="../src/MainWindow.cpp" line="23833"/>
         <source>Snapshot deletion partially completed: %1
 
 %2</source>
@@ -13033,69 +13040,69 @@ Forrás:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23840"/>
+        <location filename="../src/MainWindow.cpp" line="23871"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was stopped at your request after the first deletion; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Prevention deléció törölve: %1 - a törlést az első törlés után az Ön kérésére leállították; az érintett cache diagnosztika érvénytelenítve lett, és a pillanatfelvétel leltár újratöltve.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23846"/>
+        <location filename="../src/MainWindow.cpp" line="23877"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was cancelled before any change; nothing was modified.</source>
         <translation>Premier törlés törölve: %1 - a törlést minden módosítás előtt törölték; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23861"/>
+        <location filename="../src/MainWindow.cpp" line="23892"/>
         <source>Snapshot deletion failed: %1 — the deletion did not complete.</source>
         <translation>Premier plán nem sikerült: %1 - a törlés nem fejeződött be.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23876"/>
+        <location filename="../src/MainWindow.cpp" line="23907"/>
         <source>The snapshot deletion did not complete. Review the Logs for the outcome.</source>
         <translation>A pillanatfelvétel törlése nem fejeződött be. Nézd át a naplót.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23888"/>
+        <location filename="../src/MainWindow.cpp" line="23919"/>
         <source>the Num Lock early-boot repair</source>
         <translation>a Num Lock korábban-boot javítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23891"/>
+        <location filename="../src/MainWindow.cpp" line="23922"/>
         <source>the display manager switch</source>
         <translation>a kijelző kezelőjének kapcsolója</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23894"/>
+        <location filename="../src/MainWindow.cpp" line="23925"/>
         <source>the input-device repair</source>
         <translation>az input- eszköz javítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23897"/>
+        <location filename="../src/MainWindow.cpp" line="23928"/>
         <source>the network repair</source>
         <translation>a hálózat javítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23900"/>
+        <location filename="../src/MainWindow.cpp" line="23931"/>
         <source>the kernel repair</source>
         <translation>a kernel javítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23903"/>
+        <location filename="../src/MainWindow.cpp" line="23934"/>
         <source>the firmware boot-entry change</source>
         <translation>a firmware boot- bejegyzés módosítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23906"/>
+        <location filename="../src/MainWindow.cpp" line="23937"/>
         <source>the running-host rollback</source>
         <translation>Running- host roll back</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24382"/>
+        <location filename="../src/MainWindow.cpp" line="24413"/>
         <source>The %1 repair took effect at boot %2; the reboot reminder was cleared.</source>
         <translation>A %1 javítás érvénybe lépett a boot %2-nél; az újraindítási emlékeztető megszűnt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24226"/>
-        <location filename="../src/MainWindow.cpp" line="24504"/>
-        <location filename="../src/MainWindow.cpp" line="24803"/>
+        <location filename="../src/MainWindow.cpp" line="24257"/>
+        <location filename="../src/MainWindow.cpp" line="24535"/>
+        <location filename="../src/MainWindow.cpp" line="24834"/>
         <source>Reboot required for %1: %2</source>
         <translation>A %1-hez szükséges újraindítás: %2</translation>
     </message>
@@ -13286,47 +13293,47 @@ The previous root is kept as the rollback undo point and the boot stack passed r
 Az elõzõ gyökeret a visszafordítási pont és a bakancsköteg a kibékülés után őrzi meg. A támogatott gyökér akkor lép érvénybe, amikor a javítási cél a következő csizma - újraindítja a cél általában, ha készen áll (a helyreállítási host soha nem indul újra).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22270"/>
+        <location filename="../src/MainWindow.cpp" line="22300"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>Tekerés vissza /home a pillanatfelvétel %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22274"/>
+        <location filename="../src/MainWindow.cpp" line="22304"/>
         <source>Home snapshot rollback</source>
         <translation>Otthoni pillanatfelvétel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22278"/>
+        <location filename="../src/MainWindow.cpp" line="22308"/>
         <source>The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>A /home visszavonási terv készül. A terv az alábbiakban jelenik meg: a visszaigazoló pont ebben az ablakban választ kap, mielőtt bármi megváltozna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22291"/>
+        <location filename="../src/MainWindow.cpp" line="22321"/>
         <source>Preparing read-only /home rollback plan for home snapshot %1.</source>
         <translation>Előkészítés - csak /home visszaállítás terv otthoni pillanatfelvétel %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22294"/>
+        <location filename="../src/MainWindow.cpp" line="22324"/>
         <source>Preflight /home rollback %1</source>
         <translation>Preflight /home tekercs %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22305"/>
+        <location filename="../src/MainWindow.cpp" line="22335"/>
         <source>Home snapshot %1 rollback preflight failed; no data was changed.</source>
         <translation>Az otthoni felvétel %1 gurulás Preflight nem sikerült; az adatok nem változtak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22307"/>
+        <location filename="../src/MainWindow.cpp" line="22337"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
         <translation>A /home gurulás nem sikerült a Preflight; az adatok nem változtak. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22309"/>
+        <location filename="../src/MainWindow.cpp" line="22339"/>
         <source>Home rollback preflight failed</source>
         <translation>Az otthoni gurulás nem sikerült.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22309"/>
+        <location filename="../src/MainWindow.cpp" line="22339"/>
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -13335,23 +13342,23 @@ Review the Logs for the outcome.</source>
 Nézd át a naplót.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22314"/>
+        <location filename="../src/MainWindow.cpp" line="22344"/>
         <source>Starting Btrfs /home rollback to home snapshot %1.</source>
         <translation>A Btrfs /home visszaállításának indítása a(z) %1 kezdőkönyvtár-pillanatfelvételre.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22321"/>
+        <location filename="../src/MainWindow.cpp" line="22351"/>
         <source>Roll back /home to snapshot %1</source>
         <translation>Roll vissza /home a pillanatfelvétel %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22356"/>
+        <location filename="../src/MainWindow.cpp" line="22386"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
         <translation>Otthoni fotózás. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22366"/>
-        <location filename="../src/MainWindow.cpp" line="22375"/>
+        <location filename="../src/MainWindow.cpp" line="22396"/>
+        <location filename="../src/MainWindow.cpp" line="22405"/>
         <source>Home snapshot rollback staged</source>
         <translation>Otthoni pillanatfelvétel háttérkép beállított</translation>
     </message>
@@ -13368,7 +13375,7 @@ Az előző /home subvolume-et az otthoni visszafordítási pontként őrzik; a f
 A Snapshots fülről bármikor leállíthatja az otthoni visszafordítást (Törlés).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22375"/>
+        <location filename="../src/MainWindow.cpp" line="22405"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
@@ -13381,127 +13388,127 @@ Az előző /home subvolume lesz a visszafordító pont. A támogatott /home akko
 A Snapshots fülről bármikor leállíthatja az otthoni visszafordítást (Törlés).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22385"/>
+        <location filename="../src/MainWindow.cpp" line="22415"/>
         <source>Home snapshot %1 rollback was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Otthoni pillanatfelvétel a %1 visszafordítását a visszaigazoló pontnál elutasították; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22387"/>
+        <location filename="../src/MainWindow.cpp" line="22417"/>
         <source>Home snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Otthoni pillanatfelvétel tekercs kimaradt - a visszaigazolást elutasították vagy lejárt; nem történt változás. Csukd be az ablakot, hogy folytathassuk.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22405"/>
+        <location filename="../src/MainWindow.cpp" line="22435"/>
         <source>Home snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded.</source>
         <translation>Otthon pillanatfelvétel %1 visszaállítás leállították az Ön kérésére, miután a mutációs szándék beállították; az érintett gyorsítótár diagnosztika érvénytelenítették, és az otthoni pillanatfelvétel leltár újratöltve.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22408"/>
+        <location filename="../src/MainWindow.cpp" line="22438"/>
         <source>Home snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Otthon pillanatfelvétel %1 tekercs törölték, mielőtt bármilyen változás; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22412"/>
+        <location filename="../src/MainWindow.cpp" line="22442"/>
         <source>Home snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>Otthoni pillanatfelvétel törölve. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22414"/>
+        <location filename="../src/MainWindow.cpp" line="22444"/>
         <source>Home snapshot rollback stopped at your request.</source>
         <translation>Otthoni pillanatfelvétel visszaállítás megállt, ha kérte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22415"/>
+        <location filename="../src/MainWindow.cpp" line="22445"/>
         <source>Home snapshot rollback cancelled</source>
         <translation>Otthoni pillanatfelvétel visszavonva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22417"/>
+        <location filename="../src/MainWindow.cpp" line="22447"/>
         <source>The /home rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>A /home visszacsatolást az Ön kérésére leállították a mutáció kezdete után; az érintett gyorsítótáras diagnosztikát érvénytelenítették és automatikusan regenerálódnak. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22418"/>
+        <location filename="../src/MainWindow.cpp" line="22448"/>
         <source>The /home rollback was stopped at your request before any change was made. Nothing was modified; the home snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>A /home visszafordulást az Ön kérésére megállították, mielőtt bármilyen változás történt volna. Semmit sem módosítottak; az otthoni pillanatfelvétel és a tárolt diagnosztika továbbra is érvényes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22440"/>
+        <location filename="../src/MainWindow.cpp" line="22470"/>
         <source>the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>a /home visszaállítás nem fejeződött be; az érintett gyorsítótárakat érvénytelenítették, és az otthoni pillanatfelvétel leltárt újratöltötték. Regenerálja diagnosztika és vizsgálja felül a művelet kimenetét, mielőtt a következő javítás vagy újraindítás.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22441"/>
+        <location filename="../src/MainWindow.cpp" line="22471"/>
         <source>Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.</source>
         <translation>Otthon pillanatfelvétel %1 tekercs nem fejeződött be, mielőtt bármilyen változás; semmi sem változott, és a tárolt bizonyíték érvényes marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22443"/>
+        <location filename="../src/MainWindow.cpp" line="22473"/>
         <source>The home snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Az otthoni pillanatfelvétel nem sikerült. Felülvizsgálni a kimenetet, majd bezárni ezt az ablakot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22445"/>
+        <location filename="../src/MainWindow.cpp" line="22475"/>
         <source>Home snapshot rollback failed</source>
         <translation>Az otthoni pillanatfelvétel nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22445"/>
+        <location filename="../src/MainWindow.cpp" line="22475"/>
         <source>The /home rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved /home subvolume automatically when the post-switch validation fails.</source>
         <translation>A /home visszaállítás nem sikerült. Ne indítsa újra, amíg nem vizsgálja felül a Snapshots kimenetét és naplóit. A segítő megpróbálja a megőrzött /home subvolume-et automatikusan visszaállítani, ha a csere utáni érvényesítés nem sikerül.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22769"/>
-        <location filename="../src/MainWindow.cpp" line="22780"/>
+        <location filename="../src/MainWindow.cpp" line="22799"/>
+        <location filename="../src/MainWindow.cpp" line="22810"/>
         <source>Running-host /home snapshot rollback is unavailable.</source>
         <translation>A Running- host /home pillanatfelvétel nem elérhető.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22770"/>
-        <location filename="../src/MainWindow.cpp" line="22781"/>
+        <location filename="../src/MainWindow.cpp" line="22800"/>
+        <location filename="../src/MainWindow.cpp" line="22811"/>
         <source>/home snapshot rollback is unavailable for the selected target.</source>
         <translation>A /home pillanatfelvétel nem érhető el a kiválasztott célhoz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22773"/>
-        <location filename="../src/MainWindow.cpp" line="22892"/>
+        <location filename="../src/MainWindow.cpp" line="22803"/>
+        <location filename="../src/MainWindow.cpp" line="22922"/>
         <source>Home snapshot rollback has unknown capability evidence.</source>
         <translation>Az otthoni felvételeknek ismeretlen képességeik vannak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22788"/>
+        <location filename="../src/MainWindow.cpp" line="22818"/>
         <source>Running-host /home snapshot rollback is available.</source>
         <translation>A Running- host /home pillanatfelvétel is elérhető.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22789"/>
+        <location filename="../src/MainWindow.cpp" line="22819"/>
         <source>/home snapshot rollback is available for the selected target.</source>
         <translation>/home pillanatfelvétel visszaállítható a kiválasztott cél.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22845"/>
-        <location filename="../src/MainWindow.cpp" line="22880"/>
+        <location filename="../src/MainWindow.cpp" line="22875"/>
+        <location filename="../src/MainWindow.cpp" line="22910"/>
         <source>A manual /home snapshot can be created on the running host after the confirmation.</source>
         <translation>Kézi /home pillanatfelvétel készíthető a futtató gazdatesten a visszaigazolás után.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22846"/>
-        <location filename="../src/MainWindow.cpp" line="22881"/>
+        <location filename="../src/MainWindow.cpp" line="22876"/>
+        <location filename="../src/MainWindow.cpp" line="22911"/>
         <source>A manual /home snapshot can be created on the repair target after the confirmation.</source>
         <translation>Kézi /home pillanatfelvétel készíthető a javítási célon a visszaigazolás után.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22897"/>
+        <location filename="../src/MainWindow.cpp" line="22927"/>
         <source>Running-host /home snapshot creation is unavailable.</source>
         <translation>Running- host /home pillanatfelvétel létrehozása nem elérhető.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22898"/>
+        <location filename="../src/MainWindow.cpp" line="22928"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>A /home pillanatfelvétel nem érhető el a kiválasztott célhoz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23202"/>
+        <location filename="../src/MainWindow.cpp" line="23233"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
@@ -13510,113 +13517,113 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuális újraindításhoz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23339"/>
+        <location filename="../src/MainWindow.cpp" line="23370"/>
         <source>Creating a manual /home snapshot on the running host</source>
         <translation>Kézi /home pillanatfelvétel létrehozása a futtató gazdatestről</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23342"/>
+        <location filename="../src/MainWindow.cpp" line="23373"/>
         <source>Creating a manual /home snapshot on the repair target</source>
         <translation>Létrehozása kézi /home pillanatfelvétel a javítási cél</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23348"/>
+        <location filename="../src/MainWindow.cpp" line="23379"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host %1 (%2 /home).</source>
         <translation>A %1 (%2 /home) futópályán egy egyedi típusú &quot;Boot Bitch kézi otthon pillanatfelvétel&quot; létrehozása.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23353"/>
+        <location filename="../src/MainWindow.cpp" line="23384"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target %1 (%2 /home).</source>
         <translation>Létrehozása egy single- type &quot;Boot Bitch kézi otthon pillanatfelvétel&quot; a javítási cél %1 (%2 /home).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23366"/>
+        <location filename="../src/MainWindow.cpp" line="23397"/>
         <source>Create a manual /home snapshot on the running host</source>
         <translation>Hozzon létre egy kézi /home pillanatképet a futó host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23369"/>
+        <location filename="../src/MainWindow.cpp" line="23400"/>
         <source>Create a manual /home snapshot on the repair target</source>
         <translation>Hozzon létre egy kézi /home pillanatfelvétel a javítási cél</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23431"/>
-        <location filename="../src/MainWindow.cpp" line="23451"/>
+        <location filename="../src/MainWindow.cpp" line="23462"/>
+        <location filename="../src/MainWindow.cpp" line="23482"/>
         <source>Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Kézi /home pillanatfelvétel létrehozva: %1 - a pillanatfelvétel leltár újratöltve a háttérben.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23436"/>
+        <location filename="../src/MainWindow.cpp" line="23467"/>
         <source>The manual /home snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>A kézikönyv /home pillanatfelvétel készült; a pillanatfelvétel leltár újratöltve a háttérben.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23469"/>
+        <location filename="../src/MainWindow.cpp" line="23500"/>
         <source>Home snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Otthoni pillanatfelvétel létrehozása kimaradt: %1 - a visszaigazolást elutasították vagy lejárt; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23474"/>
+        <location filename="../src/MainWindow.cpp" line="23505"/>
         <source>The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>A manuális otthon pillanatfelvétel létrehozása a visszaigazoló pillanatban megszűnt, semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23507"/>
+        <location filename="../src/MainWindow.cpp" line="23538"/>
         <source>Home snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Otthoni pillanatfelvétel létrehozása törölve: %1 - a létrehozást leállították az Ön kérésére, miután a mutáció kezdődött; az érintett gyorsítótár diagnosztika érvénytelenítették, és a pillanatfelvétel leltár újratöltve.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23516"/>
+        <location filename="../src/MainWindow.cpp" line="23547"/>
         <source>Home snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Otthoni pillanatfelvétel létrehozása törölve: %1 - a teremtés törölték, mielőtt bármilyen változás; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23530"/>
+        <location filename="../src/MainWindow.cpp" line="23561"/>
         <source>Manual /home snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Kézi /home pillanatfelvétel létrehozása sikertelen: %1 - a teremtés nem fejeződött be.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23533"/>
+        <location filename="../src/MainWindow.cpp" line="23564"/>
         <source>The manual /home snapshot creation failed.</source>
         <translation>A kézikönyv /home pillanatfelvétel létrehozása nem sikerült.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23538"/>
+        <location filename="../src/MainWindow.cpp" line="23569"/>
         <source>The manual /home snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>A kézikönyv /home pillanatfelvétel létrehozása nem készült el. Nézd át a naplót.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23644"/>
+        <location filename="../src/MainWindow.cpp" line="23675"/>
         <source>Deleting running-host /home snapshots</source>
         <translation>A Running- host törlése /home pillanatképek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23647"/>
+        <location filename="../src/MainWindow.cpp" line="23678"/>
         <source>Deleting /home snapshots</source>
         <translation>A /home pillanatképek törlése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23660"/>
+        <location filename="../src/MainWindow.cpp" line="23691"/>
         <source>Deleting %1 running-host /home Btrfs snapshot(s): %2.</source>
         <translation>Törlés %1 Running- host /home btrfs pillanatfelvétel (ok): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23665"/>
+        <location filename="../src/MainWindow.cpp" line="23696"/>
         <source>Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>Törlés %1 /home btrfs pillanatfelvétel (ek) a javítási cél: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23672"/>
+        <location filename="../src/MainWindow.cpp" line="23703"/>
         <source>Delete running-host /home Btrfs snapshots</source>
         <translation>A Running- host törlése /home btrfs pillanatképek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23675"/>
+        <location filename="../src/MainWindow.cpp" line="23706"/>
         <source>Delete /home Btrfs snapshots</source>
         <translation>Törlés /home btrfs pillanatképek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23747"/>
+        <location filename="../src/MainWindow.cpp" line="23778"/>
         <source>Home snapshot deletion complete: %1
 
 %2</source>
@@ -13625,22 +13632,22 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23752"/>
+        <location filename="../src/MainWindow.cpp" line="23783"/>
         <source>The /home snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>A /home pillanatfelvétel törlése befejeződött (%1); a pillanatfelvétel leltár újratöltődik a háttérben.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23777"/>
+        <location filename="../src/MainWindow.cpp" line="23808"/>
         <source>Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Otthoni pillanatfelvétel törlés kimaradt: %1 - a visszaigazolást elutasították vagy lejárt; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23780"/>
+        <location filename="../src/MainWindow.cpp" line="23811"/>
         <source>The /home snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>A /home pillanatfelvétel törlését a visszaigazoló pontnál elutasították, semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23801"/>
+        <location filename="../src/MainWindow.cpp" line="23832"/>
         <source>Home snapshot deletion partially completed: %1
 
 %2</source>
@@ -13649,22 +13656,22 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23808"/>
+        <location filename="../src/MainWindow.cpp" line="23839"/>
         <source>The /home snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>A /home pillanatfelvétel törlése részben befejeződött: %1. Tekintse át a perid eredményeket a Snapshots részletek pane és Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23909"/>
+        <location filename="../src/MainWindow.cpp" line="23940"/>
         <source>the /home snapshot rollback</source>
         <translation>a /home pillanatfelvétel visszaállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24469"/>
+        <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>the rolled-back snapshot</source>
         <translation>visszagörgetett pillanatkép</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24471"/>
+        <location filename="../src/MainWindow.cpp" line="24502"/>
         <source>Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.</source>
         <translation>Újraindítás szükséges — a futó host a következő újraindítás után indítja el a(z) %1 elemet. Az aktuális gyökér @rollback-before-* visszavonási pontként marad meg.</translation>
     </message>
@@ -13673,17 +13680,17 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
         <translation type="vanished">Snapshot-visszaállítás a /home számára előkészítve — a visszaállított /home Snapshot a következő újraindításkor lép érvénybe. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24547"/>
+        <location filename="../src/MainWindow.cpp" line="24578"/>
         <source>Reboots the running host after a separate confirmation; all users are signed out.</source>
         <translation>Külön megerősítés után újraindítja a futó gazdagépet; minden felhasználó ki lesz jelentkeztetve.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24548"/>
+        <location filename="../src/MainWindow.cpp" line="24579"/>
         <source>Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.</source>
         <translation>Elrejti az újraindítási emlékeztetőt, amíg újra be nem lép a host-karbantartásba; az előkészített javítások érvényben maradnak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24549"/>
+        <location filename="../src/MainWindow.cpp" line="24580"/>
         <source>Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.</source>
         <translation>Az ablakon belüli megerősítés után visszavonja a futó gazdagép függőben lévő visszaállításának előkészítését; a visszaállítás előtti megőrzött gyökér áll vissza alapértelmezett gyökérként.</translation>
     </message>
@@ -13696,7 +13703,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
         <translation type="vanished">Snapshot-visszaállítás a /home számára előkészítve — a javítási cél a home Snapshotot %1 /home-ként indítja el a következő indításkor. Az előző /home subvolume időbélyegzett visszavonási pontként marad meg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24808"/>
+        <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.
 
 The following repairs are pending:
@@ -13711,32 +13718,32 @@ A következő javítások vannak folyamatban:
 A házigazda csak ezután a külön megerősítés után indul újra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24869"/>
+        <location filename="../src/MainWindow.cpp" line="24900"/>
         <source>Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.</source>
         <translation>A Running- host újraindítása nem volt ütemezve; a folyamatban lévő javítások és azok emlékeztetése érvényben marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24875"/>
+        <location filename="../src/MainWindow.cpp" line="24906"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
         <translation>A futó host nem ütemezte újra. A folyamatban lévő javítások és emlékeztetőik érvényben maradnak. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24929"/>
+        <location filename="../src/MainWindow.cpp" line="24989"/>
         <source>Cancelling the staged running-host rollback</source>
         <translation>Lemondani a beállított futás- host visszaszámlálást</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24931"/>
+        <location filename="../src/MainWindow.cpp" line="24991"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>A beállított rounning-host visszaállítás nem rendezendő: a megőrzött pre- rollback root az alapértelmezett root és a boot stack újra egyeztethető.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24950"/>
+        <location filename="../src/MainWindow.cpp" line="25010"/>
         <source>Cancel the staged running-host rollback</source>
         <translation>A beállított futás- host visszaállítás törlése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25004"/>
+        <location filename="../src/MainWindow.cpp" line="25064"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
         <translation>A beállított rounning-host visszaállítás nem volt beállított: a tartósított pre- rollback root ismét az alapértelmezett gyökér, az újraindítási emlékeztető törölve volt, és a pillanatfelvétel leltár újratöltve.</translation>
     </message>
@@ -13745,8 +13752,10 @@ A házigazda csak ezután a külön megerősítés után indul újra.</translati
         <translation type="vanished">Staged Running- host visszaállítás törölve, a következő újraindítás kezdődik az eredeti gyökér.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25007"/>
-        <location filename="../src/MainWindow.cpp" line="25191"/>
+        <location filename="../src/MainWindow.cpp" line="25067"/>
+        <location filename="../src/MainWindow.cpp" line="25251"/>
+        <location filename="../src/MainWindow.cpp" line="25444"/>
+        <location filename="../src/MainWindow.cpp" line="25527"/>
         <source>Staged rollback cancelled</source>
         <translation>Staged rollback törölve</translation>
     </message>
@@ -13759,44 +13768,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
 A tartósított pre- rollback gyökeret visszaállították, mivel az alapértelmezett gyökér és a boot stack átment a megbékélésen; a következő újraindítás az ORIGERAL gyökeret indítja. A beállított pillanatfelvétel a lemezen időbélyegző néven marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25038"/>
+        <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>A rounning-host visszaszámlálás törölve volt a visszaigazolás azonnali; a beállított visszaállítás érvényben marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25057"/>
-        <location filename="../src/MainWindow.cpp" line="25242"/>
+        <location filename="../src/MainWindow.cpp" line="25117"/>
+        <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>No staged rollback detected</source>
         <translation>Nincs beállított visszaút észlelve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25076"/>
+        <location filename="../src/MainWindow.cpp" line="25136"/>
         <source>The running-host rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>A rounning-host visszaállítás törölve volt az Ön kérésére, miután a mutáció kezdődött; a pillanatfelvétel leltár újratöltve.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25079"/>
+        <location filename="../src/MainWindow.cpp" line="25139"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>A rounning-host visszaszámlálás törölve volt az Ön kérésére, mielőtt bármilyen változás; a beállított visszaállítás érvényben marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25082"/>
+        <location filename="../src/MainWindow.cpp" line="25142"/>
         <source>Running-host rollback cancel stopped at your request.</source>
         <translation>A Running- host visszaszámlálás leállítása az Ön kérésére.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25098"/>
+        <location filename="../src/MainWindow.cpp" line="25158"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
         <translation>A beállított rounning-host tekercs nem lehetett törölni; a pillanatfelvétel leltár újratöltve. A művelet kimenetének felülvizsgálata a következő javítás vagy újraindítás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25100"/>
-        <location filename="../src/MainWindow.cpp" line="25285"/>
+        <location filename="../src/MainWindow.cpp" line="25160"/>
+        <location filename="../src/MainWindow.cpp" line="25345"/>
         <source>Rollback cancel failed</source>
         <translation>A Rollback törlése sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25102"/>
+        <location filename="../src/MainWindow.cpp" line="25162"/>
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13805,37 +13814,37 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 A helper output HOST _ ROLLBACK _ CANCEL _ RESION és bármilyen kritikus vonalak szó szerint.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25103"/>
+        <location filename="../src/MainWindow.cpp" line="25163"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>A beállított futást nem lehetett lemondani. A segéd jelenti, hogy a beállított gyökeret automatikusan újra előléptették; a beállított visszaállítás érvényben marad. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25123"/>
+        <location filename="../src/MainWindow.cpp" line="25183"/>
         <source>Cancelling the staged target rollback</source>
         <translation>Lemondani a beállított célpontot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25125"/>
+        <location filename="../src/MainWindow.cpp" line="25185"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>A beállított helyreállítási cél visszaforgatását nem kell megrendezni: a megőrzött pre- rollback root az alapértelmezett root és a boot stack újra össze van egyeztetve.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25144"/>
+        <location filename="../src/MainWindow.cpp" line="25204"/>
         <source>Cancel the staged target rollback</source>
         <translation>Törölje a beállított célpontot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25188"/>
+        <location filename="../src/MainWindow.cpp" line="25248"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
         <translation>A beállított javítás-cél visszaállítás nem volt beállított: a megőrzött pre- roll root az alapértelmezett gyökér újra és a pillanatfelvétel leltár újratöltve.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25190"/>
+        <location filename="../src/MainWindow.cpp" line="25250"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
         <translation>A beállított célpont visszavonult, a célpont a következő indításkor indítja el az eredeti gyökeret.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25192"/>
+        <location filename="../src/MainWindow.cpp" line="25252"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -13844,17 +13853,17 @@ The preserved pre-rollback root was restored as the default root and its boot st
 A tartósított pre- rollback gyökér visszaállt, mint az alapértelmezett gyökér és a boot stack átment megbékélés; a javítási cél indul az ORIGENERAL gyökér a következő alkalommal csizma. A beállított pillanatfelvétel a lemezen időbélyegző néven marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25212"/>
+        <location filename="../src/MainWindow.cpp" line="25272"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
         <translation>A beállított javítás-cél visszaállítás már meg nem történt: a restaurált eredeti gyökér a btrfs alapértelmezett gyökér újra. Semmi sem változott, és az állott díszes zászlót törölték.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25214"/>
+        <location filename="../src/MainWindow.cpp" line="25274"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
         <translation>A beállított cél már nincs megállítva, az állott zászlót törölték.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25216"/>
+        <location filename="../src/MainWindow.cpp" line="25276"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
@@ -13863,17 +13872,17 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
 Semmi sem függött, és semmi sem változott. Az állott transzparenst törölték.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25225"/>
+        <location filename="../src/MainWindow.cpp" line="25285"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>A helyreállító-cél visszaállítás törlését a visszaigazoló pillanatban elutasították; a beállított visszaállítás érvényben marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25240"/>
+        <location filename="../src/MainWindow.cpp" line="25300"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
         <translation>A segítő nem talált megoldható beállított beállított javítóműhely-cél visszaállítás; az állott beállított banner törölték. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25243"/>
+        <location filename="../src/MainWindow.cpp" line="25303"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
@@ -13882,27 +13891,27 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 Semmi sem változott, és az állott díszes zászlót kitörölték. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25261"/>
+        <location filename="../src/MainWindow.cpp" line="25321"/>
         <source>The repair-target rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>A helyreállító-cél visszaállítás törölve volt, miután a mutáció kezdődött; a pillanatfelvétel leltár újratöltve.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25264"/>
+        <location filename="../src/MainWindow.cpp" line="25324"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>A javítás-cél visszaállítás törölve az Ön kérésére, mielőtt bármilyen változás; A beállított visszaállítás érvényben marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25267"/>
+        <location filename="../src/MainWindow.cpp" line="25327"/>
         <source>Target rollback cancel stopped at your request.</source>
         <translation>A célpont visszavonása az Ön kérésére leállt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25283"/>
+        <location filename="../src/MainWindow.cpp" line="25343"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
         <translation>A beállított javítóműhely-visszaállítás nem törölhető; a pillanatfelvétel leltárt újratöltötték. A következő javítás előtt nézd át a művelet kimenetét.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25287"/>
+        <location filename="../src/MainWindow.cpp" line="25347"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13911,32 +13920,32 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
 A segéd kimenete szó szerint hordozza a ROLLBACK _ CANCEL _ RESION-t és minden kritikus vonalat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25288"/>
+        <location filename="../src/MainWindow.cpp" line="25348"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>A beállított javításokat nem lehetett törölni. A segéd jelenti, hogy a beállított gyökeret automatikusan újra előléptették; a beállított visszaállítás érvényben marad. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25334"/>
+        <location filename="../src/MainWindow.cpp" line="25394"/>
         <source>Cancelling the staged running-host /home rollback</source>
         <translation>A beállított Running- host törlése /home visszaállítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25336"/>
+        <location filename="../src/MainWindow.cpp" line="25396"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>Kérjük a beállított Running- host /home visszafordítást, hogy ne kerüljön megrendezésre: a megőrzött pre- rollback home subvolume visszatér /home-ként.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25345"/>
+        <location filename="../src/MainWindow.cpp" line="25405"/>
         <source>Cancel the staged running-host /home rollback</source>
         <translation>A beállított Running- host /home visszaállítás törlése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25384"/>
+        <location filename="../src/MainWindow.cpp" line="25452"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>A beállított /home-es rounting-host-host-ot már nem rendezték meg; semmi sem változott, és a beállított emlékeztetőt tisztázták.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25389"/>
+        <location filename="../src/MainWindow.cpp" line="25457"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>A beállított /home Running- host-ot a visszaigazolás pillanatában elutasították; a beállítás érvényben marad.</translation>
     </message>
@@ -13945,43 +13954,43 @@ A segéd kimenete szó szerint hordozza a ROLLBACK _ CANCEL _ RESION-t és minde
         <translation type="vanished">A /home-es Running- host nem került elő, semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25407"/>
+        <location filename="../src/MainWindow.cpp" line="25475"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>A beállított Running- host /home visszaállítás nem törölhető; felülvizsgálni a művelet kimenetét a következő javítás vagy újraindítás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25413"/>
-        <location filename="../src/MainWindow.cpp" line="25488"/>
+        <location filename="../src/MainWindow.cpp" line="25481"/>
+        <location filename="../src/MainWindow.cpp" line="25563"/>
         <source>Home rollback cancel failed</source>
         <translation>Az otthoni visszaállítás elmarad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25414"/>
+        <location filename="../src/MainWindow.cpp" line="25482"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
         <translation>A beállított /home-es rounning-host-ot nem lehetett lemondani. Tekintse át a Snapshots output és Logs; a segítő megpróbálja újra-reklámozni a beállított /home állapot automatikusan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25424"/>
+        <location filename="../src/MainWindow.cpp" line="25492"/>
         <source>Cancelling the staged target /home rollback</source>
         <translation>A beállított cél törlése /home visszaállítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25426"/>
+        <location filename="../src/MainWindow.cpp" line="25494"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>A /home beállított javítóműhely visszaállítását nem kell megrendezni: a megőrzött prefekt otthon subvolume /home-ként tér vissza.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25435"/>
+        <location filename="../src/MainWindow.cpp" line="25503"/>
         <source>Cancel the staged repair-target /home rollback</source>
         <translation>Törölje a beállított javítási cél /home visszaállítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25460"/>
+        <location filename="../src/MainWindow.cpp" line="25535"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>A beállított helyreállítási cél a /home tekercs már nem volt beállított; semmi sem változott, és a beállított emlékeztető tisztázódott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25465"/>
+        <location filename="../src/MainWindow.cpp" line="25540"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>A beállított helyreállítási cél /home visszaállítás közben a visszaigazoló azonnali; a beállítás érvényben marad.</translation>
     </message>
@@ -13990,12 +13999,12 @@ A segéd kimenete szó szerint hordozza a ROLLBACK _ CANCEL _ RESION-t és minde
         <translation type="vanished">A /home-es célpontot nem találták meg, semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25481"/>
+        <location filename="../src/MainWindow.cpp" line="25556"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>A beállított javítási cél /home visszaállítás nem lehetett törölni; felül kell vizsgálni a művelet kimenetét a következő javítás vagy újraindítás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25490"/>
+        <location filename="../src/MainWindow.cpp" line="25565"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -14004,937 +14013,937 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 A helper output hordozza HOME _ ROLLBACK _ CANCEL _ RESION és minden kritikus vonalak szó szerint.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25491"/>
+        <location filename="../src/MainWindow.cpp" line="25566"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>A /home beállított javítóművét nem lehetett törölni. A segéd jelenti, hogy a beállított /home állapotot automatikusan újra előléptették, a beállított hátraszaltó továbbra is érvényben van. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25738"/>
+        <location filename="../src/MainWindow.cpp" line="25813"/>
         <source>Browse the repaired system&apos;s folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.</source>
         <translation>Böngéssze a javított rendszer mappáit ideiglenes, csak olvasható csatlakoztatásokon keresztül. A böngészés nem ír semmit, és minden másolat újra ellenőrzi a kiválasztott útvonalat az írás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25754"/>
+        <location filename="../src/MainWindow.cpp" line="25829"/>
         <source>Open a read-only folder view; the mount is released when the browser closes.</source>
         <translation>Nyisson meg egy csak olvasható mappanézetet; a csatlakoztatás megszűnik, amikor a böngésző bezárul.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25850"/>
+        <location filename="../src/MainWindow.cpp" line="25925"/>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
         <translation>A kiválasztott javítófájlrendszer a teljes böngészési munkamenet alatt csak olvasható módon van csatlakoztatva. A csatlakoztatás megszűnik, amikor a böngésző bezárul; a host fájlrendszert soha nem használják mappafaként.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26651"/>
+        <location filename="../src/MainWindow.cpp" line="26726"/>
         <source>[exit %1 — declined; nothing was changed]</source>
         <translation>[%1 kijárat - elutasítva; semmi sem változott]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26652"/>
+        <location filename="../src/MainWindow.cpp" line="26727"/>
         <source>[exit %1 — failed; nothing was changed]</source>
         <translation>[%1 kijárat - nem sikerült; semmi sem változott]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26654"/>
+        <location filename="../src/MainWindow.cpp" line="26729"/>
         <source>[declined; nothing was changed]</source>
         <translation>[elutasítva; semmi sem változott]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26655"/>
+        <location filename="../src/MainWindow.cpp" line="26730"/>
         <source>[failed; nothing was changed]</source>
         <translation>[nem sikerült; semmi sem változott]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26678"/>
+        <location filename="../src/MainWindow.cpp" line="26753"/>
         <source>%1 command was declined at an interactive prompt; nothing was changed: %2</source>
         <translation>A %1 parancsot egy interaktív ugrással elutasították; semmi sem változott: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27126"/>
+        <location filename="../src/MainWindow.cpp" line="27201"/>
         <source>Target capability evidence refreshed from the cached target diagnostics.</source>
         <translation>A célrendszer képességeinek bizonyítékai frissültek a gyorsítótárazott célrendszer-diagnosztikák alapján.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27232"/>
+        <location filename="../src/MainWindow.cpp" line="27307"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
         <translation>A &quot;%1&quot; csomagot telepítse a futó gazdatestre az őrzött csomagon keresztül? Ez módosítja a futó host és érvényteleníti a tárcsa futtatás-host diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27248"/>
+        <location filename="../src/MainWindow.cpp" line="27323"/>
         <source>Install %1 on the running host</source>
         <translation>A %1 telepítése a futópályára</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27464"/>
-        <location filename="../src/MainWindow.cpp" line="27506"/>
+        <location filename="../src/MainWindow.cpp" line="27539"/>
+        <location filename="../src/MainWindow.cpp" line="27581"/>
         <source>Enable /home snapshot configuration</source>
         <translation>A /home pillanatfelvétel beállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27468"/>
+        <location filename="../src/MainWindow.cpp" line="27543"/>
         <source>Enable /home snapshot configuration on the running host</source>
         <translation>A /home pillanatfelvétel beállításainak engedélyezése a futópályán</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27479"/>
-        <location filename="../src/MainWindow.cpp" line="27490"/>
-        <location filename="../src/MainWindow.cpp" line="27521"/>
-        <location filename="../src/MainWindow.cpp" line="27532"/>
+        <location filename="../src/MainWindow.cpp" line="27554"/>
+        <location filename="../src/MainWindow.cpp" line="27565"/>
+        <location filename="../src/MainWindow.cpp" line="27596"/>
+        <location filename="../src/MainWindow.cpp" line="27607"/>
         <source>Enable /home snapshot configuration output
 %1</source>
         <translation>A /home pillanatfelvétel beállításának engedélyezése
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27481"/>
-        <location filename="../src/MainWindow.cpp" line="27523"/>
+        <location filename="../src/MainWindow.cpp" line="27556"/>
+        <location filename="../src/MainWindow.cpp" line="27598"/>
         <source>Enable /home snapshot configuration failed</source>
         <translation>A /home pillanatfelvétel beállítása sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27482"/>
-        <location filename="../src/MainWindow.cpp" line="27524"/>
+        <location filename="../src/MainWindow.cpp" line="27557"/>
+        <location filename="../src/MainWindow.cpp" line="27599"/>
         <source>The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Az őrzött /home pillanatfelvétel létrehozása nem sikerült. Nézd át az elfogott segítő kimenetet a Logs-ban.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27510"/>
+        <location filename="../src/MainWindow.cpp" line="27585"/>
         <source>Enable /home snapshot configuration for the repair target</source>
         <translation>A /home pillanatfelvétel beállítása a javítási célhoz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27558"/>
+        <location filename="../src/MainWindow.cpp" line="27633"/>
         <source>The /home snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>A /home pillanatfelvétel konfigurációját elutasították; a futó gazdatesten semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27559"/>
+        <location filename="../src/MainWindow.cpp" line="27634"/>
         <source>The /home snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>A /home pillanatfelvétel konfigurációját elutasították; a javítási cél nem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27565"/>
+        <location filename="../src/MainWindow.cpp" line="27640"/>
         <source>The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>A snapper /home konfiguráció már létezik a futó gazdatesten; nem történt változás. A képességbizonyítékot átvizsgálják, így a Boot képességsor a jelenlegi állapotot tükrözi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27566"/>
+        <location filename="../src/MainWindow.cpp" line="27641"/>
         <source>The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>A snapper /home konfiguráció már létezik a javítási cél, nem történt változás. A képességbizonyítékot átvizsgálják, így a Boot képességsor a jelenlegi állapotot tükrözi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27611"/>
+        <location filename="../src/MainWindow.cpp" line="27686"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.</source>
         <translation>Hozza létre a kezdeti Snapper pillanatfelvétel konfiguráció és az első pillanatfelvétel a kiválasztott javítási cél.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27612"/>
+        <location filename="../src/MainWindow.cpp" line="27687"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot on the running host.</source>
         <translation>Készítse el a kezdeti Snapper pillanatfelvétel konfiguráció és az első pillanatfelvétel a futó host.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27619"/>
+        <location filename="../src/MainWindow.cpp" line="27694"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.</source>
         <translation>Hozza létre a kezdeti snapper /home pillanatfelvétel konfiguráció, a bolt (kívül /home) és az első pillanatfelvétel a kiválasztott javítási cél.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27620"/>
+        <location filename="../src/MainWindow.cpp" line="27695"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host.</source>
         <translation>Hozza létre a kezdeti snapper /home pillanatfelvétel konfiguráció, a bolt (kívül /home) és az első pillanatfelvétel a futó host.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27626"/>
+        <location filename="../src/MainWindow.cpp" line="27701"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Telepítse a hiányzó Snapper előfeltételek a javítási cél, majd hozzon létre a kezdeti pillanatfelvétel konfiguráció és az első pillanatfelvétel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27627"/>
+        <location filename="../src/MainWindow.cpp" line="27702"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Telepítse a hiányzó Snapper előfeltételeit a futó host, majd hozzon létre a kezdeti pillanatfelvétel konfiguráció és az első pillanatfelvétel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27633"/>
+        <location filename="../src/MainWindow.cpp" line="27708"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Telepítse a hiányzó snapper előfeltételeket a javítási cél, majd hozzon létre a kezdeti /home pillanatfelvétel konfiguráció, a bolt (kívül /home) és az első pillanatfelvétel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27634"/>
+        <location filename="../src/MainWindow.cpp" line="27709"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Telepítse a hiányzó snapper előfeltételeket a futó gazdatestre, majd hozza létre a kezdeti /home pillanatfelvétel konfigurációt, a boltot (a /home-en kívül) és az első pillanatképet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27639"/>
+        <location filename="../src/MainWindow.cpp" line="27714"/>
         <source>Install %1 on the running host (the recovery environment that runs the filesystem check tools).</source>
         <translation>Telepítsd a %1-et a futó gazdatestre (a helyreállítási környezet, amely a fájlrendszer ellenőrző eszközeit futtatja).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27918"/>
+        <location filename="../src/MainWindow.cpp" line="27993"/>
         <source>Run diagnostic — %1</source>
         <translation>Futtatás diagnosztika - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28234"/>
-        <location filename="../src/MainWindow.cpp" line="28246"/>
+        <location filename="../src/MainWindow.cpp" line="28309"/>
+        <location filename="../src/MainWindow.cpp" line="28321"/>
         <source>target</source>
         <translation>cél</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28875"/>
-        <location filename="../src/MainWindow.cpp" line="30564"/>
-        <location filename="../src/MainWindow.cpp" line="30852"/>
+        <location filename="../src/MainWindow.cpp" line="28950"/>
+        <location filename="../src/MainWindow.cpp" line="30639"/>
+        <location filename="../src/MainWindow.cpp" line="30927"/>
         <source>Display walk-through: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Megjelenítés: az érintett diagnosztikai szakaszok regenerálódtak (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28879"/>
-        <location filename="../src/MainWindow.cpp" line="30566"/>
-        <location filename="../src/MainWindow.cpp" line="30854"/>
+        <location filename="../src/MainWindow.cpp" line="28954"/>
+        <location filename="../src/MainWindow.cpp" line="30641"/>
+        <location filename="../src/MainWindow.cpp" line="30929"/>
         <source>Interactive repair session: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Interaktív javítás: az érintett diagnosztikai szakaszok regenerálódtak (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29100"/>
+        <location filename="../src/MainWindow.cpp" line="29175"/>
         <source>Target state changed after the last diagnostic or repair action. Please regenerate diagnostics before starting another repair.</source>
         <translation>A célpont állapota megváltozott az utolsó diagnosztikai vagy javítási művelet után. Kérem, újítsa fel a diagnózist, mielőtt újabb javítást kezd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29104"/>
-        <location filename="../src/MainWindow.cpp" line="29143"/>
+        <location filename="../src/MainWindow.cpp" line="29179"/>
+        <location filename="../src/MainWindow.cpp" line="29218"/>
         <source>Repair tool %1 is available in the selected scope&apos;s cached diagnostics.</source>
         <translation>Javító eszköz %1 elérhető a kiválasztott távcső tárca diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29195"/>
+        <location filename="../src/MainWindow.cpp" line="29270"/>
         <source>Unrecognised running-host default-entry capability evidence: %1. Run running-host diagnostics again, and update Boot Bitch if the helper format changed.</source>
         <translation>Ismeretlen futás-host default-belépési képesség bizonyíték: %1. Futtatás-host diagnosztika újra, és frissítse Boot Bitch, ha a helper formátum megváltozott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29201"/>
+        <location filename="../src/MainWindow.cpp" line="29276"/>
         <source>The running host&apos;s verified default boot entry can be restored or promoted.</source>
         <translation>A futó host hitelesített alapértelmezett boot bejegyzését vissza lehet állítani vagy elő lehet mozdítani.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29207"/>
+        <location filename="../src/MainWindow.cpp" line="29282"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
         <translation>A gyorsítótár-host diagnosztika nem határozza meg, hogy a host alapértelmezett bejegyzés visszaállítható-e. Regenerálja Running-host diagnosztika host karbantartás, és frissítse Boot Bitch, ha a helper formátum megváltozott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29208"/>
+        <location filename="../src/MainWindow.cpp" line="29283"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
         <translation>Nincs futási-host default-betáplálási képességre utaló bizonyíték. Futtatás csak futtatás-host diagnosztika Host Maintenance használata előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29253"/>
+        <location filename="../src/MainWindow.cpp" line="29328"/>
         <source>A background refresh that follows the completed diagnostics is still finishing; this repair unlocks automatically in a moment.</source>
         <translation>A befejezett diagnosztikát követő háttér-felfrissülés még mindig befejeződik; a javítás egy pillanat alatt automatikusan megnyílik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29267"/>
-        <location filename="../src/MainWindow.cpp" line="38032"/>
+        <location filename="../src/MainWindow.cpp" line="29342"/>
+        <location filename="../src/MainWindow.cpp" line="38107"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>A diagnosztikai futtatás még folyamatban van ezen a területen; ez a javítás automatikusan kinyílik, ha a futtatás befejeződik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29287"/>
+        <location filename="../src/MainWindow.cpp" line="29362"/>
         <source>Run the %1 diagnostic for the protected running host before starting this maintenance action.</source>
         <translation>Futtassa le a %1 diagnosztikát a védett futtató gazdatestre, mielőtt elkezdené a karbantartási műveletet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29290"/>
+        <location filename="../src/MainWindow.cpp" line="29365"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
         <translation>A szükséges readning-host diagnosztikát ehhez a karbantartási művelethez tárolja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29299"/>
+        <location filename="../src/MainWindow.cpp" line="29374"/>
         <source>Run the selected target diagnostic before starting this repair.</source>
         <translation>Futtasd le a kijelölt céldiagnosztikát a javítás megkezdése előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29310"/>
+        <location filename="../src/MainWindow.cpp" line="29385"/>
         <source>Target state changed after the last diagnostic or repair action. Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>A célpont állapota megváltozott az utolsó diagnosztikai vagy javítási művelet után. Futtasd le a %1 diagnosztikát, mielőtt elkezded a javítást.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29311"/>
+        <location filename="../src/MainWindow.cpp" line="29386"/>
         <source>Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Futtasd le a %1 diagnosztikát, mielőtt elkezded a javítást.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29314"/>
+        <location filename="../src/MainWindow.cpp" line="29389"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
         <translation>A szükséges, csak olvasható diagnosztikai bizonyíték tárolja ezt a javítási eszközt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30045"/>
+        <location filename="../src/MainWindow.cpp" line="30120"/>
         <source>package metadata refreshed — changes were applied</source>
         <translation>csomagmetaadatok frissítése - változtatások történtek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30046"/>
+        <location filename="../src/MainWindow.cpp" line="30121"/>
         <source>package metadata already current — no changes</source>
         <translation>csomagmetaadatok - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30047"/>
+        <location filename="../src/MainWindow.cpp" line="30122"/>
         <source>package metadata refresh failed</source>
         <translation>csomagmetaadatok frissítése sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30048"/>
+        <location filename="../src/MainWindow.cpp" line="30123"/>
         <source>package metadata refresh not checked</source>
         <translation>csomagmetaadatok frissítése nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30049"/>
+        <location filename="../src/MainWindow.cpp" line="30124"/>
         <source>package metadata refresh did not run</source>
         <translation>csomagmetaadatok nem futottak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30051"/>
+        <location filename="../src/MainWindow.cpp" line="30126"/>
         <source>package configuration completed — changes were applied</source>
         <translation>csomagkonfiguráció befejezve - változtatások történtek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30052"/>
+        <location filename="../src/MainWindow.cpp" line="30127"/>
         <source>nothing to configure</source>
         <translation>nincs mit beállítani</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30053"/>
+        <location filename="../src/MainWindow.cpp" line="30128"/>
         <source>package configuration failed</source>
         <translation>@ info: whatsthis</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30054"/>
+        <location filename="../src/MainWindow.cpp" line="30129"/>
         <source>package configuration not checked</source>
         <translation>a csomag konfigurációját nem ellenőrizték</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30055"/>
+        <location filename="../src/MainWindow.cpp" line="30130"/>
         <source>package configuration did not run</source>
         <translation>a csomag konfigurációja nem futott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30057"/>
+        <location filename="../src/MainWindow.cpp" line="30132"/>
         <source>broken dependencies repaired — changes were applied</source>
         <translation>javított törésfüggések - változásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30058"/>
+        <location filename="../src/MainWindow.cpp" line="30133"/>
         <source>no broken dependencies</source>
         <translation>nincs megtört függőség</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30059"/>
+        <location filename="../src/MainWindow.cpp" line="30134"/>
         <source>broken dependency repair failed</source>
         <translation>a hibás függőségi javítás sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30060"/>
+        <location filename="../src/MainWindow.cpp" line="30135"/>
         <source>broken dependency repair not checked</source>
         <translation>a hibás függőségi javítás nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30061"/>
+        <location filename="../src/MainWindow.cpp" line="30136"/>
         <source>broken dependency repair did not run</source>
         <translation>a hibás függőségi javítás nem ment végbe</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30063"/>
+        <location filename="../src/MainWindow.cpp" line="30138"/>
         <source>packages upgraded — changes were applied</source>
         <translation>korszerűsített csomagok - változtatásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30064"/>
+        <location filename="../src/MainWindow.cpp" line="30139"/>
         <source>no packages to upgrade</source>
         <translation>nincs frissítendő csomag</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30065"/>
+        <location filename="../src/MainWindow.cpp" line="30140"/>
         <source>package upgrade failed</source>
         <translation>csomagfrissítés sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30066"/>
+        <location filename="../src/MainWindow.cpp" line="30141"/>
         <source>package upgrade not checked</source>
         <translation>csomagfrissítés nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30067"/>
+        <location filename="../src/MainWindow.cpp" line="30142"/>
         <source>package upgrade did not run</source>
         <translation>csomag frissítés nem fut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30069"/>
+        <location filename="../src/MainWindow.cpp" line="30144"/>
         <source>DKMS modules rebuilt — changes were applied</source>
         <translation>DKMS modulokat építettek újra - változásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30070"/>
+        <location filename="../src/MainWindow.cpp" line="30145"/>
         <source>DKMS modules already current — no changes</source>
         <translation>DKMS modulok már folyamatban - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30071"/>
+        <location filename="../src/MainWindow.cpp" line="30146"/>
         <source>DKMS rebuild failed</source>
         <translation>A DKMS újjáépítése sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30072"/>
+        <location filename="../src/MainWindow.cpp" line="30147"/>
         <source>DKMS rebuild not checked</source>
         <translation>DKMS újjáépítése nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30073"/>
+        <location filename="../src/MainWindow.cpp" line="30148"/>
         <source>DKMS rebuild did not run</source>
         <translation>A DKMS újjáépítése nem ment</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30075"/>
+        <location filename="../src/MainWindow.cpp" line="30150"/>
         <source>display manager repaired — changes were applied</source>
         <translation>kijelző kezelő javított - változtatásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30076"/>
+        <location filename="../src/MainWindow.cpp" line="30151"/>
         <source>display manager already correct — no changes</source>
         <translation>a kijelző kezelője már helyesen - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30077"/>
+        <location filename="../src/MainWindow.cpp" line="30152"/>
         <source>display manager repair failed</source>
         <translation>a kijelző kezelőjének javítása nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30078"/>
+        <location filename="../src/MainWindow.cpp" line="30153"/>
         <source>display manager repair not checked</source>
         <translation>a kijelző kezelőjének javítása nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30079"/>
+        <location filename="../src/MainWindow.cpp" line="30154"/>
         <source>display manager repair did not run</source>
         <translation>a kijelző kezelőjének javítása nem futott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30081"/>
+        <location filename="../src/MainWindow.cpp" line="30156"/>
         <source>initramfs rebuilt — images regenerated</source>
         <translation>initramfs felújított - regenerált képek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30082"/>
+        <location filename="../src/MainWindow.cpp" line="30157"/>
         <source>initramfs already current — no changes</source>
         <translation>initramfs már aktuális - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30083"/>
+        <location filename="../src/MainWindow.cpp" line="30158"/>
         <source>initramfs rebuild failed</source>
         <translation>A initramfs újjáépítése sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30084"/>
+        <location filename="../src/MainWindow.cpp" line="30159"/>
         <source>initramfs rebuild not checked</source>
         <translation>initramfs rekonstrukció nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30085"/>
+        <location filename="../src/MainWindow.cpp" line="30160"/>
         <source>initramfs rebuild did not run</source>
         <translation>initramfs újjáépítés nem futott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30087"/>
+        <location filename="../src/MainWindow.cpp" line="30162"/>
         <source>EFI boot path repaired — changes were applied</source>
         <translation>EFI boot path javítva - módosításokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30088"/>
+        <location filename="../src/MainWindow.cpp" line="30163"/>
         <source>EFI boot path already correct — no changes</source>
         <translation>EFI indítási útvonal már helyes - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30089"/>
+        <location filename="../src/MainWindow.cpp" line="30164"/>
         <source>EFI boot path repair failed</source>
         <translation>EFI boot path javítás sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30090"/>
+        <location filename="../src/MainWindow.cpp" line="30165"/>
         <source>EFI boot path repair not checked</source>
         <translation>EFI boot path javítás nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30091"/>
+        <location filename="../src/MainWindow.cpp" line="30166"/>
         <source>EFI boot path repair did not run</source>
         <translation>EFI boot path javítás nem futott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30093"/>
+        <location filename="../src/MainWindow.cpp" line="30168"/>
         <source>GRUB configuration regenerated — changes were applied</source>
         <translation>GRUB konfiguráció regenerálva - változásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30094"/>
+        <location filename="../src/MainWindow.cpp" line="30169"/>
         <source>GRUB configuration already current — no changes</source>
         <translation>GRUB konfiguráció már aktuális - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30095"/>
+        <location filename="../src/MainWindow.cpp" line="30170"/>
         <source>GRUB regeneration failed</source>
         <translation>GRUB regeneráció sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30096"/>
+        <location filename="../src/MainWindow.cpp" line="30171"/>
         <source>GRUB regeneration not checked</source>
         <translation>GRUB regeneráció nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30097"/>
+        <location filename="../src/MainWindow.cpp" line="30172"/>
         <source>GRUB regeneration did not run</source>
         <translation>A GRUB regeneráció nem működött</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30099"/>
+        <location filename="../src/MainWindow.cpp" line="30174"/>
         <source>extlinux configuration regenerated — changes were applied</source>
         <translation>extlinux konfiguráció regenerálódott - változásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30100"/>
+        <location filename="../src/MainWindow.cpp" line="30175"/>
         <source>extlinux configuration already current — no changes</source>
         <translation>extlinux konfiguráció már aktuális - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30101"/>
+        <location filename="../src/MainWindow.cpp" line="30176"/>
         <source>extlinux regeneration failed</source>
         <translation>extlinux regeneráció sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30102"/>
+        <location filename="../src/MainWindow.cpp" line="30177"/>
         <source>extlinux regeneration not checked</source>
         <translation>extlinux regeneráció nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30103"/>
+        <location filename="../src/MainWindow.cpp" line="30178"/>
         <source>extlinux regeneration did not run</source>
         <translation>A extlinux regeneráció nem működött</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30105"/>
+        <location filename="../src/MainWindow.cpp" line="30180"/>
         <source>file system repaired — changes were applied</source>
         <translation>fájlrendszer javítva - változtatásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30106"/>
+        <location filename="../src/MainWindow.cpp" line="30181"/>
         <source>no file system errors found — no changes</source>
         <translation>nincs fájlrendszerhiba - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30107"/>
+        <location filename="../src/MainWindow.cpp" line="30182"/>
         <source>file system repair failed</source>
         <translation>A fájlrendszer javítása nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30108"/>
+        <location filename="../src/MainWindow.cpp" line="30183"/>
         <source>not all filesystems were checked</source>
         <translation>nem minden fájlszárat ellenőriztek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30109"/>
+        <location filename="../src/MainWindow.cpp" line="30184"/>
         <source>file system repair did not run</source>
         <translation>fájlrendszer javítás nem futott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30111"/>
+        <location filename="../src/MainWindow.cpp" line="30186"/>
         <source>boot stack reconciled — changes were applied</source>
         <translation>boot stack egyeztetett - módosításokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30112"/>
+        <location filename="../src/MainWindow.cpp" line="30187"/>
         <source>boot stack already current — no changes</source>
         <translation>A boot stack már aktuális - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30113"/>
+        <location filename="../src/MainWindow.cpp" line="30188"/>
         <source>boot stack repair failed</source>
         <translation>boot stack javítás sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30114"/>
+        <location filename="../src/MainWindow.cpp" line="30189"/>
         <source>boot stack not checked</source>
         <translation>Nem ellenőrizhető boot stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30115"/>
+        <location filename="../src/MainWindow.cpp" line="30190"/>
         <source>boot stack repair did not run</source>
         <translation>boot stack javítás nem futott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30117"/>
+        <location filename="../src/MainWindow.cpp" line="30192"/>
         <source>validation completed — changes were applied</source>
         <translation>validálás befejezve - változások történtek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30118"/>
+        <location filename="../src/MainWindow.cpp" line="30193"/>
         <source>validation is read-only — no changes</source>
         <translation>A validálás csak olvasható - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30119"/>
+        <location filename="../src/MainWindow.cpp" line="30194"/>
         <source>validation failed</source>
         <translation>nem sikerült érvényesíteni</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30120"/>
+        <location filename="../src/MainWindow.cpp" line="30195"/>
         <source>validation not checked</source>
         <translation>validálás nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30121"/>
+        <location filename="../src/MainWindow.cpp" line="30196"/>
         <source>validation did not run</source>
         <translation>A validálás nem történt meg</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30123"/>
+        <location filename="../src/MainWindow.cpp" line="30198"/>
         <source>host boot default updated — changes were applied</source>
         <translation>host boot alapértelmezés frissítve - módosításokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30124"/>
+        <location filename="../src/MainWindow.cpp" line="30199"/>
         <source>host boot default already correct — no changes</source>
         <translation>host boot alapértelmezett már helyes - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30125"/>
+        <location filename="../src/MainWindow.cpp" line="30200"/>
         <source>host boot default update failed</source>
         <translation>A host boot alapértelmezett frissítése nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30126"/>
+        <location filename="../src/MainWindow.cpp" line="30201"/>
         <source>host boot default not checked</source>
         <translation>a host boot alapértelmezés nem ellenőrizhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30127"/>
+        <location filename="../src/MainWindow.cpp" line="30202"/>
         <source>host boot default update did not run</source>
         <translation>a host boot alapértelmezett frissítése nem futott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30129"/>
+        <location filename="../src/MainWindow.cpp" line="30204"/>
         <source>firmware boot order updated — changes were applied</source>
         <translation>firmware boot order frissítve - módosításokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30130"/>
+        <location filename="../src/MainWindow.cpp" line="30205"/>
         <source>firmware boot order already current — no changes</source>
         <translation>firmware boot order már aktuális - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30131"/>
+        <location filename="../src/MainWindow.cpp" line="30206"/>
         <source>firmware boot order update failed</source>
         <translation>A firmware rendszerindítási frissítés nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30132"/>
+        <location filename="../src/MainWindow.cpp" line="30207"/>
         <source>firmware boot order not checked</source>
         <translation>firmware boot order nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30133"/>
+        <location filename="../src/MainWindow.cpp" line="30208"/>
         <source>firmware boot order update did not run</source>
         <translation>firmware boot order frissítés nem futott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30135"/>
+        <location filename="../src/MainWindow.cpp" line="30210"/>
         <source>firmware boot entry deleted — changes were applied</source>
         <translation>firmware boot bejegyzés törölve - módosításokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30136"/>
+        <location filename="../src/MainWindow.cpp" line="30211"/>
         <source>firmware boot entry was already absent — no changes</source>
         <translation>firmware boot bejegyzés már hiányzott - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30137"/>
+        <location filename="../src/MainWindow.cpp" line="30212"/>
         <source>firmware boot entry delete failed</source>
         <translation>A firmware boot bejegyzés törlése nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30138"/>
-        <location filename="../src/MainWindow.cpp" line="30144"/>
+        <location filename="../src/MainWindow.cpp" line="30213"/>
+        <location filename="../src/MainWindow.cpp" line="30219"/>
         <source>firmware boot entry not checked</source>
         <translation>A firmware boot bejegyzés nem ellenőrizhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30139"/>
+        <location filename="../src/MainWindow.cpp" line="30214"/>
         <source>firmware boot entry delete did not run</source>
         <translation>A firmware boot bejegyzés törlése nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30141"/>
+        <location filename="../src/MainWindow.cpp" line="30216"/>
         <source>firmware boot entry renamed — changes were applied</source>
         <translation>firmware boot bejegyzés átnevezve - változásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30142"/>
+        <location filename="../src/MainWindow.cpp" line="30217"/>
         <source>firmware boot entry label already correct — no changes</source>
         <translation>firmware boot bejegyzés címke már helyes - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30143"/>
+        <location filename="../src/MainWindow.cpp" line="30218"/>
         <source>firmware boot entry rename failed</source>
         <translation>A firmware boot bejegyzés átnevezése sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30145"/>
+        <location filename="../src/MainWindow.cpp" line="30220"/>
         <source>firmware boot entry rename did not run</source>
         <translation>firmware boot bejegyzés átnevezés nem fut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30147"/>
+        <location filename="../src/MainWindow.cpp" line="30222"/>
         <source>repair successful — changes were applied</source>
         <translation>javítás sikeres - változtatásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30148"/>
+        <location filename="../src/MainWindow.cpp" line="30223"/>
         <source>no repair needed — no changes were detected</source>
         <translation>nincs szükség javításra - nem észleltek változást</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30149"/>
+        <location filename="../src/MainWindow.cpp" line="30224"/>
         <source>repair failed</source>
         <translation>javítás sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30150"/>
+        <location filename="../src/MainWindow.cpp" line="30225"/>
         <source>not checked — no repair was attempted</source>
         <translation>nincs ellenőrizve - nem történt javítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30151"/>
+        <location filename="../src/MainWindow.cpp" line="30226"/>
         <source>repair did not run</source>
         <translation>javítás nem futott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30163"/>
+        <location filename="../src/MainWindow.cpp" line="30238"/>
         <source>%1 modules rebuilt — changes were applied</source>
         <translation>%1 modulok felújítása - változtatásokat alkalmaztak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30164"/>
+        <location filename="../src/MainWindow.cpp" line="30239"/>
         <source>%1 modules already current — no changes</source>
         <translation>%1 modulok már folyamatban - nincs változás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30165"/>
+        <location filename="../src/MainWindow.cpp" line="30240"/>
         <source>%1 rebuild failed</source>
         <translation>A %1 újjáépítése sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30166"/>
+        <location filename="../src/MainWindow.cpp" line="30241"/>
         <source>%1 rebuild not checked</source>
         <translation>A %1 újjáépítése nem ellenőrizve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30167"/>
+        <location filename="../src/MainWindow.cpp" line="30242"/>
         <source>%1 rebuild did not run</source>
         <translation>A %1 újjáépítése nem működött.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30223"/>
-        <location filename="../src/MainWindow.cpp" line="30277"/>
+        <location filename="../src/MainWindow.cpp" line="30298"/>
+        <location filename="../src/MainWindow.cpp" line="30352"/>
         <source>aborted — stopped at your request</source>
         <translation>megszakítva - az Ön kérésére leállt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30239"/>
+        <location filename="../src/MainWindow.cpp" line="30314"/>
         <source>the privileged helper reported a failure</source>
         <translation>A privilégium segítője hibázott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30262"/>
-        <location filename="../src/MainWindow.cpp" line="30347"/>
-        <location filename="../src/MainWindow.cpp" line="30362"/>
-        <location filename="../src/MainWindow.cpp" line="30376"/>
+        <location filename="../src/MainWindow.cpp" line="30337"/>
+        <location filename="../src/MainWindow.cpp" line="30422"/>
+        <location filename="../src/MainWindow.cpp" line="30437"/>
+        <location filename="../src/MainWindow.cpp" line="30451"/>
         <source>unknown</source>
         <translation>ismeretlen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30335"/>
+        <location filename="../src/MainWindow.cpp" line="30410"/>
         <source>✓ %1 successful · ✗ %2 failed · ▪ %3 no repair needed</source>
         <translation>✓ %1 sikeres · ✗ %2 sikertelen · ▪ %3 nincs szükség javításra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30351"/>
-        <location filename="../src/MainWindow.cpp" line="30366"/>
-        <location filename="../src/MainWindow.cpp" line="30380"/>
+        <location filename="../src/MainWindow.cpp" line="30426"/>
+        <location filename="../src/MainWindow.cpp" line="30441"/>
+        <location filename="../src/MainWindow.cpp" line="30455"/>
         <source>see the %1 stage line</source>
         <translation>lásd a %1 szakaszi vonalat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30352"/>
-        <location filename="../src/MainWindow.cpp" line="30367"/>
-        <location filename="../src/MainWindow.cpp" line="30381"/>
+        <location filename="../src/MainWindow.cpp" line="30427"/>
+        <location filename="../src/MainWindow.cpp" line="30442"/>
+        <location filename="../src/MainWindow.cpp" line="30456"/>
         <source>see the stage lines for %1</source>
         <translation>lásd a %1 szakaszi vonalait</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30353"/>
+        <location filename="../src/MainWindow.cpp" line="30428"/>
         <source> · ▪ %1 not checked — %2</source>
         <translation>· ▪ %1 nem ellenőrizve - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30368"/>
+        <location filename="../src/MainWindow.cpp" line="30443"/>
         <source> · ▪ %1 not run — %2</source>
         <translation>· ▪ %1 nem fut - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30386"/>
+        <location filename="../src/MainWindow.cpp" line="30461"/>
         <source> — review the failed stages in Logs.</source>
         <translation>- felülvizsgálni a Logs sikertelen szakaszait.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30392"/>
+        <location filename="../src/MainWindow.cpp" line="30467"/>
         <source> — the plan was stopped at your request.</source>
         <translation>- a tervet az ön kérésére leállították.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30394"/>
+        <location filename="../src/MainWindow.cpp" line="30469"/>
         <source> — the plan stopped before any stage completed.</source>
         <translation>- a terv abbamaradt, mielőtt bármilyen szakasz befejeződött volna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30396"/>
+        <location filename="../src/MainWindow.cpp" line="30471"/>
         <source> — no changes were applied; some checks were skipped.</source>
         <translation>- nem történt változás, néhány ellenőrzés kimaradt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30398"/>
+        <location filename="../src/MainWindow.cpp" line="30473"/>
         <source> — no repair was needed; cached diagnostics remain valid.</source>
         <translation>- nem volt szükség javításra, a tárolt diagnosztika továbbra is érvényes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30400"/>
+        <location filename="../src/MainWindow.cpp" line="30475"/>
         <source> — changes were applied.</source>
         <translation>- változásokat alkalmaztak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30592"/>
+        <location filename="../src/MainWindow.cpp" line="30667"/>
         <source>repair failed after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>a javítás egy változtatás után nem sikerült. A diagnosztika újraélesztése a következő javítás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30594"/>
-        <location filename="../src/MainWindow.cpp" line="40208"/>
+        <location filename="../src/MainWindow.cpp" line="30669"/>
+        <location filename="../src/MainWindow.cpp" line="40283"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>a kiválasztott rendszert javítással módosították. A diagnosztika újraélesztése a következő javítás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30596"/>
-        <location filename="../src/MainWindow.cpp" line="30964"/>
-        <location filename="../src/MainWindow.cpp" line="31068"/>
-        <location filename="../src/MainWindow.cpp" line="31104"/>
-        <location filename="../src/MainWindow.cpp" line="40209"/>
+        <location filename="../src/MainWindow.cpp" line="30671"/>
+        <location filename="../src/MainWindow.cpp" line="31039"/>
+        <location filename="../src/MainWindow.cpp" line="31143"/>
+        <location filename="../src/MainWindow.cpp" line="31179"/>
+        <location filename="../src/MainWindow.cpp" line="40284"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>a kiválasztott rendszert javítással módosították. Állott tárolt diagnosztikai szakaszok: %1. A következő javítás előtt automatikusan regenerálódnak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30598"/>
+        <location filename="../src/MainWindow.cpp" line="30673"/>
         <source>capability evidence re-probed after a package install that made no package changes. Stale cached diagnostic sections: %1. They will be regenerated automatically.</source>
         <translation>a csomag telepítése után újra megvizsgált képességbeli bizonyítékok, amelyek nem változtattak a csomagon. Állott tárolt diagnosztikai szakaszok: %1. Automatikusan regenerálódnak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30971"/>
-        <location filename="../src/MainWindow.cpp" line="31075"/>
+        <location filename="../src/MainWindow.cpp" line="31046"/>
+        <location filename="../src/MainWindow.cpp" line="31150"/>
         <source>the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>az előkészített visszagördítés már visszavonva volt; a pillanatkép-diagnosztikai szakaszok (%1) újraellenőrzésre kerülnek a tényleges állapot alapján.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31110"/>
+        <location filename="../src/MainWindow.cpp" line="31185"/>
         <source>the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>az előkészített /home visszagördítés már visszavonva volt; a pillanatkép-diagnosztikai szakaszok (%1) újraellenőrzésre kerülnek a tényleges állapot alapján.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31180"/>
+        <location filename="../src/MainWindow.cpp" line="31255"/>
         <source>selected system was modified by a shell command. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>a kijelölt rendszert Shell parancs módosította. Állott tárolt diagnosztikai szakaszok: %1. A következő javítás előtt automatikusan regenerálódnak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31263"/>
+        <location filename="../src/MainWindow.cpp" line="31338"/>
         <source>Automatic running-host diagnostics regeneration skipped: Host Maintenance is not active.</source>
         <translation>Automatikus futtatás-host diagnosztika regeneráció kimaradt: Host Karbantartás nem aktív.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31292"/>
+        <location filename="../src/MainWindow.cpp" line="31367"/>
         <source>Regenerating target diagnostics</source>
         <translation>Céldiagnosztika regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31293"/>
+        <location filename="../src/MainWindow.cpp" line="31368"/>
         <source>Regenerating running-host diagnostics</source>
         <translation>Running-host diagnosztika regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31307"/>
-        <location filename="../src/MainWindow.cpp" line="32253"/>
+        <location filename="../src/MainWindow.cpp" line="31382"/>
+        <location filename="../src/MainWindow.cpp" line="32328"/>
         <source>Running…</source>
         <translation>Running…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18751"/>
-        <location filename="../src/MainWindow.cpp" line="31309"/>
-        <location filename="../src/MainWindow.cpp" line="32334"/>
+        <location filename="../src/MainWindow.cpp" line="31384"/>
+        <location filename="../src/MainWindow.cpp" line="32409"/>
         <source>Running Target diagnostics…</source>
         <translation>Cél diagnosztika…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18750"/>
-        <location filename="../src/MainWindow.cpp" line="31309"/>
-        <location filename="../src/MainWindow.cpp" line="32334"/>
+        <location filename="../src/MainWindow.cpp" line="31384"/>
+        <location filename="../src/MainWindow.cpp" line="32409"/>
         <source>Running Host diagnostics…</source>
         <translation>A host diagnostics… futtatása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31395"/>
-        <location filename="../src/MainWindow.cpp" line="31524"/>
-        <location filename="../src/MainWindow.cpp" line="31752"/>
-        <location filename="../src/MainWindow.cpp" line="32428"/>
+        <location filename="../src/MainWindow.cpp" line="31470"/>
+        <location filename="../src/MainWindow.cpp" line="31599"/>
+        <location filename="../src/MainWindow.cpp" line="31827"/>
+        <location filename="../src/MainWindow.cpp" line="32503"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
         <translation>Elutasított %1 diagnosztika, mert az aktív hatókör megváltozott, amíg a kérés futott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31404"/>
-        <location filename="../src/MainWindow.cpp" line="31529"/>
-        <location filename="../src/MainWindow.cpp" line="31757"/>
-        <location filename="../src/MainWindow.cpp" line="32438"/>
+        <location filename="../src/MainWindow.cpp" line="31479"/>
+        <location filename="../src/MainWindow.cpp" line="31604"/>
+        <location filename="../src/MainWindow.cpp" line="31832"/>
+        <location filename="../src/MainWindow.cpp" line="32513"/>
         <source>scope changed during diagnostics</source>
         <translation>A diagnosztika során megváltozott alkalmazási kör</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31425"/>
-        <location filename="../src/MainWindow.cpp" line="31551"/>
+        <location filename="../src/MainWindow.cpp" line="31500"/>
+        <location filename="../src/MainWindow.cpp" line="31626"/>
         <source>Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Diagnosztika fut törölte a felhasználó; tárolt bizonyíték erre a hatály érvénytelenítették. Futtasd le újra a diagnosztikát, mielőtt bármit is megjavítanánk.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31436"/>
+        <location filename="../src/MainWindow.cpp" line="31511"/>
         <source>The multi-section diagnostics regeneration failed; the requested sections stay stale.</source>
         <translation>A többszakaszos diagnosztika regenerálása sikertelen; a kért szakaszok állottak maradnak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31468"/>
-        <location filename="../src/MainWindow.cpp" line="31605"/>
-        <location filename="../src/MainWindow.cpp" line="31943"/>
+        <location filename="../src/MainWindow.cpp" line="31543"/>
+        <location filename="../src/MainWindow.cpp" line="31680"/>
+        <location filename="../src/MainWindow.cpp" line="32018"/>
         <source>%1 diagnostic run: %2</source>
         <translation>%1 diagnosztikai futtatás: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13320"/>
         <location filename="../src/MainWindow.cpp" line="13623"/>
-        <location filename="../src/MainWindow.cpp" line="31396"/>
-        <location filename="../src/MainWindow.cpp" line="31469"/>
-        <location filename="../src/MainWindow.cpp" line="31525"/>
-        <location filename="../src/MainWindow.cpp" line="31606"/>
-        <location filename="../src/MainWindow.cpp" line="31711"/>
-        <location filename="../src/MainWindow.cpp" line="31753"/>
-        <location filename="../src/MainWindow.cpp" line="31943"/>
-        <location filename="../src/MainWindow.cpp" line="32429"/>
-        <location filename="../src/MainWindow.cpp" line="32476"/>
-        <location filename="../src/MainWindow.cpp" line="32688"/>
+        <location filename="../src/MainWindow.cpp" line="31471"/>
+        <location filename="../src/MainWindow.cpp" line="31544"/>
+        <location filename="../src/MainWindow.cpp" line="31600"/>
+        <location filename="../src/MainWindow.cpp" line="31681"/>
+        <location filename="../src/MainWindow.cpp" line="31786"/>
+        <location filename="../src/MainWindow.cpp" line="31828"/>
+        <location filename="../src/MainWindow.cpp" line="32018"/>
+        <location filename="../src/MainWindow.cpp" line="32504"/>
+        <location filename="../src/MainWindow.cpp" line="32551"/>
+        <location filename="../src/MainWindow.cpp" line="32763"/>
         <source>Target</source>
         <translation>Cél</translation>
     </message>
@@ -15166,16 +15175,16 @@ Minden változás az ellenőrzött segítőn keresztül történik, amely újra 
         <location filename="../src/MainWindow.cpp" line="13320"/>
         <location filename="../src/MainWindow.cpp" line="13623"/>
         <location filename="../src/MainWindow.cpp" line="14752"/>
-        <location filename="../src/MainWindow.cpp" line="31396"/>
-        <location filename="../src/MainWindow.cpp" line="31469"/>
-        <location filename="../src/MainWindow.cpp" line="31525"/>
-        <location filename="../src/MainWindow.cpp" line="31606"/>
-        <location filename="../src/MainWindow.cpp" line="31711"/>
-        <location filename="../src/MainWindow.cpp" line="31753"/>
-        <location filename="../src/MainWindow.cpp" line="31943"/>
-        <location filename="../src/MainWindow.cpp" line="32429"/>
-        <location filename="../src/MainWindow.cpp" line="32476"/>
-        <location filename="../src/MainWindow.cpp" line="32688"/>
+        <location filename="../src/MainWindow.cpp" line="31471"/>
+        <location filename="../src/MainWindow.cpp" line="31544"/>
+        <location filename="../src/MainWindow.cpp" line="31600"/>
+        <location filename="../src/MainWindow.cpp" line="31681"/>
+        <location filename="../src/MainWindow.cpp" line="31786"/>
+        <location filename="../src/MainWindow.cpp" line="31828"/>
+        <location filename="../src/MainWindow.cpp" line="32018"/>
+        <location filename="../src/MainWindow.cpp" line="32504"/>
+        <location filename="../src/MainWindow.cpp" line="32551"/>
+        <location filename="../src/MainWindow.cpp" line="32763"/>
         <source>Host</source>
         <translation>Gazdagép</translation>
     </message>
@@ -15247,7 +15256,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14083"/>
-        <location filename="../src/MainWindow.cpp" line="25670"/>
+        <location filename="../src/MainWindow.cpp" line="25745"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
         <translation>Másolja a beállított elemeket, és ellenőrizze azokat; azonos nevű célpontok felülírva.</translation>
     </message>
@@ -15342,724 +15351,746 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
         <translation>Premier # %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25555"/>
-        <location filename="../src/MainWindow.cpp" line="25631"/>
+        <location filename="../src/MainWindow.cpp" line="25630"/>
+        <location filename="../src/MainWindow.cpp" line="25706"/>
         <source>Absolute path inside the repaired system, e.g. /home/user/document.txt.</source>
         <translation>A javított rendszeren belüli abszolút útvonal, pl. /home / user / document.txt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25584"/>
-        <location filename="../src/MainWindow.cpp" line="25650"/>
+        <location filename="../src/MainWindow.cpp" line="25659"/>
+        <location filename="../src/MainWindow.cpp" line="25725"/>
         <source>Browse read-only and choose an absolute destination path.</source>
         <translation>Böngésszen csak olvasható módban, és válasszon egy abszolút rendeltetési útvonalat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26345"/>
+        <location filename="../src/MainWindow.cpp" line="26420"/>
         <source>Commands stay disabled until diagnostics generation completes.</source>
         <translation>A parancsok tiltva maradnak, amíg a diagnosztika generáció be nem fejeződik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29230"/>
+        <location filename="../src/MainWindow.cpp" line="29305"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
         <translation>Helyezze vissza a gazdatest %1-ét, és helyezze először a BootOrder-be.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29231"/>
+        <location filename="../src/MainWindow.cpp" line="29306"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
         <translation>Állítsuk vissza a gazdatest %1-ét, és tegyük alapértelmezetté.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31660"/>
+        <location filename="../src/MainWindow.cpp" line="31735"/>
         <source>A privileged operation is already running; the diagnostic was not started. Try again when it finishes.</source>
         <translation>Egy kiváltságos művelet már folyamatban van, a diagnosztika még nem kezdődött el. Próbáld újra, ha vége.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31676"/>
-        <location filename="../src/MainWindow.cpp" line="32203"/>
+        <location filename="../src/MainWindow.cpp" line="31751"/>
+        <location filename="../src/MainWindow.cpp" line="32278"/>
         <source>Host diagnostic refused: %1</source>
         <translation>Elutasítva: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27227"/>
-        <location filename="../src/MainWindow.cpp" line="27310"/>
-        <location filename="../src/MainWindow.cpp" line="27461"/>
-        <location filename="../src/MainWindow.cpp" line="31680"/>
-        <location filename="../src/MainWindow.cpp" line="32207"/>
+        <location filename="../src/MainWindow.cpp" line="27302"/>
+        <location filename="../src/MainWindow.cpp" line="27385"/>
+        <location filename="../src/MainWindow.cpp" line="27536"/>
+        <location filename="../src/MainWindow.cpp" line="31755"/>
+        <location filename="../src/MainWindow.cpp" line="32282"/>
         <source>Host Maintenance required</source>
         <translation>Host Karbantartás szükséges</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31960"/>
-        <location filename="../src/MainWindow.cpp" line="32217"/>
+        <location filename="../src/MainWindow.cpp" line="32035"/>
+        <location filename="../src/MainWindow.cpp" line="32292"/>
         <source>No repair target selected</source>
         <translation>Nincs kiválasztva javítási cél</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31967"/>
+        <location filename="../src/MainWindow.cpp" line="32042"/>
         <source>Read target configuration</source>
         <translation>A cél beállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31971"/>
+        <location filename="../src/MainWindow.cpp" line="32046"/>
         <source>Configuration unavailable</source>
         <translation>A beállítás nem érhető el</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31982"/>
+        <location filename="../src/MainWindow.cpp" line="32057"/>
         <source>Edit target %1</source>
         <translation>A %1 cél szerkesztése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31985"/>
+        <location filename="../src/MainWindow.cpp" line="32060"/>
         <source>Edit this target file through the guarded administrator helper. A successful save invalidates cached diagnostics; rerun diagnostics before repair. Generated files such as /boot/grub/grub.cfg may be replaced by the next bootloader update.</source>
         <translation>A célfájl szerkesztése az őrzött rendszergazda segítőjén keresztül. A sikeres mentés érvényteleníti caced diagnostics; rerun diagnostics javítás előtt. Az olyan generált fájlok, mint a /boot/grub / grub.cfg, helyettesíthetők a következő bootloader frissítéssel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32001"/>
+        <location filename="../src/MainWindow.cpp" line="32076"/>
         <source>Save Target File</source>
         <translation>Célfájl mentése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32005"/>
-        <location filename="../src/MainWindow.cpp" line="32044"/>
+        <location filename="../src/MainWindow.cpp" line="32080"/>
+        <location filename="../src/MainWindow.cpp" line="32119"/>
         <source>Write target configuration</source>
         <translation>Célkonfiguráció írása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32006"/>
+        <location filename="../src/MainWindow.cpp" line="32081"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Megírod a szerkesztett tartalmat a %1-nek? Ez módosítja a javítási cél és érvényteleníti a tárolt diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32017"/>
+        <location filename="../src/MainWindow.cpp" line="32092"/>
         <source>Configuration write refused</source>
         <translation>A konfigurációs írás elutasítva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32017"/>
+        <location filename="../src/MainWindow.cpp" line="32092"/>
         <source>The edited content contains NUL bytes; the guarded write refuses it.</source>
         <translation>A szerkesztett tartalom NUL bájtokat tartalmaz; az őrzött írás elutasítja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32022"/>
+        <location filename="../src/MainWindow.cpp" line="32097"/>
         <source>File too large</source>
         <translation>Túl nagy fájl</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32022"/>
+        <location filename="../src/MainWindow.cpp" line="32097"/>
         <source>The edited file is larger than 1 MiB; the guarded write refuses it. Edit the file from a console instead.</source>
         <translation>A szerkesztett fájl nagyobb, mint 1 MiB; az őrzött írás elutasítja. A fájl szerkesztése helyett konzolról.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32027"/>
+        <location filename="../src/MainWindow.cpp" line="32102"/>
         <source>Configuration write unavailable</source>
         <translation>A beállítófájl nem érhető el</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32027"/>
+        <location filename="../src/MainWindow.cpp" line="32102"/>
         <source>The edited content could not be written to a private temporary file in the application log directory; the write was not started.</source>
         <translation>A szerkesztett tartalom nem írható egy privát ideiglenes fájlba az alkalmazásnapló könyvtárban; az írás nem kezdődött el.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32055"/>
+        <location filename="../src/MainWindow.cpp" line="32130"/>
         <source>Configuration write failed</source>
         <translation>Nem sikerült beállítani</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32063"/>
+        <location filename="../src/MainWindow.cpp" line="32138"/>
         <source>target configuration edited: %1. Regenerate diagnostics before the next repair.</source>
         <translation>célkonfiguráció szerkesztve: %1. A diagnosztika újraélesztése a következő javítás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32076"/>
+        <location filename="../src/MainWindow.cpp" line="32151"/>
         <source>Configuration saved</source>
         <translation>A beállítások mentése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32184"/>
+        <location filename="../src/MainWindow.cpp" line="32259"/>
         <source>The full diagnostic report is already running; results appear when it completes.</source>
         <translation>A teljes diagnosztikai jelentés már folyamatban van; az eredmények akkor jelennek meg, amikor befejeződik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32188"/>
+        <location filename="../src/MainWindow.cpp" line="32263"/>
         <source>Full diagnostics will run after the current diagnostic finishes.</source>
         <translation>Teljes diagnosztika fut, miután a jelenlegi diagnosztika befejeződik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32217"/>
+        <location filename="../src/MainWindow.cpp" line="32292"/>
         <source>Select a repair target in Systems, or enter Host Maintenance for running-host diagnostics.</source>
         <translation>Válassza ki a javítási cél Systems, vagy írja be Host Karbantartás Running-host diagnosztika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32478"/>
+        <location filename="../src/MainWindow.cpp" line="32553"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
         <translation>Az összes elérhető, csak olvasható diagnosztika (%1 scope) indítása.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32499"/>
+        <location filename="../src/MainWindow.cpp" line="32574"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
         <translation>Minden rendelkezésre álló csak olvasható diagnosztikai összefoglalók generált és tárolja diagnosztikai.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32500"/>
+        <location filename="../src/MainWindow.cpp" line="32575"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
         <translation>Az összes diagnosztikai hiba nem sikerült; a nem sikerült kimenet nem volt sikeres diagnosztikai adat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32649"/>
+        <location filename="../src/MainWindow.cpp" line="32724"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
         <translation>Automatikus újraolvasási diagnosztika regeneráció elhalasztható, amíg a futtatás kiváltságos művelet befejeződik (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32679"/>
+        <location filename="../src/MainWindow.cpp" line="32754"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
         <translation>Automatikus csak olvasható diagnosztika regeneráció van függőben, amíg rendszergazdai engedély aktív (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32687"/>
+        <location filename="../src/MainWindow.cpp" line="32762"/>
         <source>%1 diagnostics queued — waiting for administrator authorization…</source>
         <translation>%1 diagnosztika sorban - várja az adminisztrátori engedélyezést …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32704"/>
+        <location filename="../src/MainWindow.cpp" line="32779"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
         <translation>Automatikus újraolvasási diagnosztika regeneráció a %1 után.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32790"/>
+        <location filename="../src/MainWindow.cpp" line="32865"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
         <translation>Automatikusan regeneráló, csak olvasható diagnosztika (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32791"/>
+        <location filename="../src/MainWindow.cpp" line="32866"/>
         <source>stale evidence</source>
         <translation>állott bizonyíték</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32794"/>
+        <location filename="../src/MainWindow.cpp" line="32869"/>
         <source>Regenerating read-only diagnostics…</source>
         <translation>Csak olvasható diagnostics… visszaállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32832"/>
+        <location filename="../src/MainWindow.cpp" line="32907"/>
         <source>Read-only diagnostics regenerated automatically.</source>
         <translation>Csak a diagnosztika automatikusan regenerálódott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32833"/>
+        <location filename="../src/MainWindow.cpp" line="32908"/>
         <source>Automatic diagnostics regeneration did not complete; repair actions remain disabled until diagnostics are regenerated.</source>
         <translation>Az automatikus diagnosztika regenerálása nem fejeződött be; a javítási műveletek a diagnosztika regenerálódásáig nem működnek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32837"/>
+        <location filename="../src/MainWindow.cpp" line="32912"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
         <translation>Automatikus csak diagnosztika regenerálás befejezve.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32838"/>
+        <location filename="../src/MainWindow.cpp" line="32913"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
         <translation>Automatikus újraolvasási diagnosztika regenerálás sikertelen; tárolt bizonyíték marad állott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32959"/>
+        <location filename="../src/MainWindow.cpp" line="33034"/>
         <source>Diagnostic results copied</source>
         <translation>Diagnosztikai eredmények másolva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32960"/>
+        <location filename="../src/MainWindow.cpp" line="33035"/>
         <source>Diagnostic results copied to the clipboard.</source>
         <translation>A vágólapra másolt diagnosztikai eredmények.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32984"/>
+        <location filename="../src/MainWindow.cpp" line="33059"/>
         <source>Unable to save diagnostics</source>
         <translation>A diagnosztika mentése nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32990"/>
+        <location filename="../src/MainWindow.cpp" line="33065"/>
         <source>Diagnostics saved to %1</source>
         <translation>Diagnosztika mentett %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32999"/>
+        <location filename="../src/MainWindow.cpp" line="33074"/>
         <source>Save application log</source>
         <translation>Az alkalmazás naplójának elmentése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33008"/>
+        <location filename="../src/MainWindow.cpp" line="33083"/>
         <source>Unable to save log</source>
         <translation>Nem sikerült elmenteni</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33016"/>
+        <location filename="../src/MainWindow.cpp" line="33091"/>
         <source>Log saved to %1</source>
         <translation>A napló elmentése %1-re</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33055"/>
+        <location filename="../src/MainWindow.cpp" line="33130"/>
         <source>Action register cleared. No persistent target logs were modified.</source>
         <translation>Akciónyilvántartás törölve. Nem módosítottak állandó célnaplót.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33121"/>
-        <location filename="../src/MainWindow.cpp" line="33976"/>
+        <location filename="../src/MainWindow.cpp" line="33196"/>
+        <location filename="../src/MainWindow.cpp" line="34051"/>
         <source> · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33149"/>
+        <location filename="../src/MainWindow.cpp" line="33224"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33902"/>
+        <location filename="../src/MainWindow.cpp" line="33977"/>
         <source>Session log %1 generated %2</source>
         <translation>Munkamenet napló %1 generált %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33968"/>
+        <location filename="../src/MainWindow.cpp" line="34043"/>
         <source>Current session</source>
         <translation>Jelenlegi munkamenet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33972"/>
+        <location filename="../src/MainWindow.cpp" line="34047"/>
         <source>Current session — not started</source>
         <translation>Jelenlegi munkamenet - nem indítva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30238"/>
-        <location filename="../src/MainWindow.cpp" line="30247"/>
-        <location filename="../src/MainWindow.cpp" line="30252"/>
-        <location filename="../src/MainWindow.cpp" line="33974"/>
+        <location filename="../src/MainWindow.cpp" line="30313"/>
+        <location filename="../src/MainWindow.cpp" line="30322"/>
+        <location filename="../src/MainWindow.cpp" line="30327"/>
+        <location filename="../src/MainWindow.cpp" line="34049"/>
         <source> — %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22368"/>
+        <location filename="../src/MainWindow.cpp" line="22289"/>
+        <location filename="../src/MainWindow.cpp" line="23101"/>
+        <source>Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.
+
+Continue only if you intend to replace the staged rollback.</source>
+        <translation>Az ismételt visszagördítéskor a jelenleg futó %1 új %2 biztonsági mentésként megőrződik, és a beállított pillanatkép lecserélődik. A korábban beállított %1 a lemezen marad, de már nem a rögzített visszavonási pont.
+
+Csak akkor folytassa, ha le akarja cserélni a beállított visszagördítést.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="22398"/>
         <source>Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24846"/>
+        <location filename="../src/MainWindow.cpp" line="24877"/>
         <source>Requesting an explicit running-host reboot.</source>
         <translation>Explicit rounning-host újraindítást kérek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25006"/>
+        <location filename="../src/MainWindow.cpp" line="25066"/>
         <source>Staged running-host rollback cancelled; the original root is restored immediately — no reboot is required.</source>
         <translation>Az előkészített host visszagördítés visszavonva; az eredeti gyökér azonnal visszaáll — újraindítás nem szükséges.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25008"/>
+        <location filename="../src/MainWindow.cpp" line="25068"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the running system is already the original root, so no reboot is required. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Az előkészített host visszagördítés visszavonva.
+
+A megőrzött visszagördítés előtti gyökér alapértelmezett gyökérként állt vissza, és a rendszerindítási verme átment az egyeztetésen; a futó rendszer már az eredeti gyökér, újraindítás nem szükséges. Az előkészített pillanatkép-gyökér időbélyegzett néven a lemezen marad.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25377"/>
+        <location filename="../src/MainWindow.cpp" line="25437"/>
         <source>The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete.</source>
         <translation>Az előkészített host /home visszagördítés visszavonva: a megőrzött visszagördítés előtti /home altérfogat ismét a /home altérfogat, és a futó munkamenet továbbra is azt szolgálja ki. Újraindítás nem szükséges; a visszavonás kész.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34041"/>
+        <location filename="../src/MainWindow.cpp" line="25445"/>
+        <location filename="../src/MainWindow.cpp" line="25528"/>
+        <source>The staged /home rollback was un-staged.
+
+The preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name.</source>
+        <translation>A beállított /home visszagördítés visszavonva.
+
+A megőrzött visszagördítés előtti /home alkötet /home-ként lett visszaállítva — az eredeti /home azonnal visszaáll, és nincs szükség újraindításra. A beállított /home tartalom időbélyegzett néven marad a lemezen.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="34116"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
         <translation>Korábbi munkamenet napló megtekintése %1 - generált %2 - csak olvasható</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34066"/>
+        <location filename="../src/MainWindow.cpp" line="34141"/>
         <source>Started a new session log; earlier files remain available in the session list.</source>
         <translation>Új munkamenet napló indítása; a korábbi fájlok elérhetők maradnak a munkamenet listában.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34142"/>
+        <location filename="../src/MainWindow.cpp" line="34217"/>
         <source>Note:</source>
         <translation>Megjegyzés:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34181"/>
-        <location filename="../src/MainWindow.cpp" line="34194"/>
+        <location filename="../src/MainWindow.cpp" line="34256"/>
+        <location filename="../src/MainWindow.cpp" line="34269"/>
         <source>NOTE: %1</source>
         <translation>Megjegyzés: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34237"/>
-        <location filename="../src/MainWindow.cpp" line="34274"/>
-        <location filename="../src/MainWindow.cpp" line="34298"/>
+        <location filename="../src/MainWindow.cpp" line="34312"/>
+        <location filename="../src/MainWindow.cpp" line="34349"/>
+        <location filename="../src/MainWindow.cpp" line="34373"/>
         <source>Delete session log</source>
         <translation>A munkamenet naplójának törlése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34238"/>
+        <location filename="../src/MainWindow.cpp" line="34313"/>
         <source>Delete %1 permanently? This cannot be undone.</source>
         <translation>A %1 végleges törlése? Ezt nem lehet visszacsinálni.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34300"/>
+        <location filename="../src/MainWindow.cpp" line="34375"/>
         <source>Unable to delete %1.</source>
         <translation>A %1 törlése nem sikerült.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34304"/>
+        <location filename="../src/MainWindow.cpp" line="34379"/>
         <source>Deleted prior session log %1.</source>
         <translation>Törölte a %1 korábbi munkamenetnaplóját.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34357"/>
-        <location filename="../src/MainWindow.cpp" line="34418"/>
+        <location filename="../src/MainWindow.cpp" line="34432"/>
+        <location filename="../src/MainWindow.cpp" line="34493"/>
         <source>Session log retention removed %1 older file(s); at most 20 files / 10 MB are kept.</source>
         <translation>Session log retenció eltávolított %1 régebbi fájl (s); legfeljebb 20 fájl / 10 MB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35208"/>
+        <location filename="../src/MainWindow.cpp" line="35283"/>
         <source>(no matching entries for this filter)</source>
         <translation>(nincs megfelelő bejegyzés erre a szűrőre)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35305"/>
+        <location filename="../src/MainWindow.cpp" line="35380"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
         <translation>A root komponens visszacsatolása elutasítva: a %1 megoldott komponens támogatja a védett futási rendszert; a %2 marad az elkötelezett komponens.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35315"/>
+        <location filename="../src/MainWindow.cpp" line="35390"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
         <translation>A root komponens visszacsatolása elutasítva: a %1 feloldott komponens nem bizonyíthatóan ugyanazon a top-szintű eszközön van, mint a %2; a %2 marad az elkötelezett komponens.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35324"/>
+        <location filename="../src/MainWindow.cpp" line="35399"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
         <translation>Cél root komponens által megerősített kiváltságos bizonyíték: %1 (volt %2). A kiválasztott cél most a megoldott komponenst használja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35574"/>
+        <location filename="../src/MainWindow.cpp" line="35649"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
         <translation>A Boot Bitch-nek máshonnan kell futnia, mint a javított rendszernek. Használj Linux élő USB-t vagy egy másik Linux-installációt egy másik fizikai meghajtón. A futó gazdatest védett a normál javítástól, de a Host Maintenance segítségével kifejezetten kiválasztható az őrzött natív diagnosztikára és a támogatott karbantartási fázisokra. Diagnosztika követi a Systems oldalt: a kiválasztott javítási meghajtó, amíg a Host Maintenance kikapcsolt, vagy a védett futó host, amíg aktív. Az első root action egyszer kéri a rendszergazdai engedélyezést ehhez a Boot Bitch ablakhoz; A fájl → Lock Administrator Session azonnal véget ér.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35589"/>
+        <location filename="../src/MainWindow.cpp" line="35664"/>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</source>
         <translation>&lt; h3 &gt; Boot Bitch %1 &lt; / h3 &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35590"/>
+        <location filename="../src/MainWindow.cpp" line="35665"/>
         <source>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</source>
         <translation>&lt; p &gt; &lt; b &gt; Fejlesztő: &lt; / b &gt; Captain Morgan12 &lt; / p &gt; &lt; p &gt; A natív Qt 6 Linux helyreállítási és boot-javítási segédprogram. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35592"/>
+        <location filename="../src/MainWindow.cpp" line="35667"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
         <translation>&lt; p &gt; &lt; b &gt; Őrzött javítási mód: &lt; / b &gt; csak olvasható diagnosztika lehet ellenőrizni a védett Running Host vagy egy kifejezetten kiválasztott javítási meghajtó. A Debian / Ubuntu-család javításai a visszaigazolás után egy kiváltságos segítőn keresztül futhatnak; A Host Maintenance ugyanazokat a támogatott szakaszokat teszi lehetővé az aktív rendszerben, miután megismételte a host identitását és a boot-mount ellenőrzést. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35593"/>
+        <location filename="../src/MainWindow.cpp" line="35668"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
         <translation>&lt; p &gt; Arch-family systems exposed backend profilaxis és őrzött csomag, initramfs, GRUB és hagyományos EFI javítás, amikor a tranzakció-specifikus preflights halad. Fedora / RPM-családi rendszerek tárják fel az őrzött dnf csomagot, dracut initramfs újjáépíti, GRUB2 konfiguráció és boot-kód javítás, és a rendszer GDM megjelenítési útvonalát ugyanabból a szondából; más RPM-család rendszerek csak a tranzakciós háttér megvalósításáig maradnak diagnoszták. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35594"/>
+        <location filename="../src/MainWindow.cpp" line="35669"/>
         <source>&lt;p&gt;The first privileged action authorizes one narrow helper session for the current Boot Bitch window while the Qt GUI remains unprivileged. It can be ended at any time from File → Lock Administrator Session.&lt;/p&gt;</source>
         <translation>&lt; p &gt; Az első privilegizált akció egy keskeny segítő munkamenetet engedélyez a jelenlegi Boot Bitch ablakhoz, míg a Qt GUI továbbra is kiváltságos. A program bármikor befejezhető a File → Lock Administrator Session-ből. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35595"/>
+        <location filename="../src/MainWindow.cpp" line="35670"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
         <translation>&lt; p &gt; LUKS cél kinyit, ellenőrzött kétirányú File Másolás, csak olvasható host / javítási diagnosztika, tranzakciós Btrfs pillanatfelvétel visszaállítás, offline grafikus login helyreállítás, disztribúció-aware EFI / UKI javítás és boot-stack egyeztetés engedélyezve az őrzött helperen keresztül. A Prevention roll back megőrzi az előző @ -t, és automatikusan visszaállítja, ha a kritikus utókapcsoló megbékélés nem sikerül. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37035"/>
-        <location filename="../src/MainWindow.cpp" line="39944"/>
+        <location filename="../src/MainWindow.cpp" line="37110"/>
+        <location filename="../src/MainWindow.cpp" line="40019"/>
         <source>Restore detected graphical login manager</source>
         <translation>Grafikus bejelentkezési kezelő visszaállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37036"/>
+        <location filename="../src/MainWindow.cpp" line="37111"/>
         <source>Reinstall EFI bootloader</source>
         <translation>EFI bootloader újratelepítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37050"/>
-        <location filename="../src/MainWindow.cpp" line="38884"/>
+        <location filename="../src/MainWindow.cpp" line="37125"/>
+        <location filename="../src/MainWindow.cpp" line="38959"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>Az Alpok GRUB EFI betöltő újratöltése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37052"/>
-        <location filename="../src/MainWindow.cpp" line="38887"/>
+        <location filename="../src/MainWindow.cpp" line="37127"/>
+        <location filename="../src/MainWindow.cpp" line="38962"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Regenerálja az Alpok GRUB konfigurációt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37062"/>
-        <location filename="../src/MainWindow.cpp" line="38857"/>
+        <location filename="../src/MainWindow.cpp" line="37137"/>
+        <location filename="../src/MainWindow.cpp" line="38932"/>
         <source>Update GRUB2 configuration</source>
         <translation>GRUB2 konfiguráció frissítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37064"/>
-        <location filename="../src/MainWindow.cpp" line="38860"/>
+        <location filename="../src/MainWindow.cpp" line="37139"/>
+        <location filename="../src/MainWindow.cpp" line="38935"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>A GRUB2 bootloader újratelepítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37071"/>
-        <location filename="../src/MainWindow.cpp" line="38931"/>
+        <location filename="../src/MainWindow.cpp" line="37146"/>
+        <location filename="../src/MainWindow.cpp" line="39006"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>initramfs (dracut) újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37114"/>
+        <location filename="../src/MainWindow.cpp" line="37189"/>
         <source>%1. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37116"/>
+        <location filename="../src/MainWindow.cpp" line="37191"/>
         <source>Execution order %1: %2</source>
         <translation>Végrehajtási sorrend %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37129"/>
+        <location filename="../src/MainWindow.cpp" line="37204"/>
         <source>1 stage selected</source>
         <translation>1 szakasz kijelölve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37130"/>
+        <location filename="../src/MainWindow.cpp" line="37205"/>
         <source>%1 stages selected</source>
         <translation>Kiválasztott %1 szakaszok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37174"/>
+        <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>No selected stages are available. %1</source>
         <translation>Nincs kijelölt szakasz. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37181"/>
+        <location filename="../src/MainWindow.cpp" line="37256"/>
         <source> Please regenerate diagnostics before starting another repair.</source>
         <translation>Kérem, újítsa fel a diagnózist, mielőtt újabb javítást kezd.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37184"/>
+        <location filename="../src/MainWindow.cpp" line="37259"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
         <translation>Kész: szükséges tárolt olvasó- csak diagnosztika áll rendelkezésre a kiválasztott szakaszok. Vizsgálja meg őket Diagnosztika vagy Logs, mielőtt megerősíti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37190"/>
-        <location filename="../src/MainWindow.cpp" line="39987"/>
+        <location filename="../src/MainWindow.cpp" line="37265"/>
+        <location filename="../src/MainWindow.cpp" line="40062"/>
         <source>No Full Repair stages are selected.</source>
         <translation>Nincs teljes javítási szakasz kiválasztva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37219"/>
+        <location filename="../src/MainWindow.cpp" line="37294"/>
         <source>Disabled in Settings</source>
         <translation>Letiltva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37226"/>
+        <location filename="../src/MainWindow.cpp" line="37301"/>
         <source>Enabled in Settings</source>
         <translation>Beállítások</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37227"/>
+        <location filename="../src/MainWindow.cpp" line="37302"/>
         <source>Disabled in Settings — enable it to include this stage</source>
         <translation>Letiltva a Beállítások - lehetővé teszi, hogy tartalmazza ezt a szakaszt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37231"/>
+        <location filename="../src/MainWindow.cpp" line="37306"/>
         <source>Always preflight</source>
         <translation>Mindig Preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37273"/>
-        <location filename="../src/MainWindow.cpp" line="37275"/>
-        <location filename="../src/MainWindow.cpp" line="37281"/>
+        <location filename="../src/MainWindow.cpp" line="37348"/>
+        <location filename="../src/MainWindow.cpp" line="37350"/>
+        <location filename="../src/MainWindow.cpp" line="37356"/>
         <source>Manual recovery tool</source>
         <translation>Kézi helyreállító eszköz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37286"/>
+        <location filename="../src/MainWindow.cpp" line="37361"/>
         <source>Unavailable: %1</source>
         <translation>Nem elérhető: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37503"/>
+        <location filename="../src/MainWindow.cpp" line="37578"/>
         <source>Orphaned headers (no matching kernel): %1.</source>
         <translation>Árvafejlécek (nincs egyező kernel): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37680"/>
+        <location filename="../src/MainWindow.cpp" line="37755"/>
         <source>Select a tool to review its workflow.</source>
         <translation>Válasszon ki egy eszközt a munkafolyamatának felülvizsgálatára.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37728"/>
+        <location filename="../src/MainWindow.cpp" line="37803"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>Ellenőrizzék a futtató host vagy a kiválasztott javítási rendszer talp, fájlrendszer metaadatok, boot fájlok, térkép konzisztencia és függőségi készség előtt bármilyen javítási művelet. Ez egy független biztonsági Preflight, nem egy opcionális teljes javítási szakasz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37731"/>
+        <location filename="../src/MainWindow.cpp" line="37806"/>
         <source>Validate</source>
         <translation>Jóváhagyás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37733"/>
+        <location filename="../src/MainWindow.cpp" line="37808"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>Teljes javítás: automatikus biztonság Preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37736"/>
+        <location filename="../src/MainWindow.cpp" line="37811"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>Teljes megszakított dpkg csomag konfiguráció a futó gazdatestben vagy kiválasztott javítórendszerben. Ez ugyanaz a szakasz által vezérelt Beállítások → Teljes javítási terv → Teljes megszakított csomag konfiguráció, de azt is lehet futtatni függetlenül itt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37738"/>
+        <location filename="../src/MainWindow.cpp" line="37813"/>
         <source>Complete Configuration</source>
         <translation>Teljes beállítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37740"/>
-        <location filename="../src/MainWindow.cpp" line="37751"/>
-        <location filename="../src/MainWindow.cpp" line="37762"/>
-        <location filename="../src/MainWindow.cpp" line="37790"/>
-        <location filename="../src/MainWindow.cpp" line="37797"/>
-        <location filename="../src/MainWindow.cpp" line="37830"/>
-        <location filename="../src/MainWindow.cpp" line="37873"/>
-        <location filename="../src/MainWindow.cpp" line="37900"/>
-        <location filename="../src/MainWindow.cpp" line="37915"/>
-        <location filename="../src/MainWindow.cpp" line="37922"/>
-        <location filename="../src/MainWindow.cpp" line="37933"/>
+        <location filename="../src/MainWindow.cpp" line="37815"/>
+        <location filename="../src/MainWindow.cpp" line="37826"/>
+        <location filename="../src/MainWindow.cpp" line="37837"/>
+        <location filename="../src/MainWindow.cpp" line="37865"/>
+        <location filename="../src/MainWindow.cpp" line="37872"/>
+        <location filename="../src/MainWindow.cpp" line="37905"/>
+        <location filename="../src/MainWindow.cpp" line="37948"/>
+        <location filename="../src/MainWindow.cpp" line="37975"/>
+        <location filename="../src/MainWindow.cpp" line="37990"/>
+        <location filename="../src/MainWindow.cpp" line="37997"/>
+        <location filename="../src/MainWindow.cpp" line="38008"/>
         <source>Full Repair plan: %1</source>
         <translation>Teljes javítási terv: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37743"/>
+        <location filename="../src/MainWindow.cpp" line="37818"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>Javítási csomag függések a futó host vagy kiválasztott javítási rendszer után kötelező biztonsági Preflight. Debian / Ubuntu használ APT; Arch használ egy homokozó- preferált teljes pacman tranzakció; Alpine használ apk fix egy szimuláció először. Ez a térkép közvetlenül a Beállítások → Javítás törött csomag függések.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37746"/>
+        <location filename="../src/MainWindow.cpp" line="37821"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora / RPM helyreállítja a hiányzó vagy korrupt csomagfájlokat egy szimulált dnf reinstall tranzakció segítségével.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37749"/>
+        <location filename="../src/MainWindow.cpp" line="37824"/>
         <source>Repair Dependencies</source>
         <translation>Javítási követelmények</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37754"/>
+        <location filename="../src/MainWindow.cpp" line="37829"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Frissítse a Debian / Ubuntu APT metaadatait a futtató gazdatestben vagy a kiválasztott javítórendszerben a telepített csomagok korszerűsítése nélkül. Arch és Alpine szándékosan megtagadja a részleges metadata-only tranzakciót; őrzött korszerűsítése felfrissíti magát a csomag index. Ez a térkép közvetlenül a Beállítások → Frissítés csomag metaadatok.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37757"/>
+        <location filename="../src/MainWindow.cpp" line="37832"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>A Fedora a dnf makecache-t használja önálló metaadatfázisként.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37760"/>
+        <location filename="../src/MainWindow.cpp" line="37835"/>
         <source>Refresh Metadata</source>
         <translation>A metaadatok frissítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37788"/>
+        <location filename="../src/MainWindow.cpp" line="37863"/>
         <source>Simulate and Upgrade</source>
         <translation>Szimuláció és korszerűsítés</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33434"/>
+        <location filename="../src/MainWindow.cpp" line="33509"/>
         <source>Rebuild DKMS</source>
         <translation>DKMS újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37828"/>
+        <location filename="../src/MainWindow.cpp" line="37903"/>
         <source>Restore Graphical Login</source>
         <translation>Grafikus bejelentkezés visszaállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37865"/>
+        <location filename="../src/MainWindow.cpp" line="37940"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>A initramfs képek újraépítése a futtató gazdatesthez vagy a kiválasztott javítórendszerhez csak a térkép és a crypttab konzisztencia ellenőrzése után. A segítő update-initramfs-et használ Debian / Ubuntu-n, tranzakciós-specifikus mkinitcpio vizsgálatokat Arch-on, és mkinitfs kísérleteket Alpine-on.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37871"/>
+        <location filename="../src/MainWindow.cpp" line="37946"/>
         <source>Rebuild Initramfs</source>
         <translation>Initramfs újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37898"/>
+        <location filename="../src/MainWindow.cpp" line="37973"/>
         <source>Repair EFI / UKI</source>
         <translation>EFI / UKI javítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37903"/>
+        <location filename="../src/MainWindow.cpp" line="37978"/>
         <source>GRUB2 configuration</source>
         <translation>GRUB2 konfiguráció</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37907"/>
+        <location filename="../src/MainWindow.cpp" line="37982"/>
         <source>Regenerate GRUB2</source>
         <translation>A GRUB2 regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37910"/>
+        <location filename="../src/MainWindow.cpp" line="37985"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Regenerálja a futtató gazdatestet vagy a kiválasztott javítórendszer GRUB menüjét / konfigurációját a kötelező Preflight. A Debian / Ubuntu update-grub-et használ; az Arch és az Alpine grub-mkconfig-et egy elszigetelt kísérleti kimenetel, egy entry-conservation guard és egy tekercs segítségével, amikor egy korábbi menübejegyzés elveszne. Ez nem telepíti újra a EFI betöltő fájlokat; használja a EFI / UKI bootloader-t, ha a firmware betöltő javításra szorul.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37912"/>
+        <location filename="../src/MainWindow.cpp" line="37987"/>
         <source>Regenerate GRUB</source>
         <translation>GRUB regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37918"/>
+        <location filename="../src/MainWindow.cpp" line="37993"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>Regenerálja a futtató gazdatestet vagy a kiválasztott javítórendszer extlinux bootloader konfigurációját a kötelező biztonsági Preflight után. Az észlelt syslinux / extlinux backend update-extlinux-ot használ egy entry-conservation védővel és egy boot-result mentéssel; a meglévő boot bejegyzéseket soha nem ejtik. Ez csak a konfigurációt regenerálja, és nem telepíti újra a bootloader fájlokat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37920"/>
+        <location filename="../src/MainWindow.cpp" line="37995"/>
         <source>Regenerate extlinux</source>
         <translation>A extlinux regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37931"/>
+        <location filename="../src/MainWindow.cpp" line="38006"/>
         <source>Check File Systems</source>
         <translation>Fájlrendszerek ellenőrzése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37946"/>
+        <location filename="../src/MainWindow.cpp" line="38021"/>
         <source>Reconcile Boot Stack</source>
         <translation>Reconcile Boot Stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37948"/>
-        <location filename="../src/MainWindow.cpp" line="37956"/>
+        <location filename="../src/MainWindow.cpp" line="38023"/>
+        <location filename="../src/MainWindow.cpp" line="38031"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>Teljes javítási terv: Kézi helyreállítási eszköz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37979"/>
+        <location filename="../src/MainWindow.cpp" line="38054"/>
         <source>Repair kernels</source>
         <translation>Szerecsendió</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37983"/>
+        <location filename="../src/MainWindow.cpp" line="38058"/>
         <source>Unknown repair tool</source>
         <translation>Ismeretlen javítási eszköz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37984"/>
+        <location filename="../src/MainWindow.cpp" line="38059"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>Nincs javítási munkafolyamat regisztrálva ez a tétel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26937"/>
-        <location filename="../src/MainWindow.cpp" line="37985"/>
+        <location filename="../src/MainWindow.cpp" line="27012"/>
+        <location filename="../src/MainWindow.cpp" line="38060"/>
         <source>Unavailable</source>
         <translation>Nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37804"/>
+        <location filename="../src/MainWindow.cpp" line="37879"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>Járjon végig egy bizonyítékvezérelt munkamenetet a grafikus bejelentkezés javításához: állítsa vissza az alapértelmezett bejelentkezéskezelőt (a telepített csomagok bizonyítékaiból levezetve, soha nem beégetett térkép), vagy váltson másik kezelőre a váltást megnevező megerősítés mögött, minden lépés itt újra ellenőrzésre kerül. A várt lemezfeloldási felszólítás megkapja a konzol-útvonal javítását, hogy látható maradjon; a segéd soha nem indít maga grafikus munkamenetet.</translation>
     </message>
@@ -16068,155 +16099,155 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <translation type="vanished">A openrc-en a Runlevel linket visszaállítjuk anélkül, hogy elindítanánk a kezelőt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37939"/>
+        <location filename="../src/MainWindow.cpp" line="38014"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>Egyeztesse a gyökeret a rendszerindítási elemeivel részleges frissítés vagy pillanatkép-visszaállítás után: ellenőrizze a mapper/crypttab-ot, építse újra a telepített kernelek initramfs-képeit, javítsa a bootloader elérési útját és állítsa elő újra a konfigurációját, minden lépés itt újra ellenőrzésre kerül; a munkamenetben már lefutott EFI / UKI-javítás újra felhasználásra kerül. A kernelek és a nem kapcsolódó rendszerindítási bejegyzések soha nem törlődnek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37967"/>
+        <location filename="../src/MainWindow.cpp" line="38042"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>Járja végig a hiányzó kezdőkönyvtárak javítását a képernyőn látható törvényszéki bizonyítékokkal: minden hiányzó kezdőkönyvtárú fiók újra létrejön a váztár sablonjából a megfelelő tulajdonjoggal, vagy egy bizonyított biztonsági forrásból (/home-pillanatkép vagy a visszavonási pont) áll helyre, ha létezik. Semmi sem jön létre vagy másolódik, amíg meg nem erősíti a változást; az okként bizonyított Boot Bitch-visszaállítás a /home visszaállításához vezet vak újralétrehozás helyett.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37987"/>
+        <location filename="../src/MainWindow.cpp" line="38062"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Teljes javítási terv: nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38011"/>
+        <location filename="../src/MainWindow.cpp" line="38086"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Újrahasználat: a bootloader javítás ebből a munkamenetből újra lesz használva (a bootloader újraépítése és a GRUB regenerálása kimarad).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38790"/>
+        <location filename="../src/MainWindow.cpp" line="38865"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>Ez a szakasz alapértelmezett: válassza ki itt, hogy tartalmazza a teljes javítás.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38867"/>
+        <location filename="../src/MainWindow.cpp" line="38942"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>Javítás törött csomag függések (az összes észlelt csomagkezelők)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38870"/>
+        <location filename="../src/MainWindow.cpp" line="38945"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>Telepített csomagok korszerűsítése (valamennyi észlelt csomagkezelő)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38877"/>
+        <location filename="../src/MainWindow.cpp" line="38952"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>Alpesi csomagok javítása (apk fix)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38880"/>
+        <location filename="../src/MainWindow.cpp" line="38955"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>Fokozott alpesi csomagok (apk frissítés)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38896"/>
+        <location filename="../src/MainWindow.cpp" line="38971"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>Javítás Arch csomag függések (teljes pacman tranzakció)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38899"/>
+        <location filename="../src/MainWindow.cpp" line="38974"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>Frissítés Arch csomagok (teljes pacman tranzakció)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38907"/>
+        <location filename="../src/MainWindow.cpp" line="38982"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>Fedora-csomagok javítása (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38910"/>
+        <location filename="../src/MainWindow.cpp" line="38985"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>Csomagmetaadatok frissítése (dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38913"/>
+        <location filename="../src/MainWindow.cpp" line="38988"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Frissítés Fedora csomagok (dnf frissítés)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38918"/>
+        <location filename="../src/MainWindow.cpp" line="38993"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Grafikus bejelentkezési menedzser (OpenRC runlevel) visszaállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38926"/>
+        <location filename="../src/MainWindow.cpp" line="39001"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>Grafikus bejelentkezési kezelő (%1) visszaállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38935"/>
+        <location filename="../src/MainWindow.cpp" line="39010"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>A initramfs (mkinitfs) újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38939"/>
+        <location filename="../src/MainWindow.cpp" line="39014"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>A initramfs (mkinitcpio) újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38944"/>
-        <location filename="../src/MainWindow.cpp" line="39712"/>
+        <location filename="../src/MainWindow.cpp" line="39019"/>
+        <location filename="../src/MainWindow.cpp" line="39787"/>
         <source>Regenerate extlinux configuration</source>
         <translation>A extlinux beállítás regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38965"/>
+        <location filename="../src/MainWindow.cpp" line="39040"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>A gazdatest védett, önmagától nem javítható.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38969"/>
+        <location filename="../src/MainWindow.cpp" line="39044"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>A kiválasztott Linux root még mindig LUKS-titkosított. Először nyisd ki, frissítsd az eszközöket, majd válaszd ki a feltérképezett fájlrendszert.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38973"/>
+        <location filename="../src/MainWindow.cpp" line="39048"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>A kijelölt célon nem azonosították a Linux root fájlrendszert.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38984"/>
+        <location filename="../src/MainWindow.cpp" line="39059"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>pkexec / Polkit szükséges a javítási műveletek engedélyezéséhez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39004"/>
+        <location filename="../src/MainWindow.cpp" line="39079"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>A futtató tárcsa és root komponens nem sikerült megoldani.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39011"/>
+        <location filename="../src/MainWindow.cpp" line="39086"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>A kiválasztott host identitás már nem védett futtató rendszer. Frissítse az eszközöket, mielőtt újra megpróbálja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39021"/>
+        <location filename="../src/MainWindow.cpp" line="39096"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec / Polkit szükséges a host karbantartásához.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39026"/>
+        <location filename="../src/MainWindow.cpp" line="39101"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>A futtató gazdatest készen áll a kifejezetten őrzött karbantartásra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39034"/>
+        <location filename="../src/MainWindow.cpp" line="39109"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>Válassza ki először a Host Maintenance-t a védett Running-host kártyán.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39044"/>
+        <location filename="../src/MainWindow.cpp" line="39119"/>
         <source>Confirm changes to the running host</source>
         <translation>Változások megerősítése a futó gazdatestben</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39045"/>
+        <location filename="../src/MainWindow.cpp" line="39120"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -16233,12 +16264,12 @@ A következő őrzött változtatások az aktív rendszeren mennek tovább:
 A segítő önállóan újra ellenőrzi, hogy a kiválasztott lemez háttámlái /, /boot és /boot/efi, és alkalmazza ugyanazt a csomagot, térkép, EFI / NVRAM és GRUB megőrzési biztosítékokat használt javítási célokat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39053"/>
+        <location filename="../src/MainWindow.cpp" line="39128"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>A kiválasztott javítórendszer módosításainak megerősítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39054"/>
+        <location filename="../src/MainWindow.cpp" line="39129"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -16255,46 +16286,46 @@ A következő célrendszer-módosítások futnak:
 A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és elutasítja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39051"/>
-        <location filename="../src/MainWindow.cpp" line="39060"/>
+        <location filename="../src/MainWindow.cpp" line="39126"/>
+        <location filename="../src/MainWindow.cpp" line="39135"/>
         <source>Run Repair</source>
         <translation>Javítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39078"/>
+        <location filename="../src/MainWindow.cpp" line="39153"/>
         <source>Repair unavailable</source>
         <translation>Nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39486"/>
+        <location filename="../src/MainWindow.cpp" line="39561"/>
         <source>%1 failed</source>
         <translation>%1 sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39486"/>
+        <location filename="../src/MainWindow.cpp" line="39561"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>A javítás nem sikerült. Tekintse át az elfogott helper kimenetet Logs a sikertelen szakasz és annak oka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39606"/>
+        <location filename="../src/MainWindow.cpp" line="39681"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>A fájlrendszer ellenőrzése és javítása már folyamatban van. Várjuk meg, amíg befejeződik egy újabb javítás, ez a kérés nem sorban állt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39610"/>
+        <location filename="../src/MainWindow.cpp" line="39685"/>
         <source>File system repair in progress</source>
         <translation>A fájlrendszer javítása folyamatban</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39628"/>
-        <location filename="../src/MainWindow.cpp" line="39994"/>
+        <location filename="../src/MainWindow.cpp" line="39703"/>
+        <location filename="../src/MainWindow.cpp" line="40069"/>
         <source>Repair diagnostics required</source>
         <translation>Javítási diagnosztika szükséges</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13869"/>
-        <location filename="../src/MainWindow.cpp" line="39632"/>
-        <location filename="../src/MainWindow.cpp" line="39785"/>
+        <location filename="../src/MainWindow.cpp" line="39707"/>
+        <location filename="../src/MainWindow.cpp" line="39860"/>
         <source>Repair tool unavailable</source>
         <translation>Javító eszköz nem elérhető</translation>
     </message>
@@ -16321,7 +16352,7 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10235"/>
-        <location filename="../src/MainWindow.cpp" line="27773"/>
+        <location filename="../src/MainWindow.cpp" line="27848"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
         <translation>Futtassa le a kijelölt csak olvasási diagnosztikát az aktuális tartományhoz.</translation>
     </message>
@@ -16386,47 +16417,47 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
         <translation>Kiválasztott javítási cél: Javítás, Diagnosztika, Snapshots és File Másolás cél ez a meghajtó, amíg a Select Target választ egy másik. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27894"/>
+        <location filename="../src/MainWindow.cpp" line="27969"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
         <translation>Kapott %1 eredmény; használja a Re-run friss adatokat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31775"/>
+        <location filename="../src/MainWindow.cpp" line="31850"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>A felhasználó által törölt diagnosztika; a részleges eredményt elvetették, és az erre a hatványra vonatkozó bizonyítékokat érvénytelenítették. Futtasd le újra a diagnosztikát, mielőtt bármit is megjavítanánk.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31779"/>
+        <location filename="../src/MainWindow.cpp" line="31854"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and this diagnostic&apos;s cached section was invalidated. Run it again before any repair.</source>
         <translation>A felhasználó által törölt diagnosztika; a részleges eredményt elvetették, és a diagnosztikai tárca részét érvénytelenítették. Futtasd újra, mielőtt megjavítanád.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37768"/>
+        <location filename="../src/MainWindow.cpp" line="37843"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>Először szimuláljuk a csomag tranzakciót, megvizsgáljuk a javasolt eltávolításokat, majd biztonságos frissítést alkalmazunk.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37771"/>
+        <location filename="../src/MainWindow.cpp" line="37846"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>A Debian / Ubuntu a apt módot (frissítés vagy teljes frissítés) választja a szimulációs visszajelzésből.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37774"/>
+        <location filename="../src/MainWindow.cpp" line="37849"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>Az észlelt apk backend fut saját őrzött frissítési tranzakció is.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37778"/>
+        <location filename="../src/MainWindow.cpp" line="37853"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Arch futtat egy teljes pacman tranzakciót a szandálozott letöltés előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37781"/>
+        <location filename="../src/MainWindow.cpp" line="37856"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Alpine fut egy őrzött apk frissítési tranzakció után a szimuláció.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37784"/>
+        <location filename="../src/MainWindow.cpp" line="37859"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora fut egy őrzött dnf frissítési tranzakció után eltávolítási - és lefelé-mentes, aláírt-ellenőrzött szimuláció.</translation>
     </message>
@@ -16439,13 +16470,13 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
         <translation type="vanished">Az észlelt backend a GDM3; konfigurációja az / etc / gdm3 / daemon.confferben él.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37814"/>
-        <location filename="../src/MainWindow.cpp" line="37894"/>
+        <location filename="../src/MainWindow.cpp" line="37889"/>
+        <location filename="../src/MainWindow.cpp" line="37969"/>
         <source>The detected backend is %1.</source>
         <translation>Az érzékelt háttér %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37868"/>
+        <location filename="../src/MainWindow.cpp" line="37943"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>Az észlelt dracut backend pár minden telepített kernel a /boot vmlinuz és initramfs kép, ellenőrzi a próbaépítmény az lsinitrd, és támogatja minden képet, így egy sikertelen ellenőrzés helyreállítja azt.</translation>
     </message>
@@ -16474,241 +16505,241 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
         <translation type="vanished">Egy Fedora BIOS cél ez validates mapper / crypttab, újjáépíti a dracut initramfs képeket, és regenerálja a GRUB2 konfiguráció (konfigurált; az őrzött bootloader újra telepíti marad a GRUB szakaszban).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38785"/>
+        <location filename="../src/MainWindow.cpp" line="38860"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>Még nincs tárolt képesség bizonyíték; a mentett kiválasztást megőrzi és újra ellenőrzi a diagnosztika után.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39637"/>
+        <location filename="../src/MainWindow.cpp" line="39712"/>
         <source>Validate running host</source>
         <translation>Futó host jóváhagyása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39642"/>
+        <location filename="../src/MainWindow.cpp" line="39717"/>
         <source>Validate repair target</source>
         <translation>Javítási cél jóváhagyása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39656"/>
-        <location filename="../src/MainWindow.cpp" line="40001"/>
-        <location filename="../src/MainWindow.cpp" line="40415"/>
+        <location filename="../src/MainWindow.cpp" line="39731"/>
+        <location filename="../src/MainWindow.cpp" line="40076"/>
+        <location filename="../src/MainWindow.cpp" line="40490"/>
         <source>running host</source>
         <translation>futó host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39657"/>
-        <location filename="../src/MainWindow.cpp" line="40002"/>
-        <location filename="../src/MainWindow.cpp" line="40416"/>
+        <location filename="../src/MainWindow.cpp" line="39732"/>
+        <location filename="../src/MainWindow.cpp" line="40077"/>
+        <location filename="../src/MainWindow.cpp" line="40491"/>
         <source>selected repair system</source>
         <translation>kiválasztott javítórendszer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39661"/>
+        <location filename="../src/MainWindow.cpp" line="39736"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>Teljes megszakított konfiguráció a %1-ben dpkg --konfigurálva -a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39665"/>
+        <location filename="../src/MainWindow.cpp" line="39740"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>Javítás törött APT csomag függősége a %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39669"/>
+        <location filename="../src/MainWindow.cpp" line="39744"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>Az APT csomag metaadatainak frissítése a %1-ben</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39673"/>
+        <location filename="../src/MainWindow.cpp" line="39748"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>Futtassa a disztribúció-specifikus tranzakció Preflight, majd válasszon egy biztonságos frissítést a %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39695"/>
+        <location filename="../src/MainWindow.cpp" line="39770"/>
         <source>Rebuild initramfs</source>
         <translation>initramfs újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39697"/>
+        <location filename="../src/MainWindow.cpp" line="39772"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Trial-build, majd újjáépíteni az összes initramfs képeket a %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39699"/>
+        <location filename="../src/MainWindow.cpp" line="39774"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>EFI / UKI bootloader javítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39703"/>
-        <location filename="../src/MainWindow.cpp" line="39727"/>
+        <location filename="../src/MainWindow.cpp" line="39778"/>
+        <location filename="../src/MainWindow.cpp" line="39802"/>
         <source>detected bootloader</source>
         <translation>érzékelt bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39705"/>
+        <location filename="../src/MainWindow.cpp" line="39780"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>Javítsa a %1 %2 boot patch keresztül őrzött telepítő vagy eladó építész, megőrzi minden más boot bejegyzést</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39706"/>
+        <location filename="../src/MainWindow.cpp" line="39781"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Egy hitelesített default-loader bejegyzés visszaállítása, amikor az őrzött telepítő csak fájlokat írt</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4663"/>
-        <location filename="../src/MainWindow.cpp" line="39708"/>
+        <location filename="../src/MainWindow.cpp" line="39783"/>
         <source>Regenerate GRUB configuration</source>
         <translation>A GRUB beállításai</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31712"/>
-        <location filename="../src/MainWindow.cpp" line="31720"/>
+        <location filename="../src/MainWindow.cpp" line="31787"/>
+        <location filename="../src/MainWindow.cpp" line="31795"/>
         <source>Running %1 diagnostic: %2</source>
         <translation>%1 diagnosztika futtatása: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32228"/>
+        <location filename="../src/MainWindow.cpp" line="32303"/>
         <source>Regenerating Host diagnostics automatically</source>
         <translation>A host diagnosztika automatikus regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32229"/>
+        <location filename="../src/MainWindow.cpp" line="32304"/>
         <source>Regenerating Target diagnostics automatically</source>
         <translation>A Cél diagnosztika automatikus regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32231"/>
+        <location filename="../src/MainWindow.cpp" line="32306"/>
         <source>Running all Host diagnostics</source>
         <translation>Az összes host diagnosztika futtatása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32232"/>
+        <location filename="../src/MainWindow.cpp" line="32307"/>
         <source>Running all Target diagnostics</source>
         <translation>Az összes Cél diagnosztika futtatása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31379"/>
-        <location filename="../src/MainWindow.cpp" line="32776"/>
+        <location filename="../src/MainWindow.cpp" line="31454"/>
+        <location filename="../src/MainWindow.cpp" line="32851"/>
         <source>Regenerating Host diagnostics</source>
         <translation>A host diagnosztika regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26717"/>
+        <location filename="../src/MainWindow.cpp" line="26792"/>
         <source>No</source>
         <translation>Nem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30383"/>
+        <location filename="../src/MainWindow.cpp" line="30458"/>
         <source>%1 aborted — %2</source>
         <translation>%1 megszakítva - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31378"/>
-        <location filename="../src/MainWindow.cpp" line="32777"/>
+        <location filename="../src/MainWindow.cpp" line="31453"/>
+        <location filename="../src/MainWindow.cpp" line="32852"/>
         <source>Regenerating Target diagnostics</source>
         <translation>Céldiagnosztika regenerálása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32007"/>
+        <location filename="../src/MainWindow.cpp" line="32082"/>
         <source>Write</source>
         <translation>Írás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32527"/>
+        <location filename="../src/MainWindow.cpp" line="32602"/>
         <source>automatic diagnostics regeneration enabled</source>
         <translation>automatikus diagnosztika regenerálás engedélyezve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32530"/>
+        <location filename="../src/MainWindow.cpp" line="32605"/>
         <source>running-host maintenance deselected</source>
         <translation>Running-host karbantartás selected</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32533"/>
+        <location filename="../src/MainWindow.cpp" line="32608"/>
         <source>running-host maintenance selected</source>
         <translation>Running-host karbantartás kiválasztva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32536"/>
+        <location filename="../src/MainWindow.cpp" line="32611"/>
         <source>running-host default boot entry changed</source>
         <translation>Running-host alapértelmezett boot bejegyzés megváltozott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32539"/>
+        <location filename="../src/MainWindow.cpp" line="32614"/>
         <source>repair target selection changed</source>
         <translation>a javítási cél kiválasztása megváltozott</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32542"/>
+        <location filename="../src/MainWindow.cpp" line="32617"/>
         <source>diagnostic cancelled by the user</source>
         <translation>a felhasználó által törölt diagnosztika</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32545"/>
+        <location filename="../src/MainWindow.cpp" line="32620"/>
         <source>snapshot rollback completed</source>
         <translation>pillanatfelvétel kész</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32548"/>
+        <location filename="../src/MainWindow.cpp" line="32623"/>
         <source>snapshot rollback failed</source>
         <translation>a pillanatfelvétel nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32551"/>
+        <location filename="../src/MainWindow.cpp" line="32626"/>
         <source>target diagnostic identity changed</source>
         <translation>a céldiagnosztikai azonosító megváltozása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32554"/>
+        <location filename="../src/MainWindow.cpp" line="32629"/>
         <source>target configuration edited</source>
         <translation>célkonfiguráció szerkesztve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32557"/>
+        <location filename="../src/MainWindow.cpp" line="32632"/>
         <source>administrator authorization became active</source>
         <translation>A rendszergazdai felhatalmazás aktív lett</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32560"/>
+        <location filename="../src/MainWindow.cpp" line="32635"/>
         <source>Full Repair plan completed</source>
         <translation>Teljes javítási terv befejezve</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32563"/>
+        <location filename="../src/MainWindow.cpp" line="32638"/>
         <source>a package install that made no package changes (capability evidence re-probe)</source>
         <translation>egy csomag telepítése, amely nem változtatott csomagon (képesség bizonyíték re-szonda)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34023"/>
+        <location filename="../src/MainWindow.cpp" line="34098"/>
         <source>ERROR: cannot read the session log %1</source>
         <translation>ERROR: nem tudja elolvasni a munkamenet napló %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34123"/>
+        <location filename="../src/MainWindow.cpp" line="34198"/>
         <source>The selected log entry is not a valid session log; the note was not written.</source>
         <translation>A kijelölt naplóbejegyzés nem érvényes munkamenet napló; a megjegyzés nem volt megírva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34148"/>
+        <location filename="../src/MainWindow.cpp" line="34223"/>
         <source>This note will be appended to the selected session log %1.</source>
         <translation>Ez a megjegyzés a %1 munkamenet-naplóhoz lesz csatolva.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34157"/>
+        <location filename="../src/MainWindow.cpp" line="34232"/>
         <source>Enter the note text</source>
         <translation>Adja meg a megjegyzés szövegét</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34198"/>
+        <location filename="../src/MainWindow.cpp" line="34273"/>
         <source>The selected session log %1 is not writable; the note was not added.</source>
         <translation>A kijelölt munkamenet napló %1 nem írható; a megjegyzés nem került hozzáadásra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34208"/>
+        <location filename="../src/MainWindow.cpp" line="34283"/>
         <source>NOTE appended to prior session log %1: %2</source>
         <translation>Megjegyzés csatolva a korábbi munkamenet napló %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34301"/>
+        <location filename="../src/MainWindow.cpp" line="34376"/>
         <source>Unable to delete %1.
 
 %2</source>
@@ -16717,22 +16748,22 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34391"/>
+        <location filename="../src/MainWindow.cpp" line="34466"/>
         <source>Session log retention</source>
         <translation>Munkamenet-napló megőrzése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37123"/>
+        <location filename="../src/MainWindow.cpp" line="37198"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
         <translation>Nincs kijelölve teljes javítási szakasz - a beállítási terv vagy beállítások használata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37173"/>
+        <location filename="../src/MainWindow.cpp" line="37248"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
         <translation>A javítási szakaszok nem kerülnek kiválasztásra. A beállítási terv segítségével válassza ki a teljes javítás szakaszait.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37456"/>
+        <location filename="../src/MainWindow.cpp" line="37531"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
         <translation>Adattár legújabb kernel: %1 (újabb, mint a telepített legújabb; %2).</translation>
     </message>
@@ -16741,12 +16772,12 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
         <translation type="vanished">A openrc-en a Runlevel kapcsolat helyreáll.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37848"/>
+        <location filename="../src/MainWindow.cpp" line="37923"/>
         <source>Repair input devices</source>
         <translation>Beépített javítási eszközök</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37860"/>
+        <location filename="../src/MainWindow.cpp" line="37935"/>
         <source>Repair network</source>
         <translation>Javítóhálózat</translation>
     </message>
@@ -16755,42 +16786,42 @@ A futtató gazdatestet a kiváltságos segítő önállóan ellenőrzi és eluta
         <translation type="vanished">A sikertelen telepítés helyreállítja a ESP biztonsági mentést; a dekódolt bejegyzések megőrzik a forgalmazó / eladó címkéjét és a meghajtó modelljét, és nem távolítják el a más lemezeken lévő nem kapcsolódó bejegyzéseket.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37904"/>
+        <location filename="../src/MainWindow.cpp" line="37979"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Regenerálja a futtató gazdatestet vagy a kiválasztott javítórendszer GRUB2 konfigurációját (grub2- mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg a BLS bejegyzésekkel együtt) a kötelező biztonsági Preflight, egy belépővédő és egy hátvéd használatával, így nincs menü vagy BLS bejegyzés elveszett. Ha a csak boot-kód szonda megtalálja az MBR vagy BIOS boot partíciót, akkor ugyanez a szakasz egy őrzött grub2- install --target = i386- pc boot-code reinstall with backup and rollback; soha nem ír firmware NVRAM vagy visszaállítja a EFI betöltő fájlokat - használja a EFI / UKI bootloader-t, amikor magának a firmware betöltőnek szüksége van a javításra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37975"/>
+        <location filename="../src/MainWindow.cpp" line="38050"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>Felülvizsgálja a telepített kernel leltárt, és válasszon egy beton kernel javítási művelet: távolítsa el a legrégebbi / felülseded vagy legújabb kernel, távolítsa el árva fejlécek / komponensek / build támogatás, telepítse hiányzó fejlécek, újra telepíteni egy hiányos kernel, vagy telepítse a repository-legújabb kernel. Semmi sem távolítható el vagy módosítható, amíg meg nem erősíted. A futó kernel mindig védett, és a fennmaradó kernelek initramfs képei és a bootloader konfigurációja eltávolítás után regenerálódik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <location filename="../src/MainWindow.cpp" line="38166"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>Válasszon egy GPU meghajtó javítási művelet a bizonyítékok.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38093"/>
+        <location filename="../src/MainWindow.cpp" line="38168"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>Válassza ki a bemeneti eszköz javítási művelet a bizonyítékok.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38095"/>
+        <location filename="../src/MainWindow.cpp" line="38170"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>Válassza ki a hálózati javítási művelet a bizonyítékok.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39146"/>
+        <location filename="../src/MainWindow.cpp" line="39221"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>Private action: %1 on %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39176"/>
+        <location filename="../src/MainWindow.cpp" line="39251"/>
         <source>Running Host repair: %1…</source>
         <translation>Running Host javítás: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39177"/>
+        <location filename="../src/MainWindow.cpp" line="39252"/>
         <source>Running Target repair: %1…</source>
         <translation>A célpont javítása: %1…</translation>
     </message>
@@ -16814,94 +16845,94 @@ The previous root was retained as a timestamped rollback undo point and the boot
 Az előző gyökér maradt, mint egy időbélyegző visszafordítási pont, és a boot stack ment megbékélés. A támogatott gyökér akkor lép érvénybe, amikor a javítási cél a következő csizma - újraindítja a cél általában, ha készen áll (a helyreállítási host soha nem indul újra).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23566"/>
-        <location filename="../src/MainWindow.cpp" line="23571"/>
-        <location filename="../src/MainWindow.cpp" line="23617"/>
+        <location filename="../src/MainWindow.cpp" line="23597"/>
+        <location filename="../src/MainWindow.cpp" line="23602"/>
+        <location filename="../src/MainWindow.cpp" line="23648"/>
         <source>Snapshot deletion unavailable</source>
         <translation>Premier plán</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23618"/>
+        <location filename="../src/MainWindow.cpp" line="23649"/>
         <source>Select one or more snapshots first; rollback undo points cannot be deleted.</source>
         <translation>Először válasszon egy vagy több pillanatfelvételt; a visszafordítási pontokat nem lehet törölni.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23645"/>
+        <location filename="../src/MainWindow.cpp" line="23676"/>
         <source>Deleting running-host snapshots</source>
         <translation>A futás- host pillanatképek törlése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23648"/>
+        <location filename="../src/MainWindow.cpp" line="23679"/>
         <source>Deleting snapshots</source>
         <translation>A pillanatképek törlése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23662"/>
+        <location filename="../src/MainWindow.cpp" line="23693"/>
         <source>Deleting %1 running-host Btrfs snapshot(s): %2.</source>
         <translation>Törlés %1 Running- host btrfs pillanatfelvétel (s): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23667"/>
+        <location filename="../src/MainWindow.cpp" line="23698"/>
         <source>Deleting %1 Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>A javítási cél %1 btrfs pillanatfelvételének törlése: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23673"/>
+        <location filename="../src/MainWindow.cpp" line="23704"/>
         <source>Delete running-host Btrfs snapshots</source>
         <translation>A Running- host törlése btrfs pillanatképek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23676"/>
+        <location filename="../src/MainWindow.cpp" line="23707"/>
         <source>Delete Btrfs snapshots</source>
         <translation>A btrfs pillanatképek törlése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23727"/>
+        <location filename="../src/MainWindow.cpp" line="23758"/>
         <source>%1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23731"/>
+        <location filename="../src/MainWindow.cpp" line="23762"/>
         <source>Deleted: %1 · Already gone: %2 · Failed: %3</source>
         <translation>Törölt: %1 · Már elment: %2 · Nem sikerült: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23753"/>
+        <location filename="../src/MainWindow.cpp" line="23784"/>
         <source>The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>A pillanatfelvétel törlése befejeződött (%1); a pillanatfelvétel leltár újratöltődik a háttérben.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23781"/>
+        <location filename="../src/MainWindow.cpp" line="23812"/>
         <source>The snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>A pillanatfelvétel törlését a visszaigazoló pillanatban elutasították; semmi sem változott.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23791"/>
+        <location filename="../src/MainWindow.cpp" line="23822"/>
         <source>Failed: %1</source>
         <translation>Nem sikerült: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23809"/>
+        <location filename="../src/MainWindow.cpp" line="23840"/>
         <source>The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>A pillanatfelvétel törlése részben befejeződött: %1. Tekintse át a perid eredményeket a Snapshots részletek pane és Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23811"/>
+        <location filename="../src/MainWindow.cpp" line="23842"/>
         <source>Snapshot deletion partially completed: %1</source>
         <translation>Tevepata részben befejezve: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23873"/>
+        <location filename="../src/MainWindow.cpp" line="23904"/>
         <source>The snapshot deletion failed.</source>
         <translation>A pillanatfelvétel törlése nem sikerült.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23875"/>
+        <location filename="../src/MainWindow.cpp" line="23906"/>
         <source>Snapshot deletion failed</source>
         <translation>A Premier plán nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24466"/>
+        <location filename="../src/MainWindow.cpp" line="24497"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Staged roll back már fordított - a futó gyökér a btrfs alapértelmezett gyökér újra, így semmi sincs függőben. A lemondás törli ezt az üres emlékeztetőt.</translation>
     </message>
@@ -16910,28 +16941,28 @@ Az előző gyökér maradt, mint egy időbélyegző visszafordítási pont, és 
         <translation type="vanished">Házi pillanatfelvétel tekercs beállított - a roll-back /home pillanatfelvétel érvénybe lép a következő újraindítás (az előző /home subvolume marad vissza pontot).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24704"/>
+        <location filename="../src/MainWindow.cpp" line="24735"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
         <translation>Otthoni pillanatfelvétel visszaállítás beállított - a javítási cél elkezd otthon pillanatfelvétel %1 mint /home a következő boot (az előző /home subvolume marad vissza).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25025"/>
+        <location filename="../src/MainWindow.cpp" line="25085"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>A beállított rounning-host visszaállítás már meg sem történt: a futó root ismét a btrfs alapértelmezett root. Semmi sem változott, és az újraindító emlékeztetőt tisztázták.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25027"/>
+        <location filename="../src/MainWindow.cpp" line="25087"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
         <translation>A beállított futás- host visszaállítás már nem volt beállított; az állott újraindítási emlékeztető törölve lett.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25028"/>
-        <location filename="../src/MainWindow.cpp" line="25215"/>
+        <location filename="../src/MainWindow.cpp" line="25088"/>
+        <location filename="../src/MainWindow.cpp" line="25275"/>
         <source>Staged rollback already un-staged</source>
         <translation>A beállított visszagörgetés már visszavonva</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25029"/>
+        <location filename="../src/MainWindow.cpp" line="25089"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
@@ -16940,12 +16971,12 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
 Semmi sem függött, és semmi sem változott. Az állott újraindítási emlékeztető és a zászló tiszta volt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25055"/>
+        <location filename="../src/MainWindow.cpp" line="25115"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
         <translation>A segítő nem talált megoldható, beállított rounning-host goldback; az állott újraindítási emlékeztető és a banner tiszta volt. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25058"/>
+        <location filename="../src/MainWindow.cpp" line="25118"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
@@ -16954,12 +16985,12 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 Semmi sem változott, és az állott újraindító emlékeztető és a zászló tiszta volt. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37451"/>
+        <location filename="../src/MainWindow.cpp" line="37526"/>
         <source>Kernel build compiler: %1.</source>
         <translation>Kernel build fordító: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37493"/>
+        <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>%1 (headers not installable: %2)</source>
         <translation>%1 (fejléc nem telepíthető: %2)</translation>
     </message>
@@ -16972,12 +17003,12 @@ Semmi sem változott, és az állott újraindító emlékeztető és a zászló 
         <translation type="vanished">A openrc segítségével a walk- through visszaállítja a menedzser alapértelmezett futásszintű szimlinkjét anélkül, hogy elindítaná.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37951"/>
+        <location filename="../src/MainWindow.cpp" line="38026"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>Add hozzá a boot- bitch Num Lock modult az észlelt initramfs és újjáépíteni a initrd kép (ek), így Num Lock van a legkorábbi boot point: a correct-decryption print (ahol létezik), majd a grafikus bejelentkezés és a konzol login örökli az állam. A változás a következő indításnál lép érvénybe; az asztali Num Lock beállítása soha nem változik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37954"/>
+        <location filename="../src/MainWindow.cpp" line="38029"/>
         <source>Enable Num Lock</source>
         <translation>Num zárolás engedélyezése</translation>
     </message>
@@ -16986,310 +17017,310 @@ Semmi sem változott, és az állott újraindító emlékeztető és a zászló 
         <translation type="vanished">Járja végig a hiányzó kezdőkönyvtárak javítását a képernyőn látható törvényszéki bizonyítékokkal: minden hiányzó kezdőkönyvtárú fiók újra létrejön a váztár sablonjából a megfelelő tulajdonjoggal, vagy egy bizonyított biztonsági forrásból (/home-pillanatkép vagy a visszavonási pont) áll helyre, ha létezik. Semmi sem jön létre vagy másolódik, amíg meg nem erősíti a pontos változást; az okként bizonyított Boot Bitch-visszaállítás a /home visszaállításához vezet vak újralétrehozás helyett.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39246"/>
+        <location filename="../src/MainWindow.cpp" line="39321"/>
         <source>Repair output</source>
         <translation>Javítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39503"/>
+        <location filename="../src/MainWindow.cpp" line="39578"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>A fájl másolata nem készített diagnosztikus-releváns fájlrendszer változást; a tárolt diagnosztika továbbra is használható.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39608"/>
+        <location filename="../src/MainWindow.cpp" line="39683"/>
         <source>%1 refused: %2</source>
         <translation>%1 visszautasítva: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39677"/>
+        <location filename="../src/MainWindow.cpp" line="39752"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>Újjáépíteni a %1-ben lévő fa magmagmagmodulokat az észlelt %2 rendszer segítségével</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39710"/>
+        <location filename="../src/MainWindow.cpp" line="39785"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>Trial-generál, majd regenerálja a %1 GRUB konfiguráció</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39714"/>
+        <location filename="../src/MainWindow.cpp" line="39789"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>Regenerálja a %1 extlinux bootloader konfigurációját egy entry-conservation védővel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39716"/>
+        <location filename="../src/MainWindow.cpp" line="39791"/>
         <source>Reconcile boot stack</source>
         <translation>Rekoncile boot stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39729"/>
+        <location filename="../src/MainWindow.cpp" line="39804"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>Mapper / crypttab jóváhagyása a %1-hez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39730"/>
+        <location filename="../src/MainWindow.cpp" line="39805"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>Trial-build and resource initramfs telepített magok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39731"/>
+        <location filename="../src/MainWindow.cpp" line="39806"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>Javítsa az észlelt %1 boot path, eltávolítása csak két alapértelmezett célpontok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39732"/>
+        <location filename="../src/MainWindow.cpp" line="39807"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Az érzékelt bootloader konfigurációjának helyreállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39734"/>
+        <location filename="../src/MainWindow.cpp" line="39809"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Az ehhez a %1-hez már befejezett bootloader javítás újrafelhasználása: a bootloader újraindításának és a GRUB regenerálásának kihagyása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39781"/>
+        <location filename="../src/MainWindow.cpp" line="39856"/>
         <source>Enable Num Lock early boot</source>
         <translation>A Num Lock korai betöltésének engedélyezése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39785"/>
+        <location filename="../src/MainWindow.cpp" line="39860"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>A kiválasztott eszközhöz nincs regisztrálva javítási munkafolyamat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39792"/>
+        <location filename="../src/MainWindow.cpp" line="39867"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>A %1-re (%2 bájtokra) vonatkozó, kizárólag olvasott diagnosztikai bizonyíték használatával.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39796"/>
-        <location filename="../src/MainWindow.cpp" line="40023"/>
+        <location filename="../src/MainWindow.cpp" line="39871"/>
+        <location filename="../src/MainWindow.cpp" line="40098"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>Csak olvasható diagnostics befejeződött; vizsgálja át a teljes bizonyítékot a Logs, mielőtt megerősíti javítás.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39846"/>
+        <location filename="../src/MainWindow.cpp" line="39921"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>GPU meghajtó javítás elutasítva: futtassa le a %1 diagnosztika első (nincs tárolt GPU bizonyíték).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39848"/>
+        <location filename="../src/MainWindow.cpp" line="39923"/>
         <source>GPU driver repair unavailable</source>
         <translation>GPU meghajtó javítása nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39848"/>
+        <location filename="../src/MainWindow.cpp" line="39923"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>Futtasd le a %1 diagnosztikát a GPU meghajtó javítás megkezdése előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39877"/>
+        <location filename="../src/MainWindow.cpp" line="39952"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>A bemeneti eszköz javítása elutasítva: először futtassa le a %1 diagnosztikát (nincs tárolt bemeneti bizonyíték).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39879"/>
+        <location filename="../src/MainWindow.cpp" line="39954"/>
         <source>Input device repair unavailable</source>
         <translation>A bemeneti eszköz javítása nem érhető el</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39879"/>
+        <location filename="../src/MainWindow.cpp" line="39954"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>Futtasd le a %1 diagnosztikát a bemeneti eszköz javítása előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39900"/>
+        <location filename="../src/MainWindow.cpp" line="39975"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>Hálózati javítás elutasítva: először futtasd le a %1 diagnosztikát (nincs tárolt hálózati bizonyíték).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39902"/>
+        <location filename="../src/MainWindow.cpp" line="39977"/>
         <source>Network repair unavailable</source>
         <translation>Hálózatjavítás nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39902"/>
+        <location filename="../src/MainWindow.cpp" line="39977"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>Futtassa le a %1 diagnosztikát a hálózati javítás megkezdése előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39927"/>
+        <location filename="../src/MainWindow.cpp" line="40002"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>Grafikus bejelentkezési javítás elutasítva: először futtasd le a %1 diagnosztikát (nincs tárolt bizonyíték).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39929"/>
+        <location filename="../src/MainWindow.cpp" line="40004"/>
         <source>Graphical login repair unavailable</source>
         <translation>Grafikus bejelentkezési javítás nem elérhető</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39929"/>
+        <location filename="../src/MainWindow.cpp" line="40004"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>Futtasd le a %1 diagnosztikát a grafikus bejelentkezési javítás megkezdése előtt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40004"/>
+        <location filename="../src/MainWindow.cpp" line="40079"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>Futtassa le az olvasófájl rendszer ellenőrzését, majd javítsa meg a kiválasztott eszközöket</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40006"/>
+        <location filename="../src/MainWindow.cpp" line="40081"/>
         <source>Repair broken APT dependencies</source>
         <translation>Meghibásodott APT függések javítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40007"/>
+        <location filename="../src/MainWindow.cpp" line="40082"/>
         <source>Refresh APT package metadata</source>
         <translation>Az APT csomag metaadatainak frissítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40008"/>
+        <location filename="../src/MainWindow.cpp" line="40083"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>Az APT szimulációja először, majd válasszon egy biztonságos frissítést / teljes frissítést / dist-upgrade tranzakciót</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40010"/>
+        <location filename="../src/MainWindow.cpp" line="40085"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>Helyezze vissza az érzékelt kijelzőt és grafikus. cél indítása nélkül GUI belül chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40011"/>
+        <location filename="../src/MainWindow.cpp" line="40086"/>
         <source>Rebuild all initramfs images</source>
         <translation>Az összes initramfs kép újjáépítése</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40012"/>
+        <location filename="../src/MainWindow.cpp" line="40087"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>A %1 EFI / UKI indítási útvonal javítása validált ESP használatával</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40013"/>
+        <location filename="../src/MainWindow.cpp" line="40088"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>A %1 GRUB konfiguráció helyreállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40014"/>
+        <location filename="../src/MainWindow.cpp" line="40089"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>A %1 extlinux konfiguráció helyreállítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40020"/>
+        <location filename="../src/MainWindow.cpp" line="40095"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Teljes javítás (%1 bájt) tárolt, csak olvasható diagnosztikai bizonyíték használatával.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40109"/>
+        <location filename="../src/MainWindow.cpp" line="40184"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>A teljes javítási terv folyamatban van. A csak olvasható file system check pre-stage fut először, majd a kiválasztott javítási szakaszok; minden szakasz kimeneti folyamai itt befejeződik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40341"/>
+        <location filename="../src/MainWindow.cpp" line="40416"/>
         <source>File system check unavailable</source>
         <translation>A fájlrendszer ellenőrzése nem érhető el</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40356"/>
+        <location filename="../src/MainWindow.cpp" line="40431"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>A csak olvasható fájlrendszer ellenőrzése (Full Repair pre-stage) a %1 (%2) rendszeren.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40358"/>
+        <location filename="../src/MainWindow.cpp" line="40433"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>Kézi csak olvasható fájlrendszer ellenőrzése (önálló, nem része a teljes javítási terv) a %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40367"/>
+        <location filename="../src/MainWindow.cpp" line="40442"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>Fájl rendszerek ellenőrzése (teljes javítás előfázis)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40368"/>
+        <location filename="../src/MainWindow.cpp" line="40443"/>
         <source>Check File Systems (manual)</source>
         <translation>Fájl rendszerek ellenőrzése (kézi)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40375"/>
+        <location filename="../src/MainWindow.cpp" line="40450"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>A kiváltságos segítő nem adott vissza fájlrendszer ellenőrzési kimenetet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40377"/>
+        <location filename="../src/MainWindow.cpp" line="40452"/>
         <source>File system check output
 %1</source>
         <translation>A fájlrendszer ellenőrzése
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40382"/>
+        <location filename="../src/MainWindow.cpp" line="40457"/>
         <source>File system check failed</source>
         <translation>A fájlrendszer ellenőrzése nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40382"/>
+        <location filename="../src/MainWindow.cpp" line="40457"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>A csak olvasható fájlrendszer ellenőrzése nem sikerült. Nézd át az elfogott segítői kimenetet a Logs-ban az ok miatt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40398"/>
+        <location filename="../src/MainWindow.cpp" line="40473"/>
         <source>File system repair unavailable</source>
         <translation>A fájlrendszer javítása nem érhető el</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40411"/>
+        <location filename="../src/MainWindow.cpp" line="40486"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>Fájlrendszerek ellenőrzése és javítása (teljes javítás)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40412"/>
+        <location filename="../src/MainWindow.cpp" line="40487"/>
         <source>Checking and repairing file systems</source>
         <translation>A fájlrendszerek ellenőrzése és javítása</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40462"/>
+        <location filename="../src/MainWindow.cpp" line="40537"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>A %1 telepített fájlrendszer (ok) kimaradt, mert az ellenőrző eszközeik csak offline</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40466"/>
+        <location filename="../src/MainWindow.cpp" line="40541"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>A %1 fájlrendszer (ok) nem támogatott vagy nincs telepített ellenőrző eszköz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40470"/>
+        <location filename="../src/MainWindow.cpp" line="40545"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>A %1 root, /boot, ESP vagy /home fájlrendszer hibáit nem észlelték. Nem volt javítás.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40472"/>
+        <location filename="../src/MainWindow.cpp" line="40547"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>A %1 root, /boot, ESP vagy /home fájlrendszer hibáit nem észlelték, de %2. Nem volt javítás.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40504"/>
+        <location filename="../src/MainWindow.cpp" line="40579"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>A csak olvasható check talált problémákat %1 szerelt fájlrendszer (ok), amelyek nem biztonságos javítási mód ebből a környezetből. Vegye le a fájlrendszert, és ellenőrizze újra, vagy javítsa ki egy élő rendszer, amely nem használja.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40525"/>
+        <location filename="../src/MainWindow.cpp" line="40600"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>A fájlrendszer javítása a javítás lefolytatása előtt megszűnt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40537"/>
+        <location filename="../src/MainWindow.cpp" line="40612"/>
         <source>Run %1 repair on %2</source>
         <translation>A %1 javítása a %2-en</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40558"/>
+        <location filename="../src/MainWindow.cpp" line="40633"/>
         <source>Dangerous Btrfs repair</source>
         <translation>Veszélyes Btrfs javítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40559"/>
+        <location filename="../src/MainWindow.cpp" line="40634"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs check -- javítás egy last-resort eszköz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40560"/>
+        <location filename="../src/MainWindow.cpp" line="40635"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -17300,49 +17331,49 @@ Run btrfs check -- repair on:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40564"/>
+        <location filename="../src/MainWindow.cpp" line="40639"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>Veszélyes Btrfs javítás</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40566"/>
+        <location filename="../src/MainWindow.cpp" line="40641"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>btrfs ellenőrzés - javítás törölve az extra veszély megerősítése.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40601"/>
+        <location filename="../src/MainWindow.cpp" line="40676"/>
         <source>File system repair (%1)</source>
         <translation>Fájl rendszer javítása (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40602"/>
+        <location filename="../src/MainWindow.cpp" line="40677"/>
         <source>File system repair (%1, manual)</source>
         <translation>Fájlrendszer javítása (%1, kézikönyv)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40606"/>
+        <location filename="../src/MainWindow.cpp" line="40681"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>A kiváltságos segítő nem adott vissza javítást.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40608"/>
+        <location filename="../src/MainWindow.cpp" line="40683"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>Fájl rendszer javítása %1 (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40643"/>
+        <location filename="../src/MainWindow.cpp" line="40718"/>
         <source>File system repair failed</source>
         <translation>A fájlrendszer javítása nem sikerült</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40643"/>
+        <location filename="../src/MainWindow.cpp" line="40718"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>Egy vagy több fájlrendszer javítása nem sikerült. Nézze át a rögzítőkben rögzített helper kimenetet a meghibásodott eszköz és annak oka miatt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40870"/>
+        <location filename="../src/MainWindow.cpp" line="40945"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>Eszközoszlopok automatikus méretűek. Húzza a fejléceket a finomhangolásra.</translation>
     </message>
@@ -17382,7 +17413,7 @@ Run btrfs check -- repair on:
         <translation>A futó gazdagép élő bizonyítékai igazolják, hogy az előkészített /home visszagördítés már fel van oldva; az emlékeztető az elavult szöveggel látható marad, amíg a Mégse nem törli.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22367"/>
+        <location filename="../src/MainWindow.cpp" line="22397"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.</source>
         <translation>A(z) %1 /home pillanatkép a futó gazdagép /home-jaként előkészítve a következő újraindításhoz.</translation>
     </message>
@@ -17393,12 +17424,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Az azonnali újraindításhoz válassza az Újraindítás most, a munka folytatásához és a kézi újraindításhoz a Később lehetőséget. A home visszagördítés bármikor visszavonható a Pillanatképek lapon (Mégse).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24375"/>
+        <location filename="../src/MainWindow.cpp" line="24406"/>
         <source>The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>A futó gazdagép /home visszagördítése a(z) %1 rendszerindításnál lépett életbe; az emlékeztető feloldottként látható marad, amíg a Mégse nem törli.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24651"/>
+        <location filename="../src/MainWindow.cpp" line="24682"/>
         <source>The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>A futó gazdagép frissített pillanatkép-bizonyítékai igazolják, hogy az előkészített /home visszagördítést már visszavonták; az emlékeztető feloldottként látható marad, amíg a Mégse nem törli.</translation>
     </message>
@@ -17411,17 +17442,17 @@ Az azonnali újraindításhoz válassza az Újraindítás most, a munka folytat�
         <translation type="vanished">Az előkészített futó gazdagép /home visszagördítést visszavonták; egy további előkészített home-állapot marad, amely a következő újraindításig függőben van.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24492"/>
+        <location filename="../src/MainWindow.cpp" line="24523"/>
         <source>Reboot required — the running host will start the original home after the next reboot. The running session keeps serving the current /home until then.</source>
         <translation>Újraindítás szükséges — a futó gazdagép a következő újraindítás után az eredeti /home-ot indítja. A futó munkamenet addig tovább szolgálja ki az aktuális /home-ot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24498"/>
+        <location filename="../src/MainWindow.cpp" line="24529"/>
         <source>Reboot required — the running host will start the rolled-back /home snapshot after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>Újraindítás szükséges — a futó gazdagép a következő újraindítás után a visszagördített /home pillanatképet indítja. A korábbi /home résztérfogat visszavonási pontként marad meg.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24500"/>
+        <location filename="../src/MainWindow.cpp" line="24531"/>
         <source>Reboot required — the running host will start home snapshot %1 after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>Újraindítás szükséges — a futó gazdagép a következő újraindítás után a(z) %1 home pillanatképet indítja. A korábbi /home résztérfogat visszavonási pontként marad meg.</translation>
     </message>
@@ -17430,7 +17461,7 @@ Az azonnali újraindításhoz válassza az Újraindítás most, a munka folytat�
         <translation type="vanished">Az előkészített futó gazdagép /home visszagördítést visszavonták; a futó gazdagép a következő újraindításig tovább szolgálja ki az aktuális /home-ot, amely visszatér az eredeti /home-hoz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24363"/>
+        <location filename="../src/MainWindow.cpp" line="24394"/>
         <source>The running-host /home rollback cancel took effect at boot %1; the running host returned to the original home and the reminder was cleared.</source>
         <translation>A futó gazdagép /home visszagördítésének megszakítása a(z) %1 rendszerindításnál lépett életbe; a futó gazdagép visszatért az eredeti /home-hoz, és az emlékeztető törölve lett.</translation>
     </message>

@@ -375,7 +375,7 @@ Rollback attempt finished: %1\n\n%2\n\nCached diagnostics and snapshot inventory
 Rollback completed: %1\n\n%2\n\nSnapshot inventory was cleared because the active root changed. Choose Load Snapshots to refresh it.
 Rollback preflight captured: %1\n\n%2
 Rollback preflight failed
-Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.\n\nContinue only if you intend to replace the staged rollback.
+Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\nContinue only if you intend to replace the staged rollback.
 Rolling back running-host snapshot %1
 Rolling back snapshot %1
 Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, Boot Bitch shows it in a popup and sends your answer back to the command; cancelling stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.
@@ -3491,6 +3491,7 @@ The manual home snapshot creation was declined at the confirmation prompt; nothi
 # completion outcomes, the home-rollback msg keys and the home reason
 # localizations.  Etch has no Btrfs snapshot surface at all (the round-68
 # evaluation, §7 of the F5 plan); the [helper] reason rows render verbatim.
+The staged /home rollback was un-staged.\n\nThe preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name.
 CRITICAL: could not move the failed home rollback candidate aside; refusing to promote the preserved home subvolume.
 CRITICAL: could not move the nested .snapshots child back into the preserved home subvolume.
 CRITICAL: the fstab /home entry no longer resolves by the preserved home subvolume name after the home rollback restore.
