@@ -4440,6 +4440,12 @@ const MsgSpec kMsgSpecs[] = {
     { "home-rollback-declined", QT_TRANSLATE_NOOP("MainWindow", "HOME SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.") },
     { "home-rollback-promoted", QT_TRANSLATE_NOOP("MainWindow", "Promoted home subvolume: %1 (subvolume ID %2); the running system keeps the previous /home until reboot.") },
     { "home-rollback-migrating-snapshots", QT_TRANSLATE_NOOP("MainWindow", "Migrating nested %1/.snapshots child subvolume (the home snapshot store) into the promoted home subvolume.") },
+    // Round 152.3 (the chained replacement rollback, the HOME twin): the
+    // staged-state replacement steps + the home transcript's per-step
+    // evidence (the running-host root rollback's message class).
+    { "home-rollback-chained-preserve", QT_TRANSLATE_NOOP("MainWindow", "Staged state: re-preserving the running %1 home as %2 and moving the earlier staged home aside (it stays on disk, no longer the recorded undo point).") },
+    { "home-rollback-promoting", QT_TRANSLATE_NOOP("MainWindow", "Promoting the writable home rollback candidate %1 to the home subvolume %2.") },
+    { "home-rollback-verified", QT_TRANSLATE_NOOP("MainWindow", "PASS: the promoted home subvolume %1 is verified (subvolume ID %2); the fstab /home entry resolves by name.") },
     { "home-rollback-recovery", QT_TRANSLATE_NOOP("MainWindow", "HOME ROLLBACK RECOVERY: restoring the preserved pre-rollback /home subvolume.") },
     { "home-rollback-original-restored", QT_TRANSLATE_NOOP("MainWindow", "PASS: the original /home subvolume was restored. Failed rollback candidate retained as %1.") },
     { "home-rollback-name-unknown", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: the home subvolume name was never detected; refusing to restore the preserved home subvolume.") },

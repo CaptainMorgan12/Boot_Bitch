@@ -67,7 +67,9 @@ A running-host rollback to %1 is already staged and takes effect on the next reb
 # Modern-only home-rollback surface (the Snapshots-tab home staging + the
 # home cancel) and the shared cancel re-probe wordings — Etch has no Btrfs
 # snapshot rollback UI (the [feature] bucket; see the round-230 entries).
+Home snapshot %1 is staged as the running host's /home for the next reboot.
 Home snapshot rollback staged — %1 takes effect at the next reboot (the previous /home subvolume is kept as an undo point).
+Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.\n\nUse Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).
 Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.
 the rolled-back /home snapshot
 the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.
@@ -3504,12 +3506,15 @@ Home snapshot rollback staged. Review the output, then close this window.
 Home snapshot rollback stopped at your request.
 Migrating nested %1/.snapshots child subvolume (the home snapshot store) into the promoted home subvolume.
 PASS: the original /home subvolume was restored. Failed rollback candidate retained as %1.
+PASS: the promoted home subvolume %1 is verified (subvolume ID %2); the fstab /home entry resolves by name.
 Preflight /home rollback %1
 Preparing read-only /home rollback plan for home snapshot %1.
 Promoted home subvolume: %1 (subvolume ID %2); the running system keeps the previous /home until reboot.
+Promoting the writable home rollback candidate %1 to the home subvolume %2.
 Roll back /home to snapshot %1
 Rolling back /home to snapshot %1
 Selected home snapshot: %1
+Staged state: re-preserving the running %1 home as %2 and moving the earlier staged home aside (it stays on disk, no longer the recorded undo point).
 Starting Btrfs /home rollback to home snapshot %1.
 The /home rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved /home subvolume automatically when the post-switch validation fails.
 The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.

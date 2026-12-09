@@ -50713,7 +50713,7 @@ rollback_snapshot()
 home_snapshot_rollback_plan_body()
 {
     local requested="$1" snap="$2" home_name="$3" info="" created rel type="" desc="" store_step="" tool="" store_rc=0
-    local meta_rc=0 meta_degraded=0 head_line=""
+    local meta_rc=0 meta_degraded=0 head_line="" backup_preview="" chained=0 chained_store_step=""
     if [[ "$requested" =~ ^[0-9]+$ ]]; then
         info="$(snapshot_info_file "$snap" || true)"
         type="$(snapshot_xml_value "$info" type || true)"
@@ -50746,6 +50746,15 @@ home_snapshot_rollback_plan_body()
         fi
     fi
     rel="${snap#"$SNAPSHOT_TOP"/}"
+    backup_preview="${home_name}-rollback-before-$(date +%Y%m%d-%H%M%S)"
+    # Round 152.3 (the chained replacement rollback, the HOME twin): the host
+    # plan probes the staged state before the body (the HOME_STAGED_* globals);
+    # the chained arm names the truthful three-name steps.  The target scope
+    # never reads the globals (no running home exists there).
+    chained=0
+    if (( RUNNING_HOST_MODE == 1 )) && [[ -n "${HOME_STAGED_RUNNING_NAME:-}" ]]; then
+        chained=1
+    fi
 
     # D10 (the store-location ruling): the migration step names the store's
     # ACTUAL location — the top-level sibling store (the Enable's location)
@@ -50770,10 +50779,31 @@ home_snapshot_rollback_plan_body()
     else
         store_step="  5. The home snapshot store lives OUTSIDE ${home_name} (the top-level ${home_name}-snapshots store); no store migration runs."
     fi
+    # The chained arm's step 6 (the same three-way verdict, the new numbering).
+    if (( chained == 1 )); then
+        if (( store_rc == 0 )); then
+            chained_store_step="  6. Migrate the nested ${home_name}/.snapshots child subvolume (the home snapshot store) into the newly promoted ${home_name}."
+        elif (( store_rc == 2 )); then
+            chained_store_step="  6. The home snapshot store's location could not be verified (the btrfs tool failed); the rollback re-verifies it and refuses the swap if it stays unverifiable."
+        else
+            chained_store_step="  6. The home snapshot store lives OUTSIDE ${home_name} (the top-level ${home_name}-snapshots store); no store migration runs."
+        fi
+    fi
 
     echo "=== HOME BTRFS ROLLBACK PLAN ==="
     if (( RUNNING_HOST_MODE == 1 )); then
-        echo "Host disk: $TARGET_DISK — Btrfs filesystem: $ROOT_DEVICE — Current home subvolume: $home_name"
+        if (( chained == 1 )); then
+            # Round 152.3 (the chained replacement rollback, the HOME twin):
+            # in the staged state the plan names BOTH subvolumes truthfully —
+            # the running home (still the preserved
+            # <home>-rollback-before-<stamp> name) and the promoted home (the
+            # canonical name the earlier staging owns).
+            echo "Host disk: $TARGET_DISK — Btrfs filesystem: $ROOT_DEVICE"
+            echo "Running home subvolume: ${HOME_STAGED_RUNNING_NAME} (staged state — a previous home rollback is pending the next reboot)"
+            echo "Promoted home subvolume: $home_name"
+        else
+            echo "Host disk: $TARGET_DISK — Btrfs filesystem: $ROOT_DEVICE — Current home subvolume: $home_name"
+        fi
     else
         echo "Target disk: $TARGET_DISK — Btrfs filesystem: $ROOT_DEVICE — Current home subvolume: $home_name"
     fi
@@ -50792,11 +50822,25 @@ home_snapshot_rollback_plan_body()
     echo "Home rollback transaction:"
     echo "  1. Keep the selected home snapshot unchanged."
     echo "  2. Create a writable candidate copy of the selected home snapshot."
-    echo "  3. Preserve the current ${home_name} under a timestamped ${home_name}-rollback-before-* name (the automatic undo point)."
-    echo "  4. Promote the candidate to ${home_name}."
-    echo "$store_step"
-    echo "  6. Verify the promoted home subvolume and the fstab /home entry."
-    echo "  7. If a critical step fails, restore the preserved ${home_name} automatically."
+    if (( chained == 1 )); then
+        # Round 152.3 (the chained replacement rollback, the HOME twin): the
+        # staged state re-preserves the RUNNING home under the fresh stamp (the
+        # recorded undo point) and demotes the earlier staged home to the name
+        # the running home just left — it stays on disk, no longer the
+        # recorded undo point, exactly as the host-root replacement describes.
+        echo "  3. Re-preserve the running ${HOME_STAGED_RUNNING_NAME} home as $backup_preview (the recorded undo point)."
+        echo "  4. Move the earlier staged home ${home_name} aside to the vacated ${HOME_STAGED_RUNNING_NAME} name (kept on disk, no longer the undo point)."
+        echo "  5. Promote the candidate to ${home_name}."
+        echo "$chained_store_step"
+        echo "  7. Verify the promoted home subvolume and the fstab /home entry."
+        echo "  8. If a critical step fails, restore the preserved ${home_name} automatically."
+    else
+        echo "  3. Preserve the current ${home_name} under a timestamped ${home_name}-rollback-before-* name (the automatic undo point)."
+        echo "  4. Promote the candidate to ${home_name}."
+        echo "$store_step"
+        echo "  6. Verify the promoted home subvolume and the fstab /home entry."
+        echo "  7. If a critical step fails, restore the preserved ${home_name} automatically."
+    fi
     echo
     echo "No source home snapshot will be deleted. The previous ${home_name} remains preserved after a successful home rollback."
     if (( RUNNING_HOST_MODE == 1 )); then
@@ -50958,7 +51002,18 @@ home_rollback_snapshot_target()
     tool="$(scope_top_btrfs_tool || true)"
     [[ -n "$tool" ]] || fail "$(reason btrfs-tool-cannot-execute). The home rollback cannot verify or mutate the Btrfs subvolume state without a working btrfs tool."
 
+    stamp="$(date +%Y%m%d-%H%M%S)"
+    candidate_name="${home_name}-rollback-new-$stamp"
+    backup_name="${home_name}-rollback-before-$stamp"
+    failed_name="${home_name}-rollback-failed-$stamp"
+    candidate_path="$SNAPSHOT_TOP/$candidate_name"
+    for path in "$candidate_path" "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$failed_name"; do
+        [[ ! -e "$path" ]] || fail "Home rollback staging path already exists: ${path#"$SNAPSHOT_TOP"/}"
+    done
+
     msg_log home-rollback-selected "$requested"
+    msg_log rollback-preserved-name "$backup_name"
+    msg_log home-rollback-source-unchanged
 
     # Round 134 (ITEM R1): the CONFIRM prompt arrives after the plan is
     # displayed and BEFORE any mutation.  A decline/expiry emits the honest
@@ -50976,15 +51031,6 @@ home_rollback_snapshot_target()
     # must still carry the home transaction's change so the GUI's scoped set
     # (btrfs usage capabilities) applies, never the blanket set.
     repair_change_status_force snapshot-rollback-home changed
-
-    stamp="$(date +%Y%m%d-%H%M%S)"
-    candidate_name="${home_name}-rollback-new-$stamp"
-    backup_name="${home_name}-rollback-before-$stamp"
-    failed_name="${home_name}-rollback-failed-$stamp"
-    candidate_path="$SNAPSHOT_TOP/$candidate_name"
-    for path in "$candidate_path" "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$failed_name"; do
-        [[ ! -e "$path" ]] || fail "Home rollback staging path already exists: ${path#"$SNAPSHOT_TOP"/}"
-    done
 
     mount -o remount,rw "$SNAPSHOT_TOP"
     msg_log rollback-creating-candidate "$candidate_name"
@@ -51067,6 +51113,7 @@ home_rollback_snapshot_target()
         fi
         fail "Could not preserve the current $home_name subvolume; home rollback was not performed."
     }
+    msg_log home-rollback-promoting "$candidate_name" "$home_name"
     if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$home_name"; then
         if mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$home_name" 2>/dev/null; then
             # X13-X2 (the promote-failure leftover, the home twin): the
@@ -51131,6 +51178,7 @@ home_rollback_snapshot_target()
     }
 
     sync
+    msg_log home-rollback-verified "$home_name" "$promoted_id"
     msg_log separator
     msg_log home-rollback-complete
     msg_log home-rollback-promoted "$home_name" "$promoted_id"
@@ -53164,6 +53212,14 @@ host_snapshot_rollback_unavailable_reason()
 # HOME_STAGED_HOME_NAME = the fstab canonical name), 1 otherwise (not staged
 # or unverifiable — both fail closed to the pre-existing refusal, never a
 # false staged claim).  Read-only: no mount, no mutation.
+# S16-1 (the cannot-verify class, the host-root twin): the probe is THREE-WAY
+# — rc 1 is only the PROVEN not-staged state; a degraded tool read (the
+# subvolume-list exec failing with 126/127 or any other non-0/1 status) is
+# the cannot-verify verdict (rc 2), never a false not-staged claim.  The
+# chained-replacement plan/transaction refuse with the named tool-side reason
+# on rc 2 (planning the non-chained steps against a staged layout is the
+# round-148 mis-replacement class), and the cancel reports NOT_STAGED (the
+# honest unknown) — a degraded read can never prove either side.
 # F4 (the transaction-less staged claim): the signature additionally requires
 # the canonical-name subvol to EXIST at the top level (the root twin verifies
 # the default resolves to a promoted root — mirror that rigor).  A pure
@@ -53188,7 +53244,13 @@ host_home_staged_state()
     list_out="$(btrfs subvolume list / 2>/dev/null)"
     list_rc=$?
     set -e
-    (( list_rc == 0 )) || return 1
+    if (( list_rc == 0 )); then
+        :
+    elif (( list_rc == 1 )); then
+        return 1
+    else
+        return 2
+    fi
     awk -v want="$fstab" '
         NF >= 2 && $(NF - 1) == "path" && $NF == want { found = 1 }
         END { exit(found ? 0 : 1) }
@@ -54309,7 +54371,7 @@ host_rollback_snapshot()
 # the pin check and the §8 missing-entry gate.
 host_home_snapshot_rollback_plan()
 {
-    local requested="$1" snap home_name info type
+    local requested="$1" snap home_name info type home_staged_rc=0
     [[ "$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)" == "btrfs" ]] \
         || fail "Host home snapshot rollback requires a Btrfs running host root."
     need btrfs
@@ -54340,6 +54402,18 @@ host_home_snapshot_rollback_plan()
             single|pre|post) ;;
             *) fail "Home snapshot $requested is a Snapper '$type' snapshot; only single, pre and post home snapshots can be promoted to $home_name." ;;
         esac
+    fi
+    # Round 152.3 (the chained replacement rollback, the HOME twin): probe the
+    # staged home state read-only — the plan then names the truthful chained
+    # steps and the transaction consumes the HOME_STAGED_* globals.  The
+    # probe's three-way classification (the S16-1 twin): a degraded tool read
+    # (rc 2) can never prove NOT-staged — the plan refuses with the named
+    # tool-side reason instead of silently planning the non-chained steps
+    # against a staged layout (the round-148 mis-replacement class).
+    home_staged_rc=0
+    host_home_staged_state || home_staged_rc=$?
+    if (( home_staged_rc == 2 )); then
+        fail "$(reason btrfs-tool-cannot-execute). The host home rollback plan cannot verify the /home staged state without a working btrfs tool."
     fi
     home_snapshot_rollback_plan_body "$requested" "$snap" "$home_name"
 }
@@ -54399,6 +54473,86 @@ host_snapshot_restore_preserved_home()
     return 0
 }
 
+# Round 152.3 (the chained replacement rollback, the HOME twin): the
+# STAGED-state analogue of host_snapshot_restore_preserved_home.  The
+# pre-transaction layout was:
+#   <home_name>                    = the earlier staged home (the first home
+#                                    rollback's promoted home, carrying the
+#                                    migrated .snapshots store)
+#   HOME_STAGED_RUNNING_NAME       = the running home (preserved by the
+#                                    first rollback under its own stamp)
+# The transaction renames: running -> backup_name (the fresh stamp), staged
+# -> running-name (kept on disk), candidate -> home_name, and the store
+# migrates into the promoted home.  Restoring means: move the store back into
+# the demoted staged home, tombstone the promoted candidate as failed_name,
+# move the staged home back to home_name, and move the running home back to
+# its staging name.  Same invariants as the non-chained restore: plain
+# non-lazy renames only, the store moves exactly once, and every step fails
+# closed with the existing home-rollback-cannot-* evidence (no Btrfs-default
+# re-pointing — the home family has none).
+host_snapshot_restore_preserved_home_chained()
+{
+    local top="$1" backup_name="$2" failed_name="$3"
+    local home_name="${SNAPSHOT_HOME_NAME:-}" running_staging="${HOME_STAGED_RUNNING_NAME:-}" show_rc=0
+    msg_log home-rollback-recovery
+    snapshot_root_name_usable "$home_name" \
+        || { msg_log home-rollback-name-unknown; return 1; }
+    [[ -n "$running_staging" ]] \
+        || { msg_log rollback-preserved-missing "<staged-running>"; return 1; }
+    if ! mount -o remount,rw "$top" 2>/dev/null; then
+        msg_log rollback-cannot-remount
+        return 1
+    fi
+
+    # The migrated store moves BACK into the demoted staged home (the chained
+    # demote's home for the store — the F15-F three-way, the chained twin): a
+    # degraded show (126/127) is never proven-absent — the cannot-verify
+    # verdict fails the restore closed with the named move-back failure; only
+    # a PROVEN not-a-subvolume answer skips the move-back.
+    show_rc=0
+    _scope_btrfs_subvolume_proven_with btrfs "$top/$home_name/.snapshots" || show_rc=$?
+    if (( show_rc == 2 )); then
+        rollback_log_tool_exec_reason btrfs "The host btrfs tool could not verify the nested home snapshot store before the chained home restore renames; the store's move-back cannot be proven."
+        msg_log home-rollback-cannot-move-snapshots
+        return 1
+    fi
+    if (( show_rc == 0 )); then
+        if [[ -d "$top/$running_staging/.snapshots" ]]; then
+            rmdir -- "$top/$running_staging/.snapshots" 2>/dev/null || true
+        fi
+        if ! mv -- "$top/$home_name/.snapshots" "$top/$running_staging/.snapshots"; then
+            msg_log home-rollback-cannot-move-snapshots
+            return 1
+        fi
+    fi
+
+    if [[ ! -d "$top/$backup_name" ]]; then
+        msg_log rollback-preserved-missing "$backup_name"
+        return 1
+    fi
+    if [[ ! -d "$top/$running_staging" ]]; then
+        msg_log rollback-preserved-missing "$running_staging"
+        return 1
+    fi
+    if [[ -e "$top/$home_name" ]]; then
+        if ! mv -- "$top/$home_name" "$top/$failed_name"; then
+            msg_log home-rollback-cannot-move-candidate
+            return 1
+        fi
+    fi
+    if ! mv -- "$top/$running_staging" "$top/$home_name"; then
+        msg_log home-rollback-cannot-move-candidate
+        return 1
+    fi
+    mv -- "$top/$backup_name" "$top/$running_staging" || return 1
+    [[ "$(snapshot_home_fstab_subvol 2>/dev/null || true)" == "$home_name" ]] || {
+        msg_log home-rollback-fstab-verify-failed
+        return 1
+    }
+    msg_log home-rollback-original-restored "$failed_name"
+    return 0
+}
+
 # Execute the RUNNING-HOST home rollback: the complete plan re-emission
 # (PLAN_OK=1), the round-134 CONFIRM, then preserve/promote/migrate/verify
 # with the automatic preserved-home restore on any critical failure.  The
@@ -54416,7 +54570,17 @@ host_home_rollback_snapshot()
     snap="$(snapshot_find_home_path "$requested" || true)"
     [[ -n "$snap" ]] || fail "Snapshot $requested was not found in the home store on the running host's Btrfs filesystem."
 
+    stamp="$(date +%Y%m%d-%H%M%S)"
+    candidate_name="${home_name}-rollback-new-$stamp"
+    backup_name="${home_name}-rollback-before-$stamp"
+    failed_name="${home_name}-rollback-failed-$stamp"
+    candidate_path="$SNAPSHOT_TOP/$candidate_name"
+    for path in "$candidate_path" "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$failed_name"; do
+        [[ ! -e "$path" ]] || fail "Host home rollback staging path already exists: ${path#"$SNAPSHOT_TOP"/}"
+    done
+
     msg_log home-rollback-selected "$requested"
+    msg_log rollback-preserved-name "$backup_name"
     msg_log home-rollback-source-unchanged
 
     # Round 134 (ITEM R1): the CONFIRM prompt arrives after the plan is
@@ -54438,15 +54602,6 @@ host_home_rollback_snapshot()
     TARGET_WRITE_INTENT=1
     repair_change_status_force snapshot-rollback-home changed
     mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
-
-    stamp="$(date +%Y%m%d-%H%M%S)"
-    candidate_name="${home_name}-rollback-new-$stamp"
-    backup_name="${home_name}-rollback-before-$stamp"
-    failed_name="${home_name}-rollback-failed-$stamp"
-    candidate_path="$SNAPSHOT_TOP/$candidate_name"
-    for path in "$candidate_path" "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$failed_name"; do
-        [[ ! -e "$path" ]] || fail "Host home rollback staging path already exists: ${path#"$SNAPSHOT_TOP"/}"
-    done
 
     msg_log rollback-creating-candidate "$candidate_name"
     btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
@@ -54478,19 +54633,64 @@ host_home_rollback_snapshot()
         nested=1
     fi
 
-    # Preserve the current home subvolume (the running /home mount keeps
-    # serving it until the next reboot — the accepted class).
-    msg_log snapshot-home-preserving "$home_name" "$backup_name"
-    mv -- "$SNAPSHOT_TOP/$home_name" "$SNAPSHOT_TOP/$backup_name" || {
-        # X13-X3 (the delete swallow, the host home preserve twin): name a
-        # failed candidate delete, never a silent -new- survivor.
-        if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
-            msg_log rollback-staging-leftover "$candidate_name"
+    # Round 152.3 (the chained replacement rollback, the HOME twin): in the
+    # STAGED state the preserve/promote steps act on THREE names — the running
+    # staging home (re-preserved under the fresh backup stamp = the recorded
+    # undo point), the earlier staged home (moved aside to the name the running
+    # home just vacated — kept on disk, no longer the recorded undo point), and
+    # the canonical promoted name (the new candidate).  Every failed step is
+    # reversed in-process with plain renames (never a lazy detach), and the
+    # post-promote failure paths restore through the chained restore below.
+    local chained=0 migrate_source="$backup_name" restore_fn=host_snapshot_restore_preserved_home
+    if [[ -n "${HOME_STAGED_RUNNING_NAME:-}" && -n "${HOME_STAGED_HOME_NAME:-}" \
+        && "${HOME_STAGED_HOME_NAME}" == "$home_name" ]]; then
+        chained=1
+        migrate_source="$HOME_STAGED_RUNNING_NAME"
+        restore_fn=host_snapshot_restore_preserved_home_chained
+        msg_log home-rollback-chained-preserve "$HOME_STAGED_RUNNING_NAME" "$backup_name"
+        mv -- "$SNAPSHOT_TOP/$HOME_STAGED_RUNNING_NAME" "$SNAPSHOT_TOP/$backup_name" || {
+            # X13-X3 (the delete swallow, the host home chained-preserve twin):
+            # name a failed candidate delete, never a silent survivor.
+            if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
+            fail "Could not re-preserve the running $HOME_STAGED_RUNNING_NAME home under $backup_name; host home rollback was not performed."
+        }
+        if ! mv -- "$SNAPSHOT_TOP/$home_name" "$SNAPSHOT_TOP/$HOME_STAGED_RUNNING_NAME"; then
+            mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$HOME_STAGED_RUNNING_NAME" 2>/dev/null || true
+            if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
+            fail "Could not move the earlier staged $home_name home aside; the running home name was restored and host home rollback was not performed."
         fi
-        fail "Could not preserve the current $home_name subvolume; host home rollback was not performed."
-    }
+    else
+        # Preserve the current home subvolume (the running /home mount keeps
+        # serving it until the next reboot — the accepted class).
+        msg_log snapshot-home-preserving "$home_name" "$backup_name"
+        mv -- "$SNAPSHOT_TOP/$home_name" "$SNAPSHOT_TOP/$backup_name" || {
+            # X13-X3 (the delete swallow, the host home preserve twin): name a
+            # failed candidate delete, never a silent -new- survivor.
+            if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                msg_log rollback-staging-leftover "$candidate_name"
+            fi
+            fail "Could not preserve the current $home_name subvolume; host home rollback was not performed."
+        }
+    fi
+    msg_log home-rollback-promoting "$candidate_name" "$home_name"
     if ! mv -- "$candidate_path" "$SNAPSHOT_TOP/$home_name"; then
-        if mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$home_name" 2>/dev/null; then
+        if (( chained == 1 )); then
+            if mv -- "$SNAPSHOT_TOP/$HOME_STAGED_RUNNING_NAME" "$SNAPSHOT_TOP/$home_name" 2>/dev/null \
+                && mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$HOME_STAGED_RUNNING_NAME" 2>/dev/null; then
+                # X13-X2 (the promote-failure leftover, the host home chained
+                # twin): the candidate survives at its -new- staging name while
+                # the message claims the staged homes were restored — name the
+                # leftover, never a silent survivor.
+                if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
+                    msg_log rollback-staging-leftover "$candidate_name"
+                fi
+                fail "Could not promote the host home rollback candidate to $home_name; the earlier staged home and the re-preserved running home were restored."
+            fi
+        elif mv -- "$SNAPSHOT_TOP/$backup_name" "$SNAPSHOT_TOP/$home_name" 2>/dev/null; then
             # X13-X2 (the promote-failure leftover, the host home twin): name
             # the surviving -new- candidate, never a silent survivor.
             if ! btrfs subvolume delete "$candidate_path" >/dev/null 2>&1; then
@@ -54510,20 +54710,21 @@ host_home_rollback_snapshot()
     fi
 
     # The store migration (the round-147 ITEM 5b twin, the target home
-    # transaction's).
+    # transaction's; the chained arm migrates from the DEMOTED earlier staged
+    # home — the name the running home just vacated).
     if (( nested == 1 )); then
         msg_log home-rollback-migrating-snapshots "$home_name"
         if [[ -d "$SNAPSHOT_TOP/$home_name/.snapshots" && ! -L "$SNAPSHOT_TOP/$home_name/.snapshots" ]]; then
             if ! rmdir -- "$SNAPSHOT_TOP/$home_name/.snapshots" 2>/dev/null; then
-                host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+                "$restore_fn" "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
                 fail "The promoted $home_name contains a non-empty .snapshots directory; cannot migrate the home snapshot store. Original /home restoration was attempted."
             fi
         elif [[ -e "$SNAPSHOT_TOP/$home_name/.snapshots" ]]; then
-            host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+            "$restore_fn" "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
             fail "The promoted $home_name contains an unexpected .snapshots entry; cannot migrate the home snapshot store. Original /home restoration was attempted."
         fi
-        if ! mv -- "$SNAPSHOT_TOP/$backup_name/.snapshots" "$SNAPSHOT_TOP/$home_name/.snapshots"; then
-            host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        if ! mv -- "$SNAPSHOT_TOP/$migrate_source/.snapshots" "$SNAPSHOT_TOP/$home_name/.snapshots"; then
+            "$restore_fn" "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
             fail "Could not migrate the nested $home_name/.snapshots child subvolume. Original /home restoration was attempted."
         fi
     fi
@@ -54532,20 +54733,21 @@ host_home_rollback_snapshot()
     promoted_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$home_name" 2>/dev/null || true)"
     snap_id="$(btrfs_subvol_id "$snap" 2>/dev/null || true)"
     if [[ ! "$promoted_id" =~ ^[0-9]+$ || -z "$snap_id" || "$promoted_id" == "$snap_id" ]]; then
-        host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        "$restore_fn" "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
         fail "The promoted $home_name is not a distinct subvolume from the selected home snapshot. Original /home restoration was attempted."
     fi
     ro_prop="$(btrfs property get -ts "$SNAPSHOT_TOP/$home_name" ro 2>/dev/null | awk -F= '$1=="ro" {print $2; exit}')"
     [[ "$ro_prop" == "false" ]] || {
-        host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        "$restore_fn" "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
         fail "The promoted $home_name is not writable (ro=$ro_prop). Original /home restoration was attempted."
     }
     [[ "$(snapshot_home_fstab_subvol 2>/dev/null || true)" == "$home_name" ]] || {
-        host_snapshot_restore_preserved_home "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
+        "$restore_fn" "$SNAPSHOT_TOP" "$backup_name" "$failed_name" || true
         fail "The fstab /home entry no longer resolves by the preserved home name. Original /home restoration was attempted."
     }
 
     sync
+    msg_log home-rollback-verified "$home_name" "$promoted_id"
     msg_log separator
     msg_log home-rollback-complete
     msg_log home-rollback-promoted "$home_name" "$promoted_id"
