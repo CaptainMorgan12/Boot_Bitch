@@ -3688,3 +3688,12 @@ Reboot required — the running host will start the rolled-back /home snapshot a
 Reboot required — the running host will start home snapshot %1 after the next reboot. The previous /home subvolume is kept as an undo point.
 The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete.
 The running-host /home rollback cancel took effect at boot %1; the running host returned to the original home and the reminder was cleared.
+# --- The target banner unification (the user's TUXEDO finding): the target
+# banner mirrors the host's settled shape — the Later | Cancel pair and the
+# single Abbrechen routing the current staged state (home-first).  The new
+# Later tooltip/description and the dismissal status line are the modern
+# Snapshots-tab surface (Etch has no staged-rollback banner) — [feature]
+# bucket. ---
+Hide the reminder until the repair target scope is re-entered.
+Rollback reminder hidden; the staged target rollback stays in effect.
+Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.

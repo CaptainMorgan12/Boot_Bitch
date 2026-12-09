@@ -10873,38 +10873,60 @@ QWidget *MainWindow::buildSnapshotsPage()
 
     // Round 174 (ITEM 1): the target-side staged-rollback informational
     // message — the SAME below-title position and frame style as the host's
-    // reboot banner, but WITHOUT the Reboot Now/Later affordance: the
+    // reboot banner, but WITHOUT the Reboot Now affordance: the
     // recovery host never reboots the offline repair target (the round-171
-    // ruling), so the informational wording stands alone.  Session-scoped:
+    // ruling).  Session-scoped:
     // it shows after a successful target rollback while that target scope
     // stays active and clears with the inventory on a scope change.
     // Round 222 (plan §1 item 16): the banner gains the CANCEL button —
     // the deliberate un-stage.  The CANCEL is not a reboot (the round-189
     // host machinery, target scope), so it belongs here RIGHT-ALIGNED just
-    // like the host's; the Reboot Now/Later buttons stay HOST-only.
+    // like the host's; the Reboot Now button stays HOST-only.
+    // Banner unification (the user's TUXEDO finding): the target banner
+    // mirrors the host's settled shape — ONE surface: the wrapped label (the
+    // staged state, root and/or home line) + the host's Later | Cancel pair
+    // placed by the shared RebootBannerReflow (row 0 while the pair fits,
+    // its own tight right-anchored row below at the floor — the host's
+    // alignment) — and the SINGLE Abbrechen dispatches the un-stage for the
+    // current staged state (confirmAndCancelCurrentTargetRollback, the
+    // home-first rule).  No duplicate banner, no duplicate button.
     m_targetRollbackBanner = new QFrame;
     m_targetRollbackBanner->setObjectName(QStringLiteral("targetRollbackBanner"));
     m_targetRollbackBanner->setFrameShape(QFrame::StyledPanel);
     m_targetRollbackBanner->setFrameShadow(QFrame::Plain);
-    auto *targetBannerLayout = new QHBoxLayout(m_targetRollbackBanner);
+    auto *targetBannerLayout = new QGridLayout(m_targetRollbackBanner);
     targetBannerLayout->setContentsMargins(10, 8, 10, 8);
-    m_targetRollbackBannerLabel = new QLabel;
-    m_targetRollbackBannerLabel->setWordWrap(true);
-    m_targetRollbackBannerLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    targetBannerLayout->setSpacing(8);
+    m_targetRollbackBannerLabel = new WrappedDialogLabel;
     m_targetRollbackBannerLabel->setAccessibleName(tr("Snapshot rollback staged"));
-    targetBannerLayout->addWidget(m_targetRollbackBannerLabel, 1);
-    m_targetRollbackCancelButton = new QPushButton(tr("Cancel"));
+    m_targetRollbackLaterButton = new ElidedPushButton(tr("Later"));
+    m_targetRollbackLaterButton->setToolTip(tr("Hide the reminder until the repair target scope is re-entered."));
+    makeButtonShrinkable(m_targetRollbackLaterButton);
+    connect(m_targetRollbackLaterButton, &QPushButton::clicked, this, [this] {
+        m_targetRollbackBannerDismissed = true;
+        updateTargetRollbackBanner();
+        statusBar()->showMessage(tr("Rollback reminder hidden; the staged target rollback stays in effect."), 5000);
+    });
+    m_targetRollbackCancelButton = new ElidedPushButton(tr("Cancel"));
     m_targetRollbackCancelButton->setToolTip(tr("Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots."));
+    makeButtonShrinkable(m_targetRollbackCancelButton);
     connect(m_targetRollbackCancelButton, &QPushButton::clicked, this,
-            &MainWindow::confirmAndCancelTargetRollback);
-    // D7 (the home cancel): the target banner's home un-stage button —
-    // visible only while the session's home target rollback is staged.
+            &MainWindow::confirmAndCancelCurrentTargetRollback);
+    // D7 (the home cancel): the home un-stage button object — kept hidden
+    // (the one-cancel-path ruling: the banner's single Abbrechen dispatches
+    // the un-stage for the current staged state; there is no separate home
+    // banner button — the hidden object only carries the busy-state gating).
     m_targetHomeRollbackCancelButton = new QPushButton(tr("Cancel home rollback"));
     m_targetHomeRollbackCancelButton->setToolTip(tr("Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots."));
-    connect(m_targetHomeRollbackCancelButton, &QPushButton::clicked, this,
-            &MainWindow::confirmAndCancelTargetHomeRollback);
-    targetBannerLayout->addWidget(m_targetRollbackCancelButton, 0, Qt::AlignTop);
-    targetBannerLayout->addWidget(m_targetHomeRollbackCancelButton, 0, Qt::AlignTop);
+    // The reflow owns the button placement (the host's Later | Cancel pair,
+    // the hidden home button riding along).  The object is parented to the
+    // frame and lives as long as the banner (the ResponsiveHeaderReflow
+    // pattern).
+    new RebootBannerReflow(m_targetRollbackBanner, targetBannerLayout,
+                           m_targetRollbackBannerLabel,
+                           {m_targetRollbackLaterButton, m_targetRollbackCancelButton},
+                           nullptr,
+                           m_targetHomeRollbackCancelButton);
     m_targetRollbackBanner->setVisible(false);
     layout->addWidget(m_targetRollbackBanner);
 
@@ -22145,6 +22167,9 @@ void MainWindow::rollbackSelectedSnapshot()
         if (targetUndoMatch.hasMatch()) {
             undoPoint = targetUndoMatch.captured(1);
         }
+        // The host's setHostRebootRequired mirror: a fresh staging un-hides
+        // the reminder (the Later dismissal latches only until this moment).
+        m_targetRollbackBannerDismissed = false;
         setTargetRollbackStaged(snapshotId, undoPoint);
         finalizeSnapshotRollbackDialog(planDialog, tr(
             "Snapshot rollback staged. Review the output, then close this window."));
@@ -22385,6 +22410,9 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
         if (m_hostMaintenanceMode) {
             setHostHomeRollbackStaged(snapshotId);
         } else {
+            // A fresh target staging un-hides the reminder (the host's
+            // setHostRebootRequired mirror, target scope).
+            m_targetRollbackBannerDismissed = false;
             setTargetHomeRollbackStaged(snapshotId);
         }
         finalizeSnapshotRollbackDialog(planDialog, tr(
@@ -24711,6 +24739,9 @@ void MainWindow::clearTargetRollbackStaged()
     m_targetRollbackStaged = false;
     m_targetRollbackSnapshotId.clear();
     m_targetRollbackUndoPoint.clear();
+    // The host's clearHostRebootRequired mirror: the dismissal latch clears
+    // with the staged state (a future fresh staging re-arms the banner).
+    m_targetRollbackBannerDismissed = false;
     updateTargetRollbackBanner();
 }
 
@@ -24719,10 +24750,14 @@ void MainWindow::updateTargetRollbackBanner()
     if (!m_targetRollbackBanner) {
         return;
     }
-    // D7: the banner lights for EITHER staged state (the root staging or the
-    // home staging); each Cancel button shows for its own staging.
+    // D7b (the one-cancel-path ruling, target twin): the banner lights for
+    // EITHER staged state (the root staging or the home staging — one frame,
+    // one state per line, the host's shape) and the SINGLE Abbrechen serves
+    // both — the routing by the current staged state lives in
+    // confirmAndCancelCurrentTargetRollback.  Later hides the reminder until
+    // the next staging in this scope (the host's dismissal).
     const bool visible = (m_targetRollbackStaged || m_targetHomeRollbackStaged)
-        && !m_hostMaintenanceMode;
+        && !m_hostMaintenanceMode && !m_targetRollbackBannerDismissed;
     m_targetRollbackBanner->setVisible(visible);
     if (!visible) {
         return;
@@ -24741,13 +24776,25 @@ void MainWindow::updateTargetRollbackBanner()
     }
     m_targetRollbackBannerLabel->setText(lines.join(QLatin1Char('\n')));
     m_targetRollbackBannerLabel->setAccessibleDescription(lines.join(QLatin1Char('\n')));
+    // D7b: the SAME Abbrechen serves the home staging too (the dispatch by
+    // the current staged state lives in confirmAndCancelCurrentTargetRollback);
+    // the separate home banner button is never shown.  The tooltip names the
+    // routed state (the home-only shape names the home un-stage; the root or
+    // the dual shape names the root un-stage — the host's exact rule).
+    m_targetRollbackCancelButton->setVisible(m_targetRollbackStaged || m_targetHomeRollbackStaged);
+    m_targetHomeRollbackCancelButton->setVisible(false);
+    if (m_targetRollbackStaged || m_targetHomeRollbackStaged) {
+        m_targetRollbackCancelButton->setToolTip(
+            m_targetHomeRollbackStaged && !m_targetRollbackStaged
+                ? tr("Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.")
+                : tr("Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots."));
+    }
     // Round 222 (plan §1 item 16): the Cancel button's accessible
     // description sits next to the banner label's, exactly like the host
-    // banner's trio (the Reboot Now/Later descriptions stay host-only).
+    // banner's trio (the Reboot Now description stays host-only).
     m_targetRollbackCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending target rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root."));
-    m_targetRollbackCancelButton->setVisible(m_targetRollbackStaged);
-    m_targetHomeRollbackCancelButton->setVisible(m_targetHomeRollbackStaged);
     m_targetHomeRollbackCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending target /home rollback after an in-window confirmation; the preserved pre-rollback home subvolume returns as /home."));
+    m_targetRollbackLaterButton->setAccessibleDescription(tr("Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect."));
 }
 
 // D7 (the home cancel): the session-scoped home staged state setters (the
@@ -25168,10 +25215,31 @@ void MainWindow::confirmAndCancelHostRollback()
                 QString(), QMessageBox::Critical);
 }
 
+// D7b (the one-cancel-path ruling, the target twin of the host's
+// confirmAndCancelCurrentHostRollback): the banner's single Abbrechen
+// dispatches the un-stage for the CURRENT staged state — the home staging
+// when one is staged (home-first), else the root staging.  One button, one
+// path; there is no separate home-cancel affordance on the banner (the
+// hidden m_targetHomeRollbackCancelButton object only carries the
+// busy-state gating).
+void MainWindow::confirmAndCancelCurrentTargetRollback()
+{
+    if (m_hostMaintenanceMode) {
+        return;
+    }
+    if (m_targetHomeRollbackStaged) {
+        confirmAndCancelTargetHomeRollback();
+        return;
+    }
+    if (m_targetRollbackStaged) {
+        confirmAndCancelTargetRollback();
+    }
+}
+
 // Round 222 (plan §1 item 16): the TARGET-side deliberate un-stage — the
 // round-189 host cancel machinery extended to the target scope (the user's
 // ruling: the CANCEL is not a reboot, so it comes to the target while the
-// Reboot Now/Later affordances stay HOST-only).  The helper's in-window
+// Reboot Now affordance stays HOST-only).  The helper's in-window
 // CONFIRM (the round-134 channel, rendered in the request's progress popup —
 // kind Snapshot arms the PROMPT/ANSWER input) is the SINGLE confirmation: no
 // separate pre-dialog (the round-134 one-popup invariant).  A success clears

@@ -1859,6 +1859,10 @@ private:
     // record (the round-188 timing) and the record-clear + banner teardown
     // at the success marker.
     void confirmAndCancelTargetRollback();
+    // D7b (the one-cancel-path ruling, target twin): the banner's single
+    // Abbrechen dispatches the un-stage for the CURRENT staged state — the
+    // home staging when one is staged (home-first), else the root staging.
+    void confirmAndCancelCurrentTargetRollback();
     void handleTargetRollbackCancelTerminal(const QString &transcript);
     void clearTargetRollbackStaged();
     // D7 (the home cancel): the /home staged-state setters (the home twins
@@ -2559,10 +2563,19 @@ private:
     QLabel *m_targetRollbackBannerLabel = nullptr;
     // Round 222 (plan §1 item 16): the target banner's Cancel button — the
     // deliberate un-stage (the round-189 host cancel machinery, target
-    // scope).  The Reboot Now/Later affordances stay HOST-only (the
+    // scope).  The Reboot Now affordance stays HOST-only (the
     // round-171/174 ruling): the recovery host never reboots the offline
-    // target, and the CANCEL (the un-stage) is not a reboot.
+    // target, and the CANCEL (the un-stage) is not a reboot.  The Later
+    // dismissal joined the row in the banner-unification round (below).
     QPushButton *m_targetRollbackCancelButton = nullptr;
+    // D7b (the one-cancel-path ruling, target twin): the banner's button row
+    // mirrors the host's settled two-button shape — Later + the single Cancel
+    // (the Abbrechen routes the un-stage by the current staged state; the
+    // hidden home button below carries the busy-state gating only).
+    QPushButton *m_targetRollbackLaterButton = nullptr;
+    // Later hides the staged banner until the next staging in this scope (the
+    // session-scoped twin of m_hostRebootBannerDismissed).
+    bool m_targetRollbackBannerDismissed = false;
     bool m_targetRollbackStaged = false;
     QString m_targetRollbackSnapshotId;
     // D7 (the home cancel): the target banner's home un-stage button + the
