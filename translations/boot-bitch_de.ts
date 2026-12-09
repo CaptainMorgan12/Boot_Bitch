@@ -3890,7 +3890,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4124"/>
         <source>ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3</source>
-        <translation>ESP-Mount-Reinigung: nicht mehr gemountete durchgesickerte ro-Ebene target=%1 source=%2 id=%3</translation>
+        <translation>ESP-Mount-Reinigung: nicht mehr gemountete nach außen offengelegte ro-Ebene target=%1 source=%2 id=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
@@ -5870,7 +5870,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4571"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
-        <translation>Target /dev: private beschreibbare tmpfs, vom Wiederherstellungs-Host mit einem privaten devpts bei /dev/pts befüllt; das laufende Host-/dev und seine ptys werden nicht geändert oder durchgesickert.</translation>
+        <translation>Target /dev: private beschreibbare tmpfs, vom Wiederherstellungs-Host mit einem privaten devpts bei /dev/pts befüllt; das laufende Host-/dev und seine ptys werden weder geändert noch nach außen offengelegt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4572"/>
