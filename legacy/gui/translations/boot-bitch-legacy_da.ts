@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tilføjet repaired- system mappe sti til Reparer\ xE2\ x86\ x92 Værtsopsætning liste: %1. Der er ingen kopi.</translation>
+        <translation>Tilføjet repaired- system mappe sti til Reparer\ xE2\ x86\ x92 Værts klargøringsliste: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Genopbygge initramfs billeder til det valgte reparationssystem kun efter mapper og crypttab konsistens kontrol bestået. Hjælpen bakker hvert billede op før ansøgningen. På Etch scenen løber gennem den bevogtede sletter-chroot fallback (ingen unshare kræves).</translation>
+        <translation>Genopbygge initramfs billeder til det valgte reparationssystem kun efter mapper og crypttab konsistens kontrol bestået. Hjælpen bakker hvert billede op før ansøgningen. På Etch løber stadiet gennem den bevogtede sletter-chroot fallback (ingen unshare kræves).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1761,7 +1761,7 @@ Utilgængelig: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tilføjet repaired- system mappe sti til Reparer\ xE2\ x86\ x92 Værtsopsætning liste: %1. Der er ingen kopi.</translation>
+        <translation>Tilføjet repaired- system mappe sti til Reparer\ xE2\ x86\ x92 Værts klargøringsliste: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Ryd den iscenesatte kildeliste (intet kopieres eller slettes).</translation>
+        <translation>Ryd den klargjorte kildeliste (intet kopieres eller slettes).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Indtast kodeordet for %2 (sudo). Det bruges kun til denne sudo godkendelse, send
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Kopiér iscenesatte elementer og verificer resultatet. Eksisterende destinationsnavne overskrives, når kildeindholdet er forskelligt; ikke-relaterede destinationsfiler slettes aldrig.</translation>
+        <translation>Kopiér klargjorte elementer og verificer resultatet. Eksisterende destinationsnavne overskrives, når kildeindholdet er forskelligt; ikke-relaterede destinationsfiler slettes aldrig.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Kopier %1 iscenesat element (er) til %2?
+        <translation>Kopier %1 klargjort element (er) til %2?
 
 Hjælpen holder sin retning og sti indeslutning kontrol; en følsom repair-system destination nægtes, medmindre hjælperen godkender det, og hver almindelig fil er byte- sammenlignet efter kopien.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Kopier de iscenesatte filer og mapper med cp -a, gendanne ejerskab med chown -- reference og byte- sammenligne hver almindelig fil bagefter.</translation>
+        <translation>Kopier de klargjorte filer og mapper med cp -a, gendanne ejerskab med chown -- reference og byte- sammenligne hver almindelig fil bagefter.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Det sendes kun til kryptsetup over hjælperens standard input og er aldrig logge
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>File Copy retning ændret til %1; iscenesatte stier blev ryddet for at undgå at blande kilde / destination namespaces.</translation>
+        <translation>File Copy retning ændret til %1; klargjorte stier blev ryddet for at undgå at blande kilde / destination namespaces.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Det sendes kun til kryptsetup over hjælperens standard input og er aldrig logge
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Filer og mapper iscenesat for den verificerede kopi. Den arv backend kopier med cp -a og genskaber ejerskab med chown -- reference; hver almindelig fil er byte- sammenlignet efter kopien.</translation>
+        <translation>Filer og mapper klargjort for den verificerede kopi. Den arv backend kopier med cp -a og genskaber ejerskab med chown -- reference; hver almindelig fil er byte- sammenlignet efter kopien.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -2627,7 +2627,7 @@ Hjælpen kontrollerer uafhængigt, at de valgte disk backs /, / boot og / boot /
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Inkludér %1 fase i fuld reparation plan. På denne arv frontend scenen kører under Vært Vedligeholdelse kun.</translation>
+        <translation>Inkludér %1 fase i fuld reparation plan. På denne arv frontend kører stadiet under Vært Vedligeholdelse kun.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
@@ -2903,7 +2903,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
-        <translation>Ingen beviser for denne fase endnu. Kør diagnostik for det valgte omfang til at befolke fuld reparation plan; dit valg gemmes, når scenen bliver tilgængelig.</translation>
+        <translation>Ingen beviser for denne fase endnu. Kør diagnostik for det valgte omfang til at befolke fuld reparation plan; dit valg gemmes, når stadiet bliver tilgængeligt.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Your saved selection is kept and its availability is re-checked when diagnostics for this scope complete.</source>
@@ -3287,7 +3287,7 @@ Tryk på Godkend på fanebladet Systemer eller Reparer for at oprette sessionen,
     </message>
     <message>
         <source>Restore Graphical Login is a host-scope stage on this legacy frontend; enter Host Maintenance to run it.</source>
-        <translation>Gendan Graphical Login er en host- scope scene på denne arv frontend; indtaste Værtsvedligeholdelse til at køre det.</translation>
+        <translation>Gendan Graphical Login er et host- scope stadie på denne arv frontend; indtaste Værtsvedligeholdelse til at køre det.</translation>
     </message>
     <message>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
@@ -3743,11 +3743,11 @@ Hjælpen holder sine runtime forflyvninger; kommandoen er bestået som et argume
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Seneste vært\ xE2\ x86\ x92 Reparation destination: %1. Der er ingen kopi.</translation>
+        <translation>Klargjort vært\ xE2\ x86\ x92 Reparation destination: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Seneste reparation\ xE2\ x86\ x92 Værtsdestination: %1. Der er ingen kopi.</translation>
+        <translation>Klargjort reparation\ xE2\ x86\ x92 Værtsdestination: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

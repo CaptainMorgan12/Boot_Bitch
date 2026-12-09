@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Adicionado caminho da pasta reparado-sistema para o reparo \xE2\x86\x92 Lista de classificação da máquina: %1. Nenhuma cópia ocorreu.</translation>
+        <translation>Adicionado caminho da pasta reparado-sistema para o reparo \xE2\x86\x92 Lista de preparação da máquina: %1. Nenhuma cópia ocorreu.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Reconstruir imagens initramfs para o sistema de reparo selecionado apenas após mapper e cryptab verificação de consistência passar. O ajudante faz backup de cada imagem antes da aplicação. No Etch o palco corre através do recuo de chroot simples guardado (sem necessidade de partilha).</translation>
+        <translation>Reconstruir imagens initramfs para o sistema de reparo selecionado apenas após mapper e cryptab verificação de consistência passar. O ajudante faz backup de cada imagem antes da aplicação. No Etch o estágio corre através do recuo de chroot simples guardado (sem necessidade de partilha).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1761,7 +1761,7 @@ Indisponível: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Adicionado caminho da pasta reparado-sistema para o reparo \xE2\x86\x92 Lista de classificação da máquina: %1. Nenhuma cópia ocorreu.</translation>
+        <translation>Adicionado caminho da pasta reparado-sistema para o reparo \xE2\x86\x92 Lista de preparação da máquina: %1. Nenhuma cópia ocorreu.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Digite a senha para %2 (sudo). Ele é usado apenas para esta autenticação sudo
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Limpar a lista de fontes encenada (nada é copiado ou excluído).</translation>
+        <translation>Limpar a lista de fontes preparada (nada é copiado ou excluído).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Digite a senha para %2 (sudo). Ele é usado apenas para esta autenticação sudo
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Copie os itens encenados e verifique o resultado. Nomes de destino existentes são substituídos quando o conteúdo de origem difere; arquivos de destino não relacionados nunca são excluídos.</translation>
+        <translation>Copie os itens preparados e verifique o resultado. Nomes de destino existentes são substituídos quando o conteúdo de origem difere; arquivos de destino não relacionados nunca são excluídos.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Copiar o( s) item( s) em fase %1 para %2?
+        <translation>Copiar o( s) item( s) preparado( s) %1 para %2?
 
 O helper mantém suas verificações de direção e caminho de contenção; um destino sensível do sistema de reparo é recusado a menos que o helper o aprove, e cada arquivo regular é comparado após a cópia.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Copie os arquivos e pastas encenados com cp -a, restaure a propriedade com chown --reference e byte-compare todos os arquivos regulares depois.</translation>
+        <translation>Copie os arquivos e pastas preparados com cp -a, restaure a propriedade com chown --reference e byte-compare todos os arquivos regulares depois.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Ele é enviado apenas para cryptsetup sobre a entrada padrão do helper e nunca 
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>A direção de cópia do arquivo mudou para %1; caminhos encenados foram limpos para evitar a mistura de namespaces de origem/destino.</translation>
+        <translation>A direção de cópia do arquivo mudou para %1; caminhos preparados foram limpos para evitar a mistura de namespaces de origem/destino.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Ele é enviado apenas para cryptsetup sobre a entrada padrão do helper e nunca 
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Arquivos e pastas encenadas para a cópia verificada. A infra-estrutura legada copia com cp -a e restaura a propriedade com chown --reference; cada arquivo regular é comparado por byte após a cópia.</translation>
+        <translation>Arquivos e pastas preparadas para a cópia verificada. A infra-estrutura legada copia com cp -a e restaura a propriedade com chown --reference; cada arquivo regular é comparado por byte após a cópia.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -2627,11 +2627,11 @@ O helper verifica de forma independente que o disco selecionado retrocede /, /bo
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Incluir o estágio %1 no plano de reparo completo. Neste frontend legado o palco é executado apenas sob manutenção host.</translation>
+        <translation>Incluir o estágio %1 no plano de reparo completo. Neste frontend legado o estágio é executado apenas sob manutenção host.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
-        <translation>Incluir o estágio %1 no plano de reparo completo. O palco é executado na ordem de plano mostrada na aba Reparar.</translation>
+        <translation>Incluir o estágio %1 no plano de reparo completo. O estágio é executado na ordem de plano mostrada na aba Reparar.</translation>
     </message>
     <message>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
@@ -3743,11 +3743,11 @@ O ajudante mantém seus pré-voos em tempo de execução; o comando é passado c
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Máquina em fase \xE2\x86\x92 Destino de reparo: %1. Nenhuma cópia ocorreu.</translation>
+        <translation>Máquina preparada \xE2\x86\x92 Destino de reparo: %1. Nenhuma cópia ocorreu.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Reparação encenada \xE2\x86\x92 Destino da máquina: %1. Nenhuma cópia ocorreu.</translation>
+        <translation>Reparação preparada \xE2\x86\x92 Destino da máquina: %1. Nenhuma cópia ocorreu.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

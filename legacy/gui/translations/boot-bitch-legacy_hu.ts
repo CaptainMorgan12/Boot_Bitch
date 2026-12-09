@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Hozzáadott javított rendszermappa elérési útja a javítási\ xE2\ x86\ x92 Host staging list: %1. Nem történt másolat.</translation>
+        <translation>Hozzáadott javított rendszermappa elérési útja a javítási\ xE2\ x86\ x92 Host előkészítési lista: %1. Nem történt másolat.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>A initramfs képek újraépítése a kiválasztott javítórendszerhez csak a térkép és a crypttab konzisztencia ellenőrzése után. A segítő az alkalmazás előtt minden képet megerősít. Az Etch a színpad fut keresztül az őrzött egyszerű-chroot visszaesés (nincs szükség megosztásra).</translation>
+        <translation>A initramfs képek újraépítése a kiválasztott javítórendszerhez csak a térkép és a crypttab konzisztencia ellenőrzése után. A segítő az alkalmazás előtt minden képet megerősít. Az Etch a szakasz fut keresztül az őrzött egyszerű-chroot visszaesés (nincs szükség megosztásra).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1761,7 +1761,7 @@ Nem elérhető: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Hozzáadott javított rendszermappa elérési útja a javítási\ xE2\ x86\ x92 Host staging list: %1. Nem történt másolat.</translation>
+        <translation>Hozzáadott javított rendszermappa elérési útja a javítási\ xE2\ x86\ x92 Host előkészítési lista: %1. Nem történt másolat.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -3743,11 +3743,11 @@ A segítő megőrzi a futási idejét, a parancsot egy érvként fogadják el, �
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Staged Host\ xE2\ x86\ x92 Javítás helye: %1. Nem történt másolat.</translation>
+        <translation>Beállított Host\ xE2\ x86\ x92 Javítás helye: %1. Nem történt másolat.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Staged Javítás\ xE2\ x86\ x92 Rendeltetési hely: %1. Nem történt másolat.</translation>
+        <translation>Beállított Javítás\ xE2\ x86\ x92 Rendeltetési hely: %1. Nem történt másolat.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>
@@ -4361,7 +4361,7 @@ A parancs még nem kezdődött el.</translation>
     </message>
     <message>
         <source>the plan was stopped at your request; no stage failure is reported (review the helper output in Logs).</source>
-        <translation>a tervet az Ön kérésére leállították; nem jelentettek színpadi meghibásodást (a logok helper kimenete áttekintése).</translation>
+        <translation>a tervet az Ön kérésére leállították; nem jelentettek szakaszhibát (a logok helper kimenete áttekintése).</translation>
     </message>
     <message>
         <source>unavailable - %1</source>

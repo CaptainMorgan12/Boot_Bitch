@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Fügen Sie den Ordner &quot;Repair&quot; hinzu \xE2\x86\x92 Host Staging Liste: %1. Eine Kopie ist nicht entstanden.</translation>
+        <translation>Fügen Sie den Ordner &quot;Repair&quot; hinzu \xE2\x86\x92 Host Bereitstellungsliste: %1. Eine Kopie ist nicht entstanden.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Nicht verfügbar: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Fügen Sie den Ordner &quot;Repair&quot; hinzu \xE2\x86\x92 Host Staging Liste: %1. Eine Kopie ist nicht entstanden.</translation>
+        <translation>Fügen Sie den Ordner &quot;Repair&quot; hinzu \xE2\x86\x92 Host Bereitstellungsliste: %1. Eine Kopie ist nicht entstanden.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Löschen Sie die inszenierte Quellliste (nichts wird kopiert oder gelöscht).</translation>
+        <translation>Löschen Sie die bereitgestellte Quellliste (nichts wird kopiert oder gelöscht).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Geben Sie das Passwort für %2 (sudo) ein. Es wird nur für diese sudo-authentif
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Kopieren Sie inszenierte Elemente und überprüfen Sie das Ergebnis. Bestehende Zielnamen werden überschrieben, wenn sich der Quellinhalt unterscheidet; nicht verwandte Zieldateien werden niemals gelöscht.</translation>
+        <translation>Kopieren Sie bereitgestellte Elemente und überprüfen Sie das Ergebnis. Bestehende Zielnamen werden überschrieben, wenn sich der Quellinhalt unterscheidet; nicht verwandte Zieldateien werden niemals gelöscht.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Kopieren Sie die %1-Stufe(n) in %2?
+        <translation>Kopieren Sie die %1 bereitgestellten Elemente in %2?
 
 Der Helfer behält seine Richtungs- und Pfadeindämmungsüberprüfungen bei; ein empfindliches Reparatursystem wird abgelehnt, es sei denn, der Helfer genehmigt es, und jede reguläre Datei wird nach der Kopie byteverglichen.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Kopieren Sie die inszenierten Dateien und Ordner mit cp -a, stellen Sie das Eigentum mit chown --reference wieder her und vergleichen Sie anschließend jede reguläre Datei.</translation>
+        <translation>Kopieren Sie die bereitgestellten Dateien und Ordner mit cp -a, stellen Sie das Eigentum mit chown --reference wieder her und vergleichen Sie anschließend jede reguläre Datei.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Es wird nur über die Standardeingabe des Helfers an cryptsetup gesendet und nie
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Die File Copy-Richtung wurde in %1 geändert; inszenierte Pfade wurden gelöscht, um das Mischen von Quell-/Ziel-Namespaces zu vermeiden.</translation>
+        <translation>Die File Copy-Richtung wurde in %1 geändert; bereitgestellte Pfade wurden gelöscht, um das Mischen von Quell-/Ziel-Namespaces zu vermeiden.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Es wird nur über die Standardeingabe des Helfers an cryptsetup gesendet und nie
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Dateien und Ordner für die verifizierte Kopie inszeniert. Das Legacy-Backend kopiert mit cp -a und stellt das Eigentum mit chown --reference wieder her; jede reguläre Datei wird nach der Kopie byteverglichen.</translation>
+        <translation>Dateien und Ordner für die verifizierte Kopie bereitgestellt. Das Legacy-Backend kopiert mit cp -a und stellt das Eigentum mit chown --reference wieder her; jede reguläre Datei wird nach der Kopie byteverglichen.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -3743,11 +3743,11 @@ Der Helfer behält seine Laufzeit-Preflights; der Befehl wird als ein Argument �
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Staged Host \xE2\x86\x92 Reparaturziel: %1. Eine Kopie ist nicht entstanden.</translation>
+        <translation>Bereitgestellter Host \xE2\x86\x92 Reparaturziel: %1. Eine Kopie ist nicht entstanden.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Stufenreparatur \xE2\x86\x92 Zielort: %1. Eine Kopie ist nicht entstanden.</translation>
+        <translation>Bereitgestellte Reparatur \xE2\x86\x92 Zielort: %1. Eine Kopie ist nicht entstanden.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

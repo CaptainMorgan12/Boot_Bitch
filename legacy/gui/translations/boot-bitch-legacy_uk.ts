@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Додано шлях відремонтованої системи до ремонту \xE2 \x86 \x92 Список переглядів: %1. Не знайдено копіювання.</translation>
+        <translation>Додано шлях відремонтованої системи до ремонту \xE2 \x86 \x92 Список підготовки: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -137,7 +137,7 @@
     </message>
     <message>
         <source>Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (EFI / UKI bootloader, GRUB or extlinux configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance.</source>
-        <translation>Виберіть етапи повного ремонту в налаштуваннях. Увімкнути етапи виконання замовлення наведено. Кожна конфігурована сцена також з&apos;являється нижче як окремий інструмент; Повна колонка відновлення відображає її поточний стан налаштувань. Завантажувальні інструменти (EFI / UKI Bootloader, GRUB або extlinux конфігурація, завантажувальну стійку примирення і зробити за замовчуванням) незалежні: запускати їх в будь-якому порядку, а пізніша дія повторює те, що раніше змінено і звітує власний результат. В активному об&apos;ємі відводиться ремонт: обраний ремонтний привід або обслуговування пускових установок.</translation>
+        <translation>Виберіть етапи повного ремонту в налаштуваннях. Увімкнути етапи виконання замовлення наведено. Кожен конфігурований етап також з&apos;являється нижче як окремий інструмент; Повна колонка відновлення відображає її поточний стан налаштувань. Завантажувальні інструменти (EFI / UKI Bootloader, GRUB або extlinux конфігурація, завантажувальну стійку примирення і зробити за замовчуванням) незалежні: запускати їх в будь-якому порядку, а пізніша дія повторює те, що раніше змінено і звітує власний результат. В активному об&apos;ємі відводиться ремонт: обраний ремонтний привід або обслуговування пускових установок.</translation>
     </message>
     <message>
         <source>Choose a GPU driver repair action from the evidence.</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Перебудувати зображення initramfs для вибраної системи ремонту тільки після проходження перевірок консистенції картера та crypttab. Помічник повертає кожне зображення перед застосуванням. На етч-сцену проходить охоронець звичайно-кроотним відступом (не обов&apos;язково).</translation>
+        <translation>Перебудувати зображення initramfs для вибраної системи ремонту тільки після проходження перевірок консистенції картера та crypttab. Помічник повертає кожне зображення перед застосуванням. На етапі Etch проходить охоронець звичайно-кроотним відступом (не обов&apos;язково).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1761,7 +1761,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Додано шлях відремонтованої системи до ремонту \xE2 \x86 \x92 Список переглядів: %1. Не знайдено копіювання.</translation>
+        <translation>Додано шлях відремонтованої системи до ремонту \xE2 \x86 \x92 Список підготовки: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2189,7 +2189,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Скопіювати застарілі елементи і перевірити результат. Виконувати імена пунктів призначення перезаписуються при різному вмісту джерела; не пов&apos;язані файли призначення ніколи не видаляються.</translation>
+        <translation>Скопіювати підготовлені елементи і перевірити результат. Виконувати імена пунктів призначення перезаписуються при різному вмісту джерела; не пов&apos;язані файли призначення ніколи не видаляються.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
@@ -2445,7 +2445,7 @@ It is sent only to cryptsetup over the helper&apos;s standard input and is never
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>File Копіювати напрямок змінено на %1; сценовані шляхи були очищені, щоб уникнути змішування простору назв джерела/визначення.</translation>
+        <translation>File Копіювати напрямок змінено на %1; підготовлені шляхи були очищені, щоб уникнути змішування простору назв джерела/визначення.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ It is sent only to cryptsetup over the helper&apos;s standard input and is never
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Файли та папки зафіксовані для перевіреної копії. Скопіювати копії Legacy Backend з cp -a і відновити власність з chown --reference; кожен звичайний файл передається після копіювання.</translation>
+        <translation>Файли та папки підготовлені для перевіреної копії. Скопіювати копії Legacy Backend з cp -a і відновити власність з chown --reference; кожен звичайний файл передається після копіювання.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -3287,7 +3287,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Restore Graphical Login is a host-scope stage on this legacy frontend; enter Host Maintenance to run it.</source>
-        <translation>Відновити Графічний Логін - це хост-скоп-сценція на цій передовій частині спадщини; вводити технічне обслуговування хостів, щоб запустити його.</translation>
+        <translation>Відновити Графічний Логін - це хост-скоп-етап на цій передовій частині спадщини; вводити технічне обслуговування хостів, щоб запустити його.</translation>
     </message>
     <message>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
@@ -3383,7 +3383,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Run one repair tool or use the Full Repair plan against the selected repair drive. Choose Host Maintenance on Systems to run the same supported, guarded stages against the protected Running Host. Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (GRUB configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance. Every action stays disabled until the cached capability lines say available and the helper keeps its runtime preflights. Write actions ask for confirmation and then run the helper&apos;s own runtime preflights; the GUI never weakens them. A repair that is not proven &apos;unchanged&apos; invalidates the cached diagnostics and disables the gated actions until diagnostics run again.</source>
-        <translation>Запустіть один інструмент ремонту або скористайтеся планом повного ремонту на обраний накопичувач. Виберіть ведення хосту на системах для запуску тих же підтриманих, захищених стадій від захищеного хосту. Виберіть етапи повного ремонту в налаштуваннях. Увімкнути етапи виконання замовлення наведено. Кожна конфігурована сцена також з&apos;являється нижче як окремий інструмент; Повна колонка відновлення відображає її поточний стан налаштувань. Завантажувальні інструменти (конфігурація GRUB, завантажувальну стійку конденсацію та зробити за замовчуванням) самостійні: запускати їх в будь-який порядок, а пізніше дія повторює те, що раніше змінено і звітує свій результат. В активному об&apos;ємі відводиться ремонт: обраний ремонтний привід або обслуговування пускових установок. Кожна акція залишається відключена до тих пір, поки не скажеться лініями кешування, і помічник зберігає свої робочі місця. Напишіть дії, які просять підтвердити, а потім запустіть власні просвіти помічника; GUI ніколи не ослабляє їх. Ремонт, який не зарекомендував себе недійсним, не несе відповідальності за діагностику та відключає дії, що ведуться до діагностування.</translation>
+        <translation>Запустіть один інструмент ремонту або скористайтеся планом повного ремонту на обраний накопичувач. Виберіть ведення хосту на системах для запуску тих же підтриманих, захищених стадій від захищеного хосту. Виберіть етапи повного ремонту в налаштуваннях. Увімкнути етапи виконання замовлення наведено. Кожен конфігурований етап також з&apos;являється нижче як окремий інструмент; Повна колонка відновлення відображає її поточний стан налаштувань. Завантажувальні інструменти (конфігурація GRUB, завантажувальну стійку конденсацію та зробити за замовчуванням) самостійні: запускати їх в будь-який порядок, а пізніше дія повторює те, що раніше змінено і звітує свій результат. В активному об&apos;ємі відводиться ремонт: обраний ремонтний привід або обслуговування пускових установок. Кожна акція залишається відключена до тих пір, поки не скажеться лініями кешування, і помічник зберігає свої робочі місця. Напишіть дії, які просять підтвердити, а потім запустіть власні просвіти помічника; GUI ніколи не ослабляє їх. Ремонт, який не зарекомендував себе недійсним, не несе відповідальності за діагностику та відключає дії, що ведуться до діагностування.</translation>
     </message>
     <message>
         <source>Run one reviewed command as root inside the target chroot through the helper&apos;s guarded shell verb.</source>
@@ -3743,7 +3743,7 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Стенд Хост \xE2\x86\x92 Призначення платежу: %1. Не знайдено копіювання.</translation>
+        <translation>Підготовлений Хост \xE2\x86\x92 Призначення платежу: %1. Не знайдено копіювання.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>

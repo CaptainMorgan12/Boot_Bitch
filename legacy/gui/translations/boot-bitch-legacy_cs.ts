@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Přidána oprava-systémová cesta ke složce opravy\ xE2\ x86\ x92 Seznam hostitelů: %1. Žádná kopie.</translation>
+        <translation>Přidána oprava-systémová cesta ke složce opravy\ xE2\ x86\ x92 Seznam přípravy: %1. Žádná kopie.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Nedostupný: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Přidána oprava-systémová cesta ke složce opravy\ xE2\ x86\ x92 Seznam hostitelů: %1. Žádná kopie.</translation>
+        <translation>Přidána oprava-systémová cesta ke složce opravy\ xE2\ x86\ x92 Seznam přípravy: %1. Žádná kopie.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Zadejte heslo pro %2 (sudo). Používá se pouze pro toto sudo ověření, je od
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Vymazat seznam nahraných zdrojů (nic není zkopírováno nebo smazáno).</translation>
+        <translation>Vymazat seznam připravených zdrojů (nic není zkopírováno nebo smazáno).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,7 +2189,7 @@ Zadejte heslo pro %2 (sudo). Používá se pouze pro toto sudo ověření, je od
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Kopírovat nahrané položky a ověřit výsledek. Stávající názvy míst určení jsou přepsány, pokud se obsah zdroje liší; nesouvisející cílové soubory se nikdy nevymažou.</translation>
+        <translation>Kopírovat připravené položky a ověřit výsledek. Stávající názvy míst určení jsou přepsány, pokud se obsah zdroje liší; nesouvisející cílové soubory se nikdy nevymažou.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
@@ -2201,7 +2201,7 @@ Pomocník zachovává kontroly směru a uzavřenosti cesty; citlivý cíl v opra
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Kopírovat nahrané soubory a složky s cp -a, obnovit vlastnictví s šité --reference a byte- porovnat každý pravidelný soubor poté.</translation>
+        <translation>Kopírovat připravené soubory a složky s cp -a, obnovit vlastnictví s šité --reference a byte- porovnat každý pravidelný soubor poté.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Je odesílán pouze do kryptsetupu přes standardní vstup pomocníka a nikdy ne
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Směr zkopírování souboru změněn na %1; postupné cesty byly vymazány, aby se zabránilo míchání jmenných prostorů zdroje / cíle.</translation>
+        <translation>Směr zkopírování souboru změněn na %1; připravené cesty byly vymazány, aby se zabránilo míchání jmenných prostorů zdroje / cíle.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Je odesílán pouze do kryptsetupu přes standardní vstup pomocníka a nikdy ne
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Soubory a složky pro ověřenou kopii. Odkaz backend kopie s cp -a a obnovuje vlastnictví s chown --reference; každý pravidelný soubor je byte- ve srovnání s kopií.</translation>
+        <translation>Soubory a složky připravené pro ověřenou kopii. Odkaz backend kopie s cp -a a obnovuje vlastnictví s chown --reference; každý pravidelný soubor je byte- ve srovnání s kopií.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -3743,11 +3743,11 @@ Pomocník udržuje své runtime předlety; příkaz je předán jako jeden argum
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Vystavený hostitel\ xE2\ x86\ x92 Místo určení opravy: %1. Žádná kopie.</translation>
+        <translation>Připravený hostitel\ xE2\ x86\ x92 Místo určení opravy: %1. Žádná kopie.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Nastavená oprava\ xE2\ x86\ x92 Místo určení hostitele: %1. Žádná kopie.</translation>
+        <translation>Připravená oprava\ xE2\ x86\ x92 Místo určení hostitele: %1. Žádná kopie.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

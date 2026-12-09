@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Lagt til reparert systemmappesti til reparasjonen \xE2\x86\x92 Vært i stand: %1. Ingen kopi skjedde.</translation>
+        <translation>Lagt til reparert systemmappesti til reparasjonen \xE2\x86\x92 Vært klargjøringsliste: %1. Ingen kopi skjedde.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Bygg om initramfs bilder for det valgte reparasjonssystemet bare etter kartlegger og crypttab konsistens kontroller passerer. Hjelperen støtter hvert bilde før det gjelder. På etch går scenen gjennom den bevoktede slette-krone tilbakefall (ingen uandel nødvendig).</translation>
+        <translation>Bygg om initramfs bilder for det valgte reparasjonssystemet bare etter kartlegger og crypttab konsistens kontroller passerer. Hjelperen støtter hvert bilde før det gjelder. På etch går stadiet gjennom den bevoktede slette-krone tilbakefall (ingen uandel nødvendig).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1761,7 +1761,7 @@ Ikke tilgjengelig: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Lagt til reparert systemmappesti til reparasjonen \xE2\x86\x92 Vært i stand: %1. Ingen kopi skjedde.</translation>
+        <translation>Lagt til reparert systemmappesti til reparasjonen \xE2\x86\x92 Vært klargjøringsliste: %1. Ingen kopi skjedde.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Skriv passordet til %2 (sudo). Den brukes kun for denne sudo-autentiseringen, se
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Tøm den iscenesatte kildelisten (ingenting kopieres eller slettes).</translation>
+        <translation>Tøm den klargjorte kildelisten (ingenting kopieres eller slettes).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Skriv passordet til %2 (sudo). Den brukes kun for denne sudo-autentiseringen, se
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Kopier iscenesatte elementer og verifiser resultatet. Eksisterende destinasjonsnavn overskrives når kildeinnholdet er forskjellig; ikke-relaterte destinasjonsfiler slettes aldri.</translation>
+        <translation>Kopier klargjorte elementer og verifiser resultatet. Eksisterende destinasjonsnavn overskrives når kildeinnholdet er forskjellig; ikke-relaterte destinasjonsfiler slettes aldri.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Kopier %1 iscenesatt element(er) til %2?
+        <translation>Kopier %1 klargjorte element(er) til %2?
 
 Hjelperen beholder retnings- og baneinnbeholdskontrollene; et sensitivt reparasjonssystem blir nektet med mindre hjelperen godkjenner den, og hver vanlig fil er byte-sammenliknet etter kopien.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Kopier de iscenesatte filene og mappene med cp -a, gjenopprett eierskap med chown --referanse og byte-komparere hver vanlige fil etterpå.</translation>
+        <translation>Kopier de klargjorte filene og mappene med cp -a, gjenopprett eierskap med chown --referanse og byte-komparere hver vanlige fil etterpå.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Den sendes bare til kryptsett over hjelperens standardinngang og er aldri logget
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Fil Kopier-retning endret til %1; stadiet stier ble ryddet for å unngå å blande kilde-/destinasjonsnavneområder.</translation>
+        <translation>Fil Kopier-retning endret til %1; klargjorte stier ble ryddet for å unngå å blande kilde-/destinasjonsnavneområder.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Den sendes bare til kryptsett over hjelperens standardinngang og er aldri logget
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Filer og mapper arrangert for den bekreftede kopien. De gamle backend kopier med cp -a og gjenoppretter eierskap med chown --referanse; hver vanlig fil er byte-sammenliknet etter kopien.</translation>
+        <translation>Filer og mapper klargjort for den bekreftede kopien. De gamle backend kopier med cp -a og gjenoppretter eierskap med chown --referanse; hver vanlig fil er byte-sammenliknet etter kopien.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -2627,7 +2627,7 @@ Hjelperen sjekker uavhengig om at den valgte disken rygger /, / boot og /boot/EF
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Ta med %1 i hele reparasjonen. På denne arvefronten går scenen kun under vertsvedlikehold.</translation>
+        <translation>Ta med %1 i hele reparasjonen. På denne arvefronten går stadiet kun under vertsvedlikehold.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
@@ -2903,7 +2903,7 @@ Trykk på autorisasjon på Systemer eller Reparasjon-fanen for å etablere sesjo
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
-        <translation>Ingen cachede egenskaper bevis for dette trinnet ennå. Kjør diagnostikk for det valgte omfanget for å populere Full Repair-planen; valget lagres når scenen blir tilgjengelig.</translation>
+        <translation>Ingen cachede egenskaper bevis for dette trinnet ennå. Kjør diagnostikk for det valgte omfanget for å populere Full Repair-planen; valget lagres når stadiet blir tilgjengelig.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Your saved selection is kept and its availability is re-checked when diagnostics for this scope complete.</source>
@@ -3743,11 +3743,11 @@ Hjelperen holder sin kjøringstid preflights; kommandoen blir passert som ett ar
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Scenet Host \xE2\x86\x92 Reparasjonsmål: %1. Ingen kopi skjedde.</translation>
+        <translation>Klargjort Host \xE2\x86\x92 Reparasjonsmål: %1. Ingen kopi skjedde.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Scenet reparasjon \xE2\x86\x92 Vertsmål: %1. Ingen kopi skjedde.</translation>
+        <translation>Klargjort reparasjon \xE2\x86\x92 Vertsmål: %1. Ingen kopi skjedde.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

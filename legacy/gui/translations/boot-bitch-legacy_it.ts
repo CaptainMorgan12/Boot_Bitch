@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Aggiunto percorso di cartella di sistema riparato alla riparazione \xE2\x86\x92 Lista di stadi host: %1. Non e&apos; successo niente.</translation>
+        <translation>Aggiunto percorso di cartella di sistema riparato alla riparazione \xE2\x86\x92 Lista di predisposizione host: %1. Non e&apos; successo niente.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Ricostruire immagini initramfs per il sistema di riparazione selezionato solo dopo mapper e crypttab controllo consistenza passa. L&apos;aiutante supporta ogni immagine prima dell&apos;applicazione. Su Etch il palco scorre attraverso il ripiegamento di base sorvegliato (non è richiesta alcuna condivisione).</translation>
+        <translation>Ricostruire immagini initramfs per il sistema di riparazione selezionato solo dopo mapper e crypttab controllo consistenza passa. L&apos;aiutante supporta ogni immagine prima dell&apos;applicazione. Su Etch la fase scorre attraverso il ripiegamento di base sorvegliato (non è richiesta alcuna condivisione).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1526,7 +1526,7 @@
         <source>
 The helper keeps every runtime preflight; a stage that fails stops the plan.</source>
         <translation>
-L&apos;aiutante mantiene ogni preflight runtime; uno stadio che non riesce a fermare il piano.</translation>
+L&apos;aiutante mantiene ogni preflight runtime; una fase che non riesce a fermare il piano.</translation>
     </message>
     <message>
         <source>
@@ -1557,7 +1557,7 @@ Non disponibile: %1</translation>
     </message>
     <message>
         <source>%1 stage(s) failed; review the helper output in Logs.</source>
-        <translation>%1 stadio(s) fallito; rivedere l&apos;uscita helper in Logs.</translation>
+        <translation>%1 fase(i) fallita; rivedere l&apos;uscita helper in Logs.</translation>
     </message>
     <message>
         <source>%1 stages selected</source>
@@ -1761,7 +1761,7 @@ Non disponibile: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Aggiunto percorso di cartella di sistema riparato alla riparazione \xE2\x86\x92 Lista di stadi host: %1. Non e&apos; successo niente.</translation>
+        <translation>Aggiunto percorso di cartella di sistema riparato alla riparazione \xE2\x86\x92 Lista di predisposizione host: %1. Non e&apos; successo niente.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Inserisci la password per %2 (sudo). Viene utilizzato solo per questa autenticaz
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Cancellare l&apos;elenco di origine in fase (niente viene copiato o cancellato).</translation>
+        <translation>Cancellare l&apos;elenco di origine predisposto (niente viene copiato o cancellato).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Inserisci la password per %2 (sudo). Viene utilizzato solo per questa autenticaz
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Copia gli elementi in fase e verifica il risultato. I nomi di destinazione esistenti vengono sovrascritti quando il contenuto di origine differisce; i file di destinazione non correlati non vengono mai eliminati.</translation>
+        <translation>Copia gli elementi predisposti e verifica il risultato. I nomi di destinazione esistenti vengono sovrascritti quando il contenuto di origine differisce; i file di destinazione non correlati non vengono mai eliminati.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Copiare il %1 oggetti in scena a %2?
+        <translation>Copiare il %1 oggetti predisposti a %2?
 
 L&apos;aiutante mantiene i controlli di contenimento della direzione e del percorso; una destinazione sensibile del sistema di riparazione viene rifiutata a meno che l&apos;aiutante non lo approvi, e ogni file regolare è byte-compared dopo la copia.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Copiare i file e le cartelle in fase con cp -a, ripristinare la proprietà con chown --referenza e byte-compare ogni file regolare dopo.</translation>
+        <translation>Copiare i file e le cartelle predisposti con cp -a, ripristinare la proprietà con chown --referenza e byte-compare ogni file regolare dopo.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Viene inviato solo a cryptsetup sopra l&apos;ingresso standard dell&apos;aiutant
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>La direzione della copia del file è cambiata in %1; i percorsi in fase sono stati eliminati per evitare di mescolare gli spazi dei nomi sorgente/destinazione.</translation>
+        <translation>La direzione della copia del file è cambiata in %1; i percorsi predisposti sono stati eliminati per evitare di mescolare gli spazi dei nomi sorgente/destinazione.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -3743,11 +3743,11 @@ L&apos;aiutante mantiene i suoi preflight runtime; il comando viene passato come
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Host scenica \xE2\x86\x92 Destinazione di riparazione: %1. Non e&apos; successo niente.</translation>
+        <translation>Host predisposto \xE2\x86\x92 Destinazione di riparazione: %1. Non e&apos; successo niente.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Riparazione Stage \xE2\x86\x92 Destinazione host: %1. Non e&apos; successo niente.</translation>
+        <translation>Riparazione predisposta \xE2\x86\x92 Destinazione host: %1. Non e&apos; successo niente.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>
@@ -4417,7 +4417,7 @@ Il comando non è stato avviato.</translation>
     </message>
     <message>
         <source>%1 stage(s) reported changes before the stop; those changes are applied and the affected diagnostics were regenerated</source>
-        <translation>%1 stadio(i) ha segnalato modifiche prima della fermata; tali cambiamenti sono applicati e la diagnostica interessata sono stati rigenerati</translation>
+        <translation>%1 fase(i) ha segnalato modifiche prima della fermata; tali cambiamenti sono applicati e la diagnostica interessata sono stati rigenerati</translation>
     </message>
     <message>
         <source>a stage reported a change before the stop; its changes may already be applied</source>

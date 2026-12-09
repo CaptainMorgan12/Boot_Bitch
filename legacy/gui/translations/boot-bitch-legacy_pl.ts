@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Dodano ścieżkę folderu systemowego do naprawy\ xE2\ x86\ x92 Lista pozycji hosta: %1. Nie było kopii.</translation>
+        <translation>Dodano ścieżkę folderu systemowego do naprawy\ xE2\ x86\ x92 Lista przygotowania hosta: %1. Nie było kopii.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Przebudować obrazy initramfs dla wybranego systemu naprawy dopiero po przejściu kontroli spójności mapper i crypttab. Pomocnik backup każdy obraz przed aplikacji. Na Etch scena przebiega przez strzeżony asfalt chroot (brak braku udziału).</translation>
+        <translation>Przebudować obrazy initramfs dla wybranego systemu naprawy dopiero po przejściu kontroli spójności mapper i crypttab. Pomocnik backup każdy obraz przed aplikacji. Na Etch etap przebiega przez strzeżony asfalt chroot (brak braku udziału).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1761,7 +1761,7 @@ Niedostępne: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Dodano ścieżkę folderu systemowego do naprawy\ xE2\ x86\ x92 Lista pozycji hosta: %1. Nie było kopii.</translation>
+        <translation>Dodano ścieżkę folderu systemowego do naprawy\ xE2\ x86\ x92 Lista przygotowania hosta: %1. Nie było kopii.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2627,7 +2627,7 @@ Pomocnik niezależnie ponownie sprawdza, czy wybrany dysk backup /, / boot i / b
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Włączyć etap %1 do planu pełnego naprawy. Na tym dziedzicznym froncie scena przebiega tylko pod Host Maintenance.</translation>
+        <translation>Włączyć etap %1 do planu pełnego naprawy. Na tym dziedzicznym froncie etap przebiega tylko pod Host Maintenance.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
@@ -2903,11 +2903,11 @@ Naciśnij przycisk Autoryzacja na karcie Systemy lub Napraw, aby utworzyć sesj�
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
-        <translation>Nie ma jeszcze dowodów na tę scenę. Uruchom diagnostykę dla wybranego zakresu, aby zapełnić plan pełnej naprawy; Twój wybór jest zapisany po udostępnieniu sceny.</translation>
+        <translation>Nie ma jeszcze dowodów na ten etap. Uruchom diagnostykę dla wybranego zakresu, aby zapełnić plan pełnej naprawy; Twój wybór jest zapisany po udostępnieniu etapu.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Your saved selection is kept and its availability is re-checked when diagnostics for this scope complete.</source>
-        <translation>Nie ma jeszcze dowodów na tę scenę. Zapisany wybór jest zachowany, a jego dostępność jest ponownie sprawdzana, gdy diagnostyka tego zakresu zakończona.</translation>
+        <translation>Nie ma jeszcze dowodów na ten etap. Zapisany wybór jest zachowany, a jego dostępność jest ponownie sprawdzana, gdy diagnostyka tego zakresu zakończona.</translation>
     </message>
     <message>
         <source>No capability evidence cached</source>

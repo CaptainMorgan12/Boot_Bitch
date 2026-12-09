@@ -85,7 +85,7 @@
     </message>
     <message>
         <source>Backend %1 has no guarded implementation for stage %2.</source>
-        <translation>Το σύστημα υποστήριξης %1 δεν έχει φυλασσόμενη εφαρμογή για το στάδιο %2.</translation>
+        <translation>Το σύστημα υποστήριξης %1 δεν έχει φυλασσόμενη εφαρμογή για τη φάση %2.</translation>
     </message>
     <message>
         <source>Bidirectional file copy</source>
@@ -133,11 +133,11 @@
     </message>
     <message>
         <source>Check the selected system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
-        <translation>Ελέγξτε τις βάσεις του επιλεγμένου συστήματος, τα μεταδεδομένα συστήματος αρχείων, τα αρχεία εκκίνησης, τη συνέπεια χαρτογράφησης και την ετοιμότητα εξάρτησης πριν από οποιαδήποτε ενέργεια επισκευής. Πρόκειται για ανεξάρτητη προ πτήσης ασφάλεια και όχι για προαιρετικό στάδιο πλήρους επισκευής.</translation>
+        <translation>Ελέγξτε τις βάσεις του επιλεγμένου συστήματος, τα μεταδεδομένα συστήματος αρχείων, τα αρχεία εκκίνησης, τη συνέπεια χαρτογράφησης και την ετοιμότητα εξάρτησης πριν από οποιαδήποτε ενέργεια επισκευής. Πρόκειται για ανεξάρτητη προ πτήσης ασφάλεια και όχι για προαιρετική φάση πλήρους επισκευής.</translation>
     </message>
     <message>
         <source>Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (EFI / UKI bootloader, GRUB or extlinux configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance.</source>
-        <translation>Επιλέξτε τα στάδια πλήρους επισκευής στις Settings. Ενεργοποιημένα στάδια εκτελούνται με τη σειρά που εμφανίζεται. Κάθε διαμορφωμένο στάδιο εμφανίζεται επίσης παρακάτω ως ένα μεμονωμένο εργαλείο.Η στήλη Full Repair καθρεφτίζει την τρέχουσα κατάσταση ρυθμίσεων. Τα εργαλεία εκκίνησης (EFI / UKI bootloader, GRUB ή extlinux διαμόρφωσης, boot-stack συμφιλίωσης και Make Default) είναι ανεξάρτητα: εκτελέστε τα με οποιαδήποτε σειρά, και μια μεταγενέστερη ενέργεια επαναβεβαιώνει τι άλλαξε ένα προηγούμενο και αναφέρει το δικό του αποτέλεσμα. Το ενεργό πεδίο δράσης εμφανίζεται δίπλα στην Επισκευή: επιλεγμένη μονάδα επισκευής ή λειτουργία συντήρησης Host.</translation>
+        <translation>Επιλέξτε τις φάσεις πλήρους επισκευής στις Settings. Ενεργοποιημένες φάσεις εκτελούνται με τη σειρά που εμφανίζεται. Κάθε διαμορφωμένη φάση εμφανίζεται επίσης παρακάτω ως ένα μεμονωμένο εργαλείο.Η στήλη Full Repair καθρεφτίζει την τρέχουσα κατάσταση ρυθμίσεων. Τα εργαλεία εκκίνησης (EFI / UKI bootloader, GRUB ή extlinux διαμόρφωσης, boot-stack συμφιλίωσης και Make Default) είναι ανεξάρτητα: εκτελέστε τα με οποιαδήποτε σειρά, και μια μεταγενέστερη ενέργεια επαναβεβαιώνει τι άλλαξε ένα προηγούμενο και αναφέρει το δικό του αποτέλεσμα. Το ενεργό πεδίο δράσης εμφανίζεται δίπλα στην Επισκευή: επιλεγμένη μονάδα επισκευής ή λειτουργία συντήρησης Host.</translation>
     </message>
     <message>
         <source>Choose a GPU driver repair action from the evidence.</source>
@@ -173,7 +173,7 @@
     </message>
     <message>
         <source>Complete interrupted dpkg package configuration in the selected repair system. This is the same stage controlled by Settings -&gt; Full Repair plan -&gt; Complete interrupted package configuration, but it can also be run independently here.</source>
-        <translation>Πλήρης διακοπτόμενη διαμόρφωση πακέτου dpkg στο επιλεγμένο σύστημα επισκευής. Αυτό είναι το ίδιο στάδιο που ελέγχεται από Settings -&gt; Πλήρες σχέδιο επισκευής -&gt; Πλήρης διακοπτόμενη ρύθμιση πακέτου, αλλά μπορεί επίσης να εκτελεστεί ανεξάρτητα εδώ.</translation>
+        <translation>Πλήρης διακοπτόμενη διαμόρφωση πακέτου dpkg στο επιλεγμένο σύστημα επισκευής. Αυτό είναι η ίδια φάση που ελέγχεται από Settings -&gt; Πλήρες σχέδιο επισκευής -&gt; Πλήρης διακοπτόμενη ρύθμιση πακέτου, αλλά μπορεί επίσης να εκτελεστεί ανεξάρτητα εδώ.</translation>
     </message>
     <message>
         <source>Complete interrupted package configuration</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Ξαναχτίστε τις εικόνες initramfs για το επιλεγμένο σύστημα επισκευής μόνο μετά τους ελέγχους συνέπειας χαρτογράφησης και κρυπτογράφησης. Ο βοηθός υποστηρίζει κάθε εικόνα πριν από την εφαρμογή. Στο Etch το στάδιο τρέχει μέσα από το φυλασσόμενο fallback plain-chroot (δεν απαιτείται μη συμμετοχή).</translation>
+        <translation>Ξαναχτίστε τις εικόνες initramfs για το επιλεγμένο σύστημα επισκευής μόνο μετά τους ελέγχους συνέπειας χαρτογράφησης και κρυπτογράφησης. Ο βοηθός υποστηρίζει κάθε εικόνα πριν από την εφαρμογή. Στο Etch η φάση τρέχει μέσα από το φυλασσόμενο fallback plain-chroot (δεν απαιτείται μη συμμετοχή).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1526,7 +1526,7 @@
         <source>
 The helper keeps every runtime preflight; a stage that fails stops the plan.</source>
         <translation>
-Ο βοηθός διατηρεί κάθε πτήση πριν από την πτήση, ένα στάδιο που αποτυγχάνει σταματά το σχέδιο.</translation>
+Ο βοηθός διατηρεί κάθε πτήση πριν από την πτήση, μια φάση που αποτυγχάνει σταματά το σχέδιο.</translation>
     </message>
     <message>
         <source>
@@ -1557,7 +1557,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>%1 stage(s) failed; review the helper output in Logs.</source>
-        <translation>Το(α) στάδιο(τα) %1 απέτυχε.</translation>
+        <translation>Η(οι) φάση(εις) %1 απέτυχε.</translation>
     </message>
     <message>
         <source>%1 stages selected</source>
@@ -1657,7 +1657,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>1 stage selected</source>
-        <translation>Επιλέχθηκε 1 στάδιο</translation>
+        <translation>Επιλέχθηκε 1 φάση</translation>
     </message>
     <message>
         <source>1. Select source files or folders from the repaired system</source>
@@ -1993,7 +1993,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Check File Systems (Full Repair pre-stage)</source>
-        <translation>Έλεγχος συστημάτων αρχείων (πλήρης επισκευή προ-στάδιο)</translation>
+        <translation>Έλεγχος συστημάτων αρχείων (πλήρης επισκευή προ-φάση)</translation>
     </message>
     <message>
         <source>Check File Systems (manual)</source>
@@ -2061,7 +2061,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Καθαρίστε τον στημένο κατάλογο πηγής (τίποτα δεν αντιγράφεται ή διαγράφεται).</translation>
+        <translation>Καθαρίστε τον προετοιμασμένο κατάλογο πηγής (τίποτα δεν αντιγράφεται ή διαγράφεται).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Αντιγραφή σταδίων και επαλήθευση του αποτελέσματος. Τα υπάρχοντα ονόματα προορισμού αντικαθίστανται όταν το περιεχόμενο πηγής διαφέρει; τα μη συνδεδεμένα αρχεία προορισμού δεν διαγράφονται ποτέ.</translation>
+        <translation>Αντιγραφή προετοιμασμένων στοιχείων και επαλήθευση του αποτελέσματος. Τα υπάρχοντα ονόματα προορισμού αντικαθίστανται όταν το περιεχόμενο πηγής διαφέρει; τα μη συνδεδεμένα αρχεία προορισμού δεν διαγράφονται ποτέ.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Αντιγραφή του ή των σταδίων %1 σε %2;
+        <translation>Αντιγραφή του ή των προετοιμασμένων στοιχείων %1 σε %2;
 
 Ο βοηθός διατηρεί την κατεύθυνση και τους ελέγχους περιορισμού της διαδρομής του. Ένας ευαίσθητος προορισμός επισκευών-συστήματος απορρίπτεται, εκτός αν ο βοηθός τον εγκρίνει, και κάθε κανονικό αρχείο byte-συγκρίνεται μετά το αντίγραφο.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Αντιγραφή των σκηνοθετημένων αρχείων και φακέλων με cp -a, αποκατάσταση της ιδιοκτησίας με chown -- αναφορά και byte-compare κάθε κανονικό αρχείο στη συνέχεια.</translation>
+        <translation>Αντιγραφή των προετοιμασμένων αρχείων και φακέλων με cp -a, αποκατάσταση της ιδιοκτησίας με chown -- αναφορά και byte-compare κάθε κανονικό αρχείο στη συνέχεια.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ It is sent only to cryptsetup over the helper&apos;s standard input and is never
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Η κατεύθυνση αντιγραφής αρχείων άλλαξε σε %1· οι βαθμιδωμένες διαδρομές εκκαθαρίστηκαν για να αποφευχθεί η ανάμειξη χώρων ονομάτων πηγής/προορισμού.</translation>
+        <translation>Η κατεύθυνση αντιγραφής αρχείων άλλαξε σε %1· οι προετοιμασμένες διαδρομές εκκαθαρίστηκαν για να αποφευχθεί η ανάμειξη χώρων ονομάτων πηγής/προορισμού.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ It is sent only to cryptsetup over the helper&apos;s standard input and is never
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Αρχεία και φάκελοι σκηνοθετημένα για το επικυρωμένο αντίγραφο. Το ιστορικό σύστημα υποστήριξης αντιγράφων με cp -a και αποκαθιστά την ιδιοκτησία με chown --αναφορά; κάθε κανονικό αρχείο byte-συγκρίνεται μετά το αντίγραφο.</translation>
+        <translation>Αρχεία και φάκελοι προετοιμασμένα για το επικυρωμένο αντίγραφο. Το ιστορικό σύστημα υποστήριξης αντιγράφων με cp -a και αποκαθιστά την ιδιοκτησία με chown --αναφορά; κάθε κανονικό αρχείο byte-συγκρίνεται μετά το αντίγραφο.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -2627,11 +2627,11 @@ The helper independently re-checks that the selected disk backs /, /boot and /bo
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Συμπεριλάβετε το στάδιο %1 στο σχέδιο πλήρους επισκευής. Σε αυτό το frontend κληρονομιά το στάδιο τρέχει κάτω από Host συντήρηση μόνο.</translation>
+        <translation>Συμπεριλάβετε τη φάση %1 στο σχέδιο πλήρους επισκευής. Σε αυτό το frontend κληρονομιά η φάση τρέχει κάτω από Host συντήρηση μόνο.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
-        <translation>Συμπεριλάβετε το στάδιο %1 στο σχέδιο πλήρους επισκευής. Το στάδιο τρέχει με τη σειρά του σχεδίου που φαίνεται στην καρτέλα επισκευής.</translation>
+        <translation>Συμπεριλάβετε τη φάση %1 στο σχέδιο πλήρους επισκευής. Η φάση τρέχει με τη σειρά του σχεδίου που φαίνεται στην καρτέλα επισκευής.</translation>
     </message>
     <message>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
@@ -2903,11 +2903,11 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
-        <translation>Δεν υπάρχουν αποδείξεις για αυτό το στάδιο ακόμα. Εκτέλεση διαγνωστικών για το επιλεγμένο πεδίο εφαρμογής για την αξιοποίηση του πλήρους σχεδίου επισκευής.Η επιλογή σας αποθηκεύεται μόλις το στάδιο γίνει διαθέσιμο.</translation>
+        <translation>Δεν υπάρχουν αποδείξεις για αυτή τη φάση ακόμα. Εκτέλεση διαγνωστικών για το επιλεγμένο πεδίο εφαρμογής για την αξιοποίηση του πλήρους σχεδίου επισκευής.Η επιλογή σας αποθηκεύεται μόλις η φάση γίνει διαθέσιμη.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Your saved selection is kept and its availability is re-checked when diagnostics for this scope complete.</source>
-        <translation>Δεν υπάρχουν αποδείξεις για αυτό το στάδιο ακόμα. Η αποθηκευμένη επιλογή σας διατηρείται και η διαθεσιμότητά της ελέγχεται εκ νέου όταν η διαγνωστική για αυτό το πεδίο εφαρμογής ολοκληρωθεί.</translation>
+        <translation>Δεν υπάρχουν αποδείξεις για αυτή τη φάση ακόμα. Η αποθηκευμένη επιλογή σας διατηρείται και η διαθεσιμότητά της ελέγχεται εκ νέου όταν η διαγνωστική για αυτό το πεδίο εφαρμογής ολοκληρωθεί.</translation>
     </message>
     <message>
         <source>No capability evidence cached</source>
@@ -2919,7 +2919,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>No devices were selected; the file system repair stage was skipped.</source>
-        <translation>Δεν επιλέχθηκαν συσκευές· το στάδιο επισκευής του συστήματος αρχείων παραλείφθηκε.</translation>
+        <translation>Δεν επιλέχθηκαν συσκευές· η φάση επισκευής του συστήματος αρχείων παραλείφθηκε.</translation>
     </message>
     <message>
         <source>No diagnostic results to copy yet.</source>
@@ -3239,15 +3239,15 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Repair stage completed successfully. The plan is continuing; review the streamed output below.</source>
-        <translation>Το στάδιο της επισκευής ολοκληρώθηκε με επιτυχία. Το σχέδιο συνεχίζεται.</translation>
+        <translation>Η φάση της επισκευής ολοκληρώθηκε με επιτυχία. Το σχέδιο συνεχίζεται.</translation>
     </message>
     <message>
         <source>Repair stage stopped at your request. The plan is finishing; review the streamed output below.</source>
-        <translation>Το στάδιο της επισκευής σταμάτησε κατόπιν αιτήματός σας. Το σχέδιο τελειώνει.</translation>
+        <translation>Η φάση της επισκευής σταμάτησε κατόπιν αιτήματός σας. Το σχέδιο τελειώνει.</translation>
     </message>
     <message>
         <source>Repair stage stopped with an error. The plan is finishing; review the streamed output below.</source>
-        <translation>Το στάδιο της επισκευής σταμάτησε με ένα λάθος. Το σχέδιο τελειώνει.</translation>
+        <translation>Η φάση της επισκευής σταμάτησε με ένα λάθος. Το σχέδιο τελειώνει.</translation>
     </message>
     <message>
         <source>Repair target</source>
@@ -3287,7 +3287,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Restore Graphical Login is a host-scope stage on this legacy frontend; enter Host Maintenance to run it.</source>
-        <translation>Επαναφορά γραφικών Login είναι ένα στάδιο host-scope σε αυτό το frontend κληρονομιά? εισάγετε Host Συντήρηση για να το εκτελέσετε.</translation>
+        <translation>Επαναφορά γραφικών Login είναι μια φάση host-scope σε αυτό το frontend κληρονομιά? εισάγετε Host Συντήρηση για να το εκτελέσετε.</translation>
     </message>
     <message>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
@@ -3383,7 +3383,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>Run one repair tool or use the Full Repair plan against the selected repair drive. Choose Host Maintenance on Systems to run the same supported, guarded stages against the protected Running Host. Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (GRUB configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance. Every action stays disabled until the cached capability lines say available and the helper keeps its runtime preflights. Write actions ask for confirmation and then run the helper&apos;s own runtime preflights; the GUI never weakens them. A repair that is not proven &apos;unchanged&apos; invalidates the cached diagnostics and disables the gated actions until diagnostics run again.</source>
-        <translation>Εκτελέστε ένα εργαλείο επισκευής ή χρησιμοποιήστε το πλήρες σχέδιο επισκευής κατά της επιλεγμένης μονάδας επισκευής. Επιλέξτε Συντήρηση Host στα Συστήματα για να εκτελέσετε τα ίδια υποστηριζόμενα, φυλασσόμενα στάδια ενάντια στον προστατευόμενο Running Host. Επιλέξτε τα στάδια πλήρους επισκευής στις Settings. Ενεργοποιημένα στάδια εκτελούνται με τη σειρά που εμφανίζεται. Κάθε διαμορφωμένο στάδιο εμφανίζεται επίσης παρακάτω ως ένα μεμονωμένο εργαλείο.Η στήλη Full Repair καθρεφτίζει την τρέχουσα κατάσταση ρυθμίσεων. Τα εργαλεία εκκίνησης (διαμόρφωση GRUB, συμφιλίωση εκκίνησης-stack και Make Default) είναι ανεξάρτητα: εκτελέστε τα με οποιαδήποτε σειρά, και μια μεταγενέστερη ενέργεια επαναβεβαιώνει τι άλλαξε ένα προηγούμενο και αναφέρει το δικό του αποτέλεσμα. Το ενεργό πεδίο δράσης εμφανίζεται δίπλα στην Επισκευή: επιλεγμένη μονάδα επισκευής ή λειτουργία συντήρησης Host. Κάθε ενέργεια παραμένει απενεργοποιημένη μέχρι οι κρυμμένες γραμμές δυνατότητας να είναι διαθέσιμες και ο βοηθός να διατηρεί το χρόνο εκτέλεσης προ πτήσης. Γράψτε τις ενέργειες ζητήστε επιβεβαίωση και στη συνέχεια εκτελέστε τις προ πτήσης του ίδιου του βοηθού, το GUI δεν τις αποδυναμώνει ποτέ. Μια επισκευή που δεν έχει αποδειχθεί &apos;αμετάβλητη&apos; ακυρώνει τα λανθάνοντα διαγνωστικά και απενεργοποιεί τις κλειστές ενέργειες μέχρι τα διαγνωστικά να τρέξουν ξανά.</translation>
+        <translation>Εκτελέστε ένα εργαλείο επισκευής ή χρησιμοποιήστε το πλήρες σχέδιο επισκευής κατά της επιλεγμένης μονάδας επισκευής. Επιλέξτε Συντήρηση Host στα Συστήματα για να εκτελέσετε τις ίδιες υποστηριζόμενες, φυλασσόμενες φάσεις ενάντια στον προστατευόμενο Running Host. Επιλέξτε τις φάσεις πλήρους επισκευής στις Settings. Ενεργοποιημένες φάσεις εκτελούνται με τη σειρά που εμφανίζεται. Κάθε διαμορφωμένη φάση εμφανίζεται επίσης παρακάτω ως ένα μεμονωμένο εργαλείο.Η στήλη Full Repair καθρεφτίζει την τρέχουσα κατάσταση ρυθμίσεων. Τα εργαλεία εκκίνησης (διαμόρφωση GRUB, συμφιλίωση εκκίνησης-stack και Make Default) είναι ανεξάρτητα: εκτελέστε τα με οποιαδήποτε σειρά, και μια μεταγενέστερη ενέργεια επαναβεβαιώνει τι άλλαξε ένα προηγούμενο και αναφέρει το δικό του αποτέλεσμα. Το ενεργό πεδίο δράσης εμφανίζεται δίπλα στην Επισκευή: επιλεγμένη μονάδα επισκευής ή λειτουργία συντήρησης Host. Κάθε ενέργεια παραμένει απενεργοποιημένη μέχρι οι κρυμμένες γραμμές δυνατότητας να είναι διαθέσιμες και ο βοηθός να διατηρεί το χρόνο εκτέλεσης προ πτήσης. Γράψτε τις ενέργειες ζητήστε επιβεβαίωση και στη συνέχεια εκτελέστε τις προ πτήσης του ίδιου του βοηθού, το GUI δεν τις αποδυναμώνει ποτέ. Μια επισκευή που δεν έχει αποδειχθεί &apos;αμετάβλητη&apos; ακυρώνει τα λανθάνοντα διαγνωστικά και απενεργοποιεί τις κλειστές ενέργειες μέχρι τα διαγνωστικά να τρέξουν ξανά.</translation>
     </message>
     <message>
         <source>Run one reviewed command as root inside the target chroot through the helper&apos;s guarded shell verb.</source>
@@ -3735,19 +3735,19 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Stage</source>
-        <translation>Στάδιο</translation>
+        <translation>Προετοιμασία</translation>
     </message>
     <message>
         <source>Stage at least one source and name a destination path first.</source>
-        <translation>Στάδιο τουλάχιστον μία πηγή και όνομα ένα μονοπάτι προορισμού πρώτα.</translation>
+        <translation>Προετοιμάστε τουλάχιστον μία πηγή και όνομα ένα μονοπάτι προορισμού πρώτα.</translation>
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Σταθερός υπολογιστής \xE2\x86\x92 Προορισμός επισκευής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
+        <translation>Προετοιμασμένος υπολογιστής \xE2\x86\x92 Προορισμός επισκευής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Σταδιακή επισκευή \xE2\x86\x92 Προορισμός υποδοχής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
+        <translation>Προετοιμασμένη επισκευή \xE2\x86\x92 Προορισμός υποδοχής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>
@@ -3929,11 +3929,11 @@ The running host is independently re-checked and refused by the privileged helpe
     </message>
     <message>
         <source>The Full Repair plan runs the selected legacy stages in order through the guarded helper; the individual tools run one stage at a time. Every action stays disabled until the cached capability lines say available and the helper keeps its runtime preflights.</source>
-        <translation>Το σχέδιο Full Repair τρέχει τα επιλεγμένα στάδια κληρονομιάς σε τάξη μέσω του φυλασσόμενου βοηθού; τα μεμονωμένα εργαλεία τρέχει ένα στάδιο κάθε φορά. Κάθε ενέργεια παραμένει απενεργοποιημένη μέχρι οι κρυμμένες γραμμές δυνατότητας να είναι διαθέσιμες και ο βοηθός να διατηρεί το χρόνο εκτέλεσης προ πτήσης.</translation>
+        <translation>Το σχέδιο Full Repair τρέχει τις επιλεγμένες φάσεις κληρονομιάς σε τάξη μέσω του φυλασσόμενου βοηθού; τα μεμονωμένα εργαλεία τρέχει μια φάση κάθε φορά. Κάθε ενέργεια παραμένει απενεργοποιημένη μέχρι οι κρυμμένες γραμμές δυνατότητας να είναι διαθέσιμες και ο βοηθός να διατηρεί το χρόνο εκτέλεσης προ πτήσης.</translation>
     </message>
     <message>
         <source>The Full Repair plan runs the selected legacy stages in order through the guarded helper; the individual tools run one stage at a time. Every action stays disabled until the cached capability lines say available and the helper keeps its runtime preflights. Write actions ask for confirmation and then run the helper&apos;s own runtime preflights; the GUI never weakens them. A repair that is not proven &apos;unchanged&apos; invalidates the cached diagnostics and disables the gated actions until diagnostics run again.</source>
-        <translation>Το σχέδιο Full Repair τρέχει τα επιλεγμένα στάδια κληρονομιάς σε τάξη μέσω του φυλασσόμενου βοηθού; τα μεμονωμένα εργαλεία τρέχει ένα στάδιο κάθε φορά. Κάθε ενέργεια παραμένει απενεργοποιημένη μέχρι οι κρυμμένες γραμμές δυνατότητας να είναι διαθέσιμες και ο βοηθός να διατηρεί το χρόνο εκτέλεσης προ πτήσης. Γράψτε τις ενέργειες ζητήστε επιβεβαίωση και στη συνέχεια εκτελέστε τις προ πτήσης του ίδιου του βοηθού, το GUI δεν τις αποδυναμώνει ποτέ. Μια επισκευή που δεν έχει αποδειχθεί &apos;αμετάβλητη&apos; ακυρώνει τα λανθάνοντα διαγνωστικά και απενεργοποιεί τις κλειστές ενέργειες μέχρι τα διαγνωστικά να τρέξουν ξανά.</translation>
+        <translation>Το σχέδιο Full Repair τρέχει τις επιλεγμένες φάσεις κληρονομιάς σε τάξη μέσω του φυλασσόμενου βοηθού; τα μεμονωμένα εργαλεία τρέχει μια φάση κάθε φορά. Κάθε ενέργεια παραμένει απενεργοποιημένη μέχρι οι κρυμμένες γραμμές δυνατότητας να είναι διαθέσιμες και ο βοηθός να διατηρεί το χρόνο εκτέλεσης προ πτήσης. Γράψτε τις ενέργειες ζητήστε επιβεβαίωση και στη συνέχεια εκτελέστε τις προ πτήσης του ίδιου του βοηθού, το GUI δεν τις αποδυναμώνει ποτέ. Μια επισκευή που δεν έχει αποδειχθεί &apos;αμετάβλητη&apos; ακυρώνει τα λανθάνοντα διαγνωστικά και απενεργοποιεί τις κλειστές ενέργειες μέχρι τα διαγνωστικά να τρέξουν ξανά.</translation>
     </message>
     <message>
         <source>The LUKS passphrase could not be written to a private keyfile in %1; the unlock was not started.</source>
@@ -4129,7 +4129,7 @@ Press Authorize on the Systems or Repair tab to re-establish the session, then r
     </message>
     <message>
         <source>Unknown Full Repair stage.</source>
-        <translation>Άγνωστο στάδιο πλήρους επισκευής.</translation>
+        <translation>Άγνωστη φάση πλήρους επισκευής.</translation>
     </message>
     <message>
         <source>Unknown Linux distribution</source>
@@ -4269,7 +4269,7 @@ The helper opens a temporary device-mapper mapping with cryptsetup and keeps it 
     </message>
     <message>
         <source>[-] %1 - not run (the plan stopped before reaching this stage)</source>
-        <translation>[-] %1 - δεν τρέχει (το σχέδιο σταμάτησε πριν φτάσει σε αυτό το στάδιο)</translation>
+        <translation>[-] %1 - δεν τρέχει (το σχέδιο σταμάτησε πριν φτάσει σε αυτή τη φάση)</translation>
     </message>
     <message>
         <source>[-] %1 - not run (the plan was stopped at your request)</source>
@@ -4357,7 +4357,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>the plan stopped before any stage completed.</source>
-        <translation>το σχέδιο σταμάτησε πριν ολοκληρωθεί οποιοδήποτε στάδιο.</translation>
+        <translation>το σχέδιο σταμάτησε πριν ολοκληρωθεί οποιαδήποτε φάση.</translation>
     </message>
     <message>
         <source>the plan was stopped at your request; no stage failure is reported (review the helper output in Logs).</source>
@@ -4417,11 +4417,11 @@ The command was not started.</source>
     </message>
     <message>
         <source>%1 stage(s) reported changes before the stop; those changes are applied and the affected diagnostics were regenerated</source>
-        <translation>%1 στάδιο ή τα αναφερόμενα αλλαγές πριν από τη διακοπή; αυτές οι αλλαγές εφαρμόζονται και τα πληγείσα διαγνωστικά αναγεννήθηκαν</translation>
+        <translation>%1 φάση ή τα αναφερόμενα αλλαγές πριν από τη διακοπή; αυτές οι αλλαγές εφαρμόζονται και τα πληγείσα διαγνωστικά αναγεννήθηκαν</translation>
     </message>
     <message>
         <source>a stage reported a change before the stop; its changes may already be applied</source>
-        <translation>ένα στάδιο που αναφέρεται αλλαγή πριν από τη διακοπή· οι αλλαγές του μπορούν ήδη να εφαρμοστούν</translation>
+        <translation>μια φάση που αναφέρεται αλλαγή πριν από τη διακοπή· οι αλλαγές του μπορούν ήδη να εφαρμοστούν</translation>
     </message>
     <message>
         <source>no changes were made</source>

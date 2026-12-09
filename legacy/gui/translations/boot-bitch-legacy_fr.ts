@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Ajout du chemin de dossier du système réparé à la réparation \xE2\x86\x92 Liste de mise en scène de l&apos;hôte : %1. Aucun exemplaire n&apos;est arrivé.</translation>
+        <translation>Ajout du chemin de dossier du système réparé à la réparation \xE2\x86\x92 Liste de préparation de l&apos;hôte : %1. Aucun exemplaire n&apos;est arrivé.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Indisponible : %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Ajout du chemin de dossier du système réparé à la réparation \xE2\x86\x92 Liste de mise en scène de l&apos;hôte : %1. Aucun exemplaire n&apos;est arrivé.</translation>
+        <translation>Ajout du chemin de dossier du système réparé à la réparation \xE2\x86\x92 Liste de préparation de l&apos;hôte : %1. Aucun exemplaire n&apos;est arrivé.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Saisissez le mot de passe pour %2 (sudo). Il est utilisé uniquement pour cette 
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Effacer la liste des sources par étapes (rien n&apos;est copié ou supprimé).</translation>
+        <translation>Effacer la liste des sources préparées (rien n&apos;est copié ou supprimé).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Saisissez le mot de passe pour %2 (sudo). Il est utilisé uniquement pour cette 
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Copiez les éléments mis en scène et vérifiez le résultat. Les noms de destination existants sont écrasés lorsque le contenu de la source diffère; les fichiers de destination non liés ne sont jamais supprimés.</translation>
+        <translation>Copiez les éléments préparés et vérifiez le résultat. Les noms de destination existants sont écrasés lorsque le contenu de la source diffère; les fichiers de destination non liés ne sont jamais supprimés.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Copier le(s) élément(s) étape(s) %1 vers %2?
+        <translation>Copier le(s) élément(s) préparé(s) %1 vers %2?
 
 L&apos;aide garde sa direction et contrôle de confinement du chemin; une destination sensible du système de réparation est refusée à moins que l&apos;aide l&apos;approuve, et chaque fichier régulier est comparé par octets après la copie.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Copier les fichiers et dossiers mis en scène avec cp -a, restaurer la propriété avec chown --reference et comparer tous les fichiers réguliers par la suite.</translation>
+        <translation>Copier les fichiers et dossiers préparés avec cp -a, restaurer la propriété avec chown --reference et comparer tous les fichiers réguliers par la suite.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Il est envoyé uniquement à cryptsetup sur l&apos;entrée standard de l&apos;ai
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>La direction de copie de fichier a été changée en %1; les chemins échelonnés ont été effacés pour éviter de mélanger les espaces de noms source/destination.</translation>
+        <translation>La direction de copie de fichier a été changée en %1; les chemins préparés ont été effacés pour éviter de mélanger les espaces de noms source/destination.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Il est envoyé uniquement à cryptsetup sur l&apos;entrée standard de l&apos;ai
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Fichiers et dossiers mis en scène pour la copie vérifiée. L&apos;héritage des copies de backend avec cp -a et restaure la propriété avec chown --reference; chaque fichier régulier est comparé par octets après la copie.</translation>
+        <translation>Fichiers et dossiers préparés pour la copie vérifiée. L&apos;héritage des copies de backend avec cp -a et restaure la propriété avec chown --reference; chaque fichier régulier est comparé par octets après la copie.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -2627,7 +2627,7 @@ L&apos;assistant vérifie de nouveau indépendamment que le disque sélectionné
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Inclure l&apos;étape %1 dans le plan de réparation complet. Sur cette façade de l&apos;héritage, la scène fonctionne sous maintenance d&apos;hôte seulement.</translation>
+        <translation>Inclure l&apos;étape %1 dans le plan de réparation complet. Sur cette façade de l&apos;héritage, l&apos;étape fonctionne sous maintenance d&apos;hôte seulement.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
@@ -3243,7 +3243,7 @@ Appuyez sur Autoriser sur l&apos;onglet Systèmes ou Réparation pour établir l
     </message>
     <message>
         <source>Repair stage stopped at your request. The plan is finishing; review the streamed output below.</source>
-        <translation>Le stade de réparation s&apos;est arrêté à votre demande. Le plan est en cours de finalisation; examiner les résultats en flux ci-dessous.</translation>
+        <translation>L&apos;étape de réparation s&apos;est arrêté à votre demande. Le plan est en cours de finalisation; examiner les résultats en flux ci-dessous.</translation>
     </message>
     <message>
         <source>Repair stage stopped with an error. The plan is finishing; review the streamed output below.</source>
@@ -3743,11 +3743,11 @@ L&apos;aide garde ses prévols d&apos;exécution; la commande est passée comme 
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Hôte programmé \xE2\x86\x92 Destination de réparation: %1. Aucun exemplaire n&apos;est arrivé.</translation>
+        <translation>Hôte préparé \xE2\x86\x92 Destination de réparation: %1. Aucun exemplaire n&apos;est arrivé.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Réparation échelonnée \xE2\x86\x92 Destination d&apos;accueil : %1. Aucun exemplaire n&apos;est arrivé.</translation>
+        <translation>Réparation préparée \xE2\x86\x92 Destination d&apos;accueil : %1. Aucun exemplaire n&apos;est arrivé.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>
@@ -4269,7 +4269,7 @@ L&apos;aide ouvre une cartographie temporaire de périphérique-mapping avec cry
     </message>
     <message>
         <source>[-] %1 - not run (the plan stopped before reaching this stage)</source>
-        <translation>[-] %1 - ne pas courir (le plan s&apos;est arrêté avant d&apos;atteindre ce stade)</translation>
+        <translation>[-] %1 - ne pas courir (le plan s&apos;est arrêté avant d&apos;atteindre cette étape)</translation>
     </message>
     <message>
         <source>[-] %1 - not run (the plan was stopped at your request)</source>

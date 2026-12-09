@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Добавлен путь исправленной системы папки к Ремонту \xE2\x86\x92 Список хостов: %1. Никакой копии не было.</translation>
+        <translation>Добавлен путь исправленной системы папки к Ремонту \xE2\x86\x92 Список подготовки хоста: %1. Никакой копии не было.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Восстановите изображения initramfs для выбранной системы ремонта только после прохождения проверки согласованности картографа и crypttab. Помощник резервирует каждое изображение перед подачей заявки. На Etch сцена проходит через охраняемый запасной вариант с простым корнем (не требуется разделять).</translation>
+        <translation>Восстановите изображения initramfs для выбранной системы ремонта только после прохождения проверки согласованности картографа и crypttab. Помощник резервирует каждое изображение перед подачей заявки. На Etch этап проходит через охраняемый запасной вариант с простым корнем (не требуется разделять).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1557,11 +1557,11 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>%1 stage(s) failed; review the helper output in Logs.</source>
-        <translation>Стадия (стадии) %1 не удалась; просмотрите вывод помощника в журналах.</translation>
+        <translation>Этап (этапы) %1 не удался; просмотрите вывод помощника в журналах.</translation>
     </message>
     <message>
         <source>%1 stages selected</source>
-        <translation>Выбранные стадии %1</translation>
+        <translation>Выбранные этапы %1</translation>
     </message>
     <message>
         <source>%1 stopped at your request: [OK] %2 successful | [-] %3 no repair needed - %4</source>
@@ -1761,7 +1761,7 @@ Unavailable: %1</source>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Добавлен путь исправленной системы папки к Ремонту \xE2\x86\x92 Список хостов: %1. Никакой копии не было.</translation>
+        <translation>Добавлен путь исправленной системы папки к Ремонту \xE2\x86\x92 Список подготовки хоста: %1. Никакой копии не было.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -1993,7 +1993,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Check File Systems (Full Repair pre-stage)</source>
-        <translation>Проверка файловых систем (полный ремонт на стадии)</translation>
+        <translation>Проверка файловых систем (полный ремонт на этапе)</translation>
     </message>
     <message>
         <source>Check File Systems (manual)</source>
@@ -2061,7 +2061,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Очистите постановочный список источников (ничего не копируется и не удаляется).</translation>
+        <translation>Очистите подготовленный список источников (ничего не копируется и не удаляется).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Копируйте постановочные элементы и проверяйте результат. Существующие имена пунктов назначения перезаписываются, когда исходный контент отличается; несвязанные файлы назначения никогда не удаляются.</translation>
+        <translation>Копируйте подготовленные элементы и проверяйте результат. Существующие имена пунктов назначения перезаписываются, когда исходный контент отличается; несвязанные файлы назначения никогда не удаляются.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Копировать %1 постановочный элемент(ы) в %2?
+        <translation>Копировать %1 подготовленный элемент(ы) в %2?
 
 Помощник сохраняет свои проверки направления и пути сдерживания; чувствительный пункт назначения ремонтной системы отклоняется, если помощник не одобряет его, и каждый обычный файл сравнивается с байтом после копии.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Копируйте постановочные файлы и папки с помощью cp -a, восстанавливайте право собственности с помощью chown - ссылка и байт-сравните каждый обычный файл после этого.</translation>
+        <translation>Копируйте подготовленные файлы и папки с помощью cp -a, восстанавливайте право собственности с помощью chown - ссылка и байт-сравните каждый обычный файл после этого.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ It is sent only to cryptsetup over the helper&apos;s standard input and is never
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Направление копирования файлов изменено на %1; поэтапные пути были очищены, чтобы избежать смешивания пространств имен источника / назначения.</translation>
+        <translation>Направление копирования файлов изменено на %1; подготовленные пути были очищены, чтобы избежать смешивания пространств имен источника / назначения.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2627,7 +2627,7 @@ The helper independently re-checks that the selected disk backs /, /boot and /bo
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Включите этап %1 в план полного ремонта. На этом унаследованном фронтенде сцена проходит только под обслуживанием хоста.</translation>
+        <translation>Включите этап %1 в план полного ремонта. На этом унаследованном фронтенде этап проходит только под обслуживанием хоста.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
@@ -2943,7 +2943,7 @@ Press Authorize on the Systems or Repair tab to establish the session, or enter 
     </message>
     <message>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
-        <translation>Стадии ремонта не выбираются. Используйте план настройки чтобы выбрать этапы полного ремонта.</translation>
+        <translation>Этапы ремонта не выбираются. Используйте план настройки чтобы выбрать этапы полного ремонта.</translation>
     </message>
     <message>
         <source>No repair target is committed. Choose Select Target on the Systems tab (or Host Maintenance for the protected running host) first.</source>
@@ -3743,11 +3743,11 @@ The helper keeps its runtime preflights; the command is passed as one argument a
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Установка хоста \xE2\x86\x92 Место ремонта: %1. Никакой копии не было.</translation>
+        <translation>Подготовленный хост \xE2\x86\x92 Место ремонта: %1. Никакой копии не было.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Поэтапный ремонт \xE2\x86\x92 Место назначения: %1. Никакой копии не было.</translation>
+        <translation>Подготовленный ремонт \xE2\x86\x92 Место назначения: %1. Никакой копии не было.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>
@@ -4269,7 +4269,7 @@ The helper opens a temporary device-mapper mapping with cryptsetup and keeps it 
     </message>
     <message>
         <source>[-] %1 - not run (the plan stopped before reaching this stage)</source>
-        <translation>%1 - не работает (план остановился до достижения этой стадии)</translation>
+        <translation>%1 - не работает (план остановился до достижения этого этапа)</translation>
     </message>
     <message>
         <source>[-] %1 - not run (the plan was stopped at your request)</source>
@@ -4361,7 +4361,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>the plan was stopped at your request; no stage failure is reported (review the helper output in Logs).</source>
-        <translation>План был остановлен по вашей просьбе; не сообщается о сбое стадии (просмотрите вывод помощника в журналах).</translation>
+        <translation>План был остановлен по вашей просьбе; не сообщается о сбое этапа (просмотрите вывод помощника в журналах).</translation>
     </message>
     <message>
         <source>unavailable - %1</source>
@@ -4417,7 +4417,7 @@ The command was not started.</source>
     </message>
     <message>
         <source>%1 stage(s) reported changes before the stop; those changes are applied and the affected diagnostics were regenerated</source>
-        <translation>Стадия (стадии) %1 сообщила об изменениях до остановки; эти изменения применяются, и пораженная диагностика была восстановлена.</translation>
+        <translation>Этап (этапы) %1 сообщил об изменениях до остановки; эти изменения применяются, и пораженная диагностика была восстановлена.</translation>
     </message>
     <message>
         <source>a stage reported a change before the stop; its changes may already be applied</source>

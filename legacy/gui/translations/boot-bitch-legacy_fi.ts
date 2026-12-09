@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Lisätty korjattu-järjestelmä kansio polku Korjaus\xE2\x86\x92 Isäntätilauslista: %1. Kopiota ei tehty.</translation>
+        <translation>Lisätty korjattu-järjestelmä kansio polku Korjaus\xE2\x86\x92 Isännän valmistelulista: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Ei saatavilla: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Lisätty korjattu-järjestelmä kansio polku Korjaus\xE2\x86\x92 Isäntätilauslista: %1. Kopiota ei tehty.</translation>
+        <translation>Lisätty korjattu-järjestelmä kansio polku Korjaus\xE2\x86\x92 Isännän valmistelulista: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Anna %2:n (sudo) salasana. Sitä käytetään vain tähän sudo-tunnistukseen, l
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Tyhjennä vaiheistettu lähdeluettelo (mitään ei kopioida tai poisteta).</translation>
+        <translation>Tyhjennä valmisteltu lähdeluettelo (mitään ei kopioida tai poisteta).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Anna %2:n (sudo) salasana. Sitä käytetään vain tähän sudo-tunnistukseen, l
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Kopioi lavastetut kohdat ja varmista tulos. Olemassa olevat kohdenimet korvataan, kun lähdesisältö poikkeaa; etuyhteydettömiä kohdetiedostoja ei koskaan poisteta.</translation>
+        <translation>Kopioi valmistellut kohdat ja varmista tulos. Olemassa olevat kohdenimet korvataan, kun lähdesisältö poikkeaa; etuyhteydettömiä kohdetiedostoja ei koskaan poisteta.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Kopioi %1 lavastetut kohteet [s] %2?
+        <translation>Kopioi %1 valmistellut kohteet [s] %2?
 
 Auttaja pitää suunnistus- ja reittirajoitustarkistuksensa; herkkä korjausjärjestelmäkohde hylätään, ellei auttaja hyväksy sitä, ja jokainen säännöllinen tiedosto on tavuvertainen kopion jälkeen.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Kopioi lavastetut tiedostot ja kansiot cp -a:lla, palauta omistajuus cownilla --referenssillä ja byte-vertaa jokainen säännöllinen tiedosto jälkikäteen.</translation>
+        <translation>Kopioi valmistellut tiedostot ja kansiot cp -a:lla, palauta omistajuus cownilla --referenssillä ja byte-vertaa jokainen säännöllinen tiedosto jälkikäteen.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Se lähetetään vain kryptaukseen auttimen vakiosyötteen yli eikä sitä koska
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Tiedostokopion suunta muuttui %1:ksi; vaiheittaiset polut tyhjennettiin, jotta vältyttäisiin sekoittamasta lähde-/kohdenimiavaruuksia.</translation>
+        <translation>Tiedostokopion suunta muuttui %1:ksi; valmistellut polut tyhjennettiin, jotta vältyttäisiin sekoittamasta lähde-/kohdenimiavaruuksia.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Se lähetetään vain kryptaukseen auttimen vakiosyötteen yli eikä sitä koska
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Tarkistetun kopion tiedostot ja kansiot. Perinteinen backend kopiot cp -a ja palauttaa omistusta cown -- referenssi; jokainen säännöllinen tiedosto on byte-verrattuna kopion.</translation>
+        <translation>Tarkistetun kopion valmistellut tiedostot ja kansiot. Perinteinen backend kopiot cp -a ja palauttaa omistusta cown -- referenssi; jokainen säännöllinen tiedosto on byte-verrattuna kopion.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -2627,7 +2627,7 @@ Auttaja itse tarkistaa uudelleen, että valitut levyn taustat /, /boot ja /boot/
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Sisältää %1 vaihe Full Repair suunnitelma. Tällä vanhalla rintamalla näyttämö toimii vain isäntähuolto.</translation>
+        <translation>Sisältää %1 vaihe Full Repair suunnitelma. Tällä vanhalla rintamalla vaihe toimii vain isäntähuolto.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
@@ -2903,11 +2903,11 @@ Lehdistölle Authorize on Systems or Repair välilehden perustaa istunnon, tai s
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
-        <translation>Tälle näyttämölle ei ole välimuistia. Suorita diagnostiikka valitun soveltamisalan populate Full Repair suunnitelma; valinta tallennetaan, kun vaihe tulee saataville.</translation>
+        <translation>Tälle vaiheelle ei ole välimuistia. Suorita diagnostiikka valitun soveltamisalan populate Full Repair suunnitelma; valinta tallennetaan, kun vaihe tulee saataville.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Your saved selection is kept and its availability is re-checked when diagnostics for this scope complete.</source>
-        <translation>Tälle näyttämölle ei ole välimuistia. Tallennettu valintasi säilytetään ja sen saatavuus tarkistetaan uudelleen, kun tämän soveltamisalan diagnostiikka on valmis.</translation>
+        <translation>Tälle vaiheelle ei ole välimuistia. Tallennettu valintasi säilytetään ja sen saatavuus tarkistetaan uudelleen, kun tämän soveltamisalan diagnostiikka on valmis.</translation>
     </message>
     <message>
         <source>No capability evidence cached</source>
@@ -3743,11 +3743,11 @@ Auttaja pitää ajoaikansa ennen lentoa; komentoa käytetään yhtenä argumentt
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Lavastettu isäntä Korjauskohde: %1. Kopiota ei tehty.</translation>
+        <translation>Valmisteltu isäntä Korjauskohde: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Lavastettu korjaus\xE2\x86\x92 Isäntäkohde: %1. Kopiota ei tehty.</translation>
+        <translation>Valmisteltu korjaus\xE2\x86\x92 Isäntäkohde: %1. Kopiota ei tehty.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

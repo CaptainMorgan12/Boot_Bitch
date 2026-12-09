@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tillagd reparerad systemmappväg till Repair \xE2\x86\x92 Värd staging lista: %1. Ingen kopia inträffade.</translation>
+        <translation>Tillagd reparerad systemmappväg till Repair \xE2\x86\x92 Värd förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Ombygga initramfs-bilder för det valda reparationssystemet först efter kartläggning och crypttab konsistenskontroller passerar. Hjälparen backar upp varje bild innan appliceringen. På Etch går scenen genom den skyddade slätten fallback (ingen odelning krävs).</translation>
+        <translation>Ombygga initramfs-bilder för det valda reparationssystemet först efter kartläggning och crypttab konsistenskontroller passerar. Hjälparen backar upp varje bild innan appliceringen. På Etch går stadiet genom den skyddade slätten fallback (ingen odelning krävs).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1557,7 +1557,7 @@ Otillgänglig: %1</translation>
     </message>
     <message>
         <source>%1 stage(s) failed; review the helper output in Logs.</source>
-        <translation>%1 scen(s) misslyckades; granska hjälparutgången i Logs.</translation>
+        <translation>%1 stadier misslyckades; granska hjälparutgången i Logs.</translation>
     </message>
     <message>
         <source>%1 stages selected</source>
@@ -1761,7 +1761,7 @@ Otillgänglig: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Tillagd reparerad systemmappväg till Repair \xE2\x86\x92 Värd staging lista: %1. Ingen kopia inträffade.</translation>
+        <translation>Tillagd reparerad systemmappväg till Repair \xE2\x86\x92 Värd förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -1993,7 +1993,7 @@ Ange lösenordet för %2 (sudo). Den används endast för denna sudo autentiseri
     </message>
     <message>
         <source>Check File Systems (Full Repair pre-stage)</source>
-        <translation>Kontrollera filsystem (Full Repair pre-scen)</translation>
+        <translation>Kontrollera filsystem (Full Repair förstadium)</translation>
     </message>
     <message>
         <source>Check File Systems (manual)</source>
@@ -2061,7 +2061,7 @@ Ange lösenordet för %2 (sudo). Den används endast för denna sudo autentiseri
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Rensa den iscensatta källlistan (ingen kopieras eller raderas).</translation>
+        <translation>Rensa den förberedda källlistan (ingen kopieras eller raderas).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Ange lösenordet för %2 (sudo). Den används endast för denna sudo autentiseri
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Kopiera iscensatta objekt och verifiera resultatet. Befintliga destinationsnamn skrivs över när källinnehållet skiljer sig; orelaterade destinationsfiler raderas aldrig.</translation>
+        <translation>Kopiera förberedda objekt och verifiera resultatet. Befintliga destinationsnamn skrivs över när källinnehållet skiljer sig; orelaterade destinationsfiler raderas aldrig.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Kopiera %1 iscensatt objekt till %2?
+        <translation>Kopiera %1 förberett objekt till %2?
 
 Hjälparen håller sina riktnings- och väginnehållskontroller; en känslig reparationssystem destination vägras om inte hjälparen godkänner det, och varje vanlig fil är byte-jämförd efter kopian.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Kopiera de iscensatta filerna och mappar med cp -a, återställa ägande med chown -referens och byte-compare varje vanlig fil efteråt.</translation>
+        <translation>Kopiera de förberedda filerna och mappar med cp -a, återställa ägande med chown -referens och byte-compare varje vanlig fil efteråt.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Det skickas bara för att kryptera över hjälparens standardinmatning och är a
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>File Copy-riktningen ändrades till %1; iscensatta vägar rensades för att undvika att blanda käll-/destinationsnamnspaces.</translation>
+        <translation>File Copy-riktningen ändrades till %1; förberedda vägar rensades för att undvika att blanda käll-/destinationsnamnspaces.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Det skickas bara för att kryptera över hjälparens standardinmatning och är a
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Filer och mappar iscensatta för verifierad kopia. Arvet backend kopior med cp -a och återställer ägande med chown -referens; varje vanlig fil är byte-jämfört efter kopian.</translation>
+        <translation>Filer och mappar förberedda för verifierad kopia. Arvet backend kopior med cp -a och återställer ägande med chown -referens; varje vanlig fil är byte-jämfört efter kopian.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -2627,7 +2627,7 @@ Hjälparen kontrollerar självständigt att den valda disken ryggar /, /boot och
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Inkludera %1-steget i Full Repair-planen. På denna arvsfront går scenen endast under Värd Underhåll.</translation>
+        <translation>Inkludera %1-steget i Full Repair-planen. På denna arvsfront går stadiet endast under Värd Underhåll.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
@@ -2867,7 +2867,7 @@ Hjälparen verifierar /boot / grub /menu.lst, ställer in &quot;standard &lt;N&g
     </message>
     <message>
         <source>No Full Repair stages are selected or available; use Configure Plan to choose the stages.</source>
-        <translation>Inga fullständiga reparationssteg väljs eller är tillgängliga; använd Konfigurationsplan för att välja scenerna.</translation>
+        <translation>Inga fullständiga reparationssteg väljs eller är tillgängliga; använd Konfigurationsplan för att välja stadierna.</translation>
     </message>
     <message>
         <source>No Full Repair stages selected - use Configure Plan or Settings.</source>
@@ -2903,7 +2903,7 @@ Tryck på Auktorisera på fliken System eller Repair för att upprätta sessione
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
-        <translation>Inga cachade bevis för detta skede ännu. Kör diagnostik för det valda omfattningen för att fylla den fullständiga reparationsplanen; ditt val sparas när scenen blir tillgänglig.</translation>
+        <translation>Inga cachade bevis för detta skede ännu. Kör diagnostik för det valda omfattningen för att fylla den fullständiga reparationsplanen; ditt val sparas när stadiet blir tillgängligt.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Your saved selection is kept and its availability is re-checked when diagnostics for this scope complete.</source>
@@ -3743,11 +3743,11 @@ Hjälparen håller sina runtime preflights; kommandot överförs som ett argumen
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Staged Host \xE2\x86\x92 Reparationsdestination: %1. Ingen kopia inträffade.</translation>
+        <translation>Förberedd Host \xE2\x86\x92 Reparationsdestination: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Staged Repair \xE2\x86\x92 Värd destination: %1. Ingen kopia inträffade.</translation>
+        <translation>Förberedd Repair \xE2\x86\x92 Värd destination: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>
@@ -4129,7 +4129,7 @@ Tryck på Auktorisera på fliken Systems or Repair för att återställa session
     </message>
     <message>
         <source>Unknown Full Repair stage.</source>
-        <translation>Okänd Full Repair scen.</translation>
+        <translation>Okänt Full Repair-stadium.</translation>
     </message>
     <message>
         <source>Unknown Linux distribution</source>
@@ -4361,7 +4361,7 @@ Kommandot startades inte.</translation>
     </message>
     <message>
         <source>the plan was stopped at your request; no stage failure is reported (review the helper output in Logs).</source>
-        <translation>Planen stoppades på din begäran; ingen scenfel rapporteras (se hjälparutgången i Logs).</translation>
+        <translation>Planen stoppades på din begäran; inget stadiumfel rapporteras (se hjälparutgången i Logs).</translation>
     </message>
     <message>
         <source>unavailable - %1</source>

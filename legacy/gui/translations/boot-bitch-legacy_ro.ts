@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Added reparat-sistem folder cale la repararea \xE2\x86\x92 Lista gazdelor: %1. Nu a avut loc nici o copie.</translation>
+        <translation>Added reparat-sistem folder cale la repararea \xE2\x86\x92 Lista de pregătire: %1. Nu a avut loc nici o copie.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Reconstruiţi imagini initramfs pentru sistemul de reparaţii selectat numai după verificarea consistenţei mapper şi crypttab. Ajutorul susţine fiecare imagine înainte de aplicare. Pe Etch scena trece prin reteaua pazita (nu este necesara nepartajarea).</translation>
+        <translation>Reconstruiţi imagini initramfs pentru sistemul de reparaţii selectat numai după verificarea consistenţei mapper şi crypttab. Ajutorul susţine fiecare imagine înainte de aplicare. Pe Etch etapa trece prin reteaua pazita (nu este necesara nepartajarea).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1761,7 +1761,7 @@ Indisponibil: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Added reparat-sistem folder cale la repararea \xE2\x86\x92 Lista gazdelor: %1. Nu a avut loc nici o copie.</translation>
+        <translation>Added reparat-sistem folder cale la repararea \xE2\x86\x92 Lista de pregătire: %1. Nu a avut loc nici o copie.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Introduceți parola pentru %2 (sudo). Acesta este utilizat numai pentru această
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Ștergeți lista de surse înscenată (nimic nu este copiat sau șters).</translation>
+        <translation>Ștergeți lista de surse pregătită (nimic nu este copiat sau șters).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Introduceți parola pentru %2 (sudo). Acesta este utilizat numai pentru această
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Copiați elementele înscenate și verificați rezultatul. Numele de destinație existente sunt suprascrise atunci când conținutul sursei diferă; fișierele de destinație care nu au legătură nu sunt niciodată șterse.</translation>
+        <translation>Copiați elementele pregătite și verificați rezultatul. Numele de destinație existente sunt suprascrise atunci când conținutul sursei diferă; fișierele de destinație care nu au legătură nu sunt niciodată șterse.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Copiați elementul pus în scenă %1 (s) la %2?
+        <translation>Copiați elementul pregătit %1 (s) la %2?
 
 Asistentul îşi păstrează direcţia şi calea de control de izolare; o destinaţie sensibilă a sistemului de reparaţii este refuzată, cu excepţia cazului în care ajutorul o aprobă, şi fiecare fişier regulat este octet-comparativ după copie.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Copiați fișierele și folderele înscenate cu cp -a, restabiliți proprietatea cu crown -- referințe și octeți compare fiecare fișier obișnuit după aceea.</translation>
+        <translation>Copiați fișierele și folderele pregătite cu cp -a, restabiliți proprietatea cu crown -- referințe și octeți compare fiecare fișier obișnuit după aceea.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Acesta este trimis doar pentru a cripta peste intrare standard de ajutor și nu 
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Direcţia Copiere fişier schimbată în %1; traseele înscenate au fost eliminate pentru a evita amestecarea spaţiilor de nume sursă/destinaţie.</translation>
+        <translation>Direcţia Copiere fişier schimbată în %1; traseele pregătite au fost eliminate pentru a evita amestecarea spaţiilor de nume sursă/destinaţie.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Acesta este trimis doar pentru a cripta peste intrare standard de ajutor și nu 
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Fișiere și dosare puse în scenă pentru copia verificată. Moștenirea copii backend cu cp -a și restabilește proprietatea cu crown -- referință; fiecare fișier obișnuit este octet-comparativ cu copia.</translation>
+        <translation>Fișiere și dosare pregătite pentru copia verificată. Moștenirea copii backend cu cp -a și restabilește proprietatea cu crown -- referință; fiecare fișier obișnuit este octet-comparativ cu copia.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -2627,7 +2627,7 @@ Ajutorul reverifică independent că discul selectat se întoarce /, /boot și /
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>Include etapa %1 în planul de reparații complete. Pe acest frontend moștenire scena ruleaza numai în întreținere gazdă.</translation>
+        <translation>Include etapa %1 în planul de reparații complete. Pe acest frontend moștenire etapa ruleaza numai în întreținere gazdă.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
@@ -3743,11 +3743,11 @@ Ajutorul își păstrează pre-zborurile; comanda este transmisă ca un argument
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Staged Host \xE2\x86\x92 Destinație de reparații: %1. Nu a avut loc nici o copie.</translation>
+        <translation>Host pregătit \xE2\x86\x92 Destinație de reparații: %1. Nu a avut loc nici o copie.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Reparare în etape \xE2\x86\x92 Destinaţie gazdă: %1. Nu a avut loc nici o copie.</translation>
+        <translation>Reparare pregătită \xE2\x86\x92 Destinaţie gazdă: %1. Nu a avut loc nici o copie.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

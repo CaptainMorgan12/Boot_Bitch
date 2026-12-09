@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Onarım \xE2\x86\x92 için onarım sistemi klasörü yolu eklendi Host staging listesi: %1. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>Onarım \xE2\x86\x92 için onarım sistemi klasörü yolu eklendi Host hazırlık listesi: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>Rebuild initramfs images for the selected repair system only after mapper and crypttab consistency checks pass. The helper backs up each image before the apply. On Etch the stage runs through the guarded plain-chroot fallback (no unshare required).</source>
-        <translation>Seçilen onarım sistemi için initramfs görüntüleri sadece haritadan sonra ve şifre tutarlı kontroller geçer. Yardımcı her görüntüyü uygulamadan önce geri döndürür. Etch&apos;da sahne, bekçili düz-köklü düşüşle çalışır (gösterilmedi).</translation>
+        <translation>Seçilen onarım sistemi için initramfs görüntüleri sadece haritadan sonra ve şifre tutarlı kontroller geçer. Yardımcı her görüntüyü uygulamadan önce geri döndürür. Etch&apos;da aşama, bekçili düz-köklü düşüşle çalışır (gösterilmedi).</translation>
     </message>
     <message>
         <source>Rebuild initramfs images.</source>
@@ -1526,7 +1526,7 @@
         <source>
 The helper keeps every runtime preflight; a stage that fails stops the plan.</source>
         <translation>
-helper her runtime preflight tutar; planı durduramayan bir sahne.</translation>
+helper her runtime preflight tutar; planı durduramayan bir aşama.</translation>
     </message>
     <message>
         <source>
@@ -1761,7 +1761,7 @@ Un available: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Onarım \xE2\x86\x92 için onarım sistemi klasörü yolu eklendi Host staging listesi: %1. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>Onarım \xE2\x86\x92 için onarım sistemi klasörü yolu eklendi Host hazırlık listesi: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>Sahneli kaynak listesini açın (hiçbir şey kopyalanır veya silinir).</translation>
+        <translation>Hazırlanmış kaynak listesini açın (hiçbir şey kopyalanır veya silinir).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Enter the password for %2 (sudo). It is used only for this sudo authentication, 
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Kopyalanmış eşyaları kopyalayın ve sonucu doğrulayın. Mevcut hedef isimleri kaynak içeriği farklı olduğunda yazılır; ilgili varış dosyaları asla silinmez.</translation>
+        <translation>Hazırlanmış öğeleri kopyalayın ve sonucu doğrulayın. Mevcut hedef isimleri kaynak içeriği farklı olduğunda yazılır; ilgili varış dosyaları asla silinmez.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>%1 sahnelenmiş öğeyi %2&apos;e kopyalayın?
+        <translation>%1 hazırlanmış öğeyi %2&apos;e kopyalayın?
 
 helper yönünü tutar ve yol kontrollerini tutar; yardımlayıcının onayladığı sürece hassas bir onarım-sistem hedefi reddedilir ve her düzenli dosya kopyadan sonra iptal edilir.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Sahnedeki dosyaları ve klasörleri cp ile kopyalayın -a, sahipliği chown -reference and byte-compare her düzenli dosyayı daha sonra.</translation>
+        <translation>Hazırlanmış dosyaları ve klasörleri cp ile kopyalayın -a, sahipliği chown -reference and byte-compare her düzenli dosyayı daha sonra.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Sadece yardımcı standart girişi üzerinden şifrelenmek için gönderilir ve 
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Dosya Kopya yönü %1&apos;e değiştirildi; sahnelenen yollar kaynak/destinasyon adı alanlarından kaçınmak için temizlendi.</translation>
+        <translation>Dosya Kopya yönü %1&apos;e değiştirildi; hazırlanmış yollar kaynak/destinasyon adı alanlarından kaçınmak için temizlendi.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Sadece yardımcı standart girişi üzerinden şifrelenmek için gönderilir ve 
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Dosyalar ve klasörler doğrulanmış kopya için sahnelendi. cp ile mirası geri kazanan kopyalar -a ve teslimiyetle -reference; her düzenli dosya kopyadan sonra iptal edilir.</translation>
+        <translation>Dosyalar ve klasörler doğrulanmış kopya için hazırlandı. cp ile mirası geri kazanan kopyalar -a ve teslimiyetle -reference; her düzenli dosya kopyadan sonra iptal edilir.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -2627,11 +2627,11 @@ Seçilmiş diskin geri döndüğünü bağımsız olarak tekrar kontrol eder /, 
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. On this legacy frontend the stage runs under Host Maintenance only.</source>
-        <translation>%1 aşamasını Full Tamir planında ekleyin. Bu miras cephesinde sahne sadece Host Bakım altında çalışır.</translation>
+        <translation>%1 aşamasını Full Tamir planında ekleyin. Bu miras cephesinde aşama sadece Host Bakım altında çalışır.</translation>
     </message>
     <message>
         <source>Include the %1 stage in the Full Repair plan. The stage runs in the plan order shown on the Repair tab.</source>
-        <translation>%1 aşamasını Full Tamir planında ekleyin. Sahne, onarım sekmesinde gösterilen plan düzeninde çalışır.</translation>
+        <translation>%1 aşamasını Full Tamir planında ekleyin. Aşama, onarım sekmesinde gösterilen plan düzeninde çalışır.</translation>
     </message>
     <message>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
@@ -2903,7 +2903,7 @@ Oturumu kurmak için Sistem veya Onarım sekmesine İzin Vermek veya Host Bakım
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Run diagnostics for the selected scope to populate the Full Repair plan; your selection is saved once the stage becomes available.</source>
-        <translation>Henüz bu aşama için önbellek kapasite kanıtı yok. Seçilen kapsamın Full Tamir planını populate etmek için teşhis yapın; seçiminiz bir kez sahne mevcut hale gelir.</translation>
+        <translation>Henüz bu aşama için önbellek kapasite kanıtı yok. Seçilen kapsamın Full Tamir planını populate etmek için teşhis yapın; seçiminiz bir kez aşama mevcut hale gelir.</translation>
     </message>
     <message>
         <source>No cached capability evidence for this stage yet. Your saved selection is kept and its availability is re-checked when diagnostics for this scope complete.</source>
@@ -3743,11 +3743,11 @@ helper runtime preflights tutuyor; komut bir argüman olarak geçti ve hiçbir z
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Aşamalı Host \xE2\x86\x92 Onarım hedefi: %1. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>Hazırlanmış Host \xE2\x86\x92 Onarım hedefi: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Aşamalı Onarım \xE2\x86\x92 Host destinasyon: %1. Hiçbir kopya gerçekleşmedi.</translation>
+        <translation>Hazırlanmış Onarım \xE2\x86\x92 Host destinasyon: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>

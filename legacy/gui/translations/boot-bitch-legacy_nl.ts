@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Gerepareerd mappad toegevoegd aan de Repair \xE2\x86\x92 Host ensceneringslijst: %1. Er is geen kopie gevonden.</translation>
+        <translation>Gerepareerd mappad toegevoegd aan de Repair \xE2\x86\x92 Host klaarzettingslijst: %1. Er is geen kopie gevonden.</translation>
     </message>
     <message>
         <source>All entries</source>
@@ -1761,7 +1761,7 @@ Niet beschikbaar: %1</translation>
     </message>
     <message>
         <source>Added repaired-system folder path to the Repair \xE2\x86\x92 Host staging list: %1. No copy occurred.</source>
-        <translation>Gerepareerd mappad toegevoegd aan de Repair \xE2\x86\x92 Host ensceneringslijst: %1. Er is geen kopie gevonden.</translation>
+        <translation>Gerepareerd mappad toegevoegd aan de Repair \xE2\x86\x92 Host klaarzettingslijst: %1. Er is geen kopie gevonden.</translation>
     </message>
     <message>
         <source>Administrator authorization</source>
@@ -2061,7 +2061,7 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Clear the staged source list (nothing is copied or deleted).</source>
-        <translation>De geënsceneerde bronlijst wissen (niets wordt gekopieerd of verwijderd).</translation>
+        <translation>De klaargezette bronlijst wissen (niets wordt gekopieerd of verwijderd).</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2189,19 +2189,19 @@ Voer het wachtwoord in voor %2 (sudo). Het wordt alleen gebruikt voor deze sudo 
     </message>
     <message>
         <source>Copy staged items and verify the result. Existing destination names are overwritten when source content differs; unrelated destination files are never deleted.</source>
-        <translation>Kopieer geënsceneerde items en verifieer het resultaat. Bestaande bestemmingsnamen worden overschreven wanneer broninhoud verschilt; niet-verbonden bestemmingsbestanden worden nooit verwijderd.</translation>
+        <translation>Kopieer klaargezette items en verifieer het resultaat. Bestaande bestemmingsnamen worden overschreven wanneer broninhoud verschilt; niet-verbonden bestemmingsbestanden worden nooit verwijderd.</translation>
     </message>
     <message>
         <source>Copy the %1 staged item(s) to %2?
 
 The helper keeps its direction and path containment checks; a sensitive repair-system destination is refused unless the helper approves it, and every regular file is byte-compared after the copy.</source>
-        <translation>Het %1 geënsceneerde item[s] kopiëren naar %2?
+        <translation>Het %1 klaargezette item[s] kopiëren naar %2?
 
 De helper behoudt zijn richting en pad insluiting controles; een gevoelige repareren-systeem bestemming wordt geweigerd, tenzij de helper het goedkeurt, en elke reguliere bestand is byte-vergelijk na de kopie.</translation>
     </message>
     <message>
         <source>Copy the staged files and folders with cp -a, restore ownership with chown --reference and byte-compare every regular file afterwards.</source>
-        <translation>Kopieer de geënsceneerde bestanden en mappen met cp -a, herstel eigendom met clown --reference en byte-vergelijk elk normaal bestand achteraf.</translation>
+        <translation>Kopieer de klaargezette bestanden en mappen met cp -a, herstel eigendom met clown --reference en byte-vergelijk elk normaal bestand achteraf.</translation>
     </message>
     <message>
         <source>Could not write %1.</source>
@@ -2445,7 +2445,7 @@ Het wordt alleen verzonden naar cryptsetup via de standaard invoer van de helper
     </message>
     <message>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Bestandskopie-richting gewijzigd in %1; geënsceneerde paden werden vrijgemaakt om het mengen van bron-/bestemmingsnamenruimtes te vermijden.</translation>
+        <translation>Bestandskopie-richting gewijzigd in %1; klaargezette paden werden vrijgemaakt om het mengen van bron-/bestemmingsnamenruimtes te vermijden.</translation>
     </message>
     <message>
         <source>File Copy unavailable</source>
@@ -2489,7 +2489,7 @@ Het wordt alleen verzonden naar cryptsetup via de standaard invoer van de helper
     </message>
     <message>
         <source>Files and folders staged for the verified copy. The legacy backend copies with cp -a and restores ownership with chown --reference; every regular file is byte-compared after the copy.</source>
-        <translation>Bestanden en mappen geënsceneerd voor de geverifieerde kopie. De legacy backend kopieert met cp -a en herstelt eigenaarschap met clown --reference; elke reguliere bestand is byte-vergelijk na de kopie.</translation>
+        <translation>Bestanden en mappen klaargezet voor de geverifieerde kopie. De legacy backend kopieert met cp -a en herstelt eigenaarschap met clown --reference; elke reguliere bestand is byte-vergelijk na de kopie.</translation>
     </message>
     <message>
         <source>Filesystem</source>
@@ -3743,11 +3743,11 @@ De helper houdt zijn runtime preflights; het commando wordt doorgegeven als éé
     </message>
     <message>
         <source>Staged Host \xE2\x86\x92 Repair destination: %1. No copy occurred.</source>
-        <translation>Staged Host \xE2\x86\x92 Repareer bestemming: %1. Er is geen kopie gevonden.</translation>
+        <translation>Klaargezette Host \xE2\x86\x92 Repareer bestemming: %1. Er is geen kopie gevonden.</translation>
     </message>
     <message>
         <source>Staged Repair \xE2\x86\x92 Host destination: %1. No copy occurred.</source>
-        <translation>Gefaseerde reparatie \xE2\x86\x92 Hostbestemming: %1. Er is geen kopie gevonden.</translation>
+        <translation>Klaargezette reparatie \xE2\x86\x92 Hostbestemming: %1. Er is geen kopie gevonden.</translation>
     </message>
     <message>
         <source>Started a new session log; earlier files remain available in the session list.</source>
